@@ -57,10 +57,8 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
 
     /**
      *  Print Logo URL (Conf -> Sales -> Invoice and Packing Slip Design)
-     *
-     *  @return   string
      */
-    public function getPrintLogoUrl()
+    public function getPrintLogoUrl(): string
     {
         // load html logo
         $logo = Mage::getStoreConfig('sales/identity/logo_html');
@@ -103,16 +101,13 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
      * @param string $title
      * @return $this
      */
-    public function setHeaderTitle($title)
+    public function setHeaderTitle($title): static
     {
         $this->_title = (string) $title;
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderTitle()
+    public function getHeaderTitle(): string
     {
         return $this->_title;
     }
@@ -123,7 +118,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
      * @param string $className
      * @return $this
      */
-    public function addBodyClass($className)
+    public function addBodyClass($className): static
     {
         $className = preg_replace('#[^a-z0-9]+#', '-', strtolower($className));
         $class = $this->getBodyClass() ? $this->getBodyClass() . ' ' . $className : $className;
@@ -159,7 +154,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setTheme($theme)
+    public function setTheme($theme): static
     {
         $arr = explode('/', $theme);
         if (isset($arr[1])) {

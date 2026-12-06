@@ -69,7 +69,7 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    public function setIsInstaLogin(bool $isInstaLogin = true)
+    public function setIsInstaLogin(bool $isInstaLogin = true): static
     {
         $this->setData('is_insta_login', $isInstaLogin);
         return $this;
@@ -122,7 +122,7 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param Mage_Api_Model_User|null $user
      * @return $this
      */
-    public function refreshAcl($user = null)
+    public function refreshAcl($user = null): static
     {
         $user ??= $this->getUser();
         if (!$user) {
@@ -171,9 +171,8 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
      *  Check session expiration
      *
      * @param Mage_Api_Model_User $user
-     * @return bool
      */
-    public function isSessionExpired($user)
+    public function isSessionExpired($user): bool
     {
         if (!$user->getId()) {
             return true;
@@ -205,9 +204,8 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
      *  Renew user by session ID if session not expired
      *
      *  @param string $sessId
-     *  @return bool
      */
-    protected function _renewBySessId($sessId)
+    protected function _renewBySessId($sessId): bool
     {
         $user = Mage::getModel('api/user')->loadBySessId($sessId);
         if (!$user->getId() || !$user->getSessid()) {

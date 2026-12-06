@@ -28,7 +28,7 @@ class Mage_Customer_Model_Resource_Customer_Collection extends Mage_Eav_Model_En
      *
      * @return $this
      */
-    public function groupByEmail()
+    public function groupByEmail(): static
     {
         // The dedup subquery is built in _renderFiltersBefore() (i.e. at load/count
         // time), so it sees every filter applied to the collection: the per-email
@@ -81,7 +81,7 @@ class Mage_Customer_Model_Resource_Customer_Collection extends Mage_Eav_Model_En
      *
      * @return $this
      */
-    public function addNameToSelect()
+    public function addNameToSelect(): static
     {
         $fields = [];
         $customerAccount = Mage::getConfig()->getFieldset('customer_account');

@@ -28,7 +28,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group_Collection extends Mage_Cor
      * @param int $setId
      * @return $this
      */
-    public function setAttributeSetFilter($setId)
+    public function setAttributeSetFilter($setId): static
     {
         $this->addFieldToFilter('attribute_set_id', ['eq' => $setId]);
         $this->setOrder('sort_order');

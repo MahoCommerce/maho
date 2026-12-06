@@ -49,9 +49,8 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
      *
      * @param   string $method
      * @param   object $handler
-     * @return  Mage_Catalog_Helper_Output
      */
-    public function addHandler($method, $handler)
+    public function addHandler($method, $handler): static
     {
         if (!is_object($handler)) {
             return $this;

@@ -96,10 +96,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve compare list url
-     *
-     * @return string
      */
-    public function getListUrl()
+    public function getListUrl(): string
     {
         $itemIds = [];
         foreach ($this->getItemCollection() as $item) {
@@ -128,9 +126,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve url for adding product to conpare list
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  string
      */
-    public function getAddUrl($product)
+    public function getAddUrl($product): string
     {
         return $this->getAddUrlCustom($product);
     }
@@ -139,9 +136,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve add to wishlist url
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getAddToWishlistUrl($product)
+    public function getAddToWishlistUrl($product): string
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
@@ -150,9 +146,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve add to cart url
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getAddToCartUrl($product)
+    public function getAddToCartUrl($product): string
     {
         return $this->getAddToCartUrlCustom($product);
     }
@@ -161,9 +156,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve remove item from compare list url
      *
      * @param   Mage_Catalog_Model_Product $item
-     * @return  string
      */
-    public function getRemoveUrl($item)
+    public function getRemoveUrl($item): string
     {
         $params = [
             'product' => $item->getId(),
@@ -174,10 +168,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve clear compare list url
-     *
-     * @return string
      */
-    public function getClearListUrl()
+    public function getClearListUrl(): string
     {
         $params = [
             Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => $this->getEncodedUrl(),
@@ -227,7 +219,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * @param  bool $logout
      * @return $this
      */
-    public function calculate($logout = false)
+    public function calculate($logout = false): static
     {
         // first visit
         if (!$this->_catalogSession->hasCatalogCompareItemsCount() && !$this->_customerId) {
@@ -272,10 +264,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Check has items
-     *
-     * @return bool
      */
-    public function hasItems()
+    public function hasItems(): bool
     {
         return $this->getItemCount() > 0;
     }
@@ -294,7 +284,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * @param int $id
      * @return $this
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): static
     {
         $this->_customerId = $id;
         return $this;
@@ -305,9 +295,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      *
      * @param Mage_Catalog_Model_Product $product
      * @param bool $addFormKey
-     * @return string
      */
-    public function getAddUrlCustom($product, $addFormKey = true)
+    public function getAddUrlCustom($product, $addFormKey = true): string
     {
         if (!$this->isEnabled()) {
             return '';
@@ -324,9 +313,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      *
      * @param Mage_Catalog_Model_Product $product
      * @param bool $addFormKey
-     * @return string
      */
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true)
+    public function getAddToWishlistUrlCustom($product, $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = $this->_getUrlCustomParams($product, $addFormKey, $beforeCompareUrl);
@@ -339,9 +327,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      *
      * @param Mage_Catalog_Model_Product $product
      * @param bool $addFormKey
-     * @return string
      */
-    public function getAddToCartUrlCustom($product, $addFormKey = true)
+    public function getAddToCartUrlCustom($product, $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = [

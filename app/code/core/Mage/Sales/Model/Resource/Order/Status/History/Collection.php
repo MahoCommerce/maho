@@ -38,10 +38,8 @@ class Mage_Sales_Model_Resource_Order_Status_History_Collection extends Mage_Sal
      *
      * @param mixed $instance
      * @param string $historyEntityName
-     *
-     * @return Mage_Sales_Model_Order_Status_History|null
      */
-    public function getUnnotifiedForInstance($instance, $historyEntityName = Mage_Sales_Model_Order::HISTORY_ENTITY_NAME)
+    public function getUnnotifiedForInstance($instance, $historyEntityName = Mage_Sales_Model_Order::HISTORY_ENTITY_NAME): ?\Mage_Sales_Model_Order_Status_History
     {
         if (!$instance instanceof Mage_Sales_Model_Order) {
             $instance = $instance->getOrder();

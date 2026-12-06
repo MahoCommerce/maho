@@ -63,10 +63,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Tree extends Mage_Adminhtml_Block_
 
     /**
      * Return tree node full path based on current path
-     *
-     * @return string
      */
-    public function getTreeCurrentPath()
+    public function getTreeCurrentPath(): string
     {
         $treePath = '/root';
         $helper = Mage::helper('cms/wysiwyg_images');

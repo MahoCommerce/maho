@@ -29,7 +29,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
      * @param Maho\Db\Select $select
      * @return $this
      */
-    protected function _setLinkSelect($select)
+    protected function _setLinkSelect($select): static
     {
         $this->_linkSelect = $select;
         return $this;

@@ -165,7 +165,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      * @param int $count
      * @return $this
      */
-    public function setStatistics($min, $max, $standardDeviation, $count)
+    public function setStatistics($min, $max, $standardDeviation, $count): static
     {
         $this->_count = $count;
         $this->_minPrice = $min;
@@ -194,7 +194,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      * @param Mage_Catalog_Model_Layer_Filter_Price $pricesModel
      * @return $this
      */
-    public function setPricesModel($pricesModel)
+    public function setPricesModel($pricesModel): static
     {
         $this->_pricesModel = $pricesModel;
         return $this;
@@ -216,10 +216,8 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Get intervals number with checking skipped quantiles
-     *
-     * @return int
      */
-    protected function _getCalculatedIntervalsNumber()
+    protected function _getCalculatedIntervalsNumber(): int
     {
         return max(1, $this->getIntervalsNumber() - count($this->_skippedQuantilesUpperLimits));
     }
@@ -228,9 +226,8 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      * Get quantile
      *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
-     * @return float|null
      */
-    protected function _getQuantile($quantileNumber)
+    protected function _getQuantile($quantileNumber): int|float
     {
         if ($quantileNumber < 1 || $quantileNumber >= $this->getIntervalsNumber()) {
             return 0;

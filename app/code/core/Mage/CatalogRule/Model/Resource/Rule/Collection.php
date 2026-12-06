@@ -45,7 +45,7 @@ class Mage_CatalogRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Re
      * @param string $attributeCode
      * @return $this
      */
-    public function addAttributeInConditionFilter($attributeCode)
+    public function addAttributeInConditionFilter($attributeCode): static
     {
         $adapter = $this->getConnection();
         $field = (string) $this->_getMappedField('conditions_serialized');

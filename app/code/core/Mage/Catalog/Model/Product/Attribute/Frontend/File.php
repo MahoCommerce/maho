@@ -18,7 +18,7 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getUrl($object)
+    public function getUrl($object): string|false
     {
         $fileName = $object->getData($this->getAttribute()->getAttributeCode());
 
@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
      * @param \Maho\DataObject $object
      * @return string|false
      */
-    public function getFileName($object)
+    public function getFileName($object): string|false
     {
         $fileName = $object->getData($this->getAttribute()->getAttributeCode());
 
@@ -50,9 +50,8 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
      * Get value as HTML with download link
      *
      * @param \Maho\DataObject $object
-     * @return string
      */
-    public function getValueAsHtml($object)
+    public function getValueAsHtml($object): string
     {
         $url = $this->getUrl($object);
         $fileName = $this->getFileName($object);
@@ -71,11 +70,9 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
 
     /**
      * Get attribute value for display (calls getValueAsHtml)
-     *
-     * @return string
      */
     #[\Override]
-    public function getValue(\Maho\DataObject $object)
+    public function getValue(\Maho\DataObject $object): string
     {
         return $this->getValueAsHtml($object);
     }

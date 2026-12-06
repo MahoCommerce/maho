@@ -56,7 +56,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      *
      * @return $this
      */
-    public function setValidationFilter($websiteId, $customerGroupId, $couponCode = '', $now = null)
+    public function setValidationFilter($websiteId, $customerGroupId, $couponCode = '', $now = null): static
     {
         if (!$this->getFlag('validation_filter')) {
             /* We need to overwrite joinLeft if coupon is applied */
@@ -124,7 +124,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      *
      * @return $this
      */
-    public function addWebsiteGroupDateFilter($websiteId, $customerGroupId, $now = null)
+    public function addWebsiteGroupDateFilter($websiteId, $customerGroupId, $now = null): static
     {
         if (!$this->getFlag('website_group_date_filter')) {
             $now ??= Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT);
@@ -165,7 +165,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $this->getSelect()
@@ -184,7 +184,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      *
      * @return $this
      */
-    public function addAttributeInConditionFilter($attributeCode)
+    public function addAttributeInConditionFilter($attributeCode): static
     {
         $adapter = $this->getConnection();
         $conditionsField = (string) $this->_getMappedField('conditions_serialized');
@@ -202,7 +202,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      *
      * @return $this
      */
-    public function addAllowedSalesRulesFilter()
+    public function addAllowedSalesRulesFilter(): static
     {
         $this->addFieldToFilter(
             'main_table.use_auto_generation',

@@ -26,7 +26,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => 'name',
@@ -354,7 +354,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()

@@ -16,7 +16,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Admin_Usecustom extends Mage_Co
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $value = $this->getValue();
         if ($value == 1) {
@@ -35,7 +35,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Admin_Usecustom extends Mage_Co
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $value = $this->getValue();
 

@@ -75,7 +75,7 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
      * @throws Mage_Core_Exception
      * @throws Doctrine\DBAL\Exception
      */
-    public function updateProductStatus($productId, $storeId, $value)
+    public function updateProductStatus($productId, $storeId, $value): static
     {
         $statusAttributeId  = $this->_getProductAttribute('status')->getId();
         $statusEntityTypeId = $this->_getProductAttribute('status')->getEntityTypeId();

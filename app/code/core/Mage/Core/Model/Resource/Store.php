@@ -25,7 +25,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => 'code',
@@ -40,7 +40,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
      * @param Mage_Core_Model_Store $model
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $model)
+    protected function _beforeSave(Mage_Core_Model_Abstract $model): static
     {
         if (!preg_match(Mage_Core_Model_Store::CODE_PATTERN, (string) $model->getCode())) {
             throw new Mage_Core_Exception_Input()->addError(
@@ -58,7 +58,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
      * @param Mage_Core_Model_Store $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterSave($object);
         $this->_updateGroupDefaultStore($object->getGroupId(), $object->getId());
@@ -73,7 +73,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
      * @param Mage_Core_Model_Store $model
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $model)
+    protected function _afterDelete(Mage_Core_Model_Abstract $model): static
     {
         $where = [
             'scope = ?'    => 'stores',
@@ -94,7 +94,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
      * @param int $storeId
      * @return $this
      */
-    protected function _updateGroupDefaultStore($groupId, $storeId)
+    protected function _updateGroupDefaultStore($groupId, $storeId): static
     {
         $adapter    = $this->_getWriteAdapter();
 
@@ -118,7 +118,7 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    protected function _changeGroup(Mage_Core_Model_Abstract $model)
+    protected function _changeGroup(Mage_Core_Model_Abstract $model): static
     {
         if ($model->getOriginalGroupId() && $model->getGroupId() != $model->getOriginalGroupId()) {
             $adapter = $this->_getReadAdapter();

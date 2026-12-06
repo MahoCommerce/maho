@@ -352,9 +352,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * Check whether zip code is optional for specified country code
      *
      * @param string $countryCode
-     * @return bool
      */
-    public function isZipCodeOptional($countryCode)
+    public function isZipCodeOptional($countryCode): bool
     {
         $this->getCountriesWithOptionalZip();
         return in_array($countryCode, $this->_optionalZipCountries);
@@ -377,10 +376,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return flag, which indicates whether or not non required state should be shown
-     *
-     * @return bool
      */
-    public function getShowNonRequiredState()
+    public function getShowNonRequiredState(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_DISPLAY_ALL_STATES);
     }
@@ -389,9 +386,8 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns flag, which indicates whether region is required for specified country
      *
      * @param string $countryId
-     * @return bool
      */
-    public function isRegionRequired($countryId)
+    public function isRegionRequired($countryId): bool
     {
         $countyList = $this->getCountriesWithStatesRequired();
         if (!is_array($countyList)) {

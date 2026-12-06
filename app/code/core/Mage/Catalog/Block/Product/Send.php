@@ -20,10 +20,7 @@ class Mage_Catalog_Block_Product_Send extends Mage_Catalog_Block_Product_Abstrac
         return Mage::getSingleton('customer/session')->getCustomer()->getName();
     }
 
-    /**
-     * @return string
-     */
-    public function getEmail()
+    public function getEmail(): string
     {
         return (string) Mage::getSingleton('customer/session')->getCustomer()->getEmail();
     }

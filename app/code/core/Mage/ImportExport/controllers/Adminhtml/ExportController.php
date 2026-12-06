@@ -34,7 +34,7 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
      *
      * @return $this
      */
-    protected function _initAction()
+    protected function _initAction(): static
     {
         $this
             ->_title($this->__('Import/Export'))

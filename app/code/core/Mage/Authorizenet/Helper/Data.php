@@ -72,7 +72,7 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getControllerName()
+    public function getControllerName(): ?string
     {
         return Mage::app()->getFrontController()->getRequest()->getControllerName();
     }

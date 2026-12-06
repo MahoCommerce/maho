@@ -34,7 +34,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      * @return int
      */
     #[\Override]
-    public function getStoreId()
+    public function getStoreId(): ?int
     {
         return $this->getProduct()->getStoreId();
     }
@@ -63,9 +63,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      * Returns whether product associated with website with $websiteId
      *
      * @param int $websiteId
-     * @return bool
      */
-    public function hasWebsite($websiteId)
+    public function hasWebsite($websiteId): bool
     {
         return in_array($websiteId, $this->getProduct()->getWebsiteIds());
     }
@@ -75,7 +74,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getWebsitesReadonly();
     }
@@ -95,9 +94,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      * Get HTML of store chooser
      *
      * @param Mage_Core_Model_Store $storeTo
-     * @return string
      */
-    public function getChooseFromStoreHtml($storeTo)
+    public function getChooseFromStoreHtml($storeTo): string
     {
         if (!$this->_storeFromHtml) {
             $this->_storeFromHtml = '<select name="copy_to_stores[__store_identifier__]" disabled="disabled">';

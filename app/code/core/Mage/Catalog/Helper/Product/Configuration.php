@@ -23,7 +23,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
      *
      * @return list<ItemOption>
      */
-    public function getCustomOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+    public function getCustomOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
     {
         $product = $item->getProduct();
         $options = [];
@@ -79,7 +79,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
      *
      * @return list<ItemOption>
      */
-    public function getConfigurableOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+    public function getConfigurableOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
     {
         $product = $item->getProduct();
         $typeId = $product->getTypeId();
@@ -143,7 +143,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
      *
      * @return list<ItemOption>
      */
-    public function getGroupedOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+    public function getGroupedOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
     {
         $product = $item->getProduct();
         $typeId = $product->getTypeId();
@@ -197,7 +197,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
      *     is cut, with no cut when it is not set. cut_replacer is the text after a cut value.
      * @return array{value: string|list<string>, full_view?: string}
      */
-    public function getFormattedOptionValue($optionValue, $params = null)
+    public function getFormattedOptionValue($optionValue, $params = null): array
     {
         // Init params
         if (!$params) {

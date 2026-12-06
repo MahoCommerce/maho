@@ -16,7 +16,7 @@ class Mage_Sales_OrderController extends Mage_Sales_Controller_Abstract
      * Check customer authentication for some actions
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         if (!Mage::getStoreConfigFlag('customer/account/enabled_in_frontend')) {

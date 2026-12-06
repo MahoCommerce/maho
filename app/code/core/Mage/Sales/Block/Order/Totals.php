@@ -39,7 +39,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?\Mage_Sales_Model_Order
     {
         if ($this->_order === null) {
             if ($this->hasData('order')) {
@@ -57,7 +57,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * @param Mage_Sales_Model_Order $order
      * @return $this
      */
-    public function setOrder($order)
+    public function setOrder($order): static
     {
         $this->_order = $order;
         return $this;
@@ -144,9 +144,8 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Add new total to totals array after specific total or before last total by default
      *
      * @param   null|string $after accepted values: 'first', 'last'
-     * @return  Mage_Sales_Block_Order_Totals
      */
-    public function addTotal(\Maho\DataObject $total, $after = null)
+    public function addTotal(\Maho\DataObject $total, $after = null): static
     {
         if ($after !== null && $after != 'last' && $after != 'first') {
             $totals = [];
@@ -226,11 +225,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Delete total by specific
-     *
      * @param   string $code
-     * @return  Mage_Sales_Block_Order_Totals
      */
-    public function removeTotal($code)
+    public function removeTotal($code): static
     {
         unset($this->_totals[$code]);
         return $this;

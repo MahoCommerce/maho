@@ -24,9 +24,8 @@ class Mage_ConfigurableSwatches_Block_Catalog_Product_View_Type_Configurable_Swa
      *
      * @param Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute
      * @param string $jsonConfig
-     * @return bool
      */
-    public function shouldRender($attribute, $jsonConfig)
+    public function shouldRender($attribute, $jsonConfig): bool
     {
         if (Mage::helper('configurableswatches')->isEnabled()) {
             if (Mage::helper('configurableswatches')->attrIsSwatchType($attribute->getProductAttribute())) {

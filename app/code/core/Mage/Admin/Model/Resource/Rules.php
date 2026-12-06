@@ -94,7 +94,7 @@ class Mage_Admin_Model_Resource_Rules extends Mage_Core_Model_Resource_Db_Abstra
      *
      * @return $this
      */
-    public function setResourceIdAsIdFieldName()
+    public function setResourceIdAsIdFieldName(): static
     {
         $this->_idFieldName = 'resource_id';
         return $this;

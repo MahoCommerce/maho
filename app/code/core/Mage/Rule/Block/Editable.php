@@ -12,10 +12,9 @@ class Mage_Rule_Block_Editable extends Mage_Core_Block_Abstract implements \Maho
 {
     /**
      * @see \Maho\Data\Form\Element\Renderer\RendererInterface::render()
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $element->addClass('element-value-changer');
         $valueName = $element->getValueName();

@@ -403,10 +403,8 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Check for unique of identifier of page to selected store(s).
-     *
-     * @return bool
      */
-    public function getIsUniquePageToStores(Mage_Core_Model_Abstract $object)
+    public function getIsUniquePageToStores(Mage_Core_Model_Abstract $object): bool
     {
         if (!$object->hasStores()) {
             $stores = [Mage_Core_Model_App::ADMIN_STORE_ID];
@@ -581,7 +579,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * @param Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         $this->_store = $store;
         return $this;

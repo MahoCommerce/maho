@@ -46,9 +46,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
      * Retrieve curency symbol by code
      *
      * @param   string $code
-     * @return  string
      */
-    public function getCurrencySymbol($code)
+    public function getCurrencySymbol($code): string
     {
         return Mage::app()->getLocale()->getCurrencySymbol($code);
     }

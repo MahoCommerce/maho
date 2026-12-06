@@ -154,7 +154,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         $this->setOrderId($order->getId())
@@ -205,20 +205,16 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Check invoice cancel state
-     *
-     * @return bool
      */
-    public function isCanceled()
+    public function isCanceled(): bool
     {
         return $this->getState() == self::STATE_CANCELED;
     }
 
     /**
      * Check invice capture action availability
-     *
-     * @return bool
      */
-    public function canCapture()
+    public function canCapture(): bool
     {
         $payment = $this->getOrder()->getPayment();
         return $this->getState() != self::STATE_CANCELED
@@ -257,20 +253,16 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Check invoice cancel action availability
-     *
-     * @return bool
      */
-    public function canCancel()
+    public function canCancel(): bool
     {
         return $this->getState() == self::STATE_OPEN;
     }
 
     /**
      * Check invoice refund action availability
-     *
-     * @return bool
      */
-    public function canRefund()
+    public function canRefund(): bool
     {
         if ($this->getState() != self::STATE_PAID) {
             return false;
@@ -286,7 +278,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function capture()
+    public function capture(): static
     {
         $this->getOrder()->getPayment()->capture($this);
         if ($this->getIsPaid()) {
@@ -300,7 +292,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function pay()
+    public function pay(): static
     {
         if ($this->_wasPayCalled) {
             return $this;
@@ -339,7 +331,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function void()
+    public function void(): static
     {
         $this->getOrder()->getPayment()->void($this);
         $this->cancel();
@@ -351,7 +343,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function cancel()
+    public function cancel(): static
     {
         $order = $this->getOrder();
         $order->getPayment()->cancelInvoice($this);
@@ -399,7 +391,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function collectTotals()
+    public function collectTotals(): static
     {
         foreach ($this->getConfig()->getTotalModels() as $model) {
             $model->collect($this);
@@ -452,7 +444,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Invoice_Item[]
      */
-    public function getAllItems()
+    public function getAllItems(): array
     {
         $items = [];
         foreach ($this->getItemsCollection() as $item) {
@@ -477,7 +469,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addItem(Mage_Sales_Model_Order_Invoice_Item $item)
+    public function addItem(Mage_Sales_Model_Order_Invoice_Item $item): static
     {
         $item->setInvoice($this)
             ->setParentId($this->getId())
@@ -527,7 +519,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function register()
+    public function register(): static
     {
         if ($this->getId()) {
             Mage::throwException(Mage::helper('sales')->__('Cannot register existing invoice'));
@@ -599,10 +591,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Checking if the invoice is last
-     *
-     * @return bool
      */
-    public function isLast()
+    public function isLast(): bool
     {
         foreach ($this->getAllItems() as $item) {
             $orderItem = $item->getOrderItem();
@@ -627,7 +617,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function addComment($comment, $notify = false, $visibleOnFront = false)
+    public function addComment($comment, $notify = false, $visibleOnFront = false): static
     {
         if (!($comment instanceof Mage_Sales_Model_Order_Invoice_Comment)) {
             $comment = Mage::getModel('sales/order_invoice_comment')
@@ -677,7 +667,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendEmail($notifyCustomer = true, $comment = '')
+    public function sendEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -772,7 +762,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendUpdateEmail($notifyCustomer = true, $comment = '')
+    public function sendUpdateEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -862,7 +852,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function reset()
+    public function reset(): static
     {
         $this->unsetData();
         $this->_origData = null;
@@ -880,7 +870,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

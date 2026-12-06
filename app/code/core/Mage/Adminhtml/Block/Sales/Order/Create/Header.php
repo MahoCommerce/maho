@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Sales_Order_Create_Header extends Mage_Adminhtml_Block_Sales_Order_Create_Abstract
 {
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->_getSession()->getOrder()->getId()) {
             return '<h3>' . Mage::helper('sales')->__(

@@ -72,7 +72,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         // A missing rule has no ID, and PostgreSQL refuses to compare rule_id with ''
         if ($object->getId()) {
@@ -90,7 +90,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getDiscountQty()) {
             $object->setDiscountQty(null);
@@ -269,7 +269,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * @param mixed $attributes
      * @return $this
      */
-    public function setActualProductAttributes($rule, $attributes)
+    public function setActualProductAttributes($rule, $attributes): static
     {
         $write = $this->_getWriteAdapter();
         $write->delete($this->getTable('salesrule/product_attribute'), ['rule_id=?' => $rule->getId()]);

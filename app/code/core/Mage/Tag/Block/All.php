@@ -21,7 +21,7 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _loadTags()
+    protected function _loadTags(): static
     {
         if (empty($this->_tags)) {
             $this->_tags = [];
@@ -62,7 +62,7 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getMaxPopularity()
+    public function getMaxPopularity(): ?int
     {
         return $this->_maxPopularity;
     }
@@ -70,7 +70,7 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
     /**
      * @return int
      */
-    public function getMinPopularity()
+    public function getMinPopularity(): ?int
     {
         return $this->_minPopularity;
     }

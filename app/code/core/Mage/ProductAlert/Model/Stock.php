@@ -38,7 +38,7 @@ class Mage_ProductAlert_Model_Stock extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function loadByParam()
+    public function loadByParam(): static
     {
         if (!is_null($this->getProductId()) && !is_null($this->getCustomerId()) && !is_null($this->getWebsiteId())) {
             $this->getResource()->loadByParam($this);
@@ -51,7 +51,7 @@ class Mage_ProductAlert_Model_Stock extends Mage_Core_Model_Abstract
      * @param int $websiteId
      * @return $this
      */
-    public function deleteCustomer($customerId, $websiteId = 0)
+    public function deleteCustomer($customerId, $websiteId = 0): static
     {
         $this->getResource()->deleteCustomer($this, $customerId, $websiteId);
         return $this;

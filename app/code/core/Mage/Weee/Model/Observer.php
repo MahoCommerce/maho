@@ -12,11 +12,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 {
     /**
      * Assign custom renderer for product create/edit form weee attribute element
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('adminhtml_catalog_product_edit_prepare_form', area: 'adminhtml')]
-    public function setWeeeRendererInForm(\Maho\Event\Observer $observer)
+    public function setWeeeRendererInForm(\Maho\Event\Observer $observer): static
     {
         //adminhtml_catalog_product_edit_prepare_form
         /** @var \Maho\Data\Form $form */
@@ -38,11 +36,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Exclude WEEE attributes from standard form generation
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('adminhtml_catalog_product_form_prepare_excluded_field_list', area: 'adminhtml')]
-    public function updateExcludedFieldList(\Maho\Event\Observer $observer)
+    public function updateExcludedFieldList(\Maho\Event\Observer $observer): static
     {
         //adminhtml_catalog_product_form_prepare_excluded_field_list
 
@@ -59,11 +55,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Add additional price calculation to select object which is using for select indexed data
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('catalog_prepare_price_select')]
-    public function prepareCatalogIndexSelect(\Maho\Event\Observer $observer)
+    public function prepareCatalogIndexSelect(\Maho\Event\Observer $observer): static
     {
         $storeId = (int) $observer->getEvent()->getStoreId();
         if (!Mage::helper('weee')->isEnabled($storeId)) {
@@ -175,11 +169,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Add new attribute type to manage attributes interface
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('adminhtml_product_attribute_types', area: 'adminhtml')]
-    public function addWeeeTaxAttributeType(\Maho\Event\Observer $observer)
+    public function addWeeeTaxAttributeType(\Maho\Event\Observer $observer): static
     {
         // adminhtml_product_attribute_types
 
@@ -210,11 +202,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Automatically assign backend model to weee attributes
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_before')]
-    public function assignBackendModelToAttribute(\Maho\Event\Observer $observer)
+    public function assignBackendModelToAttribute(\Maho\Event\Observer $observer): static
     {
         $backendModel = Mage_Weee_Model_Attribute_Backend_Weee_Tax::getBackendModelName();
         /** @var Mage_Eav_Model_Entity_Attribute_Abstract $object */
@@ -238,11 +228,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Add custom element type for attributes form
-     *
-     * @return Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('adminhtml_catalog_product_edit_element_types', area: 'adminhtml')]
-    public function updateElementTypes(\Maho\Event\Observer $observer)
+    public function updateElementTypes(\Maho\Event\Observer $observer): static
     {
         $response = $observer->getEvent()->getResponse();
         $types = $response->getTypes();
@@ -253,11 +241,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Update WEEE amounts discount percents
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('catalogrule_after_apply')]
-    public function updateDiscountPercents(\Maho\Event\Observer $observer)
+    public function updateDiscountPercents(\Maho\Event\Observer $observer): static
     {
         if (!Mage::helper('weee')->isEnabled()) {
             return $this;
@@ -275,11 +261,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Update configurable options of the product view page
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('catalog_product_view_config')]
-    public function updateCofigurableProductOptions(\Maho\Event\Observer $observer)
+    public function updateCofigurableProductOptions(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Weee_Helper_Data $weeeHelper */
         $weeeHelper = Mage::helper('weee');
@@ -328,11 +312,9 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Process bundle options selection for prepare view json
-     *
-     * @return  Mage_Weee_Model_Observer
      */
     #[Maho\Config\Observer('bundle_product_view_config')]
-    public function updateBundleProductOptions(\Maho\Event\Observer $observer)
+    public function updateBundleProductOptions(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Weee_Helper_Data $weeeHelper */
         $weeeHelper = Mage::helper('weee');
@@ -384,7 +366,7 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
      */
     #[Maho\Config\Observer('create_order_session_quote_initialized')]
     #[Maho\Config\Observer('init_from_order_session_quote_initialized')]
-    public function setSessionQuoteStore(\Maho\Event\Observer $observer)
+    public function setSessionQuoteStore(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Weee_Helper_Data $weeeHelper */
         $weeeHelper = Mage::helper('weee');

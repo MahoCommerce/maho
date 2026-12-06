@@ -22,10 +22,8 @@ class Mage_ImportExport_Helper_Data extends Mage_Core_Helper_Data
 
     /**
      * Maximum size of uploaded files.
-     *
-     * @return int
      */
-    public function getMaxUploadSize()
+    public function getMaxUploadSize(): int
     {
         $postMaxSizeBytes = ini_parse_quantity(ini_get('post_max_size'));
         $uploadMaxSizeBytes = ini_parse_quantity(ini_get('upload_max_filesize'));
@@ -45,20 +43,16 @@ class Mage_ImportExport_Helper_Data extends Mage_Core_Helper_Data
 
     /**
      * Retrieve size of bunch (how much products should be involved in one import iteration)
-     *
-     * @return int
      */
-    public function getBunchSize()
+    public function getBunchSize(): int
     {
         return Mage::getStoreConfigAsInt(self::XML_PATH_BUNCH_SIZE);
     }
 
     /**
      * Get page size for import configurable products
-     *
-     * @return int
      */
-    public function getImportConfigurablePageSize()
+    public function getImportConfigurablePageSize(): int
     {
         return Mage::getStoreConfigAsInt(self::XML_PATH_IMPORT_CONFIGURABLE_PAGE_SIZE);
     }

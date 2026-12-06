@@ -22,7 +22,7 @@ class Mage_Downloadable_Model_Resource_Link extends Mage_Core_Model_Resource_Db_
      * @param Mage_Downloadable_Model_Link $linkObject
      * @return $this
      */
-    public function saveItemTitleAndPrice($linkObject)
+    public function saveItemTitleAndPrice($linkObject): static
     {
         $writeAdapter   = $this->_getWriteAdapter();
         $linkTitleTable = $this->getTable('downloadable/link_title');

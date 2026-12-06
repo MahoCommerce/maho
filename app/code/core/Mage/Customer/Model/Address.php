@@ -47,7 +47,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
      * @param int $id
      * @return $this
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): static
     {
         $this->setParentId($id);
         $this->setData('customer_id', $id);
@@ -59,7 +59,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
      *
      * @return Mage_Customer_Model_Customer|false
      */
-    public function getCustomer()
+    public function getCustomer(): false|\Mage_Customer_Model_Customer|null
     {
         if (!$this->getCustomerId()) {
             return false;
@@ -76,7 +76,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
      *
      * @return $this
      */
-    public function setCustomer(Mage_Customer_Model_Customer $customer)
+    public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         if ($this->getCustomerId() != $customer->getId()) {
@@ -91,7 +91,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
      * @return $this
      */
     #[\Override]
-    public function delete()
+    public function delete(): static
     {
         parent::delete();
         $this->setData([]);

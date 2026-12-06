@@ -17,7 +17,7 @@ class Mage_ImportExport_Model_Product_Attribute_Backend_Urlkey extends Mage_Cata
      * @param Mage_Catalog_Model_Product $object
      * @return $this
      */
-    protected function _validateUrlKey($object)
+    protected function _validateUrlKey($object): static
     {
         return $this;
     }

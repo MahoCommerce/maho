@@ -46,7 +46,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _goBack()
+    protected function _goBack(): static
     {
         $returnUrl = $this->getRequest()->getParam('return_url');
         if ($returnUrl) {

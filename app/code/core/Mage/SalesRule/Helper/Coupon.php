@@ -56,10 +56,8 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get default coupon code length
-     *
-     * @return int
      */
-    public function getDefaultLength()
+    public function getDefaultLength(): int
     {
         return Mage::getStoreConfigAsInt(self::XML_PATH_SALES_RULE_COUPON_LENGTH);
     }
@@ -96,10 +94,8 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get dashes occurrences frequency in coupon code
-     *
-     * @return int
      */
-    public function getDefaultDashInterval()
+    public function getDefaultDashInterval(): int
     {
         return Mage::getStoreConfigAsInt(self::XML_PATH_SALES_RULE_COUPON_DASH_INTERVAL);
     }
@@ -116,10 +112,8 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Separator from config
-     *
-     * @return string
      */
-    public function getCodeSeparator()
+    public function getCodeSeparator(): string
     {
         return (string) Mage::app()->getConfig()->getNode(self::XML_CHARSET_SEPARATOR);
     }

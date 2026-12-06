@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Report_Sales_Bestsellers_Grid extends Mage_Adminhtml_
     }
 
     #[\Override]
-    public function getResourceCollectionName()
+    public function getResourceCollectionName(): string
     {
         return 'sales/report_bestsellers_collection';
     }

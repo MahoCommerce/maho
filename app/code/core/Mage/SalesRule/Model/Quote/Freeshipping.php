@@ -29,7 +29,7 @@ class Mage_SalesRule_Model_Quote_Freeshipping extends Mage_Sales_Model_Quote_Add
      * @return  $this
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Quote_Address $address)
+    public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         parent::collect($address);
         $this->_calculator->reset($address);
@@ -85,7 +85,7 @@ class Mage_SalesRule_Model_Quote_Freeshipping extends Mage_Sales_Model_Quote_Add
      * @return $this
      */
     #[\Override]
-    public function fetch(Mage_Sales_Model_Quote_Address $address)
+    public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {
         return $this;
     }

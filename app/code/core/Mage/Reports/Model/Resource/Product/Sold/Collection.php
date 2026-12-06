@@ -52,7 +52,7 @@ class Mage_Reports_Model_Resource_Product_Sold_Collection extends Mage_Reports_M
      * @return $this
      */
     #[\Override]
-    protected function _productLimitationJoinWebsite()
+    protected function _productLimitationJoinWebsite(): static
     {
         $filters     = $this->_productLimitationFilters;
         $conditions  = ['product_website.product_id=e.entity_id'];

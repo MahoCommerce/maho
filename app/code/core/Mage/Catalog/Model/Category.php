@@ -178,9 +178,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @param   int $parentId new parent category id
      * @param   int|null $afterCategoryId category id after which we have put current category
-     * @return  Mage_Catalog_Model_Category
      */
-    public function move($parentId, $afterCategoryId)
+    public function move($parentId, $afterCategoryId): static
     {
         /**
          * Validate new parent category id. (category model is used for backward
@@ -265,7 +264,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return int
      */
-    public function getDefaultAttributeSetId()
+    public function getDefaultAttributeSetId(): ?int
     {
         return $this->getResource()->getEntityType()->getDefaultAttributeSetId();
     }
@@ -365,10 +364,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Layout Update Handle name
-     *
-     * @return string
      */
-    public function getLayoutUpdateHandle()
+    public function getLayoutUpdateHandle(): string
     {
         $layout = 'catalog_category_';
         if ($this->getIsAnchor()) {
@@ -401,7 +398,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * @param string|int|Mage_Core_Model_Store $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         if (!is_numeric($storeId)) {
             $storeId = Mage::app()->getStore($storeId)->getId();
@@ -457,9 +454,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @param string $str
      * @param null|string $locale
-     * @return string
      */
-    public function formatUrlKey($str, $locale = null)
+    public function formatUrlKey($str, $locale = null): string
     {
         $urlKey = preg_replace('#[^0-9a-z]+#i', '-', Mage::helper('catalog/product_url')->format($str, $locale));
         return trim($urlKey, '-');
@@ -469,10 +465,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Retrieve image URL
      *
      * Falls back to a product image when the category has none of its own.
-     *
-     * @return string
      */
-    public function getImageUrl()
+    public function getImageUrl(): string
     {
         $path = $this->getImageStoragePath();
         return $path === null ? '' : Mage::getStorage('media')->publicUrl($path);
@@ -526,11 +520,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $path === null ? null : Mage::getSingleton('core/image_size')->get(Mage::getStorage('media'), $path);
     }
 
-    /**
-     * @return string
-     */
     #[\Deprecated(message: 'the file can be on a remote mount, use getImageStoragePath() or getImageSize()', since: '26.11')]
-    public function getImagePath()
+    public function getImagePath(): string
     {
         if ($image = $this->getImage()) {
             return Mage::getBaseDir('media') . '/catalog/category/' . $image;
@@ -669,10 +660,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get parent category identifier
-     *
-     * @return int
      */
-    public function getParentId()
+    public function getParentId(): int
     {
         $parentIds = $this->getParentIds();
         return (int) array_pop($parentIds);
@@ -722,7 +711,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * @param string $attributeCode
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    private function _getAttribute($attributeCode)
+    private function _getAttribute($attributeCode): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         return $this->getResource()->getAttribute($attributeCode);
     }
@@ -744,10 +733,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve children ids comma separated
-     *
-     * @return string
      */
-    public function getChildren()
+    public function getChildren(): string
     {
         return implode(',', $this->getResource()->getChildren($this, false));
     }
@@ -755,10 +742,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve Stores where isset category Path
      * Return comma separated string
-     *
-     * @return string
      */
-    public function getPathInStore()
+    public function getPathInStore(): string
     {
         $result = [];
         //$path = $this->getTreeModelInstance()->getPath($this->getId());
@@ -776,9 +761,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Check category id existing
      *
      * @param   int $id
-     * @return  bool
      */
-    public function checkId($id)
+    public function checkId($id): bool
     {
         return (bool) $this->_getResource()->checkId($id);
     }
@@ -820,10 +804,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Is Category has children flag
-     *
-     * @return bool
      */
-    public function hasChildren()
+    public function hasChildren(): bool
     {
         return $this->_getResource()->getChildrenAmount($this) > 0;
     }
@@ -951,17 +933,15 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return Mage_Catalog_Model_Category
      */
-    public function getParentDesignCategory()
+    public function getParentDesignCategory(): \Maho\DataObject
     {
         return $this->getResource()->getParentDesignCategory($this);
     }
 
     /**
      * Check category is in Root Category list
-     *
-     * @return bool
      */
-    public function isInRootCategoryList()
+    public function isInRootCategoryList(): bool
     {
         return $this->getResource()->isInRootCategoryList($this);
     }
@@ -1053,7 +1033,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function afterCommitCallback()
+    public function afterCommitCallback(): static
     {
         parent::afterCommitCallback();
 

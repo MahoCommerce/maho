@@ -57,10 +57,8 @@ class Mage_Adminhtml_Block_System_Store_Store extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve buttons
-     *
-     * @return string
      */
-    public function getAddNewButtonHtml()
+    public function getAddNewButtonHtml(): string
     {
         return implode(' ', [
             $this->getChildHtml('add_new_website'),

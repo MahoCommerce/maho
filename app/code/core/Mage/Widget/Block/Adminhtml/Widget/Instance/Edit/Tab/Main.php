@@ -44,11 +44,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adm
 
     /**
      * Returns status flag about this tab can be showen or not
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return $this->getWidgetInstance()->isCompleteToCreate();
     }
@@ -59,7 +57,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adm
      * @return false
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

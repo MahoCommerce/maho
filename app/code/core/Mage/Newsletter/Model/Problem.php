@@ -41,7 +41,7 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function addSubscriberData(Mage_Newsletter_Model_Subscriber $subscriber)
+    public function addSubscriberData(Mage_Newsletter_Model_Subscriber $subscriber): static
     {
         $this->setSubscriberId($subscriber->getId());
         return $this;
@@ -52,7 +52,7 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function addQueueData(Mage_Newsletter_Model_Queue $queue)
+    public function addQueueData(Mage_Newsletter_Model_Queue $queue): static
     {
         $this->setQueueId($queue->getId());
         return $this;
@@ -63,7 +63,7 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function addErrorData(Exception $e)
+    public function addErrorData(Exception $e): static
     {
         $this->setProblemErrorCode($e->getCode());
         $this->setProblemErrorText($e->getMessage());
@@ -92,7 +92,7 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function unsubscribe()
+    public function unsubscribe(): static
     {
         if ($this->getSubscriber()) {
             $this->getSubscriber()->setSubscriberStatus(Mage_Newsletter_Model_Subscriber::STATUS_UNSUBSCRIBED)

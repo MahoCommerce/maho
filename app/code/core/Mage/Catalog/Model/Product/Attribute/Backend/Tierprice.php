@@ -61,10 +61,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
      * Whether tier price value fixed or percent of original price
      *
      * @param Mage_Catalog_Model_Product_Type_Price $priceObject
-     * @return bool
      */
     #[\Override]
-    protected function _isPriceFixed($priceObject)
+    protected function _isPriceFixed($priceObject): bool
     {
         return $priceObject->isTierPriceFixed();
     }

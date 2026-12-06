@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_File extends \Maho\Data\Form
 {
     /**
      * Get element html
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = parent::getElementHtml();
         $html .= $this->_getDeleteCheckbox();
@@ -25,10 +23,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_File extends \Maho\Data\Form
 
     /**
      * Get html for additional delete checkbox field
-     *
-     * @return string
      */
-    protected function _getDeleteCheckbox()
+    protected function _getDeleteCheckbox(): string
     {
         $html = '';
         if ((string) $this->getValue()) {

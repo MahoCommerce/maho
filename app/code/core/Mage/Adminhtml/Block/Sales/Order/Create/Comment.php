@@ -12,10 +12,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Comment extends Mage_Adminhtml_Blo
 {
     protected ?\Maho\Data\Form $_form = null;
 
-    /**
-     * @return string
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-comment';
     }
@@ -36,10 +33,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Comment extends Mage_Adminhtml_Blo
         return $this->escapeHtml($this->getQuote()->getCustomerNote());
     }
 
-    /**
-     * @return bool
-     */
-    public function getNoteNotify()
+    public function getNoteNotify(): bool
     {
         $notify = $this->getQuote()->getCustomerNoteNotify();
         if (is_null($notify) || $notify) {

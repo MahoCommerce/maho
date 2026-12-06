@@ -29,7 +29,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function joinCountryTable()
+    public function joinCountryTable(): static
     {
         $this->_select->join(
             ['country_table' => $this->getTable('directory/country')],
@@ -45,7 +45,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function joinRegionTable()
+    public function joinRegionTable(): static
     {
         $this->_select->joinLeft(
             ['region_table' => $this->getTable('directory/country_region')],
@@ -61,7 +61,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
-    public function joinTitle($store = null)
+    public function joinTitle($store = null): static
     {
         $storeId = (int) Mage::app()->getStore($store)->getId();
         $this->_select->joinLeft(
@@ -79,7 +79,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function joinStoreTitles()
+    public function joinStoreTitles(): static
     {
         $storeCollection =  Mage::app()->getStores(true);
         foreach ($storeCollection as $store) {

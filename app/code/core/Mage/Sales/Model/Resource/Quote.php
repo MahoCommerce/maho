@@ -118,10 +118,8 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
      * Check is order increment id use in sales/order table
      *
      * @param string|int $orderIncrementId
-     *
-     * @return bool
      */
-    public function isOrderIncrementIdUsed($orderIncrementId)
+    public function isOrderIncrementIdUsed($orderIncrementId): bool
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [':increment_id' => (string) $orderIncrementId];
@@ -189,7 +187,7 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function substractProductFromQuotes($product)
+    public function substractProductFromQuotes($product): static
     {
         $productId = (int) $product->getId();
         if (!$productId) {

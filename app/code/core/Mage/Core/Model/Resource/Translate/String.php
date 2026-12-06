@@ -133,7 +133,7 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
      * @param int|null $storeId
      * @return $this
      */
-    public function deleteTranslate($string, $locale = null, $storeId = null)
+    public function deleteTranslate($string, $locale = null, $storeId = null): static
     {
         $locale ??= Mage::app()->getLocale()->getLocaleCode();
 
@@ -162,7 +162,7 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
      * @param int|null $storeId
      * @return $this
      */
-    public function saveTranslate($string, $translate, $locale = null, $storeId = null)
+    public function saveTranslate($string, $translate, $locale = null, $storeId = null): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->getMainTable();

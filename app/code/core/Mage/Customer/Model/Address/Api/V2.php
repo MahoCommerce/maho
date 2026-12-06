@@ -69,10 +69,9 @@ class Mage_Customer_Model_Address_Api_V2 extends Mage_Customer_Model_Address_Api
      *
      * @param int $addressId
      * @param array $addressData
-     * @return bool
      */
     #[\Override]
-    public function update($addressId, $addressData)
+    public function update($addressId, $addressData): bool
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);

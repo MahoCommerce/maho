@@ -28,11 +28,9 @@ class Mage_Api2_Model_Auth_User_Guest extends Mage_Api2_Model_Auth_User_Abstract
 
     /**
      * Retrieve user type
-     *
-     * @return string
      */
     #[\Override]
-    public function getType()
+    public function getType(): string
     {
         return self::USER_TYPE;
     }

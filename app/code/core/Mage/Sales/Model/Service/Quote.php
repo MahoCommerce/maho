@@ -54,7 +54,7 @@ class Mage_Sales_Model_Service_Quote
     /**
      * @return $this
      */
-    public function setConvertor(Mage_Sales_Model_Convert_Quote $convertor)
+    public function setConvertor(Mage_Sales_Model_Convert_Quote $convertor): static
     {
         $this->_convertor = $convertor;
         return $this;
@@ -71,7 +71,7 @@ class Mage_Sales_Model_Service_Quote
     /**
      * @return $this
      */
-    public function setOrderData(array $data)
+    public function setOrderData(array $data): static
     {
         $this->_orderData = $data;
         return $this;
@@ -106,7 +106,7 @@ class Mage_Sales_Model_Service_Quote
     /**
      * Place the order of the quote when it has items. A quote without items is closed.
      */
-    public function submitAll()
+    public function submitAll(): void
     {
         if (!$this->_quote->getAllVisibleItems()) {
             $this->_inactivateQuote();
@@ -126,7 +126,7 @@ class Mage_Sales_Model_Service_Quote
     /**
      * @return $this
      */
-    protected function _inactivateQuote()
+    protected function _inactivateQuote(): static
     {
         if ($this->_shouldInactivateQuote) {
             $this->_quote->setIsActive(false);
@@ -148,7 +148,7 @@ class Mage_Sales_Model_Service_Quote
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _validate()
+    protected function _validate(): static
     {
         $this->getOrderService()->validateQuote($this->getQuote(), Mage_Checkout_Model_Actor::Staff);
         return $this;

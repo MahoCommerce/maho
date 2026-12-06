@@ -152,7 +152,7 @@ class Mage_Adminhtml_Sales_Billing_AgreementController extends Mage_Adminhtml_Co
      *
      * @return $this
      */
-    protected function _initCustomer()
+    protected function _initCustomer(): static
     {
         $customerId = (int) $this->getRequest()->getParam('id');
         $customer = Mage::getModel('customer/customer');

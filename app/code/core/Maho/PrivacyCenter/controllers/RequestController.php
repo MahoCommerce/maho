@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Maho_PrivacyCenter_RequestController extends Mage_Core_Controller_Front_Action
 {
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         if ($this->getRequest()->isDispatched() && !Mage::helper('privacycenter')->isEnabled()) {

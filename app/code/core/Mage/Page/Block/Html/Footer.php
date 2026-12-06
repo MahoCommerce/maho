@@ -47,7 +47,7 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
      * @param string $copyright
      * @return $this
      */
-    public function setCopyright($copyright)
+    public function setCopyright($copyright): static
     {
         $this->_copyright = $copyright;
         return $this;

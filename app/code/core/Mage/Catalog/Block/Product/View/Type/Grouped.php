@@ -25,7 +25,7 @@ class Mage_Catalog_Block_Product_View_Type_Grouped extends Mage_Catalog_Block_Pr
      *
      * @return $this
      */
-    public function setPreconfiguredValue()
+    public function setPreconfiguredValue(): static
     {
         $configValues = $this->getProduct()->getPreconfiguredValues()->getSuperGroup();
         if (is_array($configValues)) {

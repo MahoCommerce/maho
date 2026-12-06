@@ -19,7 +19,7 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
      * @param bool $isFullLabel
      * @return $this
      */
-    public function setIsFullLabel($isFullLabel)
+    public function setIsFullLabel($isFullLabel): static
     {
         $this->_isFullLabel = $isFullLabel;
         return $this;
@@ -27,10 +27,8 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
 
     /**
      * Getter
-     *
-     * @return bool
      */
-    public function getIsFullLabel()
+    public function getIsFullLabel(): bool
     {
         return $this->_isFullLabel;
     }

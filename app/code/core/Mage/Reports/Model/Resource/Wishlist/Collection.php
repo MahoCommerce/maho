@@ -32,7 +32,7 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
      * @param string $value
      * @return $this
      */
-    public function setWishlistTable($value)
+    public function setWishlistTable($value): static
     {
         $this->_wishlistTable = $value;
         return $this;

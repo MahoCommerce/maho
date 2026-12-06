@@ -12,9 +12,8 @@ class Mage_Core_Model_Config_Element extends \Maho\Simplexml\Element
     /**
      * @param string $var
      * @param string|true $value
-     * @return bool
      */
-    public function is($var, $value = true)
+    public function is($var, $value = true): bool
     {
         $flag = $this->$var;
 

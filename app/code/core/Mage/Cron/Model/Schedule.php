@@ -40,7 +40,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setCronExpr($expr)
+    public function setCronExpr($expr): static
     {
         $e = preg_split('#\s+#', $expr, -1, PREG_SPLIT_NO_EMPTY);
         if ($e === false || count($e) < 5 || count($e) > 6) {
@@ -91,10 +91,9 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
     /**
      * @param string $expr
      * @param int $num
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function matchCronExpression($expr, $num)
+    public function matchCronExpression($expr, $num): bool
     {
         // handle ALL match
         if ($expr === '*') {

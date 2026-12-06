@@ -173,7 +173,7 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
      *
      * @return $this
      */
-    public function setStores(Mage_Newsletter_Model_Queue $queue)
+    public function setStores(Mage_Newsletter_Model_Queue $queue): static
     {
         // Stores decide the audience, which is snapshotted at the first batch: changing
         // them afterwards could only strand the recipients already linked.
@@ -220,7 +220,7 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $queue)
+    protected function _afterSave(Mage_Core_Model_Abstract $queue): static
     {
         if ($queue->getSaveStoresFlag()) {
             $this->setStores($queue);

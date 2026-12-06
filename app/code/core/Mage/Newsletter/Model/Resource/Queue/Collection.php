@@ -37,7 +37,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
     /**
      * @return $this
      */
-    public function addTemplateInfo()
+    public function addTemplateInfo(): static
     {
         $this->getSelect()->joinLeft(
             ['template' => $this->getTable('template')],
@@ -53,7 +53,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    protected function _addSubscriberInfoToSelect()
+    protected function _addSubscriberInfoToSelect(): static
     {
         $this->getSelect()->columns([
             'subscribers_sent'  => new Maho\Db\Expr($this->_getSubscribersSentExpr('main_table.queue_id')),
@@ -139,7 +139,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addSubscribersInfo()
+    public function addSubscribersInfo(): static
     {
         $this->_addSubscribersFlag = true;
         return $this;
@@ -209,7 +209,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addOnlyForSendingFilter()
+    public function addOnlyForSendingFilter(): static
     {
         $this->getSelect()
             ->where('main_table.queue_status in (?)', [Mage_Newsletter_Model_Queue::STATUS_SENDING,
@@ -225,7 +225,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addOnlyUnsentFilter()
+    public function addOnlyUnsentFilter(): static
     {
         $this->addFieldToFilter('main_table.queue_status', Mage_Newsletter_Model_Queue::STATUS_NEVER);
 

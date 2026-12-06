@@ -76,7 +76,7 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
      * @return $this
      */
     #[\Override]
-    protected function _loadAttribute($attributeCode)
+    protected function _loadAttribute($attributeCode): static
     {
         $attribute = Mage::getSingleton('catalog/category')->getResource()->getAttribute($attributeCode);
 

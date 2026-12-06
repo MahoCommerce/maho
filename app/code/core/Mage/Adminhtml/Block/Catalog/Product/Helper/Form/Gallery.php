@@ -43,9 +43,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
      * Check "Use default" checkbox display availability
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return bool
      */
-    public function canDisplayUseDefault($attribute)
+    public function canDisplayUseDefault($attribute): bool
     {
         if (!$attribute->isScopeGlobal() && $this->getDataObject()->getStoreId()) {
             return true;
@@ -97,9 +96,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
      * GLOBAL | WEBSITE | STORE
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return string
      */
-    public function getScopeLabel($attribute)
+    public function getScopeLabel($attribute): string
     {
         $html = '';
         if (Mage::app()->isSingleStoreMode()) {
@@ -147,9 +145,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
      * Check readonly attribute
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute
-     * @return bool
      */
-    public function getAttributeReadonly($attribute)
+    public function getAttributeReadonly($attribute): bool
     {
         if (is_object($attribute)) {
             $attribute = $attribute->getAttributeCode();
@@ -163,17 +160,15 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
     }
 
     #[\Override]
-    public function toHtml()
+    public function toHtml(): string
     {
         return '<tr><td class="value" colspan="3">' . $this->getElementHtml() . '</td></tr>';
     }
 
     /**
      * Default sore ID getter
-     *
-     * @return int
      */
-    protected function _getDefaultStoreId()
+    protected function _getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }

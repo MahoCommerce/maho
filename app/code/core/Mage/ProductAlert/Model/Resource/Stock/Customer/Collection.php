@@ -18,7 +18,7 @@ class Mage_ProductAlert_Model_Resource_Stock_Customer_Collection extends Mage_Cu
      * @param int $websiteId
      * @return $this
      */
-    public function join($productId, $websiteId)
+    public function join($productId, $websiteId): static
     {
         $this->getSelect()->join(
             ['alert' => $this->getTable('productalert/stock')],

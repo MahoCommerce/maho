@@ -18,7 +18,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Admin_Password_Link_Expirationp
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $resetPasswordLinkExpirationPeriod = (int) $this->getValue();

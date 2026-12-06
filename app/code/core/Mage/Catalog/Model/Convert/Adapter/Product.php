@@ -84,10 +84,8 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     /**
      * Retrieve event prefix for adapter
-     *
-     * @return string
      */
-    public function getEventPrefix()
+    public function getEventPrefix(): string
     {
         return $this->_eventPrefix;
     }
@@ -123,7 +121,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
      *
      * @return $this
      */
-    public function clearAffectedEntityIds()
+    public function clearAffectedEntityIds(): static
     {
         $this->_affectedEntityIds = [];
         return $this;
@@ -198,7 +196,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
      * @param string $code
      * @return Mage_Eav_Model_Entity_Attribute|false
      */
-    public function getAttribute($code)
+    public function getAttribute($code): false|\Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $this->_attributes[$code] ??= $this->getProductModel()->getResource()->getAttribute($code);
         if ($this->_attributes[$code] instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
@@ -233,7 +231,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
      *
      * @return $this
      */
-    public function setProductTypeInstance(Mage_Catalog_Model_Product $product)
+    public function setProductTypeInstance(Mage_Catalog_Model_Product $product): static
     {
         $type = $product->getTypeId();
         $this->_productTypeInstances[$type] ??= Mage::getSingleton('catalog/product_type')
@@ -387,11 +385,10 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
      * Retrieve not loaded collection
      *
      * @param string $entityType
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      * @throws \RuntimeException
      */
     #[\Override]
-    protected function _getCollectionForLoad($entityType)
+    protected function _getCollectionForLoad($entityType): \Mage_Catalog_Model_Resource_Product_Collection
     {
         $collection = parent::_getCollectionForLoad($entityType);
         if (!$collection instanceof Mage_Catalog_Model_Resource_Product_Collection) {
@@ -669,9 +666,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
         if ($store->getId() != 0) {
             $websiteIds = $product->getWebsiteIds();
-            if (!is_array($websiteIds)) {
-                $websiteIds = [];
-            }
             if (!in_array($store->getWebsiteId(), $websiteIds)) {
                 $websiteIds[] = $store->getWebsiteId();
             }
@@ -680,7 +674,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
         if (isset($importData['websites'])) {
             $websiteIds = $product->getWebsiteIds();
-            if (!is_array($websiteIds) || !$store->getId()) {
+            if (!$store->getId()) {
                 $websiteIds = [];
             }
             $websiteCodes = explode(',', $importData['websites']);

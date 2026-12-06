@@ -31,7 +31,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection e
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $this->getSelect()->join(
@@ -49,7 +49,7 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection e
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProductFilter($product)
+    public function setProductFilter($product): static
     {
         $this->getSelect()->where('link_table.parent_id = ?', (int) $product->getId());
         return $this;

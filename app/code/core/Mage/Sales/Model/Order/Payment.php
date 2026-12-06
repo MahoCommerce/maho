@@ -104,7 +104,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @return  $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         return $this;
@@ -133,10 +133,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Check order payment capture action availability
-     *
-     * @return bool
      */
-    public function canCapture()
+    public function canCapture(): bool
     {
         if (!$this->getMethodInstance()->canCapture()) {
             return false;
@@ -188,7 +186,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @return $this
      */
-    public function place()
+    public function place(): static
     {
         Mage::dispatchEvent('sales_order_payment_place_start', ['payment' => $this]);
         $order = $this->getOrder();
@@ -371,7 +369,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param bool $skipFraudDetection
      * @return $this
      */
-    public function registerCaptureNotification($amount, $skipFraudDetection = false)
+    public function registerCaptureNotification($amount, $skipFraudDetection = false): static
     {
         $this->_generateTransactionId(
             Mage_Sales_Model_Order_Payment_Transaction::TYPE_CAPTURE,
@@ -435,7 +433,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param float $amount
      * @return $this
      */
-    public function registerAuthorizationNotification($amount)
+    public function registerAuthorizationNotification($amount): static
     {
         return ($this->_isTransactionExists()) ? $this : $this->_authorize(false, $amount);
     }
@@ -446,7 +444,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param Mage_Sales_Model_Order_Invoice $invoice
      * @return $this
      */
-    public function pay($invoice)
+    public function pay($invoice): static
     {
         $this->_updateTotals([
             'amount_paid' => $invoice->getGrandTotal(),
@@ -464,7 +462,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param Mage_Sales_Model_Order_Invoice $invoice
      * @return $this
      */
-    public function cancelInvoice($invoice)
+    public function cancelInvoice($invoice): static
     {
         $this->_updateTotals([
             'amount_paid' => -1 * $invoice->getGrandTotal(),
@@ -523,7 +521,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @see self::_void()
      * @return $this
      */
-    public function void(\Maho\DataObject $document)
+    public function void(\Maho\DataObject $document): static
     {
         $this->_void(true);
         Mage::dispatchEvent('sales_order_payment_void', ['payment' => $this, 'invoice' => $document]);
@@ -537,7 +535,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @return $this
      * @see self::_void()
      */
-    public function registerVoidNotification($amount = null)
+    public function registerVoidNotification($amount = null): static
     {
         if (!$this->hasMessage()) {
             $this->setMessage(Mage::helper('sales')->__('Registered a Void notification.'));
@@ -553,7 +551,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return $this
      */
-    public function refund($creditmemo)
+    public function refund($creditmemo): static
     {
         $baseAmountToRefund = $this->_formatAmount($creditmemo->getBaseGrandTotal());
         $order = $this->getOrder();
@@ -635,7 +633,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param float $amount
      * @return $this
      */
-    public function registerRefundNotification($amount)
+    public function registerRefundNotification($amount): static
     {
         $notificationAmount = $amount;
         $this->_generateTransactionId(
@@ -725,7 +723,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return $this
      */
-    public function cancelCreditmemo($creditmemo)
+    public function cancelCreditmemo($creditmemo): static
     {
         $this->_updateTotals([
             'amount_refunded' => -1 * $creditmemo->getGrandTotal(),
@@ -745,7 +743,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Adds void transaction if needed
      * @return $this
      */
-    public function cancel()
+    public function cancel(): static
     {
         $isOnline = true;
         if (!$this->canVoid($this)) {
@@ -768,20 +766,16 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Check order payment review availability
-     *
-     * @return bool
      */
-    public function canReviewPayment()
+    public function canReviewPayment(): bool
     {
         return (bool) $this->getMethodInstance()->canReviewPayment($this);
     }
 
     /**
      * Check whether fetching info of transaction could be done
-     *
-     * @return bool
      */
-    public function canFetchTransactionInfo()
+    public function canFetchTransactionInfo(): bool
     {
         return (bool) $this->getMethodInstance()->canFetchTransactionInfo();
     }
@@ -791,7 +785,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @return $this
      */
-    public function accept()
+    public function accept(): static
     {
         $this->registerPaymentReviewAction(self::REVIEW_ACTION_ACCEPT, true);
         return $this;
@@ -802,7 +796,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @return $this
      */
-    public function deny()
+    public function deny(): static
     {
         $this->registerPaymentReviewAction(self::REVIEW_ACTION_DENY, true);
         return $this;
@@ -817,7 +811,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param bool $isOnline
      * @return $this
      */
-    public function registerPaymentReviewAction($action, $isOnline)
+    public function registerPaymentReviewAction($action, $isOnline): static
     {
         $order = $this->getOrder();
 
@@ -918,7 +912,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param float $amount
      * @return $this
      */
-    protected function _order($amount)
+    protected function _order($amount): static
     {
         // update totals
         $amount = $this->_formatAmount($amount, true);
@@ -962,7 +956,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param float $amount
      * @return $this
      */
-    protected function _authorize($isOnline, $amount)
+    protected function _authorize($isOnline, $amount): static
     {
         // check for authorization amount to be equal to grand total
         $this->setShouldCloseParentTransaction(false);
@@ -1024,7 +1018,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param float $amount
      * @return $this
      */
-    public function authorize($isOnline, $amount)
+    public function authorize($isOnline, $amount): static
     {
         return $this->_authorize($isOnline, $amount);
     }
@@ -1040,7 +1034,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string $gatewayCallback
      * @return $this
      */
-    protected function _void($isOnline, $amount = null, $gatewayCallback = 'void')
+    protected function _void($isOnline, $amount = null, $gatewayCallback = 'void'): static
     {
         $order = $this->getOrder();
         $authTransaction = $this->getAuthorizationTransaction();
@@ -1198,7 +1192,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @return $this
      */
-    public function importTransactionInfo(Mage_Sales_Model_Order_Payment_Transaction $transactionTo)
+    public function importTransactionInfo(Mage_Sales_Model_Order_Payment_Transaction $transactionTo): static
     {
         $data = $this->getMethodInstance()
             ->setStore($this->getOrder()->getStoreId())
@@ -1239,9 +1233,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Check transaction existence by specified transaction id
      *
      * @param string $txnId
-     * @return bool
      */
-    protected function _isTransactionExists($txnId = null)
+    protected function _isTransactionExists($txnId = null): bool
     {
         $txnId ??= $this->getTransactionId();
         return $txnId && $this->_lookupTransaction($txnId);
@@ -1408,9 +1401,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Decide whether authorization transaction may close (if the amount to capture will cover entire order)
      * @param float $amountToCapture
-     * @return bool
      */
-    protected function _isCaptureFinal($amountToCapture)
+    protected function _isCaptureFinal($amountToCapture): bool
     {
         $amountToCapture = $this->_formatAmount($amountToCapture, true);
         $orderGrandTotal = $this->_formatAmount($this->getOrder()->getBaseGrandTotal(), true);
@@ -1425,10 +1417,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Check whether payment currency corresponds to order currency
-     *
-     * @return bool
      */
-    protected function _isSameCurrency()
+    protected function _isSameCurrency(): bool
     {
         return !$this->getCurrencyCode() || $this->getCurrencyCode() == $this->getOrder()->getBaseCurrencyCode();
     }
@@ -1439,7 +1429,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -1504,7 +1494,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * @return $this
      */
-    public function resetTransactionAdditionalInfo()
+    public function resetTransactionAdditionalInfo(): static
     {
         $this->_transactionAdditionalInfo = [];
         return $this;

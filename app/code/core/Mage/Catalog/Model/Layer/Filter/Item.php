@@ -147,7 +147,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * @return string
      */
-    public function getValueString()
+    public function getValueString(): ?string
     {
         $value = $this->getValue();
         if (is_array($value)) {

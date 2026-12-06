@@ -20,7 +20,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Sqlite extends Mage_Eav_Model_Res
      * @param Maho\Db\Select $select
      * @return Maho\Db\Expr $select
      */
-    public function chooseFulltext($table, $alias, $select)
+    public function chooseFulltext($table, $alias, $select): \Maho\Db\Expr
     {
         // SQLite has no MATCH AGAINST. Wrap the bound :query with % wildcards
         // so LIKE matches the term anywhere inside data_index, without the

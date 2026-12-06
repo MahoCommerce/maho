@@ -50,7 +50,7 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
      *
      * @return $this
      */
-    public function setCustomerFilter(Mage_Customer_Model_Customer $customer)
+    public function setCustomerFilter(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         return $this;
@@ -82,7 +82,7 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
      * @return $this
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         $this->getSelect()
             ->from(
@@ -128,7 +128,7 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -174,10 +174,8 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
 
     /**
      * Retrieve totals data converted into \Maho\DataObject
-     *
-     * @return \Maho\DataObject
      */
-    public function getTotals()
+    public function getTotals(): \Maho\DataObject
     {
         return new \Maho\DataObject($this->_totals);
     }

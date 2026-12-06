@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($head = $this->getLayout()->getBlock('head')) {
             $head->setCanLoadCalendarJs(true);
@@ -91,9 +91,8 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
     /**
      * @param string $key
      * @param string|bool|int $value
-     * @return string
      */
-    public function getSelected($key, $value)
+    public function getSelected($key, $value): string
     {
         return $this->getData($key) == $value ? 'selected="selected"' : '';
     }
@@ -228,10 +227,8 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
 
     /**
      * Retrieve system store model
-     *
-     * @return Mage_Adminhtml_Model_System_Store
      */
-    protected function _getStoreModel()
+    protected function _getStoreModel(): \Mage_Adminhtml_Model_System_Store
     {
         $this->_storeModel ??= Mage::getSingleton('adminhtml/system_store');
         return $this->_storeModel;

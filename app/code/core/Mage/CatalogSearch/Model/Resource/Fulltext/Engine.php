@@ -58,7 +58,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
      * @param string $entity 'product'|'cms'
      * @return $this
      */
-    public function saveEntityIndex($entityId, $storeId, $index, $entity = 'product')
+    public function saveEntityIndex($entityId, $storeId, $index, $entity = 'product'): static
     {
         $this->_getWriteAdapter()->insert($this->getIndexTable(), [
             'product_id'    => $entityId,
@@ -105,10 +105,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
 
     /**
      * Define if current search engine supports advanced index
-     *
-     * @return bool
      */
-    public function allowAdvancedIndex()
+    public function allowAdvancedIndex(): bool
     {
         return false;
     }
@@ -121,7 +119,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
      * @param string $entity 'product'|'cms'
      * @return $this
      */
-    public function cleanIndex($storeId = null, $entityId = null, $entity = 'product')
+    public function cleanIndex($storeId = null, $entityId = null, $entity = 'product'): static
     {
         $where = [];
 
@@ -177,20 +175,16 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Engine extends Mage_Core_Model_
 
     /**
      * Define if Layered Navigation is allowed
-     *
-     * @return bool
      */
-    public function isLeyeredNavigationAllowed()
+    public function isLeyeredNavigationAllowed(): bool
     {
         return true;
     }
 
     /**
      * Define if engine is available
-     *
-     * @return bool
      */
-    public function test()
+    public function test(): bool
     {
         return true;
     }

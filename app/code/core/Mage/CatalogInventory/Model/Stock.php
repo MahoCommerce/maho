@@ -38,11 +38,9 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve stock identifier
-     *
-     * @return int
      */
     #[\Override]
-    public function getId()
+    public function getId(): int
     {
         return self::DEFAULT_STOCK_ID;
     }
@@ -51,9 +49,8 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
      * Add stock item objects to products
      *
      * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
-     * @return  Mage_CatalogInventory_Model_Stock
      */
-    public function addItemsToProducts($productCollection)
+    public function addItemsToProducts($productCollection): static
     {
         $items = $this->getItemCollection()
             ->addProductsFilter($productCollection)
@@ -208,7 +205,7 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this $this
      */
-    public function addInStockFilterToCollection($collection)
+    public function addInStockFilterToCollection($collection): static
     {
         $this->getResource()->setInStockFilterToCollection($collection);
         return $this;

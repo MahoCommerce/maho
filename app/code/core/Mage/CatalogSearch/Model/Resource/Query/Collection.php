@@ -32,7 +32,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      * @param mixed $store
      * @return $this
      */
-    public function setStoreId($store)
+    public function setStoreId($store): static
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $store = $store->getId();
@@ -57,7 +57,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      * @param string $query
      * @return $this
      */
-    public function setQueryFilter($query)
+    public function setQueryFilter($query): static
     {
         $helper = Mage::getResourceHelper('core');
 
@@ -118,7 +118,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      *
      * @return $this
      */
-    public function setRecentQueryFilter()
+    public function setRecentQueryFilter(): static
     {
         $this->setOrder('updated_at', 'desc');
         return $this;

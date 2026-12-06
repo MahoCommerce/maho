@@ -99,12 +99,11 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Render block HTML
      *
-     * @return string
      * @throws Mage_Core_Exception
      * @throws Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         /** @var Mage_Rss_Model_Rss $rssObj */
         $rssObj = Mage::getModel('rss/rss');

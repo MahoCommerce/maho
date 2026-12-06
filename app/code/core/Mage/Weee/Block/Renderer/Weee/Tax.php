@@ -73,7 +73,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @return $this
      */
-    public function setElement(\Maho\Data\Form\Element\AbstractElement $element)
+    public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
         return $this;
@@ -125,20 +125,16 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Retrieves number of websites
-     *
-     * @return int
      */
-    public function getWebsiteCount()
+    public function getWebsiteCount(): int
     {
         return count($this->getWebsites());
     }
 
     /**
      * Is multi websites?
-     *
-     * @return bool
      */
-    public function isMultiWebsites()
+    public function isMultiWebsites(): bool
     {
         return !Mage::app()->isSingleStoreMode();
     }

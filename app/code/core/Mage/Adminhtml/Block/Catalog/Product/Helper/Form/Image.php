@@ -27,7 +27,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Image extends \Maho\Data\
     }
 
     #[\Override]
-    protected function _getDeleteCheckbox()
+    protected function _getDeleteCheckbox(): string
     {
         $html = '';
         if ($attribute = $this->getEntityAttribute()) {

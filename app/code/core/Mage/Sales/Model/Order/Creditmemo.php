@@ -116,7 +116,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         $this->setOrderId($order->getId())
@@ -126,10 +126,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the order the creditmemo for created for
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): \Mage_Sales_Model_Order
     {
         if (!$this->_order instanceof Mage_Sales_Model_Order) {
             $this->_order = Mage::getModel('sales/order')->load($this->getOrderId());
@@ -176,7 +174,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * @return Mage_Sales_Model_Order_Creditmemo_Item[]
      */
-    public function getAllItems()
+    public function getAllItems(): array
     {
         $items = [];
         foreach ($this->getItemsCollection() as $item) {
@@ -217,7 +215,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function addItem(Mage_Sales_Model_Order_Creditmemo_Item $item)
+    public function addItem(Mage_Sales_Model_Order_Creditmemo_Item $item): static
     {
         $item->setCreditmemo($this)
             ->setParentId($this->getId())
@@ -233,7 +231,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function collectTotals()
+    public function collectTotals(): static
     {
         foreach ($this->getConfig()->getTotalModels() as $model) {
             $model->collect($this);
@@ -258,10 +256,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         return $price;
     }
 
-    /**
-     * @return bool
-     */
-    public function canRefund()
+    public function canRefund(): bool
     {
         if ($this->getState() != self::STATE_CANCELED
             && $this->getState() != self::STATE_REFUNDED
@@ -274,10 +269,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Check creditmemo cancel action availability
-     *
-     * @return bool
      */
-    public function canCancel()
+    public function canCancel(): bool
     {
         return $this->getState() == self::STATE_OPEN;
     }
@@ -287,7 +280,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      *
      * @return false
      */
-    public function canVoid()
+    public function canVoid(): bool
     {
         return false;
     }
@@ -297,7 +290,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function refund()
+    public function refund(): static
     {
         $store = Mage::app()->getStore();
         // An inflated adjustment must not refund more than the customer paid, or mint store credit
@@ -358,7 +351,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function cancel()
+    public function cancel(): static
     {
         $this->setState(self::STATE_CANCELED);
         foreach ($this->getAllItems() as $item) {
@@ -406,7 +399,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function register()
+    public function register(): static
     {
         if ($this->getId()) {
             Mage::throwException(
@@ -501,7 +494,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @param float $amount
      * @return $this
      */
-    public function setShippingAmount($amount)
+    public function setShippingAmount($amount): static
     {
         $this->setData('shipping_amount', $amount);
         return $this;
@@ -511,7 +504,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @param float $amount
      * @return $this
      */
-    public function setAdjustmentPositive($amount)
+    public function setAdjustmentPositive($amount): static
     {
         $amount = trim((string) $amount);
         if (str_ends_with($amount, '%')) {
@@ -530,7 +523,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @param float $amount
      * @return $this
      */
-    public function setAdjustmentNegative($amount)
+    public function setAdjustmentNegative($amount): static
     {
         $amount = trim((string) $amount);
         if (str_ends_with($amount, '%')) {
@@ -581,7 +574,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      *
      * @return $this
      */
-    public function addComment($comment, $notify = false, $visibleOnFront = false)
+    public function addComment($comment, $notify = false, $visibleOnFront = false): static
     {
         if (!($comment instanceof Mage_Sales_Model_Order_Creditmemo_Comment)) {
             $comment = Mage::getModel('sales/order_creditmemo_comment')
@@ -631,7 +624,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendEmail($notifyCustomer = true, $comment = '')
+    public function sendEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -726,7 +719,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @param string $comment
      * @return $this
      */
-    public function sendUpdateEmail($notifyCustomer = true, $comment = '')
+    public function sendUpdateEmail($notifyCustomer = true, $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -812,7 +805,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->_items != null) {
             foreach ($this->_items as $item) {
@@ -838,11 +831,11 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
-        if (!$this->getOrderId() && $this->getOrder()) {
+        if (!$this->getOrderId()) {
             $this->setOrderId($this->getOrder()->getId());
             $this->setBillingAddressId($this->getOrder()->getBillingAddress()->getId());
         }
@@ -862,17 +855,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Checking if the credit memo is last
-     *
-     * @return bool
      */
-    public function isLast()
+    public function isLast(): bool
     {
-        foreach ($this->getAllItems() as $item) {
-            if (!$item->isLast()) {
-                return false;
-            }
-        }
-        return true;
+        return array_all($this->getAllItems(), fn(\Mage_Sales_Model_Order_Creditmemo_Item $item): bool => $item->isLast());
     }
 
     public function getAdjustment(): ?float

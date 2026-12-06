@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Report_Sales_Coupons_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    public function getResourceCollectionName()
+    public function getResourceCollectionName(): string
     {
         if (($this->getFilterData()->getData('report_type') == 'updated_at_order')) {
             return 'salesrule/report_updatedat_collection';

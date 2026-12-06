@@ -16,10 +16,8 @@ class Mage_Core_Model_Date
 {
     /**
      * Current config offset in seconds
-     *
-     * @var int
      */
-    private $_offset = 0;
+    private int $_offset;
 
     /**
      * Init offset
@@ -45,7 +43,7 @@ class Mage_Core_Model_Date
      * @param  string $timezone
      * @return int offset between timezone and gmt
      */
-    public function calculateOffset($timezone = null)
+    public function calculateOffset($timezone = null): int
     {
         $result = true;
         $offset = 0;
@@ -79,7 +77,7 @@ class Mage_Core_Model_Date
                  Mage::app()->getLocale()->nowUtc() / todayUtc(). When converting a store-TZ input
                  to a UTC string, use Mage::app()->getLocale()->storeToUtc($store, $input)->format($format).
     TXT)]
-    public function gmtDate($format = null, $input = null)
+    public function gmtDate($format = null, $input = null): false|string
     {
         $format ??= Mage_Core_Model_Locale::DATETIME_FORMAT;
 
@@ -98,13 +96,12 @@ class Mage_Core_Model_Date
      *
      * @param  string $format
      * @param  int|string $input date in GMT timezone
-     * @return string
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 Use Mage::app()->getLocale()->utcToStore($store, $input)->format($format).
                  For "now" in store TZ, omit the second argument: utcToStore()->format($format).
     TXT)]
-    public function date($format = null, $input = null)
+    public function date($format = null, $input = null): string
     {
         $format ??= Mage_Core_Model_Locale::DATETIME_FORMAT;
 
@@ -122,7 +119,7 @@ class Mage_Core_Model_Date
                  For converting a store-TZ input to a UTC epoch, use
                  Mage::app()->getLocale()->storeToUtc($store, $input)->getTimestamp().
     TXT)]
-    public function gmtTimestamp($input = null)
+    public function gmtTimestamp($input = null): string|false|int
     {
         if (is_null($input)) {
             return gmdate('U');
@@ -155,7 +152,6 @@ class Mage_Core_Model_Date
      * Input date must be in GMT timezone
      *
      * @param  int|string $input date in GMT timezone
-     * @return int
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 The "store-shifted timestamp" this method returns is not a real epoch
@@ -163,7 +159,7 @@ class Mage_Core_Model_Date
                  Prefer Mage::app()->getLocale()->utcToStore($store, $input) and call ->format(...) /
                  ->getTimestamp() on the result. For "now" use time().
     TXT)]
-    public function timestamp($input = null)
+    public function timestamp($input = null): int
     {
         if (is_null($input)) {
             $result = $this->gmtTimestamp();
@@ -195,7 +191,7 @@ class Mage_Core_Model_Date
     since 26.5 Use a DateTimeZone directly:
                  (new DateTimeZone($store->getConfig('general/locale/timezone')))->getOffset(new DateTimeImmutable())
     TXT)]
-    public function getGmtOffset($type = 'seconds')
+    public function getGmtOffset($type = 'seconds'): int|float
     {
         $result = $this->_offset;
         switch ($type) {

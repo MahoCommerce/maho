@@ -16,7 +16,7 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
      * @param string $text
      * @return $this
      */
-    public function setText($text)
+    public function setText($text): static
     {
         $this->setData('text', $text);
         return $this;

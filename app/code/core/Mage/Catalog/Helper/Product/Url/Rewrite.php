@@ -42,10 +42,9 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
      * @param list<int> $productIds
      * @param int $categoryId
      * @param int $storeId
-     * @return Maho\Db\Select
      */
     #[\Override]
-    public function getTableSelect(array $productIds, $categoryId, $storeId)
+    public function getTableSelect(array $productIds, $categoryId, $storeId): \Maho\Db\Select
     {
         return $this->_connection->select()
             ->from($this->_resource->getTableName('core/url_rewrite'), ['product_id', 'request_path'])
@@ -60,10 +59,9 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
      * Prepare url rewrite left join statement for given select instance and store_id parameter.
      *
      * @param int $storeId
-     * @return Mage_Catalog_Helper_Product_Url_Rewrite_Interface
      */
     #[\Override]
-    public function joinTableToSelect(\Maho\Db\Select $select, $storeId)
+    public function joinTableToSelect(\Maho\Db\Select $select, $storeId): static
     {
         $select->joinLeft(
             ['url_rewrite' => $this->_resource->getTableName('core/url_rewrite')],

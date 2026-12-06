@@ -50,10 +50,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      */
     protected array $_storeCollection = [];
 
-    /**
-     * @var bool
-     */
-    private $_isAdminScopeAllowed = true;
+    private bool $_isAdminScopeAllowed = true;
 
     /**
      * Init model
@@ -70,7 +67,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _loadWebsiteCollection()
+    protected function _loadWebsiteCollection(): static
     {
         $this->_websiteCollection = Mage::app()->getWebsites();
         return $this;
@@ -81,7 +78,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _loadGroupCollection()
+    protected function _loadGroupCollection(): static
     {
         $this->_groupCollection = [];
         foreach (Mage::app()->getWebsites() as $website) {
@@ -97,7 +94,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _loadStoreCollection()
+    protected function _loadStoreCollection(): static
     {
         $this->_storeCollection = Mage::app()->getStores();
         return $this;
@@ -361,9 +358,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve store name with website and website store
      *
      * @param  int $storeId
-     * @return string
      **/
-    public function getStoreNameWithWebsite($storeId)
+    public function getStoreNameWithWebsite($storeId): string
     {
         $name = '';
         if (is_array($storeId)) {
@@ -420,7 +416,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * @param string $type
      * @return $this
      */
-    public function reload($type = null)
+    public function reload($type = null): static
     {
         if (is_null($type)) {
             $this->_loadWebsiteCollection();
@@ -448,9 +444,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * Retrieve store path with website and website store
      *
      * @param  int $storeId
-     * @return string
      **/
-    public function getStoreNamePath($storeId)
+    public function getStoreNamePath($storeId): string
     {
         $name = '';
         if (is_array($storeId)) {
@@ -475,7 +470,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * @param bool $value
      * @return $this
      */
-    public function setIsAdminScopeAllowed($value)
+    public function setIsAdminScopeAllowed($value): static
     {
         $this->_isAdminScopeAllowed = (bool) $value;
         return $this;

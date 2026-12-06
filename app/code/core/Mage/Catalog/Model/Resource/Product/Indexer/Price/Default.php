@@ -43,7 +43,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * @return $this
      */
     #[\Override]
-    public function setTypeId($typeCode)
+    public function setTypeId($typeCode): static
     {
         $this->_typeId = $typeCode;
         return $this;
@@ -70,7 +70,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * @return $this
      */
     #[\Override]
-    public function setIsComposite($flag)
+    public function setIsComposite($flag): static
     {
         $this->_isComposite = (bool) $flag;
         return $this;
@@ -142,7 +142,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      *
      * @return $this
      */
-    protected function _prepareDefaultFinalPriceTable()
+    protected function _prepareDefaultFinalPriceTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getDefaultFinalPriceTable());
         return $this;
@@ -164,7 +164,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * @param array<int>|null $entityIds the product IDs to index, or null for all products
      * @return $this
      */
-    protected function _prepareFinalPriceData($entityIds = null)
+    protected function _prepareFinalPriceData($entityIds = null): static
     {
         $this->_prepareDefaultFinalPriceTable();
 
@@ -340,7 +340,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      *
      * @return $this
      */
-    protected function _prepareCustomOptionAggregateTable()
+    protected function _prepareCustomOptionAggregateTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getCustomOptionAggregateTable());
         return $this;
@@ -351,7 +351,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      *
      * @return $this
      */
-    protected function _prepareCustomOptionPriceTable()
+    protected function _prepareCustomOptionPriceTable(): static
     {
         $this->_getWriteAdapter()->delete($this->_getCustomOptionPriceTable());
         return $this;
@@ -362,7 +362,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      *
      * @return $this
      */
-    protected function _applyCustomOption()
+    protected function _applyCustomOption(): static
     {
         $write      = $this->_getWriteAdapter();
         $coaTable   = $this->_getCustomOptionAggregateTable();
@@ -583,7 +583,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      *
      * @return $this
      */
-    protected function _movePriceDataToIndexTable()
+    protected function _movePriceDataToIndexTable(): static
     {
         $columns = [
             'entity_id'         => 'entity_id',

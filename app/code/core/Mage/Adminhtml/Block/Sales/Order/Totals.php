@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Sales_Order_Totals extends Mage_Adminhtml_Block_Sales
      * @return $this
      */
     #[\Override]
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         parent::_initTotals();
         $this->_totals['paid'] = new \Maho\DataObject([

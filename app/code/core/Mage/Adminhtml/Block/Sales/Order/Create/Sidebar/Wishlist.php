@@ -106,11 +106,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
 
     /**
      * Retrieve possibility to display quantity column in grid of wishlist block
-     *
-     * @return bool
      */
     #[\Override]
-    public function canDisplayItemQty()
+    public function canDisplayItemQty(): bool
     {
         return true;
     }

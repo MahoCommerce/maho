@@ -68,9 +68,8 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
      * Load primary coupon (is_primary = 1) for specified rule
      *
      * @param Mage_SalesRule_Model_Rule|int $rule
-     * @return bool
      */
-    public function loadPrimaryByRule(Mage_SalesRule_Model_Coupon $object, $rule)
+    public function loadPrimaryByRule(Mage_SalesRule_Model_Coupon $object, $rule): bool
     {
         $read = $this->_getReadAdapter();
 
@@ -144,9 +143,8 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
      * Check if code exists
      *
      * @param string $code
-     * @return bool
      */
-    public function exists($code)
+    public function exists($code): bool
     {
         $read = $this->_getReadAdapter();
         $select = $read->select();
@@ -164,7 +162,7 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
      *
      * @return $this
      */
-    public function updateSpecificCoupons(Mage_SalesRule_Model_Rule $rule)
+    public function updateSpecificCoupons(Mage_SalesRule_Model_Rule $rule): static
     {
         if (!$rule->getId() || !$rule->hasDataChanges()) {
             return $this;

@@ -26,10 +26,7 @@ class Tree
         $this->_nodes = new NodeCollection($this);
     }
 
-    /**
-     * @return Tree
-     */
-    public function getTree()
+    public function getTree(): static
     {
         return $this;
     }
@@ -99,9 +96,8 @@ class Tree
 
     /**
      * @param Node $node
-     * @return Tree
      */
-    public function removeNode($node)
+    public function removeNode($node): static
     {
         $this->_nodes->delete($node);
         if ($node->getParent()) {

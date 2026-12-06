@@ -12,10 +12,8 @@ class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implem
 {
     /**
      * Check whether module is available
-     *
-     * @return bool
      */
-    public function isEnable()
+    public function isEnable(): bool
     {
         return !(Mage::getSingleton('customer/session')->isLoggedIn());
     }

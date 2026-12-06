@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Page extends Mage_Adminhtml_Block_Template
      * @param string $className
      * @return $this
      */
-    public function addBodyClass($className)
+    public function addBodyClass($className): static
     {
         $className = preg_replace('#[^a-z0-9]+#', '-', strtolower($className));
         $this->setBodyClass($this->getBodyClass() . ' ' . $className);

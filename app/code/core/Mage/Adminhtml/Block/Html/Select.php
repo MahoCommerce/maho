@@ -12,11 +12,8 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Html_Select extends Mage_Core_Block_Html_Select
 {
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _getUrlModelClass()
+    protected function _getUrlModelClass(): string
     {
         return 'adminhtml/url';
     }

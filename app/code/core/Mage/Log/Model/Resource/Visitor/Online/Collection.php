@@ -34,7 +34,7 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
      *
      * @return $this
      */
-    public function addCustomerData()
+    public function addCustomerData(): static
     {
         $customer   = Mage::getModel('customer/customer');
         // alias => attribute_code

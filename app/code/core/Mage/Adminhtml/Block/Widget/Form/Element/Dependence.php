@@ -210,7 +210,7 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      * @param string $fieldAlias alias to refer to this field by
      * @return $this
      */
-    public function addFieldMap($fieldId, $fieldAlias)
+    public function addFieldMap($fieldId, $fieldAlias): static
     {
         $this->_fields[$fieldAlias] = $fieldId;
         return $this;
@@ -259,11 +259,9 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
 
     /**
      * Return script block to initialize the dependencies javascript controller
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         // The required option alone also needs the controller, which marks a field as required
         if (!$this->_depends && empty($this->_configOptions['required'])) {

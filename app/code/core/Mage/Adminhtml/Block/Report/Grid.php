@@ -98,7 +98,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'store_switcher',
@@ -135,7 +135,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $filter = $this->getParam($this->getVarNameFilter());
 
@@ -394,7 +394,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @return $this
      */
     #[\Override]
-    public function addExportType($url, $label)
+    public function addExportType($url, $label): static
     {
         $this->_exportTypes[] = new \Maho\DataObject(
             [
@@ -621,11 +621,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->__('No records found for this period.');
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function getCountTotals()
+    public function getCountTotals(): bool
     {
         $totals = $this->getGrandTotals()->getData();
         if (parent::getCountTotals() && count($totals)) {
@@ -636,10 +633,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * onlick event for refresh button to show alert if fields are empty
-     *
-     * @return string
      */
-    public function getRefreshButtonCallback()
+    public function getRefreshButtonCallback(): string
     {
         return "{$this->getJsObjectName()}.doFilter();";
     }

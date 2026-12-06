@@ -177,10 +177,8 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get additional request param data
-     *
-     * @return string
      */
-    protected function _getAdditionalRequestData()
+    protected function _getAdditionalRequestData(): string
     {
         $result = '';
         $appliedInterval = $this->getInterval();
@@ -281,7 +279,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      *
      * @return $this
      */
-    protected function _applyPriceRange()
+    protected function _applyPriceRange(): static
     {
         $this->_getResource()->applyPriceRange($this);
         return $this;
@@ -430,20 +428,16 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get maximum number of intervals
-     *
-     * @return int
      */
-    public function getMaxIntervalsNumber()
+    public function getMaxIntervalsNumber(): int
     {
         return (int) Mage::app()->getStore()->getConfig(self::XML_PATH_RANGE_MAX_INTERVALS);
     }
 
     /**
      * Get interval division limit
-     *
-     * @return int
      */
-    public function getIntervalDivisionLimit()
+    public function getIntervalDivisionLimit(): int
     {
         return (int) Mage::app()->getStore()->getConfig(self::XML_PATH_INTERVAL_DIVISION_LIMIT);
     }

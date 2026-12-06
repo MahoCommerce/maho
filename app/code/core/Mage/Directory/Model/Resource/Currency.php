@@ -202,7 +202,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      *
      * @return array<int, string>
      */
-    public function getConfigCurrencies($model, $path)
+    public function getConfigCurrencies($model, $path): array
     {
         $result  = [];
         $config = Mage::app()->getConfig();
@@ -245,7 +245,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      *
      * @return ($currency is array ? array<string, array<string, float>> : array<string, float>)
      */
-    public function getCurrencyRates($currency, array|string $toCurrencies)
+    public function getCurrencyRates($currency, array|string $toCurrencies): array
     {
         $rates = [];
         if (is_array($currency)) {

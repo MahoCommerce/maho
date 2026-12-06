@@ -24,10 +24,8 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
 
     /**
      * Retrieve collection class
-     *
-     * @return string
      */
-    protected function _getCollectionClass()
+    protected function _getCollectionClass(): string
     {
         return 'sales/order_shipment_grid_collection';
     }
@@ -136,7 +134,7 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('entity_id');
         $this->getMassactionBlock()->setFormFieldName('shipment_ids');

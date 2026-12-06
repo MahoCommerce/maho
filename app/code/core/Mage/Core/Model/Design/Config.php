@@ -129,7 +129,7 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
      * @return $this
      */
     #[\Override]
-    public function saveCache($tags = null)
+    public function saveCache($tags = null): static
     {
         if ($this->_canUseCache()) {
             $tags = is_array($tags) ? $tags : [];
@@ -141,10 +141,7 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    protected function _canUseCache()
+    protected function _canUseCache(): bool
     {
         return (bool) Mage::app()->useCache('config');
     }

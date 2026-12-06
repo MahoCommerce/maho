@@ -75,9 +75,8 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
      * Extract custom layout settings from category or product object
      *
      * @param Mage_Catalog_Model_Category|Mage_Catalog_Model_Product $object
-     * @return \Maho\DataObject
      */
-    protected function _extractSettings($object)
+    protected function _extractSettings($object): \Maho\DataObject
     {
         $settings = new \Maho\DataObject();
         if (!$object) {

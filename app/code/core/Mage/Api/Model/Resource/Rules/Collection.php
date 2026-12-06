@@ -30,7 +30,7 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
      * @param string $id
      * @return $this
      */
-    public function getByRoles($id)
+    public function getByRoles($id): static
     {
         $this->getSelect()->where('role_id = ?', (int) $id);
         return $this;
@@ -41,7 +41,7 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
      *
      * @return $this
      */
-    public function addSortByLength()
+    public function addSortByLength(): static
     {
         $this->getSelect()->columns(['length' => $this->getConnection()->getLengthSql('resource_id')])
             ->order('length DESC');

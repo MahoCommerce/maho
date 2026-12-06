@@ -60,7 +60,7 @@ class Mage_Checkout_Model_Resource_Cart extends Mage_Core_Model_Resource_Db_Abst
      * @param int $quoteId
      * @return $this
      */
-    public function addExcludeProductFilter($collection, $quoteId)
+    public function addExcludeProductFilter($collection, $quoteId): static
     {
         // Skip filter if no quote ID - nothing to exclude
         if (empty($quoteId)) {

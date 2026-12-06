@@ -51,7 +51,7 @@ class Mage_Directory_Model_Currency_Filter
      * @param   double $value
      * @return  string
      */
-    public function filter($value)
+    public function filter($value): string|false
     {
         $value = Mage::app()->getLocale()->getNumber($value);
         $value = Mage::app()->getStore()->roundPrice($this->_rate * $value);

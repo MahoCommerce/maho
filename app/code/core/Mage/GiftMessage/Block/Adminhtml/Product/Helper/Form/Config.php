@@ -14,11 +14,9 @@ class Mage_GiftMessage_Block_Adminhtml_Product_Helper_Form_Config extends Mage_A
 {
     /**
      * Get config value data
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _getValueFromConfig()
+    protected function _getValueFromConfig(): bool
     {
         return Mage::getStoreConfigFlag(Mage_GiftMessage_Helper_Message::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS);
     }

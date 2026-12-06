@@ -40,7 +40,7 @@ class Mage_Catalog_Block_Product_Price_Template extends Mage_Core_Block_Abstract
      * @param string $template
      * @return $this
      */
-    public function addPriceBlockType($type, $block = '', $template = '')
+    public function addPriceBlockType($type, $block = '', $template = ''): static
     {
         if ($type) {
             $this->_priceBlockTypes[$type] = [

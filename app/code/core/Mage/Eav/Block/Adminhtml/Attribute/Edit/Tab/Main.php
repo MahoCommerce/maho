@@ -16,7 +16,7 @@ declare(strict_types=1);
 class Mage_Eav_Block_Adminhtml_Attribute_Edit_Tab_Main extends Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         parent::_prepareForm();
         $attribute = $this->getAttributeObject();

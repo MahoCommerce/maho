@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tabs_Configurable extends Mage_Adminhtml_Block_Catalog_Product_Edit_Tabs
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->addTab('super_settings', [
             'label'     => Mage::helper('catalog')->__('Configurable Product Settings'),

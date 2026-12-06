@@ -43,7 +43,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      *
      * @return  $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         return $this;
@@ -74,10 +74,8 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Customer Notification Applicable check method
-     *
-     * @return bool
      */
-    public function isCustomerNotificationNotApplicable()
+    public function isCustomerNotificationNotApplicable(): bool
     {
         return $this->getIsCustomerNotified() == self::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
     }
@@ -126,7 +124,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

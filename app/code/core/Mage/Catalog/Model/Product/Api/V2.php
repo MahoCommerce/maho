@@ -20,10 +20,9 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @param string|int $store
      * @param stdClass   $attributes
      * @param string     $identifierType
-     * @return array
      */
     #[\Override]
-    public function info($productId, $store = null, $attributes = null, $identifierType = null)
+    public function info($productId, $store = null, $attributes = null, $identifierType = null): array
     {
         // make sku flag case-insensitive
         if (!empty($identifierType)) {
@@ -144,12 +143,11 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @param array|stdClass $productData
      * @param string|int $store
      * @param string|null $identifierType
-     * @return bool
      * @throws Mage_Api_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function update($productId, $productData, $store = null, $identifierType = null)
+    public function update($productId, $productData, $store = null, $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -186,7 +184,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @param string     $identifierType
      * @return true|void
      */
-    public function multiUpdate($productIds, $productData, $store = null, $identifierType = null)
+    public function multiUpdate($productIds, $productData, $store = null, $identifierType = null): bool
     {
         if (count($productIds) != count($productData)) {
             $this->_fault('multi_update_not_match');
@@ -302,7 +300,6 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @param string|int $store
      * @param string $identifierType OPTIONAL If 'sku' - search product by SKU, if any except for NULL - search by ID,
      *                                        otherwise - try to determine identifier type automatically
-     * @return bool
      */
     #[\Override]
     public function setSpecialPrice(
@@ -312,7 +309,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
         $toDate = null,
         $store = null,
         $identifierType = null,
-    ) {
+    ): bool {
         $obj = new stdClass();
         $obj->special_price = $specialPrice;
         $obj->special_from_date = $fromDate;

@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         parent::_beforeToHtml();
 
@@ -32,7 +32,7 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
      *
      * @return $this
      */
-    public function initTotals()
+    public function initTotals(): static
     {
         /** @var Mage_Sales_Block_Order_Totals $parent */
         $parent = $this->getParentBlock();

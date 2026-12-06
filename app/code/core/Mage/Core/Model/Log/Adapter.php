@@ -47,7 +47,7 @@ class Mage_Core_Model_Log_Adapter
      * @param mixed $data
      * @return $this
      */
-    public function log($data = null)
+    public function log($data = null): static
     {
         if ($data === null) {
             $data = $this->_data;

@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Report_Sales_Invoiced_Grid extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    public function getResourceCollectionName()
+    public function getResourceCollectionName(): string
     {
         return ($this->getFilterData()->getData('report_type') == 'created_at_invoice')
             ? 'sales/report_invoiced_collection_invoiced'

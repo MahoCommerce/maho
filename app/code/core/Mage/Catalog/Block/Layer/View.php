@@ -190,10 +190,8 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Check availability display layer options
-     *
-     * @return bool
      */
-    public function canShowOptions()
+    public function canShowOptions(): bool
     {
         // One more value would exceed the limit, and the request would get a 404.
         if ($this->getLayer()->isFilterLimitReached()) {

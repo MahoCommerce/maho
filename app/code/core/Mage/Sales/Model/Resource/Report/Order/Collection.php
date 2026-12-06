@@ -94,7 +94,7 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
      * @return $this
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         // The parent constructor calls this method before the caller sets the period and the filters
         if (!$this->isConstructed) {

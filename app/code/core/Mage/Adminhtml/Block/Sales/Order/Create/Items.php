@@ -77,10 +77,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
 
     /**
      * Render buttons and return HTML code
-     *
-     * @return string
      */
-    public function getButtonsHtml()
+    public function getButtonsHtml(): string
     {
         $html = '';
         // Make buttons to be rendered in opposite order of addition. This makes "Add products" the last one.

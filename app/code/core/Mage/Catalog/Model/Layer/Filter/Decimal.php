@@ -107,10 +107,8 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
 
     /**
      * Retrieve price aggreagation data cache key
-     *
-     * @return string
      */
-    protected function _getCacheKey()
+    protected function _getCacheKey(): string
     {
         return $this->getLayer()->getStateKey()
             . '_ATTR_' . $this->getAttributeModel()->getAttributeCode();
@@ -121,9 +119,8 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
      *
      * @param   int $range
      * @param   float $value
-     * @return  string
      */
-    protected function _renderItemLabel($range, $value)
+    protected function _renderItemLabel($range, $value): string
     {
         $from   = Mage::app()->getStore()->formatPrice(($value - 1) * $range, false);
         $to     = Mage::app()->getStore()->formatPrice($value * $range, false);

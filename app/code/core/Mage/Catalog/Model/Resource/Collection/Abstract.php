@@ -32,7 +32,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param int|string|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         $this->setStoreId(Mage::app()->getStore($store)->getId());
         return $this;
@@ -44,7 +44,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param int|string|Mage_Core_Model_Store $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         if ($storeId instanceof Mage_Core_Model_Store) {
             $storeId = $storeId->getId();
@@ -68,10 +68,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Retrieve default store id
-     *
-     * @return int
      */
-    public function getDefaultStoreId()
+    public function getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }
@@ -186,7 +184,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @return $this
      */
     #[\Override]
-    protected function _setItemAttributeValue($valueInfo)
+    protected function _setItemAttributeValue($valueInfo): static
     {
         parent::_setItemAttributeValue($valueInfo);
 

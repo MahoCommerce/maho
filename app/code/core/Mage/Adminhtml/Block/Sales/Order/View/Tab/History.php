@@ -208,20 +208,16 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
 
     /**
      * Get Tab Class
-     *
-     * @return string
      */
-    public function getTabClass()
+    public function getTabClass(): string
     {
         return 'ajax only';
     }
 
     /**
      * Get Class
-     *
-     * @return string
      */
-    public function getClass()
+    public function getClass(): string
     {
         return $this->getTabClass();
     }
@@ -238,22 +234,18 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
 
     /**
      * Can Show Tab
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Is Hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

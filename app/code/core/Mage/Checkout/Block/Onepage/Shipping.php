@@ -54,11 +54,9 @@ class Mage_Checkout_Block_Onepage_Shipping extends Mage_Checkout_Block_Onepage_A
 
     /**
      * Retrieve is allow and show block
-     *
-     * @return bool
      */
     #[\Override]
-    public function isShow()
+    public function isShow(): bool
     {
         return !$this->getQuote()->isVirtual();
     }

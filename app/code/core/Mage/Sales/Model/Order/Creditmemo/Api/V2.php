@@ -17,10 +17,9 @@ class Mage_Sales_Model_Order_Creditmemo_Api_V2 extends Mage_Sales_Model_Order_Cr
      * Prepare data
      *
      * @param null|object $data
-     * @return array
      */
     #[\Override]
-    protected function _prepareCreateData($data)
+    protected function _prepareCreateData($data): array
     {
         // convert data object to array, if it's null turn it into empty array
         $data = (isset($data) && is_object($data)) ? get_object_vars($data) : [];

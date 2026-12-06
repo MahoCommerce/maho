@@ -18,9 +18,8 @@ class Mage_Customer_Model_Api2_Customer_Rest_Customer_V1 extends Mage_Customer_M
      *
      * @param int $customerId
      * @throws Mage_Api2_Exception
-     * @return bool
      */
-    protected function _isOwner($customerId)
+    protected function _isOwner($customerId): bool
     {
         if ($this->getApiUser()->getUserId() !== $customerId) {
             $this->_critical(self::RESOURCE_NOT_FOUND);

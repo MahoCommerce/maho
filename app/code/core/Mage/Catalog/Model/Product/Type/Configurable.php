@@ -103,7 +103,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return \Maho\DataObject Object with information data
      */
     #[\Override]
-    public function getRelationInfo()
+    public function getRelationInfo(): \Maho\DataObject
     {
         $info = new \Maho\DataObject();
         $info->setTable('catalog/product_super_link')
@@ -165,10 +165,8 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Checkin attribute availability for create superproduct
-     *
-     * @return  bool
      */
-    public function canUseAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    public function canUseAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         return $attribute->getIsGlobal() == Mage_Catalog_Model_Resource_Eav_Attribute::SCOPE_GLOBAL
             && $attribute->getIsVisible()
@@ -440,7 +438,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return $this
      */
     #[\Override]
-    public function beforeSave($product = null)
+    public function beforeSave($product = null): static
     {
         parent::beforeSave($product);
         $this->_validateNewAttributesAndChildren($this->getProduct($product));
@@ -476,7 +474,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return $this
      */
     #[\Override]
-    public function save($product = null)
+    public function save($product = null): static
     {
         parent::save($product);
 
@@ -716,7 +714,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function checkProductBuyState($product = null)
+    public function checkProductBuyState($product = null): static
     {
         parent::checkProductBuyState($product);
         $product = $this->getProduct($product);
@@ -798,10 +796,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Return true if product has options
      *
      * @param  Mage_Catalog_Model_Product $product
-     * @return bool
      */
     #[\Override]
-    public function hasOptions($product = null)
+    public function hasOptions($product = null): bool
     {
         if ($this->getProduct($product)->getOptions()) {
             return true;
@@ -851,7 +848,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return $this
      */
     #[\Override]
-    public function assignProductToOption($optionProduct, $option, $product = null)
+    public function assignProductToOption($optionProduct, $option, $product = null): static
     {
         if ($optionProduct) {
             $option->setProduct($optionProduct);
@@ -922,10 +919,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      *
      * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
-     * @return bool|null
      */
     #[\Override]
-    public function isMapEnabledInOptions($product, $visibility = null)
+    public function isMapEnabledInOptions($product, $visibility = null): null
     {
         return null;
     }

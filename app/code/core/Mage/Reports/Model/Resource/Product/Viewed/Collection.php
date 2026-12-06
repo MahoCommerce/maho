@@ -25,7 +25,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      * @return $this
      */
     #[\Override]
-    protected function _joinFields($from = '', $to = '')
+    protected function _joinFields($from = '', $to = ''): static
     {
         $this->addAttributeToSelect('*')
             ->addViewsCount($from, $to);
@@ -39,7 +39,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      * @param string $to
      * @return $this
      */
-    public function setDateRange($from, $to)
+    public function setDateRange($from, $to): static
     {
         $this->_reset()
             ->_joinFields($from, $to);
@@ -80,7 +80,7 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      *
      * @return $this
      */
-    protected function _applyStoreIds()
+    protected function _applyStoreIds(): static
     {
         $this->getSelect()->where('store_id IN(?)', $this->_storeIds);
         return $this;

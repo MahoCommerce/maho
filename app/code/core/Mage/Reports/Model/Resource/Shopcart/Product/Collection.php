@@ -18,7 +18,7 @@ class Mage_Reports_Model_Resource_Shopcart_Product_Collection extends Mage_Repor
      * @return $this
      */
     #[\Override]
-    protected function _joinFields()
+    protected function _joinFields(): static
     {
         parent::_joinFields();
         $this->addAttributeToSelect('price')
@@ -35,7 +35,7 @@ class Mage_Reports_Model_Resource_Shopcart_Product_Collection extends Mage_Repor
      * @param string $to
      * @return $this
      */
-    public function setDateRange($from, $to)
+    public function setDateRange($from, $to): static
     {
         $this->getSelect()->reset();
         return $this;

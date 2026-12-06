@@ -101,7 +101,7 @@ class Maho_MediaCleaner_Block_Adminhtml_Mediacleaner_Grid extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('image_id');
         $this->getMassactionBlock()->setFormFieldName('ids');

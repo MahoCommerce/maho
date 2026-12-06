@@ -36,7 +36,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      * @param string $column
      * @return $this
      */
-    public function setColumnGroupBy($column)
+    public function setColumnGroupBy($column): static
     {
         $this->_columnGroupBy = (string) $column;
         return $this;
@@ -50,7 +50,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -83,7 +83,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      *
      * @return $this
      */
-    protected function _mergeWithEmptyData()
+    protected function _mergeWithEmptyData(): static
     {
         if (count($this->_items) == 0) {
             return $this;
@@ -109,7 +109,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      *
      * @return $this
      */
-    protected function _groupResourceData()
+    protected function _groupResourceData(): static
     {
         if (count($this->_items) == 0) {
             foreach ($this->_resourceCollection as $item) {

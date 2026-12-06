@@ -140,9 +140,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
      *
      * @param Mage_Sales_Model_Order_Address $address
      * @param string $label
-     * @return string
      */
-    public function getAddressEditLink($address, $label = '')
+    public function getAddressEditLink($address, $label = ''): string
     {
         if (!$this->canEditOrder()) {
             return '';
@@ -165,9 +164,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
 
     /**
      * Whether Customer IP address should be displayed on sales documents
-     * @return bool
      */
-    public function shouldDisplayCustomerIp()
+    public function shouldDisplayCustomerIp(): bool
     {
         return !Mage::getStoreConfigFlag('sales/general/hide_customer_ip', $this->getOrder()->getStoreId());
     }

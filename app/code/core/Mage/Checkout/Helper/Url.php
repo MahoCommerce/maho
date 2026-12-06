@@ -17,20 +17,16 @@ class Mage_Checkout_Helper_Url extends Mage_Core_Helper_Url
 
     /**
      * Retrieve shopping cart url
-     *
-     * @return string
      */
-    public function getCartUrl()
+    public function getCartUrl(): string
     {
         return $this->_getUrl('checkout/cart');
     }
 
     /**
      * Retrieve checkout url
-     *
-     * @return string
      */
-    public function getCheckoutUrl()
+    public function getCheckoutUrl(): string
     {
         return $this->_getUrl('checkout/onepage');
     }
@@ -45,10 +41,8 @@ class Mage_Checkout_Helper_Url extends Mage_Core_Helper_Url
 
     /**
      * Url to Registration Page
-     *
-     * @return string
      */
-    public function getRegistrationUrl()
+    public function getRegistrationUrl(): string
     {
         return $this->_getUrl('customer/account/create');
     }

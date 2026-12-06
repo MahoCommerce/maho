@@ -1368,10 +1368,10 @@ class Mage_Checkout_Service_Cart
                 'street' => array_values($shippingAddress->getStreet()),
                 'region_id' => $shippingAddress->getRegionId(),
             ] + array_filter(
-                    array_combine(self::ADDRESS_FIELDS, array_map($shippingAddress->getData(...), self::ADDRESS_FIELDS)),
-                    static fn(mixed $value, string $field): bool => $value !== null || $field !== 'email',
-                    ARRAY_FILTER_USE_BOTH,
-                );
+                array_combine(self::ADDRESS_FIELDS, array_map($shippingAddress->getData(...), self::ADDRESS_FIELDS)),
+                static fn(mixed $value, string $field): bool => $value !== null || $field !== 'email',
+                ARRAY_FILTER_USE_BOTH,
+            );
             $shippingAddress->setSameAsBilling(true);
         }
 

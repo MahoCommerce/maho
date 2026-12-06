@@ -35,7 +35,7 @@ class Mage_Sales_Model_Status_List
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addItem($origin = null, $code = null, $message = null, $additionalData = null)
+    public function addItem($origin = null, $code = null, $message = null, $additionalData = null): static
     {
         $this->_items[] = [
             'origin' => $origin,
@@ -130,7 +130,7 @@ class Mage_Sales_Model_Status_List
      *
      * @return $this
      */
-    public function clear()
+    public function clear(): static
     {
         $this->_items = [];
         return $this;

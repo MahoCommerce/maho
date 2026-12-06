@@ -358,7 +358,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _deleteProducts()
+    protected function _deleteProducts(): static
     {
         $productEntityTable = Mage::getModel('importexport/import_proxy_product_resource')->getEntityTable();
 
@@ -390,7 +390,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @return bool Result of operation.
      */
     #[\Override]
-    protected function _importData()
+    protected function _importData(): bool
     {
         if (Mage_ImportExport_Model_Import::BEHAVIOR_DELETE == $this->getBehavior()) {
             $this->_deleteProducts();
@@ -412,7 +412,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initAttributeSets()
+    protected function _initAttributeSets(): static
     {
         foreach (Mage::getResourceModel('eav/entity_attribute_set_collection')
                 ->setEntityTypeFilter($this->_entityTypeId) as $attributeSet
@@ -429,7 +429,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initCategories()
+    protected function _initCategories(): static
     {
         $collection = Mage::getResourceModel('catalog/category_collection')->addNameToResult();
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
@@ -458,7 +458,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initCustomerGroups()
+    protected function _initCustomerGroups(): static
     {
         foreach (Mage::getResourceModel('customer/group_collection') as $customerGroup) {
             $this->_customerGroups[$customerGroup->getId()] = true;
@@ -471,7 +471,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initSkus()
+    protected function _initSkus(): static
     {
         $columns = ['entity_id', 'type_id', 'attribute_set_id', 'sku'];
         foreach (Mage::getModel('catalog/product')->getProductEntitiesInfo($columns) as $info) {
@@ -492,7 +492,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initStores()
+    protected function _initStores(): static
     {
         foreach (Mage::app()->getStores() as $store) {
             $this->_storeCodeToId[$store->getCode()] = $store->getId();
@@ -507,7 +507,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @throws Exception
      * @return $this
      */
-    protected function _initTypeModels()
+    protected function _initTypeModels(): static
     {
         $config = Mage::getConfig()->getNode(self::CONFIG_KEY_PRODUCT_TYPES)->asCanonicalArray();
         foreach ($config as $type => $typeModel) {
@@ -539,7 +539,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _initWebsites()
+    protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites() as $website) {
             $this->_websiteCodeToId[$website->getCode()] = (int) $website->getId();
@@ -717,7 +717,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _saveCustomOptions()
+    protected function _saveCustomOptions(): static
     {
         /** @var Mage_Core_Model_Resource $coreResource */
         $coreResource   = Mage::getSingleton('core/resource');
@@ -1022,7 +1022,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _saveLinks()
+    protected function _saveLinks(): static
     {
         $resource       = Mage::getResourceModel('catalog/product_link');
         $mainTable      = $resource->getMainTable();
@@ -1243,7 +1243,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return $this
      */
-    protected function _saveProducts()
+    protected function _saveProducts(): static
     {
         $priceIsGlobal  = Mage::helper('catalog')->isPriceGlobal();
 
@@ -1851,10 +1851,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * EAV entity type code getter.
      *
      * @abstract
-     * @return string
      */
     #[\Override]
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): string
     {
         return 'catalog_product';
     }

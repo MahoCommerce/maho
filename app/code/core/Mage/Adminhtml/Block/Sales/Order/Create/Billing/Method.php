@@ -23,10 +23,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method extends Mage_Adminh
         return Mage::helper('sales')->__('Payment Method');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-payment-method';
     }

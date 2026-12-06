@@ -19,10 +19,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Invoices extends Mage_Adminhtml_
 
     /**
      * Retrieve collection class
-     *
-     * @return string
      */
-    protected function _getCollectionClass()
+    protected function _getCollectionClass(): string
     {
         return 'sales/order_invoice_grid_collection';
     }
@@ -138,7 +136,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Invoices extends Mage_Adminhtml_
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

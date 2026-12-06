@@ -138,7 +138,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param list<int> $storeIds
      * @return $this
      */
-    protected function _rebuildViaShadowTable(array $storeIds)
+    protected function _rebuildViaShadowTable(array $storeIds): static
     {
         $adapter  = $this->_getWriteAdapter();
         $liveName = $this->getMainTable();
@@ -355,7 +355,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    public function resetSearchResults()
+    public function resetSearchResults(): static
     {
         Mage::dispatchEvent('catalogsearch_reset_search_result');
         return $this;
@@ -368,7 +368,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
-    public function cleanIndex($storeId = null, $productId = null)
+    public function cleanIndex($storeId = null, $productId = null): static
     {
         if ($this->_engine) {
             $this->_engine->cleanIndex($storeId, $productId);
@@ -385,7 +385,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param Mage_CatalogSearch_Model_Query $query
      * @return $this
      */
-    public function prepareResult($object, $queryText, $query)
+    public function prepareResult($object, $queryText, $query): static
     {
         $searchHelper = Mage::getResourceHelper('catalogsearch');
 
@@ -921,7 +921,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param string $index
      * @return $this
      */
-    protected function _saveProductIndex($productId, $storeId, $index)
+    protected function _saveProductIndex($productId, $storeId, $index): static
     {
         if ($this->_engine) {
             $this->_engine->saveEntityIndex($productId, $storeId, $index);

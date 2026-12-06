@@ -141,10 +141,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $this->_data['skin_dir'];
     }
 
-    /**
-     * @return bool|string
-     */
-    public function getSysTmpDir()
+    public function getSysTmpDir(): string
     {
         return sys_get_temp_dir();
     }
@@ -240,9 +237,8 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
 
     /**
      * @param string $dir
-     * @return bool
      */
-    public function createDirIfNotExists($dir)
+    public function createDirIfNotExists($dir): bool
     {
         if (!empty($this->_dirExists[$dir])) {
             return true;

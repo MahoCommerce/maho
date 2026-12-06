@@ -49,10 +49,8 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
 
     /**
      * Get Json Representation of Resource Tree
-     *
-     * @return string
      */
-    public function getResTreeJson()
+    public function getResTreeJson(): string
     {
         $this->_prepareTreeModel();
         /** @var Mage_Core_Helper_Data $helper */
@@ -65,7 +63,7 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
      *
      * @return $this
      */
-    public function _prepareTreeModel()
+    public function _prepareTreeModel(): static
     {
         $role = $this->getRole();
         if ($role) {
@@ -114,22 +112,18 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
 
     /**
      * Whether tab is available
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     /**
      * Whether tab is hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

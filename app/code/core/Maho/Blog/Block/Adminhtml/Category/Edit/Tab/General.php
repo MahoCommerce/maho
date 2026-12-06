@@ -13,7 +13,7 @@ class Maho_Blog_Block_Adminhtml_Category_Edit_Tab_General extends Mage_Adminhtml
     use Maho_Blog_Block_Adminhtml_Edit_AttributeFieldsTrait;
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
         // A user-defined attribute of the category can use the editor
@@ -169,13 +169,13 @@ class Maho_Blog_Block_Adminhtml_Category_Edit_Tab_General extends Mage_Adminhtml
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

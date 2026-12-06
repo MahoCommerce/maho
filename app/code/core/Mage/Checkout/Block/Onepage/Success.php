@@ -29,10 +29,8 @@ class Mage_Checkout_Block_Onepage_Success extends Mage_Core_Block_Template
 
     /**
      * See if the order has state, visible on frontend
-     *
-     * @return bool
      */
-    public function isOrderVisible()
+    public function isOrderVisible(): bool
     {
         return (bool) $this->_getData('is_order_visible');
     }

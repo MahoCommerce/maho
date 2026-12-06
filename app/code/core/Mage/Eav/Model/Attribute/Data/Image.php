@@ -32,7 +32,7 @@ class Mage_Eav_Model_Attribute_Data_Image extends Mage_Eav_Model_Attribute_Data_
      * @return list<string>
      */
     #[\Override]
-    protected function _validateByRules($value)
+    protected function _validateByRules($value): array
     {
         $label  = Mage::helper('eav')->__($this->getAttribute()->getStoreLabel());
         $rules  = $this->getAttribute()->getValidateRules();

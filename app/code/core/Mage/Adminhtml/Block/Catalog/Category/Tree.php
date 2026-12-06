@@ -182,10 +182,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Check availability of adding root category
-     *
-     * @return bool
      */
-    public function canAddRootCategory()
+    public function canAddRootCategory(): bool
     {
         if ($this->getStore()->getId() !== 0) {
             return false;
@@ -203,10 +201,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Check availability of adding sub category
-     *
-     * @return bool
      */
-    public function canAddSubCategory()
+    public function canAddSubCategory(): bool
     {
         $options = new \Maho\DataObject(['is_allow' => true]);
         Mage::dispatchEvent('adminhtml_catalog_category_tree_can_add_sub_category', [

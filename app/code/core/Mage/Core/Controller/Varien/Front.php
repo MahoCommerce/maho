@@ -110,7 +110,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
      *
      * @return $this
      */
-    public function init()
+    public function init(): static
     {
         Mage::dispatchEvent('controller_front_init_before', ['front' => $this]);
 
@@ -143,7 +143,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function dispatch()
+    public function dispatch(): static
     {
         $request = $this->getRequest();
         $response = $this->getResponse();

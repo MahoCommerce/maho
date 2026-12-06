@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $this->setFormExcludedFieldList([
             'tier_price','gallery', 'media_gallery', 'group_price',
@@ -72,10 +72,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * Custom additional element html
      *
      * @param \Maho\Data\Form\Element\AbstractElement $element
-     * @return string
      */
     #[\Override]
-    protected function _getAdditionalElementHtml($element)
+    protected function _getAdditionalElementHtml($element): string
     {
         // Add name attribute to checkboxes that correspond to multiselect elements
         $nameAttributeHtml = ($element->getExtType() === 'multiple') ? 'name="' . $element->getId() . '_checkbox"'
@@ -109,7 +108,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * @return true
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
@@ -118,7 +117,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
      * @return false
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

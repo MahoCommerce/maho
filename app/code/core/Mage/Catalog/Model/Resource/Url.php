@@ -67,7 +67,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return Mage_Core_Model_Store|Mage_Core_Model_Store[]
      */
-    public function getStores($storeId = null)
+    public function getStores($storeId = null): \Mage_Core_Model_Store|array
     {
         $this->_stores ??= $this->_prepareStoreRootCategories(Mage::app()->getStores());
         if ($storeId && isset($this->_stores[$storeId])) {
@@ -103,7 +103,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getRewriteByIdPath($idPath, $storeId)
+    public function getRewriteByIdPath($idPath, $storeId): false|\Maho\DataObject
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -132,7 +132,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getRewriteByRequestPath($requestPath, $storeId)
+    public function getRewriteByRequestPath($requestPath, $storeId): false|\Maho\DataObject
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -160,9 +160,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param string $prefix
      * @param string $suffix
      * @param int $storeId
-     * @return int
      */
-    public function getLastUsedRewriteRequestIncrement($prefix, $suffix, $storeId)
+    public function getLastUsedRewriteRequestIncrement($prefix, $suffix, $storeId): int
     {
         $adapter = $this->_getWriteAdapter();
         $requestPathField = new Maho\Db\Expr($adapter->quoteIdentifier('request_path'));
@@ -353,7 +352,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param bool $ignoreDefault
      * @return $this
      */
-    public function saveCategoryAttribute(\Maho\DataObject $category, $attributeCode, $ignoreDefault = false)
+    public function saveCategoryAttribute(\Maho\DataObject $category, $attributeCode, $ignoreDefault = false): static
     {
         $adapter = $this->_getWriteAdapter();
         if (!isset($this->_categoryAttributes[$attributeCode])) {
@@ -474,7 +473,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param bool $ignoreDefault
      * @return $this
      */
-    public function saveProductAttribute(\Maho\DataObject $product, $attributeCode, $ignoreDefault = false)
+    public function saveProductAttribute(\Maho\DataObject $product, $attributeCode, $ignoreDefault = false): static
     {
         $adapter = $this->_getWriteAdapter();
         if (!isset($this->_productAttributes[$attributeCode])) {
@@ -581,7 +580,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      *
      * @return $this
      */
-    protected function _prepareCategoryParentId(\Maho\DataObject $category)
+    protected function _prepareCategoryParentId(\Maho\DataObject $category): static
     {
         if ($category->getPath() != $category->getId()) {
             $split = explode('/', $category->getPath());
@@ -751,10 +750,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Retrieve category children data objects
-     *
-     * @return \Maho\DataObject
      */
-    public function loadCategoryChilds(\Maho\DataObject $category)
+    public function loadCategoryChilds(\Maho\DataObject $category): \Maho\DataObject
     {
         if ($category->getId() === null || $category->getStoreId() === null) {
             return $category;
@@ -786,10 +783,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Retrieve category parent path
-     *
-     * @return string
      */
-    public function getCategoryParentPath(\Maho\DataObject $category)
+    public function getCategoryParentPath(\Maho\DataObject $category): string
     {
         $store = Mage::app()->getStore($category->getStoreId());
         if ($category->getId() == $store->getRootCategoryId()) {
@@ -955,7 +950,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return $this
      */
-    public function clearCategoryProduct($storeId)
+    public function clearCategoryProduct($storeId): static
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -1074,7 +1069,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return $this
      */
-    public function clearStoreCategoriesInvalidRewrites($storeId)
+    public function clearStoreCategoriesInvalidRewrites($storeId): static
     {
         $store = $this->getStores($storeId);
         if (!$store instanceof Mage_Core_Model_Store) {
@@ -1158,7 +1153,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return $this
      */
-    public function clearStoreInvalidRewrites($storeId)
+    public function clearStoreInvalidRewrites($storeId): static
     {
         $this->clearStoreCategoriesInvalidRewrites($storeId);
         $this->clearStoreProductsInvalidRewrites($storeId);

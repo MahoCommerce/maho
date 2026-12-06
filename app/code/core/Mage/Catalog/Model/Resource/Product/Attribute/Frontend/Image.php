@@ -17,7 +17,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Frontend_Image extends Mage_
      * @param \Maho\DataObject $object
      * @return string|false
      */
-    public function getUrl($object)
+    public function getUrl($object): string|false
     {
         $url   = false;
         $image = $object->getData($this->getAttribute()->getAttributeCode());

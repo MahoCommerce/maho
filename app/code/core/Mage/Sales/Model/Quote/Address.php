@@ -132,7 +132,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $this->sanitizeText();
@@ -196,10 +196,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Returns true if the billing address is same as the shipping
-     *
-     * @return bool
      */
-    protected function _isSameAsBilling()
+    protected function _isSameAsBilling(): bool
     {
         return ($this->getAddressType() === self::TYPE_SHIPPING
             && ($this->_isNotRegisteredCustomer() || $this->_isDefaultShippingNullOrSameAsBillingAddress()));
@@ -207,20 +205,16 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Checks if the user is a registered customer
-     *
-     * @return bool
      */
-    protected function _isNotRegisteredCustomer()
+    protected function _isNotRegisteredCustomer(): bool
     {
         return !$this->getQuote()->getCustomerId() || $this->getCustomerAddressId() === null;
     }
 
     /**
      * Returns true if the def billing address is same as customer address
-     *
-     * @return bool
      */
-    protected function _isDefaultShippingNullOrSameAsBillingAddress()
+    protected function _isDefaultShippingNullOrSameAsBillingAddress(): bool
     {
         $customer = $this->getQuote()->getCustomer();
         return !$customer->getDefaultShippingAddress()
@@ -234,7 +228,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
         if ($this->_rates !== null) {
@@ -248,7 +242,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return  $this
      */
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
         if ($this->getQuoteId() != $quote->getId()) {
@@ -275,7 +269,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return  $this
      */
-    public function importCustomerAddress(Mage_Customer_Model_Address $address)
+    public function importCustomerAddress(Mage_Customer_Model_Address $address): static
     {
         Mage::helper('core')->copyFieldset('customer_address', 'to_quote_address', $address, $this);
         $email = null;
@@ -307,7 +301,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return  $this
      */
-    public function importOrderAddress(Mage_Sales_Model_Order_Address $address)
+    public function importOrderAddress(Mage_Sales_Model_Order_Address $address): static
     {
         $this->setAddressType($address->getAddressType())
             ->setCustomerId($address->getCustomerId())
@@ -380,7 +374,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return Mage_Sales_Model_Quote_Item[]
      */
-    public function getAllVisibleItems()
+    public function getAllVisibleItems(): array
     {
         $items = [];
         foreach ($this->getAllItems() as $item) {
@@ -419,10 +413,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Check Quote address has Items
-     *
-     * @return bool
      */
-    public function hasItems()
+    public function hasItems(): bool
     {
         return count($this->getAllItems()) > 0;
     }
@@ -467,7 +459,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return Mage_Sales_Model_Quote_Address_Rate[]
      */
-    public function getAllShippingRates()
+    public function getAllShippingRates(): array
     {
         $rates = [];
         foreach ($this->getShippingRatesCollection() as $rate) {
@@ -548,7 +540,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return $this
      */
-    public function removeAllShippingRates()
+    public function removeAllShippingRates(): static
     {
         foreach ($this->getShippingRatesCollection() as $rate) {
             $rate->isDeleted(true);
@@ -561,7 +553,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return $this
      */
-    public function addShippingRate(Mage_Sales_Model_Quote_Address_Rate $rate)
+    public function addShippingRate(Mage_Sales_Model_Quote_Address_Rate $rate): static
     {
         $rate->setAddress($this);
         $this->getShippingRatesCollection()->addItem($rate);
@@ -664,7 +656,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return $this
      */
-    public function collectShippingRates()
+    public function collectShippingRates(): static
     {
         if (!$this->getCollectShippingRates()) {
             return $this;
@@ -811,7 +803,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return $this
      */
-    public function collectTotals()
+    public function collectTotals(): static
     {
         Mage::dispatchEvent($this->_eventPrefix . '_collect_totals_before', [$this->_eventObject => $this]);
         foreach ($this->getTotalCollector()->getCollectors() as $model) {
@@ -861,10 +853,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Validate minimum amount
-     *
-     * @return bool
      */
-    public function validateMinimumAmount()
+    public function validateMinimumAmount(): bool
     {
         $storeId = $this->getQuote()->getStoreId();
         if (!Mage::getStoreConfigFlag('sales/minimum_order/active', $storeId)) {
@@ -945,7 +935,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   float $amount
      * @return  $this
      */
-    public function setTotalAmount($code, $amount)
+    public function setTotalAmount($code, $amount): static
     {
         $this->_totalAmounts[$code] = $amount;
         if ($code != 'subtotal') {
@@ -962,7 +952,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   float $amount
      * @return  $this
      */
-    public function setBaseTotalAmount($code, $amount)
+    public function setBaseTotalAmount($code, $amount): static
     {
         $this->_baseTotalAmounts[$code] = $amount;
         if ($code != 'subtotal') {
@@ -979,7 +969,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   float $amount
      * @return  $this
      */
-    public function addTotalAmount($code, $amount)
+    public function addTotalAmount($code, $amount): static
     {
         $amount = $this->getTotalAmount($code) + $amount;
         $this->setTotalAmount($code, $amount);
@@ -993,7 +983,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   float $amount
      * @return  $this
      */
-    public function addBaseTotalAmount($code, $amount)
+    public function addBaseTotalAmount($code, $amount): static
     {
         $amount = $this->getBaseTotalAmount($code) + $amount;
         $this->setBaseTotalAmount($code, $amount);
@@ -1047,7 +1037,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return float
      */
-    public function getBaseSubtotalWithDiscount()
+    public function getBaseSubtotalWithDiscount(): float|int
     {
         return $this->getBaseSubtotal() + $this->getBaseDiscountAmount();
     }
@@ -1057,7 +1047,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      *
      * @return float
      */
-    public function getSubtotalWithDiscount()
+    public function getSubtotalWithDiscount(): float|int
     {
         return $this->getSubtotal() + $this->getDiscountAmount();
     }

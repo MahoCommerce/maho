@@ -42,10 +42,8 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
      * @example MAHO_CONFIG__WEBSITES__BASE__GENERAL__STORE_INFORMATION__NAME=website
      * Override the store 'german' configuration:
      * @example MAHO_CONFIG__STORES__GERMAN__GENERAL__STORE_INFORMATION__NAME=store_german
-     *
-     * @return void
      */
-    public function overrideEnvironment(\Maho\Simplexml\Config $xmlConfig)
+    public function overrideEnvironment(\Maho\Simplexml\Config $xmlConfig): void
     {
         $env = $this->getEnv();
 

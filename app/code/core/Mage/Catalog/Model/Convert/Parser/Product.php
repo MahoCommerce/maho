@@ -128,7 +128,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
      * @param string $name
      * @return string|false
      */
-    public function getProductTypeId($name)
+    public function getProductTypeId($name): int|string|false
     {
         $productTypes = $this->getProductTypes();
         if ($code = array_search($name, $productTypes)) {
@@ -180,7 +180,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
      *
      * @return $this
      */
-    public function setProductTypeInstance(Mage_Catalog_Model_Product $product)
+    public function setProductTypeInstance(Mage_Catalog_Model_Product $product): static
     {
         $type = $product->getTypeId();
         $this->_productTypeInstances[$type] ??= Mage::getSingleton('catalog/product_type')

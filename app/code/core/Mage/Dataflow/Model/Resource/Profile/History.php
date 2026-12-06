@@ -22,7 +22,7 @@ class Mage_Dataflow_Model_Resource_Profile_History extends Mage_Core_Model_Resou
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getPerformedAt()) {
             $object->setPerformedAt(Mage::app()->getLocale()->formatDateForDb('now'));

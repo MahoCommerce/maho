@@ -9,18 +9,12 @@
 
 class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_Abstract
 {
-    /**
-     * @return Mage_Sales_Model_Quote_Address
-     */
-    public function getBilling()
+    public function getBilling(): \Mage_Sales_Model_Quote_Address
     {
         return $this->getQuote()->getBillingAddress();
     }
 
-    /**
-     * @return Mage_Sales_Model_Quote_Address
-     */
-    public function getShipping()
+    public function getShipping(): \Mage_Sales_Model_Quote_Address
     {
         return $this->getQuote()->getShippingAddress();
     }
@@ -28,7 +22,7 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
     /**
      * @return string
      */
-    public function getShippingMethod()
+    public function getShippingMethod(): ?string
     {
         return $this->getQuote()->getShippingAddress()->getShippingMethod();
     }
@@ -36,7 +30,7 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
     /**
      * @return string
      */
-    public function getShippingDescription()
+    public function getShippingDescription(): ?string
     {
         return $this->getQuote()->getShippingAddress()->getShippingDescription();
     }
@@ -44,7 +38,7 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
     /**
      * @return float
      */
-    public function getShippingAmount()
+    public function getShippingAmount(): ?float
     {
         /*$amount = $this->getQuote()->getShippingAddress()->getShippingAmount();
         $filter = Mage::app()->getStore()->getPriceFilter();

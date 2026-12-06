@@ -22,11 +22,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Form extends Mage_Adminhtml
 
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getOrder()
+    public function getOrder(): \Mage_Sales_Model_Order
     {
         return $this->getShipment()->getOrder();
     }
@@ -94,10 +92,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Form extends Mage_Adminhtml
 
     /**
      * Check is carrier has functionality of creation shipping labels
-     *
-     * @return bool
      */
-    public function canCreateShippingLabel()
+    public function canCreateShippingLabel(): bool
     {
         $shippingCarrier = $this->getOrder()->getShippingCarrier();
         return $shippingCarrier && $shippingCarrier->isShippingLabelsAvailable();

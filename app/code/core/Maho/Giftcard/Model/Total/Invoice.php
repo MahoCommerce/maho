@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_Giftcard_Model_Total_Invoice extends Mage_Sales_Model_Order_Invoice_Total_Abstract
 {
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Invoice $invoice)
+    public function collect(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $order = $invoice->getOrder();
 

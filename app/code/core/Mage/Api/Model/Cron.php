@@ -19,7 +19,7 @@ class Mage_Api_Model_Cron
      * @return $this
      */
     #[Maho\Config\CronJob('api_session_cleanup', schedule: '0 35 * * *')]
-    public function cleanOldSessions($schedule)
+    public function cleanOldSessions($schedule): static
     {
         Mage::getResourceSingleton('api/user')->cleanOldSessions(null);
         return $this;

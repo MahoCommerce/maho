@@ -22,10 +22,8 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Checking install status of application
-     *
-     * @return bool
      */
-    public function isApplicationInstalled()
+    public function isApplicationInstalled(): bool
     {
         return Mage::isInstalled();
     }
@@ -35,7 +33,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      *
      * @return Mage_Install_Model_Session|Mage_Install_Model_Installer_Data
      */
-    public function getDataModel()
+    public function getDataModel(): \Mage_Install_Model_Session|\Mage_Install_Model_Installer_Data|null
     {
         if (is_null($this->_dataModel)) {
             $this->setDataModel(Mage::getSingleton('install/session'));
@@ -49,7 +47,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * @param Mage_Install_Model_Session|Mage_Install_Model_Installer_Data $model
      * @return $this
      */
-    public function setDataModel(Maho\DataObject $model)
+    public function setDataModel(Maho\DataObject $model): static
     {
         $this->_dataModel = $model;
         return $this;
@@ -108,7 +106,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      *
      * @return $this
      */
-    public function installDb()
+    public function installDb(): static
     {
         /** @var \Maho\Db\Adapter\AdapterInterface $adapter */
         $adapter = Mage::getSingleton('core/resource')->getConnection('core_setup');
@@ -196,9 +194,8 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Returns TRUE or throws exception.
      *
      * @param mixed $data
-     * @return bool
      */
-    public function createAdministrator($data)
+    public function createAdministrator($data): bool
     {
         $user = Mage::getModel('admin/user')
             ->load('admin', 'username');
@@ -232,7 +229,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * @param string $key
      * @return string[]|true
      */
-    public function validateEncryptionKey($key)
+    public function validateEncryptionKey($key): true|array
     {
         if (!$key || Mage::helper('core')->validateKeyAsHex($key)) {
             return true;

@@ -177,9 +177,8 @@ class Cache
      *
      * @param string|array<string> $refName
      * @param string $idx
-     * @return boolean
      */
-    public function reference($refName, $idx)
+    public function reference($refName, $idx): bool
     {
         if (is_array($refName)) {
             foreach ($refName as $ref) {
@@ -201,9 +200,8 @@ class Cache
      * Delete an object from registry
      *
      * @param string|object $idx
-     * @return boolean
      */
-    public function delete($idx)
+    public function delete($idx): bool
     {
         //Maho\Profiler::start("OBJECT_DELETE");
         if (is_object($idx)) {
@@ -277,11 +275,9 @@ class Cache
 
     /**
      * Check whether object id exists in registry
-     *
      * @param string $idx
-     * @return boolean
      */
-    public function has($idx)
+    public function has($idx): bool
     {
         return isset($this->_objects[$idx]) || isset($this->_references[$idx]);
     }
@@ -328,7 +324,7 @@ class Cache
      * @param array<string>|string $tags
      * @return array<string, object>
      */
-    public function findByTags($tags)
+    public function findByTags($tags): array
     {
         if (is_string($tags)) {
             $tags = [$tags];
@@ -381,7 +377,7 @@ class Cache
      * @param array<string>|string $ids
      * @return array<string, list<array{file: string|null, line: int|null, function: string}>>
      */
-    public function debugByIds($ids)
+    public function debugByIds($ids): array
     {
         if (is_string($ids)) {
             $ids = [$ids];

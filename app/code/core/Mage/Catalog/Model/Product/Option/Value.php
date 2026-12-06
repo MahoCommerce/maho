@@ -65,7 +65,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function unsetValues()
+    public function unsetValues(): static
     {
         $this->_values = [];
         return $this;
@@ -74,7 +74,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function setOption(Mage_Catalog_Model_Product_Option $option)
+    public function setOption(Mage_Catalog_Model_Product_Option $option): static
     {
         $this->_option = $option;
         return $this;
@@ -83,7 +83,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function unsetOption()
+    public function unsetOption(): static
     {
         $this->_option = null;
         return $this;
@@ -92,7 +92,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return Mage_Catalog_Model_Product_Option
      */
-    public function getOption()
+    public function getOption(): ?\Mage_Catalog_Model_Product_Option
     {
         return $this->_option;
     }
@@ -101,7 +101,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->_product = $product;
         return $this;
@@ -120,7 +120,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Exception
      */
-    public function saveValues()
+    public function saveValues(): static
     {
         // An ID that is not a value of this option makes a new value, so a save never changes another option
         $ownValueIds = array_map(intval(...), $this->getCollection()->addOptionToFilter($this->getOption())->getAllIds());
@@ -189,7 +189,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteValue($optionId)
+    public function deleteValue($optionId): static
     {
         $this->getResource()->deleteValue($optionId);
         return $this;
@@ -199,7 +199,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int $optionTypeId
      * @return $this
      */
-    public function deleteValues($optionTypeId)
+    public function deleteValues($optionTypeId): static
     {
         $this->getResource()->deleteValues($optionTypeId);
         return $this;
@@ -225,7 +225,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int $newOptionId
      * @return $this
      */
-    public function duplicate($oldOptionId, $newOptionId)
+    public function duplicate($oldOptionId, $newOptionId): static
     {
         $this->getResource()->duplicate($this, $oldOptionId, $newOptionId);
         return $this;

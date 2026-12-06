@@ -43,11 +43,8 @@ class Multiselect extends AbstractElement
         return $name;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('select multiselect');
         $html = '';
@@ -88,16 +85,13 @@ class Multiselect extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['title', 'class', 'style', 'onclick', 'onchange', 'disabled', 'size', 'tabindex'];
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getDefaultHtml()
+    public function getDefaultHtml(): string
     {
         $result = ($this->getNoSpan() === true) ? '' : '<span class="field-row">' . "\n";
         $result .= $this->getLabelHtml();
@@ -134,10 +128,7 @@ class Multiselect extends AbstractElement
         return $result;
     }
 
-    /**
-     * @return string
-     */
-    public function getJsObjectName()
+    public function getJsObjectName(): string
     {
         return $this->getHtmlId() . 'ElementControl';
     }
@@ -145,9 +136,8 @@ class Multiselect extends AbstractElement
     /**
      * @param array<string, mixed> $option
      * @param array<mixed> $selected
-     * @return string
      */
-    protected function _optionToHtml($option, $selected)
+    protected function _optionToHtml($option, $selected): string
     {
         $html = '<option value="' . $this->_escape($option['value']) . '"';
         $html .= isset($option['title']) ? 'title="' . $this->_escape($option['title']) . '"' : '';

@@ -47,7 +47,7 @@ class Mage_Api2_Model_Server
     /**
      * Run server
      */
-    public function run()
+    public function run(): void
     {
         // can not use response object case
         try {
@@ -105,7 +105,7 @@ class Mage_Api2_Model_Server
      *
      * @throws Mage_Api2_Exception
      */
-    public function internalCall(Mage_Api2_Model_Request $request, Mage_Api2_Model_Response $response)
+    public function internalCall(Mage_Api2_Model_Request $request, Mage_Api2_Model_Response $response): void
     {
         $apiUser = $this->_getAuthUser();
         $this->_route($request)
@@ -131,7 +131,7 @@ class Mage_Api2_Model_Server
     /**
      * @return $this
      */
-    protected function _setAuthUser(Mage_Api2_Model_Auth_User_Abstract $authUser)
+    protected function _setAuthUser(Mage_Api2_Model_Auth_User_Abstract $authUser): static
     {
         $this->_authUser = $authUser;
         return $this;
@@ -158,7 +158,7 @@ class Mage_Api2_Model_Server
      *
      * @return $this
      */
-    protected function _route(Mage_Api2_Model_Request $request)
+    protected function _route(Mage_Api2_Model_Request $request): static
     {
         /** @var Mage_Api2_Model_Router $router */
         $router = Mage::getModel('api2/router');
@@ -176,7 +176,7 @@ class Mage_Api2_Model_Server
      * @return $this
      * @throws Mage_Api2_Exception
      */
-    protected function _allow(Mage_Api2_Model_Request $request, Mage_Api2_Model_Auth_User_Abstract $apiUser)
+    protected function _allow(Mage_Api2_Model_Request $request, Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {
         /** @var Mage_Api2_Model_Acl_Global $globalAcl */
         $globalAcl = Mage::getModel('api2/acl_global');
@@ -197,7 +197,7 @@ class Mage_Api2_Model_Server
         Mage_Api2_Model_Request $request,
         Mage_Api2_Model_Response $response,
         Mage_Api2_Model_Auth_User_Abstract $apiUser,
-    ) {
+    ): static {
         /** @var Mage_Api2_Model_Dispatcher $dispatcher */
         $dispatcher = Mage::getModel('api2/dispatcher');
         $dispatcher->setApiUser($apiUser)->dispatch($request, $response);
@@ -225,7 +225,7 @@ class Mage_Api2_Model_Server
         Exception $exception,
         Mage_Api2_Model_Renderer_Interface $renderer,
         Mage_Api2_Model_Response $response,
-    ) {
+    ): static {
         if ($exception instanceof Mage_Api2_Exception && $exception->getCode()) {
             $httpCode = $exception->getCode();
         } else {

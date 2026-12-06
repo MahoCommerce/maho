@@ -16,7 +16,7 @@ class Mage_CatalogInventory_Model_System_Config_Backend_Qtyincrements extends Ma
      * Validate data before save
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $value = (float) $this->getValue();
         if (floor($value) != $value) {

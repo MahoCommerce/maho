@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Heading extends Mage_Adminht
 {
     /**
      * Render element html
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $package = (string) ($element->getOriginalData()['mandatory_package'] ?? '');
         if ($package) {

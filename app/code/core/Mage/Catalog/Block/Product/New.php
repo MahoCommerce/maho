@@ -119,7 +119,7 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
      * @param int $count
      * @return $this
      */
-    public function setProductsCount($count)
+    public function setProductsCount($count): static
     {
         $this->_productsCount = $count;
         return $this;

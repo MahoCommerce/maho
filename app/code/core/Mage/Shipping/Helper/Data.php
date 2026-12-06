@@ -73,10 +73,8 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve tracking ajax url
-     *
-     * @return string
      */
-    public function getTrackingAjaxUrl()
+    public function getTrackingAjaxUrl(): string
     {
         return $this->_getUrl('shipping/tracking/ajax');
     }
@@ -84,9 +82,8 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @param string $method
      * @param int $storeId
-     * @return bool
      */
-    public function isFreeMethod($method, $storeId = null)
+    public function isFreeMethod($method, $storeId = null): bool
     {
         $arr = explode('_', $method, 2);
         if (!isset($arr[1])) {

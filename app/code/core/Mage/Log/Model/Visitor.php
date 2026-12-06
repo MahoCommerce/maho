@@ -94,7 +94,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function initServerData()
+    public function initServerData(): static
     {
         $this->addData([
             'server_addr'           => $this->_httpHelper->getServerAddr(true),
@@ -117,7 +117,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      *
      * @return int Minutes Interval
      */
-    public static function getOnlineMinutesInterval()
+    public static function getOnlineMinutesInterval(): int
     {
         $configValue = Mage::getStoreConfig('customer/online_customers/online_minutes_interval');
         return (int) $configValue > 0
@@ -129,10 +129,8 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * Retrieve url from model data
      *
      * Uses the original (friendly) URL before rewriting, not the internal rewritten URL
-     *
-     * @return string
      */
-    public function getUrl()
+    public function getUrl(): string
     {
         $url = 'http' . ($this->getHttpSecure() ? 's' : '') . '://';
         $url .= $this->getHttpHost();
@@ -181,7 +179,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @return  $this
      */
     #[Maho\Config\Observer('controller_action_predispatch', area: 'frontend', type: 'singleton')]
-    public function initByRequest($observer)
+    public function initByRequest($observer): static
     {
         if ($this->_skipRequestLogging || $this->isModuleIgnored($observer)
             || $this->_session->getSessionId() === false
@@ -206,10 +204,8 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     /**
      * Check is session new
-     *
-     * @return bool
      */
-    protected function _isVisitorSessionNew()
+    protected function _isVisitorSessionNew(): bool
     {
         $visitorData = $this->_session->getVisitorData();
         $visitorSessionId = null;
@@ -228,7 +224,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @return  $this
      */
     #[Maho\Config\Observer('controller_action_postdispatch', area: 'frontend', type: 'singleton')]
-    public function saveByRequest($observer)
+    public function saveByRequest($observer): static
     {
         if ($this->_skipRequestLogging || $this->isModuleIgnored($observer)
             || $this->_session->getSessionId() === false
@@ -256,7 +252,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @return  $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend', type: 'singleton')]
-    public function bindCustomerLogin($observer)
+    public function bindCustomerLogin($observer): static
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = $observer->getEvent()->getCustomer();
@@ -284,7 +280,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @return  $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend', type: 'singleton')]
-    public function bindCustomerLogout($observer)
+    public function bindCustomerLogout($observer): static
     {
         if ($this->getCustomerId() && $observer->getEvent()->getCustomer()) {
             $this->setDoCustomerLogout();
@@ -297,7 +293,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('sales_quote_save_after', area: 'frontend', type: 'singleton')]
-    public function bindQuoteCreate($observer)
+    public function bindQuoteCreate($observer): static
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getEvent()->getQuote();
@@ -315,7 +311,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('checkout_quote_destroy', area: 'frontend', type: 'singleton')]
-    public function bindQuoteDestroy($observer)
+    public function bindQuoteDestroy($observer): static
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getEvent()->getQuote();
@@ -330,7 +326,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject $data
      * @return $this
      */
-    public function addIpData($data)
+    public function addIpData($data): static
     {
         $ipData = [];
         $data->setIpData($ipData);
@@ -341,7 +337,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject $data
      * @return $this
      */
-    public function addCustomerData($data)
+    public function addCustomerData($data): static
     {
         $customerId = $data->getCustomerId();
         if ((int) $customerId <= 0) {
@@ -361,7 +357,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject $data
      * @return $this
      */
-    public function addQuoteData($data)
+    public function addQuoteData($data): static
     {
         $quoteId = $data->getQuoteId();
         if ((int) $quoteId <= 0) {
@@ -373,9 +369,8 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     /**
      * @param \Maho\Event\Observer $observer
-     * @return bool
      */
-    public function isModuleIgnored($observer)
+    public function isModuleIgnored($observer): bool
     {
         $ignores = $this->_config->getNode('global/ignoredModules/entities')->asArray();
 

@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Quote_Address_Attribute_Backend_Region extends M
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         if (is_numeric($object->getRegion())) {
             $region = Mage::getModel('directory/region')->load((int) $object->getRegion());

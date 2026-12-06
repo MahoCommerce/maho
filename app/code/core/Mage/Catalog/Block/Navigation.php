@@ -133,9 +133,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * Check whether specified category is active
      *
      * @param \Maho\DataObject $category
-     * @return bool
      */
-    public function isCategoryActive($category)
+    public function isCategoryActive($category): bool
     {
         return $this->getCurrentCategory()
             ? in_array($category->getId(), $this->getCurrentCategory()->getPathIds()) : false;
@@ -175,9 +174,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * Return item position representation in menu tree
      *
      * @param int $level
-     * @return string
      */
-    protected function _getItemPosition($level)
+    protected function _getItemPosition($level): string
     {
         if ($level == 0) {
             $zeroLevelPosition = isset($this->_itemLevelPositions[$level]) ? $this->_itemLevelPositions[$level] + 1 : 1;
@@ -209,7 +207,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param string $outermostItemClass Extra class of outermost list items
      * @param string $childrenWrapClass If specified wraps children list in div with this class
      * @param bool $noEventAttributes Whether ot not to add on* attributes to list item
-     * @return string
      */
     protected function _renderCategoryMenuItemHtml(
         $category,
@@ -220,7 +217,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         $outermostItemClass = '',
         $childrenWrapClass = '',
         $noEventAttributes = false,
-    ) {
+    ): string {
         if (!$category->getIsActive()) {
             return '';
         }
@@ -340,9 +337,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * @param Mage_Catalog_Model_Category $category
-     * @return string
      */
-    public function drawOpenCategoryItem($category)
+    public function drawOpenCategoryItem($category): string
     {
         $html = '';
         if (!$category->getIsActive()) {
@@ -385,9 +381,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param int $level Level number for list item class to start from
      * @param string $outermostItemClass Extra class of outermost list items
      * @param string $childrenWrapClass If specified wraps children list in div with this class
-     * @return string
      */
-    public function renderCategoriesMenuHtml($level = 0, $outermostItemClass = '', $childrenWrapClass = '')
+    public function renderCategoriesMenuHtml($level = 0, $outermostItemClass = '', $childrenWrapClass = ''): string
     {
         $activeCategories = [];
         foreach ($this->getStoreCategories() as $child) {

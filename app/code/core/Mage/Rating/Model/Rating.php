@@ -57,7 +57,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * @param int $customerId
      * @return $this
      */
-    public function addOptionVote($optionId, $entityPkValue, $customerId = null)
+    public function addOptionVote($optionId, $entityPkValue, $customerId = null): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)
             ->setRatingId($this->getId())
@@ -72,7 +72,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * @param int $optionId
      * @return $this
      */
-    public function updateOptionVote($optionId)
+    public function updateOptionVote($optionId): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)
             ->setVoteId($this->getVoteId())
@@ -110,7 +110,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
 
-    public function getEntitySummary($entityPkValue, $onlyForCurrentStore = true)
+    public function getEntitySummary($entityPkValue, $onlyForCurrentStore = true): \Mage_Rating_Model_Rating|array
     {
         $this->setEntityPkValue($entityPkValue);
         return $this->_getResource()->getEntitySummary($this, $onlyForCurrentStore);

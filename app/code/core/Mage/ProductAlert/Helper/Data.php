@@ -39,7 +39,7 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product)
+    public function setProduct($product): static
     {
         $this->_product = $product;
         return $this;
@@ -64,9 +64,8 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
 
     /**
      * @param string $type
-     * @return string
      */
-    public function getSaveUrl($type)
+    public function getSaveUrl($type): string
     {
         return $this->_getUrl('productalert/add/' . $type, [
             'product_id'    => $this->getProduct()->getId(),
@@ -98,20 +97,16 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
 
     /**
      * Check whether stock alert is allowed
-     *
-     * @return bool
      */
-    public function isStockAlertAllowed()
+    public function isStockAlertAllowed(): bool
     {
         return Mage::getStoreConfigFlag(Mage_ProductAlert_Model_Observer::XML_PATH_STOCK_ALLOW);
     }
 
     /**
      * Check whether price alert is allowed
-     *
-     * @return bool
      */
-    public function isPriceAlertAllowed()
+    public function isPriceAlertAllowed(): bool
     {
         return Mage::getStoreConfigFlag(Mage_ProductAlert_Model_Observer::XML_PATH_PRICE_ALLOW);
     }

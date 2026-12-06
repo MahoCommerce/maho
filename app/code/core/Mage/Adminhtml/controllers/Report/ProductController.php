@@ -17,7 +17,7 @@ class Mage_Adminhtml_Report_ProductController extends Mage_Adminhtml_Controller_
      */
     #[\Override]
     #[Maho\Config\Route('/admin/report_product/_init')]
-    public function _initAction()
+    public function _initAction(): static
     {
         parent::_initAction();
         $this->_addBreadcrumb(Mage::helper('reports')->__('Products'), Mage::helper('reports')->__('Products'));

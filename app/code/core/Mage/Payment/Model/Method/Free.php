@@ -36,10 +36,9 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
      * Check whether method is available
      *
      * @param Mage_Sales_Model_Quote|null $quote
-     * @return bool
      */
     #[\Override]
-    public function isAvailable($quote = null)
+    public function isAvailable($quote = null): bool
     {
         return parent::isAvailable($quote) && !empty($quote)
             && Mage::app()->getStore()->roundPrice($quote->getGrandTotal()) == 0;
@@ -55,7 +54,7 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validate()
+    public function validate(): static
     {
         parent::validate();
 

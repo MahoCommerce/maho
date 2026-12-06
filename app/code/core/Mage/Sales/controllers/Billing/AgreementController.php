@@ -31,7 +31,7 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         parent::preDispatch();
         if (!$this->getRequest()->isDispatched()) {

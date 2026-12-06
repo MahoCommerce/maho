@@ -17,11 +17,9 @@ class Mage_Api_Model_Server_Wsi_Adapter_Soap extends Mage_Api_Model_Server_Adapt
 {
     /**
      * Get wsdl config
-     *
-     * @return Mage_Api_Model_Wsdl_Config
      */
     #[\Override]
-    protected function _getWsdlConfig()
+    protected function _getWsdlConfig(): Mage_Api_Model_Wsdl_Config
     {
         $wsdlConfig = Mage::getModel('api/wsdl_config');
         $wsdlConfig->setHandler($this->getHandler())
@@ -36,7 +34,7 @@ class Mage_Api_Model_Server_Wsi_Adapter_Soap extends Mage_Api_Model_Server_Adapt
      * @throws SoapFault
      */
     #[\Override]
-    public function run()
+    public function run(): static
     {
         $apiConfigCharset = Mage::getStoreConfig('api/config/charset');
 

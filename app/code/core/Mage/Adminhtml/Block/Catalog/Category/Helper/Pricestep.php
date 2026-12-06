@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Helper_Pricestep extends \Maho\Data\
 {
     /**
      * Returns js code that is used instead of default toggle code for "Use default config" checkbox
-     *
-     * @return string
      */
-    public function getToggleCode()
+    public function getToggleCode(): string
     {
         $htmlId = 'use_config_' . $this->getHtmlId();
         return 'toggleValueElements(this, this.parentNode.parentNode);'
@@ -24,11 +22,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Helper_Pricestep extends \Maho\Data\
 
     /**
      * Retrieve Element HTML fragment
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $elementDisabled = $this->getDisabled() == 'disabled';
         $disabled = false;

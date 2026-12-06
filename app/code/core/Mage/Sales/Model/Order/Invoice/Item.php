@@ -54,7 +54,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      *
      * @return  $this
      */
-    public function setInvoice(Mage_Sales_Model_Order_Invoice $invoice)
+    public function setInvoice(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $this->_invoice = $invoice;
         return $this;
@@ -75,7 +75,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      *
      * @return  $this
      */
-    public function setOrderItem(Mage_Sales_Model_Order_Item $item)
+    public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
         $this->_orderItem = $item;
         if ($this->getOrderItemId() != $item->getId()) {
@@ -109,7 +109,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      * @param   float $qty
      * @return  $this
      */
-    public function setQty($qty)
+    public function setQty($qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;
@@ -137,7 +137,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      *
      * @return $this
      */
-    public function register()
+    public function register(): static
     {
         $orderItem = $this->getOrderItem();
         $orderItem->setQtyInvoiced($orderItem->getQtyInvoiced() + $this->getQty());
@@ -160,7 +160,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      *
      * @return $this
      */
-    public function cancel()
+    public function cancel(): static
     {
         $orderItem = $this->getOrderItem();
         $orderItem->setQtyInvoiced($orderItem->getQtyInvoiced() - $this->getQty());
@@ -183,7 +183,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      *
      * @return $this
      */
-    public function calcRowTotal()
+    public function calcRowTotal(): static
     {
         $invoice        = $this->getInvoice();
         $orderItem      = $this->getOrderItem();
@@ -212,10 +212,8 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Checking if the item is last
-     *
-     * @return bool
      */
-    public function isLast()
+    public function isLast(): bool
     {
         if ((string) (float) $this->getQty() == (string) (float) $this->getOrderItem()->getQtyToInvoice()) {
             return true;
@@ -229,7 +227,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -246,7 +244,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if (!$this->_orderItem == null) {
             $this->_orderItem->save();

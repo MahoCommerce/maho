@@ -100,13 +100,13 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
 
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

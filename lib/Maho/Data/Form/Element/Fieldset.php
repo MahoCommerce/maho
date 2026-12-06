@@ -43,11 +43,8 @@ class Fieldset extends AbstractElement
         $this->setType('fieldset');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '<fieldset id="' . $this->getHtmlId() . '"' . $this->serialize(['class']) . '>' . "\n";
         if ($this->getLegend()) {
@@ -73,10 +70,7 @@ class Fieldset extends AbstractElement
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function getSubFieldsetHtml()
+    public function getSubFieldsetHtml(): string
     {
         $html = '';
         foreach ($this->getSortedElements() as $element) {
@@ -87,11 +81,8 @@ class Fieldset extends AbstractElement
         return $html;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getDefaultHtml()
+    public function getDefaultHtml(): string
     {
         $html = '<div><h4>' . $this->getLegend() . '</h4>' . "\n";
         $html .= $this->getElementHtml();
@@ -120,9 +111,8 @@ class Fieldset extends AbstractElement
      *
      * @param string $key
      * @param int $direction
-     * @return Fieldset
      */
-    public function setSortElementsByAttribute($key, $direction = SORT_ASC)
+    public function setSortElementsByAttribute($key, $direction = SORT_ASC): static
     {
         $this->_sortChildrenByKey = $key;
         $this->_sortChildrenDirection = $direction;
@@ -134,7 +124,7 @@ class Fieldset extends AbstractElement
      *
      * @return list<AbstractElement>
      */
-    public function getSortedElements()
+    public function getSortedElements(): array
     {
         $elements = [];
         // sort children by value by specified key

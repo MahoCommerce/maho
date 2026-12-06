@@ -186,9 +186,8 @@ class Mage_Rss_Block_Catalog_Special extends Mage_Rss_Block_Catalog_Abstract
      *
      * @param \Maho\DataObject $a
      * @param \Maho\DataObject $b
-     * @return int
      */
-    public function sortByStartDate($a, $b)
+    public function sortByStartDate($a, $b): int
     {
         return $b['start_date'] <=> $a['start_date'];
     }

@@ -33,7 +33,7 @@ class Checkbox extends AbstractElement
      * @return list<string>
      */
     #[\Override]
-    public function getHtmlAttributes()
+    public function getHtmlAttributes(): array
     {
         return ['type', 'title', 'class', 'style', 'checked', 'onclick', 'onchange', 'disabled', 'tabindex'];
     }
@@ -56,9 +56,8 @@ class Checkbox extends AbstractElement
      * Set check status of checkbox
      *
      * @param bool $value
-     * @return Checkbox
      */
-    public function setIsChecked($value = false)
+    public function setIsChecked($value = false): static
     {
         $this->setData('checked', $value);
         return $this;

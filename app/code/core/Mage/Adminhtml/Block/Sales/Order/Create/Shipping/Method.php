@@ -23,10 +23,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method extends Mage_Admin
         return Mage::helper('sales')->__('Shipping Method');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-shipping-method';
     }

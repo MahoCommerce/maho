@@ -48,7 +48,7 @@ class Mage_Api2_Model_Multicall
      * @param Mage_Core_Model_Config_Element $subresource
      * @return $this
      */
-    protected function _callSubresource($subresource)
+    protected function _callSubresource($subresource): static
     {
         $bodyParams = $this->_getRequest()->getBodyParams();
         // check if subresource data exists in request
@@ -82,7 +82,7 @@ class Mage_Api2_Model_Multicall
      * @param array $requestData
      * @return $this
      */
-    protected function _internalCall($subresource, $requestData)
+    protected function _internalCall($subresource, $requestData): static
     {
         try {
             if (!is_array($requestData)) {
@@ -157,9 +157,8 @@ class Mage_Api2_Model_Multicall
      *
      * @param string $subresourceName
      * @param string $parentResourceIdFieldName
-     * @return string
      */
-    protected function _createSubresourceUri($subresourceName, $parentResourceIdFieldName = null)
+    protected function _createSubresourceUri($subresourceName, $parentResourceIdFieldName = null): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

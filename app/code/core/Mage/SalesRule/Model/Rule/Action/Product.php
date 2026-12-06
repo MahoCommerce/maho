@@ -14,7 +14,7 @@ class Mage_SalesRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_Ab
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([
             'rule_price' => Mage::helper('salesrule')->__('Special Price'),
@@ -26,7 +26,7 @@ class Mage_SalesRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_Ab
      * @return $this
      */
     #[\Override]
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
             'to_fixed'   => static::$translate ? Mage::helper('salesrule')->__('To Fixed Value') : 'To Fixed Value',
@@ -37,11 +37,8 @@ class Mage_SalesRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_Ab
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml() . Mage::helper('salesrule')->__("Update product's %s %s: %s", $this->getAttributeElement()->getHtml(), $this->getOperatorElement()->getHtml(), $this->getValueElement()->getHtml());
         $html .= $this->getRemoveLinkHtml();

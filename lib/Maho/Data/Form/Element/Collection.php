@@ -29,7 +29,7 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
      *
      * @var array<array-key, AbstractElement>
      */
-    private $_elements;
+    private array $_elements;
 
     /**
      * Elements container
@@ -113,9 +113,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
      * Add element to collection
      *
      * @param string|false $after
-     * @return AbstractElement
      */
-    public function add(AbstractElement $element, $after = false)
+    public function add(AbstractElement $element, $after = false): AbstractElement
     {
         // Set the Form for the node
         if ($this->_container->getForm() instanceof Form) {
@@ -148,9 +147,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
      * Sort elements by values using a user-defined comparison function
      *
      * @param mixed $callback
-     * @return self
      */
-    public function usort($callback)
+    public function usort($callback): static
     {
         usort($this->_elements, $callback);
         return $this;
@@ -160,9 +158,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
      * Remove element from collection
      *
      * @param mixed $elementId
-     * @return self
      */
-    public function remove($elementId)
+    public function remove($elementId): static
     {
         foreach ($this->_elements as $index => $element) {
             if ($elementId == $element->getId()) {

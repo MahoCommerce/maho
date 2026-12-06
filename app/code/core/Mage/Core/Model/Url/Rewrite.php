@@ -47,7 +47,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->hasCategoryId()) {
             $this->_cacheTag = [Mage_Catalog_Model_Category::CACHE_TAG, Mage_Core_Model_Store_Group::CACHE_TAG];
@@ -79,7 +79,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
      * @param string $path
      * @return $this
      */
-    public function loadByIdPath($path)
+    public function loadByIdPath($path): static
     {
         $this->setId(null)->load($path, 'id_path');
         return $this;
@@ -113,9 +113,8 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
 
     /**
      * @param string $key
-     * @return bool
      */
-    public function hasOption($key)
+    public function hasOption($key): bool
     {
         $optArr = explode(',', (string) $this->getOptions());
 

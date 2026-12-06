@@ -16,7 +16,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Address_Street extends
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $attribute = Mage::getSingleton('eav/config')->getAttribute('customer_address', 'street');
         $value  = $this->getValue();

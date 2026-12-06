@@ -24,11 +24,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Items extends Mage_Adminhtm
 
     /**
      * Retrieve invoice order
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getOrder()
+    public function getOrder(): \Mage_Sales_Model_Order
     {
         return $this->getShipment()->getOrder();
     }

@@ -73,10 +73,8 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Retrieve accept types understandable by requester in a form of array sorted by quality descending
-     *
-     * @return array
      */
-    public function getAcceptTypes()
+    public function getAcceptTypes(): array
     {
         $qualityToTypes = [];
         $orderedTypes   = [];
@@ -135,10 +133,9 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
     /**
      * Get Content-Type of request
      *
-     * @return string
      * @throws Mage_Api2_Exception
      */
-    public function getContentType()
+    public function getContentType(): string
     {
         $headerValue = $this->getHeader('Content-Type');
 
@@ -182,10 +179,9 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
     /**
      * Retrieve one of CRUD operation dependent on HTTP method
      *
-     * @return string
      * @throws Mage_Api2_Exception
      */
-    public function getOperation()
+    public function getOperation(): string
     {
         if (!$this->isGet() && !$this->isPost() && !$this->isPut() && !$this->isDelete()) {
             throw new Mage_Api2_Exception('Invalid request method', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
@@ -243,10 +239,8 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get an array of attribute codes requested by API user
-     *
-     * @return array
      */
-    public function getRequestedAttributes()
+    public function getRequestedAttributes(): array
     {
         $include = $this->getQuery(self::QUERY_PARAM_REQ_ATTRS, []);
 
@@ -273,7 +267,7 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
      *
      * @return string
      */
-    public function getVersion()
+    public function getVersion(): string|false
     {
         return $this->getHeader('Version');
     }
@@ -292,10 +286,8 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
     /**
      * It checks if the array in the request body is an associative one.
      * It is required for definition of the dynamic aaction type (multi or single)
-     *
-     * @return bool
      */
-    public function isAssocArrayInRequestBody()
+    public function isAssocArrayInRequestBody(): bool
     {
         $params = $this->getBodyParams();
         if (count($params)) {

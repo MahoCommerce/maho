@@ -107,9 +107,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param   int $websiteId
      * @param   int $customerGroupId
      * @param   string $couponCode
-     * @return  Mage_SalesRule_Model_Validator
      */
-    public function init($websiteId, $customerGroupId, $couponCode)
+    public function init($websiteId, $customerGroupId, $couponCode): static
     {
         $this->setWebsiteId($websiteId)
             ->setCustomerGroupId($customerGroupId)
@@ -236,10 +235,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Quote item free shipping ability check
      * This process not affect information about applied rules, coupon code etc.
      * This information will be added during discount amounts processing
-     *
-     * @return  Mage_SalesRule_Model_Validator
      */
-    public function processFreeShipping(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function processFreeShipping(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         $address = $this->_getAddress($item);
         $item->setFreeShipping(false);
@@ -275,7 +272,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function reset(Mage_Sales_Model_Quote_Address $address)
+    public function reset(Mage_Sales_Model_Quote_Address $address): static
     {
         if ($this->_isFirstTimeResetRun) {
             $address->setAppliedRuleIds('');
@@ -293,10 +290,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Quote item discount calculation process
      *
-     * @return Mage_SalesRule_Model_Validator
      * @throws Mage_Core_Exception
      */
-    public function process(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function process(Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         $this->usedNativeProcess = true;
         $address = $this->_getAddress($item);
@@ -705,7 +701,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param Mage_Sales_Model_Quote_Item_Abstract[] $items
      * @return $this
      */
-    public function processWeeeAmount(Mage_Sales_Model_Quote_Address $address, $items)
+    public function processWeeeAmount(Mage_Sales_Model_Quote_Address $address, $items): static
     {
         /** @var Mage_Weee_Helper_Data $helper */
         $helper = Mage::helper('weee');
@@ -810,9 +806,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param string $key
      * @param float $amount
      * @param Mage_Core_Model_Store $store
-     * @return float
      */
-    protected function _roundWithDeltas($key, $amount, $store)
+    protected function _roundWithDeltas($key, $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_roundingDeltas);
     }
@@ -823,9 +818,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param string $key
      * @param float $amount
      * @param Mage_Core_Model_Store $store
-     * @return float
      */
-    protected function _roundWithDeltasForBase($key, $amount, $store)
+    protected function _roundWithDeltasForBase($key, $amount, $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_baseRoundingDeltas);
     }
@@ -1121,10 +1115,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Apply discounts to shipping amount
-     *
-     * @return  Mage_SalesRule_Model_Validator
      */
-    public function processShippingAmount(Mage_Sales_Model_Quote_Address $address)
+    public function processShippingAmount(Mage_Sales_Model_Quote_Address $address): static
     {
         $shippingAmount = $address->getShippingAmountForDiscount();
         if ($shippingAmount !== null) {
@@ -1244,7 +1236,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param mixed $items
      * @return $this
      */
-    public function initTotals($items, Mage_Sales_Model_Quote_Address $address)
+    public function initTotals($items, Mage_Sales_Model_Quote_Address $address): static
     {
         $address->setCartFixedRules([]);
         $address->setData('cart_fixed_display_rules', []);
@@ -1308,7 +1300,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _maintainAddressCouponCode($address, $rule)
+    protected function _maintainAddressCouponCode($address, $rule): static
     {
         /*
         Rule is a part of rules collection, which includes only rules with 'No Coupon' type or with validated coupon.
@@ -1327,9 +1319,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @param   Mage_Sales_Model_Quote_Address $address
      * @param   Mage_SalesRule_Model_Rule $rule
-     * @return  Mage_SalesRule_Model_Validator
      */
-    protected function _addDiscountDescription($address, $rule)
+    protected function _addDiscountDescription($address, $rule): static
     {
         $description = $address->getDiscountDescriptionArray();
         $ruleLabel = $rule->getStoreLabel($address->getQuote()->getStore());
@@ -1403,9 +1394,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param Mage_SalesRule_Model_Rule $rule
-     * @return float
      */
-    protected function _getItemQty($item, $rule)
+    protected function _getItemQty($item, $rule): float
     {
         return $this->getRuleQty((float) $item->getTotalQty(), $rule);
     }
@@ -1422,7 +1412,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @param string $separator
      * @return $this
      */
-    public function prepareDescription($address, $separator = ', ')
+    public function prepareDescription($address, $separator = ', '): static
     {
         $descriptionArray = $address->getDiscountDescriptionArray();
         /** @see Mage_SalesRule_Model_Validator::_getAddress */

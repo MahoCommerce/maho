@@ -100,11 +100,9 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Return full file name with path
-     *
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the sitemaps mount, use getStoragePath()', since: '26.11')]
-    public function getPreparedFilename()
+    public function getPreparedFilename(): string
     {
         return $this->getPath() . $this->getSitemapFilename();
     }
@@ -178,7 +176,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Throwable
      */
-    public function generateXml()
+    public function generateXml(): static
     {
         $storeId = $this->getStoreId();
         $date = Mage::app()->getLocale()->todayUtc();

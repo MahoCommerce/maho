@@ -24,9 +24,8 @@ class Mage_Cron_Model_Resource_Schedule extends Mage_Core_Model_Resource_Db_Abst
      * @param int $scheduleId
      * @param String $newStatus
      * @param String $currentStatus
-     * @return bool
      */
-    public function trySetJobStatusAtomic($scheduleId, $newStatus, $currentStatus)
+    public function trySetJobStatusAtomic($scheduleId, $newStatus, $currentStatus): bool
     {
         $write = $this->_getWriteAdapter();
         $result = $write->update(

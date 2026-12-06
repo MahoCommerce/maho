@@ -16,7 +16,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Email_Sender extends Mage_Core_
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $value = $this->getValue();
         if (!preg_match("/^[\S ]+$/", $value)) {

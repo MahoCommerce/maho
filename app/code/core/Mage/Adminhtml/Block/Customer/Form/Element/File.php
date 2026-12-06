@@ -26,11 +26,9 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Form Element HTML
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('input-file');
         if ($this->getRequired()) {
@@ -52,10 +50,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Delete File CheckBox HTML
-     *
-     * @return string
      */
-    protected function _getDeleteCheckboxHtml()
+    protected function _getDeleteCheckboxHtml(): string
     {
         $html = '';
         if ($this->getValue() && !$this->getRequired() && !is_array($this->getValue())) {
@@ -85,10 +81,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Delete CheckBox SPAN Class name
-     *
-     * @return string
      */
-    protected function _getDeleteCheckboxSpanClass()
+    protected function _getDeleteCheckboxSpanClass(): string
     {
         return 'delete-file';
     }
@@ -105,10 +99,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return File preview link HTML
-     *
-     * @return string
      */
-    protected function _getPreviewHtml()
+    protected function _getPreviewHtml(): string
     {
         $html = '';
         if ($this->getValue() && !is_array($this->getValue())) {
@@ -129,10 +121,8 @@ class Mage_Adminhtml_Block_Customer_Form_Element_File extends \Maho\Data\Form\El
 
     /**
      * Return Hidden element with current value
-     *
-     * @return string
      */
-    protected function _getHiddenInput()
+    protected function _getHiddenInput(): string
     {
         return $this->_drawElementHtml('input', [
             'type'  => 'hidden',

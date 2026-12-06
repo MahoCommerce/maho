@@ -31,9 +31,8 @@ class Mage_Customer_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Check is attribute allowed
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return bool
      */
-    protected function _isAllowedAttribute($attribute, ?array $filter = null)
+    protected function _isAllowedAttribute($attribute, ?array $filter = null): bool
     {
         if (!is_null($filter)
             && !(in_array($attribute->getAttributeCode(), $filter)
@@ -50,9 +49,8 @@ class Mage_Customer_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Return list of allowed attributes
      *
      * @param Mage_Eav_Model_Entity_Abstract $entity
-     * @return array
      */
-    public function getAllowedAttributes($entity, ?array $filter = null)
+    public function getAllowedAttributes($entity, ?array $filter = null): array
     {
         $attributes = $entity->getResource()
                         ->loadAllAttributes($entity)

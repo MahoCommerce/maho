@@ -71,10 +71,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set customer object and setting customer id in session
-     *
-     * @return  Mage_Customer_Model_Session
      */
-    public function setCustomer(Mage_Customer_Model_Customer $customer)
+    public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         // check if customer is not confirmed
         if ($customer->isConfirmationRequired()) {
@@ -119,7 +117,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param int|null $id
      * @return $this
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): static
     {
         $this->setData('customer_id', $id);
         return $this;
@@ -144,7 +142,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param int|null $id
      * @return $this
      */
-    public function setCustomerGroupId($id)
+    public function setCustomerGroupId($id): static
     {
         $this->setData('customer_group_id', $id);
         return $this;
@@ -169,10 +167,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Checking customer login status
-     *
-     * @return bool
      */
-    public function isLoggedIn()
+    public function isLoggedIn(): bool
     {
         return (bool) $this->getId() && (bool) $this->checkCustomerId($this->getId());
     }
@@ -219,9 +215,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @param   string $username
      * @param   string $password
-     * @return  bool
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
+    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')
@@ -238,7 +233,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param Mage_Customer_Model_Customer $customer
      * @return $this
      */
-    public function setCustomerAsLoggedIn($customer)
+    public function setCustomerAsLoggedIn($customer): static
     {
         $this->setCustomer($customer);
         $this->renewSession();
@@ -251,9 +246,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * Authorization customer by identifier
      *
      * @param   int $customerId
-     * @return  bool
      */
-    public function loginById($customerId)
+    public function loginById($customerId): bool
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
         if ($customer->getId()) {
@@ -327,7 +321,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    public function logout()
+    public function logout(): static
     {
         if ($this->isLoggedIn()) {
             Mage::dispatchEvent('customer_logout', ['customer' => $this->getCustomer()]);
@@ -378,7 +372,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return $this
      */
-    protected function _logout()
+    protected function _logout(): static
     {
         $this->setId(null);
         $this->unsRememberMe();

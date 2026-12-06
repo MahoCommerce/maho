@@ -208,9 +208,8 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
      * Returns whether table exists
      *
      * @param string $table
-     * @return bool
      */
-    protected function _tableExists($table)
+    protected function _tableExists($table): bool
     {
         $rows = $this->_adapter->fetchAll('SHOW TABLES');
         foreach ($rows as $row) {
@@ -226,9 +225,8 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
      * Trims and lowercases identifier, to make common view of all of them
      *
      * @param string $identifier
-     * @return string
      */
-    protected function _prepareIdentifier($identifier)
+    protected function _prepareIdentifier($identifier): string
     {
         return strtolower(trim($identifier, "`\n\r\t"));
     }

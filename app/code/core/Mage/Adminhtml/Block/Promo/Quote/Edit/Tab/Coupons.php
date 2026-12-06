@@ -34,32 +34,26 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons extends Mage_Adminhtml_B
 
     /**
      * Returns status flag about this tab can be shown or not
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return $this->_isEditing();
     }
 
     /**
      * Returns status flag about this tab hidden or not
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return !$this->_isEditing();
     }
 
     /**
      * Check whether we edit existing rule or adding new one
-     *
-     * @return bool
      */
-    protected function _isEditing()
+    protected function _isEditing(): bool
     {
         $priceRule = Mage::registry('current_promo_quote_rule');
         return !is_null($priceRule->getRuleId());

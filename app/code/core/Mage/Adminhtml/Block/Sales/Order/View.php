@@ -235,82 +235,52 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
         return parent::getUrl($params, $params2);
     }
 
-    /**
-     * @return string
-     */
-    public function getEditUrl()
+    public function getEditUrl(): string
     {
         return $this->getUrl('*/sales_order_edit/start');
     }
 
-    /**
-     * @return string
-     */
-    public function getEmailUrl()
+    public function getEmailUrl(): string
     {
         return $this->getUrl('*/*/email');
     }
 
-    /**
-     * @return string
-     */
-    public function getCancelUrl()
+    public function getCancelUrl(): string
     {
         return $this->getUrl('*/*/cancel');
     }
 
-    /**
-     * @return string
-     */
-    public function getInvoiceUrl()
+    public function getInvoiceUrl(): string
     {
         return $this->getUrl('*/sales_order_invoice/start');
     }
 
-    /**
-     * @return string
-     */
-    public function getCreditmemoUrl()
+    public function getCreditmemoUrl(): string
     {
         return $this->getUrl('*/sales_order_creditmemo/start');
     }
 
-    /**
-     * @return string
-     */
-    public function getHoldUrl()
+    public function getHoldUrl(): string
     {
         return $this->getUrl('*/*/hold');
     }
 
-    /**
-     * @return string
-     */
-    public function getUnholdUrl()
+    public function getUnholdUrl(): string
     {
         return $this->getUrl('*/*/unhold');
     }
 
-    /**
-     * @return string
-     */
-    public function getShipUrl()
+    public function getShipUrl(): string
     {
         return $this->getUrl('*/sales_order_shipment/start');
     }
 
-    /**
-     * @return string
-     */
-    public function getCommentUrl()
+    public function getCommentUrl(): string
     {
         return $this->getUrl('*/*/comment');
     }
 
-    /**
-     * @return string
-     */
-    public function getReorderUrl()
+    public function getReorderUrl(): string
     {
         return $this->getUrl('*/sales_order_create/reorder');
     }
@@ -346,9 +316,8 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
 
     /**
      * @param string $action
-     * @return string
      */
-    public function getReviewPaymentUrl($action)
+    public function getReviewPaymentUrl($action): string
     {
         return $this->getUrl('*/*/reviewPayment', ['action' => $action]);
     }
@@ -364,11 +333,9 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Return header for view grid
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderHtml()
+    public function getHeaderHtml(): string
     {
         return '<h3 class="' . $this->getHeaderCssClass() . '">' . $this->escapeHtml($this->getHeaderText()) . '</h3>';
     }

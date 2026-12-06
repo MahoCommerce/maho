@@ -199,7 +199,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param  Mage_Admin_Model_User $user
      * @return $this
      */
-    public function refreshAcl($user = null)
+    public function refreshAcl($user = null): static
     {
         $user ??= $this->getUser();
         if (!$user) {
@@ -282,10 +282,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Check if user is logged in
-     *
-     * @return bool
      */
-    public function isLoggedIn()
+    public function isLoggedIn(): bool
     {
         return $this->getUser() && $this->getUser()->getId();
     }
@@ -305,9 +303,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * Setter whether the current/next page should be treated as first page after login
      *
      * @param bool $value
-     * @return static
      */
-    public function setIsFirstPageAfterLogin($value)
+    public function setIsFirstPageAfterLogin($value): static
     {
         $this->_isFirstPageAfterLogin = (bool) $value;
         return $this->setIsFirstVisit($this->_isFirstPageAfterLogin);

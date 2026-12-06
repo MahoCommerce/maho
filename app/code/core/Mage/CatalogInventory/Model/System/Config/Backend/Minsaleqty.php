@@ -15,7 +15,7 @@ class Mage_CatalogInventory_Model_System_Config_Backend_Minsaleqty extends Mage_
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         // Without a saved value, the admin form gives the config.xml node or false.
         $value = $this->getValue();
@@ -29,7 +29,7 @@ class Mage_CatalogInventory_Model_System_Config_Backend_Minsaleqty extends Mage_
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $value = $this->getValue();
         $value = Mage::helper('cataloginventory/minsaleqty')->makeStorableArrayFieldValue($value);

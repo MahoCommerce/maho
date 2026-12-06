@@ -64,11 +64,8 @@ class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Inde
         return [$data];
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         if ($attribute->getFrontendInput() != 'price') {
             return false;

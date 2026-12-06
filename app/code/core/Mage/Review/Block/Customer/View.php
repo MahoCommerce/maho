@@ -24,7 +24,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
      * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getProductData()
+    public function getProductData(): ?\Mage_Catalog_Model_Product
     {
         if ($this->getReviewId() && !$this->getProductCacheData()) {
             $product = Mage::getModel('catalog/product')
@@ -38,7 +38,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * @return Mage_Review_Model_Review
      */
-    public function getReviewData()
+    public function getReviewData(): ?\Mage_Review_Model_Review
     {
         if ($this->getReviewId() && !$this->getReviewCachedData()) {
             $this->setReviewCachedData(Mage::getModel('review/review')->load($this->getReviewId()));
@@ -58,7 +58,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
      * @return Mage_Rating_Model_Resource_Rating_Option_Vote_Collection|false false when the review has no vote, or when Mage_Rating is disabled
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRating()
+    public function getRating(): false|\Mage_Rating_Model_Resource_Rating_Option_Vote_Collection|null
     {
         if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             return false;
@@ -89,7 +89,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
      * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTotalReviews()
+    public function getTotalReviews(): ?int
     {
         if (!$this->getTotalReviewsCache()) {
             $this->setTotalReviewsCache((int) Mage::getModel('review/review')->getTotalReviews(
@@ -112,10 +112,8 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Check whether current customer is review owner
-     *
-     * @return bool
      */
-    public function isReviewOwner()
+    public function isReviewOwner(): bool
     {
         return ($this->getReviewData()->getCustomerId() == Mage::getSingleton('customer/session')->getCustomerId());
     }

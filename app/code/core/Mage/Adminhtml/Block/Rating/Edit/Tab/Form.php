@@ -91,7 +91,7 @@ class Mage_Adminhtml_Block_Rating_Edit_Tab_Form extends Mage_Adminhtml_Block_Wid
     }
 
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         return $this->_getWarningHtml() . parent::_toHtml();
     }

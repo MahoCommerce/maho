@@ -24,7 +24,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [
             [
@@ -44,7 +44,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    public function recordLogin(Mage_Admin_Model_User $user)
+    public function recordLogin(Mage_Admin_Model_User $user): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -117,7 +117,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $user)
+    protected function _afterSave(Mage_Core_Model_Abstract $user): static
     {
         $this->_unserializeExtraData($user);
         return $this;
@@ -142,7 +142,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @throws Exception
      */
     #[\Override]
-    public function delete(Mage_Core_Model_Abstract $user)
+    public function delete(Mage_Core_Model_Abstract $user): static
     {
         $this->_beforeDelete($user);
         $adapter = $this->_getWriteAdapter();
@@ -168,7 +168,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * @return $this|Mage_Core_Model_Abstract
      */
-    public function _saveRelations(Mage_Core_Model_Abstract $user)
+    public function _saveRelations(Mage_Core_Model_Abstract $user): \Mage_Core_Model_Abstract|static
     {
         $rolesIds = $user->getRoleIds();
         if (!is_array($rolesIds) || count($rolesIds) == 0) {
@@ -258,7 +258,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    public function add(Mage_Core_Model_Abstract $user)
+    public function add(Mage_Core_Model_Abstract $user): static
     {
         $dbh = $this->_getWriteAdapter();
         $aRoles = $this->hasAssigned2Role($user);
@@ -302,7 +302,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    public function deleteFromRole(Mage_Core_Model_Abstract $user)
+    public function deleteFromRole(Mage_Core_Model_Abstract $user): static
     {
         if ($user->getUserId() <= 0) {
             return $this;
@@ -379,7 +379,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param string $data
      * @return $this
      */
-    public function saveExtra($object, $data)
+    public function saveExtra($object, $data): static
     {
         if ($object->getId()) {
             $this->_getWriteAdapter()->update(
@@ -400,7 +400,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param int|bool $flag
      * @return $this
      */
-    public function saveReloadAclFlag($object, $flag)
+    public function saveReloadAclFlag($object, $flag): static
     {
         $userId = (int) $object->getId();
         if ($userId <= 0) {
@@ -515,10 +515,8 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Unserializes user extra data
-     *
-     * @return Mage_Core_Model_Abstract
      */
-    protected function _unserializeExtraData(Mage_Core_Model_Abstract $user)
+    protected function _unserializeExtraData(Mage_Core_Model_Abstract $user): Mage_Core_Model_Abstract
     {
         try {
             $extra = Mage::helper('core/unserializeArray')->unserialize($user->getData('extra'));

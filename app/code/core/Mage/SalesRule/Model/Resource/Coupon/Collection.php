@@ -27,7 +27,7 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addRuleToFilter($rule)
+    public function addRuleToFilter($rule): static
     {
         if ($rule instanceof Mage_SalesRule_Model_Rule) {
             $ruleId = $rule->getId();
@@ -56,7 +56,7 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addGeneratedCouponsFilter()
+    public function addGeneratedCouponsFilter(): static
     {
         $this->addFieldToFilter('is_primary', ['null' => 1])->addFieldToFilter('type', '1');
         return $this;

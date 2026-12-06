@@ -22,10 +22,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Address extends Mage_Admi
 
     /**
      * Return Header CSS Class
-     *
-     * @return string
      */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-shipping-address';
     }
@@ -36,7 +34,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Address extends Mage_Admi
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $this->setJsVariablePrefix('shippingAddress');
         parent::_prepareForm();
@@ -50,30 +48,24 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Address extends Mage_Admi
 
     /**
      * Return is shipping address flag
-     *
-     * @return bool
      */
-    public function getIsShipping()
+    public function getIsShipping(): bool
     {
         return true;
     }
 
     /**
      * Same as billing address flag
-     *
-     * @return bool
      */
-    public function getIsAsBilling()
+    public function getIsAsBilling(): bool
     {
         return (bool) $this->getCreateOrderModel()->getShippingAddress()->getSameAsBilling();
     }
 
     /**
      * Saving shipping address must be turned off, when it is the same as billing
-     *
-     * @return bool
      */
-    public function getDontSaveInAddressBook()
+    public function getDontSaveInAddressBook(): bool
     {
         return $this->getIsAsBilling();
     }
@@ -116,10 +108,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Address extends Mage_Admi
     /**
      * Return is address disabled flag
      * Return true is the quote is virtual
-     *
-     * @return bool
      */
-    public function getIsDisabled()
+    public function getIsDisabled(): bool
     {
         return $this->getQuote()->isVirtual();
     }

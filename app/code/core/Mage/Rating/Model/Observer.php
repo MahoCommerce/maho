@@ -12,11 +12,9 @@ class Mage_Rating_Model_Observer
 {
     /**
      * Cleanup product ratings after product delete
-     *
-     * @return Mage_Rating_Model_Observer
      */
     #[Maho\Config\Observer('catalog_product_delete_after_done', area: 'adminhtml')]
-    public function processProductAfterDeleteEvent(\Maho\Event\Observer $observer)
+    public function processProductAfterDeleteEvent(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $eventProduct */
         $eventProduct = $observer->getEvent()->getProduct();

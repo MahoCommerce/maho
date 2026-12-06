@@ -49,10 +49,8 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
 
     /**
      * Check Is Saleable Option
-     *
-     * @return bool
      */
-    public function isSaleable()
+    public function isSaleable(): bool
     {
         $saleable = 0;
         if ($this->getSelections()) {
@@ -84,10 +82,8 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
 
     /**
      * Check is multi Option selection
-     *
-     * @return bool
      */
-    public function isMultiSelection()
+    public function isMultiSelection(): bool
     {
         if ($this->getType() == 'checkbox' || $this->getType() == 'multi') {
             return true;

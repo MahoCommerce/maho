@@ -77,7 +77,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function aggregate()
+    public function aggregate(): static
     {
         $this->getResource()->aggregate($this);
         return $this;
@@ -92,10 +92,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         $product->setRatingSummary($product->getReviewSummary($storeId));
     }
 
-    /**
-     * @return int
-     */
-    public function getPendingStatus()
+    public function getPendingStatus(): int
     {
         return self::STATUS_PENDING;
     }
@@ -119,7 +116,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      *
      * @return array<string, string>|true
      */
-    public function validate()
+    public function validate(): array|true
     {
         $core = Mage::helper('core');
         $helper = Mage::helper('review');
@@ -161,7 +158,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function appendSummary($collection)
+    public function appendSummary($collection): static
     {
         $entityIds = [];
         foreach ($collection->getItems() as $item) {
@@ -206,10 +203,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * Check if current review approved or not
-     *
-     * @return bool
      */
-    public function isApproved()
+    public function isApproved(): bool
     {
         return $this->getStatusId() == self::STATUS_APPROVED;
     }
@@ -218,9 +213,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * Check if current review available on passed store
      *
      * @param int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public function isAvailableOnStore($store = null)
+    public function isAvailableOnStore($store = null): bool
     {
         $store = Mage::app()->getStore($store);
         if ($store) {
@@ -234,9 +228,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * Get review entity type id by code
      *
      * @param string $entityCode
-     * @return int|bool
      */
-    public function getEntityIdByCode($entityCode)
+    public function getEntityIdByCode($entityCode): int|false
     {
         return $this->getResource()->getEntityIdByCode($entityCode);
     }

@@ -34,7 +34,7 @@ class Mage_Adminhtml_Block_Tax_Class_Edit extends Mage_Adminhtml_Block_Widget_Fo
      * @param string $classType
      * @return $this
      */
-    public function setClassType($classType)
+    public function setClassType($classType): static
     {
         $this->getChild('form')->setClassType($classType);
         return $this;

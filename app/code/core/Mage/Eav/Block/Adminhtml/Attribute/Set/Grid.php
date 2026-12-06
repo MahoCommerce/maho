@@ -36,7 +36,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Grid extends Mage_Adminhtml_Block_W
      * @throws Exception
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('attribute_set_id', [
             'header'    => Mage::helper('eav')->__('ID'),

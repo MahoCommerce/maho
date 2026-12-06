@@ -75,7 +75,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * @param int $ruleId
      * @return $this
      */
-    public function deleteByRuleId($ruleId)
+    public function deleteByRuleId($ruleId): static
     {
         $conn = $this->_getWriteAdapter();
         $where = $conn->quoteInto('tax_calculation_rule_id = ?', (int) $ruleId);
@@ -120,7 +120,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * @param \Maho\DataObject $request
      * @return int
      */
-    public function getRate($request)
+    public function getRate($request): float|int
     {
         return $this->_calculateRate($this->_getRates($request));
     }
@@ -224,7 +224,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
      * @param float|int $rate
      * @return int
      */
-    protected function _collectPercent($percent, $rate)
+    protected function _collectPercent($percent, $rate): int|float
     {
         return (100 + $percent) * ($rate / 100);
     }

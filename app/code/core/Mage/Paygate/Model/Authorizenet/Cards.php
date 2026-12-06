@@ -35,7 +35,7 @@ class Mage_Paygate_Model_Authorizenet_Cards
      *
      * @return $this
      */
-    public function setPayment(Mage_Payment_Model_Info $payment)
+    public function setPayment(Mage_Payment_Model_Info $payment): static
     {
         $this->_payment = $payment;
         $paymentCardsInformation = $this->_payment->getAdditionalInformation(self::CARDS_NAMESPACE);
@@ -67,7 +67,7 @@ class Mage_Paygate_Model_Authorizenet_Cards
      * @param \Maho\DataObject $card
      * @return $this
      */
-    public function updateCard($card)
+    public function updateCard($card): static
     {
         $cardId = $card->getData(self::CARD_ID_KEY);
         if ($cardId && isset($this->_cards[$cardId])) {
@@ -83,7 +83,7 @@ class Mage_Paygate_Model_Authorizenet_Cards
      * @param string $cardId
      * @return \Maho\DataObject|false
      */
-    public function getCard($cardId)
+    public function getCard($cardId): \Maho\DataObject|false
     {
         if (isset($this->_cards[$cardId])) {
             return new \Maho\DataObject($this->_cards[$cardId]);
@@ -108,10 +108,8 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Return count of saved cards
-     *
-     * @return int
      */
-    public function getCardsCount()
+    public function getCardsCount(): int
     {
         $this->_isPaymentValid();
         return count($this->_cards);
@@ -119,30 +117,24 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Return processed amount for all cards
-     *
-     * @return float
      */
-    public function getProcessedAmount()
+    public function getProcessedAmount(): float
     {
         return $this->_getAmount(self::CARD_PROCESSED_AMOUNT_KEY);
     }
 
     /**
      * Return captured amount for all cards
-     *
-     * @return float
      */
-    public function getCapturedAmount()
+    public function getCapturedAmount(): float
     {
         return $this->_getAmount(self::CARD_CAPTURED_AMOUNT_KEY);
     }
 
     /**
      * Return refunded amount for all cards
-     *
-     * @return float
      */
-    public function getRefundedAmount()
+    public function getRefundedAmount(): float
     {
         return $this->_getAmount(self::CARD_REFUNDED_AMOUNT_KEY);
     }
@@ -152,7 +144,7 @@ class Mage_Paygate_Model_Authorizenet_Cards
      *
      * @return $this
      */
-    public function flushCards()
+    public function flushCards(): static
     {
         $this->_cards = [];
         $this->_payment->setAdditionalInformation(self::CARDS_NAMESPACE);

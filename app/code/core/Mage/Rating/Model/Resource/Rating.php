@@ -28,7 +28,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _initUniqueFields()
+    protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [[
             'field' => 'rating_code',
@@ -67,7 +67,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterLoad($object);
 
@@ -112,7 +112,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterSave($object);
 
@@ -207,7 +207,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $object)
+    protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterDelete($object);
         if (!$this->isModuleEnabled('Mage_Review', 'rating')) {
@@ -424,7 +424,7 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * @param int $productId
      * @return $this
      */
-    public function deleteAggregatedRatingsByProductId($productId)
+    public function deleteAggregatedRatingsByProductId($productId): static
     {
         $entityId = $this->getEntityIdByCode(Mage_Rating_Model_Rating::ENTITY_PRODUCT_CODE);
         $adapter  = $this->_getWriteAdapter();

@@ -41,7 +41,7 @@ class Mage_Newsletter_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('customer_save_after')]
-    public function subscribeCustomer(\Maho\Event\Observer $observer)
+    public function subscribeCustomer(\Maho\Event\Observer $observer): static
     {
         $customer = $observer->getEvent()->getCustomer();
         if (($customer instanceof Mage_Customer_Model_Customer)) {
@@ -56,7 +56,7 @@ class Mage_Newsletter_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('customer_delete_after')]
-    public function customerDeleted(\Maho\Event\Observer $observer)
+    public function customerDeleted(\Maho\Event\Observer $observer): static
     {
         $subscriber = Mage::getModel('newsletter/subscriber')
             ->loadByEmail($observer->getEvent()->getCustomer()->getEmail());

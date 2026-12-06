@@ -60,7 +60,7 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
      * @param string|null $name
      * @return $this
      */
-    public function addBcc(#[\SensitiveParameter] $email, $name = null)
+    public function addBcc(#[\SensitiveParameter] $email, $name = null): static
     {
         $this->_bccNames[] = $name;
         $this->_bccEmails[] = $email;
@@ -90,7 +90,7 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
      *
      * @return $this
      */
-    public function addAttachment(Mage_Core_Model_Email_Attachment $attachment)
+    public function addAttachment(Mage_Core_Model_Email_Attachment $attachment): static
     {
         $this->_attachments[] = $attachment;
         return $this;
@@ -101,7 +101,7 @@ class Mage_Core_Model_Email_Info extends \Maho\DataObject
      *
      * @return $this
      */
-    public function addPdfAttachment(string $sourceModel, string $entityModel, int $entityId, string $filename)
+    public function addPdfAttachment(string $sourceModel, string $entityModel, int $entityId, string $filename): static
     {
         return $this->addAttachment(
             new Mage_Core_Model_Email_Attachment($sourceModel, $entityModel, $entityId, $filename),

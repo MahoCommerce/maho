@@ -51,9 +51,8 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      * @param string $baseTmpPath
      * @param string $basePath
      * @param string $file
-     * @return string
      */
-    protected function _moveFileFromTmp($baseTmpPath, $basePath, $file)
+    protected function _moveFileFromTmp($baseTmpPath, $basePath, $file): string
     {
         if (strrpos($file, '.tmp') == strlen($file) - 4) {
             $file = substr($file, 0, -4);
@@ -106,10 +105,9 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      *
      * @param string $path
      * @param string|null $file
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getStoragePath()', since: '26.11')]
-    public function getFilePath($path, $file)
+    public function getFilePath($path, $file): string
     {
         if ($file === null || $file === '') {
             return $path . DS;
@@ -126,9 +124,8 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      * Replace slashes with directory separator
      *
      * @param string $file
-     * @return string
      */
-    protected function _prepareFileForPath($file)
+    protected function _prepareFileForPath($file): string
     {
         return str_replace('/', DS, $file);
     }
@@ -137,9 +134,8 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      * Return file name form file path
      *
      * @param string $pathFile
-     * @return string
      */
-    public function getFileFromPathFile($pathFile)
+    public function getFileFromPathFile($pathFile): string
     {
         return substr($pathFile, strrpos($this->_prepareFileForPath($pathFile), DS) + 1);
     }

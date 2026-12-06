@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Report_Sales_Sales_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    public function getResourceCollectionName()
+    public function getResourceCollectionName(): string
     {
         return ($this->getFilterData()->getData('report_type') == 'updated_at_order')
             ? 'sales/report_order_updatedat_collection'

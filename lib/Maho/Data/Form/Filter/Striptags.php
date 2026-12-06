@@ -19,10 +19,9 @@ class Striptags implements FilterInterface
      * Returns the result of filtering $value
      *
      * @param string $value
-     * @return string
      */
     #[\Override]
-    public function inputFilter($value)
+    public function inputFilter($value): string
     {
         return strip_tags((string) $value);
     }

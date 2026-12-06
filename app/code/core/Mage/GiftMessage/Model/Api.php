@@ -33,9 +33,9 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
      * @param String $entityId
      * @param Mage_Core_Controller_Request_Http $request
      * @param Mage_Sales_Model_Quote $quote
-     * @return array
+     * @return array<string, mixed>|\stdClass
      */
-    protected function _setGiftMessage($entityId, $request, $quote)
+    protected function _setGiftMessage($entityId, $request, $quote): array|\stdClass
     {
         /**
          * Below code will catch exceptions only in DeveloperMode
@@ -61,7 +61,7 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
      * @param string $store
      * @return array[]
      */
-    public function setForQuote($quoteId, $giftMessage, $store = null)
+    public function setForQuote($quoteId, $giftMessage, $store = null): \stdClass|array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -84,9 +84,8 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
      * @param int $quoteId
      * @param array $productsAndMessages
      * @param string $store
-     * @return array
      */
-    public function setForQuoteProduct($quoteId, $productsAndMessages, $store = null)
+    public function setForQuoteProduct($quoteId, $productsAndMessages, $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -139,7 +138,7 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
      * @param string $store
      * @return array[]
      */
-    public function setForQuoteItem($quoteItemId, $giftMessage, $store = null)
+    public function setForQuoteItem($quoteItemId, $giftMessage, $store = null): \stdClass|array
     {
         /** @var Mage_Sales_Model_Quote_Item $quoteItem */
         $quoteItem = Mage::getModel('sales/quote_item')->load($quoteItemId);

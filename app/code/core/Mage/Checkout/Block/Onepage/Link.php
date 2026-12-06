@@ -17,18 +17,12 @@ class Mage_Checkout_Block_Onepage_Link extends Mage_Core_Block_Template
         return $this->getUrl('checkout/onepage', ['_secure' => true]);
     }
 
-    /**
-     * @return bool
-     */
-    public function isDisabled()
+    public function isDisabled(): bool
     {
         return !Mage::getSingleton('checkout/session')->getQuote()->validateMinimumAmount();
     }
 
-    /**
-     * @return bool
-     */
-    public function isPossibleOnepageCheckout()
+    public function isPossibleOnepageCheckout(): bool
     {
         /** @var Mage_Checkout_Helper_Data $helper */
         $helper = $this->helper('checkout');

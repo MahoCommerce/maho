@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->getProduct()->getCategoriesReadonly();
     }
@@ -55,10 +55,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
 
     /**
      * Forms string out of getCategoryIds()
-     *
-     * @return string
      */
-    public function getIdsString()
+    public function getIdsString(): string
     {
         return implode(',', $this->getCategoryIds());
     }
@@ -100,15 +98,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node)
+    protected function _isParentSelectedCategory($node): bool
     {
-        foreach ($this->_getSelectedNodes() as $selected) {
-            if (in_array($node->getId(), explode('/', $selected->getPathId()))) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->_getSelectedNodes(), fn(\Maho\Data\Tree\Node $selected): bool => in_array($node->getId(), explode('/', $selected->getPathId())));
     }
 
     /**

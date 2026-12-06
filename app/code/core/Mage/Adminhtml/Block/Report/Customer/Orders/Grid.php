@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Report_Customer_Orders_Grid extends Mage_Adminhtml_Bl
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         parent::_prepareCollection();
         $this->getCollection()->initReport('reports/customer_orders_collection');

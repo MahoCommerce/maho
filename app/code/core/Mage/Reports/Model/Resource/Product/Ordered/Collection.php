@@ -18,7 +18,7 @@ class Mage_Reports_Model_Resource_Product_Ordered_Collection extends Mage_Report
      * @return $this
      */
     #[\Override]
-    protected function _joinFields($from = '', $to = '')
+    protected function _joinFields($from = '', $to = ''): static
     {
         $this->addAttributeToSelect('*')
             ->addOrderedQty($from, $to)

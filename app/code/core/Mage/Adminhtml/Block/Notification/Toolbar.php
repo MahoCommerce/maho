@@ -31,10 +31,9 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
     /**
      * Check is show toolbar
      *
-     * @return bool
      * @throws Exception
      */
-    public function isShow()
+    public function isShow(): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_AdminNotification')) {
             return false;
@@ -110,7 +109,7 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
      *
      * @return string
      */
-    public function getLatestNotice()
+    public function getLatestNotice(): ?string
     {
         return  $this->_getHelper()
             ->getLatestNotice()->getTitle();
@@ -121,7 +120,7 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
      *
      * @return string
      */
-    public function getLatestNoticeUrl()
+    public function getLatestNoticeUrl(): ?string
     {
         return $this->_getHelper()->getLatestNotice()->getUrl();
     }

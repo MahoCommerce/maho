@@ -21,7 +21,7 @@ class Mage_Adminhtml_Eav_SetController extends Mage_Adminhtml_Controller_Eav_Set
     public const string ADMIN_RESOURCE = 'system/attributes';
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return $this->isEntityTypeAllowed() && $this->getPageSettings()->hasSets();
     }

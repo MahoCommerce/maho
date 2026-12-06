@@ -16,7 +16,7 @@ class Mage_Review_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('tag_tag_product_collection_load_after', area: 'frontend')]
-    public function tagProductCollectionLoadAfter(\Maho\Event\Observer $observer)
+    public function tagProductCollectionLoadAfter(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Tag_Model_Resource_Product_Collection $collection */
         $collection = $observer->getEvent()->getCollection();
@@ -32,7 +32,7 @@ class Mage_Review_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_after_done', area: 'adminhtml')]
-    public function processProductAfterDeleteEvent(\Maho\Event\Observer $observer)
+    public function processProductAfterDeleteEvent(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Product $eventProduct */
         $eventProduct = $observer->getEvent()->getProduct();
@@ -49,7 +49,7 @@ class Mage_Review_Model_Observer
      * @return $this
      */
     #[Maho\Config\Observer('catalog_block_product_list_collection', area: 'frontend')]
-    public function catalogBlockProductCollectionBeforeToHtml(\Maho\Event\Observer $observer)
+    public function catalogBlockProductCollectionBeforeToHtml(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $productCollection */
         $productCollection = $observer->getEvent()->getCollection();

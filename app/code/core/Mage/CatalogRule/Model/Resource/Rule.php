@@ -88,7 +88,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->hasWebsiteIds()) {
             $websiteIds = $object->getWebsiteIds();
@@ -210,7 +210,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @throws Exception
      * @return $this
      */
-    public function updateRuleProductData(Mage_CatalogRule_Model_Rule $rule)
+    public function updateRuleProductData(Mage_CatalogRule_Model_Rule $rule): static
     {
         $ruleId = (int) $rule->getId();
         $write  = $this->_getWriteAdapter();
@@ -267,7 +267,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      *
      * @return $this
      */
-    public function removeCatalogPricesForDateRange($fromDate, $toDate, $productId = null)
+    public function removeCatalogPricesForDateRange($fromDate, $toDate, $productId = null): static
     {
         $write = $this->_getWriteAdapter();
         $conds = [];
@@ -306,7 +306,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      *
      * @return $this
      */
-    public function deleteOldData($date, $productId = null)
+    public function deleteOldData($date, $productId = null): static
     {
         $write = $this->_getWriteAdapter();
         $conds = [];
@@ -424,7 +424,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @throws Exception
      * @return $this
      */
-    public function applyAllRules($product = null)
+    public function applyAllRules($product = null): static
     {
         $this->_reindexCatalogRule($product);
         return $this;

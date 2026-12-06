@@ -37,7 +37,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      * @param bool $loadDefault
      * @return $this
      */
-    public function setLoadDefault($loadDefault)
+    public function setLoadDefault($loadDefault): static
     {
         $this->setFlag('load_default_website', (bool) $loadDefault);
         return $this;
@@ -76,7 +76,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      * @param int $ids|array
      * @return $this
      */
-    public function addIdFilter($ids)
+    public function addIdFilter($ids): static
     {
         if (is_array($ids)) {
             if (empty($ids)) {
@@ -111,7 +111,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      *
      * @return $this
      */
-    public function joinGroupAndStore()
+    public function joinGroupAndStore(): static
     {
         if (!$this->getFlag('groups_and_stores_joined')) {
             $this->_idFieldName = 'website_group_store';

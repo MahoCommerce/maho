@@ -13,11 +13,9 @@ class Mage_ConfigurableSwatches_Model_Observer extends Mage_Core_Model_Abstract
     /**
      * Attach children products after product list load
      * Observes: catalog_block_product_list_collection
-     *
-     * @return void
      */
     #[Maho\Config\Observer('catalog_block_product_list_collection', area: 'frontend')]
-    public function productListCollectionLoadAfter(\Maho\Event\Observer $observer)
+    public function productListCollectionLoadAfter(\Maho\Event\Observer $observer): void
     {
         if (!Mage::helper('configurableswatches')->isEnabled()) {
             return;

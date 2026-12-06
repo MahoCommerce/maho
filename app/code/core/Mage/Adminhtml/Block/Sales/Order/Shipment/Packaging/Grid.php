@@ -69,10 +69,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
 
     /**
      * Can display customs value
-     *
-     * @return bool
      */
-    public function displayCustomsValue()
+    public function displayCustomsValue(): bool
     {
         $storeId = $this->getShipment()->getStoreId();
         $order = $this->getShipment()->getOrder();
@@ -92,9 +90,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
      * Format price
      *
      * @param   float $value
-     * @return  string
      */
-    public function formatPrice($value)
+    public function formatPrice($value): string
     {
         return sprintf('%.2F', $value);
     }

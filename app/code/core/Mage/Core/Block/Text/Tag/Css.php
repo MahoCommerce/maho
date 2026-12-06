@@ -25,7 +25,7 @@ class Mage_Core_Block_Text_Tag_Css extends Mage_Core_Block_Text_Tag
      * @param string|null $type
      * @return Mage_Core_Block_Text_Tag_Css
      */
-    public function setHref($href, $type = null)
+    public function setHref($href, $type = null): \Mage_Core_Block_Text_Tag
     {
         $type = (string) $type;
         if (empty($type)) {

@@ -59,7 +59,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * @param int $store
      * @return $this
      */
-    public function setStoreId($store)
+    public function setStoreId($store): static
     {
         $this->_storeId = $store;
         return $this;
@@ -102,9 +102,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Check is category link
      *
      * @param int $categoryId
-     * @return bool
      */
-    protected function _isCategoryLink($categoryId)
+    protected function _isCategoryLink($categoryId): bool
     {
         if ($this->getProduct()) {
             return true;
@@ -140,7 +139,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getLastViewedUrl()
+    public function getLastViewedUrl(): ?string
     {
         if ($productId = Mage::getSingleton('catalog/session')->getLastViewedProductId()) {
             $product = Mage::getModel('catalog/product')->load($productId);
@@ -209,10 +208,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is Global Price
-     *
-     * @return bool
      */
-    public function isPriceGlobal()
+    public function isPriceGlobal(): bool
     {
         return $this->getPriceScope() == self::PRICE_SCOPE_GLOBAL;
     }
@@ -390,29 +387,24 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
-     * @return bool
      */
-    public function shouldSaveUrlRewritesHistory($storeId = null)
+    public function shouldSaveUrlRewritesHistory($storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_SEO_SAVE_HISTORY, $storeId);
     }
 
     /**
      * Check if the store is configured to use static URLs for media
-     *
-     * @return bool
      */
-    public function isUsingStaticUrlsAllowed()
+    public function isUsingStaticUrlsAllowed(): bool
     {
         return Mage::getStoreConfigFlag(self::CONFIG_USE_STATIC_URLS, $this->_storeId);
     }
 
     /**
      * Check if the parsing of URL directives is allowed for the catalog
-     *
-     * @return bool
      */
-    public function isUrlDirectivesParsingAllowed()
+    public function isUrlDirectivesParsingAllowed(): bool
     {
         return Mage::getStoreConfigFlag(self::CONFIG_PARSE_URL_DIRECTIVES, $this->_storeId);
     }
@@ -449,10 +441,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     }
     /**
      * Check if Minimum Advertised Price is enabled
-     *
-     * @return bool
      */
-    public function isMsrpEnabled()
+    public function isMsrpEnabled(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_MSRP_ENABLED, $this->_storeId);
     }
@@ -469,10 +459,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if MAP apply to all products
-     *
-     * @return bool
      */
-    public function isMsrpApplyToAll()
+    public function isMsrpApplyToAll(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_MSRP_APPLY_TO_ALL, $this->_storeId);
     }
@@ -562,9 +550,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Check whether MAP applied to product Product Type
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function canApplyMsrpToProductType($product)
+    public function canApplyMsrpToProductType($product): bool
     {
         if ($this->_mapApplyToProductType === null) {
             /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
@@ -609,9 +596,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Whether to display items count for each filter option
      * @param int $storeId Store view ID
-     * @return bool
      */
-    public function shouldDisplayProductCountOnLayer($storeId = null)
+    public function shouldDisplayProductCountOnLayer($storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_DISPLAY_PRODUCT_COUNT, $storeId);
     }

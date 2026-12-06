@@ -54,7 +54,7 @@ class Mage_ProductAlert_Model_Observer
      *
      * @return Mage_Core_Model_Website[]
      */
-    protected function _getWebsites()
+    protected function _getWebsites(): ?array
     {
         if (is_null($this->_websites)) {
             try {
@@ -71,7 +71,7 @@ class Mage_ProductAlert_Model_Observer
      *
      * @return $this
      */
-    protected function _processPrice(Mage_ProductAlert_Model_Email $emailAlertModel)
+    protected function _processPrice(Mage_ProductAlert_Model_Email $emailAlertModel): static
     {
         $emailAlertModel->setType('price');
         $originalStore = Mage::app()->getStore();
@@ -157,7 +157,7 @@ class Mage_ProductAlert_Model_Observer
      *
      * @return $this
      */
-    protected function _processStock(Mage_ProductAlert_Model_Email $emailAlertModel)
+    protected function _processStock(Mage_ProductAlert_Model_Email $emailAlertModel): static
     {
         $emailAlertModel->setType('stock');
         $originalStore = Mage::app()->getStore();
@@ -244,7 +244,7 @@ class Mage_ProductAlert_Model_Observer
      *
      * @return $this
      */
-    protected function _sendErrorEmail()
+    protected function _sendErrorEmail(): static
     {
         if (count($this->_errors)) {
             if (!Mage::getStoreConfig(self::XML_PATH_ERROR_TEMPLATE)) {
@@ -273,7 +273,7 @@ class Mage_ProductAlert_Model_Observer
      * @return $this
      */
     #[Maho\Config\CronJob('catalog_product_alert', configPath: 'crontab/jobs/catalog_product_alert/schedule/cron_expr')]
-    public function process()
+    public function process(): static
     {
         $email = Mage::getModel('productalert/email');
         $this->_processPrice($email);

@@ -863,9 +863,8 @@ class Select implements \Stringable
      *
      * @param string $table
      * @param string|Expr $cond
-     * @return bool
      */
-    protected function _findTableInCond($table, $cond)
+    protected function _findTableInCond($table, $cond): bool
     {
         $cond  = (string) $cond;
         $quote = '`';

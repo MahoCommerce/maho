@@ -25,7 +25,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function getValues($storeId)
+    public function getValues($storeId): static
     {
         $this->addPriceToResult($storeId)
              ->addTitleToResult($storeId);
@@ -39,7 +39,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function addTitlesToResult($storeId)
+    public function addTitlesToResult($storeId): static
     {
         $adapter = $this->getConnection();
         $optionTypePriceTable = $this->getTable('catalog/product_option_type_price');
@@ -107,7 +107,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function addTitleToResult($storeId)
+    public function addTitleToResult($storeId): static
     {
         $optionTitleTable = $this->getTable('catalog/product_option_type_title');
         $titleExpr = $this->getConnection()
@@ -140,7 +140,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function addPriceToResult($storeId)
+    public function addPriceToResult($storeId): static
     {
         $optionTypeTable = $this->getTable('catalog/product_option_type_price');
         $priceExpr = $this->getConnection()

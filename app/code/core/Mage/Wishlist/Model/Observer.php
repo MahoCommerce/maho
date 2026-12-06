@@ -28,10 +28,9 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
      * Check move quote item to wishlist request
      *
      * @param \Maho\Event\Observer $observer
-     * @return  Mage_Wishlist_Model_Observer
      */
     #[Maho\Config\Observer('checkout_cart_update_items_before')]
-    public function processCartUpdateBefore($observer)
+    public function processCartUpdateBefore($observer): static
     {
         $cart = $observer->getEvent()->getCart();
         $data = $observer->getEvent()->getInfo();
@@ -130,7 +129,7 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend')]
-    public function customerLogin(\Maho\Event\Observer $observer)
+    public function customerLogin(\Maho\Event\Observer $observer): static
     {
         Mage::helper('wishlist')->calculate();
 
@@ -143,7 +142,7 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend')]
-    public function customerLogout(\Maho\Event\Observer $observer)
+    public function customerLogout(\Maho\Event\Observer $observer): static
     {
         Mage::getSingleton('customer/session')->setWishlistItemCount(0);
 

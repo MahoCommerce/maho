@@ -57,7 +57,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    public function catalogProductDelete(Mage_Index_Model_Event $event)
+    public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_price_parent_ids'])) {
@@ -122,7 +122,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    public function catalogProductSave(Mage_Index_Model_Event $event)
+    public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
         $productId = (int) $event->getEntityPk();
         $data = $event->getNewData();
@@ -181,7 +181,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    public function catalogProductMassAction(Mage_Index_Model_Event $event)
+    public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
         $data = $event->getNewData();
         if (empty($data['reindex_price_product_ids'])) {
@@ -319,7 +319,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * @return array<string, Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface>
      * @throws \RuntimeException
      */
-    public function getTypeIndexers()
+    public function getTypeIndexers(): array
     {
         if (is_null($this->_indexers)) {
             $this->_indexers = [];
@@ -347,7 +347,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * @return $this
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): static
     {
         $this->useIdxTable(true);
         // A partial reindex rebuilds the same website date, tier price and group price tables
@@ -520,7 +520,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      *
      * @return $this
      */
-    protected function _prepareWebsiteDateTable()
+    protected function _prepareWebsiteDateTable(): static
     {
         $write = $this->_getWriteAdapter();
 

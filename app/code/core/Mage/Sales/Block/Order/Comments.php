@@ -30,7 +30,7 @@ class Mage_Sales_Block_Order_Comments extends Mage_Core_Block_Template
      * @param Mage_Sales_Model_Abstract $entity
      * @return $this
      */
-    public function setEntity($entity)
+    public function setEntity($entity): static
     {
         $this->_entity = $entity;
         $this->_commentCollection = null; // Changing model and resource model can lead to change of comment collection
@@ -76,10 +76,8 @@ class Mage_Sales_Block_Order_Comments extends Mage_Core_Block_Template
 
     /**
      * Returns whether there are comments to show on frontend
-     *
-     * @return bool
      */
-    public function hasComments()
+    public function hasComments(): bool
     {
         return $this->getComments()->count() > 0;
     }

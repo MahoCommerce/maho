@@ -20,9 +20,8 @@ class Mage_CatalogInventory_Model_Stock_Item_Api extends Mage_Catalog_Model_Api_
 
     /**
      * @param array $productIds
-     * @return array
      */
-    public function items($productIds)
+    public function items($productIds): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -60,10 +59,9 @@ class Mage_CatalogInventory_Model_Stock_Item_Api extends Mage_Catalog_Model_Api_
     /**
      * @param string $productId
      * @param array $data
-     * @return bool
      * @throws Mage_Api_Exception
      */
-    public function update($productId, $data)
+    public function update($productId, $data): bool
     {
         $product = Mage::getModel('catalog/product');
 

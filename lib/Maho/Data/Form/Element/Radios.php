@@ -38,11 +38,8 @@ class Radios extends AbstractElement
         return $separator;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '';
         $value = $this->getValue();

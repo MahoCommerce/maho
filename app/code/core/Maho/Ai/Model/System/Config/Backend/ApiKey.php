@@ -26,7 +26,7 @@ class Maho_Ai_Model_System_Config_Backend_ApiKey extends Mage_Adminhtml_Model_Sy
     private bool $shouldFetchModels = false;
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $newValue = (string) $this->getValue();
         $oldValue = (string) $this->getOldValue();
@@ -45,7 +45,7 @@ class Maho_Ai_Model_System_Config_Backend_ApiKey extends Mage_Adminhtml_Model_Sy
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
 

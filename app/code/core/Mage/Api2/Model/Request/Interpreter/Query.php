@@ -23,7 +23,7 @@ class Mage_Api2_Model_Request_Interpreter_Query implements Mage_Api2_Model_Reque
      * @throws Exception|Mage_Api2_Exception
      */
     #[\Override]
-    public function interpret($body)
+    public function interpret($body): array
     {
         if (!is_string($body)) {
             throw new Exception(sprintf('Invalid data type "%s". String expected.', gettype($body)));
@@ -45,10 +45,9 @@ class Mage_Api2_Model_Request_Interpreter_Query implements Mage_Api2_Model_Reque
      * Returns true if and only if the query string passes validation.
      *
      * @param  string $query The query to validate
-     * @return bool
      * @link   http://www.faqs.org/rfcs/rfc2396.html
      */
-    protected function _validateQuery($query)
+    protected function _validateQuery($query): int|false
     {
         return preg_match(self::URI_VALIDATE_PATTERN, $query);
     }

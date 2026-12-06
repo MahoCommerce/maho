@@ -15,9 +15,8 @@ class Mage_Reports_Model_Totals
      * @param Mage_Adminhtml_Block_Report_Grid $grid
      * @param string $from
      * @param string $to
-     * @return \Maho\DataObject
      */
-    public function countTotals($grid, $from, $to)
+    public function countTotals($grid, $from, $to): \Maho\DataObject
     {
         $columns = [];
         foreach ($grid->getColumns() as $col) {

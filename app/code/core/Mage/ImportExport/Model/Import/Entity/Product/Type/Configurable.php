@@ -132,21 +132,18 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      * Have we check attribute for is_required? Used as last chance to disable this type of check.
      *
      * @param string $attrCode
-     * @return bool
      */
     #[\Override]
-    protected function _isAttributeRequiredCheckNeeded($attrCode)
+    protected function _isAttributeRequiredCheckNeeded($attrCode): bool
     {
         return !$this->_isAttributeSuper($attrCode); // do not check super attributes
     }
 
     /**
      * Is attribute is super-attribute?
-     *
      * @param string $attrCode
-     * @return bool
      */
-    protected function _isAttributeSuper($attrCode)
+    protected function _isAttributeSuper($attrCode): bool
     {
         return isset($this->_superAttributes[$attrCode]);
     }
@@ -190,7 +187,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      *
      * @return $this
      */
-    protected function _loadSkuSuperAttributeValues()
+    protected function _loadSkuSuperAttributeValues(): static
     {
         if ($this->_superAttributes) {
             $attrSetIdToName   = $this->_entityModel->getAttrSetIdToName();
@@ -240,7 +237,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      *
      * @return $this
      */
-    protected function _loadSkuSuperData()
+    protected function _loadSkuSuperData(): static
     {
         if (!$this->_skuSuperData) {
             $connection = $this->_entityModel->getConnection();
@@ -314,10 +311,9 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      * Save product type specific data.
      *
      * @throws Exception
-     * @return Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
      */
     #[\Override]
-    public function saveData()
+    public function saveData(): static
     {
         $connection      = $this->_entityModel->getConnection();
         $mainTable       = Mage::getSingleton('core/resource')->getTableName('catalog/product_super_attribute');

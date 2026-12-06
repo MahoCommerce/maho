@@ -34,11 +34,9 @@ class Image extends AbstractElement
 
     /**
      * Return element html code
-     *
-     * @return string
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $html = '';
 
@@ -65,10 +63,8 @@ class Image extends AbstractElement
 
     /**
      * Return html code of delete checkbox element
-     *
-     * @return string
      */
-    protected function _getDeleteCheckbox()
+    protected function _getDeleteCheckbox(): string
     {
         $html = '';
         if ($this->getValue()) {
@@ -89,10 +85,8 @@ class Image extends AbstractElement
 
     /**
      * Return html code of hidden element
-     *
-     * @return string
      */
-    protected function _getHiddenInput()
+    protected function _getHiddenInput(): string
     {
         $value = $this->getValue();
         // Don't output hidden input for array values (delete checkbox)

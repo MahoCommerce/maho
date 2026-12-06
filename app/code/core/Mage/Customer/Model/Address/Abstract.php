@@ -67,10 +67,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Get full customer name
-     *
-     * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         $name = '';
         $config = Mage::getSingleton('eav/config');
@@ -151,9 +149,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * @param string $street
-     * @return Mage_Customer_Model_Address_Abstract
      */
-    public function setStreetFull($street)
+    public function setStreetFull($street): static
     {
         return $this->setStreet($street);
     }
@@ -356,7 +353,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $this->getRegion();
@@ -477,7 +474,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      * @param string $error
      * @return $this
      */
-    public function addError($error)
+    public function addError($error): static
     {
         $this->_errors[] = $error;
         return $this;
@@ -498,7 +495,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _resetErrors()
+    protected function _resetErrors(): static
     {
         $this->_errors = [];
         return $this;

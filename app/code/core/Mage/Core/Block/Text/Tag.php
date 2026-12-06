@@ -31,7 +31,7 @@ class Mage_Core_Block_Text_Tag extends Mage_Core_Block_Text
      * @param string $text
      * @return $this
      */
-    public function setContents($text)
+    public function setContents($text): static
     {
         $this->setTagContents($text);
         return $this;

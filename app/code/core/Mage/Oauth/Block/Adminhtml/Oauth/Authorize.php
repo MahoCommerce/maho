@@ -48,11 +48,9 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Authorize extends Mage_Oauth_Block_Author
 
     /**
      * Retrieve reject application authorization URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getRejectUrlPath()
+    public function getRejectUrlPath(): string
     {
         return 'adminhtml/oauth_authorize/reject';
     }

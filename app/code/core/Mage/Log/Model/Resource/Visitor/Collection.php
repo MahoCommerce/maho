@@ -113,7 +113,7 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    public function showCustomersOnly()
+    public function showCustomersOnly(): static
     {
         $adapter = $this->getConnection();
         $subSql = $adapter->select()

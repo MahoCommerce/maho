@@ -255,10 +255,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
         return '';
     }
 
-    /**
-     * @return bool
-     */
-    public function getIsConfigured()
+    public function getIsConfigured(): bool
     {
         $superAttributes = true;
         $product = $this->getProduct();
@@ -275,10 +272,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getSelectedTabId()
+    public function getSelectedTabId(): string
     {
         return addslashes(htmlspecialchars($this->getRequest()->getParam('tab', '')));
     }

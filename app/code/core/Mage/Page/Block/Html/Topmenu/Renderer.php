@@ -57,7 +57,7 @@ class Mage_Page_Block_Html_Topmenu_Renderer extends Mage_Page_Block_Html_Topmenu
      * @param string $childrenWrapClass
      * @return string
      */
-    public function render(\Maho\Data\Tree\Node $menuTree, $childrenWrapClass)
+    public function render(\Maho\Data\Tree\Node $menuTree, $childrenWrapClass): string|false
     {
         ob_start();
         $html = include $this->_templateFile;

@@ -140,10 +140,8 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
 
     /**
      * Messages rendered HTML getter.
-     *
-     * @return string
      */
-    public function getMessagesHtml()
+    public function getMessagesHtml(): string
     {
         /** @var Mage_Core_Block_Messages $messagesBlock */
         $messagesBlock = $this->_layout->createBlock('core/messages');

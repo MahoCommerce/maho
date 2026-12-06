@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -33,7 +35,7 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -54,7 +56,7 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
      *
      * @return $this
      */
-    public function addValuesToResult()
+    public function addValuesToResult(): static
     {
         $this->getSelect()
             ->join(

@@ -36,7 +36,7 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Admin_Model_Resource_User_Collection $collection */
         $collection = Mage::getModel('admin/user')->getCollection();
@@ -126,22 +126,18 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
 
     /**
      * Whether tab is available
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return !$this->isHidden();
     }
 
     /**
      * Whether tab is hidden
-     *
-     * @return bool
      */
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return $this->getRole() && Mage_Api2_Model_Acl_Global_Role::isSystemRole($this->getRole());
     }

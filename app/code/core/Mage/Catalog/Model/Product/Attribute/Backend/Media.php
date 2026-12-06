@@ -36,7 +36,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object)
+    public function afterLoad($object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = [];
@@ -74,10 +74,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      *
      * @param Mage_Catalog_Model_Product $object
      * @throws Mage_Core_Exception
-     * @return bool
      */
     #[\Override]
-    public function validate($object)
+    public function validate($object): bool
     {
         if ($this->getAttribute()->getIsRequired()) {
             $value = $object->getData($this->getAttribute()->getAttributeCode());
@@ -103,7 +102,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @throws Exception
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = $object->getData($attrCode);
@@ -212,7 +211,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         if ($object->getIsDuplicate() == true) {
             if ($object->getDuplicateImages() === true) {
@@ -450,7 +449,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @param string $file
      * @return $this
      */
-    public function removeImage(Mage_Catalog_Model_Product $product, $file)
+    public function removeImage(Mage_Catalog_Model_Product $product, $file): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
 
@@ -565,9 +564,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * Move image from temporary directory to normal
      *
      * @param string $file
-     * @return string
      */
-    protected function _moveImageFromTmp($file)
+    protected function _moveImageFromTmp($file): string
     {
         if (strrpos($file, '.tmp') == strlen($file) - 4) {
             $file = substr($file, 0, -4);
@@ -599,9 +597,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      *
      * @param string $file
      * @param string $dirsep
-     * @return string
      */
-    protected function _getUniqueFileName($file, $dirsep)
+    protected function _getUniqueFileName($file, $dirsep): string
     {
         $destFile = dirname($file) . $dirsep
             . Mage_Core_Model_File_Uploader::getNewFileNameOnMount($this->_getMount(), $this->_getConfig()->getMediaStoragePath($file));
@@ -613,10 +610,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * Copy image and return new filename.
      *
      * @param string $file
-     * @return string
      * @throws Mage_Core_Exception
      */
-    protected function _copyImage($file)
+    protected function _copyImage($file): string
     {
         $mount = $this->_getMount();
         if (!is_string($file)
@@ -653,7 +649,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @param Mage_Catalog_Model_Product $object
      * @return $this
      */
-    public function duplicate($object)
+    public function duplicate($object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $mediaGalleryData = $object->getData($attrCode);

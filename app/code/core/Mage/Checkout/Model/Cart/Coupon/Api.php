@@ -17,9 +17,8 @@ class Mage_Checkout_Model_Cart_Coupon_Api extends Mage_Checkout_Model_Api_Resour
      * @param  int $quoteId
      * @param  string $couponCode
      * @param  int|string $store
-     * @return bool
      */
-    public function add($quoteId, $couponCode, $store = null)
+    public function add($quoteId, $couponCode, $store = null): bool
     {
         return $this->_applyCoupon($quoteId, $couponCode, $store);
     }
@@ -27,9 +26,8 @@ class Mage_Checkout_Model_Cart_Coupon_Api extends Mage_Checkout_Model_Api_Resour
     /**
      * @param  int $quoteId
      * @param  int|string $store
-     * @return bool
      */
-    public function remove($quoteId, $store = null)
+    public function remove($quoteId, $store = null): bool
     {
         $couponCode = '';
         return $this->_applyCoupon($quoteId, $couponCode, $store);
@@ -38,9 +36,8 @@ class Mage_Checkout_Model_Cart_Coupon_Api extends Mage_Checkout_Model_Api_Resour
     /**
      * @param  int $quoteId
      * @param  int|string $store
-     * @return string
      */
-    public function get($quoteId, $store = null)
+    public function get($quoteId, $store = null): string
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -51,9 +48,8 @@ class Mage_Checkout_Model_Cart_Coupon_Api extends Mage_Checkout_Model_Api_Resour
      * @param  int $quoteId
      * @param  string $couponCode
      * @param  int|string $store
-     * @return bool
      */
-    protected function _applyCoupon($quoteId, $couponCode, $store = null)
+    protected function _applyCoupon($quoteId, $couponCode, $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
 

@@ -11,10 +11,7 @@ declare(strict_types=1);
 
 class Mage_Checkout_Block_Cart_Coupon extends Mage_Checkout_Block_Cart_Abstract
 {
-    /**
-     * @return string
-     */
-    public function getCouponCode()
+    public function getCouponCode(): string
     {
         return $this->getQuote()->getCouponCode();
     }

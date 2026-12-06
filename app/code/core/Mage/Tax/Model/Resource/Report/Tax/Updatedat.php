@@ -26,7 +26,7 @@ class Mage_Tax_Model_Resource_Report_Tax_Updatedat extends Mage_Tax_Model_Resour
      * @return $this
      */
     #[\Override]
-    public function aggregate($from = null, $to = null)
+    public function aggregate($from = null, $to = null): static
     {
         return $this->_aggregateByOrder('updated_at', $from, $to);
     }

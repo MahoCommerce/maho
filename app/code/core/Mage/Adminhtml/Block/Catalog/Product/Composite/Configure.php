@@ -25,10 +25,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Configure extends Mage_Admi
 
     /**
      * Retrieve product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): \Mage_Catalog_Model_Product
     {
         if (!$this->_product) {
             if (Mage::registry('current_product')) {

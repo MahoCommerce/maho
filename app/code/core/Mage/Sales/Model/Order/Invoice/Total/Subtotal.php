@@ -12,11 +12,9 @@ class Mage_Sales_Model_Order_Invoice_Total_Subtotal extends Mage_Sales_Model_Ord
 {
     /**
      * Collect invoice subtotal
-     *
-     * @return  Mage_Sales_Model_Order_Invoice_Total_Subtotal
      */
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Invoice $invoice)
+    public function collect(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $subtotal       = 0;
         $baseSubtotal   = 0;

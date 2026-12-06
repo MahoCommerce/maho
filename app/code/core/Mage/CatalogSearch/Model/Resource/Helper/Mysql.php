@@ -21,7 +21,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Mysql extends Mage_Eav_Model_Reso
      * @param Maho\Db\Select $select
      * @return Maho\Db\Expr $select
      */
-    public function chooseFulltext($table, $alias, $select)
+    public function chooseFulltext($table, $alias, $select): \Maho\Db\Expr
     {
         $field = new Maho\Db\Expr('MATCH (' . $alias . '.data_index) AGAINST (:query IN BOOLEAN MODE)');
         $select->columns(['relevance' => $field]);

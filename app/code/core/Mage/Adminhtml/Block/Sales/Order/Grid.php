@@ -29,10 +29,8 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Retrieve collection class
-     *
-     * @return string
      */
-    protected function _getCollectionClass()
+    protected function _getCollectionClass(): string
     {
         return 'sales/order_grid_collection';
     }
@@ -148,7 +146,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function addRssFeedLink()
+    public function addRssFeedLink(): static
     {
         if ($this->isModuleOutputEnabled('Mage_Rss', 'sales')) {
             $storeId = null;
@@ -172,7 +170,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
      * @return $this
      */
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('entity_id');
         $this->getMassactionBlock()->setFormFieldName('order_ids');

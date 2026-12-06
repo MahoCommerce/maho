@@ -23,10 +23,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Customer extends Mage_Adminhtml_Bl
         return Mage::helper('sales')->__('Please Select a Customer');
     }
 
-    /**
-     * @return string
-     */
-    public function getButtonsHtml()
+    public function getButtonsHtml(): string
     {
         $html = '';
 

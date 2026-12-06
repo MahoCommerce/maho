@@ -31,11 +31,10 @@ class Mage_Api2_Model_Request_Interpreter_Xml implements Mage_Api2_Model_Request
      * Parse Request body into array of params
      *
      * @param string $body  Posted content from request
-     * @return array
      * @throws Exception|Mage_Api2_Exception
      */
     #[\Override]
-    public function interpret($body)
+    public function interpret($body): array
     {
         if (!is_string($body)) {
             throw new Exception(sprintf('Invalid data type "%s". String expected.', gettype($body)));
@@ -58,9 +57,8 @@ class Mage_Api2_Model_Request_Interpreter_Xml implements Mage_Api2_Model_Request
      * Returns an associativearray from a SimpleXMLElement.
      *
      * @param  SimpleXMLElement $xmlObject Convert a SimpleXMLElement into an array
-     * @return array
      */
-    protected function _toArray(SimpleXMLElement $xmlObject)
+    protected function _toArray(SimpleXMLElement $xmlObject): array
     {
         $config = [];
         // Search for parent node values

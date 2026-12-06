@@ -40,10 +40,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
         return $this->getUrl('*/*/superGroup', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getTabClass()
+    public function getTabClass(): string
     {
         return 'ajax';
     }
@@ -233,12 +230,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
         return Mage::helper('catalog')->__('Associated Products');
     }
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return true;
     }
     #[\Override]
-    public function isHidden()
+    public function isHidden(): bool
     {
         return false;
     }

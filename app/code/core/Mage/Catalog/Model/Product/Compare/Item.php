@@ -62,7 +62,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         if (!$this->hasStoreId()) {
@@ -78,7 +78,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         if ($this->hasCustomerId() || $this->hasVisitorId()) {
             parent::save();
@@ -91,7 +91,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * caller that deletes one item gets both: the storefront and the admin order create.
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         parent::_afterDelete();
         Mage::dispatchEvent('catalog_product_compare_remove_product', ['product' => $this]);
@@ -123,7 +123,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * @param mixed $product
      * @return $this
      */
-    public function loadByProduct($product)
+    public function loadByProduct($product): static
     {
         $this->_getResource()->loadByProduct($this, $product);
         return $this;
@@ -135,7 +135,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * @param mixed $product
      * @return $this
      */
-    public function addProductData($product)
+    public function addProductData($product): static
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $this->setProductId($product->getId());
@@ -168,7 +168,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend')]
-    public function bindCustomerLogin()
+    public function bindCustomerLogin(): static
     {
         $this->_getResource()->updateCustomerFromVisitor($this);
 
@@ -182,7 +182,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend')]
-    public function bindCustomerLogout(?\Maho\Event\Observer $observer = null)
+    public function bindCustomerLogout(?\Maho\Event\Observer $observer = null): static
     {
         $this->_getResource()->purgeVisitorByCustomer($this);
 
@@ -195,7 +195,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function clean()
+    public function clean(): static
     {
         $this->_getResource()->clean();
         return $this;

@@ -26,7 +26,7 @@ class Mage_Downloadable_Model_Resource_Link_Purchased_Collection extends Mage_Co
      *
      * @return $this
      */
-    public function addPurchasedItemsToResult()
+    public function addPurchasedItemsToResult(): static
     {
         $this->getSelect()
             ->join(

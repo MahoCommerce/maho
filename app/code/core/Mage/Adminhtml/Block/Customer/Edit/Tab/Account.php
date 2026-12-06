@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Account extends Mage_Adminhtml_Bloc
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function initForm()
+    public function initForm(): static
     {
         $form = new \Maho\Data\Form();
         $form->setHtmlIdPrefix('_account');

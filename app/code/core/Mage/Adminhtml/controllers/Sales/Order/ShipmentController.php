@@ -60,7 +60,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * @throws Exception
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order_Document::cancelShipment().', since: '27.1')]
-    protected function _saveShipment($shipment)
+    protected function _saveShipment($shipment): static
     {
         $shipment->getOrder()->setIsInProcess();
         Mage::getModel('core/resource_transaction')
@@ -573,7 +573,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * @param string $imageString
      * @return string|false
      */
-    protected function createHtmlFromImageString($imageString)
+    protected function createHtmlFromImageString($imageString): false|string
     {
         $image = imagecreatefromstring($imageString);
         if (!$image) {
@@ -626,11 +626,9 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
 
     /**
      * Return grid with shipping items for Ajax request
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
     #[Maho\Config\Route('/admin/sales_order_shipment/getShippingItemsGrid')]
-    public function getShippingItemsGridAction()
+    public function getShippingItemsGridAction(): \Mage_Core_Controller_Response_Http
     {
         $this->_initShipment();
         return $this->getResponse()->setBody(

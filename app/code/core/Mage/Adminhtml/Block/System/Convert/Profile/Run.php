@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
      * Preparing batch model (initialization)
      * @return $this
      */
-    protected function _prepareBatchModel()
+    protected function _prepareBatchModel(): static
     {
         if ($this->_batchModelPrepared) {
             return $this;

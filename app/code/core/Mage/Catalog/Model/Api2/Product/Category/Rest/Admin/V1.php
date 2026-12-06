@@ -15,11 +15,9 @@ class Mage_Catalog_Model_Api2_Product_Category_Rest_Admin_V1 extends Mage_Catalo
 {
     /**
      * Product category assign
-     *
-     * @return string
      */
     #[\Override]
-    protected function _create(array $data)
+    protected function _create(array $data): string
     {
         /** @var Mage_Api2_Model_Resource_Validator_Fields $validator */
         $validator = Mage::getResourceModel('api2/validator_fields', ['resource' => $this]);
@@ -64,11 +62,9 @@ class Mage_Catalog_Model_Api2_Product_Category_Rest_Admin_V1 extends Mage_Catalo
 
     /**
      * Product category unassign
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _delete()
+    protected function _delete(): bool
     {
         $product = $this->_getProduct();
         $category = $this->_getCategoryById($this->getRequest()->getParam('category_id'));
@@ -101,11 +97,9 @@ class Mage_Catalog_Model_Api2_Product_Category_Rest_Admin_V1 extends Mage_Catalo
 
     /**
      * Return all assigned categories
-     *
-     * @return array
      */
     #[\Override]
-    protected function _getCategoryIds()
+    protected function _getCategoryIds(): array
     {
         return $this->_getProduct()->getCategoryIds();
     }
@@ -117,7 +111,7 @@ class Mage_Catalog_Model_Api2_Product_Category_Rest_Admin_V1 extends Mage_Catalo
      * @return string URL
      */
     #[\Override]
-    protected function _getLocation($resource)
+    protected function _getLocation($resource): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

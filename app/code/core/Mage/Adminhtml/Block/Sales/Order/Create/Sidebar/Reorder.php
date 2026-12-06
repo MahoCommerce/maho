@@ -78,7 +78,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Reorder extends Mage_Admin
      * @return false
      */
     #[\Override]
-    public function canDisplayItemQty()
+    public function canDisplayItemQty(): bool
     {
         return false;
     }
@@ -87,7 +87,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Reorder extends Mage_Admin
      * @return false
      */
     #[\Override]
-    public function canRemoveItems()
+    public function canRemoveItems(): bool
     {
         return false;
     }
@@ -96,7 +96,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Reorder extends Mage_Admin
      * @return false
      */
     #[\Override]
-    public function canDisplayPrice()
+    public function canDisplayPrice(): bool
     {
         return false;
     }

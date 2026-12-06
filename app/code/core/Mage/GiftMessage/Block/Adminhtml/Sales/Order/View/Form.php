@@ -11,10 +11,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Form extends Mage_Adminh
 {
     /**
      * Indicates that block can display gift message form
-     *
-     * @return bool
      */
-    public function canDisplayGiftmessageForm()
+    public function canDisplayGiftmessageForm(): bool
     {
         $order = Mage::registry('current_order');
         if ($order) {

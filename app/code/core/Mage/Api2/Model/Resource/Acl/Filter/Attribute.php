@@ -45,9 +45,8 @@ class Mage_Api2_Model_Resource_Acl_Filter_Attribute extends Mage_Core_Model_Reso
      * Check if ALL attributes allowed
      *
      * @param string $userType
-     * @return bool
      */
-    public function isAllAttributesAllowed($userType)
+    public function isAllAttributesAllowed($userType): bool
     {
         $resourceId = self::FILTER_RESOURCE_ALL;
 

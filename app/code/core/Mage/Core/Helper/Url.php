@@ -85,9 +85,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Formatting string
      *
      * @param string $string
-     * @return string
      */
-    protected function _prepareString($string)
+    protected function _prepareString($string): string
     {
         $string = preg_replace('#[^0-9a-z]+#i', '-', $string);
         $string = strtolower($string);
@@ -169,9 +168,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      *
      * @param string $url
      * @param array<string, string> $param the value of each query parameter, by name
-     * @return string
      */
-    public function addRequestParam($url, $param)
+    public function addRequestParam($url, $param): string
     {
         $startDelimiter = (str_contains($url, '?')) ? '&' : '?';
 
@@ -371,9 +369,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Check domain name for IDN using ACE prefix http://tools.ietf.org/html/rfc3490#section-5
      *
      * @param string $host domain name
-     * @return bool
      */
-    private function _isPunycode(string $host)
+    private function _isPunycode(string $host): bool
     {
         if (str_starts_with($host, 'xn--') || str_contains($host, '.xn--')
             || str_starts_with($host, 'XN--') || str_contains($host, '.XN--')

@@ -86,10 +86,8 @@ class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if module was activated in system configurations
-     *
-     * @return bool
      */
-    public function isRssEnabled()
+    public function isRssEnabled(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_RSS_ACTIVE);
     }

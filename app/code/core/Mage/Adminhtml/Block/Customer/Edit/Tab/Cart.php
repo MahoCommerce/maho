@@ -146,7 +146,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_W
      * @return string
      * @throws Exception
      */
-    public function getGridParentHtml()
+    public function getGridParentHtml(): string|false
     {
         $templateName = Mage::getDesign()->getTemplateFilename($this->_parentTemplate, ['_relative' => true]);
         return $this->fetchView((string) $templateName);

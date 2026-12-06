@@ -185,11 +185,9 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
 
     /**
      * Retrieve product images data
-     *
-     * @return array
      */
     #[\Override]
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $images = [];
         $galleryData = $this->_getProduct()->getData(self::GALLERY_ATTRIBUTE_CODE);
@@ -207,7 +205,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
      * @param int $imageId
      * @return string URL
      */
-    protected function _getImageLocation($imageId)
+    protected function _getImageLocation($imageId): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

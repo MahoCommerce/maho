@@ -20,9 +20,8 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @param float $price
      * @param bool $isPercent
      * @param null|int $storeId
-     * @return string
      */
-    public function preparePrice($product, $price, $isPercent = false, $storeId = null)
+    public function preparePrice($product, $price, $isPercent = false, $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getFinalPrice() * $price / 100;
@@ -38,9 +37,8 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @param float $price
      * @param bool $isPercent
      * @param null|int $storeId
-     * @return string
      */
-    public function prepareOldPrice($product, $price, $isPercent = false, $storeId = null)
+    public function prepareOldPrice($product, $price, $isPercent = false, $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getPrice() * $price / 100;
@@ -53,9 +51,8 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * Replace ',' on '.' for js
      *
      * @param float $price
-     * @return string
      */
-    public function registerJsPrice($price)
+    public function registerJsPrice($price): string
     {
         return str_replace(',', '.', (string) $price);
     }

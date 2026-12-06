@@ -32,10 +32,9 @@ class Mage_Reports_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_
      * @param string $column
      * @param string $mainTable
      * @param string $aggregationTable
-     * @return Mage_Core_Model_Resource_Helper_Mysql
      */
     #[\Override]
-    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable)
+    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable): static
     {
         $adapter = $this->_getWriteAdapter();
 

@@ -388,7 +388,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initEnvironment()
+    protected function _initEnvironment(): static
     {
         $this->setErrorHandler(self::DEFAULT_ERROR_HANDLER);
         date_default_timezone_set(Mage_Core_Model_Locale::DEFAULT_TIMEZONE);
@@ -401,7 +401,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initBaseConfig()
+    protected function _initBaseConfig(): static
     {
         \Maho\Profiler::start('mage::app::init::system_config');
         $this->_config->loadBase();
@@ -434,7 +434,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initModules()
+    protected function _initModules(): static
     {
         if (!$this->_config->loadModulesCache()) {
             try {
@@ -463,10 +463,8 @@ class Mage_Core_Model_App
 
     /**
      * Check whether modules updates processing should be skipped
-     *
-     * @return bool
      */
-    protected function _shouldSkipProcessModulesUpdates()
+    protected function _shouldSkipProcessModulesUpdates(): bool
     {
         // The installer applies setup scripts itself; a mid-install boot must
         // not run them against the not-yet-populated database.
@@ -553,7 +551,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initRequest()
+    protected function _initRequest(): static
     {
         $this->getRequest()->setPathInfo();
         return $this;
@@ -613,7 +611,7 @@ class Mage_Core_Model_App
      * @param string $type
      * @return $this
      */
-    protected function _checkGetStore($type)
+    protected function _checkGetStore($type): static
     {
         if (empty($_GET)) {
             return $this;
@@ -663,7 +661,7 @@ class Mage_Core_Model_App
      * @param string $type
      * @return $this
      */
-    protected function _checkCookieStore($type)
+    protected function _checkCookieStore($type): static
     {
         if (!$this->getCookie()->get()) {
             return $this;
@@ -830,7 +828,7 @@ class Mage_Core_Model_App
      * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setCurrentStore($store)
+    public function setCurrentStore($store): static
     {
         $this->_currentStore = $store;
         return $this;
@@ -878,7 +876,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    protected function _initFrontController()
+    protected function _initFrontController(): static
     {
         $this->_frontController = new Mage_Core_Controller_Varien_Front();
         Mage::register('controller', $this->_frontController);
@@ -894,7 +892,7 @@ class Mage_Core_Model_App
      * @param   callable|null $handler
      * @return  $this
      */
-    public function setErrorHandler($handler)
+    public function setErrorHandler($handler): static
     {
         set_error_handler($handler);
         return $this;
@@ -906,7 +904,7 @@ class Mage_Core_Model_App
      * @param   string $code
      * @return  $this
      */
-    public function loadArea($code)
+    public function loadArea($code): static
     {
         $this->getArea($code)->load();
         return $this;
@@ -919,7 +917,7 @@ class Mage_Core_Model_App
      * @param   string $part
      * @return  $this
      */
-    public function loadAreaPart($area, $part)
+    public function loadAreaPart($area, $part): static
     {
         $this->getArea($area)->load($part);
         return $this;
@@ -991,7 +989,7 @@ class Mage_Core_Model_App
      * @param bool $codeKey
      * @return Mage_Core_Model_Store[]
      */
-    public function getStores($withDefault = false, $codeKey = false)
+    public function getStores($withDefault = false, $codeKey = false): array
     {
         $stores = [];
         foreach ($this->_stores as $store) {
@@ -1039,10 +1037,7 @@ class Mage_Core_Model_App
         return null;
     }
 
-    /**
-     * @return string
-     */
-    public function getDistroLocaleCode()
+    public function getDistroLocaleCode(): string
     {
         return self::DISTRO_LOCALE_CODE;
     }
@@ -1088,7 +1083,7 @@ class Mage_Core_Model_App
      * @param bool $codeKey
      * @return Mage_Core_Model_Website[]
      */
-    public function getWebsites($withDefault = false, $codeKey = false)
+    public function getWebsites($withDefault = false, $codeKey = false): array
     {
         $websites = [];
         if (is_array($this->_websites)) {
@@ -1271,7 +1266,7 @@ class Mage_Core_Model_App
      * @param   string $id
      * @return  $this
      */
-    public function removeCache($id)
+    public function removeCache($id): static
     {
         $this->_cache->remove($id);
         return $this;
@@ -1338,16 +1333,13 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    public function setRequest(Mage_Core_Controller_Request_Http $request)
+    public function setRequest(Mage_Core_Controller_Request_Http $request): static
     {
         $this->_request = $request;
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function isCurrentlySecure()
+    public function isCurrentlySecure(): bool
     {
         if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
             return true;
@@ -1395,7 +1387,7 @@ class Mage_Core_Model_App
      *
      * @return $this
      */
-    public function setResponse(Mage_Core_Controller_Response_Http $response)
+    public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {
         $this->_response = $response;
         return $this;
@@ -1405,7 +1397,7 @@ class Mage_Core_Model_App
      * @param string $area
      * @return $this
      */
-    public function addEventArea($area)
+    public function addEventArea($area): static
     {
         $this->_events[$area] ??= [];
         return $this;
@@ -1513,7 +1505,7 @@ class Mage_Core_Model_App
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _callObserverMethod($object, $method, $observer, $observerName = 'undefined')
+    protected function _callObserverMethod($object, $method, $observer, $observerName = 'undefined'): static
     {
         if (is_object($object) && method_exists($object, $method)) {
             $object->$method($observer);
@@ -1624,7 +1616,7 @@ class Mage_Core_Model_App
      * @param bool $value
      * @return $this
      */
-    public function setIsSingleStoreModeAllowed($value)
+    public function setIsSingleStoreModeAllowed($value): static
     {
         $this->_isSingleStoreAllowed = (bool) $value;
         return $this;
@@ -1639,7 +1631,7 @@ class Mage_Core_Model_App
      * @param bool $codeKey
      * @return Mage_Core_Model_Store_Group[]
      */
-    public function getGroups($withDefault = false, $codeKey = false)
+    public function getGroups($withDefault = false, $codeKey = false): array
     {
         $groups = [];
         if (is_array($this->_groups)) {
@@ -1660,10 +1652,8 @@ class Mage_Core_Model_App
 
     /**
      * Get is cache locked
-     *
-     * @return bool
      */
-    public function getIsCacheLocked()
+    public function getIsCacheLocked(): bool
     {
         return (bool) $this->_isCacheLocked;
     }

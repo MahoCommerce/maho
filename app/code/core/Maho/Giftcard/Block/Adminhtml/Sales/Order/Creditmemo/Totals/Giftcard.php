@@ -15,7 +15,7 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Creditmemo_Totals_Giftcard exten
      *
      * @return $this
      */
-    public function initTotals()
+    public function initTotals(): static
     {
         /** @var Mage_Sales_Block_Order_Totals|null $parent */
         $parent = $this->getParentBlock();
@@ -50,7 +50,7 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Creditmemo_Totals_Giftcard exten
 
         // Get gift card codes for display
         $codes = [];
-        if ($order && $order->getGiftcardCodes()) {
+        if ($order->getGiftcardCodes()) {
             $codesArray = json_decode($order->getGiftcardCodes(), true);
             if (is_array($codesArray)) {
                 $codes = array_keys($codesArray);
@@ -62,7 +62,7 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Creditmemo_Totals_Giftcard exten
             $label .= ' (' . implode(', ', $codes) . ')';
         }
 
-        $baseGiftcardAmount = $source->getBaseGiftcardAmount() ?: ($order ? $order->getBaseGiftcardAmount() : 0);
+        $baseGiftcardAmount = $source->getBaseGiftcardAmount() ?: $order->getBaseGiftcardAmount();
 
         // Show as positive since it's money going back to gift card
         // Add before grand_total

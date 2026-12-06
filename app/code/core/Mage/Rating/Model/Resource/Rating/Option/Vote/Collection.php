@@ -28,7 +28,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      * @param int $reviewId
      * @return $this
      */
-    public function setReviewFilter($reviewId)
+    public function setReviewFilter($reviewId): static
     {
         $this->getSelect()
             ->where('main_table.review_id = ?', $reviewId);
@@ -41,7 +41,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      * @param int $entityId
      * @return $this
      */
-    public function setEntityPkFilter($entityId)
+    public function setEntityPkFilter($entityId): static
     {
         $this->getSelect()
             ->where('entity_pk_value = ?', $entityId);
@@ -54,7 +54,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      * @param int $storeId
      * @return $this
      */
-    public function setStoreFilter($storeId)
+    public function setStoreFilter($storeId): static
     {
         $this->getSelect()
             ->join(
@@ -74,7 +74,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      * @param int $storeId
      * @return $this
      */
-    public function addRatingInfo($storeId = null)
+    public function addRatingInfo($storeId = null): static
     {
         $adapter = $this->getConnection();
         $ratingCodeCond = $adapter->getIfNullSql('title.value', 'rating.rating_code');
@@ -119,7 +119,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      *
      * @return $this
      */
-    public function addOptionInfo()
+    public function addOptionInfo(): static
     {
         $this->getSelect()
             ->join(
@@ -134,7 +134,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      *
      * @return $this
      */
-    public function addRatingOptions()
+    public function addRatingOptions(): static
     {
         if (!$this->getSize()) {
             return $this;

@@ -48,45 +48,33 @@ final class Mage
 
     /**
      * Application root absolute path
-     *
-     * @var string|null
      */
-    private static $_appRoot;
+    private static ?string $_appRoot = null;
 
     /**
      * Application model
-     *
-     * @var Mage_Core_Model_App|null
      */
-    private static $_app;
+    private static ?\Mage_Core_Model_App $_app = null;
 
     /**
      * Config Model
-     *
-     * @var Mage_Core_Model_Config|null
      */
-    private static $_config;
+    private static ?\Mage_Core_Model_Config $_config = null;
 
     /**
      * Event Collection Object
-     *
-     * @var \Maho\Event\Collection|null
      */
-    private static $_events;
+    private static ?\Maho\Event\Collection $_events = null;
 
     /**
      * Object cache instance
-     *
-     * @var \Maho\DataObject\Cache|null
      */
-    private static $_objects;
+    private static ?\Maho\DataObject\Cache $_objects = null;
 
     /**
      * Is developer mode flag
-     *
-     * @var bool
      */
-    private static $_isDeveloperMode = false;
+    private static bool $_isDeveloperMode = false;
 
     /**
      * Is allow throw Exception about headers already sent
@@ -97,10 +85,8 @@ final class Mage
 
     /**
      * Is installed flag
-     *
-     * @var bool|null
      */
-    private static $_isInstalled;
+    private static ?bool $_isInstalled = null;
 
     /**
      * OpenTelemetry tracer instance (lazy loaded)
@@ -110,14 +96,12 @@ final class Mage
      *
      * @var Maho_OpenTelemetry_Model_Tracer|false|null
      */
-    private static $_tracer = null;
+    private static bool|\Maho_OpenTelemetry_Model_Tracer|null $_tracer = null;
 
     /**
      * Flag to prevent infinite recursion during tracer initialization
-     *
-     * @var bool
      */
-    private static $_tracerInitializing = false;
+    private static bool $_tracerInitializing = false;
 
     /**
      * Gets the current Maho version string
@@ -240,7 +224,7 @@ final class Mage
      *
      * @return string
      */
-    public static function getRoot()
+    public static function getRoot(): ?string
     {
         return self::$_appRoot;
     }
@@ -250,7 +234,7 @@ final class Mage
      *
      * @return \Maho\Event\Collection $collection
      */
-    public static function getEvents()
+    public static function getEvents(): ?\Maho\Event\Collection
     {
         return self::$_events;
     }
@@ -348,9 +332,8 @@ final class Mage
      *
      * @param string $path
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public static function getStoreConfigFlag($path, $store = null)
+    public static function getStoreConfigFlag($path, $store = null): bool
     {
         $flag = self::getStoreConfig($path, $store);
         $flag = is_string($flag) ? strtolower($flag) : $flag;
@@ -396,10 +379,8 @@ final class Mage
 
     /**
      * Retrieve a config instance
-     *
-     * @return Mage_Core_Model_Config|null
      */
-    public static function getConfig()
+    public static function getConfig(): ?\Mage_Core_Model_Config
     {
         return self::$_config;
     }
@@ -412,10 +393,9 @@ final class Mage
      * @param array<string, mixed> $data
      * @param string $observerName
      * @param class-string|'' $observerClass
-     * @return \Maho\Event\Collection
      * @throws Mage_Core_Exception
      */
-    public static function addObserver($eventName, $callback, $data = [], $observerName = '', $observerClass = '')
+    public static function addObserver($eventName, $callback, $data = [], $observerName = '', $observerClass = ''): \Maho\Event\Collection
     {
         if ($observerClass == '') {
             $observerClass = \Maho\Event\Observer::class;
@@ -652,7 +632,7 @@ final class Mage
      * @return never
      * @throws Mage_Core_Exception
      */
-    public static function throwException($message, $messageStorage = null)
+    public static function throwException($message, $messageStorage = null): void
     {
         if ($messageStorage && ($storage = self::getSingleton($messageStorage)) instanceof Mage_Core_Model_Session_Abstract) {
             $storage->addError($message);
@@ -811,9 +791,8 @@ final class Mage
      * Retrieve application installation flag
      *
      * @param string|array<string, mixed> $options
-     * @return bool
      */
-    public static function isInstalled($options = [])
+    public static function isInstalled($options = []): bool
     {
         if (self::$_isInstalled === null) {
             self::setRoot();
@@ -993,9 +972,8 @@ final class Mage
      * Set enabled developer mode
      *
      * @param bool $mode
-     * @return bool
      */
-    public static function setIsDeveloperMode($mode)
+    public static function setIsDeveloperMode($mode): bool
     {
         self::$_isDeveloperMode = (bool) $mode;
         return self::$_isDeveloperMode;
@@ -1003,10 +981,8 @@ final class Mage
 
     /**
      * Retrieve enabled developer mode
-     *
-     * @return bool
      */
-    public static function getIsDeveloperMode()
+    public static function getIsDeveloperMode(): bool
     {
         return self::$_isDeveloperMode;
     }

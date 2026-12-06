@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Report_Product_Lowstock extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    public function getGridHtml()
+    public function getGridHtml(): string
     {
         return $this->getStoreSwitcherHtml() . parent::getGridHtml();
     }

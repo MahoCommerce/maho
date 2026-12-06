@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    protected function _saveValuePrices(Mage_Core_Model_Abstract $object)
+    protected function _saveValuePrices(Mage_Core_Model_Abstract $object): static
     {
         $priceTable   = $this->getTable('catalog/product_option_price');
         $readAdapter  = $this->_getReadAdapter();
@@ -267,7 +267,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      * @param int|string $optionId
      * @return $this
      */
-    public function deletePrices($optionId)
+    public function deletePrices($optionId): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('catalog/product_option_price'),
@@ -285,7 +285,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteTitles($optionId)
+    public function deleteTitles($optionId): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('catalog/product_option_title'),
@@ -302,9 +302,8 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      *
      * @param int $oldProductId
      * @param int $newProductId
-     * @return Mage_Catalog_Model_Product_Option
      */
-    public function duplicate(Mage_Catalog_Model_Product_Option $object, $oldProductId, $newProductId)
+    public function duplicate(Mage_Catalog_Model_Product_Option $object, $oldProductId, $newProductId): Mage_Catalog_Model_Product_Option
     {
         $write  = $this->_getWriteAdapter();
         $read   = $this->_getReadAdapter();

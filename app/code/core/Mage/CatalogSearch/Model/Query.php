@@ -108,7 +108,7 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
      * @param string $text
      * @return $this
      */
-    public function loadByQuery($text)
+    public function loadByQuery($text): static
     {
         $this->_getResource()->loadByQuery($this, $text);
         $this->_afterLoad();
@@ -122,7 +122,7 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
      * @param string $text
      * @return $this
      */
-    public function loadByQueryText($text)
+    public function loadByQueryText($text): static
     {
         $this->_getResource()->loadByQueryText($this, $text);
         $this->_afterLoad();

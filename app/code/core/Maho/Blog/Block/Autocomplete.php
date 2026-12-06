@@ -131,7 +131,7 @@ class Maho_Blog_Block_Autocomplete extends Mage_Core_Block_Template
 
 
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->isEnabled()) {
             return '';

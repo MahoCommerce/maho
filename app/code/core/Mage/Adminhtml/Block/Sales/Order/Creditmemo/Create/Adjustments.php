@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
      *
      * @return $this
      */
-    public function initTotals()
+    public function initTotals(): static
     {
         /** @var Mage_Adminhtml_Block_Sales_Order_Creditmemo_Totals $parent */
         $parent = $this->getParentBlock();
@@ -48,7 +48,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
      * Get credit memo shipping amount depend on configuration settings
      * @return float
      */
-    public function getShippingAmount()
+    public function getShippingAmount(): int|float
     {
         $config = Mage::getSingleton('tax/config');
         $source = $this->getSource();

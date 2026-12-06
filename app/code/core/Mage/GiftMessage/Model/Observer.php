@@ -16,7 +16,7 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_item_to_order_item')]
-    public function salesEventConvertQuoteItemToOrderItem(\Maho\Event\Observer $observer)
+    public function salesEventConvertQuoteItemToOrderItem(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order_Item $orderItem */
         $orderItem = $observer->getEvent()->getOrderItem();
@@ -40,7 +40,7 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_address_to_order')]
-    public function salesEventConvertQuoteAddressToOrder(\Maho\Event\Observer $observer)
+    public function salesEventConvertQuoteAddressToOrder(\Maho\Event\Observer $observer): static
     {
         if ($observer->getEvent()->getAddress()->getGiftMessageId()) {
             $observer->getEvent()->getOrder()
@@ -55,7 +55,7 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_to_order')]
-    public function salesEventConvertQuoteToOrder(\Maho\Event\Observer $observer)
+    public function salesEventConvertQuoteToOrder(\Maho\Event\Observer $observer): static
     {
         $observer->getEvent()->getOrder()
             ->setGiftMessageId($observer->getEvent()->getQuote()->getGiftMessageId());
@@ -69,7 +69,7 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
      * @return $this
      */
     #[Maho\Config\Observer('checkout_controller_onepage_save_shipping_method', area: 'frontend')]
-    public function checkoutEventCreateGiftMessage(\Maho\Event\Observer $observer)
+    public function checkoutEventCreateGiftMessage(\Maho\Event\Observer $observer): static
     {
         $giftMessages = $observer->getEvent()->getRequest()->getParam('giftmessage');
         /** @var Mage_Sales_Model_Quote $quote */
@@ -116,7 +116,7 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
      */
     #[Maho\Config\Observer('sales_convert_order_to_quote', area: 'adminhtml')]
     #[Maho\Config\Observer('sales_convert_order_to_quote', area: 'frontend')]
-    public function salesEventOrderToQuote(\Maho\Event\Observer $observer)
+    public function salesEventOrderToQuote(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = $observer->getEvent()->getOrder();
@@ -145,7 +145,7 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_order_item_to_quote_item', area: 'adminhtml')]
-    public function salesEventOrderItemToQuoteItem(\Maho\Event\Observer $observer)
+    public function salesEventOrderItemToQuoteItem(\Maho\Event\Observer $observer): static
     {
         /** @var Mage_Sales_Model_Order_Item $orderItem */
         $orderItem = $observer->getEvent()->getOrderItem();

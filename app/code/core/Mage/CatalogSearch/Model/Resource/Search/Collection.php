@@ -30,7 +30,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
      * @param string $query
      * @return $this
      */
-    public function addSearchFilter($query)
+    public function addSearchFilter($query): static
     {
         $this->_searchQuery = $query;
         $this->addFieldToFilter('entity_id', ['in' => new Maho\Db\Expr($this->_getSearchEntityIdsSql($query))]);

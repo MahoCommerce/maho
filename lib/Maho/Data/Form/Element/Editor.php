@@ -87,10 +87,8 @@ class Editor extends Textarea
 
     /**
      * Return Editor top Buttons HTML
-     *
-     * @return string
      */
-    protected function _getButtonsHtml()
+    protected function _getButtonsHtml(): string
     {
         $buttonsHtml = '<div id="buttons' . $this->getHtmlId() . '" class="buttons-set">';
         if ($this->isEnabled()) {
@@ -108,9 +106,8 @@ class Editor extends Textarea
      * Prepare Html buttons for additional WYSIWYG features
      *
      * @param bool $visible Display button or not
-     * @return string
      */
-    protected function _getPluginButtonsHtml($visible = true)
+    protected function _getPluginButtonsHtml($visible = true): string
     {
         $buttonsHtml = '';
 
@@ -167,7 +164,7 @@ class Editor extends Textarea
      * @param array<string, string|array{search: list<string>, subject: string}> $options
      * @return array<string, string|array{search: list<string>, subject: string}>
      */
-    protected function _prepareButtonOptions($options)
+    protected function _prepareButtonOptions($options): array
     {
         return $this->_prepareOptions(['class' => 'plugin', ...$options]);
     }
@@ -176,9 +173,8 @@ class Editor extends Textarea
      * Check if plugin button options have required values
      *
      * @param array<string, string|array{search: list<string>, subject: string}> $pluginOptions
-     * @return bool
      */
-    protected function _checkPluginButtonOptions($pluginOptions)
+    protected function _checkPluginButtonOptions($pluginOptions): bool
     {
         if (!isset($pluginOptions['title'])) {
             return false;
@@ -193,7 +189,7 @@ class Editor extends Textarea
      * @param array<string, string|array{search: list<string>, subject: string}> $options
      * @return array<string, string|array{search: list<string>, subject: string}>
      */
-    protected function _prepareOptions($options)
+    protected function _prepareOptions($options): array
     {
         $preparedOptions = [];
         foreach ($options as $name => $value) {
@@ -214,9 +210,8 @@ class Editor extends Textarea
      * Return custom button HTML
      *
      * @param array<string, string|array{search: list<string>, subject: string}> $data Button params
-     * @return string
      */
-    protected function _getButtonHtml($data)
+    protected function _getButtonHtml($data): string
     {
         $title = $data['title'];
 

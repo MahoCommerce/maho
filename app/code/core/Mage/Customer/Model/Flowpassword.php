@@ -40,7 +40,7 @@ class Mage_Customer_Model_Flowpassword extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    protected function _prepareData()
+    protected function _prepareData(): static
     {
         if ($this->getIp() === null) {
             $this->setIp((string) Mage::helper('core/http')->getRemoteAddr());

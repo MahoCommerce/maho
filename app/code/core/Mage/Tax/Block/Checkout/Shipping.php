@@ -38,7 +38,7 @@ class Mage_Tax_Block_Checkout_Shipping extends Mage_Checkout_Block_Total_Default
      *
      * @return float
      */
-    public function getShippingIncludeTax()
+    public function getShippingIncludeTax(): ?float
     {
         return $this->getTotal()->getAddress()->getShippingInclTax();
     }
@@ -48,7 +48,7 @@ class Mage_Tax_Block_Checkout_Shipping extends Mage_Checkout_Block_Total_Default
      *
      * @return float
      */
-    public function getShippingExcludeTax()
+    public function getShippingExcludeTax(): ?float
     {
         return $this->getTotal()->getAddress()->getShippingAmount();
     }

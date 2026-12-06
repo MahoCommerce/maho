@@ -122,7 +122,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Payment instance setter
      * @return $this
      */
-    public function setOrderPaymentObject(Mage_Sales_Model_Order_Payment $payment)
+    public function setOrderPaymentObject(Mage_Sales_Model_Order_Payment $payment): static
     {
         $this->_paymentObject = $payment;
         $this->setOrder($payment->getOrder());
@@ -372,7 +372,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $txnId
      * @return $this
      */
-    public function loadByTxnId($txnId)
+    public function loadByTxnId($txnId): static
     {
         $this->_beforeLoadByTxnId($txnId);
         $this->getResource()->loadObjectByTxnId(
@@ -389,7 +389,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Check object after loading by by specified transaction ID
      * @return $this
      */
-    protected function _afterLoadByTxnId()
+    protected function _afterLoadByTxnId(): static
     {
         Mage::dispatchEvent($this->_eventPrefix . '_load_by_txn_id_after', $this->_getEventData());
         return $this;
@@ -459,7 +459,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function close($shouldSave = true)
+    public function close($shouldSave = true): static
     {
         if (!$this->_isFailsafe) {
             $this->_verifyThisTransactionExists();
@@ -651,9 +651,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Check whether this transaction is voided
-     * @return bool
      */
-    protected function _isVoided()
+    protected function _isVoided(): bool
     {
         $this->_verifyThisTransactionExists();
         return self::TYPE_AUTH === $this->getTxnType()
@@ -662,9 +661,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Check whether this transaction is voided
-     * @return bool
      */
-    public function isVoided()
+    public function isVoided(): bool
     {
         return $this->_isVoided();
     }

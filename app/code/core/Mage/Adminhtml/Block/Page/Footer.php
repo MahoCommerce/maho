@@ -39,10 +39,7 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         return $this->getUrlEncoded('*/*/*', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getRefererParamName()
+    public function getRefererParamName(): string
     {
         return Mage_Core_Controller_Varien_Action::PARAM_NAME_URL_ENCODED;
     }

@@ -54,7 +54,7 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function setRule(Mage_SalesRule_Model_Rule $rule)
+    public function setRule(Mage_SalesRule_Model_Rule $rule): static
     {
         $this->_rule = $rule;
         return $this;
@@ -66,7 +66,7 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
      * @param Mage_SalesRule_Model_Rule|int $rule
      * @return $this
      */
-    public function loadPrimaryByRule($rule)
+    public function loadPrimaryByRule($rule): static
     {
         $this->getResource()->loadPrimaryByRule($this, $rule);
         return $this;
@@ -78,7 +78,7 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
      * @param string $couponCode
      * @return $this
      */
-    public function loadByCode($couponCode)
+    public function loadByCode($couponCode): static
     {
         $this->load($couponCode, 'code');
         return $this;

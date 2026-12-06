@@ -36,20 +36,16 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
 
     /**
      * Is specified address a default billing address?
-     *
-     * @return bool
      */
-    protected function _isDefaultBillingAddress(Mage_Customer_Model_Address $address)
+    protected function _isDefaultBillingAddress(Mage_Customer_Model_Address $address): bool
     {
         return $address->getCustomer()->getDefaultBilling() == $address->getId();
     }
 
     /**
      * Is specified address a default shipping address?
-     *
-     * @return bool
      */
-    protected function _isDefaultShippingAddress(Mage_Customer_Model_Address $address)
+    protected function _isDefaultShippingAddress(Mage_Customer_Model_Address $address): bool
     {
         return $address->getCustomer()->getDefaultShipping() == $address->getId();
     }

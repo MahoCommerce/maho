@@ -39,10 +39,8 @@ class Mage_Admin_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer reset password link expiration period in days
-     *
-     * @return int
      */
-    public function getResetPasswordLinkExpirationPeriod()
+    public function getResetPasswordLinkExpirationPeriod(): int
     {
         return (int) Mage::getConfig()->getNode(self::XML_PATH_ADMIN_RESET_PASSWORD_LINK_EXPIRATION_PERIOD);
     }

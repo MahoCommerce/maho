@@ -174,7 +174,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function saveRelations()
+    public function saveRelations(): static
     {
         $this->_getResource()->_saveRelations($this);
         return $this;
@@ -212,7 +212,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function deleteFromRole()
+    public function deleteFromRole(): static
     {
         $this->_getResource()->deleteFromRole($this);
         return $this;
@@ -231,7 +231,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function add()
+    public function add(): static
     {
         $this->_getResource()->add($this);
         return $this;
@@ -259,7 +259,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function sendPasswordResetConfirmationEmail()
+    public function sendPasswordResetConfirmationEmail(): static
     {
         /** @var Mage_Core_Model_Email_Template_Mailer $mailer */
         $mailer = Mage::getModel('core/email_template_mailer');
@@ -291,9 +291,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Retrieve user name
      *
      * @param string $separator
-     * @return string
      */
-    public function getName($separator = ' ')
+    public function getName($separator = ' '): string
     {
         return $this->getFirstname() . $separator . $this->getLastname();
     }
@@ -306,10 +305,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Get user ACL role
-     *
-     * @return string
      */
-    public function getAclRole()
+    public function getAclRole(): string
     {
         return 'U' . $this->getUserId();
     }
@@ -562,7 +559,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function reload()
+    public function reload(): static
     {
         $id = $this->getId();
         $oldPassword = $this->getPassword();
@@ -765,7 +762,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function changeResetPasswordLinkToken($newResetPasswordLinkToken)
+    public function changeResetPasswordLinkToken($newResetPasswordLinkToken): static
     {
         if (!is_string($newResetPasswordLinkToken) || empty($newResetPasswordLinkToken)) {
             throw Mage::exception('Mage_Core', Mage::helper('adminhtml')->__('Invalid password reset token.'));
@@ -796,10 +793,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if current reset password link token is expired
-     *
-     * @return bool
      */
-    public function isResetPasswordLinkTokenExpired()
+    public function isResetPasswordLinkTokenExpired(): bool
     {
         $resetPasswordLinkToken = $this->getRpToken();
         $resetPasswordLinkTokenCreatedAt = $this->getRpTokenCreatedAt();
@@ -830,7 +825,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function cleanPasswordsValidationData()
+    public function cleanPasswordsValidationData(): static
     {
         $this->setData('password');
         $this->setData('current_password');
@@ -846,7 +841,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * @param Mage_Admin_Model_User $user
      * @return $this
      */
-    public function sendAdminNotification($user)
+    public function sendAdminNotification($user): static
     {
         // define general contact Name and Email
         $generalContactName = Mage::getStoreConfig('trans_email/ident_general/name');
@@ -890,10 +885,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve minimum length of admin password
-     *
-     * @return int
      */
-    public function getMinAdminPasswordLength()
+    public function getMinAdminPasswordLength(): int
     {
         $minLength = Mage::getStoreConfigAsInt(self::XML_PATH_MIN_ADMIN_PASSWORD_LENGTH);
         $absoluteMinLength = Mage_Core_Model_App::ABSOLUTE_MIN_PASSWORD_LENGTH;

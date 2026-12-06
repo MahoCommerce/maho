@@ -297,7 +297,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function prepareProductCollection($collection)
+    public function prepareProductCollection($collection): static
     {
         $collection->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
             ->setStore(Mage::app()->getStore())

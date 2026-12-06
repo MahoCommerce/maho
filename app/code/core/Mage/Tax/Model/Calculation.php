@@ -123,10 +123,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Specify customer object which can be used for rate calculation
-     *
-     * @return  Mage_Tax_Model_Calculation
      */
-    public function setCustomer(Mage_Customer_Model_Customer $customer)
+    public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         return $this;
@@ -165,9 +163,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Delete calculation settings by rule id
      *
      * @param   int $ruleId
-     * @return  Mage_Tax_Model_Calculation
      */
-    public function deleteByRuleId($ruleId)
+    public function deleteByRuleId($ruleId): static
     {
         $this->_getResource()->deleteByRuleId($ruleId);
         return $this;
@@ -266,9 +263,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Get cache key value for specific tax rate request
      *
      * @param \Maho\DataObject $request
-     * @return string
      */
-    protected function _getRequestCacheKey($request)
+    protected function _getRequestCacheKey($request): string
     {
         $key = $request->getStore() ? $request->getStore()->getId() . '|' : '';
         $key .= $request->getProductClassId() . '|' . $request->getCustomerClassId() . '|'
@@ -312,9 +308,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Get request object for getting tax rate based on store shippig original address
      *
      * @param   null|string|bool|int|Mage_Core_Model_Store $store
-     * @return \Maho\DataObject
      */
-    public function getRateOriginRequest($store = null)
+    public function getRateOriginRequest($store = null): \Maho\DataObject
     {
         $request = new \Maho\DataObject();
         $request->setCountryId(Mage::getStoreConfig(Mage_Shipping_Model_Config::XML_PATH_ORIGIN_COUNTRY_ID, $store))
@@ -619,9 +614,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @param   float $price
      * @param   int $precision
-     * @return  float
      */
-    public function truncate($price, $precision = 4)
+    public function truncate($price, $precision = 4): float
     {
         $exp = 10 ** $precision;
         $price = floor($price * $exp) / $exp;
@@ -643,9 +637,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Round price up
      *
      * @param   float $price
-     * @return  float
      */
-    public function roundUp($price)
+    public function roundUp($price): float
     {
         return ceil($price * 100) / 100;
     }
@@ -654,9 +647,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Round price down
      *
      * @param   float $price
-     * @return  float
      */
-    public function roundDown($price)
+    public function roundDown($price): float
     {
         return floor($price * 100) / 100;
     }

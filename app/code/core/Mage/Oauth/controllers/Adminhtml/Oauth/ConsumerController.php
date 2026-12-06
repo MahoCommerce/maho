@@ -16,10 +16,8 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
     /**
      * Unset unused data from request
      * Skip getting "key" and "secret" because its generated from server side only
-     *
-     * @return array
      */
-    protected function _filter(array $data)
+    protected function _filter(array $data): array
     {
         foreach (['id', 'back', 'form_key', 'key', 'secret'] as $field) {
             if (isset($data[$field])) {
@@ -35,7 +33,7 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->_title($this->__('System'))
             ->_title($this->__('OAuth'))
@@ -273,7 +271,7 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
      * @param array $data
      * @return $this
      */
-    protected function _setFormData($data)
+    protected function _setFormData($data): static
     {
         $this->_getSession()->setData('consumer_data', $data);
         return $this;

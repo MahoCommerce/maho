@@ -157,7 +157,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
      * @throws Mage_Core_Exception
      * @return $this
      */
-    public function uploadAndImport(\Maho\DataObject $object)
+    public function uploadAndImport(\Maho\DataObject $object): static
     {
         if (empty($_FILES['groups']['tmp_name']['tablerate']['fields']['import']['value'])) {
             return $this;
@@ -251,7 +251,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
      *
      * @return $this
      */
-    protected function _loadDirectoryCountries()
+    protected function _loadDirectoryCountries(): static
     {
         if (!is_null($this->_importIso2Countries) && !is_null($this->_importIso3Countries)) {
             return $this;
@@ -275,7 +275,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
      *
      * @return $this
      */
-    protected function _loadDirectoryRegions()
+    protected function _loadDirectoryRegions(): static
     {
         if (!is_null($this->_importRegions)) {
             return $this;
@@ -407,9 +407,8 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
      * Return false if value is not decimal or is not positive
      *
      * @param string $value
-     * @return bool|float
      */
-    protected function _parseDecimalValue($value)
+    protected function _parseDecimalValue($value): false|float
     {
         if (!is_numeric($value)) {
             return false;

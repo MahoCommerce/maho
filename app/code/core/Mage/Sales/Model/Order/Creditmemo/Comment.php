@@ -31,10 +31,8 @@ class Mage_Sales_Model_Order_Creditmemo_Comment extends Mage_Sales_Model_Abstrac
 
     /**
      * Declare Creditmemo instance
-     *
-     * @return  Mage_Sales_Model_Order_Creditmemo_Comment
      */
-    public function setCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo)
+    public function setCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $this->_creditmemo = $creditmemo;
         return $this;
@@ -70,7 +68,7 @@ class Mage_Sales_Model_Order_Creditmemo_Comment extends Mage_Sales_Model_Abstrac
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

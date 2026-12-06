@@ -81,9 +81,8 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
      * The URL of the largest file of a gallery image.
      *
      * @param null|\Maho\DataObject $image
-     * @return string|null
      */
-    public function getGalleryImageUrl($image)
+    public function getGalleryImageUrl($image): ?string
     {
         if ($image) {
             /** @var Mage_Catalog_Helper_Image $helper */

@@ -287,10 +287,8 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
 
     /**
      * Check if option has single or multiple values selection
-     *
-     * @return bool
      */
-    protected function _isSingleSelection()
+    protected function _isSingleSelection(): bool
     {
         $_single = [
             Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN,

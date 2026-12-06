@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 class Mage_Eav_Model_Resource_Form_Type_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -31,7 +33,7 @@ class Mage_Eav_Model_Resource_Form_Type_Collection extends Mage_Core_Model_Resou
      * @param Mage_Eav_Model_Entity_Type|int $entity
      * @return $this
      */
-    public function addEntityTypeFilter($entity)
+    public function addEntityTypeFilter($entity): static
     {
         if ($entity instanceof Mage_Eav_Model_Entity_Type) {
             $entity = $entity->getId();

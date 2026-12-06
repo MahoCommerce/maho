@@ -119,7 +119,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * @return $this
      */
     #[\Override]
-    public function setQuote(Mage_Sales_Model_Quote $quote)
+    public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->setData('quote', $quote);
         return $this;
@@ -130,7 +130,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * @return $this
      */
-    public function init()
+    public function init(): static
     {
         $quote = $this->getQuote()->setCheckoutMethod('');
 
@@ -154,7 +154,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * @param mixed $qtyFlag if is null set product qty like in order
      * @return $this
      */
-    public function addOrderItem($orderItem, $qtyFlag = null)
+    public function addOrderItem($orderItem, $qtyFlag = null): static
     {
         if (is_null($orderItem->getParentItem())) {
             $product = Mage::getModel('catalog/product')
@@ -217,10 +217,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * @param   int|Mage_Catalog_Model_Product $productInfo
      * @param   mixed $requestInfo
-     * @return  Mage_Checkout_Model_Cart
      */
     #[\Override]
-    public function addProduct($productInfo, $requestInfo = null)
+    public function addProduct($productInfo, $requestInfo = null): static
     {
         $product = $this->_getProduct($productInfo);
         $request = $this->_getProductRequest($requestInfo);
@@ -404,9 +403,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Remove item from cart
      *
      * @param   int $itemId
-     * @return  Mage_Checkout_Model_Cart
      */
-    public function removeItem($itemId)
+    public function removeItem($itemId): static
     {
         try {
             $this->_getService()->removeItem($this->getQuote(), (int) $itemId);
@@ -421,7 +419,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * @return $this
      */
-    public function save()
+    public function save(): static
     {
         Mage::dispatchEvent('checkout_cart_save_before', ['cart' => $this]);
 
@@ -439,7 +437,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Save cart (implement interface method)
      */
     #[\Override]
-    public function saveQuote()
+    public function saveQuote(): static
     {
         $this->save();
         return $this;
@@ -450,7 +448,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * @return $this
      */
-    public function truncate()
+    public function truncate(): static
     {
         $this->_getService()->truncate($this->getQuote());
         return $this;
@@ -505,17 +503,15 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      *
      * @return int
      */
-    public function getItemsCount()
+    public function getItemsCount(): int|float
     {
         return $this->getQuote()->getItemsCount() * 1;
     }
 
     /**
      * Get shopping cart summary qty
-     *
-     * @return int|float
      */
-    public function getItemsQty()
+    public function getItemsQty(): int|float
     {
         return $this->getQuote()->getItemsQty() * 1;
     }

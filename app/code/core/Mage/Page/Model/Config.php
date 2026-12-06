@@ -25,7 +25,7 @@ class Mage_Page_Model_Config
      *
      * @return $this
      */
-    protected function _initPageLayouts()
+    protected function _initPageLayouts(): static
     {
         if ($this->_pageLayouts === null) {
             $this->_pageLayouts = [];
@@ -41,7 +41,7 @@ class Mage_Page_Model_Config
      * @param string $xmlPath XML path to layouts root
      * @return $this
      */
-    protected function _appendPageLayouts($xmlPath)
+    protected function _appendPageLayouts($xmlPath): static
     {
         if (!Mage::getConfig()->getNode($xmlPath)) {
             return $this;

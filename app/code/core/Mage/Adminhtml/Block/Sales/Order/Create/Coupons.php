@@ -15,10 +15,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Coupons extends Mage_Adminhtml_Blo
         $this->setId('sales_order_create_coupons_form');
     }
 
-    /**
-     * @return string
-     */
-    public function getCouponCode()
+    public function getCouponCode(): string
     {
         return $this->getQuote()->getCouponCode();
     }
@@ -31,10 +28,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Coupons extends Mage_Adminhtml_Blo
         return Mage::helper('sales')->__('Coupons');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): string
     {
         return 'head-promo-quote';
     }

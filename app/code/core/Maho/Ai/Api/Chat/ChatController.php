@@ -49,7 +49,7 @@ final class ChatController
     ) {}
 
     #[Route('/api/admin/ai/chat', name: 'api_admin_ai_chat', methods: ['POST'])]
-    public function send(Request $request): Response
+    public function send(Request $request): \Symfony\Component\HttpFoundation\StreamedResponse
     {
         $input = $this->guard($request);
         $admin = $this->admin();
@@ -72,7 +72,7 @@ final class ChatController
     }
 
     #[Route('/api/admin/ai/chat/confirm', name: 'api_admin_ai_chat_confirm', methods: ['POST'])]
-    public function confirm(Request $request): Response
+    public function confirm(Request $request): \Symfony\Component\HttpFoundation\StreamedResponse
     {
         $input = $this->guard($request);
         $admin = $this->admin();
@@ -94,7 +94,7 @@ final class ChatController
      * id the message refers to; the file waits under var/ai/attachments of this administrator.
      */
     #[Route('/api/admin/ai/chat/upload', name: 'api_admin_ai_chat_upload', methods: ['POST'])]
-    public function upload(Request $request): Response
+    public function upload(Request $request): \Symfony\Component\HttpFoundation\JsonResponse
     {
         if (!\Mage::helper('ai')->isChatEnabled()) {
             throw new NotFoundHttpException('The admin assistant is disabled.');
@@ -143,7 +143,7 @@ final class ChatController
 
     /** Removes a file that was attached but not sent. A file a message refers to stays. */
     #[Route('/api/admin/ai/chat/upload/remove', name: 'api_admin_ai_chat_upload_remove', methods: ['POST'])]
-    public function removeUpload(Request $request): Response
+    public function removeUpload(Request $request): \Symfony\Component\HttpFoundation\JsonResponse
     {
         $input = $this->guard($request);
         $removed = Maho_Ai_Model_Chat_Attachment::delete((int) $this->admin()->getId(), RequestInput::of($input)->string('id') ?? '');
@@ -153,7 +153,7 @@ final class ChatController
 
     /** Stop asks the running turn of a conversation to end at its next event. */
     #[Route('/api/admin/ai/chat/stop', name: 'api_admin_ai_chat_stop', methods: ['POST'])]
-    public function stop(Request $request): Response
+    public function stop(Request $request): \Symfony\Component\HttpFoundation\JsonResponse
     {
         $input = $this->guard($request);
         $conversation = $this->conversation($input, $this->admin(), $this->context($input), create: false);
@@ -167,7 +167,7 @@ final class ChatController
      * attribute that no HTTP client can set, so a browser gets a 404 here.
      */
     #[Route('/api/admin/ai/chat/background', name: 'api_admin_ai_chat_background', methods: ['POST'])]
-    public function background(Request $request): Response
+    public function background(Request $request): \Symfony\Component\HttpFoundation\JsonResponse
     {
         if ($request->attributes->get(Maho_Ai_Model_Chat_AgentRunner::ATTRIBUTE) !== true || !\Mage::helper('ai')->isChatEnabled() || !\Mage::helper('ai')->isChatAllowed()) {
             throw new NotFoundHttpException('Not found.');
@@ -202,7 +202,7 @@ final class ChatController
     }
 
     #[Route('/api/admin/ai/chat/undo', name: 'api_admin_ai_chat_undo', methods: ['POST'])]
-    public function undo(Request $request): Response
+    public function undo(Request $request): \Symfony\Component\HttpFoundation\StreamedResponse
     {
         $input = $this->guard($request);
         $admin = $this->admin();

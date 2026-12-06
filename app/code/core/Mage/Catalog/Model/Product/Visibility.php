@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
      * @return $this
      */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInCatalogIds()) instead')]
-    public function addVisibleInCatalogFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection)
+    public function addVisibleInCatalogFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $collection->setVisibility(static::getVisibleInCatalogIds());
         return $this;
@@ -45,7 +45,7 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
      * @return $this
      */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInSearchIds()) instead')]
-    public function addVisibleInSearchFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection)
+    public function addVisibleInSearchFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $collection->setVisibility(static::getVisibleInSearchIds());
         return $this;
@@ -55,7 +55,7 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
      * @return $this
      */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInSiteIds()) instead')]
-    public function addVisibleInSiteFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection)
+    public function addVisibleInSiteFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $collection->setVisibility(static::getVisibleInSiteIds());
         return $this;
@@ -160,9 +160,8 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
      * Set attribute instance
      *
      * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return Mage_Catalog_Model_Product_Visibility
      */
-    public function setAttribute($attribute)
+    public function setAttribute($attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -183,10 +182,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
      *
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @param string $dir direction
-     * @return Mage_Catalog_Model_Product_Visibility
      * @throws Mage_Core_Exception
      */
-    public function addValueSortToCollection($collection, $dir = 'asc')
+    public function addValueSortToCollection($collection, $dir = 'asc'): static
     {
         $attributeCode  = $this->getAttribute()->getAttributeCode();
         $attributeId    = $this->getAttribute()->getId();

@@ -31,7 +31,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         if ($this->getStoreId() && $this->_items) {
@@ -46,7 +46,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      * Initialize collection select
      */
     #[\Override]
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         parent::_initSelect();
         $this->getSelect()->join(
@@ -64,7 +64,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      * @param int $websiteId
      * @return $this
      */
-    public function joinPrices($websiteId)
+    public function joinPrices($websiteId): static
     {
         $adapter = $this->getConnection();
         $priceType = $adapter->getCheckSql(
@@ -120,7 +120,7 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
      *
      * @return $this
      */
-    public function setPositionOrder()
+    public function setPositionOrder(): static
     {
         $this->getSelect()->order('selection.position asc')
             ->order('selection.selection_id asc');

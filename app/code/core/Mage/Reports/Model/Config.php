@@ -12,7 +12,7 @@ class Mage_Reports_Model_Config extends \Maho\DataObject
     /**
      * @return string
      */
-    public function getGlobalConfig()
+    public function getGlobalConfig(): string|false
     {
         $dom = new DOMDocument();
         $dom -> load(Mage::getModuleDir('etc', 'Mage_Reports') . DS . 'flexConfig.xml');
@@ -28,7 +28,7 @@ class Mage_Reports_Model_Config extends \Maho\DataObject
     /**
      * @return false|string
      */
-    public function getLanguage()
+    public function getLanguage(): string|false
     {
         return file_get_contents(Mage::getModuleDir('etc', 'Mage_Reports') . DS . 'flexLanguage.xml');
     }
@@ -36,7 +36,7 @@ class Mage_Reports_Model_Config extends \Maho\DataObject
     /**
      * @return false|string
      */
-    public function getDashboard()
+    public function getDashboard(): string|false
     {
         return file_get_contents(Mage::getModuleDir('etc', 'Mage_Reports') . DS . 'flexDashboard.xml');
     }

@@ -26,9 +26,8 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     /**
      * @param Mage_Core_Model_Config_Element $a
      * @param Mage_Core_Model_Config_Element $b
-     * @return int
      */
-    protected function _sort($a, $b)
+    protected function _sort($a, $b): int
     {
         return (int) $a->sort_order <=> (int) $b->sort_order;
     }
@@ -230,10 +229,7 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
         return $options;
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreButtonsHtml()
+    public function getStoreButtonsHtml(): string
     {
         $curWebsite = $this->getRequest()->getParam('website');
         $curStore = $this->getRequest()->getParam('store');

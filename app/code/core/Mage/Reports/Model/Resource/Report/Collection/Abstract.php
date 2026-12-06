@@ -97,7 +97,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param mixed $to
      * @return $this
      */
-    public function setDateRange($from = null, $to = null)
+    public function setDateRange($from = null, $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -110,7 +110,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param string $period
      * @return $this
      */
-    public function setPeriod($period)
+    public function setPeriod($period): static
     {
         $this->_period = $period;
         return $this;
@@ -121,7 +121,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyDateRangeFilter()
+    protected function _applyDateRangeFilter(): static
     {
         // Remember that field PERIOD is a DATE(YYYY-MM-DD) in all databases including Oracle
         if ($this->_from !== null) {
@@ -140,7 +140,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param mixed $storeIds (null, int|string, array, array may contain null)
      * @return $this
      */
-    public function addStoreFilter($storeIds)
+    public function addStoreFilter($storeIds): static
     {
         $this->_storesIds = $storeIds;
         return $this;
@@ -151,7 +151,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyStoresFilterToSelect(\Maho\Db\Select $select)
+    protected function _applyStoresFilterToSelect(\Maho\Db\Select $select): static
     {
         $nullCheck = false;
         $storeIds  = $this->_storesIds;
@@ -183,7 +183,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyStoresFilter()
+    protected function _applyStoresFilter(): static
     {
         return $this->_applyStoresFilterToSelect($this->getSelect());
     }
@@ -194,7 +194,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param bool $flag
      * @return $this
      */
-    public function setApplyFilters($flag)
+    public function setApplyFilters($flag): static
     {
         $this->_applyFilters = $flag;
         return $this;

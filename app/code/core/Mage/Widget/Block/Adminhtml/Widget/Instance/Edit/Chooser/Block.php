@@ -53,7 +53,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      * @param string $block
      * @return $this
      */
-    public function addAllowedBlock($block)
+    public function addAllowedBlock($block): static
     {
         $this->_allowedBlocks[] = $block;
         return $this;
@@ -136,11 +136,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
 
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $selectBlock = $this->getLayout()->createBlock('core/html_select')
             ->setName('block')
@@ -226,9 +224,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      * Check whether given block match allowed block types
      *
      * @param Mage_Core_Model_Layout_Element $block
-     * @return bool
      */
-    protected function _filterBlock($block)
+    protected function _filterBlock($block): bool
     {
         if (!$this->getAllowedBlocks()) {
             return true;

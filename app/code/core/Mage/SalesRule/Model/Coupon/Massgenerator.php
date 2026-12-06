@@ -42,11 +42,9 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
 
     /**
      * Generate coupon code
-     *
-     * @return string
      */
     #[\Override]
-    public function generateCode()
+    public function generateCode(): string
     {
         $format  = $this->getFormat();
         if (!$format) {
@@ -93,7 +91,7 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function generatePool()
+    public function generatePool(): static
     {
         $this->_generatedCount = 0;
         $size = $this->getQty();

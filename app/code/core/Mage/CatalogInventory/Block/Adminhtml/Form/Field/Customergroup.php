@@ -46,7 +46,7 @@ class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup extends Mag
      * @param string $value
      * @return Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup
      */
-    public function setInputName($value)
+    public function setInputName($value): \Mage_Core_Block_Html_Select
     {
         return $this->setName($value);
     }
