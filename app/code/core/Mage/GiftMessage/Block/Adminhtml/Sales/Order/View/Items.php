@@ -123,10 +123,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve gift message for entity
-     *
-     * @return Mage_GiftMessage_Model_Message
      */
-    public function getMessage()
+    public function getMessage(): Mage_GiftMessage_Model_Message
     {
         if (!isset($this->_giftMessage[$this->getItem()->getGiftMessageId()])) {
             $this->_initMessage();
@@ -137,10 +135,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve save url
-     *
-     * @return string
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl('*/sales_order_view_giftmessage/save', [
             'entity'    => $this->getItem()->getId(),

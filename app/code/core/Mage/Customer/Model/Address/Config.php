@@ -105,10 +105,8 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve default address format
-     *
-     * @return \Maho\DataObject
      */
-    protected function _getDefaultFormat()
+    protected function _getDefaultFormat(): \Maho\DataObject
     {
         $store = $this->getStore();
         $storeId = $store->getId();
@@ -131,9 +129,8 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
      * Retrieve address format by code
      *
      * @param string $typeCode
-     * @return \Maho\DataObject
      */
-    public function getFormatByCode($typeCode)
+    public function getFormatByCode($typeCode): \Maho\DataObject
     {
         foreach ($this->getFormats() as $type) {
             if ($type->getCode() == $typeCode) {

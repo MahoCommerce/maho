@@ -39,10 +39,8 @@ class Mage_CatalogIndex_Model_Resource_Abstract extends Mage_Core_Model_Resource
 
     /**
      * websiteId getter
-     *
-     * @return int
      */
-    public function getWebsiteId()
+    public function getWebsiteId(): int
     {
         if (is_null($this->_websiteId)) {
             $result = Mage::app()->getStore($this->getStoreId())->getWebsiteId();

@@ -66,9 +66,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * it uses set session or admin store
      *
      * @param string|int $store
-     * @return int
      */
-    protected function _getStoreId($store = null)
+    protected function _getStoreId($store = null): int
     {
         $store ??= $this->_getSession()->hasData($this->_storeIdSessionField)
                     ? $this->_getSession()->getData($this->_storeIdSessionField) : 0;
@@ -87,9 +86,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param int $quoteId
      * @param string|int $store
-     * @return Mage_Sales_Model_Quote
      */
-    protected function _getQuote($quoteId, $store = null)
+    protected function _getQuote($quoteId, $store = null): Mage_Sales_Model_Quote
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = Mage::getModel('sales/quote');
@@ -113,9 +111,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Get store identifier by quote identifier
      *
      * @param int $quoteId
-     * @return int
      */
-    protected function _getStoreIdFromQuote($quoteId)
+    protected function _getStoreIdFromQuote($quoteId): int
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = Mage::getModel('sales/quote')

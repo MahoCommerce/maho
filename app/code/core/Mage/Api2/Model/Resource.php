@@ -285,9 +285,8 @@ abstract class Mage_Api2_Model_Resource
      * Check method exist
      *
      * @param string $methodName
-     * @return bool
      */
-    protected function _checkMethodExist($methodName)
+    protected function _checkMethodExist($methodName): bool
     {
         return method_exists($this, $methodName);
     }
@@ -296,9 +295,8 @@ abstract class Mage_Api2_Model_Resource
      * Get request
      *
      * @throws Exception
-     * @return Mage_Api2_Model_Request
      */
-    public function getRequest()
+    public function getRequest(): Mage_Api2_Model_Request
     {
         if (!$this->_request) {
             throw new Exception('Request is not set.');
@@ -311,7 +309,7 @@ abstract class Mage_Api2_Model_Resource
      *
      * @return $this
      */
-    public function setRequest(Mage_Api2_Model_Request $request)
+    public function setRequest(Mage_Api2_Model_Request $request): static
     {
         $this->setResourceType($request->getResourceType());
         $this->setApiType($request->getApiType());
@@ -322,10 +320,8 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Get resource type
      * If not exists get from Request
-     *
-     * @return string
      */
-    public function getResourceType()
+    public function getResourceType(): string
     {
         if (!$this->_resourceType) {
             $this->setResourceType($this->getRequest()->getResourceType());
@@ -339,7 +335,7 @@ abstract class Mage_Api2_Model_Resource
      * @param string $resourceType
      * @return $this
      */
-    public function setResourceType($resourceType)
+    public function setResourceType($resourceType): static
     {
         $this->_resourceType = $resourceType;
         return $this;
@@ -348,10 +344,8 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Get API type
      * If not exists get from Request.
-     *
-     * @return string
      */
-    public function getApiType()
+    public function getApiType(): string
     {
         if (!$this->_apiType) {
             $this->setApiType($this->getRequest()->getApiType());
@@ -365,7 +359,7 @@ abstract class Mage_Api2_Model_Resource
      * @param string $apiType
      * @return $this
      */
-    public function setApiType($apiType)
+    public function setApiType($apiType): static
     {
         $this->_apiType = $apiType;
         return $this;
@@ -373,10 +367,8 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Determine version from class name
-     *
-     * @return int
      */
-    public function getVersion()
+    public function getVersion(): int
     {
         if ($this->_version === null) {
             if (preg_match('/^.+([1-9]\d*)$/', static::class, $matches)) {
@@ -400,10 +392,8 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Get response
-     *
-     * @return Mage_Api2_Model_Response
      */
-    public function getResponse()
+    public function getResponse(): Mage_Api2_Model_Response
     {
         if (!$this->_response) {
             throw new Exception('Response is not set.');
@@ -421,10 +411,8 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Get filter if not exists create
-     *
-     * @return Mage_Api2_Model_Acl_Filter
      */
-    public function getFilter()
+    public function getFilter(): Mage_Api2_Model_Acl_Filter
     {
         if (!$this->_filter) {
             /** @var Mage_Api2_Model_Acl_Filter $filter */
@@ -444,10 +432,8 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Get renderer if not exists create
-     *
-     * @return Mage_Api2_Model_Renderer_Interface
      */
-    public function getRenderer()
+    public function getRenderer(): Mage_Api2_Model_Renderer_Interface
     {
         if (!$this->_renderer) {
             $renderer = Mage_Api2_Model_Renderer::factory($this->getRequest()->getAcceptTypes());
@@ -468,10 +454,8 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Get user type
      * If not exists get from apiUser
-     *
-     * @return string
      */
-    public function getUserType()
+    public function getUserType(): string
     {
         if (!$this->_userType) {
             $this->setUserType($this->getApiUser()->getType());
@@ -485,7 +469,7 @@ abstract class Mage_Api2_Model_Resource
      * @param string $userType
      * @return $this
      */
-    public function setUserType($userType)
+    public function setUserType($userType): static
     {
         $this->_userType = $userType;
         return $this;
@@ -495,9 +479,8 @@ abstract class Mage_Api2_Model_Resource
      * Get API user
      *
      * @throws Exception
-     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    public function getApiUser()
+    public function getApiUser(): Mage_Api2_Model_Auth_User_Abstract
     {
         if (!$this->_apiUser) {
             throw new Exception('API user is not set.');
@@ -510,7 +493,7 @@ abstract class Mage_Api2_Model_Resource
      *
      * @return $this
      */
-    public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser)
+    public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {
         $this->_apiUser = $apiUser;
         return $this;
@@ -522,7 +505,7 @@ abstract class Mage_Api2_Model_Resource
      *
      * @return self::ACTION_TYPE_*
      */
-    public function getActionType()
+    public function getActionType(): self
     {
         if (!$this->_actionType) {
             $this->setActionType($this->getRequest()->getActionType());
@@ -536,7 +519,7 @@ abstract class Mage_Api2_Model_Resource
      * @param self::ACTION_TYPE_* $actionType
      * @return $this
      */
-    public function setActionType($actionType)
+    public function setActionType($actionType): static
     {
         $this->_actionType = $actionType;
         return $this;
@@ -548,7 +531,7 @@ abstract class Mage_Api2_Model_Resource
      *
      * @return self::OPERATION_*
      */
-    public function getOperation()
+    public function getOperation(): self
     {
         if (!$this->_operation) {
             $this->setOperation($this->getRequest()->getOperation());
@@ -562,7 +545,7 @@ abstract class Mage_Api2_Model_Resource
      * @param self::OPERATION_* $operation
      * @return $this
      */
-    public function setOperation($operation)
+    public function setOperation($operation): static
     {
         $this->_operation = $operation;
         return $this;
@@ -570,20 +553,16 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Get API2 config
-     *
-     * @return Mage_Api2_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Api2_Model_Config
     {
         return Mage::getSingleton('api2/config');
     }
 
     /**
      * Get working model
-     *
-     * @return Mage_Core_Model_Abstract
      */
-    public function getWorkingModel()
+    public function getWorkingModel(): Mage_Core_Model_Abstract
     {
         return Mage::getModel($this->getConfig()->getResourceWorkingModel($this->getResourceType()));
     }
@@ -627,10 +606,8 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Retrieve array with critical errors mapped to HTTP codes
-     *
-     * @return array
      */
-    protected function _getCriticalErrors()
+    protected function _getCriticalErrors(): array
     {
         return [
             '' => Mage_Api2_Model_Server::HTTP_BAD_REQUEST,
@@ -656,7 +633,7 @@ abstract class Mage_Api2_Model_Resource
      * @param int $code
      * @return $this
      */
-    protected function _error($message, $code)
+    protected function _error($message, $code): static
     {
         $this->getResponse()->setException(new Mage_Api2_Exception($message, $code));
         return $this;
@@ -670,7 +647,7 @@ abstract class Mage_Api2_Model_Resource
      * @param array $params
      * @return $this
      */
-    protected function _successMessage($message, $code, $params = [])
+    protected function _successMessage($message, $code, $params = []): static
     {
         $this->getResponse()->addMessage($message, $code, $params, Mage_Api2_Model_Response::MESSAGE_TYPE_SUCCESS);
         return $this;
@@ -684,7 +661,7 @@ abstract class Mage_Api2_Model_Resource
      * @param array $params
      * @return $this
      */
-    protected function _errorMessage($message, $code, $params = [])
+    protected function _errorMessage($message, $code, $params = []): static
     {
         $this->getResponse()->addMessage($message, $code, $params, Mage_Api2_Model_Response::MESSAGE_TYPE_ERROR);
         return $this;
@@ -695,7 +672,7 @@ abstract class Mage_Api2_Model_Resource
      *
      * @return $this
      */
-    final protected function _applyCollectionModifiers(\Maho\Data\Collection\Db $collection)
+    final protected function _applyCollectionModifiers(\Maho\Data\Collection\Db $collection): static
     {
         $pageNumber = $this->getRequest()->getPageNumber();
         if ($pageNumber === null) {
@@ -738,7 +715,7 @@ abstract class Mage_Api2_Model_Resource
      *
      * @return $this
      */
-    protected function _applyFilter(\Maho\Data\Collection\Db $collection)
+    protected function _applyFilter(\Maho\Data\Collection\Db $collection): static
     {
         $filter = $this->getRequest()->getFilter();
 
@@ -780,9 +757,8 @@ abstract class Mage_Api2_Model_Resource
      * Perform multiple calls to subresources of specified resource
      *
      * @param string $resourceInstanceId
-     * @return Mage_Api2_Model_Response
      */
-    protected function _multicall($resourceInstanceId)
+    protected function _multicall($resourceInstanceId): Mage_Api2_Model_Response
     {
         if (!$this->_multicall) {
             $this->_multicall = Mage::getModel('api2/multicall');
@@ -796,9 +772,8 @@ abstract class Mage_Api2_Model_Resource
      *
      * @param string $resourceId Resource identifier
      * @param array $requestParams Parameters to be set to request
-     * @return Mage_Api2_Model_Resource
      */
-    protected function _getSubModel($resourceId, array $requestParams)
+    protected function _getSubModel($resourceId, array $requestParams): Mage_Api2_Model_Resource
     {
         $resourceModel = Mage_Api2_Model_Dispatcher::loadResourceModel(
             $this->getConfig()->getResourceModel($resourceId),
@@ -827,10 +802,9 @@ abstract class Mage_Api2_Model_Resource
      * Check ACL permission for specified resource with current other conditions
      *
      * @param string $resourceId Resource identifier
-     * @return bool
      * @throws Exception
      */
-    protected function _isSubCallAllowed($resourceId)
+    protected function _isSubCallAllowed($resourceId): bool
     {
         /** @var Mage_Api2_Model_Acl_Global $globalAcl */
         $globalAcl = Mage::getSingleton('api2/acl_global');
@@ -848,7 +822,7 @@ abstract class Mage_Api2_Model_Resource
      * @param bool $flag
      * @return $this
      */
-    public function setReturnData($flag)
+    public function setReturnData($flag): static
     {
         $this->_returnData = $flag;
         return $this;
@@ -860,7 +834,7 @@ abstract class Mage_Api2_Model_Resource
      * @param Mage_Core_Model_Abstract $resource
      * @return string URL
      */
-    protected function _getLocation($resource)
+    protected function _getLocation($resource): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');
@@ -879,10 +853,8 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Resource specific method to retrieve attributes' codes. May be overridden in child.
-     *
-     * @return array
      */
-    protected function _getResourceAttributes()
+    protected function _getResourceAttributes(): array
     {
         return [];
     }
@@ -892,9 +864,8 @@ abstract class Mage_Api2_Model_Resource
      *
      * @param string $userType
      * @param string $operation
-     * @return array
      */
-    public function getAvailableAttributes($userType, $operation)
+    public function getAvailableAttributes($userType, $operation): array
     {
         $available     = $this->getAvailableAttributesFromConfig();
         $excludedAttrs = $this->getExcludedAttributes($userType, $operation);
@@ -925,19 +896,16 @@ abstract class Mage_Api2_Model_Resource
      *
      * @param string $userType
      * @param string $operation
-     * @return array
      */
-    public function getExcludedAttributes($userType, $operation)
+    public function getExcludedAttributes($userType, $operation): array
     {
         return $this->getConfig()->getResourceExcludedAttributes($this->getResourceType(), $userType, $operation);
     }
 
     /**
      * Get forced attributes
-     *
-     * @return array
      */
-    public function getForcedAttributes()
+    public function getForcedAttributes(): array
     {
         return $this->getConfig()->getResourceForcedAttributes($this->getResourceType(), $this->getUserType());
     }
@@ -947,9 +915,8 @@ abstract class Mage_Api2_Model_Resource
      *
      * @param string $userType API user type
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operationType
-     * @return array
      */
-    public function getIncludedAttributes($userType, $operationType)
+    public function getIncludedAttributes($userType, $operationType): array
     {
         return $this->getConfig()->getResourceIncludedAttributes($this->getResourceType(), $userType, $operationType);
     }
@@ -959,29 +926,24 @@ abstract class Mage_Api2_Model_Resource
      *
      * @param string $userType API user type
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operationType
-     * @return array
      */
-    public function getEntityOnlyAttributes($userType, $operationType)
+    public function getEntityOnlyAttributes($userType, $operationType): array
     {
         return $this->getConfig()->getResourceEntityOnlyAttributes($this->getResourceType(), $userType, $operationType);
     }
 
     /**
      * Get available attributes of API resource from configuration file
-     *
-     * @return array
      */
-    public function getAvailableAttributesFromConfig()
+    public function getAvailableAttributesFromConfig(): array
     {
         return $this->getConfig()->getResourceAttributes($this->getResourceType());
     }
 
     /**
      * Get available attributes of API resource from data base
-     *
-     * @return array
      */
-    public function getDbAttributes()
+    public function getDbAttributes(): array
     {
         $available = [];
         $workModel = $this->getConfig()->getResourceWorkingModel($this->getResourceType());
@@ -1001,9 +963,8 @@ abstract class Mage_Api2_Model_Resource
      *
      * @param bool $onlyVisible OPTIONAL Show only the attributes which are visible on frontend
      * @param bool $excludeSystem OPTIONAL Exclude attributes marked as system
-     * @return array
      */
-    public function getEavAttributes($onlyVisible = false, $excludeSystem = false)
+    public function getEavAttributes($onlyVisible = false, $excludeSystem = false): array
     {
         $attributes = [];
         $model = $this->getConfig()->getResourceWorkingModel($this->getResourceType());
@@ -1027,10 +988,8 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Retrieve current store according to request and API user type
-     *
-     * @return Mage_Core_Model_Store
      */
-    protected function _getStore()
+    protected function _getStore(): Mage_Core_Model_Store
     {
         if ($this->_store) {
             return $this->_store;

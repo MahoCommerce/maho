@@ -122,10 +122,8 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
 
     /**
      * Import start action URL.
-     *
-     * @return string
      */
-    public function getImportStartUrl()
+    public function getImportStartUrl(): string
     {
         return $this->getUrl('*/*/start');
     }
@@ -160,10 +158,8 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
 
     /**
      * Return response as JSON.
-     *
-     * @return string
      */
-    public function getResponseJson()
+    public function getResponseJson(): string
     {
         // add messages HTML if it is not already specified
         if (!isset($this->_actions['innerHTML']['import_validation_messages'])) {

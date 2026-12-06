@@ -32,10 +32,7 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
         Mage::dispatchEvent('catalog_helper_output_construct', ['helper' => $this]);
     }
 
-    /**
-     * @return \Maho\Filter\Template
-     */
-    protected function _getTemplateProcessor()
+    protected function _getTemplateProcessor(): \Maho\Filter\Template
     {
         if ($this->_templateProcessor === null) {
             $this->_templateProcessor = Mage::helper('catalog')->getPageTemplateProcessor();

@@ -96,10 +96,8 @@ class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
 
     /**
      * Retrieve Wishlist model
-     *
-     * @return Mage_Wishlist_Model_Wishlist|null
      */
-    protected function _getWishlist()
+    protected function _getWishlist(): ?Mage_Wishlist_Model_Wishlist
     {
         if (is_null($this->_wishlist)) {
             $this->_wishlist = Mage::getModel('wishlist/wishlist');
@@ -117,10 +115,8 @@ class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
 
     /**
      * Retrieve Customer instance
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    protected function _getCustomer()
+    protected function _getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {
             $this->_customer = Mage::getModel('customer/customer');

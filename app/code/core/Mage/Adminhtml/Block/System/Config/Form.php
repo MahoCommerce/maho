@@ -608,9 +608,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Checking field visibility
      *
      * @param \Maho\Simplexml\Element $field
-     * @return  bool
      */
-    protected function _canShowField($field)
+    protected function _canShowField($field): bool
     {
         $ifModuleEnabled = trim((string) $field->if_module_enabled);
         if ($ifModuleEnabled && !$this->isModuleEnabled($ifModuleEnabled)) {
@@ -650,9 +649,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Retrieve label for scope
      *
      * @param Mage_Core_Model_Config_Element $element
-     * @return string
      */
-    public function getScopeLabel($element)
+    public function getScopeLabel($element): string
     {
         if ((int) $element->show_in_store === 1) {
             return $this->_scopeLabels[self::SCOPE_STORES];

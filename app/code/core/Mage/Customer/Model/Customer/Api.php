@@ -29,9 +29,8 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * Creating array for stdClass Object
      *
      * @param array $data
-     * @return array
      */
-    protected function _prepareData($data)
+    protected function _prepareData($data): array
     {
         foreach ($this->_mapAttributes as $attributeAlias => $attributeCode) {
             if (isset($data[$attributeAlias])) {
@@ -46,10 +45,9 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * Create new customer. A customer ID in the input is refused, see _prepareDataForCreate().
      *
      * @param array<string, mixed>|stdClass $customerData
-     * @return int
      * @throws Mage_Api_Exception
      */
-    public function create($customerData)
+    public function create($customerData): int
     {
         $customer = Mage::getModel('customer/customer');
         $customer->setData($this->_prepareDataForCreate($customer, $customerData));

@@ -41,10 +41,8 @@ class Element extends SimpleXMLElement
      * Returns parent node for the element
      *
      * Currently using xpath
-     *
-     * @return Element
      */
-    public function getParent()
+    public function getParent(): Element
     {
         if (!empty($this->_parent)) {
             $parent = $this->_parent;
@@ -247,9 +245,8 @@ class Element extends SimpleXMLElement
      * Converts meaningful xml characters to xml entities
      *
      * @param  string $value
-     * @return string
      */
-    public function xmlentities($value = null)
+    public function xmlentities($value = null): string
     {
         $value ??= $this;
         $value = (string) $value;

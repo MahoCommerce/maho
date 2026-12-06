@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -41,9 +42,8 @@ class Mage_Core_Model_Calculator
      *
      * @param float $price
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
-     * @return float
      */
-    public function deltaRound($price, $negative = false)
+    public function deltaRound($price, $negative = false): float
     {
         $roundedPrice = $price;
         if ($roundedPrice) {

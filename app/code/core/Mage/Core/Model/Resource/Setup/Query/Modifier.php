@@ -84,9 +84,8 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
      * @param string $needle
      * @param string $replacement
      * @param bool $caseInsensitive
-     * @return string
      */
-    protected function _firstReplace($haystack, $needle, $replacement, $caseInsensitive = false)
+    protected function _firstReplace($haystack, $needle, $replacement, $caseInsensitive = false): string
     {
         $pos = $caseInsensitive ? stripos($haystack, $needle) : strpos($haystack, $needle);
         if ($pos === false) {

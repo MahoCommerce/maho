@@ -31,10 +31,8 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve users collection
-     *
-     * @return Mage_Admin_Model_Resource_Roles_User_Collection
      */
-    public function getUsersCollection()
+    public function getUsersCollection(): Mage_Admin_Model_Resource_Roles_User_Collection
     {
         return Mage::getResourceModel('admin/roles_user_collection');
     }

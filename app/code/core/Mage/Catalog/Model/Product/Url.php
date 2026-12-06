@@ -52,10 +52,8 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Retrieve URL Instance
-     *
-     * @return Mage_Core_Model_Url
      */
-    public function getUrlInstance()
+    public function getUrlInstance(): Mage_Core_Model_Url
     {
         if ($this->_url === null) {
             $this->_url = Mage::getModel('core/url');
@@ -65,10 +63,8 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Retrieve URL Rewrite Instance
-     *
-     * @return Mage_Core_Model_Url_Rewrite
      */
-    public function getUrlRewrite()
+    public function getUrlRewrite(): Mage_Core_Model_Url_Rewrite
     {
         if ($this->_urlRewrite === null) {
             $this->_urlRewrite = $this->_factory->getUrlRewriteInstance();

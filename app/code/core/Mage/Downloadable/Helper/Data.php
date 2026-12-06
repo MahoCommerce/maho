@@ -17,9 +17,8 @@ class Mage_Downloadable_Helper_Data extends Mage_Core_Helper_Abstract
      * Check is link shareable or not
      *
      * @param Mage_Downloadable_Model_Link | Mage_Downloadable_Model_Link_Purchased_Item $link
-     * @return bool
      */
-    public function getIsShareable($link)
+    public function getIsShareable($link): bool
     {
         $shareable = false;
         switch ($link->getIsShareable()) {

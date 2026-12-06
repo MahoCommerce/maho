@@ -57,9 +57,8 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * Correct limitation of queries with UNION
      *
      * @param Maho\Db\Select $select
-     * @return Maho\Db\Select
      */
-    public function limitUnion($select)
+    public function limitUnion($select): Maho\Db\Select
     {
         return $select;
     }
@@ -102,9 +101,8 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      *
      * @param string $field
      * @param bool   $reverse OPTIONAL
-     * @return string
      */
-    protected function _truncateAliasName($field, $reverse = false)
+    protected function _truncateAliasName($field, $reverse = false): string
     {
         $string = $field;
         if (!is_numeric($field) && (str_contains($field, '.'))) {
@@ -240,9 +238,8 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * @param string $groupConcatDelimiter
      * @param string $fieldsDelimiter
      * @param string $additionalWhere
-     * @return Maho\Db\Select
      */
-    public function addGroupConcatColumn($select, $fieldAlias, $fields, $groupConcatDelimiter = ',', $fieldsDelimiter = '', $additionalWhere = '')
+    public function addGroupConcatColumn($select, $fieldAlias, $fields, $groupConcatDelimiter = ',', $fieldsDelimiter = '', $additionalWhere = ''): Maho\Db\Select
     {
         if (is_array($fields)) {
             $fieldExpr = $this->_getReadAdapter()->getConcatSql($fields, $fieldsDelimiter);

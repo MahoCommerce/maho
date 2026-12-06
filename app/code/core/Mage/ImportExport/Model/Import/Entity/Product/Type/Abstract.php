@@ -172,9 +172,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
      * Have we check attribute for is_required? Used as last chance to disable this type of check.
      *
      * @param string $attrCode
-     * @return bool
      */
-    protected function _isAttributeRequiredCheckNeeded($attrCode)
+    protected function _isAttributeRequiredCheckNeeded($attrCode): bool
     {
         return true;
     }
@@ -251,10 +250,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
     /**
      * Additional check for model availability. If method returns FALSE - model is not suitable for data processing.
-     *
-     * @return bool
      */
-    public function isSuitable()
+    public function isSuitable(): bool
     {
         return true;
     }
@@ -287,10 +284,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
     /**
      * Save product type specific data.
-     *
-     * @return Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
      */
-    public function saveData()
+    public function saveData(): Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
     {
         return $this;
     }

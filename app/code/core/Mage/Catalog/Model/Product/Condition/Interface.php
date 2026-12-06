@@ -16,11 +16,10 @@ interface Mage_Catalog_Model_Product_Condition_Interface
      * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function applyToCollection($collection);
+    public function applyToCollection($collection): static;
 
     /**
      * @param Maho\Db\Adapter\AdapterInterface $dbAdapter
-     * @return string|Maho\Db\Select
      */
-    public function getIdsSelect($dbAdapter);
+    public function getIdsSelect($dbAdapter): string|Maho\Db\Select;
 }

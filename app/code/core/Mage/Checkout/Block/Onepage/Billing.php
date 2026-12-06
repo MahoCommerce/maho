@@ -53,10 +53,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Return country collection
-     *
-     * @return Mage_Directory_Model_Resource_Country_Collection
      */
-    public function getCountries()
+    public function getCountries(): Mage_Directory_Model_Resource_Country_Collection
     {
         return Mage::getResourceModel('directory/country_collection')->loadByStore();
     }
@@ -106,7 +104,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     public function getFirstname()
     {
         $firstname = $this->getAddress()->getFirstname();
-        if (empty($firstname) && $this->getQuote()->getCustomer()) {
+        if (empty($firstname)) {
             return $this->getQuote()->getCustomer()->getFirstname();
         }
         return $firstname;
@@ -121,7 +119,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     public function getLastname()
     {
         $lastname = $this->getAddress()->getLastname();
-        if (empty($lastname) && $this->getQuote()->getCustomer()) {
+        if (empty($lastname)) {
             return $this->getQuote()->getCustomer()->getLastname();
         }
         return $lastname;
@@ -130,13 +128,11 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     /**
      * Return Customer Address Middle Name
      * If Sales Quote Address Middle Name is not defined - return Customer Middle Name
-     *
-     * @return string|null
      */
-    public function getMiddlename()
+    public function getMiddlename(): ?string
     {
         $middlename = $this->getAddress()->getMiddlename();
-        if (empty($middlename) && $this->getQuote()->getCustomer()) {
+        if (empty($middlename)) {
             return $this->getQuote()->getCustomer()->getMiddlename();
         }
         return $middlename;
@@ -154,10 +150,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Get Customer Taxvat Widget block
-     *
-     * @return Mage_Customer_Block_Widget_Taxvat
      */
-    protected function _getTaxvat()
+    protected function _getTaxvat(): Mage_Customer_Block_Widget_Taxvat
     {
         if (!$this->_taxvat) {
             /** @var Mage_Customer_Block_Widget_Taxvat $block */

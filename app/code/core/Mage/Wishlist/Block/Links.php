@@ -51,9 +51,8 @@ class Mage_Wishlist_Block_Links extends Mage_Page_Block_Template_Links_Block
      * Create button label based on wishlist item quantity
      *
      * @param int $count
-     * @return string
      */
-    protected function _createLabel($count)
+    protected function _createLabel($count): string
     {
         if ($count > 1) {
             return $this->__('My Wishlist (%d items)', $count);

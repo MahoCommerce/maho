@@ -53,10 +53,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Product_Type_Abstract
 
     /**
      * Additional check for model availability. If method returns FALSE - model is not suitable for data processing.
-     *
-     * @return bool
      */
-    public function isSuitable()
+    public function isSuitable(): bool
     {
         return true;
     }

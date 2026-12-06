@@ -68,20 +68,16 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Retrieve adminhtml session model object
-     *
-     * @return Mage_Core_Model_Session_Abstract
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         return Mage::getSingleton('adminhtml/session');
     }
 
     /**
      * Retrieve base admihtml helper
-     *
-     * @return Mage_Core_Helper_Abstract
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Core_Helper_Abstract
     {
         return Mage::helper('adminhtml');
     }
@@ -310,10 +306,8 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Validate Secret Key
-     *
-     * @return bool
      */
-    protected function _validateSecretKey()
+    protected function _validateSecretKey(): bool
     {
         if (is_array($this->_publicActions) && in_array($this->getRequest()->getActionName(), $this->_publicActions)) {
             return true;

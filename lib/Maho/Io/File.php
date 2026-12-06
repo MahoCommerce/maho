@@ -137,9 +137,8 @@ class File extends \Maho\Io
      *
      * @param bool $exclusive
      * @param bool $blocking
-     * @return bool
      */
-    public function streamLock($exclusive = true, $blocking = true)
+    public function streamLock($exclusive = true, $blocking = true): bool
     {
         if (!$this->_streamHandler) {
             return false;
@@ -355,9 +354,8 @@ class File extends \Maho\Io
      * Delete a directory recursively
      * @param string $dir
      * @param bool $recursive
-     * @return bool
      */
-    public static function rmdirRecursive($dir, $recursive = true)
+    public static function rmdirRecursive($dir, $recursive = true): bool
     {
         $result = true;
         if ($recursive) {
@@ -531,9 +529,8 @@ class File extends \Maho\Io
      * Check source is file
      *
      * @param string $src
-     * @return bool
      */
-    protected function _checkSrcIsFile($src)
+    protected function _checkSrcIsFile($src): bool
     {
         $result = false;
         if (is_string($src) && @is_readable($src) && is_file($src)) {
@@ -670,9 +667,8 @@ class File extends \Maho\Io
      *
      * @param string $src
      * @param string $dest
-     * @return bool
      */
-    public function cp($src, $dest)
+    public function cp($src, $dest): bool
     {
         $this->_assertInsideCwd($dest);
         if ($this->_cwd) {

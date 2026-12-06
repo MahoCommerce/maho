@@ -66,7 +66,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
      *
      * @return $this
      */
-    public function setElement(\Maho\Data\Form\Element\AbstractElement $element)
+    public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
         return $this;
@@ -159,20 +159,16 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve number of websites
-     *
-     * @return int
      */
-    public function getWebsiteCount()
+    public function getWebsiteCount(): int
     {
         return count($this->getWebsites());
     }
 
     /**
      * Show website column and switcher for group price table
-     *
-     * @return bool
      */
-    public function isMultiWebsites()
+    public function isMultiWebsites(): bool
     {
         return !Mage::app()->isSingleStoreMode();
     }
@@ -222,20 +218,16 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve default value for customer group
-     *
-     * @return int
      */
-    public function getDefaultCustomerGroup()
+    public function getDefaultCustomerGroup(): int
     {
         return Mage_Customer_Model_Group::CUST_GROUP_ALL;
     }
 
     /**
      * Retrieve default value for website
-     *
-     * @return int
      */
-    public function getDefaultWebsite()
+    public function getDefaultWebsite(): int
     {
         if ($this->isShowWebsiteColumn() && !$this->isAllowChangeWebsite()) {
             return Mage::app()->getStore($this->getProduct()->getStoreId())->getWebsiteId();
@@ -304,10 +296,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Show group prices grid website column
-     *
-     * @return bool
      */
-    public function isShowWebsiteColumn()
+    public function isShowWebsiteColumn(): bool
     {
         if ($this->isScopeGlobal() || Mage::app()->isSingleStoreMode()) {
             return false;
@@ -317,10 +307,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Check is allow change website value for combination
-     *
-     * @return bool
      */
-    public function isAllowChangeWebsite()
+    public function isAllowChangeWebsite(): bool
     {
         if (!$this->isShowWebsiteColumn() || $this->getProduct()->getStoreId()) {
             return false;

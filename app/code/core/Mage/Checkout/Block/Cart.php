@@ -57,20 +57,15 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
         return $isActive;
     }
 
-    /**
-     * @return string
-     */
-    public function getCheckoutUrl()
+    public function getCheckoutUrl(): string
     {
         return $this->getUrl('checkout/onepage', ['_secure' => true]);
     }
 
     /**
      * Return "cart" form action url
-     *
-     * @return string
      */
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('checkout/cart/updatePost', ['_secure' => $this->_isSecure()]);
     }

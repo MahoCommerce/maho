@@ -81,10 +81,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
         return $this->getChildHtml('store_switcher');
     }
 
-    /**
-     * @return string
-     */
-    public function getSwitchTreeUrl()
+    public function getSwitchTreeUrl(): string
     {
         return $this->getUrl(
             '*/catalog_category/tree',
@@ -92,10 +89,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
         );
     }
 
-    /**
-     * @return string
-     */
-    public function getMoveUrl()
+    public function getMoveUrl(): string
     {
         return $this->getUrl('*/catalog_category/move', ['store' => $this->getRequest()->getParam('store')]);
     }

@@ -55,10 +55,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Create customer wishlist item collection
-     *
-     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    protected function _createCollection()
+    protected function _createCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         return Mage::getModel('wishlist/item')->getCollection()
             ->setWebsiteId($this->_getCustomer()->getWebsiteId())
@@ -71,7 +69,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $customer = Mage::registry('current_customer');
         $storeIds = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();
@@ -104,7 +102,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('product_name', [
             'header'    => Mage::helper('catalog')->__('Product Name'),
@@ -223,11 +221,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve Grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/wishlist', ['_current' => true, 'website_id' => $this->getWebsiteId()]);
     }

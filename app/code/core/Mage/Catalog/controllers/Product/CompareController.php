@@ -174,9 +174,8 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
      * Check if product is available
      *
      * @param int $productId
-     * @return bool
      */
-    public function isProductAvailable($productId)
+    public function isProductAvailable($productId): bool
     {
         return Mage::getModel('catalog/product')->load($productId)->isAvailable();
     }

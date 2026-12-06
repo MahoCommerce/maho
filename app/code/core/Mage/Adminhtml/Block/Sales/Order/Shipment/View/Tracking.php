@@ -43,10 +43,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
 
     /**
      * Retrieve save url
-     *
-     * @return string
      */
-    public function getSubmitUrl()
+    public function getSubmitUrl(): string
     {
         return $this->getUrl('*/*/addTrack/', ['shipment_id' => $this->getShipment()->getId()]);
     }

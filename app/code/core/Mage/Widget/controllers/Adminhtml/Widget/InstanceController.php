@@ -18,11 +18,9 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
 
     /**
      * Session getter
-     *
-     * @return Mage_Adminhtml_Model_Session
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session
     {
         return Mage::getSingleton('adminhtml/session');
     }
@@ -50,10 +48,9 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     /**
      * Init widget instance object and set it to registry
      *
-     * @return Mage_Widget_Model_Widget_Instance|bool
      * @throws Mage_Core_Exception
      */
-    protected function _initWidgetInstance()
+    protected function _initWidgetInstance(): Mage_Widget_Model_Widget_Instance|bool
     {
         $this->_title($this->__('CMS'))->_title($this->__('Widgets'));
 

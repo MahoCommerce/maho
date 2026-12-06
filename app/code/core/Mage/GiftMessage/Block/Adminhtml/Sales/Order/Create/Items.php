@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -23,9 +24,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
      * Indicates that block can display gift messages form
      *
      * TODO set return type
-     * @return bool
      */
-    public function canDisplayGiftMessage()
+    public function canDisplayGiftMessage(): bool
     {
         $item = $this->getItem();
         if (!$item) {

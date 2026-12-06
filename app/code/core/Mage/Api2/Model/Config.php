@@ -100,10 +100,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve all resources from config files api2.xml
-     *
-     * @return SimpleXMLElement|\Maho\Simplexml\Element
      */
-    public function getResources()
+    public function getResources(): SimpleXMLElement|\Maho\Simplexml\Element
     {
         return $this->getNode('resources')->children();
     }
@@ -126,7 +124,7 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @return \Maho\Simplexml\Element|false
      */
-    public function getResourceGroups()
+    public function getResourceGroups(): \Maho\Simplexml\Element|false
     {
         $groups = $this->getXpath('//' . self::NODE_RESOURCE_GROUPS);
         if (!$groups) {
@@ -167,9 +165,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Retrieve resource group from config files api2.xml
      *
      * @param string $name
-     * @return Mage_Core_Model_Config_Element|boolean
      */
-    public function getResourceGroup($name)
+    public function getResourceGroup($name): Mage_Core_Model_Config_Element|bool
     {
         $group = $this->getResourceGroups()->xpath('.//' . $name);
         if (!$group) {
@@ -182,9 +179,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Retrieve resource by type (node)
      *
      * @param string $node
-     * @return \Maho\Simplexml\Element|boolean
      */
-    public function getResource($node)
+    public function getResource($node): \Maho\Simplexml\Element|bool
     {
         return $this->getNode('resources/' . $node);
     }
@@ -193,9 +189,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Retrieve resource attributes
      *
      * @param string $node
-     * @return array
      */
-    public function getResourceAttributes($node)
+    public function getResourceAttributes($node): array
     {
         $attributes = $this->getNode('resources/' . $node . '/attributes');
         return $attributes ? $attributes->asCanonicalArray() : [];
@@ -339,9 +334,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @param string $resource
      * @param string $userType
-     * @return array
      */
-    public function getResourceUserPrivileges($resource, $userType)
+    public function getResourceUserPrivileges($resource, $userType): array
     {
         $attributes = $this->getNode('resources/' . $resource . '/privileges/' . $userType);
         return $attributes ? $attributes->asCanonicalArray() : [];
@@ -351,9 +345,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Retrieve resource subresources
      *
      * @param string $node
-     * @return array
      */
-    public function getResourceSubresources($node)
+    public function getResourceSubresources($node): array
     {
         $subresources = $this->getNode('resources/' . $node . '/subresources');
         return $subresources ? $subresources->asCanonicalArray() : [];
@@ -364,9 +357,8 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @param string $resourceType
      * @param string $validatorType
-     * @return array
      */
-    public function getValidationConfig($resourceType, $validatorType)
+    public function getValidationConfig($resourceType, $validatorType): array
     {
         $config = $this->getNode('resources/' . $resourceType . '/validators/' . $validatorType);
         return $config ? $config->asCanonicalArray() : [];

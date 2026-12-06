@@ -52,7 +52,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * @param   Mage_Catalog_Model_Product|string|int $product
      * @return  string|false
      */
-    public function getProductUrl($product)
+    public function getProductUrl($product): string|false
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             return $product->getProductUrl();
@@ -68,9 +68,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *
      * @param   int $productId
      * @param   int $categoryId
-     * @return  string
      */
-    public function getFullProductUrl($productId, $categoryId = null)
+    public function getFullProductUrl($productId, $categoryId = null): string
     {
         $product = Mage::getModel('catalog/product')->load($productId);
         if ($categoryId && $product->canBeShowInCategory($categoryId)) {
@@ -240,9 +239,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Return default attribute backend model by input type
      *
      * @param string $inputType
-     * @return string|null
      */
-    public function getAttributeBackendModelByInputType($inputType)
+    public function getAttributeBackendModelByInputType($inputType): ?string
     {
         $inputTypes = $this->getAttributeInputTypes();
         if (!empty($inputTypes[$inputType]['backend_model'])) {
@@ -255,9 +253,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Return default attribute source model by input type
      *
      * @param string $inputType
-     * @return string|null
      */
-    public function getAttributeSourceModelByInputType($inputType)
+    public function getAttributeSourceModelByInputType($inputType): ?string
     {
         $inputTypes = $this->getAttributeInputTypes();
         if (!empty($inputTypes[$inputType]['source_model'])) {
@@ -270,9 +267,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Return default attribute frontend model by input type
      *
      * @param string $inputType
-     * @return string|null
      */
-    public function getAttributeFrontendModelByInputType($inputType)
+    public function getAttributeFrontendModelByInputType($inputType): ?string
     {
         $inputTypes = $this->getAttributeInputTypes();
         if (!empty($inputTypes[$inputType]['frontend_model'])) {
@@ -294,7 +290,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      *
      * @return false|Mage_Catalog_Model_Product
      */
-    public function initProduct($productId, $controller, $params = null)
+    public function initProduct($productId, $controller, $params = null): false|Mage_Catalog_Model_Product
     {
         // Prepare data for routine
         if (!$params) {
@@ -434,9 +430,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * @param  int|string $productId (SKU or ID)
      * @param  int|null $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct($productId, $store, $identifierType = null)
+    public function getProduct($productId, $store, $identifierType = null): Mage_Catalog_Model_Product
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = Mage::getModel('catalog/product')->setStoreId(Mage::app()->getStore($store)->getId());
@@ -481,10 +476,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Get flag that shows if Maho has to check product to be saleable (enabled and/or inStock)
-     *
-     * @return bool
      */
-    public function getSkipSaleableCheck()
+    public function getSkipSaleableCheck(): bool
     {
         return $this->_skipSaleableCheck;
     }

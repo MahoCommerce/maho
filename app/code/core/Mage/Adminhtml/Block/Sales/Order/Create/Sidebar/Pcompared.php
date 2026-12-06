@@ -21,10 +21,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
         $this->setDataId('pcompared');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Recently Compared Products');
     }

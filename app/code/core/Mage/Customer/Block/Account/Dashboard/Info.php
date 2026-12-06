@@ -23,10 +23,7 @@ class Mage_Customer_Block_Account_Dashboard_Info extends Mage_Core_Block_Templat
         return Mage::getSingleton('customer/session')->getCustomer();
     }
 
-    /**
-     * @return string
-     */
-    public function getChangePasswordUrl()
+    public function getChangePasswordUrl(): string
     {
         return Mage::getUrl('*/account/edit/changepass/1');
     }
@@ -46,10 +43,8 @@ class Mage_Customer_Block_Account_Dashboard_Info extends Mage_Core_Block_Templat
 
     /**
      * Get Customer Subscription Object Information
-     *
-     * @return Mage_Newsletter_Model_Subscriber
      */
-    public function getSubscriptionObject()
+    public function getSubscriptionObject(): Mage_Newsletter_Model_Subscriber
     {
         $this->_subscription ??= Mage::getModel('newsletter/subscriber')->loadByCustomer(
             Mage::getSingleton('customer/session')->getCustomer(),

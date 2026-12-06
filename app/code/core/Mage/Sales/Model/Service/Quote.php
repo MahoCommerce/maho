@@ -60,10 +60,7 @@ class Mage_Sales_Model_Service_Quote
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Quote
-     */
-    public function getQuote()
+    public function getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_quote;
     }
@@ -81,10 +78,9 @@ class Mage_Sales_Model_Service_Quote
      * Place the order of the quote. Unlike the method of the same name before the services, it refuses a quote that
      * has an order. It sends no email and does not dispatch checkout_submit_all_after: the caller does both.
      *
-     * @return Mage_Sales_Model_Order
      * @throws Mage_Core_Exception
      */
-    public function submitOrder()
+    public function submitOrder(): Mage_Sales_Model_Order
     {
         if (static::class !== self::class) {
             // A subclass can add a check to _validate(), which submit() does not call
@@ -115,10 +111,7 @@ class Mage_Sales_Model_Service_Quote
         $this->submitOrder();
     }
 
-    /**
-     * @return Mage_Sales_Model_Order|null
-     */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }

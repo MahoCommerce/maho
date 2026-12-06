@@ -356,10 +356,8 @@ HTML;
 
     /**
      * Get base url of the application
-     *
-     * @return string
      */
-    public function getBaseUrl()
+    public function getBaseUrl(): string
     {
         if (!$this->_baseUrl) {
             $this->_baseUrl = Mage::getBaseUrl();

@@ -78,20 +78,16 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Retrieve Category model singleton
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCategoryModel()
+    public function getCategoryModel(): Mage_Catalog_Model_Category
     {
         return Mage::getSingleton('catalog/category');
     }
 
     /**
      * Retrieve product model singleton
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProductModel()
+    public function getProductModel(): Mage_Catalog_Model_Product
     {
         return Mage::getSingleton('catalog/product');
     }
@@ -723,7 +719,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getCategory($categoryId, $storeId)
+    public function getCategory($categoryId, $storeId): \Maho\DataObject|false
     {
         if (!$categoryId || !$storeId) {
             return false;
@@ -895,7 +891,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getProduct($productId, $storeId)
+    public function getProduct($productId, $storeId): \Maho\DataObject|false
     {
         $entityId = 0;
         $products = $this->_getProducts([$productId], $storeId, 0, $entityId);

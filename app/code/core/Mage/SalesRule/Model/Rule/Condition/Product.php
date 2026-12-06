@@ -24,11 +24,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product extends Mage_Rule_Model_Condit
 
     /**
      * Validate Product Rule Condition
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = ($object instanceof Mage_Catalog_Model_Product) ? $object : $object->getProduct();

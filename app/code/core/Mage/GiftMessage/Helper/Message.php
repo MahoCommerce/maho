@@ -66,9 +66,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param self::TYPE_* $type $type
      * @param bool|int|Mage_Core_Model_Store|null|string $store
-     * @return bool
      */
-    public function isMessagesAvailable($type, \Maho\DataObject $entity, $store = null)
+    public function isMessagesAvailable($type, \Maho\DataObject $entity, $store = null): bool
     {
         switch ($type) {
             case self::TYPE_ITEMS:
@@ -109,9 +108,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param bool $productGiftMessageAllow
      * @param bool|int|Mage_Core_Model_Store|null|string $store
-     * @return bool
      */
-    protected function _getDependenceFromStoreConfig($productGiftMessageAllow, $store = null)
+    protected function _getDependenceFromStoreConfig($productGiftMessageAllow, $store = null): bool
     {
         $result = Mage::getStoreConfigFlag(self::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, $store);
         if ($productGiftMessageAllow === '' || is_null($productGiftMessageAllow)) {
@@ -125,9 +123,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param self::TYPE_* $type
      * @param bool|int|Mage_Core_Model_Store|null|string $store
-     * @return bool
      */
-    public function getIsMessagesAvailable($type, \Maho\DataObject $entity, $store = null)
+    public function getIsMessagesAvailable($type, \Maho\DataObject $entity, $store = null): bool
     {
         return $this->isMessagesAvailable($type, $entity, $store);
     }
@@ -218,9 +215,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      * Retrieve gift message with specified id
      *
      * @param int $messageId
-     * @return Mage_GiftMessage_Model_Message
      */
-    public function getGiftMessage($messageId = null)
+    public function getGiftMessage($messageId = null): Mage_GiftMessage_Model_Message
     {
         $message = Mage::getModel('giftmessage/message');
         if (!is_null($messageId)) {

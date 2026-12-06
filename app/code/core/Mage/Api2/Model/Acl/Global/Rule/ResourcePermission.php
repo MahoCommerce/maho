@@ -27,11 +27,9 @@ class Mage_Api2_Model_Acl_Global_Rule_ResourcePermission implements Mage_Api2_Mo
 
     /**
      * Get resources permissions for selected role
-     *
-     * @return array
      */
     #[\Override]
-    public function getResourcesPermissions()
+    public function getResourcesPermissions(): array
     {
         if ($this->_resourcesPermissions === null) {
             $roleConfigNodeName = $this->_role->getConfigNodeName();

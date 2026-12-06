@@ -38,20 +38,16 @@ class Mage_Adminhtml_Block_System_Email_Template extends Mage_Adminhtml_Block_Te
 
     /**
      * Get URL for create new email template
-     *
-     * @return string
      */
-    public function getCreateUrl()
+    public function getCreateUrl(): string
     {
         return $this->getUrl('*/*/new');
     }
 
     /**
      * Get transactional emails page header text
-     *
-     * @return string
      */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('adminhtml')->__('Transactional Emails');
     }

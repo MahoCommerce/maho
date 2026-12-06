@@ -102,9 +102,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Specify type instance product, if not used as a singleton
      *
      * @param   Mage_Catalog_Model_Product $product
-     * @return  Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function setProduct($product)
+    public function setProduct($product): Mage_Catalog_Model_Product_Type_Abstract
     {
         $this->_product = $product;
         return $this;
@@ -114,9 +113,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Specify type identifier
      *
      * @param   string $typeId
-     * @return  Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function setTypeId($typeId)
+    public function setTypeId($typeId): Mage_Catalog_Model_Product_Type_Abstract
     {
         $this->_typeId = $typeId;
         return $this;
@@ -141,7 +139,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @return \Maho\DataObject Object with information data
      */
-    public function getRelationInfo()
+    public function getRelationInfo(): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -190,9 +188,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param Mage_Catalog_Model_Entity_Attribute $attribute1
      * @param Mage_Catalog_Model_Entity_Attribute $attribute2
-     * @return int
      */
-    public function attributesCompare($attribute1, $attribute2)
+    public function attributesCompare($attribute1, $attribute2): int
     {
         $sort1 =  ($attribute1->getGroupSortPath() * 1000) + ($attribute1->getSortPath() * 0.0001);
         $sort2 =  ($attribute2->getGroupSortPath() * 1000) + ($attribute2->getSortPath() * 0.0001);
@@ -235,9 +232,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param int|string $attributeId
      * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|null
      */
-    public function getAttributeById($attributeId, $product = null)
+    public function getAttributeById($attributeId, $product = null): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         foreach ($this->getSetAttributes($product) as $attribute) {
             if ($attribute->getId() == $attributeId) {
@@ -262,9 +258,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check is product available for sale
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool|null
      */
-    public function isSalable($product = null)
+    public function isSalable($product = null): ?bool
     {
         $salable = $this->getProduct($product)->getStatus() == Mage_Catalog_Model_Product_Status::STATUS_ENABLED;
         if ($salable && $this->getProduct($product)->hasData('is_salable')) {
@@ -394,9 +389,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Process File Queue
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function processFileQueue()
+    public function processFileQueue(): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (empty($this->_fileQueue)) {
             return $this;
@@ -454,19 +448,16 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check if current process mode is strict
      *
      * @param string $processMode
-     * @return bool
      */
-    protected function _isStrictProcessMode($processMode)
+    protected function _isStrictProcessMode($processMode): bool
     {
         return $processMode == self::PROCESS_MODE_FULL;
     }
 
     /**
      * Retrieve message for specify option(s)
-     *
-     * @return string
      */
-    public function getSpecifyOptionMessage()
+    public function getSpecifyOptionMessage(): string
     {
         return Mage::helper('catalog')->__('Please specify the product\'s required option(s).');
     }
@@ -510,10 +501,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check if product can be bought
      *
      * @param  Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      * @throws Mage_Core_Exception
      */
-    public function checkProductBuyState($product = null)
+    public function checkProductBuyState($product = null): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (!$this->getProduct($product)->getSkipCheckRequiredOption()) {
             foreach ($this->getProduct($product)->getOptions() as $option) {
@@ -596,7 +586,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function save($product = null)
+    public function save($product = null): static
     {
         return $this;
     }
@@ -627,9 +617,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Before save type related data
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function beforeSave($product = null)
+    public function beforeSave($product = null): Mage_Catalog_Model_Product_Type_Abstract
     {
         $this->_removeNotApplicableAttributes($product);
         $this->getProduct($product)->canAffectOptions(true);
@@ -691,9 +680,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check if product is composite (grouped, configurable, etc)
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function isComposite($product = null)
+    public function isComposite($product = null): bool
     {
         return $this->_isComposite;
     }
@@ -702,19 +690,16 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check if product is configurable
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function canConfigure($product = null)
+    public function canConfigure($product = null): bool
     {
         return $this->_canConfigure;
     }
 
     /**
      * Check if product qty is fractional number
-     *
-     * @return bool
      */
-    public function canUseQtyDecimals()
+    public function canUseQtyDecimals(): bool
     {
         return $this->_canUseQtyDecimals;
     }
@@ -786,9 +771,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Return true if product has options
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function hasOptions($product = null)
+    public function hasOptions($product = null): bool
     {
         return (bool) $this->getProduct($product)->getHasOptions();
     }
@@ -810,9 +794,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Check if product has required options
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function hasRequiredOptions($product = null)
+    public function hasRequiredOptions($product = null): bool
     {
         if ($this->getProduct($product)->getRequiredOptions()) {
             return true;
@@ -839,7 +822,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
-    public function setStoreFilter($store = null, $product = null)
+    public function setStoreFilter($store = null, $product = null): static
     {
         $cacheKey = '_cache_instance_store_filter';
         $this->getProduct($product)->setData($cacheKey, $store);
@@ -851,9 +834,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * (applicable for complicated product types. As default returns false)
      *
      * @param Mage_Catalog_Model_Product|null $product
-     * @return bool
      */
-    public function getForceChildItemQtyChanges($product = null)
+    public function getForceChildItemQtyChanges($product = null): bool
     {
         return false;
     }
@@ -863,9 +845,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param mixed $qty
      * @param Mage_Catalog_Model_Product|null $product
-     * @return float
      */
-    public function prepareQuoteItemQty($qty, $product = null)
+    public function prepareQuoteItemQty($qty, $product = null): float
     {
         return (float) $qty;
     }
@@ -877,9 +858,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $optionProduct
      * @param Mage_Sales_Model_Quote_Item_Option $option
      * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function assignProductToOption($optionProduct, $option, $product = null)
+    public function assignProductToOption($optionProduct, $option, $product = null): Mage_Catalog_Model_Product_Type_Abstract
     {
         $option->setProduct($optionProduct ?: $this->getProduct($product));
         return $this;
@@ -889,9 +869,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Setting specified product type variables
      *
      * @param array<string, mixed> $config the node of the product type in global/catalog/product/type
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function setConfig($config)
+    public function setConfig($config): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (isset($config['composite'])) {
             $this->_isComposite = (bool) $config['composite'];
@@ -946,7 +925,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param \Maho\DataObject $buyRequest
      * @return array<string, mixed> the values of the buy request that the type uses, by field
      */
-    public function processBuyRequest($product, $buyRequest)
+    public function processBuyRequest($product, $buyRequest): array
     {
         return [];
     }
@@ -988,9 +967,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      * @param int $visibility
-     * @return bool|null
      */
-    public function isMapEnabledInOptions($product, $visibility = null)
+    public function isMapEnabledInOptions($product, $visibility = null): ?bool
     {
         return false;
     }

@@ -17,11 +17,9 @@ class Mage_Api2_Model_Auth_User_Customer extends Mage_Api2_Model_Auth_User_Abstr
 
     /**
      * Retrieve user human-readable label
-     *
-     * @return string
      */
     #[\Override]
-    public function getLabel()
+    public function getLabel(): string
     {
         return Mage::helper('api2')->__('Customer');
     }
@@ -38,11 +36,10 @@ class Mage_Api2_Model_Auth_User_Customer extends Mage_Api2_Model_Auth_User_Abstr
     /**
      * Retrieve user role
      *
-     * @return int
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    public function getRole()
+    public function getRole(): int
     {
         if (!$this->_role) {
             // An OAuth token outlives the deactivation of its customer, so check the account on each request

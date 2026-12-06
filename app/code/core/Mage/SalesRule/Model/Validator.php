@@ -134,10 +134,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Get address object which can be used for discount calculation
-     *
-     * @return  Mage_Sales_Model_Quote_Address
      */
-    protected function _getAddress(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _getAddress(Mage_Sales_Model_Quote_Item_Abstract $item): Mage_Sales_Model_Quote_Address
     {
         if ($this->_address) {
             $address = $this->_address;
@@ -154,9 +152,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @param   Mage_SalesRule_Model_Rule $rule
      * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  bool
      */
-    protected function _canProcessRule($rule, $address)
+    protected function _canProcessRule($rule, $address): bool
     {
         if ($rule->hasIsValidForAddress($address) && !$address->isObjectNew()) {
             return $rule->getIsValidForAddress($address);
@@ -1223,9 +1220,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Retrieve information about usage cart fixed rule by quote address
      *
      * @param int $ruleId
-     * @return int|null
      */
-    public function getCartFixedRuleUsedForAddress($ruleId)
+    public function getCartFixedRuleUsedForAddress($ruleId): ?int
     {
         return $this->_cartFixedRuleUsedForAddress[$ruleId] ?? null;
     }
@@ -1357,10 +1353,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item original price
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getItemOriginalPrice($item)
+    protected function _getItemOriginalPrice($item): float
     {
         return Mage::helper('tax')->getPrice($item, $item->getOriginalPrice(), true);
     }
@@ -1381,10 +1376,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item base original price
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getItemBaseOriginalPrice($item)
+    protected function _getItemBaseOriginalPrice($item): float
     {
         return Mage::helper('tax')->getPrice($item, $item->getBaseOriginalPrice(), true);
     }

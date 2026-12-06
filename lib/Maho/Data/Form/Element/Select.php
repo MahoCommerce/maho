@@ -30,11 +30,8 @@ class Select extends AbstractElement
         $this->_prepareOptions();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('select');
         $html = '<select id="' . $this->getHtmlId() . '" name="' . $this->getName() . '" ' . $this->serialize($this->getHtmlAttributes()) . '>' . "\n";

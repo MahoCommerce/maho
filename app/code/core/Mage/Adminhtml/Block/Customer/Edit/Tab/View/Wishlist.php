@@ -26,7 +26,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $customer = Mage::registry('current_customer');
         $storeIds = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();
@@ -59,7 +59,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('product_id', [
             'header'    => Mage::helper('customer')->__('Product ID'),

@@ -22,20 +22,16 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve checkout session model
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    public function getCheckout()
+    public function getCheckout(): Mage_Checkout_Model_Session
     {
         return Mage::getSingleton('checkout/session');
     }
 
     /**
      * Retrieve checkout quote model object
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): Mage_Sales_Model_Quote
     {
         return $this->getCheckout()->getQuote();
     }
@@ -131,10 +127,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns the helper for weee
-     *
-     * @return Mage_Weee_Helper_Data
      */
-    protected function _getWeeeHelper()
+    protected function _getWeeeHelper(): Mage_Weee_Helper_Data
     {
         return Mage::helper('weee');
     }

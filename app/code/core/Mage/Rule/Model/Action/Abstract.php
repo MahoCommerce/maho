@@ -43,10 +43,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         }
     }
 
-    /**
-     * @return \Maho\Data\Form
-     */
-    public function getForm()
+    public function getForm(): \Maho\Data\Form
     {
         return $this->getRule()->getForm();
     }
@@ -65,10 +62,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         ];
     }
 
-    /**
-     * @return string
-     */
-    public function asXml()
+    public function asXml(): string
     {
         return '<type>' . $this->getType() . '</type>'
             . '<attribute>' . $this->getAttribute() . '</attribute>'
@@ -80,7 +74,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
      * @param array<string, mixed> $arr
      * @return $this
      */
-    public function loadArray(array $arr)
+    public function loadArray(array $arr): static
     {
         $this->addData([
             'type' => $arr['type'],
@@ -97,7 +91,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return $this
      */
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([]);
         return $this;
@@ -106,7 +100,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return list<SelectOption>
      */
-    public function getAttributeSelectOptions()
+    public function getAttributeSelectOptions(): array
     {
         $opt = [];
         foreach ($this->getAttributeOption() as $k => $v) {
@@ -126,7 +120,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return $this
      */
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
             '='  => static::$translate ? Mage::helper('rule')->__('to') : 'to',
@@ -138,7 +132,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return list<SelectOption>
      */
-    public function getOperatorSelectOptions()
+    public function getOperatorSelectOptions(): array
     {
         $opt = [];
         foreach ($this->getOperatorOption() as $k => $v) {
@@ -147,10 +141,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $opt;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getOperatorName()
+    public function getOperatorName(): ?string
     {
         return $this->getOperatorOption()[$this->getOperator()] ?? null;
     }
@@ -158,7 +149,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return $this
      */
-    public function loadValueOptions()
+    public function loadValueOptions(): static
     {
         $this->setValueOption([]);
         return $this;
@@ -167,7 +158,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return list<array{value: int|string, label: string}>
      */
-    public function getValueSelectOptions()
+    public function getValueSelectOptions(): array
     {
         $opt = [];
         foreach ($this->getValueOption() as $k => $v) {
@@ -195,26 +186,17 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         ];
     }
 
-    /**
-     * @return string
-     */
-    public function getNewChildName()
+    public function getNewChildName(): string
     {
         return $this->getAddLinkHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function asHtml()
+    public function asHtml(): string
     {
         return '';
     }
 
-    /**
-     * @return string
-     */
-    public function asHtmlRecursive()
+    public function asHtmlRecursive(): string
     {
         return $this->asHtml();
     }
@@ -290,19 +272,13 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $element;
     }
 
-    /**
-     * @return string
-     */
-    public function getAddLinkHtml()
+    public function getAddLinkHtml(): string
     {
         $icon = Mage::helper('core')->getIconSvg('circle-plus');
         return '<span class="rule-param-add">' . $icon . '</span>';
     }
 
-    /**
-     * @return string
-     */
-    public function getRemoveLinkHtml()
+    public function getRemoveLinkHtml(): string
     {
         $icon = Mage::helper('core')->getIconSvg('circle-x');
         return '<span class="rule-param"><a href="javascript:void(0)" class="rule-param-remove">' . $icon . '</a></span>';
@@ -310,18 +286,16 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
 
     /**
      * @param string $format
-     * @return string
      */
-    public function asString($format = '')
+    public function asString($format = ''): string
     {
         return '';
     }
 
     /**
      * @param int $level
-     * @return string
      */
-    public function asStringRecursive($level = 0)
+    public function asStringRecursive($level = 0): string
     {
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }
@@ -329,7 +303,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return $this
      */
-    public function process()
+    public function process(): static
     {
         return $this;
     }

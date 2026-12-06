@@ -182,10 +182,7 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
         }
     }
 
-    /**
-     * @return Mage_Core_Model_Abstract|Mage_Tax_Model_Calculation|null
-     */
-    public function getCalculationModel()
+    public function getCalculationModel(): Mage_Core_Model_Abstract|Mage_Tax_Model_Calculation|null
     {
         $this->_calculationModel ??= Mage::getSingleton('tax/calculation');
         return $this->_calculationModel;

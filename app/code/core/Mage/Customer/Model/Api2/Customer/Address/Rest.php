@@ -17,9 +17,8 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
      * Create customer address
      *
      * @throws Mage_Api2_Exception
-     * @return string
      */
-    protected function _create(array $data)
+    protected function _create(array $data): string
     {
         $customer = $this->_loadCustomerById($this->getRequest()->getParam('customer_id'));
         $validator = $this->_getValidator();
@@ -56,9 +55,8 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
      * Retrieve information about specified customer address
      *
      * @throws Mage_Api2_Exception
-     * @return array
      */
-    protected function _retrieve()
+    protected function _retrieve(): array
     {
         $address = $this->_loadCustomerAddressById($this->getRequest()->getParam('id'));
         $addressData = $address->getData();
@@ -68,10 +66,8 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
 
     /**
      * Get customer addresses list
-     *
-     * @return array
      */
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $data = [];
         /** @var Mage_Customer_Model_Address $address */
@@ -85,14 +81,11 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
 
     /**
      * Retrieve collection instances
-     *
-     * @return Mage_Customer_Model_Resource_Address_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Customer_Model_Resource_Address_Collection
     {
         $customer = $this->_loadCustomerById($this->getRequest()->getParam('customer_id'));
 
-        /** @var Mage_Customer_Model_Resource_Address_Collection $collection */
         $collection = $customer->getAddressesCollection();
 
         $this->_applyCollectionModifiers($collection);
@@ -101,10 +94,8 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
 
     /**
      * Get array with default addresses information if possible
-     *
-     * @return array
      */
-    protected function _getDefaultAddressesInfo(Mage_Customer_Model_Address $address)
+    protected function _getDefaultAddressesInfo(Mage_Customer_Model_Address $address): array
     {
         return [
             'is_default_billing'  => (int) $this->_isDefaultBillingAddress($address),

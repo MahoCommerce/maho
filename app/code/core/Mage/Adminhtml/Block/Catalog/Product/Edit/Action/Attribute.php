@@ -51,20 +51,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute extends Mage_Ad
 
     /**
      * Retrieve selected products for update
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProducts()
+    public function getProducts(): Mage_Catalog_Model_Resource_Product_Collection
     {
         return $this->_getHelper()->getProducts();
     }
 
     /**
      * Retrieve block attributes update helper
-     *
-     * @return Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute
     {
         return $this->helper('adminhtml/catalog_product_edit_action_attribute');
     }
@@ -101,20 +97,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute extends Mage_Ad
 
     /**
      * Get save url
-     *
-     * @return string
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl('*/*/save', ['store' => Mage::helper('adminhtml/catalog_product_edit_action_attribute')->getSelectedStoreId()]);
     }
 
     /**
      * Get validation url
-     *
-     * @return string
      */
-    public function getValidationUrl()
+    public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }

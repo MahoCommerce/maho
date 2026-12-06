@@ -19,10 +19,8 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Retrieve payment configuration object
-     *
-     * @return Mage_Payment_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Payment_Model_Config
     {
         return Mage::getSingleton('payment/config');
     }
@@ -35,14 +33,12 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
     public function getCcAvailableTypes(): array
     {
         $types = $this->_getConfig()->getCcTypes();
-        if ($method = $this->getMethod()) {
-            $availableTypes = $method->getConfigData('cctypes');
-            if ($availableTypes) {
-                $availableTypes = explode(',', $availableTypes);
-                foreach (array_keys($types) as $code) {
-                    if (!in_array($code, $availableTypes)) {
-                        unset($types[$code]);
-                    }
+        $availableTypes = $this->getMethod()->getConfigData('cctypes');
+        if ($availableTypes) {
+            $availableTypes = explode(',', $availableTypes);
+            foreach (array_keys($types) as $code) {
+                if (!in_array($code, $availableTypes)) {
+                    unset($types[$code]);
                 }
             }
         }
@@ -85,14 +81,11 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
      */
     public function hasVerification(): bool
     {
-        if ($this->getMethod()) {
-            $configData = $this->getMethod()->getConfigData('useccv');
-            if (is_null($configData)) {
-                return true;
-            }
-            return (bool) $configData;
+        $configData = $this->getMethod()->getConfigData('useccv');
+        if (is_null($configData)) {
+            return true;
         }
-        return true;
+        return (bool) $configData;
     }
 
     /*

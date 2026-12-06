@@ -124,7 +124,7 @@ abstract class Mage_Eav_Model_Form
      * @param Mage_Core_Model_Store|string|int $store
      * @return $this
      */
-    public function setStore($store)
+    public function setStore($store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
@@ -135,7 +135,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return $this
      */
-    public function setEntity(Mage_Core_Model_Abstract $entity)
+    public function setEntity(Mage_Core_Model_Abstract $entity): static
     {
         $this->_entity = $entity;
         if ($entity->getEntityTypeId()) {
@@ -150,7 +150,7 @@ abstract class Mage_Eav_Model_Form
      * @param Mage_Eav_Model_Entity_Type|string|int $entityType
      * @return $this
      */
-    public function setEntityType($entityType)
+    public function setEntityType($entityType): static
     {
         $this->_entityType = Mage::getSingleton('eav/config')->getEntityType($entityType);
         return $this;
@@ -162,7 +162,7 @@ abstract class Mage_Eav_Model_Form
      * @param string $formCode
      * @return $this
      */
-    public function setFormCode($formCode)
+    public function setFormCode($formCode): static
     {
         $this->_formCode = $formCode;
         return $this;
@@ -183,9 +183,8 @@ abstract class Mage_Eav_Model_Form
      * Return current form code
      *
      * @throws Mage_Core_Exception
-     * @return string
      */
-    public function getFormCode()
+    public function getFormCode(): string
     {
         if (empty($this->_formCode)) {
             Mage::throwException(Mage::helper('eav')->__('Form code is not defined'));
@@ -211,9 +210,8 @@ abstract class Mage_Eav_Model_Form
      * Return current entity instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Core_Model_Abstract
      */
-    public function getEntity()
+    public function getEntity(): Mage_Core_Model_Abstract
     {
         if (is_null($this->_entity)) {
             Mage::throwException(Mage::helper('eav')->__('Entity instance is not defined'));
@@ -374,7 +372,7 @@ abstract class Mage_Eav_Model_Form
      * @param array<string, InputValue> $data
      * @return $this
      */
-    public function compactData(array $data)
+    public function compactData(array $data): static
     {
         foreach ($this->getAttributes() as $attribute) {
             if ($this->_isAttributeOmitted($attribute)) {
@@ -395,7 +393,7 @@ abstract class Mage_Eav_Model_Form
      * @param array<string, InputValue> $data
      * @return $this
      */
-    public function restoreData(array $data)
+    public function restoreData(array $data): static
     {
         foreach ($this->getAttributes() as $attribute) {
             if ($this->_isAttributeOmitted($attribute)) {
@@ -434,7 +432,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return $this
      */
-    public function resetEntityData()
+    public function resetEntityData(): static
     {
         foreach ($this->getAttributes() as $attribute) {
             if ($this->_isAttributeOmitted($attribute)) {
@@ -452,7 +450,7 @@ abstract class Mage_Eav_Model_Form
      * @param bool $flag
      * @return $this
      */
-    public function setIsAjaxRequest($flag = true)
+    public function setIsAjaxRequest($flag = true): static
     {
         $this->_isAjax = (bool) $flag;
         return $this;
@@ -460,10 +458,8 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Return is AJAX Request
-     *
-     * @return bool
      */
-    public function getIsAjaxRequest()
+    public function getIsAjaxRequest(): bool
     {
         return $this->_isAjax;
     }
@@ -473,7 +469,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return $this
      */
-    public function initDefaultValues()
+    public function initDefaultValues(): static
     {
         if (!$this->getEntity()->getId()) {
             foreach ($this->getAttributes() as $attribute) {
@@ -492,7 +488,7 @@ abstract class Mage_Eav_Model_Form
      * @param mixed $setValue
      * @return bool|$this
      */
-    public function ignoreInvisible($setValue = null)
+    public function ignoreInvisible($setValue = null): bool|static
     {
         if ($setValue !== null) {
             $this->_ignoreInvisible = (bool) $setValue;
@@ -505,9 +501,8 @@ abstract class Mage_Eav_Model_Form
      * Whether the specified attribute needs to skip rendering/validation
      *
      * @param Mage_Eav_Model_Attribute $attribute
-     * @return bool
      */
-    protected function _isAttributeOmitted($attribute)
+    protected function _isAttributeOmitted($attribute): bool
     {
         if ($this->_ignoreInvisible && !$attribute->getIsVisible()) {
             return true;

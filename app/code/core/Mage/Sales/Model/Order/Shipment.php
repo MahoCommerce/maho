@@ -232,10 +232,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Resource_Order_Shipment_Item_Collection
-     */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Sales_Model_Resource_Order_Shipment_Item_Collection
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_shipment_item_collection')
@@ -289,10 +286,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
-     */
-    public function getTracksCollection()
+    public function getTracksCollection(): Mage_Sales_Model_Resource_Order_Shipment_Track_Collection
     {
         if (empty($this->_tracks)) {
             $this->_tracks = Mage::getResourceModel('sales/order_shipment_track_collection')
@@ -325,7 +319,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param int $trackId
      * @return Mage_Sales_Model_Order_Shipment_Track|false
      */
-    public function getTrackById($trackId)
+    public function getTrackById($trackId): Mage_Sales_Model_Order_Shipment_Track|false
     {
         foreach ($this->getTracksCollection() as $track) {
             if ($track->getId() == $trackId) {
@@ -389,9 +383,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * @param bool $reload
-     * @return Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection
      */
-    public function getCommentsCollection($reload = false)
+    public function getCommentsCollection($reload = false): Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_shipment_comment_collection')

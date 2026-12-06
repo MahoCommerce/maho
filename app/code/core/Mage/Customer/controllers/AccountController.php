@@ -15,10 +15,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Retrieve customer session model object
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }
@@ -477,9 +475,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * Get Customer Form Initialized Model
      *
      * @param Mage_Customer_Model_Customer $customer
-     * @return Mage_Customer_Model_Form
      */
-    protected function _getCustomerForm($customer)
+    protected function _getCustomerForm($customer): Mage_Customer_Model_Form
     {
         $customerForm = Mage::getModel('customer/form');
         $customerForm->setFormCode('customer_account_create');
@@ -518,11 +515,10 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * register() for a new account and confirm() for a confirmed account.
      *
      * @param bool $isJustConfirmed not used
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      * @throws Mage_Core_Exception
      */
-    protected function _welcomeCustomer(Mage_Customer_Model_Customer $customer, $isJustConfirmed = false)
+    protected function _welcomeCustomer(Mage_Customer_Model_Customer $customer, $isJustConfirmed = false): string
     {
         $this->_getSession()->addSuccess(
             $this->__('Thank you for registering with %s.', Mage::app()->getStore()->getFrontendName()),

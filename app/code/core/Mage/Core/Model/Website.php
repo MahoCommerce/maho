@@ -235,10 +235,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Group collection object with website filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Group_Collection
      */
-    public function getGroupCollection()
+    public function getGroupCollection(): Mage_Core_Model_Resource_Store_Group_Collection
     {
         return Mage::getModel('core/store_group')
             ->getCollection()
@@ -342,10 +340,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with website filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -393,10 +389,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve number stores in a website
-     *
-     * @return int
      */
-    public function getStoresCount()
+    public function getStoresCount(): int
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -406,10 +400,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * is can delete website
-     *
-     * @return bool
      */
-    public function isCanDelete()
+    public function isCanDelete(): bool
     {
         if ($this->_isReadOnly || !$this->getId()) {
             return false;
@@ -467,10 +459,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve website base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         if ($this->getConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE)
             == Mage_Core_Model_Store::PRICE_SCOPE_GLOBAL

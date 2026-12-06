@@ -93,9 +93,8 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     }
     /**
      * Return a batch model config JSON
-     * @return string
      */
-    public function getBatchConfigJson()
+    public function getBatchConfigJson(): string
     {
         return Mage::helper('core')->jsonEncode(
             $this->getBatchConfig(),

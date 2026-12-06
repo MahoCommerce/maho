@@ -140,9 +140,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param string $sku
      * @param array $productData
      * @param string $store
-     * @return int
      */
-    public function create($type, $set, $sku, $productData, $store = null)
+    public function create($type, $set, $sku, $productData, $store = null): int
     {
         if (!$type || !$set || !$sku) {
             $this->_fault('data_invalid');
@@ -298,9 +297,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param string $fromDate
      * @param string $toDate
      * @param string|int $store
-     * @return bool
      */
-    public function setSpecialPrice($productId, $specialPrice = null, $fromDate = null, $toDate = null, $store = null)
+    public function setSpecialPrice($productId, $specialPrice = null, $fromDate = null, $toDate = null, $store = null): bool
     {
         return $this->update($productId, [
             'special_price'     => $specialPrice,

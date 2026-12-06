@@ -37,9 +37,8 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      * Set active website instance
      *
      * @param Mage_Core_Model_Website|int $website
-     * @return Mage_Eav_Model_Attribute
      */
-    public function setWebsite($website)
+    public function setWebsite($website): Mage_Eav_Model_Attribute
     {
         $this->_website = Mage::app()->getWebsite($website);
         return $this;
@@ -64,11 +63,10 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     }
 
     /**
-     * @return Mage_Eav_Model_Resource_Attribute
      * @throws \RuntimeException
      */
     #[\Override]
-    protected function _getResource()
+    protected function _getResource(): Mage_Eav_Model_Resource_Attribute
     {
         $resource = parent::_getResource();
         if (!$resource instanceof Mage_Eav_Model_Resource_Attribute) {

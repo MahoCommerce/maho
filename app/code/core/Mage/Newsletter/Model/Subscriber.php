@@ -103,20 +103,16 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Return link for confirmation of subscription
-     *
-     * @return string
      */
-    public function getConfirmationLink()
+    public function getConfirmationLink(): string
     {
         return Mage::helper('newsletter')->getConfirmationUrl($this);
     }
 
     /**
      * Returns Insubscribe url
-     *
-     * @return string
      */
-    public function getUnsubscriptionLink()
+    public function getUnsubscriptionLink(): string
     {
         return Mage::helper('newsletter')->getUnsubscribeUrl($this);
     }
@@ -198,10 +194,8 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Return status change flag value
-     *
-     * @return bool
      */
-    public function getIsStatusChanged()
+    public function getIsStatusChanged(): bool
     {
         return $this->_isStatusChanged;
     }
@@ -557,10 +551,8 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Subscribers Full Name if it was set
-     *
-     * @return string|null
      */
-    public function getSubscriberFullName()
+    public function getSubscriberFullName(): ?string
     {
         $name = null;
         if ($this->hasCustomerFirstname() || $this->hasCustomerLastname()) {

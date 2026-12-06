@@ -123,7 +123,7 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getId() || $object->dataHasChangedFor('subscriber_email')) {
             $core = Mage::helper('core');
@@ -166,10 +166,8 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
 
     /**
      * Generates random code for subscription confirmation
-     *
-     * @return string
      */
-    protected function _generateRandomCode()
+    protected function _generateRandomCode(): string
     {
         return Mage::helper('core')->uniqHash();
     }

@@ -35,10 +35,8 @@ class Mage_Tax_Model_Config_Notification extends Mage_Core_Model_Config_Data
 
     /**
      * Get config model
-     *
-     * @return Mage_Core_Model_Config_Data
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Core_Model_Config_Data
     {
         /** @var Mage_Core_Model_Config_Data $config */
         $config = $this->_factory->getModel('core/config_data');

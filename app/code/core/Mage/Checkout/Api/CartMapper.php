@@ -100,7 +100,7 @@ class CartMapper
 
         // Get selected payment method
         $payment = $quote->getPayment();
-        if ($payment && $payment->getMethod()) {
+        if ($payment->getMethod()) {
             try {
                 $cart->selectedPaymentMethod = [
                     'code' => $payment->getMethod(),

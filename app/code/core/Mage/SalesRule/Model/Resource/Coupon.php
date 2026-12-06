@@ -28,7 +28,7 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
      * @throws Mage_Core_Exception_Conflict when another coupon has the new code
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $object->setExpirationDate($object->getExpirationDate() ?: null);
 

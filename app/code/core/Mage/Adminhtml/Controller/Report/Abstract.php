@@ -19,11 +19,9 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
 
     /**
      * Retrieve admin session model
-     *
-     * @return Mage_Admin_Model_Session
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Admin_Model_Session
     {
         $this->_adminSession ??= Mage::getSingleton('admin/session');
         return $this->_adminSession;
@@ -31,10 +29,8 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
 
     /**
      * Add report breadcrumbs
-     *
-     * @return Mage_Adminhtml_Controller_Report_Abstract
      */
-    public function _initAction()
+    public function _initAction(): Mage_Adminhtml_Controller_Report_Abstract
     {
         $this->loadLayout()
             ->_addBreadcrumb(Mage::helper('reports')->__('Reports'), Mage::helper('reports')->__('Reports'));
@@ -78,9 +74,8 @@ abstract class Mage_Adminhtml_Controller_Report_Abstract extends Mage_Adminhtml_
      *
      * @param string $flagCode
      * @param string $refreshCode
-     * @return Mage_Adminhtml_Controller_Report_Abstract
      */
-    protected function _showLastExecutionTime($flagCode, $refreshCode)
+    protected function _showLastExecutionTime($flagCode, $refreshCode): Mage_Adminhtml_Controller_Report_Abstract
     {
         $flag = Mage::getModel('reports/flag')->setReportFlagCode($flagCode)->loadSelf();
         $updatedAt = 'undefined';

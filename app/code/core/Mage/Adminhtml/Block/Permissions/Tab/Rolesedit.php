@@ -22,22 +22,18 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 {
     /**
      * Get tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('adminhtml')->__('Role Resources');
     }
 
     /**
      * Get tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->getTabLabel();
     }
@@ -101,10 +97,8 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
 
     /**
      * Get Json Representation of Resource Tree
-     *
-     * @return string
      */
-    public function getResTreeJson()
+    public function getResTreeJson(): string
     {
         $resources = Mage::getModel('admin/roles')->getResourcesTree();
 

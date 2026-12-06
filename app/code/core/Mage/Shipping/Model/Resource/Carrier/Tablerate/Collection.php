@@ -74,7 +74,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteFilter($websiteId)
+    public function setWebsiteFilter($websiteId): static
     {
         return $this->addFieldToFilter('website_id', $websiteId);
     }
@@ -85,7 +85,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
      * @param string $conditionName
      * @return $this
      */
-    public function setConditionFilter($conditionName)
+    public function setConditionFilter($conditionName): static
     {
         return $this->addFieldToFilter('condition_name', $conditionName);
     }
@@ -96,7 +96,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
      * @param string $countryId
      * @return $this
      */
-    public function setCountryFilter($countryId)
+    public function setCountryFilter($countryId): static
     {
         return $this->addFieldToFilter('dest_country_id', $countryId);
     }

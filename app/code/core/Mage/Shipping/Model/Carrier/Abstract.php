@@ -134,10 +134,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Do request to shipment
      * Implementation must be in overridden method
-     *
-     * @return \Maho\DataObject
      */
-    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request)
+    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -147,9 +145,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * Implementation must be in overridden method
      *
      * @param mixed $request
-     * @return \Maho\DataObject
      */
-    public function returnOfShipment($request)
+    public function returnOfShipment($request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -239,7 +236,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * @return $this|false|Mage_Shipping_Model_Rate_Result_Error
      */
-    public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request)
+    public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request): static|false|Mage_Shipping_Model_Rate_Result_Error
     {
         $speCountriesAllow = $this->getConfigData('sallowspecific');
         /*
@@ -275,17 +272,15 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): static|Mage_Shipping_Model_Rate_Result_Error|false
     {
         return $this;
     }
 
     /**
      * Determine whether current carrier enabled for activity
-     *
-     * @return bool
      */
-    public function isActive()
+    public function isActive(): bool
     {
         $active = $this->getConfigData('active');
         return $active == 1 || $active == 'true';
@@ -293,20 +288,16 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Whether this carrier has fixed rates calculation
-     *
-     * @return bool
      */
-    public function isFixed()
+    public function isFixed(): bool
     {
         return $this->_isFixed;
     }
 
     /**
      * Check if carrier has shipping tracking option available
-     *
-     * @return bool
      */
-    public function isTrackingAvailable()
+    public function isTrackingAvailable(): bool
     {
         return false;
     }
@@ -324,10 +315,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Check if carrier has shipping label option available
-     *
-     * @return bool
      */
-    public function isShippingLabelsAvailable()
+    public function isShippingLabelsAvailable(): bool
     {
         return false;
     }
@@ -405,10 +394,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Change the raw request so that the next _getQuotes() call quotes $freeMethod for the free method weight.
      * A carrier that quotes a reduced weight for its free method overrides this method and _getQuotes().
-     *
-     * @return void
      */
-    protected function _setFreeMethodRequest(string $freeMethod) {}
+    protected function _setFreeMethodRequest(string $freeMethod): void {}
 
     /**
      * Request the rates from the carrier. The default returns null, so _updateFreeMethodQuote() keeps the old price.
@@ -425,9 +412,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @param float $cost
      * @param string $method
-     * @return float|string
      */
-    public function getMethodPrice($cost, $method = '')
+    public function getMethodPrice($cost, $method = ''): float|string
     {
         return $method == $this->getConfigData($this->_freeMethod)
             && $this->getConfigFlag('free_shipping_enable')
@@ -442,7 +428,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * @param float $cost
      * @return float final price for shipping method
      */
-    public function getFinalPriceWithHandlingFee($cost)
+    public function getFinalPriceWithHandlingFee($cost): float
     {
         $handlingFee = (float) $this->getConfigData('handling_fee');
         $handlingType = $this->getConfigData('handling_type');
@@ -465,9 +451,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * @param float $cost
      * @param string $handlingType
      * @param float $handlingFee
-     * @return float
      */
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee)
+    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost + ($cost * $handlingFee / 100)) * $this->_numBoxes;
@@ -482,9 +467,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * @param float $cost
      * @param string $handlingType
      * @param float $handlingFee
-     * @return float
      */
-    protected function _getPerorderPrice($cost, $handlingType, $handlingFee)
+    protected function _getPerorderPrice($cost, $handlingType, $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost * $this->_numBoxes) + ($cost * $this->_numBoxes * $handlingFee / 100);
@@ -524,20 +508,16 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Is state province required
-     *
-     * @return bool
      */
-    public function isStateProvinceRequired()
+    public function isStateProvinceRequired(): bool
     {
         return false;
     }
 
     /**
      * Check if city option required
-     *
-     * @return bool
      */
-    public function isCityRequired()
+    public function isCityRequired(): bool
     {
         return false;
     }
@@ -546,9 +526,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * Determine whether zip-code is required for the country of destination
      *
      * @param string|null $countryId
-     * @return bool
      */
-    public function isZipCodeRequired($countryId = null)
+    public function isZipCodeRequired($countryId = null): bool
     {
         return false;
     }

@@ -12,21 +12,17 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice extends Mage_Catal
 {
     /**
      * Retrieve resource instance
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice
     {
         return Mage::getResourceSingleton('catalog/product_attribute_backend_groupprice');
     }
 
     /**
      * Error message when duplicates
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getDuplicateErrorMessage()
+    protected function _getDuplicateErrorMessage(): string
     {
         return Mage::helper('catalog')->__('Duplicate website group price customer group.');
     }

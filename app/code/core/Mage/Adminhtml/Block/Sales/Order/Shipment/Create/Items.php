@@ -76,20 +76,16 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
 
     /**
      * Get url for update
-     *
-     * @return string
      */
-    public function getUpdateUrl()
+    public function getUpdateUrl(): string
     {
         return $this->getUrl('*/*/updateQty', ['order_id' => $this->getShipment()->getOrderId()]);
     }
 
     /**
      * Check possibility to send shipment email
-     *
-     * @return bool
      */
-    public function canSendShipmentEmail()
+    public function canSendShipmentEmail(): bool
     {
         return Mage::helper('sales')->canSendNewShipmentEmail($this->getOrder()->getStore()->getId());
     }

@@ -69,9 +69,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * it uses set session or admin store
      *
      * @param string|int $store
-     * @return int
      */
-    protected function _getStoreId($store = null)
+    protected function _getStoreId($store = null): int
     {
         $store ??= $this->_getSession()->hasData($this->_storeIdSessionField)
                     ? $this->_getSession()->getData($this->_storeIdSessionField) : 0;
@@ -91,9 +90,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * @param  int|string $productId (SKU or ID)
      * @param  int|string $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct($productId, $store = null, $identifierType = null)
+    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (is_null($product->getId())) {
@@ -106,9 +104,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Set current store for catalog.
      *
      * @param string|int $store
-     * @return int
      */
-    public function currentStore($store = null)
+    public function currentStore($store = null): int
     {
         if (!is_null($store)) {
             try {

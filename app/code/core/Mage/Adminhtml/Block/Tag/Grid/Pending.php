@@ -134,11 +134,9 @@ class Mage_Adminhtml_Block_Tag_Grid_Pending extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Retrieves Grid Url
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/tag/ajaxPendingGrid', ['_current' => true]);
     }

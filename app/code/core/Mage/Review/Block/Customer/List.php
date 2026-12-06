@@ -32,10 +32,8 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Gets collection items count
-     *
-     * @return int
      */
-    public function count()
+    public function count(): int
     {
         return $this->_collection->getSize();
     }
@@ -56,7 +54,7 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $toolbar = $this->getLayout()->createBlock('page/html_pager', 'customer_review_list.toolbar')
             ->setCollection($this->getCollection());
@@ -87,20 +85,16 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Get review link
-     *
-     * @return string
      */
-    public function getReviewLink()
+    public function getReviewLink(): string
     {
         return Mage::getUrl('review/customer/view/');
     }
 
     /**
      * Get product link
-     *
-     * @return string
      */
-    public function getProductLink()
+    public function getProductLink(): string
     {
         return Mage::getUrl('catalog/product/view/');
     }
@@ -109,9 +103,8 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * Format date in short format
      *
      * @param string|DateTime|null $date
-     * @return string
      */
-    public function dateFormat($date)
+    public function dateFormat($date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }
@@ -120,7 +113,7 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->_getCollection()
             ->load()

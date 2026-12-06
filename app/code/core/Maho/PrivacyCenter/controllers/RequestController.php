@@ -120,7 +120,10 @@ class Maho_PrivacyCenter_RequestController extends Mage_Core_Controller_Front_Ac
     {
         $this->loadLayout();
         $this->_initLayoutMessages('core/session');
-        $this->getLayout()->getBlock('head')?->setTitle($title);
+        $head = $this->getLayout()->getBlock('head');
+        if ($head) {
+            $head->setTitle($title);
+        }
         $this->renderLayout();
     }
 }

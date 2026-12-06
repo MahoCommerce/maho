@@ -60,10 +60,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage extends Mage_Adminhtml
 
     /**
      * Retrieve gift message save model
-     *
-     * @return Mage_Adminhtml_Model_Giftmessage_Save
      */
-    protected function _getGiftmessageSaveModel()
+    protected function _getGiftmessageSaveModel(): Mage_Adminhtml_Model_Giftmessage_Save
     {
         return Mage::getSingleton('adminhtml/giftmessage_save');
     }

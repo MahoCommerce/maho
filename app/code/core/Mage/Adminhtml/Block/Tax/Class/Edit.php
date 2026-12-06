@@ -18,11 +18,8 @@ class Mage_Adminhtml_Block_Tax_Class_Edit extends Mage_Adminhtml_Block_Widget_Fo
         parent::__construct();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('tax_class')->getId()) {
             return Mage::helper('tax')->__("Edit Class '%s'", $this->escapeHtml(Mage::registry('tax_class')->getClassName()));

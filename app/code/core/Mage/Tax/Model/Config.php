@@ -210,7 +210,7 @@ class Mage_Tax_Model_Config
      *
      * @return bool $flag
      */
-    public function getNeedUsePriceExcludeTax()
+    public function getNeedUsePriceExcludeTax(): bool
     {
         return $this->_needUsePriceExcludeTax;
     }
@@ -231,7 +231,7 @@ class Mage_Tax_Model_Config
      *
      * @return bool $flag
      */
-    public function getNeedUseShippingExcludeTax()
+    public function getNeedUseShippingExcludeTax(): bool
     {
         return $this->_needUseShippingExcludeTax;
     }
@@ -271,9 +271,8 @@ class Mage_Tax_Model_Config
      * Check if shipping prices include tax
      *
      * @param   null|string|bool|int|Mage_Core_Model_Store $store
-     * @return  bool
      */
-    public function shippingPriceIncludesTax($store = null)
+    public function shippingPriceIncludesTax($store = null): bool
     {
         if ($this->_shippingPriceIncludeTax === null) {
             $this->_shippingPriceIncludeTax = (bool) $this->_getStoreConfig(

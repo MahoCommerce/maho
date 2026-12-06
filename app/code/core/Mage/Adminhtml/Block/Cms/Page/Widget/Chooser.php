@@ -76,7 +76,7 @@ class Mage_Adminhtml_Block_Cms_Page_Widget_Chooser extends Mage_Adminhtml_Block_
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Cms_Model_Resource_Page_Collection $collection */
         $collection = Mage::getModel('cms/page')->getCollection();
@@ -92,7 +92,7 @@ class Mage_Adminhtml_Block_Cms_Page_Widget_Chooser extends Mage_Adminhtml_Block_
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('chooser_id', [
             'header'    => Mage::helper('cms')->__('ID'),

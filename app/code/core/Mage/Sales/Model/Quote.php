@@ -395,10 +395,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve customer model object
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {
             $this->_customer = Mage::getModel('customer/customer');
@@ -462,9 +460,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Retrieve quote address by type
      *
      * @param   string $type
-     * @return  Mage_Sales_Model_Quote_Address
      */
-    protected function _getAddressByType($type)
+    protected function _getAddressByType($type): Mage_Sales_Model_Quote_Address
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getAddressType() == $type && !$address->isDeleted()) {
@@ -908,7 +905,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             if (!$parentItem) {
                 $parentItem = $item;
             }
-            if ($parentItem && $candidate->getParentProductId()) {
+            if ($candidate->getParentProductId()) {
                 $item->setParentItem($parentItem);
             }
 
@@ -955,10 +952,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Adding catalog product object data to quote
      *
      * @param int $qty
-     * @return  Mage_Sales_Model_Quote_Item
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1)
+    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1): Mage_Sales_Model_Quote_Item
     {
         $newItem = false;
         $item = $this->getItemByProduct($product);
@@ -1074,7 +1070,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param   Mage_Catalog_Model_Product $product
      * @return  Mage_Sales_Model_Quote_Item|false
      */
-    public function getItemByProduct($product)
+    public function getItemByProduct($product): Mage_Sales_Model_Quote_Item|false
     {
         foreach ($this->getAllItems() as $item) {
             if ($item->representProduct($product)) {
@@ -1141,11 +1137,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-
-    /**
-     * @return Mage_Sales_Model_Resource_Quote_Payment_Collection
-     */
-    public function getPaymentsCollection()
+    public function getPaymentsCollection(): Mage_Sales_Model_Resource_Quote_Payment_Collection
     {
         if (is_null($this->_payments)) {
             $this->_payments = Mage::getModel('sales/quote_payment')->getCollection()
@@ -1160,10 +1152,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this->_payments;
     }
 
-    /**
-     * @return Mage_Sales_Model_Quote_Payment
-     */
-    public function getPayment()
+    public function getPayment(): Mage_Sales_Model_Quote_Payment
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if (!$payment->isDeleted()) {
@@ -1179,7 +1168,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param int $paymentId
      * @return false|Mage_Sales_Model_Quote_Payment
      */
-    public function getPaymentById($paymentId)
+    public function getPaymentById($paymentId): false|Mage_Sales_Model_Quote_Payment
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1204,8 +1193,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     public function setPayment(Mage_Sales_Model_Quote_Payment $payment): Mage_Sales_Model_Quote_Payment
     {
-        if (!$this->getIsMultiPayment() && ($old = $this->getPayment())) {
-            $payment->setId($old->getId());
+        if (!$this->getIsMultiPayment()) {
+            $payment->setId($this->getPayment()->getId());
         }
         $this->addPayment($payment);
 
@@ -1407,7 +1396,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param bool $flag
      * @return $this
      */
-    protected function _setHasError($flag)
+    protected function _setHasError($flag): static
     {
         return $this->setData('has_error', $flag);
     }
@@ -1594,10 +1583,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Has a virtual products on quote
-     *
-     * @return bool
      */
-    public function hasVirtualItems()
+    public function hasVirtualItems(): bool
     {
         $hasVirtual = false;
         foreach ($this->getItemsCollection() as $quoteItem) {
@@ -1776,7 +1763,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * @return $this
      */
-    public function setCouponCode(?string $couponCode)
+    public function setCouponCode(?string $couponCode): static
     {
         return $this->setData('coupon_code', $couponCode);
     }

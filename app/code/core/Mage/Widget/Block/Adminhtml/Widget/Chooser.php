@@ -17,11 +17,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 {
     /**
      * Internal constructor, that is called from real constructor
-     *
-     * @return void
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTranslationHelper($this->helper('widget'));
@@ -49,10 +47,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Convert Array config to Object
-     *
-     * @return \Maho\DataObject
      */
-    public function getConfig()
+    public function getConfig(): \Maho\DataObject
     {
         if ($this->_getData('config') instanceof \Maho\DataObject) {
             return $this->_getData('config');

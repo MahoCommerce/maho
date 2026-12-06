@@ -75,10 +75,8 @@ class Mage_Sales_Model_Resource_Order_Grid_Collection extends Mage_Sales_Model_R
 
     /**
      * Get customer mode flag value
-     *
-     * @return bool
      */
-    public function getIsCustomerMode()
+    public function getIsCustomerMode(): bool
     {
         return $this->_customerModeFlag;
     }

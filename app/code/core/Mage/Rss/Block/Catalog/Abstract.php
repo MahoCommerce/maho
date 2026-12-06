@@ -66,9 +66,8 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * Return template for Price Block renderer
      *
      * @param string $productTypeId Catalog Product type
-     * @return string
      */
-    protected function _getPriceBlockTemplate($productTypeId)
+    protected function _getPriceBlockTemplate($productTypeId): string
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;

@@ -104,10 +104,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Check if event can be matched by process
-     *
-     * @return bool
      */
-    public function matchEvent(Mage_Index_Model_Event $event)
+    public function matchEvent(Mage_Index_Model_Event $event): bool
     {
         return $this->getIndexer()->matchEvent($event);
     }
@@ -117,9 +115,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @param   string $entity
      * @param   string $type
-     * @return  bool
      */
-    public function matchEntityAndType($entity, $type)
+    public function matchEntityAndType($entity, $type): bool
     {
         if ($entity !== null && $type !== null) {
             return $this->getIndexer()->matchEntityAndType($entity, $type);
@@ -258,10 +255,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Get Indexer strategy object
      *
-     * @return Mage_Index_Model_Indexer_Abstract
      * @throws Mage_Core_Exception
      */
-    public function getIndexer()
+    public function getIndexer(): Mage_Index_Model_Indexer_Abstract
     {
         if ($this->_indexer === null) {
             $code = $this->_getData('indexer_code');
@@ -472,10 +468,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Returns the named-lock service.
-     *
-     * @return Mage_Core_Model_Lock
      */
-    protected function _getLockInstance()
+    protected function _getLockInstance(): Mage_Core_Model_Lock
     {
         return Mage::getSingleton('core/lock');
     }
@@ -613,10 +607,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      */
     public function disableIndexerKeys(): static
     {
-        $indexer = $this->getIndexer();
-        if ($indexer) {
-            $indexer->disableKeys();
-        }
+        $this->getIndexer()->disableKeys();
         return $this;
     }
 
@@ -628,10 +619,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      */
     public function enableIndexerKeys(): static
     {
-        $indexer = $this->getIndexer();
-        if ($indexer) {
-            $indexer->enableKeys();
-        }
+        $this->getIndexer()->enableKeys();
         return $this;
     }
 
@@ -682,10 +670,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Get unprocessed events collection
-     *
-     * @return Mage_Index_Model_Resource_Event_Collection
      */
-    public function getUnprocessedEventsCollection()
+    public function getUnprocessedEventsCollection(): Mage_Index_Model_Resource_Event_Collection
     {
         /** @var Mage_Index_Model_Resource_Event_Collection $eventsCollection */
         $eventsCollection = Mage::getResourceModel('index/event_collection');

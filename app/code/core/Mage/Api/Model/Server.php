@@ -32,7 +32,7 @@ class Mage_Api_Model_Server
      * @param string $alias Alias name
      * @return string|null Returns NULL if no alias found
      */
-    public function getAdapterCodeByAlias($alias)
+    public function getAdapterCodeByAlias($alias): ?string
     {
         /** @var Mage_Api_Model_Config $config */
         $config  = Mage::getSingleton('api/config');
@@ -116,19 +116,16 @@ class Mage_Api_Model_Server
 
     /**
      * Get Api name by Adapter
-     * @return string
      */
-    public function getApiName()
+    public function getApiName(): string
     {
         return $this->_api;
     }
 
     /**
      * Retrieve web service adapter
-     *
-     * @return Mage_Api_Model_Server_Adapter_Interface
      */
-    public function getAdapter()
+    public function getAdapter(): Mage_Api_Model_Server_Adapter_Interface
     {
         return $this->_adapter;
     }

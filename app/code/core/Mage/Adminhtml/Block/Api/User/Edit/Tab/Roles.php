@@ -78,21 +78,17 @@ class Mage_Adminhtml_Block_Api_User_Edit_Tab_Roles extends Mage_Adminhtml_Block_
         return parent::_prepareColumns();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/rolesGrid', ['user_id' => Mage::registry('api_user')->getUserId()]);
     }
 
     /**
      * @param bool $json
-     * @return string
      * @throws Exception
      */
-    public function _getSelectedRoles($json = false)
+    public function _getSelectedRoles($json = false): string
     {
         if ($this->getRequest()->getParam('user_roles') != '') {
             return $this->getRequest()->getParam('user_roles');

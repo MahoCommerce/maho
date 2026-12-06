@@ -75,10 +75,8 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve model type
-     *
-     * @return string
      */
-    public function getType()
+    public function getType(): string
     {
         return $this->_type;
     }

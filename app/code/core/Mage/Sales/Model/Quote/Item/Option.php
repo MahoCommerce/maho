@@ -28,11 +28,9 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Checks that item option model has data changes
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _hasModelChanged()
+    protected function _hasModelChanged(): bool
     {
         if (!$this->hasDataChanges()) {
             return false;

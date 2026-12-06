@@ -25,7 +25,7 @@ class Mage_Oauth_Model_Resource_Token extends Mage_Core_Model_Resource_Db_Abstra
      * @param Mage_Oauth_Model_Token $exceptToken Token just created to exclude from delete
      * @return int The number of affected rows
      */
-    public function cleanOldAuthorizedTokensExcept(Mage_Oauth_Model_Token $exceptToken)
+    public function cleanOldAuthorizedTokensExcept(Mage_Oauth_Model_Token $exceptToken): int
     {
         if (!$exceptToken->getId() || !$exceptToken->getAuthorized()) {
             Mage::throwException('Invalid token to except');
@@ -63,9 +63,8 @@ class Mage_Oauth_Model_Resource_Token extends Mage_Core_Model_Resource_Db_Abstra
      * Delete old entries
      *
      * @param int $minutes
-     * @return int
      */
-    public function deleteOldEntries($minutes)
+    public function deleteOldEntries($minutes): int
     {
         if ($minutes > 0) {
             $adapter = $this->_getWriteAdapter();

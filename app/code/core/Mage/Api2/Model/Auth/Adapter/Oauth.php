@@ -17,11 +17,9 @@ class Mage_Api2_Model_Auth_Adapter_Oauth extends Mage_Api2_Model_Auth_Adapter_Ab
      * Process request and figure out an API user type and its identifier
      *
      * Returns stdClass object with two properties: type and id
-     *
-     * @return stdClass
      */
     #[\Override]
-    public function getUserParams(Mage_Api2_Model_Request $request)
+    public function getUserParams(Mage_Api2_Model_Request $request): stdClass
     {
         /** @var Mage_Oauth_Model_Server $oauthServer */
         $oauthServer   = Mage::getModel('oauth/server', $request);

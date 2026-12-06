@@ -321,9 +321,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      *
      * @param Mage_Core_Model_Store $store
      * @param mixed $products
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    protected function _getProductCollection($store, $products)
+    protected function _getProductCollection($store, $products): Mage_Catalog_Model_Resource_Product_Collection
     {
         $collection = Mage::getModel('catalog/product')
             ->getCollection()
@@ -501,9 +500,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Retrieve Base to Specified Currency Rate
      *
      * @param string $code
-     * @return float|null
      */
-    protected function _getBaseToSpecifiedCurrencyRate($code)
+    protected function _getBaseToSpecifiedCurrencyRate($code): ?float
     {
         return Mage::helper('directory')->getRateOrWarn(
             Mage::app()->getStore()->getBaseCurrencyCode(),

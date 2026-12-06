@@ -34,7 +34,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
      * @return $this
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         if (!$this->hasVisitorId()) {
             $this->setVisitorId($this->getVisitorId());
@@ -112,10 +112,8 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
 
     /**
      * On customer login merge visitor/customer index
-     *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function updateCustomerFromVisitor()
+    public function updateCustomerFromVisitor(): Mage_Reports_Model_Product_Index_Abstract
     {
         $this->_getResource()->updateCustomerFromVisitor($this);
         return $this;
@@ -123,10 +121,8 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
 
     /**
      * Purge visitor data by customer (logout)
-     *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function purgeVisitorByCustomer()
+    public function purgeVisitorByCustomer(): Mage_Reports_Model_Product_Index_Abstract
     {
         $this->_getResource()->purgeVisitorByCustomer($this);
         return $this;
@@ -134,20 +130,16 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
 
     /**
      * Retrieve Reports Session instance
-     *
-     * @return Mage_Reports_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Reports_Model_Session
     {
         return Mage::getSingleton('reports/session');
     }
 
     /**
      * Calculate count of product index items cache
-     *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function calculate()
+    public function calculate(): Mage_Reports_Model_Product_Index_Abstract
     {
         $collection = $this->getCollection()
             ->setCustomerId($this->getCustomerId())
@@ -189,10 +181,8 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
 
     /**
      * Clean index (visitors)
-     *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function clean()
+    public function clean(): Mage_Reports_Model_Product_Index_Abstract
     {
         $this->_getResource()->clean();
         return $this;

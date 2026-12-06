@@ -124,10 +124,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve Catalog Config object
-     *
-     * @return Mage_Catalog_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Catalog_Model_Config
     {
         return Mage::getSingleton('catalog/config');
     }
@@ -214,50 +212,40 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Getter for $_pageVarName
-     *
-     * @return string
      */
-    public function getPageVarName()
+    public function getPageVarName(): string
     {
         return $this->_pageVarName;
     }
 
     /**
      * Retrieve order field GET var name
-     *
-     * @return string
      */
-    public function getOrderVarName()
+    public function getOrderVarName(): string
     {
         return $this->_orderVarName;
     }
 
     /**
      * Retrieve sort direction GET var name
-     *
-     * @return string
      */
-    public function getDirectionVarName()
+    public function getDirectionVarName(): string
     {
         return $this->_directionVarName;
     }
 
     /**
      * Retrieve view mode GET var name
-     *
-     * @return string
      */
-    public function getModeVarName()
+    public function getModeVarName(): string
     {
         return $this->_modeVarName;
     }
 
     /**
      * Getter for $_limitVarName
-     *
-     * @return string
      */
-    public function getLimitVarName()
+    public function getLimitVarName(): string
     {
         return $this->_limitVarName;
     }
@@ -575,10 +563,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Is a enabled view switcher
-     *
-     * @return bool
      */
-    public function isEnabledViewSwitcher()
+    public function isEnabledViewSwitcher(): bool
     {
         return $this->_enableViewSwitcher;
     }
@@ -607,10 +593,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Check is Expanded
-     *
-     * @return bool
      */
-    public function isExpanded()
+    public function isExpanded(): bool
     {
         return $this->_isExpanded;
     }
@@ -762,10 +746,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + $collection->count();
     }
 
-    /**
-     * @return int
-     */
-    public function getTotalNum()
+    public function getTotalNum(): int
     {
         return $this->getCollection()->getSize();
     }

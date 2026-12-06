@@ -36,17 +36,13 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
 
     /**
      * Get layout handle for this PDF type
-     *
-     * @return string
      */
-    abstract protected function _getLayoutHandle();
+    abstract protected function _getLayoutHandle(): string;
 
     /**
      * Get block name in layout
-     *
-     * @return string
      */
-    abstract protected function _getBlockName();
+    abstract protected function _getBlockName(): string;
 
     /**
      * Initialize layout
@@ -73,9 +69,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
      * Generate PDF from HTML (public wrapper for external use)
      *
      * @param string $html
-     * @return string
      */
-    public function generatePdfFromHtml($html)
+    public function generatePdfFromHtml($html): string
     {
         return $this->generatePdf($html);
     }

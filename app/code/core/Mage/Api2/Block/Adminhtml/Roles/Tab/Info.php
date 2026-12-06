@@ -85,22 +85,18 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Info extends Mage_Adminhtml_Block_Widg
 
     /**
      * Get tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('api2')->__('Role Info');
     }
 
     /**
      * Get tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->getTabLabel();
     }

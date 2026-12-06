@@ -33,20 +33,16 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Get data aggregation object
-     *
-     * @return Mage_CatalogIndex_Model_Aggregation
      */
-    public function getAggregator()
+    public function getAggregator(): Mage_CatalogIndex_Model_Aggregation
     {
         return Mage::getSingleton('catalogindex/aggregation');
     }
 
     /**
      * Get layer state key
-     *
-     * @return string
      */
-    public function getStateKey()
+    public function getStateKey(): string
     {
         if ($this->_stateKey === null) {
             $this->_stateKey = 'STORE_' . Mage::app()->getStore()->getId()
@@ -225,9 +221,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Prepare attribute for use in layered navigation
      *
      * @param   Mage_Eav_Model_Entity_Attribute $attribute
-     * @return  Mage_Eav_Model_Entity_Attribute
      */
-    protected function _prepareAttribute($attribute)
+    protected function _prepareAttribute($attribute): Mage_Eav_Model_Entity_Attribute
     {
         Mage::getResourceSingleton('catalog/product')->getAttribute($attribute);
         return $attribute;
@@ -237,9 +232,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Add filters to attribute collection
      *
      * @param   Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection
-     * @return  Mage_Catalog_Model_Resource_Product_Attribute_Collection
      */
-    protected function _prepareAttributeCollection($collection)
+    protected function _prepareAttributeCollection($collection): Mage_Catalog_Model_Resource_Product_Attribute_Collection
     {
         $collection->addIsFilterableFilter();
         return $collection;

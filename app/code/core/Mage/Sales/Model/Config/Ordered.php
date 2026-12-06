@@ -54,7 +54,7 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
      *
      * @return $this
      */
-    protected function _initModels()
+    protected function _initModels(): static
     {
         $totalsConfig = $this->getNode($this->_totalsConfigNode);
         if (!$totalsConfig instanceof Mage_Core_Model_Config_Element) {
@@ -168,7 +168,7 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
      *
      * @return  $this
      */
-    protected function _initCollectors()
+    protected function _initCollectors(): static
     {
         $sortedCodes = $this->_getSortedCollectorCodes();
         foreach ($sortedCodes as $code) {

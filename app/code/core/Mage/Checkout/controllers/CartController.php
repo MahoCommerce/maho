@@ -12,20 +12,16 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 {
     /**
      * Retrieve shopping cart model object
-     *
-     * @return Mage_Checkout_Model_Cart
      */
-    protected function _getCart()
+    protected function _getCart(): Mage_Checkout_Model_Cart
     {
         return Mage::getSingleton('checkout/cart');
     }
 
     /**
      * Get checkout session model instance
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Checkout_Model_Session
     {
         return Mage::getSingleton('checkout/session');
     }
@@ -77,7 +73,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
      *
      * @return Mage_Catalog_Model_Product|false
      */
-    protected function _initProduct()
+    protected function _initProduct(): Mage_Catalog_Model_Product|false
     {
         $productId = (int) $this->getRequest()->getParam('product');
         if ($productId) {
@@ -844,10 +840,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 
     /**
      * Get customer session model
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getCustomerSession()
+    protected function _getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }

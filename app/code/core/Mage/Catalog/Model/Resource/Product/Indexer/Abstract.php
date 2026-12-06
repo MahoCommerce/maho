@@ -14,9 +14,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * Retrieve catalog_product attribute instance by attribute code
      *
      * @param string $attributeCode
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    protected function _getAttribute($attributeCode)
+    protected function _getAttribute($attributeCode): Mage_Catalog_Model_Resource_Eav_Attribute
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $attributeCode);
@@ -94,9 +93,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param Maho\Db\Select $select              the select object
      * @param bool $store                           add default store join
      * @param string|Maho\Db\Expr $joinCondition    the limitation for website_id
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Abstract
      */
-    protected function _addWebsiteJoinToSelect($select, $store = true, $joinCondition = null)
+    protected function _addWebsiteJoinToSelect($select, $store = true, $joinCondition = null): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {
         if (!is_null($joinCondition)) {
             $joinCondition = 'cw.website_id = ' . $joinCondition;
@@ -131,9 +129,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param Maho\Db\Select $select          the select object
      * @param string|Maho\Db\Expr $website      the limitation of website_id
      * @param string|Maho\Db\Expr $product      the limitation of product_id
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Abstract
      */
-    protected function _addProductWebsiteJoinToSelect($select, $website, $product)
+    protected function _addProductWebsiteJoinToSelect($select, $website, $product): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {
         $select->join(
             ['pw' => $this->getTable('catalog/product_website')],

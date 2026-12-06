@@ -43,9 +43,8 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      * Remove specified keys from associative or indexed array
      *
      * @param bool $dropOrigKeys if true - return array as indexed array
-     * @return array
      */
-    protected function _filterOutArrayKeys(array $array, array $keys, $dropOrigKeys = false)
+    protected function _filterOutArrayKeys(array $array, array $keys, $dropOrigKeys = false): array
     {
         $isIndexedArray = is_array(reset($array));
         if ($isIndexedArray) {
@@ -67,11 +66,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Retrieve list of products
-     *
-     * @return array
      */
     #[\Override]
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_collection');
@@ -106,11 +103,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Create product
-     *
-     * @return string
      */
     #[\Override]
-    protected function _create(array $data)
+    protected function _create(array $data): string
     {
         /** @var Mage_Catalog_Model_Api2_Product_Validator_Product $validator */
         $validator = Mage::getModel('catalog/api2_product_validator_product', [
@@ -356,9 +351,8 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @param array $attributes
-     * @return bool
      */
-    protected function _isAllowedAttribute($attribute, $attributes = null)
+    protected function _isAllowedAttribute($attribute, $attributes = null): bool
     {
         $isAllowed = true;
         if (is_array($attributes)

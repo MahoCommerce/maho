@@ -49,7 +49,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $helper = Mage::helper('eav');
         $name = trim(strip_tags((string) $object->getAttributeGroupName()));
@@ -87,7 +87,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->getAttributes()) {
             foreach ($object->getAttributes() as $attribute) {

@@ -34,11 +34,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve text for header
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return ($this->getInvoice()->getOrder()->getForcedDoShipmentWithInvoice())
             ? Mage::helper('sales')->__(
@@ -53,11 +51,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve back url
-     *
-     * @return string
      */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/sales_order/view', ['order_id' => $this->getInvoice()->getOrderId()]);
     }

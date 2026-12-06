@@ -25,7 +25,7 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('sales/order_grid_collection');
         $collection->addBillingAgreementsFilter(Mage::registry('current_billing_agreement')->getId());
@@ -35,22 +35,18 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
 
     /**
      * Return Tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return $this->__('Related Orders');
     }
 
     /**
      * Return Tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->__('Related Orders');
     }
@@ -75,11 +71,9 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
 
     /**
      * Retrieve grid url
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/ordersGrid', ['_current' => true]);
     }

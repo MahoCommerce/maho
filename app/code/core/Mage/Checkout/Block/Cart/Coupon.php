@@ -19,10 +19,8 @@ class Mage_Checkout_Block_Cart_Coupon extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Return "discount" form action url
-     *
-     * @return string
      */
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('checkout/cart/couponPost', ['_secure' => $this->_isSecure()]);
     }

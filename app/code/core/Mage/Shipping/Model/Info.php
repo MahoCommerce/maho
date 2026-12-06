@@ -60,10 +60,8 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
 
     /**
      * Instantiate order model
-     *
-     * @return Mage_Sales_Model_Order|bool
      */
-    protected function _initOrder()
+    protected function _initOrder(): Mage_Sales_Model_Order|bool
     {
         $order = Mage::getModel('sales/order')->load($this->getOrderId());
 
@@ -76,10 +74,8 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
 
     /**
      * Instantiate ship model
-     *
-     * @return Mage_Sales_Model_Order_Shipment|bool
      */
-    protected function _initShipment()
+    protected function _initShipment(): Mage_Sales_Model_Order_Shipment|bool
     {
         /** @var Mage_Sales_Model_Order_Shipment $model */
         $model = Mage::getModel('sales/order_shipment');

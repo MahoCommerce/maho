@@ -1185,10 +1185,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get tracking response
-     *
-     * @return string
      */
-    public function getResponse()
+    public function getResponse(): string
     {
         $statuses = '';
         if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {
@@ -1467,9 +1465,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Clean service name from unsupported strings and characters
      *
      * @param  string $name
-     * @return string
      */
-    protected function _filterServiceName($name)
+    protected function _filterServiceName($name): string
     {
         $name = (string) preg_replace(
             ['~<[^/!][^>]+>.*</[^>]+>~sU', '~\<!--.*--\>~isU', '~<[^>]+>~is'],

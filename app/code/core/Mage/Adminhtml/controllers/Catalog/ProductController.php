@@ -53,10 +53,9 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
     /**
      * Initialize product from request parameters
      *
-     * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Exception
      */
-    protected function _initProduct()
+    protected function _initProduct(): Mage_Catalog_Model_Product
     {
         $this->_title($this->__('Catalog'))
              ->_title($this->__('Manage Products'));
@@ -146,9 +145,8 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
      * Create serializer block for a grid
      *
      * @param array<Mage_Catalog_Model_Product> $productsArray
-     * @return Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Ajax_Serializer
      */
-    protected function _createSerializerBlock(string $inputName, Mage_Adminhtml_Block_Widget_Grid $gridBlock, array $productsArray)
+    protected function _createSerializerBlock(string $inputName, Mage_Adminhtml_Block_Widget_Grid $gridBlock, array $productsArray): Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Ajax_Serializer
     {
         return $this->getLayout()->createBlock('adminhtml/catalog_product_edit_tab_ajax_serializer')
             ->setGridBlock($gridBlock)

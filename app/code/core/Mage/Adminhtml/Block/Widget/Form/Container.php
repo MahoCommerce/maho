@@ -198,10 +198,9 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getUrl('*/*/delete', [
             $this->_objectId => $this->getRequest()->getParam($this->_objectId),
@@ -269,7 +268,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
      * @param \Maho\DataObject $object
      * @return $this
      */
-    public function setDataObject($object)
+    public function setDataObject($object): static
     {
         $this->getChild('form')->setDataObject($object);
         return $this->setData('data_object', $object);

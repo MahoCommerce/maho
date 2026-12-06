@@ -60,10 +60,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Getter for rule combine conditions instance
-     *
-     * @return Mage_Rule_Model_Condition_Combine
      */
-    abstract public function getConditionsInstance();
+    abstract public function getConditionsInstance(): Mage_Rule_Model_Condition_Combine;
 
     /**
      * Getter for rule actions collection instance
@@ -165,10 +163,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * Set rule combine conditions model
      *
      * @param Mage_Rule_Model_Condition_Combine $conditions
-     *
-     * @return Mage_Rule_Model_Abstract
      */
-    public function setConditions($conditions)
+    public function setConditions($conditions): Mage_Rule_Model_Abstract
     {
         $this->_conditions = $conditions;
         return $this;
@@ -204,10 +200,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * Set rule actions model
      *
      * @param Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions
-     *
-     * @return Mage_Rule_Model_Abstract
      */
-    public function setActions($actions)
+    public function setActions($actions): Mage_Rule_Model_Abstract
     {
         $this->_actions = $actions;
         return $this;
@@ -243,10 +237,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * Reset rule combine conditions
      *
      * @param null|Mage_Rule_Model_Condition_Combine $conditions
-     *
-     * @return Mage_Rule_Model_Abstract
      */
-    protected function _resetConditions($conditions = null)
+    protected function _resetConditions($conditions = null): Mage_Rule_Model_Abstract
     {
         $conditions ??= $this->getConditionsInstance();
         $conditions->setRule($this)->setId('1')->setPrefix('conditions');
@@ -259,10 +251,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * Reset rule actions
      *
      * @param null|Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions
-     *
-     * @return Mage_Rule_Model_Abstract
      */
-    protected function _resetActions($actions = null)
+    protected function _resetActions($actions = null): Mage_Rule_Model_Abstract
     {
         $actions ??= $this->getActionsInstance();
         $actions->setRule($this)->setId('1')->setPrefix('actions');
@@ -273,10 +263,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Rule form getter
-     *
-     * @return \Maho\Data\Form
      */
-    public function getForm()
+    public function getForm(): \Maho\Data\Form
     {
         if (!$this->_form) {
             $this->_form = new \Maho\Data\Form();
@@ -288,9 +276,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * Initialize rule model data from array
      *
      * @param array<string, mixed> $data
-     * @return Mage_Rule_Model_Abstract
      */
-    public function loadPost(array $data)
+    public function loadPost(array $data): Mage_Rule_Model_Abstract
     {
         // The trees come from the posted conditions and actions only, never from a posted stored value
         $data = array_filter($data, static fn(int|string $key): bool => !str_ends_with((string) $key, '_serialized'), ARRAY_FILTER_USE_KEY);
@@ -497,10 +484,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Check availability to delete rule
-     *
-     * @return bool
      */
-    public function isDeleteable()
+    public function isDeleteable(): bool
     {
         return $this->_isDeleteable;
     }
@@ -509,10 +494,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * Set is rule can be deleted flag
      *
      * @param bool $value
-     *
-     * @return Mage_Rule_Model_Abstract
      */
-    public function setIsDeleteable($value)
+    public function setIsDeleteable($value): Mage_Rule_Model_Abstract
     {
         $this->_isDeleteable = (bool) $value;
         return $this;
@@ -520,10 +503,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Check if rule is readonly
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): bool
     {
         return $this->_isReadonly;
     }
@@ -532,10 +513,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * Set is readonly flag to rule
      *
      * @param bool $value
-     *
-     * @return Mage_Rule_Model_Abstract
      */
-    public function setIsReadonly($value)
+    public function setIsReadonly($value): Mage_Rule_Model_Abstract
     {
         $this->_isReadonly = (bool) $value;
         return $this;

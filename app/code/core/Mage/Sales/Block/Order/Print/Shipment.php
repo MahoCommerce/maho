@@ -65,18 +65,12 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return Mage::getUrl('*/*/history');
     }
 
-    /**
-     * @return string
-     */
-    public function getPrintUrl()
+    public function getPrintUrl(): string
     {
         return Mage::getUrl('*/*/print');
     }

@@ -138,9 +138,8 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
      * Parse MS Excel XML string
      *
      * @param string $xmlString
-     * @return string
      */
-    protected function _parseXmlRow($xmlString)
+    protected function _parseXmlRow($xmlString): string
     {
         $found = true;
         while ($found === true) {

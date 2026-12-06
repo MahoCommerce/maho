@@ -45,10 +45,7 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
         return $this;
     }
 
-    /**
-     * @return Mage_Customer_Model_Session
-     */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }

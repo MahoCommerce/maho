@@ -25,10 +25,8 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve query model object
-     *
-     * @return Mage_CatalogSearch_Model_Query
      */
-    protected function _getQuery()
+    protected function _getQuery(): Mage_CatalogSearch_Model_Query
     {
         /** @var Mage_CatalogSearch_Helper_Data $helper */
         $helper = $this->helper('catalogsearch');

@@ -43,10 +43,8 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
 
     /**
      * Getter
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
         return $this->_storeId;
     }

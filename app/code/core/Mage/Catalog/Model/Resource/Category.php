@@ -88,10 +88,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Retrieve category tree object
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Tree
      */
-    protected function _getTree()
+    protected function _getTree(): Mage_Catalog_Model_Resource_Category_Tree
     {
         if (!$this->_tree) {
             $this->_tree = Mage::getResourceModel('catalog/category_tree')
@@ -588,10 +586,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get "is_active" attribute identifier
-     *
-     * @return int
      */
-    protected function _getIsActiveAttributeId()
+    protected function _getIsActiveAttributeId(): int
     {
         if ($this->_isActiveAttributeId === null) {
             $attributeId = Mage::getSingleton('eav/config')
@@ -680,7 +676,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param Mage_Catalog_Model_Category $category
      * @return Mage_Catalog_Model_Category[]
      */
-    public function getParentCategories($category)
+    public function getParentCategories($category): array
     {
         $pathIds = array_reverse(explode(',', $category->getPathInStore()));
         return Mage::getResourceModel('catalog/category_collection')
@@ -722,9 +718,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Prepare base collection setup for get categories list
      *
      * @param Mage_Catalog_Model_Category $category
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    protected function _getChildrenCategoriesBase($category)
+    protected function _getChildrenCategoriesBase($category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $category->getCollection();
         $collection->addAttributeToSelect('url_key')
@@ -741,9 +736,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Return child categories
      *
      * @param Mage_Catalog_Model_Category $category
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategories($category)
+    public function getChildrenCategories($category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $this->_getChildrenCategoriesBase($category);
         $collection->addAttributeToFilter('is_active', 1)
@@ -757,9 +751,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Return children categories lists with inactive
      *
      * @param Mage_Catalog_Model_Category $category
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategoriesWithInactive($category)
+    public function getChildrenCategoriesWithInactive($category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $this->_getChildrenCategoriesBase($category);
         $collection->addFieldToFilter('parent_id', $category->getId());

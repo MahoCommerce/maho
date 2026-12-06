@@ -102,10 +102,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Get categories of current store
-     *
-     * @return \Maho\Data\Tree\Node\Collection
      */
-    public function getStoreCategories()
+    public function getStoreCategories(): \Maho\Data\Tree\Node\Collection
     {
         $helper = Mage::helper('catalog/category');
         return $helper->getStoreCategories();
@@ -142,10 +140,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Retrieve category instance
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    protected function _getCategoryInstance()
+    protected function _getCategoryInstance(): Mage_Catalog_Model_Category
     {
         $this->_categoryInstance ??= Mage::getModel('catalog/category');
         return $this->_categoryInstance;

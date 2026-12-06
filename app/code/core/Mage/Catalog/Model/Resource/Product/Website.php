@@ -18,10 +18,8 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
 
     /**
      * Get catalog product resource model
-     *
-     * @return Mage_Catalog_Model_Resource_Product
      */
-    protected function _getProductResource()
+    protected function _getProductResource(): Mage_Catalog_Model_Resource_Product
     {
         return Mage::getResourceSingleton('catalog/product');
     }

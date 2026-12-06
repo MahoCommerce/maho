@@ -14,11 +14,9 @@ class Mage_Adminhtml_CacheController extends Mage_Adminhtml_Controller_Action
 
     /**
      * Retrieve session model
-     *
-     * @return Mage_Adminhtml_Model_Session
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session
     {
         return Mage::getSingleton('adminhtml/session');
     }

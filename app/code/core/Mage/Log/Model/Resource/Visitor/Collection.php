@@ -149,9 +149,8 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
      * Return field with table prefix
      *
      * @param string $fieldName
-     * @return string
      */
-    protected function _getFieldMap($fieldName)
+    protected function _getFieldMap($fieldName): string
     {
         return $this->_fieldMap[$fieldName] ?? ('main_table.' . $fieldName);
     }
@@ -164,7 +163,7 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -175,10 +174,8 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Return true if online filter used
-     *
-     * @return bool
      */
-    public function getIsOnlineFilterUsed()
+    public function getIsOnlineFilterUsed(): bool
     {
         return $this->_isOnlineFilterUsed;
     }

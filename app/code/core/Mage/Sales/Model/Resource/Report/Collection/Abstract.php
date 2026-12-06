@@ -55,7 +55,7 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      * @return $this
      */
     #[\Override]
-    protected function _applyCustomFilter()
+    protected function _applyCustomFilter(): static
     {
         return $this->_applyOrderStatusFilter();
     }

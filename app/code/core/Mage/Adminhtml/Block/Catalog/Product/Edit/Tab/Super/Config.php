@@ -62,7 +62,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'grid',
@@ -117,10 +117,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve attributes data in JSON format
-     *
-     * @return string
      */
-    public function getAttributesJson()
+    public function getAttributesJson(): string
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->_getProduct()->getTypeInstance(true);
@@ -149,10 +147,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Links in JSON format
-     *
-     * @return string
      */
-    public function getLinksJson()
+    public function getLinksJson(): string
     {
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
         $productType = $this->_getProduct()->getTypeInstance(true);
@@ -211,10 +207,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Create New Empty Product URL
-     *
-     * @return string
      */
-    public function getNewEmptyProductUrl()
+    public function getNewEmptyProductUrl(): string
     {
         return $this->getUrl(
             '*/*/new',
@@ -229,10 +223,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Create New Product URL
-     *
-     * @return string
      */
-    public function getNewProductUrl()
+    public function getNewProductUrl(): string
     {
         return $this->getUrl(
             '*/*/new',
@@ -248,10 +240,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Quick create product URL
-     *
-     * @return string
      */
-    public function getQuickCreationUrl()
+    public function getQuickCreationUrl(): string
     {
         return $this->getUrl(
             '*/*/quickCreate',
@@ -289,22 +279,18 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('catalog')->__('Associated Products');
     }
 
     /**
      * Retrieve Tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('catalog')->__('Associated Products');
     }

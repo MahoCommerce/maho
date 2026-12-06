@@ -185,9 +185,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * Get Product Price valid JS string
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getRealPriceJs($product)
+    public function getRealPriceJs($product): string
     {
         $html = $this->hasRealPriceHtml() ? $this->getRealPriceHtml() : $product->getRealPriceHtml();
         return Mage::helper('core')->jsonEncode($html);

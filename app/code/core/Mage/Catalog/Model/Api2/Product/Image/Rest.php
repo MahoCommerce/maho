@@ -36,10 +36,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      * Retrieve product image data for customer and guest roles
      *
      * @throws Mage_Api2_Exception
-     * @return array
      */
     #[\Override]
-    protected function _retrieve()
+    protected function _retrieve(): array
     {
         $imageData = [];
         $imageId = (int) $this->getRequest()->getParam('image');
@@ -62,11 +61,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
 
     /**
      * Retrieve product images data for customer and guest
-     *
-     * @return array
      */
     #[\Override]
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $images = [];
         $galleryData = $this->_getProduct()->getData(self::GALLERY_ATTRIBUTE_CODE);
@@ -84,9 +81,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      * Retrieve media gallery
      *
      * @throws Mage_Api2_Exception
-     * @return Mage_Catalog_Model_Product_Attribute_Backend_Media
      */
-    protected function _getMediaGallery()
+    protected function _getMediaGallery(): Mage_Catalog_Model_Product_Attribute_Backend_Media
     {
         $attributes = $this->_getProduct()->getTypeInstance(true)->getSetAttributes($this->_getProduct());
 
@@ -105,9 +101,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      * Create image data representation for API
      *
      * @param array $image
-     * @return array
      */
-    protected function _formatImageData($image)
+    protected function _formatImageData($image): array
     {
         return [
             'id'        => $image['value_id'],
@@ -123,9 +118,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      * Retrieve image types assigned to product (base, small, thumbnail)
      *
      * @param string $imageFile
-     * @return array
      */
-    protected function _getImageTypesAssignedToProduct($imageFile)
+    protected function _getImageTypesAssignedToProduct($imageFile): array
     {
         $types = [];
         foreach ($this->_getProduct()->getMediaAttributes() as $attribute) {
@@ -138,10 +132,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
 
     /**
      * Retrieve media config
-     *
-     * @return Mage_Catalog_Model_Product_Media_Config
      */
-    protected function _getMediaConfig()
+    protected function _getMediaConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
     }
@@ -150,9 +142,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      * Create file name from received data
      *
      * @param array $data
-     * @return string
      */
-    protected function _getFileName($data)
+    protected function _getFileName($data): string
     {
         $extension = $this->_getExtensionByMimeType($data['file_mime_type']);
         $fileName = 'image';
@@ -171,9 +162,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      *
      * @throws Mage_Api2_Exception
      * @param string $mimeType
-     * @return string
      */
-    protected function _getExtensionByMimeType($mimeType)
+    protected function _getExtensionByMimeType($mimeType): string
     {
         if (!array_key_exists($mimeType, $this->_mimeTypes)) {
             $this->_critical('Unsuppoted image MIME type', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
@@ -186,9 +176,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      *
      * @throws Mage_Api2_Exception
      * @param int $imageId
-     * @return string
      */
-    protected function _getImageFileById($imageId)
+    protected function _getImageFileById($imageId): string
     {
         $file = null;
         $mediaGalleryData = $this->_getProduct()->getData('media_gallery');

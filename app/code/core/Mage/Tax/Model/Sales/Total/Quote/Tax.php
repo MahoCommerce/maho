@@ -151,10 +151,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $address->setBaseShippingTaxAmount(0);
 
         $this->_store = $address->getQuote()->getStore();
-        $customer = $address->getQuote()->getCustomer();
-        if ($customer) {
-            $this->_calculator->setCustomer($customer);
-        }
+        $this->_calculator->setCustomer($address->getQuote()->getCustomer());
 
         if (!$address->getAppliedTaxesReset()) {
             $address->setAppliedTaxes([]);
@@ -253,9 +250,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * and customer tax request is same as store tax request
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    protected function _usePriceIncludeTax($store)
+    protected function _usePriceIncludeTax($store): bool
     {
         if ($this->_config->priceIncludesTax($store) || $this->_config->getNeedUsePriceExcludeTax()) {
             return $this->_areTaxRequestsSimilar;
@@ -1434,9 +1430,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param string $rate
      * @param bool $direction price including or excluding tax
      * @param string $type
-     * @return float
      */
-    protected function _deltaRound($price, $rate, $direction, $type = 'regular')
+    protected function _deltaRound($price, $rate, $direction, $type = 'regular'): float
     {
         if ($price) {
             $rate = (string) $rate;
@@ -1611,11 +1606,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
     /**
      * Get Tax label
-     *
-     * @return string
      */
     #[\Override]
-    public function getLabel()
+    public function getLabel(): string
     {
         return Mage::helper('tax')->__('Tax');
     }

@@ -37,9 +37,8 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Initialize and retrieve a helper instance
-     * @return Mage_Catalog_Helper_Data
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');
     }
@@ -186,11 +185,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Validate a condition with the checking of the child value
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $object->getProduct();

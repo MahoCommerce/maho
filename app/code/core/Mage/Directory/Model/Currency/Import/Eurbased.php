@@ -61,7 +61,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @return array<string, array<string, float|null>>
      */
     #[\Override]
-    public function fetchRates()
+    public function fetchRates(): array
     {
         $data = [];
         $currencies = $this->_getCurrencyCodes();
@@ -97,7 +97,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param array<int, string> $currencies
      * @return array<string, float>|null Returns rates array or null on error
      */
-    protected function _fetchEurRates(array $currencies)
+    protected function _fetchEurRates(array $currencies): ?array
     {
         if ($this->_eurRates !== null) {
             return $this->_eurRates;
@@ -149,9 +149,8 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param array<string, float> $eurRates
      * @param string $currencyFrom
      * @param string $currencyTo
-     * @return float|null
      */
-    protected function _calculateCrossRate(array $eurRates, $currencyFrom, $currencyTo)
+    protected function _calculateCrossRate(array $eurRates, $currencyFrom, $currencyTo): ?float
     {
         $eurToFrom = $eurRates[$currencyFrom] ?? null;
         $eurToTo = $eurRates[$currencyTo] ?? null;
@@ -172,7 +171,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param int $retry
      * @return array<mixed>
      */
-    protected function _getServiceResponse($url, $retry = 0)
+    protected function _getServiceResponse($url, $retry = 0): array
     {
         $response = [];
         try {
@@ -200,7 +199,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param array<int, string> $currenciesTo
      * @return array<string, null>
      */
-    protected function _makeEmptyResponse(array $currenciesTo)
+    protected function _makeEmptyResponse(array $currenciesTo): array
     {
         return array_fill_keys($currenciesTo, null);
     }

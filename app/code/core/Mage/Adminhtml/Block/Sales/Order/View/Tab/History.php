@@ -186,22 +186,18 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
 
     /**
      * Get Tab Label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('sales')->__('Comments History');
     }
 
     /**
      * Get Tab Title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('sales')->__('Comments History');
     }
@@ -224,10 +220,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
 
     /**
      * Get Tab Url
-     *
-     * @return string
      */
-    public function getTabUrl()
+    public function getTabUrl(): string
     {
         return $this->getUrl('*/*/commentsHistory', ['_current' => true]);
     }

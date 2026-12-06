@@ -35,10 +35,8 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve related orders collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Collection
      */
-    public function getRelatedOrders()
+    public function getRelatedOrders(): Mage_Sales_Model_Resource_Order_Collection
     {
         $this->_relatedOrders ??= Mage::getService('sales/order')->addVisibleToCustomerFilter(
             Mage::getResourceModel('sales/order_collection')->addFieldToSelect('*'),

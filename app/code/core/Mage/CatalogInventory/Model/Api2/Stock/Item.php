@@ -18,9 +18,8 @@ class Mage_CatalogInventory_Model_Api2_Stock_Item extends Mage_Api2_Model_Resour
      *
      * @param int $id
      * @throws Mage_Api2_Exception
-     * @return Mage_CatalogInventory_Model_Stock_Item
      */
-    protected function _loadStockItemById($id)
+    protected function _loadStockItemById($id): Mage_CatalogInventory_Model_Stock_Item
     {
         /** @var Mage_CatalogInventory_Model_Stock_Item $stockItem */
         $stockItem = Mage::getModel('cataloginventory/stock_item')->load($id);

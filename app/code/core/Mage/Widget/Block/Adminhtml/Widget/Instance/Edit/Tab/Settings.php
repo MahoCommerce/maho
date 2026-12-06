@@ -22,22 +22,18 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
 
     /**
      * Prepare label for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('widget')->__('Settings');
     }
 
     /**
      * Prepare title for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('widget')->__('Settings');
     }
@@ -121,10 +117,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
 
     /**
      * Return url for continue button
-     *
-     * @return string
      */
-    public function getContinueUrl()
+    public function getContinueUrl(): string
     {
         return $this->getUrl('*/*/*', [
             '_current'  => true,

@@ -28,9 +28,8 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
      * Getter/Setter for _skipDbProcessing flag
      *
      * @param null|bool $flag
-     * @return bool|Mage_Core_Model_File_Uploader
      */
-    public function skipDbProcessing($flag = null)
+    public function skipDbProcessing($flag = null): bool|Mage_Core_Model_File_Uploader
     {
         if (is_null($flag)) {
             return $this->_skipDbProcessing;
@@ -43,10 +42,9 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
      * Check protected/allowed extension
      *
      * @param string $extension
-     * @return bool
      */
     #[\Override]
-    public function checkAllowedExtension($extension)
+    public function checkAllowedExtension($extension): bool
     {
         //validate with protected file types
         /** @var Mage_Core_Model_File_Validator_NotProtectedExtension $validator */

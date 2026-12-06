@@ -14,7 +14,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($headBlock = $this->getLayout()->getBlock('head')) {
             $headBlock->setTitle($this->getProduct()->getMetaTitle());
@@ -140,7 +140,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     /**
      * @return false|string
      */
-    public function getPreviusImageUrl()
+    public function getPreviusImageUrl(): false|string
     {
         if ($image = $this->getPreviusImage()) {
             return $this->getUrl('*/*/*', ['_current' => true, 'image' => $image->getValueId()]);
@@ -151,7 +151,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     /**
      * @return false|string
      */
-    public function getNextImageUrl()
+    public function getNextImageUrl(): false|string
     {
         if ($image = $this->getNextImage()) {
             return $this->getUrl('*/*/*', ['_current' => true, 'image' => $image->getValueId()]);

@@ -77,7 +77,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param  Mage_Eav_Model_Entity_Type | int $type
      * @return $this
      */
-    public function setEntityTypeFilter($type)
+    public function setEntityTypeFilter($type): static
     {
         if ($type instanceof Mage_Eav_Model_Entity_Type) {
             $additionalTable = $type->getAdditionalAttributeTable();
@@ -200,7 +200,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param array<int|string> $attributes The attribute IDs
      * @return $this
      */
-    public function setAttributesExcludeFilter($attributes)
+    public function setAttributesExcludeFilter($attributes): static
     {
         return $this->addFieldToFilter('main_table.attribute_id', ['nin' => $attributes]);
     }
@@ -240,7 +240,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addIsUniqueFilter()
+    public function addIsUniqueFilter(): static
     {
         return $this->addFieldToFilter('is_unique', ['gt' => 0]);
     }
@@ -250,7 +250,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addIsNotUniqueFilter()
+    public function addIsNotUniqueFilter(): static
     {
         return $this->addFieldToFilter('is_unique', 0);
     }
@@ -283,7 +283,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param string $frontendInputType
      * @return $this
      */
-    public function setFrontendInputTypeFilter($frontendInputType)
+    public function setFrontendInputTypeFilter($frontendInputType): static
     {
         return $this->addFieldToFilter('frontend_input', $frontendInputType);
     }
@@ -356,7 +356,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @return $this
      */
     #[\Override]
-    protected function _afterLoadData()
+    protected function _afterLoadData(): static
     {
         $this->_addSetInfo();
 
@@ -369,7 +369,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param string|array<string> $code
      * @return $this
      */
-    public function setCodeFilter($code)
+    public function setCodeFilter($code): static
     {
         if (empty($code)) {
             return $this;

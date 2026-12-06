@@ -76,10 +76,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
         return parent::_beforeToHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getFormAction()
+    public function getFormAction(): string
     {
         return Mage::getUrl('tag/index/save', [
             'product' => $this->getProductId(),
@@ -113,9 +110,8 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
      * Generate unique html id
      *
      * @param string $prefix
-     * @return string
      */
-    public function getUniqueHtmlId($prefix = '')
+    public function getUniqueHtmlId($prefix = ''): string
     {
         $this->_uniqueHtmlId ??= Mage::helper('core/data')->uniqHash($prefix);
         return $this->_uniqueHtmlId;

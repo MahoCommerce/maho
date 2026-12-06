@@ -18,11 +18,9 @@ class Mage_Adminhtml_Block_Sales_Order_Status_Edit extends Mage_Adminhtml_Block_
 
     /**
      * Retrieve text for header element depending on loaded page
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Edit Order Status');
     }

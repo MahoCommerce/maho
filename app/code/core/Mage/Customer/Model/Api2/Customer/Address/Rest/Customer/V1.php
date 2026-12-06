@@ -18,10 +18,9 @@ class Mage_Customer_Model_Api2_Customer_Address_Rest_Customer_V1 extends Mage_Cu
      *
      * @param int $id
      * @throws Mage_Api2_Exception
-     * @return Mage_Customer_Model_Address
      */
     #[\Override]
-    protected function _loadCustomerAddressById($id)
+    protected function _loadCustomerAddressById($id): Mage_Customer_Model_Address
     {
         $customerAddress = parent::_loadCustomerAddressById($id);
         // check owner
@@ -36,10 +35,9 @@ class Mage_Customer_Model_Api2_Customer_Address_Rest_Customer_V1 extends Mage_Cu
      *
      * @param int $id
      * @throws Mage_Api2_Exception
-     * @return Mage_Customer_Model_Customer
      */
     #[\Override]
-    protected function _loadCustomerById($id)
+    protected function _loadCustomerById($id): Mage_Customer_Model_Customer
     {
         $customer = parent::_loadCustomerById($id);
         // check customer accaunt owner

@@ -177,10 +177,9 @@ class Mage_Eav_Model_Config
     }
 
     /**
-     * @return void
      * @throws Exception
      */
-    protected function _loadEntityTypes()
+    protected function _loadEntityTypes(): void
     {
         // load entity types
         $this->_entityTypes = [];
@@ -213,10 +212,9 @@ class Mage_Eav_Model_Config
     /**
      * @param Mage_Eav_Model_Entity_Type $entityType
      * @param int $storeId
-     * @return void
      * @throws Exception
      */
-    protected function _loadEntityAttributes($entityType, $storeId)
+    protected function _loadEntityAttributes($entityType, $storeId): void
     {
         // preload attributes in array form to avoid instantiating
         // models for every attribute even if it is never accessed
@@ -256,10 +254,9 @@ class Mage_Eav_Model_Config
 
     /**
      * @param $storeId
-     * @return void
      * @throws Exception
      */
-    protected function _loadAttributeSetInfo()
+    protected function _loadAttributeSetInfo(): void
     {
         $this->_attributeSetInfo = Mage::getResourceModel('eav/entity_attribute_set')->getSetInfo();
     }
@@ -335,10 +332,8 @@ class Mage_Eav_Model_Config
 
     /**
      * Check EAV cache availability
-     *
-     * @return bool
      */
-    protected function _isCacheEnabled()
+    protected function _isCacheEnabled(): bool
     {
         if ($this->_isCacheEnabled === null) {
             $this->_isCacheEnabled = Mage::app()->useCache('eav');
@@ -353,7 +348,7 @@ class Mage_Eav_Model_Config
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      * @throws Mage_Core_Exception
      */
-    protected function _hydrateAttribute($attributeData)
+    protected function _hydrateAttribute($attributeData): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $entityType = $this->getEntityType($attributeData['entity_type_id']);
         if (!empty($attributeData['attribute_model'])) {
@@ -366,10 +361,7 @@ class Mage_Eav_Model_Config
         if ($attribute) {
             $attribute->setData($attributeData);
 
-            $entity = $entityType->getEntity();
-            if (method_exists($entity, 'getDefaultAttributes')
-                && in_array($attribute->getAttributeCode(), $entity->getDefaultAttributes())
-            ) {
+            if (in_array($attribute->getAttributeCode(), $entityType->getEntity()->getDefaultAttributes())) {
                 $attribute
                     ->setBackendType(Mage_Eav_Model_Entity_Attribute_Abstract::TYPE_STATIC)
                     ->setIsGlobal(1);
@@ -387,11 +379,10 @@ class Mage_Eav_Model_Config
      *
      * @param mixed $code
      * @param string|null $field
-     * @return Mage_Eav_Model_Entity_Type
      * @throws Mage_Core_Exception
      * @throws Exception
      */
-    public function getEntityType($code, $field = null)
+    public function getEntityType($code, $field = null): Mage_Eav_Model_Entity_Type
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;
@@ -437,7 +428,7 @@ class Mage_Eav_Model_Config
      * @param int $storeId
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    protected function _getDefaultAttributeIfExists($entityType, $attributeCode, $storeId)
+    protected function _getDefaultAttributeIfExists($entityType, $attributeCode, $storeId): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         if (isset($this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode])) {
             return $this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode];

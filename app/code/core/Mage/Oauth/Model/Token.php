@@ -148,10 +148,9 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
     /**
      * Get OAuth user type
      *
-     * @return string
      * @throws Exception
      */
-    public function getUserType()
+    public function getUserType(): string
     {
         if ($this->getAdminId()) {
             return self::USER_TYPE_ADMIN;
@@ -226,10 +225,8 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Get Token Consumer
-     *
-     * @return Mage_Oauth_Model_Consumer
      */
-    public function getConsumer()
+    public function getConsumer(): Mage_Oauth_Model_Consumer
     {
         if (!$this->getData('consumer')) {
             /** @var Mage_Oauth_Model_Consumer $consumer */

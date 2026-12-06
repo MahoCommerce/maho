@@ -41,28 +41,19 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Directory_Model_Resource_Region_Collection
-     */
-    public function getRegions()
+    public function getRegions(): Mage_Directory_Model_Resource_Region_Collection
     {
         return $this->getLoadedRegionCollection();
     }
 
-    /**
-     * @return Mage_Directory_Model_Resource_Region_Collection
-     */
-    public function getLoadedRegionCollection()
+    public function getLoadedRegionCollection(): Mage_Directory_Model_Resource_Region_Collection
     {
         $collection = $this->getRegionCollection();
         $collection->load();
         return $collection;
     }
 
-    /**
-     * @return Mage_Directory_Model_Resource_Region_Collection
-     */
-    public function getRegionCollection()
+    public function getRegionCollection(): Mage_Directory_Model_Resource_Region_Collection
     {
         $collection = Mage::getResourceModel('directory/region_collection');
         $collection->addCountryFilter($this->getId());
@@ -111,10 +102,8 @@ T: {{telephone}}';
 
     /**
      * Retrieve formats for
-     *
-     * @return Mage_Directory_Model_Resource_Country_Format_Collection|null
      */
-    public function getFormats()
+    public function getFormats(): ?Mage_Directory_Model_Resource_Country_Format_Collection
     {
         $countryId = (string) $this->getId();
         if ($countryId === '') {
@@ -132,9 +121,8 @@ T: {{telephone}}';
      * Retrieve format
      *
      * @param string $type
-     * @return Mage_Directory_Model_Country_Format|null
      */
-    public function getFormat($type)
+    public function getFormat($type): ?Mage_Directory_Model_Country_Format
     {
         if ($this->getFormats()) {
             foreach ($this->getFormats() as $format) {

@@ -31,10 +31,8 @@ class Mage_Adminhtml_Helper_Catalog extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Attribute Tab Block Name for Product Edit
-     *
-     * @return string|null
      */
-    public function getAttributeTabBlock()
+    public function getAttributeTabBlock(): ?string
     {
         return $this->_attributeTabBlock;
     }

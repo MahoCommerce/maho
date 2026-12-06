@@ -48,10 +48,8 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Retrieve billing agreements collection
-     *
-     * @return Mage_Sales_Model_Resource_Billing_Agreement_Collection
      */
-    public function getBillingAgreements()
+    public function getBillingAgreements(): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $this->_billingAgreements ??= Mage::getResourceModel('sales/billing_agreement_collection')
             ->addFieldToFilter('customer_id', Mage::getSingleton('customer/session')->getCustomerId())

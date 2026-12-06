@@ -23,7 +23,7 @@ class Mage_Eav_Model_Resource_Entity_Type extends Mage_Core_Model_Resource_Db_Ab
      * @param string $code
      * @return $this
      */
-    public function loadByCode($object, $code)
+    public function loadByCode($object, $code): static
     {
         return $this->load($object, $code, 'entity_type_code');
     }

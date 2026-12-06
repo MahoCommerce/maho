@@ -37,9 +37,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param string $etc
      * @param string &$remainder
      * @param bool $breakWords
-     * @return string
      */
-    public function truncate($string, $length = 80, $etc = '...', &$remainder = '', $breakWords = true)
+    public function truncate($string, $length = 80, $etc = '...', &$remainder = '', $breakWords = true): string
     {
         $remainder = '';
         if (is_null($string) || $length == 0) {
@@ -512,10 +511,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Get Array Helper
-     *
-     * @return Mage_Core_Helper_Array
      */
-    public function getArrayHelper()
+    public function getArrayHelper(): Mage_Core_Helper_Array
     {
         if (!$this->_arrayHelper) {
             $this->_arrayHelper = Mage::helper('core/array');

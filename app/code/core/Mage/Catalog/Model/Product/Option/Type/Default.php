@@ -66,10 +66,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Option Instance getter
      *
-     * @return Mage_Catalog_Model_Product_Option
      * @throws Mage_Core_Exception
      */
-    public function getOption()
+    public function getOption(): Mage_Catalog_Model_Product_Option
     {
         if ($this->_option instanceof Mage_Catalog_Model_Product_Option) {
             return $this->_option;
@@ -93,9 +92,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Product Instance getter
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): Mage_Catalog_Model_Product
     {
         if ($this->_product instanceof Mage_Catalog_Model_Product) {
             return $this->_product;
@@ -105,10 +103,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Getter for Configuration Item Option
-     *
-     * @return Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
      */
-    public function getConfigurationItemOption()
+    public function getConfigurationItemOption(): Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
     {
         if ($this->_getData('configuration_item_option') instanceof Mage_Catalog_Model_Product_Configuration_Item_Option_Interface) {
             return $this->_getData('configuration_item_option');
@@ -124,10 +120,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Getter for Configuration Item
-     *
-     * @return Mage_Catalog_Model_Product_Configuration_Item_Interface
      */
-    public function getConfigurationItem()
+    public function getConfigurationItem(): Mage_Catalog_Model_Product_Configuration_Item_Interface
     {
         if ($this->_getData('configuration_item') instanceof Mage_Catalog_Model_Product_Configuration_Item_Interface) {
             return $this->_getData('configuration_item');
@@ -143,10 +137,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Getter for Buy Request
-     *
-     * @return \Maho\DataObject
      */
-    public function getRequest()
+    public function getRequest(): \Maho\DataObject
     {
         if ($this->_getData('request') instanceof \Maho\DataObject) {
             return $this->_getData('request');
@@ -289,9 +281,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      *
      * @param string $optionValue Prepared for cart option value
      * @param float $basePrice For percent price type
-     * @return float
      */
-    public function getOptionPrice($optionValue, $basePrice)
+    public function getOptionPrice($optionValue, $basePrice): float
     {
         $option = $this->getOption();
 
@@ -346,9 +337,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param float $price Price of option
      * @param bool $isPercent Price type - percent or fixed
      * @param float $basePrice For percent price type
-     * @return float
      */
-    protected function _getChargableOptionPrice($price, $isPercent, $basePrice)
+    protected function _getChargableOptionPrice($price, $isPercent, $basePrice): float
     {
         if ($isPercent) {
             return ($basePrice * $price / 100);

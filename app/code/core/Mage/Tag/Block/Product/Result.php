@@ -68,10 +68,9 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
     }
 
     /**
-     * @return Mage_Tag_Model_Resource_Product_Collection
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getProductCollection()
+    protected function _getProductCollection(): Mage_Tag_Model_Resource_Product_Collection
     {
         if (is_null($this->_productCollection)) {
             $tagModel = Mage::getModel('tag/tag');
@@ -104,10 +103,7 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
         return $this->getData('result_count');
     }
 
-    /**
-     * @return bool|string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): bool|string
     {
         if ($this->getTag()->getName()) {
             return Mage::helper('tag')->__("Products tagged with '%s'", $this->escapeHtml($this->getTag()->getName()));
@@ -120,10 +116,7 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
         return false;
     }
 
-    /**
-     * @return string
-     */
-    public function getNoResultText()
+    public function getNoResultText(): string
     {
         return Mage::helper('tag')->__('No matches found.');
     }

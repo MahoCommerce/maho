@@ -68,11 +68,9 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
 
     /**
      * Get header text
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($this->getModel()->getId()) {
             return $this->__('Edit Consumer');

@@ -187,22 +187,18 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Getter for rule conditions collection
-     *
-     * @return Mage_CatalogRule_Model_Rule_Condition_Combine
      */
     #[\Override]
-    public function getConditionsInstance()
+    public function getConditionsInstance(): Mage_CatalogRule_Model_Rule_Condition_Combine
     {
         return Mage::getModel('catalogrule/rule_condition_combine');
     }
 
     /**
      * Getter for rule actions collection
-     *
-     * @return Mage_CatalogRule_Model_Rule_Action_Collection
      */
     #[\Override]
-    public function getActionsInstance()
+    public function getActionsInstance(): Mage_CatalogRule_Model_Rule_Action_Collection
     {
         return Mage::getModel('catalogrule/rule_action_collection');
     }
@@ -219,10 +215,8 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Retrieve current date for current rule
-     *
-     * @return string
      */
-    public function getNow()
+    public function getNow(): string
     {
         if (!$this->_now) {
             return Mage::app()->getLocale()->nowUtc();
@@ -433,9 +427,8 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Calculate price using catalog price rule of product
      *
      * @param float $price
-     * @return float|null
      */
-    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, $price)
+    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, $price): ?float
     {
         $productId  = $product->getId();
         $storeId    = $product->getStoreId();

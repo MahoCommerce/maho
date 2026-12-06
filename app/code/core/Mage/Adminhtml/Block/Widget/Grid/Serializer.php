@@ -68,10 +68,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
 
     /**
      * Get object data as JSON
-     *
-     * @return string
      */
-    public function getDataAsJSON()
+    public function getDataAsJSON(): string
     {
         $result = [];
         if ($serializeData = $this->getSerializeData()) {

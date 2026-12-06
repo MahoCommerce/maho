@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminh
 {
     /**
      * Retrieve grid url
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/sales_order/transactions', ['_current' => true]);
     }
@@ -29,33 +27,27 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminh
 
     /**
      * Retrieve tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('sales')->__('Transactions');
     }
 
     /**
      * Retrieve tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('sales')->__('Transactions');
     }
 
     /**
      * Check whether can show tab
-     *
-     * @return bool
      */
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/transactions');
     }

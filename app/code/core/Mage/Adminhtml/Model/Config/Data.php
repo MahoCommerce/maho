@@ -337,9 +337,8 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      * Taken from Mage_Adminhtml_System_ConfigController::_isSectionAllowed
      *
      * @param string $section
-     * @return bool
      */
-    protected function _isSectionAllowed($section)
+    protected function _isSectionAllowed($section): bool
     {
         try {
             $session = Mage::getSingleton('admin/session');

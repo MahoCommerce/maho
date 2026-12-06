@@ -45,10 +45,7 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
         return [$total];
     }
 
-    /**
-     * @return Mage_Sales_Helper_Data
-     */
-    protected function _getSalesHelper()
+    protected function _getSalesHelper(): Mage_Sales_Helper_Data
     {
         return Mage::helper('sales');
     }
@@ -112,10 +109,7 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
         return Mage::getSingleton('tax/calculation')->reproduceProcess($rates['items']);
     }
 
-    /**
-     * @return Mage_Tax_Helper_Data
-     */
-    protected function _getTaxHelper()
+    protected function _getTaxHelper(): Mage_Tax_Helper_Data
     {
         return Mage::helper('tax');
     }

@@ -269,7 +269,7 @@ class Node extends \Maho\DataObject
      * @param list<Node> $prevNodes
      * @return list<Node>
      */
-    public function getPath(&$prevNodes = [])
+    public function getPath(&$prevNodes = []): array
     {
         if ($this->_parent) {
             $prevNodes[] = $this;

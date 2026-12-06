@@ -145,9 +145,8 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
      *
      * @param int $productId
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _initProduct($productId, $identifierType = null)
+    protected function _initProduct($productId, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId(), $identifierType);
         if (!$product->getId()) {

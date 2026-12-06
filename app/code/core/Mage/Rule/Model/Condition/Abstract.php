@@ -113,7 +113,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return array<string, list<string>>
      */
-    public function getDefaultOperatorInputByType()
+    public function getDefaultOperatorInputByType(): array
     {
         if ($this->_defaultOperatorInputByType === null) {
             $this->_defaultOperatorInputByType = [
@@ -137,7 +137,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return array<string, string>
      */
-    public function getDefaultOperatorOptions()
+    public function getDefaultOperatorOptions(): array
     {
         $this->_defaultOperatorOptions ??= [
             '=='  => static::$translate ? Mage::helper('rule')->__('is') : 'is',
@@ -179,10 +179,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         ];
     }
 
-    /**
-     * @return string
-     */
-    public function asXml()
+    public function asXml(): string
     {
         return '<type>' . $this->getType() . '</type>'
             . '<attribute>' . $this->getAttribute() . '</attribute>'
@@ -209,7 +206,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * @param SimpleXMLElement|string $xml
      * @return $this
      */
-    public function loadXml($xml)
+    public function loadXml($xml): static
     {
         if (is_string($xml)) {
             $xml = simplexml_load_string($xml);
@@ -230,7 +227,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return array<string, string>
      */
-    public function getAttributeOptions()
+    public function getAttributeOptions(): array
     {
         return [];
     }
@@ -238,7 +235,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return list<SelectOption>
      */
-    public function getAttributeSelectOptions()
+    public function getAttributeSelectOptions(): array
     {
         $opt = [];
         foreach ($this->getAttributeOption() ?? [] as $k => $v) {
@@ -257,7 +254,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return $this
      */
-    public function loadOperatorOptions()
+    public function loadOperatorOptions(): static
     {
         $this->setOperatorOption($this->getDefaultOperatorOptions());
         $this->setOperatorByInputType($this->getDefaultOperatorInputByType());
@@ -268,10 +265,8 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * This value will define which operators will be available for this condition.
      *
      * Possible values are: string, numeric, date, select, multiselect, grid, bool
-     *
-     * @return string
      */
-    public function getInputType()
+    public function getInputType(): string
     {
         return $this->_inputType ?? 'string';
     }
@@ -279,7 +274,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return list<SelectOption>
      */
-    public function getOperatorSelectOptions()
+    public function getOperatorSelectOptions(): array
     {
         $type = $this->getInputType();
         $opt = [];
@@ -302,7 +297,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return $this
      */
-    public function loadValueOptions()
+    public function loadValueOptions(): static
     {
         $this->setValueOption([]);
         return $this;
@@ -389,10 +384,8 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * Check if value should be array
      *
      * Depends on operator input type
-     *
-     * @return bool
      */
-    public function isArrayOperatorType()
+    public function isArrayOperatorType(): bool
     {
         $op = $this->getOperator();
         return $op === '()' || $op === '!()' || in_array($this->getInputType(), $this->_arrayInputTypes);
@@ -476,10 +469,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         ];
     }
 
-    /**
-     * @return string
-     */
-    public function getNewChildName()
+    public function getNewChildName(): string
     {
         return $this->getAddLinkHtml();
     }
@@ -497,10 +487,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
            . $this->getChooserContainerHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function asHtmlRecursive()
+    public function asHtmlRecursive(): string
     {
         return $this->asHtml();
     }
@@ -606,9 +593,8 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * Value element type will define renderer for condition value element
      *
      * @see \Maho\Data\Form\Element
-     * @return string
      */
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         return 'text';
     }
@@ -666,30 +652,21 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $this->getValueElement()->getHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getAddLinkHtml()
+    public function getAddLinkHtml(): string
     {
         return '<span class="rule-param-add" title="'
             . Mage::helper('core')->quoteEscape(Mage::helper('rule')->__('Add'))
             . '">' . Mage::helper('core')->getIconSvg('circle-plus') . '</span>';
     }
 
-    /**
-     * @return string
-     */
-    public function getRemoveLinkHtml()
+    public function getRemoveLinkHtml(): string
     {
         return ' <span class="rule-param"><a href="javascript:void(0)" class="rule-param-remove" title="'
             . Mage::helper('core')->quoteEscape(Mage::helper('rule')->__('Remove'))
             . '">' . Mage::helper('core')->getIconSvg('circle-x') . '</a></span>';
     }
 
-    /**
-     * @return string
-     */
-    public function getChooserContainerHtml()
+    public function getChooserContainerHtml(): string
     {
         $url = $this->getValueElementChooserUrl();
         $html = '';
@@ -701,18 +678,16 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
     /**
      * @param string $format
-     * @return string
      */
-    public function asString($format = '')
+    public function asString($format = ''): string
     {
         return $this->getAttributeName() . ' ' . $this->getOperatorName() . ' ' . $this->getValueName();
     }
 
     /**
      * @param int $level
-     * @return string
      */
-    public function asStringRecursive($level = 0)
+    public function asStringRecursive($level = 0): string
     {
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }
@@ -844,9 +819,8 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * @param string|int|float $validatedValue
      * @param string|int|float $value
      * @param bool $strict
-     * @return bool
      */
-    protected function _compareValues($validatedValue, $value, $strict = true)
+    protected function _compareValues($validatedValue, $value, $strict = true): bool
     {
         if ($strict && is_numeric($validatedValue) && is_numeric($value)) {
             return $validatedValue == $value;
@@ -872,7 +846,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return string|false|null
      */
-    public function getOperatorForValidate()
+    public function getOperatorForValidate(): string|false|null
     {
         return $this->getOperator();
     }

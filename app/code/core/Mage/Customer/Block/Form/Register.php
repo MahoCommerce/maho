@@ -128,10 +128,8 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Return customer address instance
-     *
-     * @return Mage_Customer_Model_Address
      */
-    public function getAddress()
+    public function getAddress(): Mage_Customer_Model_Address
     {
         $this->_address ??= Mage::getModel('customer/address');
 
@@ -158,10 +156,8 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Retrieve minimum length of customer password
-     *
-     * @return int
      */
-    public function getMinPasswordLength()
+    public function getMinPasswordLength(): int
     {
         return Mage::getModel('customer/customer')->getMinPasswordLength();
     }

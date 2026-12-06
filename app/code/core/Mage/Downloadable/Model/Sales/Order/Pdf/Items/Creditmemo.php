@@ -20,7 +20,7 @@ class Mage_Downloadable_Model_Sales_Order_Pdf_Items_Creditmemo extends Mage_Down
     public function getPurchasedLinks(): array
     {
         $links = $this->getLinks();
-        if (!$links || !$links->getPurchasedItems()) {
+        if (!$links->getPurchasedItems()) {
             return [];
         }
 

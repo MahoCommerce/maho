@@ -35,7 +35,7 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
      * @param Mage_Sales_Model_Order $order
      * @return $this
      */
-    public function setSalesOrder($order)
+    public function setSalesOrder($order): static
     {
         $this->_salesOrder = $order;
         if ($this->_eventPrefix && $this->_eventObject) {
@@ -51,10 +51,8 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
 
     /**
      * Retrieve sales order as parent collection object
-     *
-     * @return Mage_Sales_Model_Order|null
      */
-    public function getSalesOrder()
+    public function getSalesOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_salesOrder;
     }

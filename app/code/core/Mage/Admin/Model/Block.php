@@ -62,9 +62,8 @@ class Mage_Admin_Model_Block extends Mage_Core_Model_Abstract
      * Check is block with such type allowed for parsing via blockDirective method
      *
      * @param string $type
-     * @return bool
      */
-    public function isTypeAllowed($type)
+    public function isTypeAllowed($type): bool
     {
         return Mage::helper('admin/block')->isTypeAllowed($type);
     }

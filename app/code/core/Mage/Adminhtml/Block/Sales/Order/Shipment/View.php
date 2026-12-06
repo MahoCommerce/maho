@@ -67,11 +67,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Bloc
         return Mage::registry('current_shipment');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($this->getShipment()->getEmailSent()) {
             $emailSent = Mage::helper('sales')->__('the shipment email was sent');
@@ -90,11 +87,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Bloc
         );
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl(
             '*/sales_order/view',
@@ -105,18 +99,12 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Bloc
         );
     }
 
-    /**
-     * @return string
-     */
-    public function getEmailUrl()
+    public function getEmailUrl(): string
     {
         return $this->getUrl('*/sales_order_shipment/email', ['shipment_id'  => $this->getShipment()->getId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getPrintUrl()
+    public function getPrintUrl(): string
     {
         return $this->getUrl('*/*/print', [
             'invoice_id' => $this->getShipment()->getId(),

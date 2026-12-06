@@ -229,10 +229,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Zend request object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest()
+    public function getRequest(): Mage_Core_Controller_Request_Http
     {
         if (!$this->_request) {
             $this->_request = Mage::app()->getRequest();
@@ -448,7 +446,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param string $data
      * @return $this
      */
-    public function setRouteName($data)
+    public function setRouteName($data): static
     {
         if ($this->_getData('route_name') == $data) {
             return $this;
@@ -495,7 +493,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param string $data
      * @return $this
      */
-    public function setControllerName($data)
+    public function setControllerName($data): static
     {
         if ($this->_getData('controller_name') == $data) {
             return $this;
@@ -521,7 +519,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param string $data
      * @return $this
      */
-    public function setActionName($data)
+    public function setActionName($data): static
     {
         if ($this->_getData('action_name') == $data) {
             return $this;
@@ -766,7 +764,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param mixed $data
      * @return $this
      */
-    public function setQuery($data)
+    public function setQuery($data): static
     {
         if ($this->_getData('query') == $data) {
             return $this;
@@ -855,7 +853,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param mixed $data
      * @return $this
      */
-    public function setQueryParam($key, $data)
+    public function setQueryParam($key, $data): static
     {
         $params = $this->getQueryParams();
         if (isset($params[$key]) && $params[$key] == $data) {
@@ -886,7 +884,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * @param string $data
      * @return $this
      */
-    public function setFragment($data)
+    public function setFragment($data): static
     {
         return $this->setData('fragment', $data);
     }
@@ -968,9 +966,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * Rebuild URL to handle the case when session ID was changed
      *
      * @param string $url
-     * @return string
      */
-    public function getRebuiltUrl($url)
+    public function getRebuiltUrl($url): string
     {
         $this->parseUrl($url);
         $port = $this->getPort();
@@ -998,9 +995,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * Escape (enclosure) URL string
      *
      * @param string $value
-     * @return string
      */
-    public function escape($value)
+    public function escape($value): string
     {
         $value = str_replace('"', '%22', $value);
         $value = str_replace("'", '%27', $value);

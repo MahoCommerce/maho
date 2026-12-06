@@ -40,11 +40,10 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Wishlist model
      *
-     * @return Mage_Wishlist_Model_Wishlist
      * @throws Exception
      */
     #[\Override]
-    protected function _getWishlist()
+    protected function _getWishlist(): Mage_Wishlist_Model_Wishlist
     {
         if (is_null($this->_wishlist)) {
             $this->_wishlist = Mage::getModel('wishlist/wishlist');
@@ -66,10 +65,9 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Customer instance
      *
-     * @return Mage_Customer_Model_Customer
      * @throws Exception
      */
-    protected function _getCustomer()
+    protected function _getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {
             $this->_customer = Mage::getModel('customer/customer');
@@ -88,10 +86,9 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Build wishlist rss feed title
      *
-     * @return string
      * @throws Exception
      */
-    protected function _getTitle()
+    protected function _getTitle(): string
     {
         return Mage::helper('rss')->__('%s\'s Wishlist', $this->_getCustomer()->getName());
     }

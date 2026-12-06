@@ -597,10 +597,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve cookie object
-     *
-     * @return Mage_Core_Model_Cookie
      */
-    public function getCookie()
+    public function getCookie(): Mage_Core_Model_Cookie
     {
         return Mage::getSingleton('core/cookie');
     }
@@ -927,9 +925,8 @@ class Mage_Core_Model_App
      * Retrieve application area
      *
      * @param   string $code
-     * @return  Mage_Core_Model_App_Area
      */
-    public function getArea($code)
+    public function getArea($code): Mage_Core_Model_App_Area
     {
         $this->_areas[$code] ??= new Mage_Core_Model_App_Area($code, $this);
         return $this->_areas[$code];
@@ -939,10 +936,9 @@ class Mage_Core_Model_App
      * Retrieve application store object
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $id
-     * @return Mage_Core_Model_Store|null
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStore($id = null)
+    public function getStore($id = null): ?Mage_Core_Model_Store
     {
         $this->_isInstalled ??= Mage::isInstalled();
 
@@ -1006,10 +1002,7 @@ class Mage_Core_Model_App
         return $stores;
     }
 
-    /**
-     * @return Mage_Core_Model_Store
-     */
-    protected function _getDefaultStore()
+    protected function _getDefaultStore(): Mage_Core_Model_Store
     {
         if (empty($this->_store)) {
             $this->_store = Mage::getModel('core/store')
@@ -1107,9 +1100,8 @@ class Mage_Core_Model_App
      * Retrieve application store group object
      *
      * @param null|Mage_Core_Model_Store_Group|int|string $id
-     * @return Mage_Core_Model_Store_Group
      */
-    public function getGroup($id = null)
+    public function getGroup($id = null): Mage_Core_Model_Store_Group
     {
         if (is_null($id)) {
             $id = $this->getStore()->getGroup()->getId();
@@ -1131,10 +1123,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application locale object
-     *
-     * @return Mage_Core_Model_Locale
      */
-    public function getLocale()
+    public function getLocale(): Mage_Core_Model_Locale
     {
         if (!$this->_locale) {
             $this->_locale = Mage::getSingleton('core/locale');
@@ -1161,10 +1151,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve translate object
-     *
-     * @return Mage_Core_Model_Translate
      */
-    public function getTranslator()
+    public function getTranslator(): Mage_Core_Model_Translate
     {
         if (!$this->_translator) {
             $this->_translator = Mage::getSingleton('core/translate');
@@ -1185,10 +1173,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         // Normalised here rather than at each comparison against it
         return Mage::helper('directory')->normalizeCurrencyCode((string) Mage::app()->getConfig()
@@ -1317,10 +1303,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve request object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest()
+    public function getRequest(): Mage_Core_Controller_Request_Http
     {
         if (empty($this->_request)) {
             $this->_request = new Mage_Core_Controller_Request_Http();
@@ -1369,10 +1353,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve response object
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
-    public function getResponse()
+    public function getResponse(): Mage_Core_Controller_Response_Http
     {
         if (empty($this->_response)) {
             $this->_response = new Mage_Core_Controller_Response_Http();
@@ -1577,10 +1559,7 @@ class Mage_Core_Model_App
         $this->_updateMode = $value;
     }
 
-    /**
-     * @return bool
-     */
-    public function getUpdateMode()
+    public function getUpdateMode(): bool
     {
         return $this->_updateMode;
     }

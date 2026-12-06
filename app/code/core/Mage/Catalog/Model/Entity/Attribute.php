@@ -32,7 +32,7 @@ class Mage_Catalog_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribut
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->_getResource()->isUsedBySuperProducts($this)) {
             throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('This attribute is used in configurable products'));
@@ -47,7 +47,7 @@ class Mage_Catalog_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribut
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         /**
          * Fix saving attribute in admin

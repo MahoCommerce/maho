@@ -74,10 +74,8 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Quote object getter
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_quote ?? $this->_checkoutSession->getQuote();
     }
@@ -139,10 +137,8 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Get quote checkout method
-     *
-     * @return string
      */
-    public function getCheckoutMethod()
+    public function getCheckoutMethod(): string
     {
         return Mage::helper('checkout')->getCheckoutMethod($this->getQuote());
     }
@@ -168,9 +164,8 @@ class Mage_Checkout_Model_Type_Onepage
      * Get customer address by identifier
      *
      * @param   int $addressId
-     * @return  Mage_Customer_Model_Address
      */
-    public function getAddress($addressId)
+    public function getAddress($addressId): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address')->load((int) $addressId);
         $address->explodeStreetAddress();
@@ -604,7 +599,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @param int $websiteId
      * @return false|Mage_Customer_Model_Customer
      */
-    protected function _customerEmailExists(#[\SensitiveParameter] $email, $websiteId = null)
+    protected function _customerEmailExists(#[\SensitiveParameter] $email, $websiteId = null): false|Mage_Customer_Model_Customer
     {
         $customer = Mage::getModel('customer/customer');
         if ($websiteId) {

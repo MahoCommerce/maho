@@ -114,10 +114,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get checkout quote instance by current session
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): Mage_Sales_Model_Quote
     {
         Mage::dispatchEvent('custom_quote_process', ['checkout_session' => $this]);
 
@@ -325,10 +323,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @param string $itemKey
      * @param bool $clear
-     *
-     * @return null|Mage_Core_Model_Message_Collection
      */
-    public function getItemAdditionalMessages($itemKey, $clear = false)
+    public function getItemAdditionalMessages($itemKey, $clear = false): ?Mage_Core_Model_Message_Collection
     {
         $allMessages = $this->getAdditionalMessages();
         if (!isset($allMessages[$itemKey])) {
@@ -366,10 +362,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * Retrieves list of quote item messages
      * @param int $itemId
      * @param bool $clear
-     *
-     * @return null|Mage_Core_Model_Message_Collection
      */
-    public function getQuoteItemMessages($itemId, $clear = false)
+    public function getQuoteItemMessages($itemId, $clear = false): ?Mage_Core_Model_Message_Collection
     {
         return $this->getItemAdditionalMessages('quote_item' . $itemId, $clear);
     }
@@ -432,10 +426,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get order instance based on last order ID
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getLastRealOrder()
+    public function getLastRealOrder(): Mage_Sales_Model_Order
     {
         $orderId = $this->getLastRealOrderId();
         if ($this->_order !== null && $orderId == $this->_order->getIncrementId()) {
@@ -450,10 +442,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get order model
-     *
-     * @return Mage_Sales_Model_Order
      */
-    protected function _getOrderModel()
+    protected function _getOrderModel(): Mage_Sales_Model_Order
     {
         return Mage::getModel('sales/order');
     }

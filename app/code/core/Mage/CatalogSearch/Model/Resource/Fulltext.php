@@ -70,10 +70,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Return options separator
-     *
-     * @return string
      */
-    public function getSeparator()
+    public function getSeparator(): string
     {
         return $this->_separator;
     }
@@ -491,10 +489,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve EAV Config Singleton
-     *
-     * @return Mage_Eav_Model_Config
      */
-    public function getEavConfig()
+    public function getEavConfig(): Mage_Eav_Model_Config
     {
         return Mage::getSingleton('eav/config');
     }
@@ -577,9 +573,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param string $field
      * @param string $backendType
-     * @return string
      */
-    protected function _unifyField($field, $backendType = 'varchar')
+    protected function _unifyField($field, $backendType = 'varchar'): string
     {
         $helper = Mage::getResourceHelper('catalogsearch');
 
@@ -657,9 +652,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Retrieve Product Type Instance
      *
      * @param string $typeId
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    protected function _getProductTypeInstance($typeId)
+    protected function _getProductTypeInstance($typeId): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (!isset($this->_productTypes[$typeId])) {
             $productEmulator = $this->_getProductEmulator();
@@ -949,9 +943,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param int $storeId
      * @param string $date
-     * @return string|null
      */
-    protected function _getStoreDate($storeId, $date = null)
+    protected function _getStoreDate($storeId, $date = null): ?string
     {
         if (is_empty_date($date)) {
             return null;

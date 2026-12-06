@@ -83,9 +83,8 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 
     /**
      * @param string $type
-     * @return string
      */
-    public function getGroupOfOption($type)
+    public function getGroupOfOption($type): string
     {
         $group = Mage::getSingleton('catalog/product_option')->getGroupByType($type);
 
@@ -129,10 +128,8 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 
     /**
      * Get json representation of
-     *
-     * @return string
      */
-    public function getJsonConfig()
+    public function getJsonConfig(): string
     {
         $config = [];
 

@@ -33,11 +33,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
 
     /**
      * Retrieve product data
-     *
-     * @return array
      */
     #[\Override]
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $return = [];
 
@@ -60,10 +58,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
      * Load category by id
      *
      * @param int $categoryId
-     * @return Mage_Catalog_Model_Category
      */
     #[\Override]
-    protected function _getCategoryById($categoryId)
+    protected function _getCategoryById($categoryId): Mage_Catalog_Model_Category
     {
         /** @var Mage_Catalog_Model_Category $category */
         $category = Mage::getModel('catalog/category')->setStoreId(0)->load($categoryId);
@@ -76,10 +73,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
 
     /**
      * Get assigned categories ids
-     *
-     * @return array
      */
-    protected function _getCategoryIds()
+    protected function _getCategoryIds(): array
     {
         return $this->_getProduct()->getCategoryCollection()->addIsActiveFilter()->getAllIds();
     }

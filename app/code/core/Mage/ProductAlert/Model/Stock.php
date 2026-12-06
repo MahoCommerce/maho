@@ -27,10 +27,7 @@ class Mage_ProductAlert_Model_Stock extends Mage_Core_Model_Abstract
         $this->_init('productalert/stock');
     }
 
-    /**
-     * @return Mage_ProductAlert_Model_Resource_Stock_Customer_Collection
-     */
-    public function getCustomerCollection()
+    public function getCustomerCollection(): Mage_ProductAlert_Model_Resource_Stock_Customer_Collection
     {
         return Mage::getResourceModel('productalert/stock_customer_collection');
     }

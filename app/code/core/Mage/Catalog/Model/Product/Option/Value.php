@@ -165,10 +165,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
         return $price;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
-     */
-    public function getValuesCollection(Mage_Catalog_Model_Product_Option $option)
+    public function getValuesCollection(Mage_Catalog_Model_Product_Option $option): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
     {
         return Mage::getResourceModel('catalog/product_option_value_collection')
             ->addFieldToFilter('option_id', $option->getId())

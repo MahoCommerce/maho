@@ -42,9 +42,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      * Retrieve indexer instance by type
      *
      * @param string $type
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
      */
-    public function getIndexer($type)
+    public function getIndexer($type): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $indexers = $this->getIndexers();
         if (!isset($indexers[$type])) {
@@ -171,10 +170,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      * Retrieve temporary source index table name
      *
      * @param string $table
-     * @return string
      */
     #[\Override]
-    public function getIdxTable($table = null)
+    public function getIdxTable($table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_eav_indexer_idx');

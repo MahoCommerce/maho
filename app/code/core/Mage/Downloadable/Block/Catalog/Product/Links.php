@@ -108,10 +108,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
         return $helper::currencyByStore($price, $store, false);
     }
 
-    /**
-     * @return string
-     */
-    public function getJsonConfig()
+    public function getJsonConfig(): string
     {
         $config = [];
         $coreHelper = Mage::helper('core');
@@ -125,9 +122,8 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * @param Mage_Downloadable_Model_Link $link
-     * @return string
      */
-    public function getLinkSamlpeUrl($link)
+    public function getLinkSamlpeUrl($link): string
     {
         return $this->getUrl('downloadable/download/linkSample', ['link_id' => $link->getId()]);
     }

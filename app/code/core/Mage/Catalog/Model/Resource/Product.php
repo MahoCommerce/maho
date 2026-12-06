@@ -429,9 +429,8 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * Get collection of product categories
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCategoryCollection($product)
+    public function getCategoryCollection($product): Mage_Catalog_Model_Resource_Category_Collection
     {
         return Mage::getResourceModel('catalog/category_collection')
             ->joinField(

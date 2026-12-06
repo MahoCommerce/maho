@@ -22,10 +22,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Retrieve cart instance
-     *
-     * @return Mage_Checkout_Model_Cart
      */
-    public function getCart()
+    public function getCart(): Mage_Checkout_Model_Cart
     {
         return Mage::getSingleton('checkout/cart');
     }
@@ -64,10 +62,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Retrieve current quote instance
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }

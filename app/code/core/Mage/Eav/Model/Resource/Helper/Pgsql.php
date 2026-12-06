@@ -45,9 +45,8 @@ class Mage_Eav_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Help
      *
      * @param string $value
      * @param string $eavType
-     * @return string
      */
-    public function prepareEavAttributeValue($value, $eavType)
+    public function prepareEavAttributeValue($value, $eavType): string
     {
         return $value;
     }

@@ -56,7 +56,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->setData('modulePrefix', self::MODULE_NAME);
         if (Mage::getModel('catalog/product')->isReservedAttribute($this)) {

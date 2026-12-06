@@ -199,9 +199,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * Retrieve renamed image name
      *
      * @param string $file
-     * @return string
      */
-    public function getRenamedImage($file)
+    public function getRenamedImage($file): string
     {
         return $this->_renamedImages[$file] ?? $file;
     }
@@ -547,10 +546,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Retrieve media config
-     *
-     * @return Mage_Catalog_Model_Product_Media_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
     }
@@ -673,9 +670,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      *
      * @param String $fileName
      * @param String $dispretionPath
-     * @return String
      */
-    protected function _getNotDuplicatedFilename($fileName, $dispretionPath)
+    protected function _getNotDuplicatedFilename($fileName, $dispretionPath): string
     {
         $mount = $this->_getMount();
         $fileMediaName = $dispretionPath . '/'

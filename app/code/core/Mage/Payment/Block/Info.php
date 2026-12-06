@@ -33,10 +33,8 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 
     /**
      * Retrieve info model
-     *
-     * @return Mage_Payment_Model_Info
      */
-    public function getInfo()
+    public function getInfo(): Mage_Payment_Model_Info
     {
         $info = $this->getData('info');
         if (!($info instanceof Mage_Payment_Model_Info)) {
@@ -127,10 +125,7 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
         if ($this->hasIsSecureMode()) {
             return (bool) (int) $this->_getData('is_secure_mode');
         }
-        if (!$payment = $this->getInfo()) {
-            return true;
-        }
-        if (!$method = $payment->getMethodInstance()) {
+        if (!$method = $this->getInfo()->getMethodInstance()) {
             return true;
         }
         return !Mage::app()->getStore($method->getStore())->isAdmin();

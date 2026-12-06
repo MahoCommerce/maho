@@ -47,10 +47,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Toolbar_Add extends Mage_Adminhtml_
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    protected function _getHeader()
+    protected function _getHeader(): string
     {
         return Mage::helper('eav')->__('Add New Attribute Set');
     }

@@ -71,9 +71,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      *
      * @param string $key
      * @param Mage_Core_Model_Store|int|string $store
-     * @return string|null
      */
-    public function getConfig($key, $store = null)
+    public function getConfig($key, $store = null): ?string
     {
         $websiteId = Mage::app()->getStore($store)->getWebsiteId();
         if (!isset($this->_config[$websiteId])) {
@@ -87,9 +86,8 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
      * Return Number of Lines in a Street Address for store
      *
      * @param Mage_Core_Model_Store|int|string $store
-     * @return int
      */
-    public function getStreetLines($store = null)
+    public function getStreetLines($store = null): int
     {
         $websiteId = Mage::app()->getStore($store)->getWebsiteId();
         if (!isset($this->_streetLines[$websiteId])) {

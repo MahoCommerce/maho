@@ -46,10 +46,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
         return $this->getReviewCachedData();
     }
 
-    /**
-     * @return string
-     */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return Mage::getUrl('review/customer');
     }
@@ -103,9 +100,8 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * @param string $date
-     * @return string
      */
-    public function dateFormat($date)
+    public function dateFormat($date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_LONG);
     }

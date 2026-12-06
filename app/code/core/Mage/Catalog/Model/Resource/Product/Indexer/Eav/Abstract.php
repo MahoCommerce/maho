@@ -12,11 +12,9 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
 {
     /**
      * Rebuild all index data
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
      */
     #[\Override]
-    public function reindexAll()
+    public function reindexAll(): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $this->useIdxTable(true);
         $this->clearTemporaryIndexTable();
@@ -79,9 +77,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
      *
      * @param int $attributeId
      * @param bool $isIndexable
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
      */
-    public function reindexAttribute($attributeId, $isIndexable = true)
+    public function reindexAttribute($attributeId, $isIndexable = true): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         if (!$isIndexable) {
             $this->_removeAttributeIndexData($attributeId);
@@ -109,10 +106,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
 
     /**
      * Remove Not Visible products from temporary data index
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
      */
-    protected function _removeNotVisibleEntityFromIndex()
+    protected function _removeNotVisibleEntityFromIndex(): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $write      = $this->_getWriteAdapter();
         $idxTable   = $this->getIdxTable();
@@ -186,10 +181,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Retrieve condition for retrieve indexable attribute select
      * the catalog/eav_attribute table must have alias is ca
-     *
-     * @return string
      */
-    protected function _getIndexableAttributesCondition()
+    protected function _getIndexableAttributesCondition(): string
     {
         $conditions = [
             'ca.is_filterable_in_search > 0',
@@ -204,9 +197,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
      * Remove index data from index by attribute id
      *
      * @param int $attributeId
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
      */
-    protected function _removeAttributeIndexData($attributeId)
+    protected function _removeAttributeIndexData($attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->beginTransaction();
@@ -226,10 +218,9 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
      * Synchronize temporary index table with index table by attribute id
      *
      * @param int $attributeId
-     * @return Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
      * @throws Exception
      */
-    protected function _synchronizeAttributeIndexData($attributeId)
+    protected function _synchronizeAttributeIndexData($attributeId): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $adapter = $this->_getWriteAdapter();
         $adapter->beginTransaction();

@@ -52,10 +52,8 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve search collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Search_Collection
      */
-    public function getSearchCollection()
+    public function getSearchCollection(): Mage_CatalogSearch_Model_Resource_Search_Collection
     {
         return Mage::getResourceModel('catalogsearch/search_collection');
     }

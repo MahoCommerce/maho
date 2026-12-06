@@ -66,10 +66,8 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Return current page
-     *
-     * @return int
      */
-    public function getCurrentPage()
+    public function getCurrentPage(): int
     {
         if (is_object($this->_collection)) {
             return $this->_collection->getCurPage();
@@ -159,10 +157,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function getShowPerPage()
+    public function getShowPerPage(): bool
     {
         if (count($this->getAvailableLimit()) <= 1) {
             return false;
@@ -219,10 +214,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + $collection->count();
     }
 
-    /**
-     * @return int
-     */
-    public function getTotalNum()
+    public function getTotalNum(): int
     {
         return $this->getCollection()->getSize();
     }
@@ -232,10 +224,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->getCollection()->getCurPage() == 1;
     }
 
-    /**
-     * @return int
-     */
-    public function getLastPageNum()
+    public function getLastPageNum(): int
     {
         return $this->getCollection()->getLastPageNumber();
     }
@@ -430,20 +419,16 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Getter for $_frameLength
-     *
-     * @return int
      */
-    public function getFrameLength()
+    public function getFrameLength(): int
     {
         return $this->_frameLength;
     }
 
     /**
      * Getter for $_jump
-     *
-     * @return int
      */
-    public function getJump()
+    public function getJump(): int
     {
         return $this->_jump;
     }
@@ -570,10 +555,8 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Check if frame data was initialized
-     *
-     * @return bool
      */
-    public function isFrameInitialized()
+    public function isFrameInitialized(): bool
     {
         return $this->_frameInitialized;
     }

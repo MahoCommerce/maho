@@ -70,22 +70,18 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): string
     {
         return Mage::helper('cataloginventory')->__('Stock Status');
     }
 
     /**
      * Retrieve Indexer description
-     *
-     * @return string
      */
     #[\Override]
-    public function getDescription()
+    public function getDescription(): string
     {
         return Mage::helper('cataloginventory')->__('Index Product Stock Status');
     }

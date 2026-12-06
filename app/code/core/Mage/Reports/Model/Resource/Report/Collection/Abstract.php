@@ -206,7 +206,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param null|bool $flag
      * @return $this|bool
      */
-    public function isTotals($flag = null)
+    public function isTotals($flag = null): static|bool
     {
         if (is_null($flag)) {
             return $this->_isTotals;
@@ -221,7 +221,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param null|bool $flag
      * @return $this|bool
      */
-    public function isSubTotals($flag = null)
+    public function isSubTotals($flag = null): static|bool
     {
         if (is_null($flag)) {
             return $this->_isSubTotals;
@@ -235,7 +235,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    protected function _applyCustomFilter()
+    protected function _applyCustomFilter(): static
     {
         return $this;
     }

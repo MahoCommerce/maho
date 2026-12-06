@@ -168,7 +168,7 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
      * @return $this
      */
     #[\Override]
-    protected function _applyCustomFilter()
+    protected function _applyCustomFilter(): static
     {
         $this->_applyRulesFilter();
         return parent::_applyCustomFilter();

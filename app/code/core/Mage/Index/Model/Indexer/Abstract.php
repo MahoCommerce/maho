@@ -35,17 +35,13 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Get Indexer name
-     *
-     * @return string
      */
-    abstract public function getName();
+    abstract public function getName(): string;
 
     /**
      * Get Indexer description
-     *
-     * @return string
      */
-    public function getDescription()
+    public function getDescription(): string
     {
         return '';
     }
@@ -62,10 +58,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Register data required by process in event object
-     *
-     * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function register(Mage_Index_Model_Event $event)
+    public function register(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
     {
         if ($this->matchEvent($event)) {
             $this->_registerEvent($event);
@@ -75,10 +69,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Process event
-     *
-     * @return  Mage_Index_Model_Indexer_Abstract
      */
-    public function processEvent(Mage_Index_Model_Event $event)
+    public function processEvent(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
     {
         if ($this->matchEvent($event)) {
             $this->_processEvent($event);
@@ -103,9 +95,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
      *
      * @param   string $entity
      * @param   string $type
-     * @return  bool
      */
-    public function matchEntityAndType($entity, $type)
+    public function matchEntityAndType($entity, $type): bool
     {
         if (!isset($this->_matchedEntities[$entity])) {
             return false;
@@ -129,10 +120,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
     /**
      * Try dynamically detect and call event handler from resource model.
      * Handler name will be generated from event entity and type code
-     *
-     * @return  Mage_Index_Model_Indexer_Abstract
      */
-    public function callEventHandler(Mage_Index_Model_Event $event)
+    public function callEventHandler(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
     {
         if ($event->getEntity()) {
             $method = $this->_camelize($event->getEntity() . '_' . $event->getType());
@@ -149,10 +138,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Disable resource table keys
-     *
-     * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function disableKeys()
+    public function disableKeys(): Mage_Index_Model_Indexer_Abstract
     {
         if (empty($this->_resourceName)) {
             return $this;
@@ -168,10 +155,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Enable resource table keys
-     *
-     * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function enableKeys()
+    public function enableKeys(): Mage_Index_Model_Indexer_Abstract
     {
         if (empty($this->_resourceName)) {
             return $this;
@@ -187,10 +172,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Whether the indexer should be displayed on process/list page
-     *
-     * @return bool
      */
-    public function isVisible()
+    public function isVisible(): bool
     {
         return $this->_isVisible;
     }

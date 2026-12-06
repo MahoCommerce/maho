@@ -26,10 +26,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->isComplianceWSI() ? 'soap_wsi' : 'soap_v2';
     }
 
-    /**
-     * @return bool
-     */
-    public function isComplianceWSI()
+    public function isComplianceWSI(): bool
     {
         return Mage::getStoreConfig(self::XML_PATH_API_WSI);
     }
@@ -227,9 +224,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param null|object|array $filters
      * @param array $fieldsMap Map of field names in format: ['field_name_in_filter' => 'field_name_in_db']
-     * @return array
      */
-    public function parseFilters($filters, $fieldsMap = null)
+    public function parseFilters($filters, $fieldsMap = null): array
     {
         // if filters are used in SOAP they must be represented in array format to be used for collection filtration
         if (is_object($filters)) {

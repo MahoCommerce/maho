@@ -106,10 +106,9 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      * @param mixed $value
      * @param string $type
      * @param array $options
-     * @return bool
      * @throws Mage_Core_Exception If validator type is not supported
      */
-    protected function _validateValue($value, $type, $options)
+    protected function _validateValue($value, $type, $options): bool
     {
         $coreHelper = Mage::helper('core');
         return match ($type) {
@@ -142,9 +141,8 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      * validation failed.
      *
      * @param bool $isPartial
-     * @return bool
      */
-    public function isValidData(array $data, $isPartial = false)
+    public function isValidData(array $data, $isPartial = false): bool
     {
         $isValid = true;
 

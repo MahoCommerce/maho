@@ -31,11 +31,9 @@ class Mage_Rss_Block_Catalog_NotifyStock extends Mage_Rss_Block_Abstract
 
     /**
      * Render RSS
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $newUrl = Mage::getUrl('rss/catalog/notifystock');
         $title = Mage::helper('rss')->__('Low Stock Products');

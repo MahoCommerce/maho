@@ -153,20 +153,16 @@ class Mage_Catalog_Model_Url
 
     /**
      * Retrieve Category model singleton
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCategoryModel()
+    public function getCategoryModel(): Mage_Catalog_Model_Category
     {
         return $this->getResource()->getCategoryModel();
     }
 
     /**
      * Retrieve product model singleton
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProductModel()
+    public function getProductModel(): Mage_Catalog_Model_Product
     {
         return $this->getResource()->getProductModel();
     }
@@ -208,9 +204,8 @@ class Mage_Catalog_Model_Url
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
-     * @return bool
      */
-    public function getShouldSaveRewritesHistory($storeId = null)
+    public function getShouldSaveRewritesHistory($storeId = null): bool
     {
         return $this->_saveRewritesHistory ?? Mage::helper('catalog')->shouldSaveUrlRewritesHistory($storeId);
     }
@@ -674,9 +669,8 @@ class Mage_Catalog_Model_Url
      * @param string $requestPath
      * @param string $idPath
      * @param string $urlKey
-     * @return string
      */
-    public function getUnusedPathByUrlKey($storeId, $requestPath, $idPath, $urlKey)
+    public function getUnusedPathByUrlKey($storeId, $requestPath, $idPath, $urlKey): string
     {
         if (str_contains($idPath, 'product')) {
             $suffix = $this->getProductUrlSuffix($storeId);
@@ -742,9 +736,8 @@ class Mage_Catalog_Model_Url
      * Retrieve product rewrite sufix for store
      *
      * @param int $storeId
-     * @return string
      */
-    public function getProductUrlSuffix($storeId)
+    public function getProductUrlSuffix($storeId): string
     {
         return Mage::helper('catalog/product')->getProductUrlSuffix($storeId);
     }
@@ -753,9 +746,8 @@ class Mage_Catalog_Model_Url
      * Retrieve category rewrite sufix for store
      *
      * @param int $storeId
-     * @return string
      */
-    public function getCategoryUrlSuffix($storeId)
+    public function getCategoryUrlSuffix($storeId): string
     {
         return Mage::helper('catalog/category')->getCategoryUrlSuffix($storeId);
     }
@@ -930,10 +922,9 @@ class Mage_Catalog_Model_Url
      * @param \Maho\DataObject|Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @param string $parentPath
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function generatePath($type = 'target', $product = null, $category = null, $parentPath = null)
+    public function generatePath($type = 'target', $product = null, $category = null, $parentPath = null): string
     {
         if (!$product && !$category) {
             Mage::throwException(Mage::helper('core')->__('Please specify either a category or a product, or both.'));

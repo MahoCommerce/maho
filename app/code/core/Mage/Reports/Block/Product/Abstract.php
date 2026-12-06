@@ -74,10 +74,9 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     /**
      * Retrieve Product Index model instance
      *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      * @throws \RuntimeException
      */
-    protected function _getModel()
+    protected function _getModel(): Mage_Reports_Model_Product_Index_Abstract
     {
         if (is_null($this->_indexModel)) {
             if (is_null($this->_indexName)) {
@@ -96,20 +95,16 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Public method for retrieve Product Index model
-     *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function getModel()
+    public function getModel(): Mage_Reports_Model_Product_Index_Abstract
     {
         return $this->_getModel();
     }
 
     /**
      * Retrieve Index Product Collection
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (is_null($this->_collection)) {
             $attributes = Mage::getSingleton('catalog/config')->getProductAttributes();
@@ -150,9 +145,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
      * Set flag that defines whether products ids order should be used
      *
      * @param bool $use
-     * @return Mage_Reports_Block_Product_Abstract
      */
-    public function useProductIdsOrder($use = true)
+    public function useProductIdsOrder($use = true): Mage_Reports_Block_Product_Abstract
     {
         $this->_useProductIdsOrder = $use;
         return $this;

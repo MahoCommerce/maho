@@ -38,10 +38,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Retrieve is live flag for rep
-     *
-     * @return bool
      */
-    public function isLive()
+    public function isLive(): bool
     {
         return $this->_isLive;
     }
@@ -60,10 +58,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Get sales amount expression
-     *
-     * @return string
      */
-    protected function _getSalesAmountExpression()
+    protected function _getSalesAmountExpression(): string
     {
         if (is_null($this->_salesAmountExpression)) {
             $adapter = $this->getConnection();

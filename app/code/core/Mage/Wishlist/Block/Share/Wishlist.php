@@ -36,10 +36,8 @@ class Mage_Wishlist_Block_Share_Wishlist extends Mage_Wishlist_Block_Abstract
 
     /**
      * Retrieve Shared Wishlist Customer instance
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getWishlistCustomer()
+    public function getWishlistCustomer(): Mage_Customer_Model_Customer
     {
         $this->_customer ??= Mage::getModel('customer/customer')
             ->load($this->_getWishlist()->getCustomerId());
@@ -49,10 +47,8 @@ class Mage_Wishlist_Block_Share_Wishlist extends Mage_Wishlist_Block_Abstract
 
     /**
      * Retrieve Page Header
-     *
-     * @return string
      */
-    public function getHeader()
+    public function getHeader(): string
     {
         return Mage::helper('wishlist')->__("%s's Wishlist", $this->escapeHtml($this->getWishlistCustomer()->getFirstname()));
     }

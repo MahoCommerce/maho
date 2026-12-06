@@ -80,10 +80,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get product thumbnail image
-     *
-     * @return Mage_Catalog_Helper_Image
      */
-    public function getProductThumbnail()
+    public function getProductThumbnail(): Mage_Catalog_Helper_Image
     {
         if (!is_null($this->_productThumbnail)) {
             return $this->_productThumbnail;
@@ -176,17 +174,15 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      *
      * @return list<ItemOption>
      */
-    public function getOptionList()
+    public function getOptionList(): array
     {
         return $this->getProductOptions();
     }
 
     /**
      * Get item configure url
-     *
-     * @return string
      */
-    public function getConfigureUrl()
+    public function getConfigureUrl(): string
     {
         return $this->getUrl(
             'checkout/cart/configure',
@@ -233,10 +229,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Get item ajax delete url
      *
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAjaxDeleteUrl()
+    public function getAjaxDeleteUrl(): string
     {
         /** @var Mage_Core_Helper_Url $helper */
         $helper = $this->helper('core/url');
@@ -253,10 +248,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Get item ajax update url
      *
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAjaxUpdateUrl()
+    public function getAjaxUpdateUrl(): string
     {
         /** @var Mage_Core_Helper_Url $helper */
         $helper = $this->helper('core/url');
@@ -282,10 +276,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get checkout session
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    public function getCheckoutSession()
+    public function getCheckoutSession(): Mage_Checkout_Model_Session
     {
         if ($this->_checkoutSession === null) {
             $this->_checkoutSession = Mage::getSingleton('checkout/session');
@@ -319,19 +311,16 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         }
 
         // Add messages saved previously in checkout session
-        $checkoutSession = $this->getCheckoutSession();
-        if ($checkoutSession) {
-            /** @var Mage_Core_Model_Message_Collection $collection */
-            $collection = $checkoutSession->getQuoteItemMessages($quoteItem->getId(), true);
-            if ($collection) {
-                $additionalMessages = $collection->getItems();
-                foreach ($additionalMessages as $message) {
-                    /** @var Mage_Core_Model_Message_Abstract $message */
-                    $messages[] = [
-                        'text' => $message->getText(),
-                        'type' => ($message->getType() === Mage_Core_Model_Message::ERROR) ? 'error' : 'notice',
-                    ];
-                }
+        /** @var Mage_Core_Model_Message_Collection $collection */
+        $collection = $this->getCheckoutSession()->getQuoteItemMessages($quoteItem->getId(), true);
+        if ($collection) {
+            $additionalMessages = $collection->getItems();
+            foreach ($additionalMessages as $message) {
+                /** @var Mage_Core_Model_Message_Abstract $message */
+                $messages[] = [
+                    'text' => $message->getText(),
+                    'type' => ($message->getType() === Mage_Core_Model_Message::ERROR) ? 'error' : 'notice',
+                ];
             }
         }
 

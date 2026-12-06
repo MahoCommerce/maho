@@ -18,10 +18,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      *
      * @param string $optionId
      * @param int|string|null $store
-     * @return array
      */
     #[\Override]
-    public function items($optionId, $store = null)
+    public function items($optionId, $store = null): array
     {
         $result = parent::items($optionId, $store);
         foreach ($result as $key => $optionValue) {
@@ -35,10 +34,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      *
      * @param string $valueId
      * @param int|string|null $store
-     * @return array
      */
     #[\Override]
-    public function info($valueId, $store = null)
+    public function info($valueId, $store = null): array
     {
         return Mage::helper('api')->wsiArrayPacker(
             parent::info($valueId, $store),
@@ -51,10 +49,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      * @param string $optionId
      * @param array $data
      * @param int|string|null $store
-     * @return bool
      */
     #[\Override]
-    public function add($optionId, $data, $store = null)
+    public function add($optionId, $data, $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::add($optionId, $data, $store);
@@ -66,10 +63,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      * @param string $valueId
      * @param array $data
      * @param int|string|null $store
-     * @return bool
      */
     #[\Override]
-    public function update($valueId, $data, $store = null)
+    public function update($valueId, $data, $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::update($valueId, $data, $store);
@@ -79,10 +75,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      * Delete value from select option
      *
      * @param int $valueId
-     * @return bool
      */
     #[\Override]
-    public function remove($valueId)
+    public function remove($valueId): bool
     {
         return parent::remove($valueId);
     }

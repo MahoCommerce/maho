@@ -485,9 +485,8 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Returns original amount
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return float|int
      */
-    public function getOriginalAmount($product)
+    public function getOriginalAmount($product): float|int
     {
         if ($this->isEnabled()) {
             return Mage::getModel('weee/tax')->getWeeeAmount($product, null, null, null, false, true);

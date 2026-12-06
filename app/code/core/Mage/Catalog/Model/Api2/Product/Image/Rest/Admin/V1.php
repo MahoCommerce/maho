@@ -83,9 +83,8 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
      *
      * @throws Mage_Api2_Exception
      * @param string $imageFileUri
-     * @return int
      */
-    protected function _getCreatedImageId($imageFileUri)
+    protected function _getCreatedImageId($imageFileUri): int
     {
         $imageId = null;
 
@@ -107,10 +106,9 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
      * Retrieve product images data
      *
      * @throws Mage_Api2_Exception
-     * @return array
      */
     #[\Override]
-    protected function _retrieve()
+    protected function _retrieve(): array
     {
         $result = [];
         $imageId = (int) $this->getRequest()->getParam('image');

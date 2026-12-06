@@ -17,17 +17,13 @@ abstract class Mage_Oauth_Block_AuthorizeBaseAbstract extends Mage_Oauth_Block_A
 {
     /**
      * Retrieve user authorize form posting url
-     *
-     * @return string
      */
-    abstract public function getPostActionUrl();
+    abstract public function getPostActionUrl(): string;
 
     /**
      * Retrieve reject authorization url
-     *
-     * @return string
      */
-    public function getRejectUrl()
+    public function getRejectUrl(): string
     {
         return $this->getUrl(
             $this->getRejectUrlPath() . ($this->getIsSimple() ? 'Simple' : ''),
@@ -37,22 +33,16 @@ abstract class Mage_Oauth_Block_AuthorizeBaseAbstract extends Mage_Oauth_Block_A
 
     /**
      * Retrieve reject URL path
-     *
-     * @return string
      */
-    abstract public function getRejectUrlPath();
+    abstract public function getRejectUrlPath(): string;
 
     /**
      * Get form identity label
-     *
-     * @return string
      */
-    abstract public function getIdentityLabel();
+    abstract public function getIdentityLabel(): string;
 
     /**
      * Get form identity label
-     *
-     * @return string
      */
-    abstract public function getFormTitle();
+    abstract public function getFormTitle(): string;
 }

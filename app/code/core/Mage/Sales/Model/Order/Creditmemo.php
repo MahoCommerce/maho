@@ -92,10 +92,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve Creditmemo configuration model
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Sales_Model_Order_Creditmemo_Config
     {
         return Mage::getSingleton('sales/order_creditmemo_config');
     }
@@ -153,10 +151,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         return $this->getOrder()->getShippingAddress();
     }
 
-    /**
-     * @return Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection
-     */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_creditmemo_item_collection')
@@ -199,9 +194,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Returns credit memo item by its order id
      *
      * @param int $orderId
-     * @return Mage_Sales_Model_Order_Creditmemo_Item|bool
      */
-    public function getItemByOrderId($orderId)
+    public function getItemByOrderId($orderId): Mage_Sales_Model_Order_Creditmemo_Item|bool
     {
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getOrderItemId() == $orderId) {
@@ -245,9 +239,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @param float $price
      * @param string $type
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
-     * @return float
      */
-    public function roundPrice($price, $type = 'regular', $negative = false)
+    public function roundPrice($price, $type = 'regular', $negative = false): float
     {
         if ($price) {
             $this->_calculators[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -478,9 +471,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Retrieve Creditmemo state name by state identifier
      *
      * @param   int $stateId
-     * @return  string
      */
-    public function getStateName($stateId = null)
+    public function getStateName($stateId = null): string
     {
         $stateId ??= $this->getState();
 
@@ -594,9 +586,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * @param bool $reload
-     * @return Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
      */
-    public function getCommentsCollection($reload = false)
+    public function getCommentsCollection($reload = false): Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_creditmemo_comment_collection')
@@ -798,7 +789,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();

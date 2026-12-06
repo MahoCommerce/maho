@@ -424,9 +424,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @param \Maho\DataObject $first
      * @param \Maho\DataObject $second
-     * @return  bool
      */
-    public function compareRequests($first, $second)
+    public function compareRequests($first, $second): bool
     {
         $country = $first->getCountryId() == $second->getCountryId();
         // "0" support for admin dropdown with --please select--
@@ -590,9 +589,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * @param   float $taxRate
      * @param   bool $priceIncludeTax
      * @param   bool $round
-     * @return  float
      */
-    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true)
+    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true): float
     {
         $taxRate = $taxRate / 100;
 
@@ -626,9 +624,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Round tax amount
      *
      * @param   float $price
-     * @return  float
      */
-    public function round($price)
+    public function round($price): float
     {
         return Mage::app()->getStore()->roundPrice($price);
     }

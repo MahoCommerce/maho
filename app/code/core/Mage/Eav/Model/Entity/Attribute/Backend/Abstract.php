@@ -60,7 +60,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function setAttribute($attribute)
+    public function setAttribute($attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -237,7 +237,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object)
+    public function afterLoad($object): static
     {
         return $this;
     }
@@ -266,7 +266,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         return $this;
     }
@@ -278,7 +278,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function beforeDelete($object)
+    public function beforeDelete($object): static
     {
         return $this;
     }
@@ -290,7 +290,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterDelete($object)
+    public function afterDelete($object): static
     {
         return $this;
     }

@@ -36,7 +36,10 @@ class Maho_SocialLogin_AccountController extends Mage_Core_Controller_Front_Acti
     {
         $this->loadLayout();
         $this->_initLayoutMessages('customer/session');
-        $this->getLayout()->getBlock('head')?->setTitle($this->__('Connected Accounts'));
+        $head = $this->getLayout()->getBlock('head');
+        if ($head) {
+            $head->setTitle($this->__('Connected Accounts'));
+        }
         $this->renderLayout();
     }
 

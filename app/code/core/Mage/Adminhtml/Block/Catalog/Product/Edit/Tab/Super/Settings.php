@@ -54,7 +54,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form();
         $fieldset = $form->addFieldset('settings', [
@@ -115,10 +115,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
 
     /**
      * Retrieve Continue URL
-     *
-     * @return string
      */
-    public function getContinueUrl()
+    public function getContinueUrl(): string
     {
         return $this->getUrl('*/*/new', [
             '_current'   => true,
@@ -128,10 +126,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
 
     /**
      * Retrieve Back URL
-     *
-     * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/*/new', ['set' => null, 'type' => null]);
     }

@@ -24,7 +24,7 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
      *
      * @return $this
      */
-    public function joinStore()
+    public function joinStore(): static
     {
         return $this->join(
             ['cs' => 'core/store'],

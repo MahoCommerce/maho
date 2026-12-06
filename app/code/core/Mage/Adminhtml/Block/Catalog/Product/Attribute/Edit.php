@@ -47,11 +47,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit extends Mage_Adminhtml
         }
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('entity_attribute')->getId()) {
             $frontendLabel = Mage::registry('entity_attribute')->getFrontendLabel();
@@ -63,19 +60,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit extends Mage_Adminhtml
         return Mage::helper('catalog')->__('New Product Attribute');
     }
 
-    /**
-     * @return string
-     */
-    public function getValidationUrl()
+    public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('*/' . $this->_controller . '/save', ['_current' => true, 'back' => null]);
     }

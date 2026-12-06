@@ -101,10 +101,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Public getter for entity adapter.
-     *
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function getEntityAdapter()
+    public function getEntityAdapter(): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         return $this->_getEntityAdapter();
     }
@@ -187,9 +185,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * DB data source model getter.
      *
      * @static
-     * @return Mage_ImportExport_Model_Resource_Import_Data
      */
-    public static function getDataSourceModel()
+    public static function getDataSourceModel(): Mage_ImportExport_Model_Resource_Import_Data
     {
         return Mage::getResourceSingleton('importexport/import_data');
     }
@@ -230,30 +227,24 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Returns error counter.
-     *
-     * @return int
      */
-    public function getErrorsCount()
+    public function getErrorsCount(): int
     {
         return $this->_getEntityAdapter()->getErrorsCount();
     }
 
     /**
      * Returns error limit value.
-     *
-     * @return int
      */
-    public function getErrorsLimit()
+    public function getErrorsLimit(): int
     {
         return $this->_getEntityAdapter()->getErrorsLimit();
     }
 
     /**
      * Returns invalid rows count.
-     *
-     * @return int
      */
-    public function getInvalidRowsCount()
+    public function getInvalidRowsCount(): int
     {
         return $this->_getEntityAdapter()->getInvalidRowsCount();
     }
@@ -270,20 +261,16 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Returns number of checked entities.
-     *
-     * @return int
      */
-    public function getProcessedEntitiesCount()
+    public function getProcessedEntitiesCount(): int
     {
         return $this->_getEntityAdapter()->getProcessedEntitiesCount();
     }
 
     /**
      * Returns number of checked rows.
-     *
-     * @return int
      */
-    public function getProcessedRowsCount()
+    public function getProcessedRowsCount(): int
     {
         return $this->_getEntityAdapter()->getProcessedRowsCount();
     }
@@ -298,10 +285,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Import source file structure to DB.
-     *
-     * @return bool
      */
-    public function importSource()
+    public function importSource(): bool
     {
         // The lock tells isImportInProgress() that a run reads the rows, even when its queue claim looks old
         $lock = Mage::getSingleton('core/lock');
@@ -329,10 +314,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Import possibility getter.
-     *
-     * @return bool
      */
-    public function isImportAllowed()
+    public function isImportAllowed(): bool
     {
         return $this->_getEntityAdapter()->isImportAllowed();
     }

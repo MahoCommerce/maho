@@ -307,7 +307,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return float|false
      */
-    public function getQtyIncrements()
+    public function getQtyIncrements(): float|false
     {
         if ($this->_qtyIncrements === null) {
             if ($this->getEnableQtyIncrements()) {
@@ -387,9 +387,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * or original qty if such value does not exist
      *
      * @param int|float $qty
-     * @return int|float
      */
-    public function suggestQty($qty)
+    public function suggestQty($qty): int|float
     {
         // We do not manage stock
         if ($qty <= 0 || !$this->getManageStock()) {

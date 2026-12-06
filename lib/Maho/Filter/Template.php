@@ -126,9 +126,8 @@ class Template
      * Filter the string as template.
      *
      * @param string $value
-     * @return string
      */
-    public function filter($value)
+    public function filter($value): string
     {
         if ($value === null) {
             return '';

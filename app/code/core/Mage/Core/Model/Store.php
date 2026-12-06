@@ -499,9 +499,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @param self::URL_TYPE_* $type
      * @param bool|null $secure
-     * @return string
      */
-    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null)
+    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null): string
     {
         $cacheKey = $type . '/' . (is_null($secure) ? 'null' : ($secure ? 'true' : 'false'));
         if (!isset($this->_baseUrlCache[$cacheKey])) {
@@ -554,9 +553,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Add store code to url in case if it is enabled in configuration
      *
      * @param   string $url
-     * @return  string
      */
-    protected function _updatePathUseStoreView($url)
+    protected function _updatePathUseStoreView($url): string
     {
         if ($this->getStoreInUrl()) {
             $url .= $this->getCode() . '/';
@@ -600,10 +598,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if backend URLs should be secure
-     *
-     * @return bool
      */
-    public function isAdminUrlSecure()
+    public function isAdminUrlSecure(): bool
     {
         $this->_isAdminSecure ??= (bool) (int) (string) Mage::getConfig()
             ->getNode(Mage_Core_Model_Url::XML_PATH_SECURE_IN_ADMIN);
@@ -612,10 +608,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if frontend URLs should be secure
-     *
-     * @return bool
      */
-    public function isFrontUrlSecure()
+    public function isFrontUrlSecure(): bool
     {
         $this->_isFrontSecure ??= Mage::getStoreConfigFlag(
             Mage_Core_Model_Url::XML_PATH_SECURE_IN_FRONT,
@@ -626,10 +620,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store base currency code
-     *
-     * @return string
      */
-    public function getBaseCurrencyCode()
+    public function getBaseCurrencyCode(): string
     {
         $configValue = $this->getConfig(self::XML_PATH_PRICE_SCOPE);
         if ($configValue == self::PRICE_SCOPE_GLOBAL) {
@@ -1016,7 +1008,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store_Group|false
      */
-    public function getGroup()
+    public function getGroup(): Mage_Core_Model_Store_Group|false
     {
         $this->_group ??= Mage::getModel('core/store_group')->load($this->getGroupId());
         return $this->_group;

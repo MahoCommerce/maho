@@ -18,10 +18,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         $this->setTemplate('bundle/product/edit/bundle.phtml');
     }
 
-    /**
-     * @return string
-     */
-    public function getTabUrl()
+    public function getTabUrl(): string
     {
         return $this->getUrl('*/bundle_product_edit/form', ['_current' => true]);
     }
@@ -95,20 +92,14 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         return Mage::registry('product');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('bundle')->__('Bundle Items');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('bundle')->__('Bundle Items');
     }

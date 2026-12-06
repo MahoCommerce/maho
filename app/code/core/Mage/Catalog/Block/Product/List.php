@@ -216,10 +216,8 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Retrieve Catalog Config object
-     *
-     * @return Mage_Catalog_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Catalog_Model_Config
     {
         return Mage::getSingleton('catalog/config');
     }

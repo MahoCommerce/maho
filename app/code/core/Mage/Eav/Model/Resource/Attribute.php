@@ -21,19 +21,15 @@ abstract class Mage_Eav_Model_Resource_Attribute extends Mage_Eav_Model_Resource
      *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
-     *
-     * @return string|null
      */
-    abstract protected function _getEavWebsiteTable();
+    abstract protected function _getEavWebsiteTable(): ?string;
 
     /**
      * Get Form attribute table
      *
      * Get table, where dependency between form name and attribute ids are stored
-     *
-     * @return string|null
      */
-    abstract protected function _getFormAttributeTable();
+    abstract protected function _getFormAttributeTable(): ?string;
 
     /**
      * @param TModel $object

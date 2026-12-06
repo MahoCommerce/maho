@@ -31,9 +31,8 @@ class Mage_Sales_Block_Order_Info_Buttons extends Mage_Core_Block_Template
      * Get url for printing order
      *
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getPrintUrl($order)
+    public function getPrintUrl($order): string
     {
         if (!Mage::getSingleton('customer/session')->isLoggedIn()) {
             return $this->getUrl('sales/guest/print', ['order_id' => $order->getId()]);
@@ -45,9 +44,8 @@ class Mage_Sales_Block_Order_Info_Buttons extends Mage_Core_Block_Template
      * Get url for reorder action
      *
      * @param Mage_Sales_Model_Order $order
-     * @return string
      */
-    public function getReorderUrl($order)
+    public function getReorderUrl($order): string
     {
         if (!Mage::getSingleton('customer/session')->isLoggedIn()) {
             return $this->getUrl('sales/guest/reorder', ['order_id' => $order->getId()]);

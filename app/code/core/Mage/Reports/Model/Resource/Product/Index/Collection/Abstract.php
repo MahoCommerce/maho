@@ -32,10 +32,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Join index table
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    protected function _joinIdxTable()
+    protected function _joinIdxTable(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (!$this->getFlag('is_idx_table_joined')) {
             // Join a derived table pre-aggregated to one row per product instead of
@@ -67,10 +65,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Add Viewed Products Index to Collection
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function addIndexFilter()
+    public function addIndexFilter(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         $this->_joinIdxTable();
         $this->_productLimitationFilters['store_table'] = 'idx_table';
@@ -120,9 +116,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * Set customer id, that will be used in 'whereCondition'
      *
      * @param int $id
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function setCustomerId($id)
+    public function setCustomerId($id): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         $this->_customerId = (int) $id;
         return $this;
@@ -132,9 +127,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * Add order by "added at"
      *
      * @param string $dir
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function setAddedAtOrder($dir = self::SORT_ORDER_DESC)
+    public function setAddedAtOrder($dir = self::SORT_ORDER_DESC): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if ($this->getFlag('is_idx_table_joined')) {
             $this->getSelect()->order('added_at ' . $dir);
@@ -155,10 +149,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
 
     /**
      * Sort loaded collection by predefined items ids
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    protected function _sort()
+    protected function _sort(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (!empty($this->_sortIds)) {
             $orderedItems = [];
@@ -178,7 +170,7 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Collection_Abstract ext
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $result = parent::_afterLoad();
         $this->_sort();

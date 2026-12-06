@@ -24,9 +24,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      * Set attribute instance
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return Mage_Eav_Model_Entity_Attribute_Frontend_Abstract
      */
-    public function setAttribute($attribute)
+    public function setAttribute($attribute): Mage_Eav_Model_Entity_Attribute_Frontend_Abstract
     {
         $this->_attribute = $attribute;
         return $this;
@@ -112,10 +111,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Retrieve frontend class
-     *
-     * @return string
      */
-    public function getClass()
+    public function getClass(): string
     {
         $out    = [];
 
@@ -146,7 +143,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      *
      * @return string|false
      */
-    protected function _getInputValidateClass()
+    protected function _getInputValidateClass(): string|false
     {
         $class          = false;
         $validateRules  = $this->getAttribute()->getValidateRules();
@@ -212,10 +209,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Retrieve Input Renderer Class
-     *
-     * @return string|null
      */
-    public function getInputRendererClass()
+    public function getInputRendererClass(): ?string
     {
         $className = $this->getAttribute()->getData('frontend_input_renderer');
         if ($className) {

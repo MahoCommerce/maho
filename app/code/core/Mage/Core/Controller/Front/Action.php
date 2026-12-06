@@ -177,7 +177,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
         $content,
         $contentType = 'application/octet-stream',
         $contentLength = null,
-    ) {
+    ): static {
         $session = Mage::getSingleton('admin/session');
         if ($session->isFirstPageAfterLogin()) {
             $this->_redirect($session->getUser()->getStartupPageUrl());

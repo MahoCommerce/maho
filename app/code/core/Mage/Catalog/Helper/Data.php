@@ -411,10 +411,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve template processor for catalog content
-     *
-     * @return \Maho\Filter\Template
      */
-    public function getPageTemplateProcessor()
+    public function getPageTemplateProcessor(): \Maho\Filter\Template
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_PATH_CONTENT_TEMPLATE_FILTER);
         $model = Mage::getModel($model);
@@ -566,9 +564,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Get MAP message for price
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getMsrpPriceMessage($product)
+    public function getMsrpPriceMessage($product): string
     {
         $message = '';
         if ($this->canApplyMsrp($product, Mage_Catalog_Model_Product_Attribute_Source_Msrp_Type::TYPE_IN_CART)) {

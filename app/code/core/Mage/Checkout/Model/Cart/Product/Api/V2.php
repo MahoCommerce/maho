@@ -19,10 +19,9 @@ class Mage_Checkout_Model_Cart_Product_Api_V2 extends Mage_Checkout_Model_Cart_P
      * Return an Array of Object attributes.
      *
      * @param object|array $data
-     * @return array
      */
     #[\Override]
-    protected function _prepareProductsData($data)
+    protected function _prepareProductsData($data): array
     {
         if (is_object($data)) {
             $arr = get_object_vars($data);

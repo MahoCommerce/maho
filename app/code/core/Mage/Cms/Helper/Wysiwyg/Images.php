@@ -63,10 +63,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Images Storage base URL
-     *
-     * @return string
      */
-    public function getBaseUrl()
+    public function getBaseUrl(): string
     {
         return Mage::getBaseUrl('media');
     }
@@ -161,10 +159,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Check whether using static URLs is allowed
-     *
-     * @return bool
      */
-    public function isUsingStaticUrlsAllowed()
+    public function isUsingStaticUrlsAllowed(): bool
     {
         $checkResult = new stdClass();
         $checkResult->isAllowed = false;
@@ -227,10 +223,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Return URL based on current selected directory or root directory for startup
-     *
-     * @return string
      */
-    public function getCurrentUrl()
+    public function getCurrentUrl(): string
     {
         if (!$this->_currentUrl) {
             $this->_currentUrl = Mage::app()->getStore($this->_storeId)->getBaseUrl('media') . $this->getCurrentPath() . '/';
@@ -240,10 +234,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Storage model singleton
-     *
-     * @return Mage_Cms_Model_Wysiwyg_Images_Storage
      */
-    public function getStorage()
+    public function getStorage(): Mage_Cms_Model_Wysiwyg_Images_Storage
     {
         return Mage::getSingleton('cms/wysiwyg_images_storage');
     }
@@ -276,7 +268,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */
-    public function getShortFilename($filename, $maxLength = 20)
+    public function getShortFilename($filename, $maxLength = 20): string
     {
         if (strlen($filename) <= $maxLength) {
             return $filename;

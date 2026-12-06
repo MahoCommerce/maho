@@ -65,9 +65,8 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * @param string $text
      * @param Mage_Catalog_Model_Product $product
      * @param string $type
-     * @return \Maho\DataObject|null
      */
-    public function getProductImgByLabel($text, $product, $type = null)
+    public function getProductImgByLabel($text, $product, $type = null): ?\Maho\DataObject
     {
         $this->indexProductImages($product);
 
@@ -172,7 +171,6 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * @param int $height
      * @param string $swatchType
      * @param string $fallbackFileExt
-     * @return string
      */
     public function getSwatchUrl(
         $product,
@@ -181,7 +179,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
         $height,
         &$swatchType,
         $fallbackFileExt = null,
-    ) {
+    ): string {
         $url = '';
         $swatchType = 'none';
 

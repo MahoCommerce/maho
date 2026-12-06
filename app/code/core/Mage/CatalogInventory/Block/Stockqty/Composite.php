@@ -50,10 +50,8 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Composite extends Mage_Catal
 
     /**
      * Retrieve id of details table placeholder in template
-     *
-     * @return string
      */
-    public function getDetailsPlaceholderId()
+    public function getDetailsPlaceholderId(): string
     {
         return $this->getPlaceholderId() . '-details';
     }

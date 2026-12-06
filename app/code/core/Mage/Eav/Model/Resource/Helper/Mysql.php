@@ -48,9 +48,8 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
      *
      * @param string $value
      * @param string $eavType
-     * @return string
      */
-    public function prepareEavAttributeValue($value, $eavType)
+    public function prepareEavAttributeValue($value, $eavType): string
     {
         return $value;
     }
@@ -65,9 +64,8 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
      * t_s.value in EAV reads) must be wrapped in an aggregate.
      *
      * @param string|Maho\Db\Expr $value
-     * @return string|Maho\Db\Expr
      */
-    public function wrapForGroupBy($value)
+    public function wrapForGroupBy($value): string|Maho\Db\Expr
     {
         if ($this->requiresStrictGroupBy()) {
             return new Maho\Db\Expr("MAX($value)");

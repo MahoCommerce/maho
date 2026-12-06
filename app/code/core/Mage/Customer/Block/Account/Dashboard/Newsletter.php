@@ -15,10 +15,7 @@ class Mage_Customer_Block_Account_Dashboard_Newsletter extends Mage_Core_Block_T
      */
     protected $_subscription = null;
 
-    /**
-     * @return Mage_Newsletter_Model_Subscriber
-     */
-    public function getSubscriptionObject()
+    public function getSubscriptionObject(): Mage_Newsletter_Model_Subscriber
     {
         $this->_subscription ??= Mage::getModel('newsletter/subscriber')
             ->loadByCustomer(Mage::getSingleton('customer/session')->getCustomer());

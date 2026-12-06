@@ -90,10 +90,8 @@ class Mage_Core_Model_Factory
 
     /**
      * Retrieve url_rewrite instance
-     *
-     * @return Mage_Core_Model_Url_Rewrite
      */
-    public function getUrlRewriteInstance()
+    public function getUrlRewriteInstance(): Mage_Core_Model_Url_Rewrite
     {
         /** @var Mage_Core_Model_Url_Rewrite $model */
         $model = $this->getModel($this->getUrlRewriteClassAlias());

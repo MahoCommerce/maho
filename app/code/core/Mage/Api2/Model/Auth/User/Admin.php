@@ -17,11 +17,9 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
 
     /**
      * Retrieve user human-readable label
-     *
-     * @return string
      */
     #[\Override]
-    public function getLabel()
+    public function getLabel(): string
     {
         return Mage::helper('api2')->__('Admin');
     }
@@ -29,12 +27,11 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
     /**
      * Retrieve user role
      *
-     * @return int
      * @throws Exception
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    public function getRole()
+    public function getRole(): int
     {
         if (!$this->_role) {
             if (!$this->getUserId()) {

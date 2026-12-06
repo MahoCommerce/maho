@@ -196,10 +196,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Inner source object getter.
-     *
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    protected function _getSource()
+    protected function _getSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('No source specified'));
@@ -211,9 +209,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Import data rows.
      *
      * @abstract
-     * @return bool
      */
-    abstract protected function _importData();
+    abstract protected function _importData(): bool;
 
     /**
      * Returns boolean TRUE if row scope is default (fundamental) scope.
@@ -311,9 +308,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @param string $errorCode Error code or simply column name
      * @param int $errorRowNum Row number.
      * @param string $colName OPTIONAL Column name.
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function addRowError($errorCode, $errorRowNum, $colName = null)
+    public function addRowError($errorCode, $errorRowNum, $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_errors[$errorCode][] = [$errorRowNum + 1, $colName]; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;
@@ -327,9 +323,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @param string $errorCode Error code
      * @param string $message Message template
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function addMessageTemplate($errorCode, $message)
+    public function addMessageTemplate($errorCode, $message): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_messageTemplates[$errorCode] = $message;
 
@@ -374,10 +369,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Import behavior getter.
-     *
-     * @return string
      */
-    public function getBehavior()
+    public function getBehavior(): string
     {
         if (!isset($this->_parameters['behavior'])
             || ($this->_parameters['behavior'] != Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
@@ -393,16 +386,13 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * EAV entity type code getter.
      *
      * @abstract
-     * @return string
      */
-    abstract public function getEntityTypeCode();
+    abstract public function getEntityTypeCode(): string;
 
     /**
      * Entity type ID getter.
-     *
-     * @return int|null
      */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): ?int
     {
         return $this->_entityTypeId;
     }
@@ -431,30 +421,24 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Returns error counter value.
-     *
-     * @return int
      */
-    public function getErrorsCount()
+    public function getErrorsCount(): int
     {
         return $this->_errorsCount;
     }
 
     /**
      * Returns error limit value.
-     *
-     * @return int
      */
-    public function getErrorsLimit()
+    public function getErrorsLimit(): int
     {
         return $this->_errorsLimit;
     }
 
     /**
      * Returns invalid rows count.
-     *
-     * @return int
      */
-    public function getInvalidRowsCount()
+    public function getInvalidRowsCount(): int
     {
         return count($this->_invalidRows);
     }
@@ -471,20 +455,16 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Returns number of checked entities.
-     *
-     * @return int
      */
-    public function getProcessedEntitiesCount()
+    public function getProcessedEntitiesCount(): int
     {
         return $this->_processedEntitiesCount;
     }
 
     /**
      * Returns number of checked rows.
-     *
-     * @return int
      */
-    public function getProcessedRowsCount()
+    public function getProcessedRowsCount(): int
     {
         return $this->_processedRowsCount;
     }
@@ -493,9 +473,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Source object getter.
      *
      * @throws Exception
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public function getSource()
+    public function getSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('Source is not set'));
@@ -508,7 +487,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @return bool Result of operation.
      */
-    public function importData()
+    public function importData(): bool
     {
         return $this->_importData();
     }
@@ -517,9 +496,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Is attribute contains particular data (not plain entity attribute).
      *
      * @param string $attrCode
-     * @return bool
      */
-    public function isAttributeParticular($attrCode)
+    public function isAttributeParticular($attrCode): bool
     {
         return in_array($attrCode, $this->_particularAttributes);
     }
@@ -606,10 +584,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Is all of data valid?
-     *
-     * @return bool
      */
-    public function isDataValid()
+    public function isDataValid(): bool
     {
         $this->validateData();
         return $this->_errorsCount == 0;
@@ -617,10 +593,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Import possibility getter.
-     *
-     * @return bool
      */
-    public function isImportAllowed()
+    public function isImportAllowed(): bool
     {
         return $this->_importAllowed;
     }
@@ -655,10 +629,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Source model setter.
-     *
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function setSource(Mage_ImportExport_Model_Import_Adapter_Abstract $source)
+    public function setSource(Mage_ImportExport_Model_Import_Adapter_Abstract $source): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_source = $source;
         $this->_dataValidated = false;

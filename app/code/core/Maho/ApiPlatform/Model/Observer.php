@@ -37,11 +37,7 @@ class Maho_ApiPlatform_Model_Observer
         $request = $app->getRequest();
         $response = $app->getResponse();
 
-        if (!$request || !$response) {
-            return;
-        }
-
-        $path = $request->getPathInfo() ?? '';
+        $path = $request->getPathInfo();
         $isLegacyApi = array_any(self::LEGACY_API_PATHS, fn($pattern) => str_starts_with($path, $pattern));
 
         if (!$isLegacyApi) {
@@ -78,7 +74,7 @@ class Maho_ApiPlatform_Model_Observer
         $request = $app->getRequest();
         $response = $app->getResponse();
 
-        if (!$request || !$response || str_starts_with($request->getPathInfo() ?? '', '/api')) {
+        if (str_starts_with($request->getPathInfo(), '/api')) {
             return;
         }
 
@@ -181,9 +177,12 @@ class Maho_ApiPlatform_Model_Observer
         }
 
         $layout = Mage::app()->getLayout();
-        $layout->getBlock('content')?->append(
-            $layout->createBlock('apiplatform/adminhtml_apiplatform_oauth_connections', 'apiplatform.oauth.connections'),
-        );
+        $content = $layout->getBlock('content');
+        if ($content) {
+            $content->append(
+                $layout->createBlock('apiplatform/adminhtml_apiplatform_oauth_connections', 'apiplatform.oauth.connections'),
+            );
+        }
     }
 
     /**

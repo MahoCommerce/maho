@@ -71,9 +71,8 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
 
     /**
      * @param \Maho\DataObject $obj
-     * @return string
      */
-    public function getSearchUrl($obj)
+    public function getSearchUrl($obj): string
     {
         $url = Mage::getModel('core/url');
         /*

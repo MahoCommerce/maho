@@ -128,20 +128,18 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
 
     /**
      * @param string $format
-     * @return string
      */
     #[\Override]
-    public function asString($format = '')
+    public function asString($format = ''): string
     {
         return Mage::helper('rule')->__('Perform following actions');
     }
 
     /**
      * @param int $level
-     * @return string
      */
     #[\Override]
-    public function asStringRecursive($level = 0)
+    public function asStringRecursive($level = 0): string
     {
         $str = $this->asString();
         foreach ($this->getActions() as $action) {

@@ -45,10 +45,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Retrieve query model object
-     *
-     * @return Mage_CatalogSearch_Model_Query
      */
-    protected function _getQuery()
+    protected function _getQuery(): Mage_CatalogSearch_Model_Query
     {
         return Mage::helper('catalogsearch')->getQuery();
     }
@@ -70,7 +68,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      * @return $this
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         if (!$this->_isSearchFiltersApplied) {
             $this->_applySearchFilters();
@@ -81,11 +79,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Get collection size
-     *
-     * @return int
      */
     #[\Override]
-    public function getSize()
+    public function getSize(): int
     {
         if (!$this->_isSearchFiltersApplied) {
             $this->_applySearchFilters();

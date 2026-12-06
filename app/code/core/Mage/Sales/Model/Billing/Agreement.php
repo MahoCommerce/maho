@@ -57,7 +57,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if (!empty($this->_relatedOrders)) {
             $this->_saveOrderRelations();
@@ -67,10 +67,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Retrieve billing agreement status label
-     *
-     * @return string
      */
-    public function getStatusLabel()
+    public function getStatusLabel(): string
     {
         return match ($this->getStatus()) {
             self::STATUS_ACTIVE => Mage::helper('sales')->__('Active'),
@@ -220,9 +218,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Retrieve available customer Billing Agreements
      *
      * @param int $customerId
-     * @return Mage_Sales_Model_Resource_Billing_Agreement_Collection
      */
-    public function getAvailableCustomerBillingAgreements($customerId)
+    public function getAvailableCustomerBillingAgreements($customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $collection = Mage::getResourceModel('sales/billing_agreement_collection');
         $collection->addFieldToFilter('customer_id', $customerId)

@@ -248,9 +248,8 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     /**
      * @param string $name
-     * @return bool|string
      */
-    public function getProductTypeId($name)
+    public function getProductTypeId($name): bool|string
     {
         if (is_numeric($name)) {
             return $name;
@@ -266,7 +265,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * @param int|string $id
      * @return string|false
      */
-    public function getProductTypeName($id)
+    public function getProductTypeName($id): string|false
     {
         if (!is_numeric($id)) {
             return $id;
@@ -319,10 +318,8 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     /**
      * Retrieve resource model
-     *
-     * @return Mage_Catalog_Model_Resource_Config
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Catalog_Model_Resource_Config
     {
         return Mage::getResourceModel('catalog/config');
     }

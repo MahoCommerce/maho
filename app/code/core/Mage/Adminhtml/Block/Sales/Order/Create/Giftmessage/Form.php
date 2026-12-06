@@ -45,10 +45,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
         return $this->_entity;
     }
 
-    /**
-     * @return Mage_Adminhtml_Model_Session_Quote
-     */
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }

@@ -32,10 +32,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
 
     /**
      * Retrieve disable auto group change checkbox label text
-     *
-     * @return string
      */
-    public function getDisableAutoGroupChangeCheckboxLabel()
+    public function getDisableAutoGroupChangeCheckboxLabel(): string
     {
         return Mage::helper('customer')->__($this->getDisableAutoGroupChangeAttribute()->getFrontend()->getLabel());
     }

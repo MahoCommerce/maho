@@ -228,10 +228,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getUrl(
             '*/sales_order_view_giftmessage/save',
@@ -258,10 +257,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * Indicates that block can display giftmessages form
      *
      * TODO set return type
-     * @return bool
      * @throws Exception
      */
-    public function canDisplayGiftmessage()
+    public function canDisplayGiftmessage(): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;

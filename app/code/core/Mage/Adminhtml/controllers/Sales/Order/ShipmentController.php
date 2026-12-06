@@ -24,10 +24,9 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Initialize shipment model instance
      *
-     * @return Mage_Sales_Model_Order_Shipment|bool
      * @throws Mage_Core_Exception
      */
-    protected function _initShipment()
+    protected function _initShipment(): Mage_Sales_Model_Order_Shipment|bool
     {
         $this->_title($this->__('Sales'))->_title($this->__('Shipments'));
 
@@ -557,7 +556,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * @param string $filename
      * @return string|false
      */
-    protected function createPdfFromImageString($imageString, $filename = 'label')
+    protected function createPdfFromImageString($imageString, $filename = 'label'): string|false
     {
         $html = $this->createHtmlFromImageString($imageString);
         if (!$html) {
@@ -616,9 +615,8 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * Generate PDF from HTML using dompdf
      *
      * @param string $html
-     * @return string
      */
-    protected function _generatePdfFromHtml($html)
+    protected function _generatePdfFromHtml($html): string
     {
         $pdfModel = Mage::getModel('sales/order_pdf_invoice');
         return $pdfModel->generatePdfFromHtml($html);

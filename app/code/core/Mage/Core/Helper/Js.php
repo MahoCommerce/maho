@@ -39,10 +39,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve JSON of JS sentences translation
-     *
-     * @return string
      */
-    public function getTranslateJson()
+    public function getTranslateJson(): string
     {
         return Mage::helper('core')->jsonEncode($this->_getTranslateData());
     }
@@ -192,10 +190,8 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
 
     /**
      * Load config from files and try to cache it
-     *
-     * @return \Maho\Simplexml\Config
      */
-    protected function _getXmlConfig()
+    protected function _getXmlConfig(): \Maho\Simplexml\Config
     {
         if (is_null($this->_config)) {
             /** @var Mage_Core_Model_Translate_Config $xmlConfig */

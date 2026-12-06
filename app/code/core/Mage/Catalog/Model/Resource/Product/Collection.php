@@ -193,10 +193,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get cloned Select after dispatching 'catalog_prepare_price_select' event
-     *
-     * @return Maho\Db\Select|null
      */
-    public function getCatalogPreparedSelect()
+    public function getCatalogPreparedSelect(): ?Maho\Db\Select
     {
         return $this->_catalogPreparePriceSelect;
     }
@@ -267,10 +265,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get currency rate
-     *
-     * @return float
      */
-    public function getCurrencyRate()
+    public function getCurrencyRate(): float
     {
         return Mage::app()->getStore($this->getStoreId())->getCurrentCurrencyRate();
     }
@@ -323,7 +319,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @return $this
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $this->_setPriceScopeOnItems();
 
@@ -1115,10 +1111,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get require tax percent flag value
-     *
-     * @return bool
      */
-    public function requireTaxPercent()
+    public function requireTaxPercent(): bool
     {
         return $this->_addTaxPercents;
     }

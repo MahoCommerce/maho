@@ -46,7 +46,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return $this
      */
-    public function setOrder(Mage_Sales_Model_Order $order)
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         return $this;
@@ -54,10 +54,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get order model
-     *
-     * @return Mage_Sales_Model_Order|null
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
@@ -67,7 +65,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return $this
      */
-    public function setSource(Mage_Core_Model_Abstract $source)
+    public function setSource(Mage_Core_Model_Abstract $source): static
     {
         $this->_source = $source;
         return $this;
@@ -75,10 +73,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get source model
-     *
-     * @return Mage_Core_Model_Abstract|null
      */
-    public function getSource()
+    public function getSource(): ?Mage_Core_Model_Abstract
     {
         return $this->_source;
     }
@@ -88,7 +84,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return $this
      */
-    public function setItem(\Maho\DataObject $item)
+    public function setItem(\Maho\DataObject $item): static
     {
         $this->_item = $item;
         return $this;
@@ -96,10 +92,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item object
-     *
-     * @return \Maho\DataObject|null
      */
-    public function getItem()
+    public function getItem(): ?\Maho\DataObject
     {
         return $this->_item;
     }
@@ -109,7 +103,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return $this
      */
-    public function setPdf(Mage_Sales_Model_Order_Pdf_Abstract $pdf)
+    public function setPdf(Mage_Sales_Model_Order_Pdf_Abstract $pdf): static
     {
         $this->_pdf = $pdf;
         return $this;
@@ -117,10 +111,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get Pdf model
-     *
-     * @return Mage_Sales_Model_Order_Pdf_Abstract|null
      */
-    public function getPdf()
+    public function getPdf(): ?Mage_Sales_Model_Order_Pdf_Abstract
     {
         return $this->_pdf;
     }
@@ -176,10 +168,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item price
-     *
-     * @return float
      */
-    public function getItemPrice()
+    public function getItemPrice(): float
     {
         $item = $this->getItem();
         return $item ? (float) $item->getPrice() : 0.0;
@@ -187,10 +177,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item qty
-     *
-     * @return float
      */
-    public function getItemQty()
+    public function getItemQty(): float
     {
         $item = $this->getItem();
         return $item ? (float) $item->getQty() : 0.0;
@@ -198,10 +186,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item tax
-     *
-     * @return float
      */
-    public function getItemTax()
+    public function getItemTax(): float
     {
         $item = $this->getItem();
         return $item ? (float) $item->getTaxAmount() : 0.0;
@@ -209,10 +195,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item subtotal
-     *
-     * @return float
      */
-    public function getItemSubtotal()
+    public function getItemSubtotal(): float
     {
         $item = $this->getItem();
         return $item ? (float) $item->getRowTotal() : 0.0;
@@ -220,10 +204,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item total including tax and excluding discount
-     *
-     * @return float
      */
-    public function getItemTotalInclTax()
+    public function getItemTotalInclTax(): float
     {
         $item = $this->getItem();
         if (!$item) {

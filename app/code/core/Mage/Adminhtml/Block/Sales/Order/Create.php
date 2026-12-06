@@ -55,10 +55,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create extends Mage_Adminhtml_Block_Widge
 
     /**
      * Check access for cancel action
-     *
-     * @return bool
      */
-    protected function _isCanCancel()
+    protected function _isCanCancel(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/order/actions/cancel');
     }
@@ -93,18 +91,13 @@ class Mage_Adminhtml_Block_Sales_Order_Create extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve quote session object
-     *
-     * @return Mage_Adminhtml_Model_Session_Quote
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }
 
-    /**
-     * @return string
-     */
-    public function getCancelUrl()
+    public function getCancelUrl(): string
     {
         if ($this->_getSession()->getOrder()->getId()) {
             $url = $this->getUrl('*/sales_order/view', [
@@ -119,11 +112,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create extends Mage_Adminhtml_Block_Widge
 
     /**
      * Get URL for back (reset) button
-     *
-     * @return string
      */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/' . $this->_controller . '/');
     }

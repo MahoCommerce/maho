@@ -19,16 +19,13 @@ interface Mage_Api2_Model_Acl_PermissionInterface
      * Get ACL resources permissions
      *
      * Get permissions list with set permissions
-     *
-     * @return array
      */
-    public function getResourcesPermissions();
+    public function getResourcesPermissions(): array;
 
     /**
      * Set filter value
      *
      * @param mixed $filterValue
-     * @return Mage_Api2_Model_Acl_PermissionInterface
      */
-    public function setFilterValue($filterValue);
+    public function setFilterValue($filterValue): Mage_Api2_Model_Acl_PermissionInterface;
 }

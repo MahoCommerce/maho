@@ -93,10 +93,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param array $data
      * @param string|int $store
      * @param string|null $identifierType
-     * @return string
      * @throws Mage_Api_Exception
      */
-    public function create($productId, $data, $store = null, $identifierType = null)
+    public function create($productId, $data, $store = null, $identifierType = null): string
     {
         $data = $this->_prepareImageData($data);
 
@@ -335,9 +334,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * Prepare data to create or update image
      *
      * @param array $data
-     * @return array
      */
-    protected function _prepareImageData($data)
+    protected function _prepareImageData($data): array
     {
         if (isset($data['types']) && is_array($data['types'])) {
             $data['types'] = Mage_Catalog_Helper_Image::mapDeprecatedRoles($data['types']);
@@ -349,9 +347,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * Retrieve gallery attribute from product
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Resource_Attribute|bool
      */
-    protected function _getGalleryAttribute($product)
+    protected function _getGalleryAttribute($product): Mage_Catalog_Model_Resource_Attribute|bool
     {
         $attributes = $product->getTypeInstance(true)
             ->getSetAttributes($product);
@@ -366,10 +363,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Retrie
      * ve media config
-     *
-     * @return Mage_Catalog_Model_Product_Media_Config
      */
-    protected function _getMediaConfig()
+    protected function _getMediaConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
     }
@@ -406,9 +401,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param int|string $productId
      * @param string|int $store
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _initProduct($productId, $store = null, $identifierType = null)
+    protected function _initProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (!$product->getId()) {

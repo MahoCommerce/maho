@@ -22,11 +22,9 @@ class Mage_Adminhtml_Block_Api_User extends Mage_Adminhtml_Block_Widget_Grid_Con
 
     /**
      * Prepare output HTML
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('api_user_html_before', ['block' => $this]);
         return parent::_toHtml();

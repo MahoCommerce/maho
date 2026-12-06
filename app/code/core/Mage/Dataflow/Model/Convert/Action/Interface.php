@@ -16,9 +16,8 @@ interface Mage_Dataflow_Model_Convert_Action_Interface
      * Run current action
      *
      * @param array<string, mixed> $args
-     * @return Mage_Dataflow_Model_Convert_Action_Abstract
      */
-    public function run(array $args = []);
+    public function run(array $args = []): Mage_Dataflow_Model_Convert_Action_Abstract;
 
     public function setProfile(Mage_Dataflow_Model_Convert_Profile_Interface $profile): static;
 

@@ -40,13 +40,6 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
 
 
     #[\Override]
-    public function getValueElementType(): string
-    {
-        return 'text';
-    }
-
-
-    #[\Override]
     public function getInputType(): string
     {
         return 'numeric';

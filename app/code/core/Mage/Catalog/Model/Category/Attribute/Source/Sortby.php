@@ -12,10 +12,8 @@ class Mage_Catalog_Model_Category_Attribute_Source_Sortby extends Mage_Eav_Model
 {
     /**
      * Retrieve Catalog Config Singleton
-     *
-     * @return Mage_Catalog_Model_Config
      */
-    protected function _getCatalogConfig()
+    protected function _getCatalogConfig(): Mage_Catalog_Model_Config
     {
         return Mage::getSingleton('catalog/config');
     }

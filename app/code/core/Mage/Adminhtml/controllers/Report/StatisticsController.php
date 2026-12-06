@@ -136,11 +136,9 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
 
     /**
      * Retrieve admin session model
-     *
-     * @return Mage_Admin_Model_Session
      */
     #[\Override]
-    protected function _getSession()
+    protected function _getSession(): Mage_Admin_Model_Session
     {
         $this->_adminSession ??= Mage::getSingleton('admin/session');
         return $this->_adminSession;

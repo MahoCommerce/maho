@@ -89,10 +89,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Getter for addBasePopularity flag
-     *
-     * @return bool
      */
-    public function getAddBasePopularity()
+    public function getAddBasePopularity(): bool
     {
         return $this->_addBasePopularity;
     }
@@ -219,58 +217,37 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return self::STATUS_DISABLED;
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Product_Collection
-     */
-    public function getEntityCollection()
+    public function getEntityCollection(): Mage_Tag_Model_Resource_Product_Collection
     {
         return Mage::getResourceModel('tag/product_collection');
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Customer_Collection
-     */
-    public function getCustomerCollection()
+    public function getCustomerCollection(): Mage_Tag_Model_Resource_Customer_Collection
     {
         return Mage::getResourceModel('tag/customer_collection');
     }
 
-    /**
-     * @return string
-     */
-    public function getTaggedProductsUrl()
+    public function getTaggedProductsUrl(): string
     {
         return Mage::getUrl('tag/product/list', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getViewTagUrl()
+    public function getViewTagUrl(): string
     {
         return Mage::getUrl('tag/customer/view', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getEditTagUrl()
+    public function getEditTagUrl(): string
     {
         return Mage::getUrl('tag/customer/edit', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return string
-     */
-    public function getRemoveTagUrl()
+    public function getRemoveTagUrl(): string
     {
         return Mage::getUrl('tag/customer/remove', ['tagId' => $this->getTagId()]);
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Popular_Collection
-     */
-    public function getPopularCollection()
+    public function getPopularCollection(): Mage_Tag_Model_Resource_Popular_Collection
     {
         return Mage::getResourceModel('tag/popular_collection');
     }
@@ -304,7 +281,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
@@ -383,9 +360,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * Check whether product is already marked in store with tag
      *
      * @param Mage_Tag_Model_Tag_Relation $relationModel
-     * @return bool
      */
-    protected function _checkLinkBetweenTagProduct($relationModel)
+    protected function _checkLinkBetweenTagProduct($relationModel): bool
     {
         $customerId = $relationModel->getCustomerId();
         $relationModel->setCustomerId(null);
@@ -408,9 +384,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * Get relation model for product marked in store with tag by customer
      *
      * @param Mage_Tag_Model_Tag_Relation $relationModel
-     * @return Mage_Tag_Model_Tag_Relation
      */
-    protected function _getLinkBetweenTagCustomerProduct($relationModel)
+    protected function _getLinkBetweenTagCustomerProduct($relationModel): Mage_Tag_Model_Tag_Relation
     {
         return Mage::getModel('tag/tag_relation')->loadByTagCustomer(
             $relationModel->getProductId(),
@@ -426,7 +401,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->hasData('tag_assigned_products')) {
             $tagRelationModel = Mage::getModel('tag/tag_relation');

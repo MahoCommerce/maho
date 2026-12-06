@@ -68,10 +68,9 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * Convert data from object to array before add
      *
      * @param array|object $data
-     * @return array
      */
     #[\Override]
-    protected function _prepareDataForAdd($data)
+    protected function _prepareDataForAdd($data): array
     {
         Mage::helper('api')->toArray($data);
         return parent::_prepareDataForAdd($data);
@@ -81,10 +80,9 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * Convert data from object to array before update
      *
      * @param array|object $data
-     * @return array
      */
     #[\Override]
-    protected function _prepareDataForUpdate($data)
+    protected function _prepareDataForUpdate($data): array
     {
         Mage::helper('api')->toArray($data);
         return parent::_prepareDataForUpdate($data);

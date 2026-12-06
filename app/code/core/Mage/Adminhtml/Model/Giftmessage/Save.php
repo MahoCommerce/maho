@@ -241,9 +241,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * Retrieve is gift message available for item (product)
      *
      * @param \Maho\DataObject $item
-     * @return bool
      */
-    public function isGiftMessagesAvailable($item)
+    public function isGiftMessagesAvailable($item): bool
     {
         return Mage::helper('giftmessage/message')->getIsMessagesAvailable(
             'item',
@@ -304,10 +303,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Retrieve session object
-     *
-     * @return Mage_Adminhtml_Model_Session_Quote
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }

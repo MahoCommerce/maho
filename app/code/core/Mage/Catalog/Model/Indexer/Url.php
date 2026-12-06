@@ -64,22 +64,18 @@ class Mage_Catalog_Model_Indexer_Url extends Mage_Index_Model_Indexer_Abstract
 
     /**
      * Get Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): string
     {
         return Mage::helper('catalog')->__('Catalog URL Rewrites');
     }
 
     /**
      * Get Indexer description
-     *
-     * @return string
      */
     #[\Override]
-    public function getDescription()
+    public function getDescription(): string
     {
         return Mage::helper('catalog')->__('Index product and categories URL rewrites');
     }

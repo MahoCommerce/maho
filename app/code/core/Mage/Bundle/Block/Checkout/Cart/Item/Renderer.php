@@ -22,7 +22,7 @@ class Mage_Bundle_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_Block_
      * @param bool $useCache
      * @return list<array{label: string, value: list<string>}>
      */
-    protected function _getBundleOptions($useCache = true)
+    protected function _getBundleOptions($useCache = true): array
     {
         return Mage::helper('bundle/catalog_product_configuration')->getBundleOptions($this->getItem());
     }
@@ -31,9 +31,8 @@ class Mage_Bundle_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_Block_
      * Obtain final price of selection in a bundle product
      *
      * @param Mage_Catalog_Model_Product $selectionProduct
-     * @return float
      */
-    protected function _getSelectionFinalPrice($selectionProduct)
+    protected function _getSelectionFinalPrice($selectionProduct): float
     {
         $helper = Mage::helper('bundle/catalog_product_configuration');
         return $helper->getSelectionFinalPrice($this->getItem(), $selectionProduct);
@@ -57,7 +56,7 @@ class Mage_Bundle_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_Block_
      * @return list<ItemOption>
      */
     #[\Override]
-    public function getOptionList()
+    public function getOptionList(): array
     {
         return Mage::helper('bundle/catalog_product_configuration')->getOptions($this->getItem());
     }

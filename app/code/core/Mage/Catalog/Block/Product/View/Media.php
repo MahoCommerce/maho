@@ -66,9 +66,8 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
      * Retrieve gallery url
      *
      * @param null|\Maho\DataObject $image
-     * @return string
      */
-    public function getGalleryUrl($image = null)
+    public function getGalleryUrl($image = null): string
     {
         $params = ['id' => $this->getProduct()->getId()];
         if ($image) {

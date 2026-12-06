@@ -142,9 +142,8 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @param   string $resource
      * @param   string $privilege
-     * @return  bool
      */
-    public function isAllowed($resource, $privilege = null)
+    public function isAllowed($resource, $privilege = null): bool
     {
         $user = $this->getUser();
         $acl = $this->getAcl();
@@ -183,10 +182,9 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * @param string|false $sessId
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function isLoggedIn($sessId = false)
+    public function isLoggedIn($sessId = false): bool
     {
         $userExists = $this->getUser() && $this->getUser()->getId();
 

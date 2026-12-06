@@ -80,22 +80,18 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Content extends Mage_Adminhtml_Bloc
 
     /**
      * Prepare label for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('cms')->__('Content');
     }
 
     /**
      * Prepare title for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('cms')->__('Content');
     }
@@ -126,9 +122,8 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Content extends Mage_Adminhtml_Bloc
      * Check permission for passed action
      *
      * @param string $action
-     * @return bool
      */
-    protected function _isAllowedAction($action)
+    protected function _isAllowedAction($action): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('cms/page/' . $action);
     }

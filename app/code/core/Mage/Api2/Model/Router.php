@@ -34,10 +34,8 @@ class Mage_Api2_Model_Router
 
     /**
      * Get routes
-     *
-     * @return array
      */
-    public function getRoutes()
+    public function getRoutes(): array
     {
         return $this->_routes;
     }

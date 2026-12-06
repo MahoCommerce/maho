@@ -19,9 +19,8 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
 {
     /**
      * @param string $key
-     * @return string|null
      */
-    public function getConfig($key)
+    public function getConfig($key): ?string
     {
         /** @var Mage_Customer_Helper_Address $helper */
         $helper = $this->helper('customer/address');

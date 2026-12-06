@@ -46,21 +46,17 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View extends Mage_Adminhtml_B
 
     /**
      * Retrieve header text
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return $this->__('Billing Agreement #%s', $this->_getBillingAgreement()->getReferenceId());
     }
 
     /**
      * Retrieve cancel billing agreement url
-     *
-     * @return string
      */
-    protected function _getCancelUrl()
+    protected function _getCancelUrl(): string
     {
         return $this->getUrl('*/*/cancel', ['agreement' => $this->_getBillingAgreement()->getAgreementId()]);
     }
@@ -79,9 +75,8 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View extends Mage_Adminhtml_B
      * Check current user permissions for specified action
      *
      * @param string $action
-     * @return bool
      */
-    protected function _isAllowed($action)
+    protected function _isAllowed($action): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed($action);
     }

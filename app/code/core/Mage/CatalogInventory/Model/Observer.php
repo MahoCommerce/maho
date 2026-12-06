@@ -519,9 +519,8 @@ class Mage_CatalogInventory_Model_Observer
      * @param int   $productId
      * @param int   $quoteItemId
      * @param float $itemQty
-     * @return float
      */
-    protected function _getQuoteItemQtyForCheck($productId, $quoteItemId, $itemQty)
+    protected function _getQuoteItemQtyForCheck($productId, $quoteItemId, $itemQty): float
     {
         $qty = $itemQty;
         if (isset($this->_checkedQuoteItems[$productId]['qty'])

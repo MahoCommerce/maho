@@ -34,10 +34,8 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
     /**
      * Return product collection with selected product filter
      * Product collection didn't load
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProducts()
+    public function getProducts(): Mage_Catalog_Model_Resource_Product_Collection
     {
         if (is_null($this->_products)) {
             $productsIds = $this->getProductIds();
@@ -94,10 +92,8 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
 
     /**
      * Return collection of same attributes for selected products without unique
-     *
-     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function getAttributes()
+    public function getAttributes(): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         if (is_null($this->_attributes)) {
             $this->_attributes  = Mage::getSingleton('eav/config')

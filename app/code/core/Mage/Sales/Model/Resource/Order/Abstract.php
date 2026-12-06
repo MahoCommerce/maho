@@ -105,7 +105,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      *
      * @return $this
      */
-    protected function _initVirtualGridColumns()
+    protected function _initVirtualGridColumns(): static
     {
         $this->_virtualGridColumns = [];
         if ($this->_eventPrefix && $this->_eventObject) {
@@ -236,7 +236,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      *
      * @return string|false
      */
-    public function getGridTable()
+    public function getGridTable(): string|false
     {
         if ($this->_grid) {
             return $this->getTable($this->_mainTable . '_grid');
@@ -284,7 +284,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @param string|string[]|Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    public function saveAttribute(Mage_Core_Model_Abstract $object, $attribute)
+    public function saveAttribute(Mage_Core_Model_Abstract $object, $attribute): static
     {
         if ($attribute instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             $attribute = $attribute->getAttributeCode();
@@ -364,7 +364,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @param string $table
      * @return $this
      */
-    public function setMainTable($table)
+    public function setMainTable($table): static
     {
         $this->_mainTable = $table;
         return $this;
@@ -376,7 +376,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @return $this
      */
     #[\Override]
-    public function save(Mage_Core_Model_Abstract $object)
+    public function save(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getForceObjectSave()) {
             parent::save($object);
@@ -392,7 +392,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @param int $entityId
      * @return $this
      */
-    public function updateOnRelatedRecordChanged($field, $entityId)
+    public function updateOnRelatedRecordChanged($field, $entityId): static
     {
         $adapter = $this->_getWriteAdapter();
         $column = [];

@@ -107,34 +107,22 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $arr[$line - 1] ?? '';
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet1()
+    public function getStreet1(): string
     {
         return $this->getStreet(1);
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet2()
+    public function getStreet2(): string
     {
         return $this->getStreet(2);
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet3()
+    public function getStreet3(): string
     {
         return $this->getStreet(3);
     }
 
-    /**
-     * @return string
-     */
-    public function getStreet4()
+    public function getStreet4(): string
     {
         return $this->getStreet(4);
     }
@@ -281,10 +269,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve country model
-     *
-     * @return Mage_Directory_Model_Country
      */
-    public function getCountryModel()
+    public function getCountryModel(): Mage_Directory_Model_Country
     {
         $countryId = (string) $this->getCountryId();
         self::$_countryModels[$countryId] ??= Mage::getModel('directory/country')
@@ -297,9 +283,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      * Retrieve region model
      *
      * @param int|string|null $region
-     * @return Mage_Directory_Model_Region
      */
-    public function getRegionModel($region = null)
+    public function getRegionModel($region = null): Mage_Directory_Model_Region
     {
         $region ??= $this->getRegionId();
 
@@ -310,10 +295,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve HTML address format
-     *
-     * @return \Maho\DataObject
      */
-    public function getHtmlFormat()
+    public function getHtmlFormat(): \Maho\DataObject
     {
         return $this->getConfig()->getFormatByCode('html');
     }
@@ -333,9 +316,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      */
     public function format($type)
     {
-        if (!($formatType = $this->getConfig()->getFormatByCode($type))
-            || !$formatType->getRenderer()
-        ) {
+        $formatType = $this->getConfig()->getFormatByCode($type);
+        if (!$formatType->getRenderer()) {
             return null;
         }
         Mage::dispatchEvent('customer_address_format', ['type' => $formatType, 'address' => $this]);
@@ -344,10 +326,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve address config object
-     *
-     * @return Mage_Customer_Model_Address_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Customer_Model_Address_Config
     {
         return Mage::getSingleton('customer/address_config');
     }

@@ -116,10 +116,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Retrieve derect output flag
-     *
-     * @return bool
      */
-    public function getDirectOutput()
+    public function getDirectOutput(): bool
     {
         return $this->_directOutput;
     }
@@ -470,7 +468,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     protected function _getBlockInstance(string $type, array $attributes = []): Mage_Core_Block_Abstract
     {
         $className = Mage::getConfig()->getBlockClassName($type);
-        if ($className === false || !class_exists($className)) {
+        if (!class_exists($className)) {
             Mage::throwException(Mage::helper('core')->__('Invalid block type: %s', $type));
         }
         $block = new $className($attributes);
@@ -496,7 +494,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      * @param string $name
      * @return Mage_Core_Block_Abstract|false
      */
-    public function getBlock($name)
+    public function getBlock($name): Mage_Core_Block_Abstract|false
     {
         return $this->_blocks[$name] ?? false;
     }
@@ -563,7 +561,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     {
         if (!isset($this->_helpers[$type])) {
             $className = Mage::getConfig()->getBlockClassName($type);
-            if ($className === false || !class_exists($className)) {
+            if (!class_exists($className)) {
                 Mage::throwException(Mage::helper('core')->__('Invalid block type: %s', $type));
             }
             $helper = new $className();
@@ -597,10 +595,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      * 1) "module" attribute in the element
      * 2) "module" attribute in any ancestor element
      * 3) layout handle name - first 1 or 2 parts (namespace is determined automatically)
-     *
-     * @return string
      */
-    public static function findTranslationModuleName(\Maho\Simplexml\Element $node)
+    public static function findTranslationModuleName(\Maho\Simplexml\Element $node): string
     {
         $result = $node->getAttribute('module');
         if ($result) {

@@ -103,9 +103,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns whether the item's gift message is available
      *
      * @param null|Mage_Sales_Model_Quote_Item $item
-     * @return bool
      */
-    public function isGiftMessagesAvailable($item = null)
+    public function isGiftMessagesAvailable($item = null): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -124,9 +123,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns whether the item is allowed for the gift message
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return bool
      */
-    public function isAllowedForGiftMessage($item)
+    public function isAllowedForGiftMessage($item): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -163,10 +161,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the subtotal with any discount removed
-     *
-     * @return float
      */
-    public function getSubtotalWithDiscount()
+    public function getSubtotalWithDiscount(): float
     {
         $address = $this->getQuoteAddress();
         if ($this->displayTotalsIncludeTax()) {
@@ -179,10 +175,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Return whether the catalog prices include tax
-     *
-     * @return bool
      */
-    public function getIsPriceInclTax()
+    public function getIsPriceInclTax(): bool
     {
         return Mage::getSingleton('tax/config')->priceIncludesTax($this->getStore());
     }
@@ -234,9 +228,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns the string that contains the 'quantity' title
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return string
      */
-    public function getQtyTitle($item)
+    public function getQtyTitle($item): string
     {
         $prices = $item->getProduct()->getTierPrice();
         if ($prices) {
@@ -302,10 +295,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Get flag for rights to move items to customer storage
-     *
-     * @return bool
      */
-    public function getMoveToCustomerStorage()
+    public function getMoveToCustomerStorage(): bool
     {
         return $this->_moveToCustomerStorage;
     }
@@ -355,10 +346,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the text for the custom price (whether it includes or excludes tax)
-     *
-     * @return string
      */
-    public function getInclExclTaxMessage()
+    public function getInclExclTaxMessage(): string
     {
         if (Mage::helper('tax')->priceIncludesTax($this->getStore())) {
             return Mage::helper('sales')->__('* Enter custom price including tax');
@@ -427,10 +416,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     /**
      * Retrieve collection of customer wishlists
      *
-     * @return Mage_Wishlist_Model_Resource_Wishlist_Collection
      * @throws Mage_Core_Exception
      */
-    public function getCustomerWishlists()
+    public function getCustomerWishlists(): Mage_Wishlist_Model_Resource_Wishlist_Collection
     {
         return Mage::getModel('wishlist/wishlist')->getCollection()
             ->filterByCustomerId($this->getCustomerId());

@@ -47,10 +47,9 @@ class Date implements FilterInterface
      * Returns the result of filtering $value
      *
      * @param string|null $value
-     * @return string|null
      */
     #[\Override]
-    public function inputFilter($value)
+    public function inputFilter($value): ?string
     {
         if ($value === null || $value === '') {
             return $value;

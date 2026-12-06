@@ -71,11 +71,9 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Retrieve handler class name for webservice
-     *
-     * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): string
     {
         return $this->getData('handler');
     }
@@ -94,11 +92,9 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Retrieve webservice api controller. If no controller have been set - emulate it by the use of \Maho\DataObject
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function getController()
+    public function getController(): \Maho\DataObject
     {
         $controller = $this->getData('controller');
 
@@ -201,9 +197,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      *
      * @param array $params
      * @param bool $withAuth
-     * @return string
      */
-    protected function getWsdlUrl($params = null, $withAuth = true)
+    protected function getWsdlUrl($params = null, $withAuth = true): string
     {
         $urlModel = Mage::getModel('core/url')
             ->setUseSession(false);

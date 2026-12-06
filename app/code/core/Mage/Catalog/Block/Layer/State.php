@@ -38,10 +38,8 @@ class Mage_Catalog_Block_Layer_State extends Mage_Core_Block_Template
 
     /**
      * Retrieve Clear Filters URL
-     *
-     * @return string
      */
-    public function getClearUrl()
+    public function getClearUrl(): string
     {
         $filterState = [];
         foreach ($this->getActiveFilters() as $item) {

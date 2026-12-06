@@ -499,9 +499,8 @@ class Mysql extends AbstractPdoAdapter
      * This method requires further normalizing, if bind array is positional.
      *
      * @param array<int, string> $matches
-     * @return string
      */
-    public function proccessBindCallback($matches)
+    public function proccessBindCallback($matches): string
     {
         if (isset($matches[6])
             && (
@@ -624,7 +623,7 @@ class Mysql extends AbstractPdoAdapter
      * @return list<\Maho\Db\Statement\Pdo\Mysql>
      */
     // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
-    public function multi_query($sql)
+    public function multi_query($sql): array
     {
         ##$result = $this->raw_query($sql);
 

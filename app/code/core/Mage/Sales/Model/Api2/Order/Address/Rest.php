@@ -21,10 +21,8 @@ abstract class Mage_Sales_Model_Api2_Order_Address_Rest extends Mage_Sales_Model
 
     /**
      * Retrieve order address
-     *
-     * @return array
      */
-    protected function _retrieve()
+    protected function _retrieve(): array
     {
         /** @var Mage_Sales_Model_Order_Address $address */
         $address = $this->_getCollectionForRetrieve()
@@ -38,10 +36,8 @@ abstract class Mage_Sales_Model_Api2_Order_Address_Rest extends Mage_Sales_Model
 
     /**
      * Retrieve order addresses
-     *
-     * @return array
      */
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $collection = $this->_getCollectionForRetrieve();
 
@@ -57,10 +53,8 @@ abstract class Mage_Sales_Model_Api2_Order_Address_Rest extends Mage_Sales_Model
 
     /**
      * Retrieve collection instances
-     *
-     * @return Mage_Sales_Model_Resource_Order_Address_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Sales_Model_Resource_Order_Address_Collection
     {
         /** @var Mage_Sales_Model_Resource_Order_Address_Collection $collection */
         $collection = Mage::getResourceModel('sales/order_address_collection');

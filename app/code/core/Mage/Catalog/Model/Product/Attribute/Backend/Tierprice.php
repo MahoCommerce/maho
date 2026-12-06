@@ -15,10 +15,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
 {
     /**
      * Retrieve resource instance
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Attribute_Backend_Tierprice
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Catalog_Model_Resource_Product_Attribute_Backend_Tierprice
     {
         return Mage::getResourceSingleton('catalog/product_attribute_backend_tierprice');
     }
@@ -48,11 +46,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Tierprice extends Mage_Catalo
 
     /**
      * Error message when duplicates
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getDuplicateErrorMessage()
+    protected function _getDuplicateErrorMessage(): string
     {
         return Mage::helper('catalog')->__('Duplicate website tier price customer group and quantity.');
     }

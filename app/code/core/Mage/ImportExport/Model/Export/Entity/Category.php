@@ -322,11 +322,9 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Entity attributes collection getter.
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Attribute_Collection
      */
     #[\Override]
-    public function getAttributeCollection()
+    public function getAttributeCollection(): Mage_Catalog_Model_Resource_Category_Attribute_Collection
     {
         return Mage::getResourceModel('catalog/category_attribute_collection');
     }

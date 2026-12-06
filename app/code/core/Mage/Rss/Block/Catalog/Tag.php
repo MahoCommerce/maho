@@ -27,11 +27,10 @@ class Mage_Rss_Block_Catalog_Tag extends Mage_Rss_Block_Catalog_Abstract
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         //store id is store view id
         $storeId = $this->_getStoreId();

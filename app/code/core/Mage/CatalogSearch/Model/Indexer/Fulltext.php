@@ -24,11 +24,9 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve resource instance
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Indexer_Fulltext
      */
     #[\Override]
-    protected function _getResource()
+    protected function _getResource(): Mage_CatalogSearch_Model_Resource_Indexer_Fulltext
     {
         return Mage::getResourceSingleton('catalogsearch/indexer_fulltext');
     }
@@ -78,32 +76,26 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve Fulltext Search instance
-     *
-     * @return Mage_CatalogSearch_Model_Fulltext
      */
-    protected function _getIndexer()
+    protected function _getIndexer(): Mage_CatalogSearch_Model_Fulltext
     {
         return Mage::getSingleton('catalogsearch/fulltext');
     }
 
     /**
      * Retrieve Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): string
     {
         return Mage::helper('catalogsearch')->__('Catalog Search Index');
     }
 
     /**
      * Retrieve Indexer description
-     *
-     * @return string
      */
     #[\Override]
-    public function getDescription()
+    public function getDescription(): string
     {
         return Mage::helper('catalogsearch')->__('Rebuild Catalog product fulltext search index');
     }

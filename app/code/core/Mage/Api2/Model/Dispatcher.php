@@ -62,10 +62,9 @@ class Mage_Api2_Model_Dispatcher
      * @param string $apiType API type
      * @param string $userType API User type (e.g. admin, customer, guest)
      * @param int $version Requested version
-     * @return Mage_Api2_Model_Resource
      * @throws Mage_Api2_Exception
      */
-    public static function loadResourceModel($model, $apiType, $userType, $version)
+    public static function loadResourceModel($model, $apiType, $userType, $version): Mage_Api2_Model_Resource
     {
         $class = strtr(
             self::RESOURCE_CLASS_TEMPLATE,
@@ -97,10 +96,8 @@ class Mage_Api2_Model_Dispatcher
 
     /**
      * Get API user object
-     *
-     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    public function getApiUser()
+    public function getApiUser(): Mage_Api2_Model_Auth_User_Abstract
     {
         if (!$this->_apiUser) {
             throw new Exception('API user is not set.');
@@ -129,10 +126,8 @@ class Mage_Api2_Model_Dispatcher
 
     /**
      * Get config
-     *
-     * @return Mage_Api2_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Api2_Model_Config
     {
         return Mage::getModel('api2/config');
     }

@@ -45,9 +45,8 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
 
     /**
      * @param int $id
-     * @return Mage_Eav_Model_Entity_Attribute
      */
-    protected function _loadAttribute($id)
+    protected function _loadAttribute($id): Mage_Eav_Model_Entity_Attribute
     {
         $this->_attributeCache[$id] ??= Mage::getModel('eav/entity_attribute')->load($id);
 

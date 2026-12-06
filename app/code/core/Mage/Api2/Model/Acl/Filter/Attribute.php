@@ -39,10 +39,8 @@ class Mage_Api2_Model_Acl_Filter_Attribute extends Mage_Core_Model_Abstract
 
     /**
      * Get pairs resources-permissions for current attribute
-     *
-     * @return Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission
      */
-    public function getPermissionModel()
+    public function getPermissionModel(): Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission
     {
         if ($this->_permissionModel == null) {
             $this->_permissionModel = Mage::getModel('api2/acl_filter_attribute_resourcePermission');

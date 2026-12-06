@@ -16,7 +16,7 @@ class Mage_Index_Block_Adminhtml_Process_Edit_Form extends Mage_Adminhtml_Block_
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form(['id' => 'edit_form', 'action' => $this->getActionUrl(), 'method' => 'post']);
         $form->setUseContainer(true);
@@ -24,10 +24,7 @@ class Mage_Index_Block_Adminhtml_Process_Edit_Form extends Mage_Adminhtml_Block_
         return parent::_prepareForm();
     }
 
-    /**
-     * @return string
-     */
-    public function getActionUrl()
+    public function getActionUrl(): string
     {
         return $this->getUrl('adminhtml/process/save');
     }

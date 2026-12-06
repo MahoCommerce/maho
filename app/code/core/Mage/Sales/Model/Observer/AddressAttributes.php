@@ -91,7 +91,7 @@ class Mage_Sales_Model_Observer_AddressAttributes
         $target = $observer->getEvent()->getTarget();
         $this->copy($source, $target);
         if ($source instanceof Mage_Sales_Model_Quote_Address && $target instanceof Mage_Sales_Model_Order_Address) {
-            $target->setCustomAttributeLabels($this->getOptionLabels($target, (int) $source->getQuote()?->getStoreId()));
+            $target->setCustomAttributeLabels($this->getOptionLabels($target, (int) $source->getQuote()->getStoreId()));
         }
     }
 

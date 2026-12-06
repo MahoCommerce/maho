@@ -46,10 +46,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer session
-     *
-     * @return Mage_Customer_Model_Session
      */
-    protected function _getCustomerSession()
+    protected function _getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
     }
@@ -149,10 +147,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve wishlist items collection
-     *
-     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    public function getWishlistItemCollection()
+    public function getWishlistItemCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         $this->_wishlistItemCollection ??= $this->_createWishlistItemCollection();
         return $this->_wishlistItemCollection;
@@ -380,20 +376,16 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve default empty comment message
-     *
-     * @return string
      */
-    public function defaultCommentString()
+    public function defaultCommentString(): string
     {
         return $this->__('Please, enter your comments...');
     }
 
     /**
      * Retrieve default empty comment message
-     *
-     * @return string
      */
-    public function getDefaultWishlistName()
+    public function getDefaultWishlistName(): string
     {
         return $this->__('Wishlist');
     }

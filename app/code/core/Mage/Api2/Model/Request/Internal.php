@@ -30,11 +30,9 @@ class Mage_Api2_Model_Request_Internal extends Mage_Api2_Model_Request
 
     /**
      * Fetch data from HTTP Request body
-     *
-     * @return array
      */
     #[\Override]
-    public function getBodyParams()
+    public function getBodyParams(): array
     {
         if ($this->_bodyParams === null) {
             $this->_bodyParams = $this->_getInterpreter()->interpret((string) $this->getRawBody());

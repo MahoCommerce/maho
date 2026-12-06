@@ -68,11 +68,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     /**
      * Retrieve default attribute backend model by attribute code
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getDefaultBackendModel()
+    protected function _getDefaultBackendModel(): string
     {
         return match ($this->getAttributeCode()) {
             'created_at' => 'eav/entity_attribute_backend_time_created',
@@ -85,11 +83,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     /**
      * Retrieve default attribute frontend model
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getDefaultFrontendModel()
+    protected function _getDefaultFrontendModel(): string
     {
         return parent::_getDefaultFrontendModel();
     }

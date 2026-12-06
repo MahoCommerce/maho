@@ -130,10 +130,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Returns code mass generator instance for auto generated specific coupons
-     *
-     * @return Mage_Core_Model_Abstract|Mage_SalesRule_Model_Coupon_Massgenerator
      */
-    public static function getCouponMassGenerator()
+    public static function getCouponMassGenerator(): Mage_Core_Model_Abstract|Mage_SalesRule_Model_Coupon_Massgenerator
     {
         return Mage::getSingleton('salesrule/coupon_massgenerator');
     }
@@ -260,32 +258,26 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Get rule condition combine model instance
-     *
-     * @return Mage_SalesRule_Model_Rule_Condition_Combine
      */
     #[\Override]
-    public function getConditionsInstance()
+    public function getConditionsInstance(): Mage_SalesRule_Model_Rule_Condition_Combine
     {
         return Mage::getModel('salesrule/rule_condition_combine');
     }
 
     /**
      * Get rule condition product combine model instance
-     *
-     * @return Mage_SalesRule_Model_Rule_Condition_Product_Combine
      */
     #[\Override]
-    public function getActionsInstance()
+    public function getActionsInstance(): Mage_SalesRule_Model_Rule_Condition_Product_Combine
     {
         return Mage::getModel('salesrule/rule_condition_product_combine');
     }
 
     /**
      * Returns code generator instance for auto generated coupons
-     *
-     * @return Mage_SalesRule_Model_Coupon_CodegeneratorInterface
      */
-    public static function getCouponCodeGenerator()
+    public static function getCouponCodeGenerator(): Mage_SalesRule_Model_Coupon_CodegeneratorInterface
     {
         if (!self::$_couponCodeGenerator) {
             return Mage::getSingleton('salesrule/coupon_codegenerator', ['length' => 16]);
@@ -303,10 +295,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Retrieve rule's primary coupon
-     *
-     * @return Mage_SalesRule_Model_Coupon
      */
-    public function getPrimaryCoupon()
+    public function getPrimaryCoupon(): Mage_SalesRule_Model_Coupon
     {
         if ($this->_primaryCoupon === null) {
             $this->_primaryCoupon = Mage::getModel('salesrule/coupon');
@@ -406,10 +396,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      *
      * @param bool $saveNewlyCreated Whether or not to save newly created coupon
      * @param int $saveAttemptCount Number of attempts to save newly created coupon
-     *
-     * @return Mage_SalesRule_Model_Coupon|null
      */
-    public function acquireCoupon($saveNewlyCreated = true, $saveAttemptCount = 10)
+    public function acquireCoupon($saveNewlyCreated = true, $saveAttemptCount = 10): ?Mage_SalesRule_Model_Coupon
     {
         if ($this->getCouponType() == self::COUPON_TYPE_NO_COUPON) {
             return null;
@@ -490,9 +478,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Get cached validation result for specific address
      *
      * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  bool
      */
-    public function getIsValidForAddress($address)
+    public function getIsValidForAddress($address): bool
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {

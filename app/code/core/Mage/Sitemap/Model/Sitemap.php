@@ -87,11 +87,9 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
 
     /**
      * Return real file path
-     *
-     * @return string
      */
     #[\Deprecated(message: 'the file is on the sitemaps mount, use getStoragePath()', since: '26.11')]
-    protected function getPath()
+    protected function getPath(): string
     {
         $this->_filePath ??= str_replace('//', '/', Mage::getBaseDir('public') . '/'
             . $this->getSitemapPath());

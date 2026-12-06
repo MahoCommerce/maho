@@ -33,21 +33,17 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
 
     /**
      * Get rule
-     *
-     * @return Mage_Payment_Model_Restriction_Rule|null
      */
-    public function getRule()
+    public function getRule(): ?Mage_Payment_Model_Restriction_Rule
     {
         return $this->_rule;
     }
 
     /**
      * Validate Product Rule Condition
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         if ($object->getProduct() instanceof Mage_Catalog_Model_Product) {
             $product = $object->getProduct();

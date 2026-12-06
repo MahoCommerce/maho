@@ -136,10 +136,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
 
     /**
      * Retrieve list of possible attribute types
-     *
-     * @return array
      */
-    public function types()
+    public function types(): array
     {
         return Mage::getModel('catalog/product_attribute_source_inputtype')->toOptionArray();
     }
@@ -148,9 +146,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * Create new product attribute
      *
      * @param array $data input data
-     * @return int
      */
-    public function create($data)
+    public function create($data): int
     {
         if (!is_array($data) || empty($data['attribute_code']) || (isset($data['frontend_label']) && !is_array($data['frontend_label']))) {
             $this->_fault('invalid_parameters');
@@ -182,9 +179,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      *
      * @param string|int $attribute attribute code or ID
      * @param array $data
-     * @return bool
      */
-    public function update($attribute, $data)
+    public function update($attribute, $data): bool
     {
         $model = $this->_getAttribute($attribute);
 
@@ -224,9 +220,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * Get full information about attribute with list of options
      *
      * @param int|string $attribute attribute ID or code
-     * @return array
      */
-    public function info($attribute)
+    public function info($attribute): array
     {
         $model = $this->_getAttribute($attribute);
 
@@ -319,9 +314,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      *
      * @param  int|string $attribute attribute ID or code
      * @param  array $data
-     * @return bool
      */
-    public function addOption($attribute, $data)
+    public function addOption($attribute, $data): bool
     {
         $model = $this->_getAttribute($attribute);
 
@@ -478,9 +472,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * Load a product attribute by ID or code. The attribute of another entity type does not exist for this API.
      *
      * @param int|string $attribute
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    protected function _getAttribute($attribute)
+    protected function _getAttribute($attribute): Mage_Catalog_Model_Resource_Eav_Attribute
     {
         $model = Mage::getResourceModel('catalog/eav_attribute');
 

@@ -47,10 +47,8 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
 
     /**
      * Retrieve Compare Items Collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
     {
         return Mage::getResourceModel('catalog/product_compare_item_collection');
     }

@@ -10,10 +10,7 @@
 
 class Mage_Checkout_Block_Onepage_Link extends Mage_Core_Block_Template
 {
-    /**
-     * @return string
-     */
-    public function getCheckoutUrl()
+    public function getCheckoutUrl(): string
     {
         return $this->getUrl('checkout/onepage', ['_secure' => true]);
     }

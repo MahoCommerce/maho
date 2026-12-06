@@ -258,10 +258,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_getStoreModel()->getStoreCollection();
     }
 
-    /**
-     * @return string
-     */
-    public function getShortDateFormat()
+    public function getShortDateFormat(): string
     {
         if (!$this->_shortDateFormat) {
             $this->_shortDateFormat = Mage::app()->getLocale()->getDateFormat(

@@ -500,7 +500,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * @param   string $columnId
      * @return  Mage_Adminhtml_Block_Widget_Grid_Column|false
      */
-    public function getColumn($columnId)
+    public function getColumn($columnId): Mage_Adminhtml_Block_Widget_Grid_Column|false
     {
         if (!empty($this->_columns[$columnId])) {
             return $this->_columns[$columnId];
@@ -862,10 +862,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of column headers
-     *
-     * @return bool
      */
-    public function getHeadersVisibility()
+    public function getHeadersVisibility(): bool
     {
         return $this->_headersVisibility;
     }
@@ -882,10 +880,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of pager
-     *
-     * @return bool
      */
-    public function getPagerVisibility()
+    public function getPagerVisibility(): bool
     {
         return $this->_pagerVisibility;
     }
@@ -902,10 +898,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of filter
-     *
-     * @return bool
      */
-    public function getFilterVisibility()
+    public function getFilterVisibility(): bool
     {
         return $this->_filterVisibility;
     }
@@ -922,10 +916,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return visibility of filter
-     *
-     * @return bool
      */
-    public function getMessageBlockVisibility()
+    public function getMessageBlockVisibility(): bool
     {
         return $this->_messageBlockVisibility;
     }
@@ -1022,10 +1014,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Can be overloaded in descendant classes to perform custom changes to url passed to addRssList()
      *
      * @param string $url
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getRssUrl($url)
+    protected function _getRssUrl($url): string
     {
         $urlModel = Mage::getModel('core/url');
         if (Mage::app()->getStore()->getStoreInUrl()) {
@@ -1585,10 +1576,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve massaction block name
-     *
-     * @return string
      */
-    public function getMassactionBlockName()
+    public function getMassactionBlockName(): string
     {
         return $this->_massactionBlockName;
     }
@@ -1719,10 +1708,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return count subtotals
-     *
-     * @return bool
      */
-    public function getCountSubTotals()
+    public function getCountSubTotals(): bool
     {
         return $this->_countSubTotals;
     }
@@ -1742,9 +1729,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
      * Retrieve subtotal item
      *
      * @param \Maho\DataObject $item
-     * @return \Maho\DataObject|string
      */
-    public function getSubTotalItem($item)
+    public function getSubTotalItem($item): \Maho\DataObject|string
     {
         foreach ($this->_subtotals as $subtotalItem) {
             foreach ($this->_groupedColumn as $groupedColumn) {
@@ -1882,10 +1868,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve label for empty cell
-     *
-     * @return string
      */
-    public function getEmptyCellLabel()
+    public function getEmptyCellLabel(): string
     {
         return $this->_emptyCellLabel;
     }

@@ -157,10 +157,9 @@ class Mage_Core_Model_Resource
      * transaction and no session state with the rest of the request. The caller
      * must close it.
      *
-     * @return Maho\Db\Adapter\AdapterInterface
      * @throws Mage_Core_Exception
      */
-    public function createUnsharedConnection(string $name = self::DEFAULT_WRITE_RESOURCE)
+    public function createUnsharedConnection(string $name = self::DEFAULT_WRITE_RESOURCE): Maho\Db\Adapter\AdapterInterface
     {
         $connConfig = Mage::getConfig()->getResourceConnectionConfig($name);
         if (!$connConfig) {
@@ -410,9 +409,8 @@ class Mage_Core_Model_Resource
      * Get mapped table name
      *
      * @param string $tableName
-     * @return bool|string
      */
-    public function getMappedTableName($tableName)
+    public function getMappedTableName($tableName): bool|string
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }

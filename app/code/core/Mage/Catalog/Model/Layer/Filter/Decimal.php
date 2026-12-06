@@ -38,10 +38,8 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
 
     /**
      * Retrieve resource instance
-     *
-     * @return Mage_Catalog_Model_Resource_Layer_Filter_Decimal
      */
-    protected function _getResource()
+    protected function _getResource(): Mage_Catalog_Model_Resource_Layer_Filter_Decimal
     {
         $this->_resource ??= Mage::getResourceModel('catalog/layer_filter_decimal');
         return $this->_resource;

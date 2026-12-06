@@ -354,11 +354,9 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Do remote request for and handle errors
-     *
-     * @return Mage_Shipping_Model_Rate_Result
      */
     #[\Override]
-    protected function _getQuotes()
+    protected function _getQuotes(): Mage_Shipping_Model_Rate_Result
     {
         $this->_result = Mage::getModel('shipping/rate_result');
         $allowedMethods = explode(',', $this->getConfigData('allowed_methods'));
@@ -678,7 +676,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
      *
      *  @return string 3-digit currency code
      */
-    public function getCurrencyCode()
+    public function getCurrencyCode(): string
     {
         $codes = [
             'DOP' => 'RDD', // Dominican Peso
@@ -879,10 +877,8 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Get tracking response
-     *
-     * @return string
      */
-    public function getResponse()
+    public function getResponse(): string
     {
         $statuses = '';
         if ($this->_result instanceof Mage_Shipping_Model_Tracking_Result) {

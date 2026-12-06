@@ -42,10 +42,8 @@ class Mage_Core_Model_Variable_Config
 
     /**
      * Return url of action to get variables
-     *
-     * @return string
      */
-    public function getVariablesWysiwygActionUrl()
+    public function getVariablesWysiwygActionUrl(): string
     {
         return Mage::getSingleton('adminhtml/url')->getUrl('*/system_variable/wysiwygPlugin');
     }

@@ -139,80 +139,64 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check order availability
-     *
-     * @return bool
      */
-    public function canOrder()
+    public function canOrder(): bool
     {
         return $this->_canOrder;
     }
 
     /**
      * Check authorise availability
-     *
-     * @return bool
      */
-    public function canAuthorize()
+    public function canAuthorize(): bool
     {
         return $this->_canAuthorize;
     }
 
     /**
      * Check capture availability
-     *
-     * @return bool
      */
-    public function canCapture()
+    public function canCapture(): bool
     {
         return $this->_canCapture;
     }
 
     /**
      * Check partial capture availability
-     *
-     * @return bool
      */
-    public function canCapturePartial()
+    public function canCapturePartial(): bool
     {
         return $this->_canCapturePartial;
     }
 
     /**
      * Check whether capture can be performed once and no further capture possible
-     *
-     * @return bool
      */
-    public function canCaptureOnce()
+    public function canCaptureOnce(): bool
     {
         return $this->_canCaptureOnce;
     }
 
     /**
      * Check refund availability
-     *
-     * @return bool
      */
-    public function canRefund()
+    public function canRefund(): bool
     {
         return $this->_canRefund;
     }
 
     /**
      * Check partial refund availability for invoice
-     *
-     * @return bool
      */
-    public function canRefundPartialPerInvoice()
+    public function canRefundPartialPerInvoice(): bool
     {
         return $this->_canRefundInvoicePartial;
     }
 
     /**
      * Check void availability
-     *
-     * @return  bool
      */
-    public function canVoid(\Maho\DataObject $payment)
+    public function canVoid(\Maho\DataObject $payment): bool
     {
         return $this->_canVoid;
     }
@@ -220,50 +204,40 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Using internal pages for input payment data
      * Can be used in admin
-     *
-     * @return bool
      */
-    public function canUseInternal()
+    public function canUseInternal(): bool
     {
         return $this->_canUseInternal;
     }
 
     /**
      * Can be used in regular checkout
-     *
-     * @return bool
      */
-    public function canUseCheckout()
+    public function canUseCheckout(): bool
     {
         return $this->_canUseCheckout;
     }
 
     /**
      * Can be edit order (renew order)
-     *
-     * @return bool
      */
-    public function canEdit()
+    public function canEdit(): bool
     {
         return true;
     }
 
     /**
      * Check fetch transaction info availability
-     *
-     * @return bool
      */
-    public function canFetchTransactionInfo()
+    public function canFetchTransactionInfo(): bool
     {
         return $this->_canFetchTransactionInfo;
     }
 
     /**
      * Check whether payment method instance can create billing agreements
-     *
-     * @return bool
      */
-    public function canCreateBillingAgreement()
+    public function canCreateBillingAgreement(): bool
     {
         return $this->_canCreateBillingAgreement;
     }
@@ -280,20 +254,16 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve payment system relation flag
-     *
-     * @return bool
      */
-    public function isGateway()
+    public function isGateway(): bool
     {
         return $this->_isGateway;
     }
 
     /**
      * flag if we need to run payment initialize while order place
-     *
-     * @return bool
      */
-    public function isInitializeNeeded()
+    public function isInitializeNeeded(): bool
     {
         return $this->_isInitializeNeeded;
     }
@@ -302,9 +272,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * To check billing country is allowed for the payment method
      *
      * @param string $country
-     * @return bool
      */
-    public function canUseForCountry($country)
+    public function canUseForCountry($country): bool
     {
         /*
         for specific country, the flag will set up as 1
@@ -322,29 +291,24 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Check method for processing with base currency
      *
      * @param string $currencyCode
-     * @return bool
      */
-    public function canUseForCurrency($currencyCode)
+    public function canUseForCurrency($currencyCode): bool
     {
         return true;
     }
 
     /**
      * Check manage billing agreements availability
-     *
-     * @return bool
      */
-    public function canManageBillingAgreements()
+    public function canManageBillingAgreements(): bool
     {
         return ($this instanceof Mage_Payment_Model_Billing_Agreement_MethodInterface);
     }
 
     /**
      * Retrieve model helper
-     *
-     * @return Mage_Payment_Helper_Data
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Payment_Helper_Data
     {
         return Mage::helper('payment');
     }
@@ -364,30 +328,24 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve block type for method form generation
-     *
-     * @return string
      */
-    public function getFormBlockType()
+    public function getFormBlockType(): string
     {
         return $this->_formBlockType;
     }
 
     /**
      * Retrieve block type for display method information
-     *
-     * @return string
      */
-    public function getInfoBlockType()
+    public function getInfoBlockType(): string
     {
         return $this->_infoBlockType;
     }
 
     /**
      * Retrieve payment information model object
-     *
-     * @return Mage_Sales_Model_Order_Payment|Mage_Sales_Model_Quote_Payment
      */
-    public function getInfoInstance()
+    public function getInfoInstance(): Mage_Sales_Model_Order_Payment|Mage_Sales_Model_Quote_Payment
     {
         /** @var Mage_Sales_Model_Order_Payment|Mage_Sales_Model_Quote_Payment $instance */
         $instance = $this->getData('info_instance');
@@ -423,7 +381,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * @param float $amount
      * @return $this
      */
-    public function order(\Maho\DataObject $payment, $amount)
+    public function order(\Maho\DataObject $payment, $amount): static
     {
         if (!$this->canOrder()) {
             Mage::throwException(Mage::helper('payment')->__('Order action is not available.'));
@@ -466,9 +424,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Set capture transaction ID to invoice for informational purposes
      * @param Mage_Sales_Model_Order_Invoice $invoice
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @return Mage_Payment_Model_Method_Abstract
      */
-    public function processInvoice($invoice, $payment)
+    public function processInvoice($invoice, $payment): Mage_Payment_Model_Method_Abstract
     {
         $invoice->setTransactionId($payment->getLastTransId());
         return $this;
@@ -481,9 +438,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      *
      * @param Mage_Sales_Model_Order_Invoice $invoice
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @return Mage_Payment_Model_Method_Abstract
      */
-    public function processBeforeRefund($invoice, $payment)
+    public function processBeforeRefund($invoice, $payment): Mage_Payment_Model_Method_Abstract
     {
         $payment->setRefundTransactionId($invoice->getTransactionId());
         return $this;
@@ -509,9 +465,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Set transaction ID into creditmemo for informational purposes
      * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @return Mage_Payment_Model_Method_Abstract
      */
-    public function processCreditmemo($creditmemo, $payment)
+    public function processCreditmemo($creditmemo, $payment): Mage_Payment_Model_Method_Abstract
     {
         $creditmemo->setTransactionId($payment->getLastTransId());
         return $this;
@@ -544,10 +499,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Whether this method can accept or deny payment
-     *
-     * @return bool
      */
-    public function canReviewPayment(Mage_Payment_Model_Info $payment)
+    public function canReviewPayment(Mage_Payment_Model_Info $payment): bool
     {
         return $this->_canReviewPayment;
     }
@@ -555,10 +508,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Attempt to accept a payment that us under review
      *
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function acceptPayment(Mage_Payment_Model_Info $payment)
+    public function acceptPayment(Mage_Payment_Model_Info $payment): bool
     {
         if (!$this->canReviewPayment($payment)) {
             Mage::throwException(Mage::helper('payment')->__('The payment review action is unavailable.'));
@@ -569,10 +521,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Attempt to deny a payment that us under review
      *
-     * @return bool
      * @throws Mage_Core_Exception
      */
-    public function denyPayment(Mage_Payment_Model_Info $payment)
+    public function denyPayment(Mage_Payment_Model_Info $payment): bool
     {
         if (!$this->canReviewPayment($payment)) {
             Mage::throwException(Mage::helper('payment')->__('The payment review action is unavailable.'));
@@ -626,7 +577,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    public function prepareSave()
+    public function prepareSave(): static
     {
         return $this;
     }
@@ -635,10 +586,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Check whether payment method can be used
      *
      * @param Mage_Sales_Model_Quote|null $quote
-     *
-     * @return bool
      */
-    public function isAvailable($quote = null)
+    public function isAvailable($quote = null): bool
     {
         $checkResult = new stdClass();
         $isActive = (bool) (int) $this->getConfigData('active', $quote ? $quote->getStoreId() : null);

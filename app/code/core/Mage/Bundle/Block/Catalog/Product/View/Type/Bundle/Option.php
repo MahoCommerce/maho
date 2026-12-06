@@ -26,10 +26,8 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
 
     /**
      * Check if option has a single selection
-     *
-     * @return bool
      */
-    protected function _showSingle()
+    protected function _showSingle(): bool
     {
         if (is_null($this->_showSingle)) {
             $option     = $this->getOption();

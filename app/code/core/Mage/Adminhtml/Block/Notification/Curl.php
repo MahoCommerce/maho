@@ -30,10 +30,8 @@ class Mage_Adminhtml_Block_Notification_Curl extends Mage_Adminhtml_Block_Templa
 
     /**
      * Check cURL version and return true if system must show notification message.
-     *
-     * @return bool
      */
-    protected function _canShow()
+    protected function _canShow(): bool
     {
         $result = false;
         if ($this->getRequest()->getParam('section') == 'payment'
@@ -47,10 +45,8 @@ class Mage_Adminhtml_Block_Notification_Curl extends Mage_Adminhtml_Block_Templa
 
     /**
      * Returns a message that should be displayed.
-     *
-     * @return string
      */
-    public function getMessage()
+    public function getMessage(): string
     {
         return $this->helper('adminhtml')->__(
             'Your current version of cURL php5 module is %s, which can prevent services that require TLS v1.2 from working correctly. It is recommended to update your cURL php5 module to version %s or higher.',

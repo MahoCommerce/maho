@@ -32,10 +32,7 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
         return nl2br(Mage::helper('core/string')->truncate($this->escapeHtml($origDetail), 50));
     }
 
-    /**
-     * @return bool
-     */
-    public function getIsGuestAllowToWrite()
+    public function getIsGuestAllowToWrite(): bool
     {
         return Mage::getService('review/review')->isGuestAllowed((int) Mage::app()->getStore()->getId());
     }

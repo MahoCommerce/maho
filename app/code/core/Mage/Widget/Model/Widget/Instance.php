@@ -180,10 +180,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Validate widget instance data
-     *
-     * @return string|bool
      */
-    public function validate()
+    public function validate(): string|bool
     {
         if ($this->isCompleteToCreate()) {
             if (!$this->isTypeDeclared()) {

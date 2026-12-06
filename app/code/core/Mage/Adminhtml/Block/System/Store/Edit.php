@@ -43,11 +43,9 @@ class Mage_Adminhtml_Block_System_Store_Edit extends Mage_Adminhtml_Block_Widget
 
     /**
      * Get Header text
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         $addLabel = $editLabel = '';
         switch (Mage::registry('store_type')) {

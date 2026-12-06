@@ -219,9 +219,8 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Return new link position in list
      *
      * @param int $position
-     * @return int
      */
-    protected function _getNewPosition($position = 0)
+    protected function _getNewPosition($position = 0): int
     {
         if ((int) $position > 0) {
             while (isset($this->_links[$position])) {

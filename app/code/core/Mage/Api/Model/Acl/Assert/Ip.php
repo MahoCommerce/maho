@@ -17,7 +17,6 @@ class Mage_Api_Model_Acl_Assert_Ip implements Mage_Api_Model_Acl_Assert_Interfac
      * Check whether ip is allowed
      *
      * @param string|null $privilege
-     * @return bool|null
      */
     #[\Override]
     public function assert(
@@ -25,7 +24,7 @@ class Mage_Api_Model_Acl_Assert_Ip implements Mage_Api_Model_Acl_Assert_Interfac
         ?Mage_Api_Model_Acl_Role $role = null,
         ?Mage_Api_Model_Acl_Resource $resource = null,
         $privilege = null,
-    ) {
+    ): ?bool {
         return $this->_isCleanIP(Mage::helper('core/http')->getRemoteAddr());
     }
 

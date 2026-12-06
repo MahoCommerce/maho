@@ -66,10 +66,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
             : null;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getStoreCreateDate()
+    public function getStoreCreateDate(): ?string
     {
         if ($date = $this->getCustomer()->getCreatedAtTimestamp()) {
             $date = Mage::app()->getLocale()->utcToStore(
@@ -89,20 +86,15 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
 
     /**
      * Get customer last login date
-     *
-     * @return string
      */
-    public function getLastLoginDate()
+    public function getLastLoginDate(): string
     {
         return ($date = $this->getCustomerLog()->getLoginAtTimestamp())
             ? $this->formatTimezoneDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM, true)
             : Mage::helper('customer')->__('Never');
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreLastLoginDate()
+    public function getStoreLastLoginDate(): string
     {
         if ($date = $this->getCustomerLog()->getLoginAtTimestamp()) {
             $date = Mage::app()->getLocale()->utcToStore(
@@ -120,10 +112,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
             ->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE);
     }
 
-    /**
-     * @return string
-     */
-    public function getCurrentStatus()
+    public function getCurrentStatus(): string
     {
         $log = $this->getCustomerLog();
         if ($log->getLogoutAt()
@@ -135,10 +124,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return Mage::helper('customer')->__('Online');
     }
 
-    /**
-     * @return string
-     */
-    public function getIsConfirmedStatus()
+    public function getIsConfirmedStatus(): string
     {
         $this->getCustomer();
         if (!$this->_customer->getConfirmation()) {
@@ -189,20 +175,14 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('sales');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('customer')->__('Customer View');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('customer')->__('Customer View');
     }

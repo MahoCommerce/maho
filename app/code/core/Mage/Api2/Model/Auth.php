@@ -22,9 +22,8 @@ class Mage_Api2_Model_Auth
      * Figure out API user type and create user model instance
      *
      * @throws Exception
-     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    public function authenticate(Mage_Api2_Model_Request $request)
+    public function authenticate(Mage_Api2_Model_Request $request): Mage_Api2_Model_Auth_User_Abstract
     {
         /** @var Mage_Api2_Helper_Data $helper */
         $helper    = Mage::helper('api2/data');

@@ -43,10 +43,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Retrieve customer sharing configuration model
-     *
-     * @return Mage_Customer_Model_Config_Share
      */
-    public function getCustomerConfigShare()
+    public function getCustomerConfigShare(): Mage_Customer_Model_Config_Share
     {
         return Mage::getSingleton('customer/config_share');
     }
@@ -177,9 +175,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * Check exists customer (light check)
      *
      * @param int $customerId
-     * @return bool
      */
-    public function checkCustomerId($customerId)
+    public function checkCustomerId($customerId): bool
     {
         // Keyed by id: the session can point at another customer later in the request
         if ($this->_isCustomerIdChecked === null || $this->_checkedCustomerId !== (int) $customerId) {
@@ -362,7 +359,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param string $url
      * @return $this
      */
-    protected function _setAuthUrl($key, $url)
+    protected function _setAuthUrl($key, $url): static
     {
         return $this->setData($key, Mage::getModel('core/url')->getRebuiltUrl($url));
     }
@@ -388,7 +385,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param string $url
      * @return $this
      */
-    public function setBeforeAuthUrl($url)
+    public function setBeforeAuthUrl($url): static
     {
         return $this->_setAuthUrl('before_auth_url', $url);
     }
@@ -410,7 +407,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param string $url
      * @return $this
      */
-    public function setAfterAuthUrl($url)
+    public function setAfterAuthUrl($url): static
     {
         return $this->_setAuthUrl('after_auth_url', $url);
     }

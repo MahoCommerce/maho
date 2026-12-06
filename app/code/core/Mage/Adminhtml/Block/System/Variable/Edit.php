@@ -59,11 +59,9 @@ class Mage_Adminhtml_Block_System_Variable_Edit extends Mage_Adminhtml_Block_Wid
 
     /**
      * Return translated header text depending on creating/editing action
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($this->getVariable()->getId()) {
             return Mage::helper('adminhtml')->__('Custom Variable "%s"', $this->escapeHtml($this->getVariable()->getName()));
@@ -73,31 +71,25 @@ class Mage_Adminhtml_Block_System_Variable_Edit extends Mage_Adminhtml_Block_Wid
 
     /**
      * Return validation url for edit form
-     *
-     * @return string
      */
-    public function getValidationUrl()
+    public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }
 
     /**
      * Return form action url for edit form
-     *
-     * @return string
      */
     #[\Override]
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('*/*/save', ['_current' => true, 'back' => null]);
     }
 
     /**
      * Return save and continue url for edit form
-     *
-     * @return string
      */
-    public function getSaveAndContinueUrl()
+    public function getSaveAndContinueUrl(): string
     {
         return $this->getUrl('*/*/save', ['_current' => true, 'back' => 'edit']);
     }

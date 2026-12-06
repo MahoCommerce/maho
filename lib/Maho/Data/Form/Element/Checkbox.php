@@ -38,11 +38,8 @@ class Checkbox extends AbstractElement
         return ['type', 'title', 'class', 'style', 'checked', 'onclick', 'onchange', 'disabled', 'tabindex'];
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         if ($this->getChecked()) {
             $this->setData('checked', true);

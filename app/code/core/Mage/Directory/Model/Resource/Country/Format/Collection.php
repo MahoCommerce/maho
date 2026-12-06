@@ -25,7 +25,7 @@ class Mage_Directory_Model_Resource_Country_Format_Collection extends Mage_Core_
      * @param string|Mage_Directory_Model_Country $country
      * @return $this
      */
-    public function setCountryFilter($country)
+    public function setCountryFilter($country): static
     {
         if ($country instanceof Mage_Directory_Model_Country) {
             $countryId = $country->getId();

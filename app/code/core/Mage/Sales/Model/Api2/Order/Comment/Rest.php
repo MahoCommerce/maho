@@ -21,10 +21,8 @@ abstract class Mage_Sales_Model_Api2_Order_Comment_Rest extends Mage_Sales_Model
 
     /**
      * Get sales order comments
-     *
-     * @return array
      */
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $collection = $this->_getCollectionForRetrieve();
         $collection->addFieldToSelect($this->getForcedAttributes());
@@ -37,10 +35,8 @@ abstract class Mage_Sales_Model_Api2_Order_Comment_Rest extends Mage_Sales_Model
 
     /**
      * Retrieve collection instances
-     *
-     * @return Mage_Sales_Model_Resource_Order_Status_History_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Sales_Model_Resource_Order_Status_History_Collection
     {
         /** @var Mage_Sales_Model_Resource_Order_Status_History_Collection $collection */
         $collection = Mage::getResourceModel('sales/order_status_history_collection');
@@ -54,9 +50,8 @@ abstract class Mage_Sales_Model_Api2_Order_Comment_Rest extends Mage_Sales_Model
      *
      * @param int $id
      * @throws Mage_Api2_Exception
-     * @return Mage_Sales_Model_Order
      */
-    protected function _loadOrderById($id)
+    protected function _loadOrderById($id): Mage_Sales_Model_Order
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = Mage::getModel('sales/order')->load($id);

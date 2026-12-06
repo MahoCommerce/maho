@@ -259,10 +259,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is current authorize page is simple
-     *
-     * @return bool
      */
-    protected function _getIsSimple()
+    protected function _getIsSimple(): bool
     {
         $simple = false;
         if (stristr($this->_getRequest()->getActionName(), 'simple')
@@ -287,10 +285,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve oauth_token param from request
-     *
-     * @return string|null
      */
-    public function getOauthToken()
+    public function getOauthToken(): ?string
     {
         return $this->_getRequest()->getParam('oauth_token');
     }

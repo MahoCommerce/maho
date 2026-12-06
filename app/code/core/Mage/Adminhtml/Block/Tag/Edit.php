@@ -46,11 +46,9 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Retrieve Header text
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('current_tag')->getId()) {
             return Mage::helper('tag')->__(
@@ -73,11 +71,9 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Retrieve Tag Delete URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getUrl(
             '*/*/delete',
@@ -123,21 +119,17 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Retrieve Tag form action URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getFormActionUrl()
+    public function getFormActionUrl(): string
     {
         return $this->getUrl('*/*/save', ['_current' => true]);
     }
 
     /**
      * Retrieve Tag SaveAndContinue URL
-     *
-     * @return string
      */
-    public function getSaveAndContinueUrl()
+    public function getSaveAndContinueUrl(): string
     {
         return $this->getUrl(
             '*/*/save',
@@ -152,11 +144,9 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Get URL for back (reset) button
-     *
-     * @return string
      */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/*/' . $this->getRequest()->getParam('ret', 'index'));
     }

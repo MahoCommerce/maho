@@ -116,30 +116,24 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 
     /**
      * Get last product ID that was added to cart and remove this information from session
-     *
-     * @return int|string|null
      */
-    protected function _getLastAddedProductId()
+    protected function _getLastAddedProductId(): int|string|null
     {
         return Mage::getSingleton('checkout/session')->getLastAddedProductId(true);
     }
 
     /**
      * Get quote instance
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }
 
     /**
      * Get crosssell products collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    protected function _getCollection()
+    protected function _getCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = Mage::getModel('catalog/product_link')->useCrossSellLinks()
             ->getProductCollection()

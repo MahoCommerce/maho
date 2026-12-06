@@ -235,10 +235,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get config resource model
-     *
-     * @return Mage_Core_Model_Resource_Config
      */
-    public function getResourceModel()
+    public function getResourceModel(): Mage_Core_Model_Resource_Config
     {
         $this->_resourceModel ??= Mage::getResourceModel('core/config');
         return $this->_resourceModel;
@@ -432,10 +430,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Check if local configuration (DB connection, etc) is loaded
-     *
-     * @return bool
      */
-    public function isLocalConfigLoaded()
+    public function isLocalConfigLoaded(): bool
     {
         return $this->_isLocalConfigLoaded;
     }
@@ -990,9 +986,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @param string $name
      * @param bool $asFullModuleName
-     * @return string
      */
-    public function determineOmittedNamespace($name, $asFullModuleName = false)
+    public function determineOmittedNamespace($name, $asFullModuleName = false): string
     {
         if ($this->_moduleNamespaces === null) {
             $this->_moduleNamespaces = [];
@@ -1188,9 +1183,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @param   string $type
      * @param   string $moduleName
-     * @return  string
      */
-    public function getModuleDir($type, $moduleName)
+    public function getModuleDir($type, $moduleName): string
     {
         $codePool = (string) $this->getModuleConfig($moduleName)->codePool;
         $dir = $this->getOptions()->getCodeDir() . DS . $codePool . DS . uc_words($moduleName, DS);
@@ -1281,9 +1275,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $groupType currently supported model, block, helper
      * @param   string $classAlias slash separated class identifier, ex. group/class
      * @param   string $groupRootNode optional config path for group config
-     * @return  string
      */
-    public function getGroupedClassName($groupType, $classAlias, $groupRootNode = null)
+    public function getGroupedClassName($groupType, $classAlias, $groupRootNode = null): string
     {
         if (empty($groupRootNode)) {
             $groupRootNode = 'global/' . $groupType . 's';
@@ -1329,9 +1322,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Retrieve block class name
      *
      * @param string $blockType
-     * @return string
      */
-    public function getBlockClassName($blockType)
+    public function getBlockClassName($blockType): string
     {
         if (!str_contains($blockType, '/')) {
             return $blockType;
@@ -1343,9 +1335,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Retrieve helper class name
      *
      * @param string $helperAlias
-     * @return string
      */
-    public function getHelperClassName($helperAlias)
+    public function getHelperClassName($helperAlias): string
     {
         if (!str_contains($helperAlias, '/')) {
             $helperAlias .= '/data';
@@ -1421,9 +1412,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Retrieve model class name
      *
      * @param string $modelAlias
-     * @return string
      */
-    public function getModelClassName($modelAlias)
+    public function getModelClassName($modelAlias): string
     {
         $modelAlias = trim($modelAlias);
         if (!str_contains($modelAlias, '/')) {
@@ -1505,7 +1495,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param string $name
      * @return false|Mage_Core_Model_Config_Element
      */
-    public function getResourceConnectionConfig($name)
+    public function getResourceConnectionConfig($name): false|Mage_Core_Model_Config_Element
     {
         $config = $this->getResourceConfig($name);
         if ($config) {
@@ -1585,9 +1575,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * "Secure" should not be confused with https protocol, it is about web/secure/*_url settings usage only
      *
      * @param string $url
-     * @return bool
      */
-    public function shouldUrlBeSecure($url)
+    public function shouldUrlBeSecure($url): bool
     {
         if (!Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_SECURE_IN_FRONTEND)) {
             return false;
@@ -1614,10 +1603,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get DB table names prefix
-     *
-     * @return Mage_Core_Model_Config_Element|null
      */
-    public function getTablePrefix()
+    public function getTablePrefix(): ?Mage_Core_Model_Config_Element
     {
         /** @var Mage_Core_Model_Config_Element|null */
         return $this->_xml->global->resources->db->table_prefix;
@@ -1765,7 +1752,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param string $modelAlias
      * @return string|false
      */
-    public function getResourceModelClassName($modelAlias)
+    public function getResourceModelClassName($modelAlias): string|false
     {
         $factoryName = $this->_getResourceModelFactoryClassName($modelAlias);
         if ($factoryName) {

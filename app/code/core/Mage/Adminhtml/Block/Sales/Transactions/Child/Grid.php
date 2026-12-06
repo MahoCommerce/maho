@@ -35,7 +35,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Child_Grid extends Mage_Adminhtml_
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('sales/order_payment_transaction_collection');
         $collection->addParentIdFilter(Mage::registry('current_transaction')->getId());

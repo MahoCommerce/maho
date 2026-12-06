@@ -22,10 +22,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
     /**
      * Retrieve flag object
-     *
-     * @return Mage_Reports_Model_Flag
      */
-    protected function _getFlag()
+    protected function _getFlag(): Mage_Reports_Model_Flag
     {
         if ($this->_flag === null) {
             $this->_flag = Mage::getModel('reports/flag');
@@ -38,9 +36,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      *
      * @param string $code
      * @param mixed $value
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _setFlagData($code, $value = null)
+    protected function _setFlagData($code, $value = null): Mage_Reports_Model_Resource_Report_Abstract
     {
         $this->_getFlag()
             ->setReportFlagCode($code)
@@ -80,9 +77,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Truncate table
      *
      * @param string $table
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _truncateTable($table)
+    protected function _truncateTable($table): Mage_Reports_Model_Resource_Report_Abstract
     {
         if ($this->_getWriteAdapter()->getTransactionLevel() > 0) {
             $this->_getWriteAdapter()->delete($table);
@@ -102,7 +98,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * @param string|null $to
      * @param Maho\Db\Select|string|null $subSelect
      * @param bool $doNotUseTruncate
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
     protected function _clearTableByDateRange(
         $table,
@@ -110,7 +105,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         $to = null,
         $subSelect = null,
         $doNotUseTruncate = false,
-    ) {
+    ): Mage_Reports_Model_Resource_Report_Abstract {
         if ($from === null && $to === null && !$doNotUseTruncate) {
             $this->_truncateTable($table);
             return $this;
@@ -300,9 +295,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      *
      * @param mixed $from
      * @param mixed $to
-     * @return Mage_Reports_Model_Resource_Report_Abstract
      */
-    protected function _checkDates(&$from, &$to)
+    protected function _checkDates(&$from, &$to): Mage_Reports_Model_Resource_Report_Abstract
     {
         if ($from !== null) {
             $from = Mage::app()->getLocale()->formatDateForDb($from);
@@ -469,9 +463,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Retrieve store timezone offset from UTC in the form acceptable by SQL's CONVERT_TZ()
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return string
      */
-    protected function _getStoreTimezoneUtcOffset($store = null)
+    protected function _getStoreTimezoneUtcOffset($store = null): string
     {
         return Mage::app()->getLocale()->utcToStore($store)->format('P');
     }
@@ -480,9 +473,8 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Retrieve date in UTC timezone
      *
      * @param string|null $date
-     * @return DateTimeImmutable|null
      */
-    protected function _dateToUtc($date)
+    protected function _dateToUtc($date): ?DateTimeImmutable
     {
         if ($date === null) {
             return null;

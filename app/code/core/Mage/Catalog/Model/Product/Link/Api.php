@@ -254,9 +254,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * Retrieve link type id by code
      *
      * @param string $type
-     * @return int
      */
-    protected function _getTypeId($type)
+    protected function _getTypeId($type): int
     {
         if (!isset($this->_typeMap[$type])) {
             $this->_fault('type_not_exists');
@@ -270,9 +269,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      *
      * @param int $productId
      * @param  string $identifierType
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _initProduct($productId, $identifierType = null)
+    protected function _initProduct($productId, $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, null, $identifierType);
         if (!$product->getId()) {

@@ -12,10 +12,8 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 {
     /**
      * Retrieve credit card type name
-     *
-     * @return string
      */
-    public function getCcTypeName()
+    public function getCcTypeName(): string
     {
         $types = Mage::getSingleton('payment/config')->getCcTypes();
         $ccType = $this->getInfo()->getCcType();
@@ -32,10 +30,8 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 
     /**
      * Retrieve CC expiration month
-     *
-     * @return string
      */
-    public function getCcExpMonth()
+    public function getCcExpMonth(): string
     {
         $month = $this->getInfo()->getCcExpMonth();
         if ($month < 10) {

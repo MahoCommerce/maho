@@ -22,9 +22,8 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      * @param  mixed $value
      * @param  string $sourceWeightMeasure
      * @param  string $toWeightMeasure
-     * @return float|null
      */
-    public function convertMeasureWeight($value, $sourceWeightMeasure, $toWeightMeasure)
+    public function convertMeasureWeight($value, $sourceWeightMeasure, $toWeightMeasure): ?float
     {
         if ($value) {
             $mass = new Mass($value, $sourceWeightMeasure);
@@ -39,9 +38,8 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      * @param  mixed $value
      * @param  string $sourceDimensionMeasure
      * @param  string $toDimensionMeasure
-     * @return float|null
      */
-    public function convertMeasureDimension($value, $sourceDimensionMeasure, $toDimensionMeasure)
+    public function convertMeasureDimension($value, $sourceDimensionMeasure, $toDimensionMeasure): ?float
     {
         if ($value) {
             $length = new Length($value, $sourceDimensionMeasure);
@@ -124,10 +122,8 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      * Validate ups type value
      *
      * @param string $valueForCheck ups type value for check
-     *
-     * @return bool
      */
-    public function validateUpsType($valueForCheck)
+    public function validateUpsType($valueForCheck): bool
     {
         $result = false;
         $sourceModel = Mage::getSingleton('usa/shipping_carrier_ups_source_type');

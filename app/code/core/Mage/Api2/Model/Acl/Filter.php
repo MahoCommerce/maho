@@ -62,9 +62,8 @@ class Mage_Api2_Model_Acl_Filter
      * Strip attributes in of collection items
      *
      * @param array $items
-     * @return array
      */
-    public function collectionIn($items)
+    public function collectionIn($items): array
     {
         foreach ($items as &$data) {
             $data = is_array($data) ? $this->in($data) : [];
@@ -76,9 +75,8 @@ class Mage_Api2_Model_Acl_Filter
      * Strip attributes out of collection items
      *
      * @param array $items
-     * @return array
      */
-    public function collectionOut($items)
+    public function collectionOut($items): array
     {
         foreach ($items as &$data) {
             $data = $this->out($data);
@@ -123,10 +121,8 @@ class Mage_Api2_Model_Acl_Filter
 
     /**
      * Retrieve a list of attributes to be included in output based on available and requested attributes
-     *
-     * @return array
      */
-    public function getAttributesToInclude()
+    public function getAttributesToInclude(): array
     {
         if ($this->_attributesToInclude === null) {
             $allowedAttrs   = $this->getAllowedAttributes(Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_READ);

@@ -35,7 +35,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
      * @return string|false
      */
     #[\Override]
-    public function getSelectedMethodCode()
+    public function getSelectedMethodCode(): string|false
     {
         // One available method. Return this method as selected, because no other variant is possible.
         $methods = $this->getMethods();

@@ -30,11 +30,10 @@ class Mage_Rss_Block_Order_New extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $storeId = $this->getRequest()->getParam('store');
         $order = Mage::getModel('sales/order');

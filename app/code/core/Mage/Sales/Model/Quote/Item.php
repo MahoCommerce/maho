@@ -127,9 +127,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Prepare quantity
      *
      * @param float|int|null $qty
-     * @return int|float
      */
-    protected function _prepareQty($qty)
+    protected function _prepareQty($qty): int|float
     {
         $qty = Mage::app()->getLocale()->getNumber($qty);
         $qty = ($qty > 0) ? $qty : 1;
@@ -586,10 +585,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Get item option by code
      *
      * @param   string $code
-     * @return  Mage_Sales_Model_Quote_Item_Option|null
      */
     #[\Override]
-    public function getOptionByCode($code)
+    public function getOptionByCode($code): ?Mage_Sales_Model_Quote_Item_Option
     {
         if (isset($this->_optionsByCode[$code]) && !$this->_optionsByCode[$code]->isDeleted()) {
             return $this->_optionsByCode[$code];
@@ -600,11 +598,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Checks that item model has data changes.
      * Call save item options if model isn't need to save in DB
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _hasModelChanged()
+    protected function _hasModelChanged(): bool
     {
         if (!$this->hasDataChanges()) {
             return false;
@@ -704,7 +700,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param bool $flag
      * @return $this
      */
-    protected function _setHasError($flag)
+    protected function _setHasError($flag): static
     {
         return $this->setData('has_error', $flag);
     }

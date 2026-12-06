@@ -179,10 +179,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve compare list items collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
     {
         if (!$this->_itemCollection) {
             $this->_itemCollection = Mage::getResourceModel('catalog/product_compare_item_collection')

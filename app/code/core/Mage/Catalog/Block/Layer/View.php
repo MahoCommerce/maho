@@ -203,10 +203,8 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Check availability display layer block
-     *
-     * @return bool
      */
-    public function canShowBlock()
+    public function canShowBlock(): bool
     {
         return $this->canShowOptions() || count($this->getLayer()->getState()->getFilters());
     }

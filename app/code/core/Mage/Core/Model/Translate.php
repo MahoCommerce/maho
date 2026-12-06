@@ -277,10 +277,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve locale
-     *
-     * @return string
      */
-    public function getLocale()
+    public function getLocale(): string
     {
         $this->_locale ??= Mage::app()->getLocale()->getLocaleCode();
         return $this->_locale;
@@ -322,10 +320,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve DB resource model
-     *
-     * @return Mage_Core_Model_Resource_Translate
      */
-    public function getResource()
+    public function getResource(): Mage_Core_Model_Resource_Translate
     {
         return Mage::getResourceSingleton('core/translate');
     }
@@ -422,10 +418,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve cache identifier
-     *
-     * @return string
      */
-    public function getCacheId()
+    public function getCacheId(): string
     {
         if (is_null($this->_cacheId)) {
             $this->_cacheId = 'translate';
@@ -490,9 +484,8 @@ class Mage_Core_Model_Translate
      *
      * @param string $text
      * @param string $code
-     * @return string
      */
-    protected function _getTranslatedString($text, $code)
+    protected function _getTranslatedString($text, $code): string
     {
         if (array_key_exists($code, $this->getData())) {
             $translated = $this->_data[$code];

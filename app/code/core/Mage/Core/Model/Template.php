@@ -64,10 +64,8 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
 
     /**
      * Get design configuration data
-     *
-     * @return \Maho\DataObject
      */
-    protected function getDesignConfig()
+    protected function getDesignConfig(): \Maho\DataObject
     {
         if (is_null($this->_designConfig)) {
             $store = Mage::getDesign()->getStore();
@@ -133,10 +131,8 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
 
     /**
      * Return true if template type eq text
-     *
-     * @return bool
      */
-    public function isPlain()
+    public function isPlain(): bool
     {
         return $this->getType() == self::TYPE_TEXT;
     }

@@ -68,11 +68,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Product_Grid extends Mage_Adminhtml_Block_
 
     /**
      * Get url for dispatching grid ajax requests
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getUrl('*/*/productGrid', ['_current' => true]);
     }

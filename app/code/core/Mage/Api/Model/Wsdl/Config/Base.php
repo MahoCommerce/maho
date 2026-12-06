@@ -54,10 +54,8 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     /**
      * Get handler
-     *
-     * @return string
      */
-    public function getHandler()
+    public function getHandler(): string
     {
         return $this->_handler;
     }
@@ -66,10 +64,9 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * Processing file data
      *
      * @param string $text
-     * @return string
      */
     #[\Override]
-    public function processFileData($text)
+    public function processFileData($text): string
     {
         /** @var Mage_Core_Model_Email_Template_Filter $template */
         $template = Mage::getModel('core/email_template_filter');

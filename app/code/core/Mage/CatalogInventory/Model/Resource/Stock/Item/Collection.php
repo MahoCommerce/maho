@@ -102,7 +102,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
      * @param float $qty
      * @return $this
      */
-    public function addQtyFilter($comparsionMethod, $qty)
+    public function addQtyFilter($comparsionMethod, $qty): static
     {
         $methods = [
             '<'  => 'lt',

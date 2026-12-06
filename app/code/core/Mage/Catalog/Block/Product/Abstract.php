@@ -102,10 +102,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Get catalog product helper
-     *
-     * @return Mage_Catalog_Helper_Product
      */
-    public function getProductHelper()
+    public function getProductHelper(): Mage_Catalog_Helper_Product
     {
         return Mage::helper('catalog/product');
     }
@@ -116,9 +114,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
-     * @return string
      */
-    public function getAddToCartUrl($product, array $additional = [])
+    public function getAddToCartUrl($product, array $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -143,9 +140,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
-     * @return string
      */
-    public function getSubmitUrl($product, array $additional = [])
+    public function getSubmitUrl($product, array $additional = []): string
     {
         return $this->getSubmitUrlCustom($product, $additional);
     }
@@ -165,9 +161,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve Add Product to Compare Products List URL
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getAddToCompareUrl($product)
+    public function getAddToCompareUrl($product): string
     {
         return $this->getAddToCompareUrlCustom($product);
     }
@@ -176,9 +171,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Gets minimal sales quantity
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return float|null
      */
-    public function getMinimalQty($product)
+    public function getMinimalQty($product): ?float
     {
         return $this->getProductHelper()->getMinimalQty($product);
     }
@@ -207,9 +201,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Return Block template
      *
      * @param string $productTypeId
-     * @return string
      */
-    protected function _getPriceBlockTemplate($productTypeId)
+    protected function _getPriceBlockTemplate($productTypeId): string
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -306,9 +299,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param string $type
      * @param string $template
-     * @return string
      */
-    public function addReviewSummaryTemplate($type, $template)
+    public function addReviewSummaryTemplate($type, $template): string
     {
         if ($this->_initReviewsHelperBlock()) {
             $this->_reviewsHelperBlock->addTemplate($type, $template);
@@ -319,10 +311,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Create reviews summary helper block once
-     *
-     * @return bool
      */
-    protected function _initReviewsHelperBlock()
+    protected function _initReviewsHelperBlock(): bool
     {
         if (!$this->_reviewsHelperBlock) {
             if (!$this->isModuleEnabled('Mage_Review', 'catalog')) {
@@ -459,10 +449,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Add all attributes and apply pricing logic to products collection
      * to get correct values in different products lists.
      * E.g. crosssells, upsells, new products, recently viewed
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    protected function _addProductAttributesAndPrices(Mage_Catalog_Model_Resource_Product_Collection $collection)
+    protected function _addProductAttributesAndPrices(Mage_Catalog_Model_Resource_Product_Collection $collection): Mage_Catalog_Model_Resource_Product_Collection
     {
         return $collection
             ->addPriceData()
@@ -497,9 +485,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional the route params
-     * @return string
      */
-    public function getProductUrl($product, array $additional = [])
+    public function getProductUrl($product, array $additional = []): string
     {
         if ($this->hasProductUrl($product)) {
             $additional['_escape'] ??= true;
@@ -512,9 +499,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Check Product has URL
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function hasProductUrl($product)
+    public function hasProductUrl($product): bool
     {
         if ($product->getVisibleInSiteVisibilities()) {
             return true;
@@ -524,10 +510,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve product amount per row
-     *
-     * @return int
      */
-    public function getColumnCount()
+    public function getColumnCount(): int
     {
         if (!$this->_getData('column_count')) {
             $pageLayout = $this->getPageLayout();
@@ -551,7 +535,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param int|string $columnCount a string when a layout XML action sets it
      * @return $this
      */
-    public function addColumnCountLayoutDepend($pageLayout, $columnCount)
+    public function addColumnCountLayoutDepend($pageLayout, $columnCount): static
     {
         $this->_columnCountLayoutDepend[$pageLayout] = (int) $columnCount;
         return $this;
@@ -563,7 +547,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param string $pageLayout
      * @return $this
      */
-    public function removeColumnCountLayoutDepend($pageLayout)
+    public function removeColumnCountLayoutDepend($pageLayout): static
     {
         if (isset($this->_columnCountLayoutDepend[$pageLayout])) {
             unset($this->_columnCountLayoutDepend[$pageLayout]);
@@ -576,9 +560,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve row size depends on page layout
      *
      * @param string $pageLayout
-     * @return int|null
      */
-    public function getColumnCountLayoutDepend($pageLayout)
+    public function getColumnCountLayoutDepend($pageLayout): ?int
     {
         return $this->_columnCountLayoutDepend[$pageLayout] ?? null;
     }
@@ -599,19 +582,16 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Check whether the price can be shown for the specified product
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function getCanShowProductPrice($product)
+    public function getCanShowProductPrice($product): bool
     {
         return $product->getCanShowPrice() !== false;
     }
 
     /**
      * Get if it is necessary to show product stock status
-     *
-     * @return bool
      */
-    public function displayProductStockStatus()
+    public function displayProductStockStatus(): bool
     {
         $statusInfo = new \Maho\DataObject(['display_status' => true]);
         Mage::dispatchEvent('catalog_block_product_status_display', ['status' => $statusInfo]);
@@ -641,9 +621,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param bool $addFormKey
-     * @return string
      */
-    public function getAddToCompareUrlCustom($product, $addFormKey = true)
+    public function getAddToCompareUrlCustom($product, $addFormKey = true): string
     {
         /** @var Mage_Catalog_Helper_Product_Compare $helper */
         $helper = $this->helper('catalog/product_compare');
@@ -682,9 +661,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      * @param bool $addFormKey
-     * @return string
      */
-    public function getAddToCartUrlCustom($product, array $additional = [], $addFormKey = true)
+    public function getAddToCartUrlCustom($product, array $additional = [], $addFormKey = true): string
     {
         /** @var Mage_Checkout_Helper_Cart $helper */
         $helper = $this->helper('checkout/cart');
@@ -716,9 +694,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      * @param bool $addFormKey
-     * @return string
      */
-    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true)
+    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true): string
     {
         $submitRouteData = $this->getData('submit_route_data');
         if ($submitRouteData) {

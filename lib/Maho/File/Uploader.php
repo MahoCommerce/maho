@@ -347,10 +347,8 @@ class Uploader
 
     /**
      * Returns extension of the uploaded file
-     *
-     * @return string
      */
-    public function getFileExtension()
+    public function getFileExtension(): string
     {
         return $this->_fileExists ? pathinfo($this->_file['name'], PATHINFO_EXTENSION) : '';
     }
@@ -407,9 +405,8 @@ class Uploader
      * Convert filename to lowercase in case of case-insensitive file names
      *
      * @param string $fileName
-     * @return string
      */
-    public function correctFileNameCase($fileName)
+    public function correctFileNameCase($fileName): string
     {
         if ($this->_caseInsensitiveFilenames) {
             return strtolower($fileName);
@@ -533,9 +530,8 @@ class Uploader
      * Check if specified extension is allowed
      *
      * @param string $extension
-     * @return boolean
      */
-    public function checkAllowedExtension($extension)
+    public function checkAllowedExtension($extension): bool
     {
         if (!is_array($this->_allowedExtensions) || empty($this->_allowedExtensions)) {
             return true;

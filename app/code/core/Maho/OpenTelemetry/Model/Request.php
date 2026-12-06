@@ -79,14 +79,12 @@ class Maho_OpenTelemetry_Model_Request
         if ($area === null) {
             // Only the front controller routes through the Mage request; an entry
             // point that names its own area names its own route too
-            if ($route === null && $request) {
-                $route = $request->getModuleName()
-                    . '/' . $request->getControllerName()
-                    . '/' . $request->getActionName();
-            }
+            $route ??= $request->getModuleName()
+                . '/' . $request->getControllerName()
+                . '/' . $request->getActionName();
 
             $area = $isAdmin ? 'admin' : 'frontend';
-            if (str_starts_with($request?->getModuleName() ?? '', 'api')
+            if (str_starts_with($request->getModuleName() ?? '', 'api')
                 || str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/api/')
             ) {
                 $area = 'api';

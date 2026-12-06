@@ -23,10 +23,8 @@ class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Load ACL for the user
-     *
-     * @return Mage_Admin_Model_Acl
      */
-    public function loadAcl()
+    public function loadAcl(): Mage_Admin_Model_Acl
     {
         $acl = Mage::getModel('admin/acl');
 

@@ -71,10 +71,10 @@ class Mage_Customer_Model_Form extends Mage_Eav_Model_Form
             return (int) $entity->getGroupId();
         }
         if ($entity instanceof Mage_Sales_Model_Quote_Address) {
-            return (int) $entity->getQuote()?->getCustomerGroupId();
+            return (int) $entity->getQuote()->getCustomerGroupId();
         }
         if ($entity instanceof Mage_Sales_Model_Order_Address) {
-            return (int) $entity->getOrder()?->getCustomerGroupId();
+            return (int) $entity->getOrder()->getCustomerGroupId();
         }
         if ($entity instanceof Mage_Customer_Model_Address && $entity->getCustomer()) {
             return (int) $entity->getCustomer()->getGroupId();

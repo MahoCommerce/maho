@@ -64,9 +64,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
      * Load specific db-select data
      *
      * @param Maho\Db\Select $select
-     * @return Maho\Db\Select
      */
-    protected function _loadPriceDataSelect($select)
+    protected function _loadPriceDataSelect($select): Maho\Db\Select
     {
         return $select;
     }
@@ -105,7 +104,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
      *
      * @return $this
      */
-    public function savePriceData(\Maho\DataObject $priceObject)
+    public function savePriceData(\Maho\DataObject $priceObject): static
     {
         $adapter = $this->_getWriteAdapter();
         $data    = $this->_prepareDataForTable($priceObject, $this->getMainTable());

@@ -28,9 +28,8 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
      * Set Store scope
      *
      * @param int|string|Mage_Core_Model_Website|Mage_Core_Model_Store $store
-     * @return Mage_ProductAlert_Block_Email_Abstract
      */
-    public function setStore($store)
+    public function setStore($store): Mage_ProductAlert_Block_Email_Abstract
     {
         if ($store instanceof Mage_Core_Model_Website) {
             $store = $store->getDefaultStore();
@@ -109,10 +108,8 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
 
     /**
      * Get filtered product short description to be inserted into mail
-     *
-     * @return string|null
      */
-    public function _getFilteredProductShortDescription(Mage_Catalog_Model_Product $product)
+    public function _getFilteredProductShortDescription(Mage_Catalog_Model_Product $product): ?string
     {
         $shortDescription = $product->getShortDescription();
         if ($shortDescription) {

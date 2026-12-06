@@ -242,9 +242,8 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
      * Will forward to deniedAction(), if not allowed.
      *
      * @param string $section
-     * @return bool
      */
-    protected function _isSectionAllowed($section)
+    protected function _isSectionAllowed($section): bool
     {
         $session = Mage::getSingleton('admin/session');
         $acl = $session->getData('acl');

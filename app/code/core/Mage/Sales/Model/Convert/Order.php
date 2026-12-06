@@ -14,9 +14,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
      * Converting order object to quote object
      *
      * @param null|Mage_Sales_Model_Quote $quote
-     * @return  Mage_Sales_Model_Quote
      */
-    public function toQuote(Mage_Sales_Model_Order $order, $quote = null)
+    public function toQuote(Mage_Sales_Model_Order $order, $quote = null): Mage_Sales_Model_Quote
     {
         if (!($quote instanceof Mage_Sales_Model_Quote)) {
             $quote = Mage::getModel('sales/quote');
@@ -33,10 +32,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order to shipping address
-     *
-     * @return  Mage_Sales_Model_Quote_Address
      */
-    public function toQuoteShippingAddress(Mage_Sales_Model_Order $order)
+    public function toQuoteShippingAddress(Mage_Sales_Model_Order $order): Mage_Sales_Model_Quote_Address
     {
         $address = $this->addressToQuoteAddress($order->getShippingAddress());
 
@@ -46,10 +43,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order address to quote address
-     *
-     * @return  Mage_Sales_Model_Quote_Address
      */
-    public function addressToQuoteAddress(Mage_Sales_Model_Order_Address $address)
+    public function addressToQuoteAddress(Mage_Sales_Model_Order_Address $address): Mage_Sales_Model_Quote_Address
     {
         $quoteAddress = Mage::getModel('sales/quote_address')
             ->setStoreId($address->getStoreId())
@@ -65,9 +60,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
      * Convert order payment to quote payment
      *
      * @param null|Mage_Sales_Model_Quote_Payment  $quotePayment
-     * @return  Mage_Sales_Model_Quote_Payment
      */
-    public function paymentToQuotePayment(Mage_Sales_Model_Order_Payment $payment, $quotePayment = null)
+    public function paymentToQuotePayment(Mage_Sales_Model_Order_Payment $payment, $quotePayment = null): Mage_Sales_Model_Quote_Payment
     {
         if (!($quotePayment instanceof Mage_Sales_Model_Quote_Payment)) {
             $quotePayment = Mage::getModel('sales/quote_payment');
@@ -82,10 +76,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Retrieve
-     *
-     * @return Mage_Sales_Model_Quote_Item
      */
-    public function itemToQuoteItem(Mage_Sales_Model_Order_Item $item)
+    public function itemToQuoteItem(Mage_Sales_Model_Order_Item $item): Mage_Sales_Model_Quote_Item
     {
         $quoteItem = Mage::getModel('sales/quote_item')
             ->setStoreId($item->getOrder()->getStoreId())
@@ -117,10 +109,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order item object to invoice item
-     *
-     * @return  Mage_Sales_Model_Order_Invoice_Item
      */
-    public function itemToInvoiceItem(Mage_Sales_Model_Order_Item $item)
+    public function itemToInvoiceItem(Mage_Sales_Model_Order_Item $item): Mage_Sales_Model_Order_Invoice_Item
     {
         $invoiceItem = Mage::getModel('sales/order_invoice_item');
         $invoiceItem->setOrderItem($item)
@@ -132,10 +122,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order object to Shipment
-     *
-     * @return  Mage_Sales_Model_Order_Shipment
      */
-    public function toShipment(Mage_Sales_Model_Order $order)
+    public function toShipment(Mage_Sales_Model_Order $order): Mage_Sales_Model_Order_Shipment
     {
         $shipment = Mage::getModel('sales/order_shipment');
         $shipment->setOrder($order)
@@ -150,10 +138,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order item object to Shipment item
-     *
-     * @return  Mage_Sales_Model_Order_Shipment_Item
      */
-    public function itemToShipmentItem(Mage_Sales_Model_Order_Item $item)
+    public function itemToShipmentItem(Mage_Sales_Model_Order_Item $item): Mage_Sales_Model_Order_Shipment_Item
     {
         $shipmentItem = Mage::getModel('sales/order_shipment_item');
         $shipmentItem->setOrderItem($item)
@@ -165,10 +151,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order object to creditmemo
-     *
-     * @return  Mage_Sales_Model_Order_Creditmemo
      */
-    public function toCreditmemo(Mage_Sales_Model_Order $order)
+    public function toCreditmemo(Mage_Sales_Model_Order $order): Mage_Sales_Model_Order_Creditmemo
     {
         $creditmemo = Mage::getModel('sales/order_creditmemo');
         $creditmemo->setOrder($order)
@@ -183,10 +167,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order item object to Creditmemo item
-     *
-     * @return  Mage_Sales_Model_Order_Creditmemo_Item
      */
-    public function itemToCreditmemoItem(Mage_Sales_Model_Order_Item $item)
+    public function itemToCreditmemoItem(Mage_Sales_Model_Order_Item $item): Mage_Sales_Model_Order_Creditmemo_Item
     {
         $creditmemoItem = Mage::getModel('sales/order_creditmemo_item');
         $creditmemoItem->setOrderItem($item)

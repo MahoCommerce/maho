@@ -264,10 +264,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product url model
-     *
-     * @return Mage_Catalog_Model_Product_Url
      */
-    public function getUrlModel()
+    public function getUrlModel(): Mage_Catalog_Model_Product_Url
     {
         $this->_urlModel ??= Mage::getSingleton('catalog/factory')->getProductUrlInstance();
         return $this->_urlModel;
@@ -380,10 +378,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product price through type instance
-     *
-     * @return float|null
      */
-    public function getPrice()
+    public function getPrice(): ?float
     {
         if ($this->_calculatePrice || !$this->getData('price')) {
             return $this->getPriceModel()->getPrice($this);
@@ -502,10 +498,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve link instance
-     *
-     * @return  Mage_Catalog_Model_Product_Link
      */
-    public function getLinkInstance()
+    public function getLinkInstance(): Mage_Catalog_Model_Product_Link
     {
         if (!$this->_linkInstance) {
             $this->_linkInstance = Mage::getSingleton('catalog/product_link');
@@ -590,10 +584,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve product categories
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCategoryCollection()
+    public function getCategoryCollection(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return $this->_getResource()->getCategoryCollection($this);
     }
@@ -1030,10 +1022,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve collection related product
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getRelatedProductCollection()
+    public function getRelatedProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useRelatedLinks()
             ->getProductCollection()
@@ -1044,10 +1034,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve collection related link
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Collection
      */
-    public function getRelatedLinkCollection()
+    public function getRelatedLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useRelatedLinks()
             ->getLinkCollection();
@@ -1094,10 +1082,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve collection up sell product
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getUpSellProductCollection()
+    public function getUpSellProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useUpSellLinks()
             ->getProductCollection()
@@ -1108,10 +1094,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve collection up sell link
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Collection
      */
-    public function getUpSellLinkCollection()
+    public function getUpSellLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useUpSellLinks()
             ->getLinkCollection();
@@ -1158,10 +1142,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve collection cross sell product
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getCrossSellProductCollection()
+    public function getCrossSellProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useCrossSellLinks()
             ->getProductCollection()
@@ -1172,10 +1154,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve collection cross sell link
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Collection
      */
-    public function getCrossSellLinkCollection()
+    public function getCrossSellLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useCrossSellLinks()
             ->getLinkCollection();
@@ -1188,10 +1168,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve collection grouped link
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Collection
      */
-    public function getGroupedLinkCollection()
+    public function getGroupedLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useGroupedLinks()
             ->getLinkCollection();
@@ -1273,20 +1251,16 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve product media config
-     *
-     * @return Mage_Catalog_Model_Product_Media_Config
      */
-    public function getMediaConfig()
+    public function getMediaConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
     }
 
     /**
      * Create duplicate
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function duplicate(bool $duplicateImages = true)
+    public function duplicate(bool $duplicateImages = true): Mage_Catalog_Model_Product
     {
         $this->getWebsiteIds();
         $this->getCategoryIds();
@@ -1467,10 +1441,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Checks product can be duplicated
-     *
-     * @return bool
      */
-    public function isDuplicable()
+    public function isDuplicable(): bool
     {
         return $this->_isDuplicable;
     }
@@ -1790,10 +1762,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve options collection of product
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Option_Collection
      */
-    public function getProductOptionsCollection()
+    public function getProductOptionsCollection(): Mage_Catalog_Model_Resource_Product_Option_Collection
     {
         return $this->getOptionInstance()
             ->getProductOptionCollection($this);
@@ -1814,9 +1784,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Get option from options array of product by given option id
      *
      * @param string $optionId
-     * @return Mage_Catalog_Model_Product_Option|null
      */
-    public function getOptionById($optionId)
+    public function getOptionById($optionId): ?Mage_Catalog_Model_Product_Option
     {
         return $this->_options[$optionId] ?? null;
     }
@@ -1954,10 +1923,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Return Catalog Product Image helper instance
-     *
-     * @return Mage_Catalog_Helper_Image
      */
-    protected function _getImageHelper()
+    protected function _getImageHelper(): Mage_Catalog_Helper_Image
     {
         return Mage::helper('catalog/image');
     }
@@ -2238,9 +2205,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * @param int $storeId
-     * @return Mage_Review_Model_Review_Summary
      */
-    public function getReviewSummary($storeId = null)
+    public function getReviewSummary($storeId = null): Mage_Review_Model_Review_Summary
     {
         $storeId ??= Mage::app()->getStore()->getId();
         if (empty($this->_reviewSummary[$storeId])) {

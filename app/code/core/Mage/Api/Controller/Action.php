@@ -30,10 +30,8 @@ class Mage_Api_Controller_Action extends Mage_Core_Controller_Front_Action
 
     /**
      * Retrieve webservice server
-     *
-     * @return Mage_Api_Model_Server
      */
-    protected function _getServer()
+    protected function _getServer(): Mage_Api_Model_Server
     {
         return Mage::getSingleton('api/server');
     }

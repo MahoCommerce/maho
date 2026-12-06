@@ -1070,9 +1070,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Get Country Params by Country Code
      *
      * @param string $countryCode ISO 3166 Codes (Countries) A2
-     * @return \Maho\DataObject
      */
-    protected function getCountryParams($countryCode)
+    protected function getCountryParams($countryCode): \Maho\DataObject
     {
         if (empty($this->_countryParams)) {
             $moduleDirectory = Mage::getModuleDir('etc', 'Mage_Usa');
@@ -1107,7 +1106,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): static|Mage_Shipping_Model_Rate_Result_Error|false
     {
         //Skip by item validation if there is no items in request
         if (!count($this->getAllItems($request))) {
@@ -1133,7 +1132,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @return Mage_Shipping_Model_Rate_Result_Error|false
      */
-    protected function _showError()
+    protected function _showError(): Mage_Shipping_Model_Rate_Result_Error|false
     {
         $showMethod = $this->getConfigData('showmethod');
 
@@ -1688,10 +1687,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @param float $cost
      * @param string $handlingType
      * @param float $handlingFee
-     * @return float
      */
     #[\Override]
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee)
+    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
     {
         if ($handlingType == Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
             return $cost + ($cost * $this->_numBoxes * $handlingFee / 100);

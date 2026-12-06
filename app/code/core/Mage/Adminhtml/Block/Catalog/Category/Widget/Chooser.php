@@ -182,10 +182,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * Tree JSON source URL
      *
      * @param ?bool $expanded deprecated
-     * @return string
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null)
+    public function getLoadTreeUrl($expanded = null): string
     {
         return $this->getUrl('*/catalog_category_widget/categoriesJson', [
             'uniq_id' => $this->getId(),

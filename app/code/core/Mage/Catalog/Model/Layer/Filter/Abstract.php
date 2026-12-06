@@ -39,7 +39,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param   string $varName
      * @return  $this
      */
-    public function setRequestVar($varName)
+    public function setRequestVar($varName): static
     {
         $this->_requestVar = $varName;
         return $this;
@@ -116,10 +116,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Get filter items count
-     *
-     * @return int
      */
-    public function getItemsCount()
+    public function getItemsCount(): int
     {
         return count($this->getItems());
     }
@@ -142,7 +140,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return list<FilterItemData>
      */
-    protected function _getItemsData()
+    protected function _getItemsData(): array
     {
         return [];
     }
@@ -152,7 +150,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return  $this
      */
-    protected function _initItems()
+    protected function _initItems(): static
     {
         $data = $this->_getItemsData();
         $items = [];
@@ -188,9 +186,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param   string $label
      * @param   mixed $value
      * @param   int $count
-     * @return  Mage_Catalog_Model_Layer_Filter_Item
      */
-    protected function _createItem($label, $value, $count = 0)
+    protected function _createItem($label, $value, $count = 0): Mage_Catalog_Model_Layer_Filter_Item
     {
         return Mage::getModel('catalog/layer_filter_item')
             ->setFilter($this)
@@ -225,7 +222,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param   Mage_Eav_Model_Entity_Attribute $attribute
      * @return  $this
      */
-    public function setAttributeModel($attribute)
+    public function setAttributeModel($attribute): static
     {
         $this->setRequestVar($attribute->getAttributeCode());
         $this->setData('attribute_model', $attribute);
@@ -274,7 +271,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         return $this->setData('store_id', $storeId);
     }
@@ -297,7 +294,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId)
+    public function setWebsiteId($websiteId): static
     {
         return $this->setData('website_id', $websiteId);
     }
@@ -307,7 +304,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return false|string
      */
-    public function getClearLinkText()
+    public function getClearLinkText(): false|string
     {
         return false;
     }

@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Sales_Totals extends Mage_Sales_Block_Order_Totals
      * @return $this
      */
     #[\Override]
-    protected function _initTotals()
+    protected function _initTotals(): static
     {
         $this->_totals = [];
         $this->_totals['subtotal'] = new \Maho\DataObject([

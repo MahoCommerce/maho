@@ -104,10 +104,8 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Return collection of categories
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getTreeCollection()
+    public function getTreeCollection(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return Mage::getModel('catalog/category')->getCollection()
             ->addNameToResult()

@@ -12,10 +12,8 @@ class Mage_Adminhtml_Model_Sales_Order
 {
     /**
      * Retrieve adminhtml session singleton
-     *
-     * @return Mage_Adminhtml_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Adminhtml_Model_Session
     {
         return Mage::getSingleton('adminhtml/session');
     }

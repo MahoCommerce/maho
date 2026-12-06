@@ -56,7 +56,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @return array<string, list<string>>
      */
     #[\Override]
-    public function getDefaultOperatorInputByType()
+    public function getDefaultOperatorInputByType(): array
     {
         if ($this->_defaultOperatorInputByType === null) {
             parent::getDefaultOperatorInputByType();
@@ -75,7 +75,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @param string|int|array<int|string> $value
      * @return array<string>
      */
-    public function bindArrayOfIds($value)
+    public function bindArrayOfIds($value): array
     {
         if (!is_array($value)) {
             $value = explode(',', $value);
@@ -120,10 +120,8 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Rule condition SQL builder getter
-     *
-     * @return Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
      */
-    public function getRuleResourceHelper()
+    public function getRuleResourceHelper(): Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
     {
         if (!$this->_ruleResourceHelper) {
             $this->_ruleResourceHelper = Mage::getModel('rule/resource_rule_condition_sqlBuilder');
@@ -333,11 +331,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Retrieve input type
-     *
-     * @return string
      */
     #[\Override]
-    public function getInputType()
+    public function getInputType(): string
     {
         if ($this->getAttribute() === 'attribute_set_id') {
             return 'select';
@@ -362,11 +358,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Retrieve value element type
-     *
-     * @return string
      */
     #[\Override]
-    public function getValueElementType()
+    public function getValueElementType(): string
     {
         if ($this->getAttribute() === 'attribute_set_id') {
             return 'select';
@@ -461,11 +455,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Validate product attribute value for condition
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         $attrCode = $this->getAttribute();
         if (!($object instanceof Mage_Catalog_Model_Product)) {
@@ -521,11 +513,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Get correct operator for validation
-     *
-     * @return string
      */
     #[\Override]
-    public function getOperatorForValidate()
+    public function getOperatorForValidate(): string
     {
         return $this->correctOperator($this->getOperator(), $this->getInputType());
     }
@@ -536,9 +526,8 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      *
      * @param string $operator
      * @param string $inputType
-     * @return string
      */
-    public function correctOperator($operator, $inputType)
+    public function correctOperator($operator, $inputType): string
     {
         if ($inputType == 'category') {
             if ($operator == '==') {

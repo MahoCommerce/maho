@@ -70,9 +70,8 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
 
     /**
      * @param Mage_Payment_Model_Method_Abstract $method
-     * @return array|null
      */
-    protected function _getPaymentMethodAvailableCcTypes($method)
+    protected function _getPaymentMethodAvailableCcTypes($method): ?array
     {
         $ccTypes = Mage::getSingleton('payment/config')->getCcTypes();
         $raw = $method->getConfigData('cctypes');
@@ -155,7 +154,7 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
             );
         }
 
-        if (!$quote->isVirtual() && $quote->getShippingAddress()) {
+        if (!$quote->isVirtual()) {
             $quote->getShippingAddress()->setCollectShippingRates(true);
         }
 

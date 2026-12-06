@@ -52,9 +52,8 @@ class Tree
      * @param array<string, mixed>|Node $data
      * @param Node $parentNode
      * @param Node $prevNode
-     * @return Node
      */
-    public function appendChild(array|Node $data, $parentNode, $prevNode = null)
+    public function appendChild(array|Node $data, $parentNode, $prevNode = null): Node
     {
         if (is_array($data)) {
             return $this->addNode(
@@ -68,9 +67,8 @@ class Tree
     /**
      * @param Node $node
      * @param Node $parent
-     * @return Node
      */
-    public function addNode($node, $parent = null)
+    public function addNode($node, $parent = null): Node
     {
         $this->_nodes->add($node);
         $node->setParent($parent);
@@ -151,9 +149,8 @@ class Tree
 
     /**
      * @param int $nodeId
-     * @return Node|null
      */
-    public function getNodeById($nodeId)
+    public function getNodeById($nodeId): ?Node
     {
         return $this->_nodes->searchById($nodeId);
     }
@@ -162,7 +159,7 @@ class Tree
      * @param Node $node
      * @return list<Node>
      */
-    public function getPath($node)
+    public function getPath($node): array
     {
         if ($node instanceof Node) {
         } elseif (is_numeric($node)) {

@@ -81,10 +81,8 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
 
     /**
      * Is need keep frame
-     *
-     * @return bool
      */
-    public function isKeepFrame()
+    public function isKeepFrame(): bool
     {
         $keepFrame = false;
         foreach ($this->_productListBlocks as $blockName) {

@@ -73,10 +73,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve query model object
-     *
-     * @return Mage_CatalogSearch_Model_Query
      */
-    public function getQuery()
+    public function getQuery(): Mage_CatalogSearch_Model_Query
     {
         if (!$this->_query) {
             $this->_query = Mage::getModel('catalogsearch/query')
@@ -118,10 +116,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve search query text
-     *
-     * @return string
      */
-    public function getQueryText()
+    public function getQueryText(): string
     {
         $this->_queryText ??= $this->_cleanQueryText($this->_getRequest()->getParam($this->getQueryParamName()));
         return $this->_queryText;

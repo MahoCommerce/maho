@@ -23,18 +23,12 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         $this->setShowProfiler(true);
     }
 
-    /**
-     * @return string
-     */
-    public function getChangeLocaleUrl()
+    public function getChangeLocaleUrl(): string
     {
         return $this->getUrl('adminhtml/index/changeLocale');
     }
 
-    /**
-     * @return string
-     */
-    public function getUrlForReferer()
+    public function getUrlForReferer(): string
     {
         return $this->getUrlEncoded('*/*/*', ['_current' => true]);
     }
@@ -71,7 +65,7 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
     /**
      * @return $this
      */
-    public function setReportIssuesUrl(string $url)
+    public function setReportIssuesUrl(string $url): static
     {
         return $this->setData('report_issues_url', $url);
     }
@@ -84,7 +78,7 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
     /**
      * @return $this
      */
-    public function setMahoProjectUrl(string $url)
+    public function setMahoProjectUrl(string $url): static
     {
         return $this->setData('maho_project_url', $url);
     }

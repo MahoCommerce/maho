@@ -84,10 +84,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
         $this->_getResource()->saveIndices($data, $storeId, $productId);
     }
 
-    /**
-     * @return bool
-     */
-    protected function _isObjectIndexable(Mage_Catalog_Model_Product $object)
+    protected function _isObjectIndexable(Mage_Catalog_Model_Product $object): bool
     {
         if ($object->getStatus() != Mage_Catalog_Model_Product_Status::STATUS_ENABLED) {
             return false;
@@ -102,18 +99,12 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
         return true;
     }
 
-    /**
-     * @return bool
-     */
-    public function isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    public function isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         return $this->_isAttributeIndexable($attribute);
     }
 
-    /**
-     * @return bool
-     */
-    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _isAttributeIndexable(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         return true;
     }
@@ -147,10 +138,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
         $this->_getResource()->cleanup($productId, $storeId);
     }
 
-    /**
-     * @return bool
-     */
-    public function isAttributeIdUsed()
+    public function isAttributeIdUsed(): bool
     {
         return true;
     }

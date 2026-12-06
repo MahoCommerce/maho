@@ -29,10 +29,8 @@ abstract class Mage_Dataflow_Model_Resource_Batch_Abstract extends Mage_Core_Mod
 
     /**
      * Delete current Batch collection
-     *
-     * @return Mage_Dataflow_Model_Resource_Batch_Abstract
      */
-    public function deleteCollection(Mage_Dataflow_Model_Batch_Abstract $object)
+    public function deleteCollection(Mage_Dataflow_Model_Batch_Abstract $object): Mage_Dataflow_Model_Resource_Batch_Abstract
     {
         if (!$object->getBatchId()) {
             return $this;

@@ -69,10 +69,8 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
 
     /**
      * Return messages
-     *
-     * @return array
      */
-    public function getMessages()
+    public function getMessages(): array
     {
         return $this->_messages;
     }

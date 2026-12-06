@@ -87,10 +87,8 @@ abstract class Mage_ImportExport_Model_Abstract extends \Maho\DataObject
 
     /**
      * Return human readable debug trace.
-     *
-     * @return string
      */
-    public function getFormatedLogTrace()
+    public function getFormatedLogTrace(): string
     {
         $trace = '';
         $lineNumber = 1;
@@ -104,9 +102,8 @@ abstract class Mage_ImportExport_Model_Abstract extends \Maho\DataObject
      * Sets debug mode
      *
      * @param bool $mode
-     * @return Mage_ImportExport_Model_Abstract
      */
-    public function setDebugMode($mode = true)
+    public function setDebugMode($mode = true): Mage_ImportExport_Model_Abstract
     {
         $this->_debugMode = (bool) $mode;
         return $this;

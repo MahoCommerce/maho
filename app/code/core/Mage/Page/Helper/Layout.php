@@ -70,7 +70,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
      *
      * @return \Maho\DataObject|false
      */
-    public function getCurrentPageLayout()
+    public function getCurrentPageLayout(): \Maho\DataObject|false
     {
         if ($this->getLayout()->getBlock('root')
             && $this->getLayout()->getBlock('root')->getLayoutCode()
@@ -98,10 +98,8 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve page config
-     *
-     * @return Mage_Page_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Page_Model_Config
     {
         return Mage::getSingleton('page/config');
     }

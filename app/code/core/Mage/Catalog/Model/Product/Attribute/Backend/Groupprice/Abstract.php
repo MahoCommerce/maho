@@ -38,9 +38,8 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * Error message when duplicates
      *
      * @abstract
-     * @return string
      */
-    abstract protected function _getDuplicateErrorMessage();
+    abstract protected function _getDuplicateErrorMessage(): string;
 
     /**
      * Retrieve websites currency rates and base currency codes
@@ -101,9 +100,8 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * Whether group price value fixed or percent of original price
      *
      * @param Mage_Catalog_Model_Product_Type_Price $priceObject
-     * @return bool
      */
-    protected function _isPriceFixed($priceObject)
+    protected function _isPriceFixed($priceObject): bool
     {
         return $priceObject->isGroupPriceFixed();
     }
@@ -113,10 +111,9 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      *
      * @param Mage_Catalog_Model_Product $object
      * @throws Mage_Core_Exception
-     * @return bool
      */
     #[\Override]
-    public function validate($object)
+    public function validate($object): bool
     {
         $attribute = $this->getAttribute();
         $priceRows = $object->getData($attribute->getName());
@@ -253,7 +250,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object)
+    public function afterLoad($object): static
     {
         $storeId   = $object->getStoreId();
         $websiteId = null;
@@ -293,7 +290,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * @return $this
      */
     #[\Override]
-    public function afterSave($object)
+    public function afterSave($object): static
     {
         $websiteId  = Mage::app()->getStore($object->getStoreId())->getWebsiteId();
         $isGlobal   = $this->getAttribute()->isScopeGlobal() || $websiteId == 0;

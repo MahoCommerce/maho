@@ -80,10 +80,8 @@ class Mage_ConfigurableSwatches_Helper_List_Price extends Mage_Core_Helper_Abstr
 
     /**
      * Get helper for calculation purposes
-     *
-     * @return Mage_Catalog_Helper_Product_Type_Composite
      */
-    protected function _getHelper()
+    protected function _getHelper(): Mage_Catalog_Helper_Product_Type_Composite
     {
         return Mage::helper('catalog/product_type_composite');
     }

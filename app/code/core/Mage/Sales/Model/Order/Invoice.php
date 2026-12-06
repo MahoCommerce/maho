@@ -130,10 +130,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve invoice configuration model
-     *
-     * @return Mage_Sales_Model_Order_Invoice_Config
      */
-    public function getConfig()
+    public function getConfig(): Mage_Sales_Model_Order_Invoice_Config
     {
         return Mage::getSingleton('sales/order_invoice_config');
     }
@@ -164,10 +162,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the order the invoice for created for
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): Mage_Sales_Model_Order
     {
         if (!$this->_order instanceof Mage_Sales_Model_Order) {
             $this->_order = Mage::getModel('sales/order')->load($this->getOrderId());
@@ -225,10 +221,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Check invice void action availability
-     *
-     * @return bool
      */
-    public function canVoid()
+    public function canVoid(): bool
     {
         $canVoid = false;
         if ($this->getState() == self::STATE_PAID) {
@@ -319,9 +313,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Whether pay() method was called (whether order and payment totals were updated)
-     * @return bool
      */
-    public function wasPayCalled()
+    public function wasPayCalled(): bool
     {
         return $this->_wasPayCalled;
     }
@@ -405,9 +398,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * @param float $price
      * @param string $type
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
-     * @return float
      */
-    public function roundPrice($price, $type = 'regular', $negative = false)
+    public function roundPrice($price, $type = 'regular', $negative = false): float
     {
         if ($price) {
             $this->_rounders[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -423,10 +415,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Get invoice items collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Invoice_Item_Collection
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Sales_Model_Resource_Order_Invoice_Item_Collection
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_invoice_item_collection')
@@ -500,9 +490,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * Retrieve invoice state name by state identifier
      *
      * @param   int $stateId
-     * @return  string
      */
-    public function getStateName($stateId = null)
+    public function getStateName($stateId = null): string
     {
         $stateId ??= $this->getState();
 
@@ -637,9 +626,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * @param bool $reload
-     * @return Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
      */
-    public function getCommentsCollection($reload = false)
+    public function getCommentsCollection($reload = false): Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_invoice_comment_collection')
@@ -841,7 +829,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
@@ -874,7 +862,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     {
         parent::_beforeSave();
 
-        if (!$this->getOrderId() && $this->getOrder()) {
+        if (!$this->getOrderId()) {
             $this->setOrderId($this->getOrder()->getId());
             $this->setBillingAddressId($this->getOrder()->getBillingAddress()->getId());
         }

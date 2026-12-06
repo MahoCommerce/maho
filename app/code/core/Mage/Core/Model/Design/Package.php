@@ -153,10 +153,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Retrieve package area
-     *
-     * @return string
      */
-    public function getArea()
+    public function getArea(): string
     {
         $this->_area ??= self::DEFAULT_AREA;
         return $this->_area;

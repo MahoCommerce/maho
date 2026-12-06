@@ -23,10 +23,8 @@ class Mage_Dataflow_Model_Convert_Mapper_Column extends Mage_Dataflow_Model_Conv
 
     /**
      * Retrieve Batch model singleton
-     *
-     * @return Mage_Dataflow_Model_Batch
      */
-    public function getBatchModel()
+    public function getBatchModel(): Mage_Dataflow_Model_Batch
     {
         $this->_batch ??= Mage::getSingleton('dataflow/batch');
         return $this->_batch;

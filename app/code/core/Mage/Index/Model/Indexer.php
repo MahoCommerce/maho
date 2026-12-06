@@ -49,10 +49,8 @@ class Mage_Index_Model_Indexer
 
     /**
      * Get collection of all available processes
-     *
-     * @return Mage_Index_Model_Resource_Process_Collection
      */
-    public function getProcessesCollection()
+    public function getProcessesCollection(): Mage_Index_Model_Resource_Process_Collection
     {
         $this->_processesCollection ??= Mage::getResourceModel('index/process_collection');
         return $this->_processesCollection;
@@ -64,7 +62,7 @@ class Mage_Index_Model_Indexer
      * @param int $processId
      * @return Mage_Index_Model_Process | false
      */
-    public function getProcessById($processId)
+    public function getProcessById($processId): Mage_Index_Model_Process|false
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getId() == $processId) {
@@ -80,7 +78,7 @@ class Mage_Index_Model_Indexer
      * @param string $code
      * @return Mage_Index_Model_Process|false
      */
-    public function getProcessByCode($code)
+    public function getProcessByCode($code): Mage_Index_Model_Process|false
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getIndexerCode() == $code) {
@@ -197,9 +195,8 @@ class Mage_Index_Model_Indexer
      * @param   string $entityType
      * @param   string $eventType
      * @param   bool $doSave
-     * @return  Mage_Index_Model_Event
      */
-    public function logEvent(\Maho\DataObject $entity, $entityType, $eventType, $doSave = true)
+    public function logEvent(\Maho\DataObject $entity, $entityType, $eventType, $doSave = true): Mage_Index_Model_Event
     {
         $event = Mage::getModel('index/event')
             ->setEntity($entityType)

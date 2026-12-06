@@ -117,9 +117,8 @@ class Mage_Api2_Model_Server
      * Authenticate user
      *
      * @throws Exception
-     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    protected function _authenticate(Mage_Api2_Model_Request $request)
+    protected function _authenticate(Mage_Api2_Model_Request $request): Mage_Api2_Model_Auth_User_Abstract
     {
         /** @var Mage_Api2_Model_Auth $authManager */
         $authManager = Mage::getModel('api2/auth');
@@ -141,9 +140,8 @@ class Mage_Api2_Model_Server
      * Retrieve existing auth user
      *
      * @throws Exception
-     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    protected function _getAuthUser()
+    protected function _getAuthUser(): Mage_Api2_Model_Auth_User_Abstract
     {
         if (!$this->_authUser) {
             throw new Exception('Mage_Api2_Model_Server::internalCall() seems to be executed '
@@ -207,10 +205,8 @@ class Mage_Api2_Model_Server
 
     /**
      * Get api2 config instance
-     *
-     * @return Mage_Api2_Model_Config
      */
-    protected function _getConfig()
+    protected function _getConfig(): Mage_Api2_Model_Config
     {
         return Mage::getModel('api2/config');
     }
@@ -270,10 +266,8 @@ class Mage_Api2_Model_Server
 
     /**
      * Retrieve api types
-     *
-     * @return array
      */
-    public static function getApiTypes()
+    public static function getApiTypes(): array
     {
         return self::$_apiTypes;
     }

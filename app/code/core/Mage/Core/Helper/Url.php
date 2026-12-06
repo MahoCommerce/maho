@@ -15,10 +15,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current url
-     *
-     * @return string
      */
-    public function getCurrentUrl()
+    public function getCurrentUrl(): string
     {
         $request = Mage::app()->getRequest();
         $port = $request->getServer('SERVER_PORT');
@@ -35,10 +33,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current url in base64 encoding
-     *
-     * @return string
      */
-    public function getCurrentBase64Url()
+    public function getCurrentBase64Url(): string
     {
         return $this->urlEncode($this->getCurrentUrl());
     }
@@ -47,9 +43,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Return encoded url
      *
      * @param null|string $url
-     * @return string
      */
-    public function getEncodedUrl($url = null)
+    public function getEncodedUrl($url = null): string
     {
         if (!$url) {
             $url = $this->getCurrentUrl();
@@ -59,10 +54,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve homepage url
-     *
-     * @return string
      */
-    public function getHomeUrl()
+    public function getHomeUrl(): string
     {
         return Mage::getBaseUrl();
     }
@@ -198,9 +191,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * @param string $url
      * @param string $paramKey
      * @param bool $caseSensitive
-     * @return string
      */
-    public function removeRequestParam($url, $paramKey, $caseSensitive = false)
+    public function removeRequestParam($url, $paramKey, $caseSensitive = false): string
     {
         if (!str_contains($url, '?')) {
             return $url;
@@ -334,9 +326,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Retrieve encoding domain name in punycode
      *
      * @param string $url encode url to Punycode
-     * @return string
      */
-    public function encodePunycode($url)
+    public function encodePunycode($url): string
     {
         $parsedUrl = parse_url($url);
         if (!$this->_isPunycode($parsedUrl['host'])) {
@@ -351,10 +342,9 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Retrieve decoding domain name from punycode
      *
      * @param string $url decode url from Punycode
-     * @return string
      * @throws Exception
      */
-    public function decodePunycode($url)
+    public function decodePunycode($url): string
     {
         $parsedUrl = parse_url($url);
         if ($this->_isPunycode($parsedUrl['host'])) {

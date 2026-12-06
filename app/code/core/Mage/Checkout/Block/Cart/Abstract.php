@@ -35,9 +35,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
      * @param   string $productType
      * @param   string $blockType
      * @param   string $template
-     * @return  Mage_Checkout_Block_Cart_Abstract
      */
-    public function addItemRender($productType, $blockType, $template)
+    public function addItemRender($productType, $blockType, $template): Mage_Checkout_Block_Cart_Abstract
     {
         $this->_itemRenders[$productType] = [
             'block' => $blockType,
@@ -94,10 +93,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get checkout session
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    public function getCheckout()
+    public function getCheckout(): Mage_Checkout_Model_Session
     {
         $this->_checkout ??= Mage::getSingleton('checkout/session');
         return $this->_checkout;

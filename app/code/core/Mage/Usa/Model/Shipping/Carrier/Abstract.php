@@ -96,22 +96,18 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
     /**
      * Check if carrier has shipping tracking option available
      * All Mage_Usa carriers have shipping tracking option available
-     *
-     * @return bool
      */
     #[\Override]
-    public function isTrackingAvailable()
+    public function isTrackingAvailable(): bool
     {
         return true;
     }
 
     /**
      * Check if city option required
-     *
-     * @return bool
      */
     #[\Override]
-    public function isCityRequired()
+    public function isCityRequired(): bool
     {
         return true;
     }
@@ -120,10 +116,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Determine whether zip-code is required for the country of destination
      *
      * @param string|null $countryId
-     * @return bool
      */
     #[\Override]
-    public function isZipCodeRequired($countryId = null)
+    public function isZipCodeRequired($countryId = null): bool
     {
         if ($countryId != null) {
             return !Mage::helper('directory')->isZipCodeOptional($countryId);
@@ -133,11 +128,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Check if carrier has shipping label option available
-     *
-     * @return bool
      */
     #[\Override]
-    public function isShippingLabelsAvailable()
+    public function isShippingLabelsAvailable(): bool
     {
         return true;
     }
@@ -181,7 +174,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): static|Mage_Shipping_Model_Rate_Result_Error|false
     {
         //Skip by item validation if there is no items in request
         if (!count($this->getAllItems($request))) {
@@ -270,7 +263,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @param string|object $name  service name or object with implemented __toString() method
      * @return string              prepared service name
      */
-    protected function _prepareServiceName($name)
+    protected function _prepareServiceName($name): string
     {
         $name = html_entity_decode((string) $name);
         $name = strip_tags(preg_replace('#&\w+;#', '', $name));
@@ -294,11 +287,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Do request to shipment
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request)
+    public function requestToShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         $packages = $request->getPackages();
         if (!is_array($packages) || !$packages) {
@@ -345,10 +336,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Do request to RMA shipment
      *
      * @param $request
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function returnOfShipment($request)
+    public function returnOfShipment($request): \Maho\DataObject
     {
         $request->setIsReturn(true);
         $packages = $request->getPackages();
@@ -415,9 +405,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Check is Country U.S. Possessions and Trust Territories
      *
      * @param string $countyId
-     * @return bool
      */
-    protected function _isUSCountry($countyId)
+    protected function _isUSCountry($countyId): bool
     {
         return match ($countyId) {
             // Samoa American, Guam, Northern Mariana Islands, Palau, Puerto Rico, Virgin Islands US, United States
@@ -430,9 +419,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Check is Canada
      *
      * @param string $countryId
-     * @return bool
      */
-    protected function _isCanada($countryId)
+    protected function _isCanada($countryId): bool
     {
         return $countryId == 'CA';
     }
@@ -441,9 +429,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * Check whether girth is allowed for the carrier
      *
      * @param null|string $countyDest
-     * @return bool
      */
-    public function isGirthAllowed($countyDest = null)
+    public function isGirthAllowed($countyDest = null): bool
     {
         return false;
     }

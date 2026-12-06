@@ -111,7 +111,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function setId($id)
+    public function setId($id): static
     {
         $this->_rates = [];
         return parent::setId($id);
@@ -205,10 +205,8 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Get currency filter
-     *
-     * @return Mage_Directory_Model_Currency_Filter
      */
-    public function getFilter()
+    public function getFilter(): Mage_Directory_Model_Currency_Filter
     {
         if (!$this->_filter) {
             $this->_filter = new Mage_Directory_Model_Currency_Filter($this->getCode());
@@ -290,7 +288,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @return array<int, string>
      */
-    public function getConfigAllowCurrencies()
+    public function getConfigAllowCurrencies(): array
     {
         $allowedCurrencies = $this->_getResource()->getConfigCurrencies($this, self::XML_PATH_CURRENCY_ALLOW);
         $appBaseCurrencyCode = Mage::app()->getBaseCurrencyCode();

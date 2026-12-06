@@ -55,20 +55,16 @@ class Mage_Tax_Block_Checkout_Shipping extends Mage_Checkout_Block_Total_Default
 
     /**
      * Get label for shipping include tax
-     *
-     * @return string
      */
-    public function getIncludeTaxLabel()
+    public function getIncludeTaxLabel(): string
     {
         return $this->helper('tax')->__('Shipping Incl. Tax (%s)', $this->escapeHtml($this->getTotal()->getAddress()->getShippingDescription()));
     }
 
     /**
      * Get label for shipping exclude tax
-     *
-     * @return string
      */
-    public function getExcludeTaxLabel()
+    public function getExcludeTaxLabel(): string
     {
         return $this->helper('tax')->__('Shipping Excl. Tax (%s)', $this->escapeHtml($this->getTotal()->getAddress()->getShippingDescription()));
     }

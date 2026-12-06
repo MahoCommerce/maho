@@ -92,10 +92,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         );
     }
 
-    /**
-     * @return string
-     */
-    public function getImagesJson()
+    public function getImagesJson(): string
     {
         if (is_array($this->getElement()->getValue())) {
             $value = $this->getElement()->getValue();
@@ -117,10 +114,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         return '[]';
     }
 
-    /**
-     * @return string
-     */
-    public function getImagesValuesJson()
+    public function getImagesValuesJson(): string
     {
         $values = [];
         foreach ($this->getMediaAttributes() as $attribute) {
@@ -162,10 +156,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         return $this->getElement()->getDataObject()->getMediaAttributes();
     }
 
-    /**
-     * @return string
-     */
-    public function getImageTypesJson()
+    public function getImageTypesJson(): string
     {
         return Mage::helper('core')->jsonEncode($this->getImageTypes());
     }

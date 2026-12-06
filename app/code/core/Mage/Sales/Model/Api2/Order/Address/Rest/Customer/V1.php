@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -15,11 +17,9 @@ class Mage_Sales_Model_Api2_Order_Address_Rest_Customer_V1 extends Mage_Sales_Mo
 {
     /**
      * Retrieve collection instances
-     *
-     * @return Mage_Sales_Model_Resource_Order_Address_Collection
      */
     #[\Override]
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Sales_Model_Resource_Order_Address_Collection
     {
         $collection = parent::_getCollectionForRetrieve();
         $collection->addAttributeToFilter('customer_id', $this->getApiUser()->getUserId());

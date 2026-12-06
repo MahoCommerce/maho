@@ -23,18 +23,12 @@ class Mage_Adminhtml_Block_Newsletter_Template extends Mage_Adminhtml_Block_Temp
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getCreateUrl()
+    public function getCreateUrl(): string
     {
         return $this->getUrl('*/*/new');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('newsletter')->__('Newsletter Templates');
     }

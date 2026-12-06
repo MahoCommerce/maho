@@ -32,10 +32,8 @@ class Mage_Index_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Temp
 
     /**
      * Get index management url
-     *
-     * @return string
      */
-    public function getManageUrl()
+    public function getManageUrl(): string
     {
         return $this->getUrl('adminhtml/process/list');
     }

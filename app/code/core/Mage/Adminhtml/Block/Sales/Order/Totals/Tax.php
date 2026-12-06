@@ -33,10 +33,8 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Tax extends Mage_Tax_Block_Sales_O
 
     /**
      * Return Mage_Tax_Helper_Data instance
-     *
-     * @return Mage_Tax_Helper_Data
      */
-    protected function _getTaxHelper()
+    protected function _getTaxHelper(): Mage_Tax_Helper_Data
     {
         return Mage::helper('tax');
     }

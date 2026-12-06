@@ -32,22 +32,18 @@ class Mage_Index_Block_Adminhtml_Process_Edit extends Mage_Adminhtml_Block_Widge
 
     /**
      * Get back button url
-     *
-     * @return string
      */
     #[\Override]
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('adminhtml/process/list');
     }
 
     /**
      * Retrieve text for header element depending on loaded page
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         $process = Mage::registry('current_index_process');
         if ($process && $process->getId()) {

@@ -13,19 +13,17 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     protected ?bool $_storeInUrl = null;
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentWebsiteId()
+    public function getCurrentWebsiteId(): int
     {
         return Mage::app()->getStore()->getWebsiteId();
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentGroupId()
+    public function getCurrentGroupId(): int
     {
         return Mage::app()->getStore()->getGroupId();
     }

@@ -74,10 +74,8 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
 
     /**
      * Is 'contact us' option enabled?
-     *
-     * @return bool
      */
-    public function getContactUsEnabled()
+    public function getContactUsEnabled(): bool
     {
         return Mage::helper('contacts')->isEnabled();
     }
@@ -90,10 +88,7 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
         return Mage::getStoreConfig('trans_email/ident_support/email');
     }
 
-    /**
-     * @return string
-     */
-    public function getContactUs()
+    public function getContactUs(): string
     {
         return $this->getUrl('contacts');
     }

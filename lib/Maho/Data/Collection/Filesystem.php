@@ -439,9 +439,8 @@ class Filesystem extends Collection
      * Aplies to each row, renders once.
      *
      * @param FileRow $row
-     * @return bool
      */
-    protected function _filterRow($row)
+    protected function _filterRow($row): bool
     {
         // render filters once
         if (!$this->_isFiltersRendered) {

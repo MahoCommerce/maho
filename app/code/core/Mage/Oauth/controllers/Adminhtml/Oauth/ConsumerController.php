@@ -257,10 +257,8 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
 
     /**
      * Get form data
-     *
-     * @return array
      */
-    protected function _getFormData()
+    protected function _getFormData(): array
     {
         return $this->_getSession()->getData('consumer_data', true);
     }
