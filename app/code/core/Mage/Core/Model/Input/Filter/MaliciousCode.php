@@ -395,39 +395,29 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
     }
 
     /**
-     * The filter adds safe attributes to the link
+     * Add rel="noopener noreferrer" and target="_blank" to each link in $html.
      *
-     * @param string $html
-     * @param bool $removeWrapper flag for remove wrapper tags: Doctype, html, body
-     * @return string
-     * @throws Mage_Core_Exception
+     * If $removeWrapper is true, $html is parsed as the content of a body element and the result
+     * has no doctype, html, head or body tags. Otherwise the result is a full HTML document.
      */
-    public function linkFilter($html, $removeWrapper = true)
+    public function linkFilter(string $html, bool $removeWrapper = true): string
     {
         if (stristr($html, '<a ') === false) {
             return $html;
         }
 
-        $libXmlErrorsState = libxml_use_internal_errors(true);
-        $dom = $this->_initDOMDocument();
-        // DOMDocument::loadHTML() defaults to ISO-8859-1 when no encoding hint
-        // is present, which mangles UTF-8 multi-byte sequences during the
-        // saveHTML() round-trip (e.g. "ö" becomes "&Atilde;&para;"). Prepend a
-        // <?xml encoding> processing instruction so libxml parses as UTF-8.
-        // TODO: when the minimum PHP version reaches 8.4, replace this whole
-        // DOMDocument + XML-PI workaround with \DOM\HTMLDocument::createFromString(),
-        // which parses UTF-8 natively (and drop the <?xml ...> strip from the
-        // wrapper regex below).
-        if (!$dom->loadHTML('<?xml encoding="UTF-8">' . $html)) {
-            Mage::throwException(Mage::helper('core')->__('HTML filtration has failed.'));
+        if ($removeWrapper) {
+            $root = \Dom\HTMLDocument::createEmpty()->createElement('body');
+            $root->innerHTML = $html;
+        } else {
+            $root = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8');
         }
 
         $relAttributeDefaultItems = ['noopener', 'noreferrer'];
-        /** @var DOMElement $linkItem */
-        foreach ($dom->getElementsByTagName('a') as $linkItem) {
+        foreach ($root->getElementsByTagName('a') as $linkItem) {
             $relAttributeItems = [];
-            $relAttributeCurrentValue = $linkItem->getAttribute('rel');
-            if (!empty($relAttributeCurrentValue)) {
+            $relAttributeCurrentValue = $linkItem->getAttribute('rel') ?? '';
+            if ($relAttributeCurrentValue !== '') {
                 $relAttributeItems = explode(' ', $relAttributeCurrentValue);
             }
             $relAttributeItems = array_unique(array_merge($relAttributeItems, $relAttributeDefaultItems));
@@ -435,32 +425,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             $linkItem->setAttribute('target', '_blank');
         }
 
-        if (!$html = $dom->saveHTML()) {
-            Mage::throwException(Mage::helper('core')->__('HTML filtration has failed.'));
-        }
-
-        if ($removeWrapper) {
-            // Strip the wrapper tags libxml adds, plus the XML PI we injected
-            // above (libxml may emit it with or without a trailing question
-            // mark depending on version; [^>]* matches both forms). libxml 2.14
-            // and newer emits it as the comment <!--?xml ...-->.
-            $html = preg_replace('/<(?:!DOCTYPE|!--\?xml\b|\?xml\b|\/?(?:html|body))[^>]*>\s*/i', '', $html);
-        }
-
-        libxml_use_internal_errors($libXmlErrorsState);
-
-        return $html;
-    }
-
-    /**
-     * Initialize built-in DOM parser instance
-     */
-    protected function _initDOMDocument(): \DOMDocument
-    {
-        $dom = new DOMDocument();
-        $dom->strictErrorChecking = false;
-        $dom->recover = false;
-
-        return $dom;
+        return $root instanceof \Dom\HTMLDocument ? $root->saveHtml() : $root->innerHTML;
     }
 }
