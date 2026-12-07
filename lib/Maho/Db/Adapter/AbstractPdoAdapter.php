@@ -111,9 +111,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     /** @var list<callable> */
     protected array $_transactionCallbacks = [];
 
-    /** @var list<callable> */
-    protected array $_committedCallbacks = [];
-
     /**
      * Set attribute to connection flag
      */
@@ -351,6 +348,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     #[\Override]
     public function commit(): static
     {
+        $callbacks = [];
         if ($this->_transactionLevel === 1) {
             if ($this->_transactionRollbackCause !== null) {
                 $cause = $this->_transactionRollbackCause;
@@ -374,11 +372,14 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
                 throw $e;
             }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'COMMIT');
-            $this->_committedCallbacks = array_merge($this->_committedCallbacks, $this->_transactionCallbacks);
+            $callbacks = $this->_transactionCallbacks;
             $this->_transactionCallbacks = [];
         }
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
+        }
+        foreach ($callbacks as $callback) {
+            $callback();
         }
         return $this;
     }
@@ -410,16 +411,8 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
         if ($this->_transactionLevel > 0) {
             $this->_transactionCallbacks[] = $callback;
         } else {
-            $this->_committedCallbacks[] = $callback;
+            $callback();
         }
-    }
-
-    #[\Override]
-    public function takeCommittedCallbacks(): array
-    {
-        $callbacks = $this->_committedCallbacks;
-        $this->_committedCallbacks = [];
-        return $callbacks;
     }
 
     protected function _assertTransactionUsable(): void

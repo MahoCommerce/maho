@@ -81,14 +81,10 @@ abstract class Mage_Core_Model_Resource_Abstract
         /**
          * Process after commit callbacks
          */
-        if ($adapter->getTransactionLevel() === 0) {
-            if ($adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface) {
-                $callbacks = $adapter->takeCommittedCallbacks();
-            } else {
-                $adapterKey = spl_object_id($adapter);
-                $callbacks = self::$_commitCallbacks[$adapterKey] ?? [];
-                unset(self::$_commitCallbacks[$adapterKey]);
-            }
+        if (!$adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface && $adapter->getTransactionLevel() === 0) {
+            $adapterKey = spl_object_id($adapter);
+            $callbacks = self::$_commitCallbacks[$adapterKey] ?? [];
+            unset(self::$_commitCallbacks[$adapterKey]);
             foreach ($callbacks as $callback) {
                 $callback();
             }

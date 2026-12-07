@@ -231,3 +231,19 @@ it('ends the transaction when the COMMIT fails', function (): void {
         ->and($callbacks)->toBe([]);
     $adapter->rollBack();
 });
+
+it('runs the commit callbacks when the outer transaction commits through the adapter', function (): void {
+    $connection = $this->createMock(Connection::class);
+    $adapter = new TransactionStateAdapter($connection);
+    $resource = transactionStateResource($adapter);
+    $callbacks = [];
+
+    $adapter->beginTransaction();
+    $resource->beginTransaction()->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'saved';
+    })->commit();
+    expect($callbacks)->toBe([]);
+
+    $adapter->commit();
+    expect($callbacks)->toBe(['saved']);
+});

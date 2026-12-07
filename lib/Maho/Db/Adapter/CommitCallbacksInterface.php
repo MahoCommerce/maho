@@ -11,8 +11,6 @@ namespace Maho\Db\Adapter;
 
 interface CommitCallbacksInterface
 {
+    /** Run $callback after the outer transaction commits, or now when no transaction is open. */
     public function addCommitCallback(callable $callback): void;
-
-    /** @return list<callable> Callbacks of committed transactions, removed from the adapter. */
-    public function takeCommittedCallbacks(): array;
 }
