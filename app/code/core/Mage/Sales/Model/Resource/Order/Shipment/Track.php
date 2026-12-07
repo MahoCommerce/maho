@@ -12,11 +12,8 @@ declare(strict_types=1);
 
 class Mage_Sales_Model_Resource_Order_Shipment_Track extends Mage_Sales_Model_Resource_Order_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_shipment_track_resource';
+    protected string $_eventPrefix    = 'sales_order_shipment_track_resource';
 
     #[\Override]
     protected function _construct(): void

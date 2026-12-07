@@ -26,11 +26,9 @@ class Mage_Reports_Model_Resource_Event_Collection extends Mage_Core_Model_Resou
     /**
      * Use analytic function flag
      * If true - allows to prepare final select with analytic function
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_useAnalyticFunction         = true;
+    protected bool $_useAnalyticFunction         = true;
 
     #[\Override]
     protected function _construct(): void

@@ -287,7 +287,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 
         return $dataObject
             ->setField($field)
-            ->setGroups([$group => ['fields' => array_map(static fn($fieldValue) => ['value' => $fieldValue], $fields)]])
+            ->setGroups([$group => ['fields' => array_map(static fn(string|array|null $fieldValue) => ['value' => $fieldValue], $fields)]])
             ->setGroupId($group)
             ->setStoreCode($store?->getCode())
             ->setWebsiteCode($website?->getCode())

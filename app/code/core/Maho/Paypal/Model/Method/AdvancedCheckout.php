@@ -16,13 +16,13 @@ declare(strict_types=1);
 class Maho_Paypal_Model_Method_AdvancedCheckout extends Maho_Paypal_Model_Method_Abstract
 {
     #[\Override]
-    protected $_code = Maho_Paypal_Model_Config::METHOD_ADVANCED_CHECKOUT;
+    protected ?string $_code = Maho_Paypal_Model_Config::METHOD_ADVANCED_CHECKOUT;
 
     #[\Override]
-    protected $_formBlockType = 'paypal/checkout_advanced_form';
+    protected string $_formBlockType = 'paypal/checkout_advanced_form';
 
     #[\Override]
-    protected $_canUseInternal = false;
+    protected bool $_canUseInternal = false;
     protected bool $_canSaveCc = false;
 
     /**

@@ -14,17 +14,13 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International_Source_Method_Freedoc ex
 {
     /**
      * Carrier Product Type Indicator
-     *
-     * @var string $_contentType
      */
     #[\Override]
-    protected $_contentType = Mage_Usa_Model_Shipping_Carrier_Dhl_International::DHL_CONTENT_TYPE_DOC;
+    protected ?string $_contentType = Mage_Usa_Model_Shipping_Carrier_Dhl_International::DHL_CONTENT_TYPE_DOC;
 
     /**
      * Show 'none' in methods list or not;
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_noneMethod = true;
+    protected bool $_noneMethod = true;
 }

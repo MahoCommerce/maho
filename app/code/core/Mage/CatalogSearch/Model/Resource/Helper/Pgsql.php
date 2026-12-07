@@ -16,12 +16,9 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
      *
      * PostgreSQL uses ts_rank with to_tsvector/to_tsquery for full-text search
      *
-     * @param string $table
-     * @param string $alias
-     * @param Maho\Db\Select $select
      * @return Maho\Db\Expr $select
      */
-    public function chooseFulltext($table, $alias, $select): \Maho\Db\Expr
+    public function chooseFulltext(string $table, string $alias, Maho\Db\Select $select): \Maho\Db\Expr
     {
         // PostgreSQL full-text search using ts_rank
         // Note: This requires the data_index column to be searchable text

@@ -15,10 +15,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 {
     /**
      * Product link type mapping, used for references and validation
-     *
-     * @var array
      */
-    protected $_typeMap = [
+    protected array $_typeMap = [
         'related'       => Mage_Catalog_Model_Product_Link::LINK_TYPE_RELATED,
         'up_sell'       => Mage_Catalog_Model_Product_Link::LINK_TYPE_UPSELL,
         'cross_sell'    => Mage_Catalog_Model_Product_Link::LINK_TYPE_CROSSSELL,
@@ -252,11 +250,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Retrieve link type id by code
-     *
-     * @param string $type
-     * @return int
      */
-    protected function _getTypeId($type)
+    protected function _getTypeId(string $type): int
     {
         if (!isset($this->_typeMap[$type])) {
             $this->_fault('type_not_exists');
@@ -283,11 +278,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Initialize and return linked products collection
-     *
-     * @param Mage_Catalog_Model_Product_Link $link
-     * @param Mage_Catalog_Model_Product $product
      */
-    protected function _initCollection($link, $product): \Mage_Catalog_Model_Resource_Product_Link_Product_Collection
+    protected function _initCollection(Mage_Catalog_Model_Product_Link $link, Mage_Catalog_Model_Product $product): \Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return $link
             ->getProductCollection()
@@ -297,10 +289,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Export collection to editable array
-     *
-     * @param Mage_Catalog_Model_Resource_Product_Link_Product_Collection $collection
      */
-    protected function _collectionToEditableArray($collection): array
+    protected function _collectionToEditableArray(Mage_Catalog_Model_Resource_Product_Link_Product_Collection $collection): array
     {
         $result = [];
 

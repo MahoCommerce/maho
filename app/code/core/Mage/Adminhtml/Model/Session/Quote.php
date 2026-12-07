@@ -23,31 +23,23 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Quote model object
-     *
-     * @var Mage_Sales_Model_Quote|null
      */
-    protected $_quote   = null;
+    protected ?Mage_Sales_Model_Quote $_quote   = null;
 
     /**
      * Customer mofrl object
-     *
-     * @var Mage_Customer_Model_Customer|null
      */
-    protected $_customer = null;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Store model object
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store   = null;
+    protected ?Mage_Core_Model_Store $_store   = null;
 
     /**
      * Order model object
-     *
-     * @var Mage_Sales_Model_Order|null
      */
-    protected $_order   = null;
+    protected ?Mage_Sales_Model_Order $_order   = null;
 
     public function __construct()
     {
@@ -106,9 +98,8 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
      * Retrieve customer model object
      * @param bool $forceReload
      * @param bool $useSetStore
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer($forceReload = false, $useSetStore = false)
+    public function getCustomer($forceReload = false, $useSetStore = false): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer) || $forceReload) {
             $this->_customer = Mage::getModel('customer/customer');

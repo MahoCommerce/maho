@@ -36,10 +36,9 @@ class Mage_Adminhtml_Block_Page extends Mage_Adminhtml_Block_Template
     /**
      * Add CSS class to page body tag
      *
-     * @param string $className
      * @return $this
      */
-    public function addBodyClass($className): static
+    public function addBodyClass(string $className): static
     {
         $className = preg_replace('#[^a-z0-9]+#', '-', strtolower($className));
         $this->setBodyClass($this->getBodyClass() . ' ' . $className);

@@ -12,10 +12,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
 {
     /**
      * Option value table
-     *
-     * @var string
      */
-    protected $_optionValueTable;
+    protected ?string $_optionValueTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -29,7 +27,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      *
      * @return $this
      */
-    public function setAttributeFilter(int $setId)
+    public function setAttributeFilter(int $setId): static
     {
         return $this->addFieldToFilter('attribute_id', $setId);
     }
@@ -86,7 +84,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @param int|string|array<int|string> $optionId
      * @return $this
      */
-    public function setIdFilter(array|int|string $optionId)
+    public function setIdFilter(array|int|string $optionId): static
     {
         return $this->addFieldToFilter('option_id', ['in' => $optionId]);
     }
@@ -110,7 +108,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * @param bool $sortAlpha sort alphabetically by values in admin
      * @return $this
      */
-    public function setPositionOrder($dir = self::SORT_ORDER_ASC, $sortAlpha = false): static
+    public function setPositionOrder(string $dir = self::SORT_ORDER_ASC, bool $sortAlpha = false): static
     {
         $this->setOrder('main_table.sort_order', $dir);
         // sort alphabetically by values in admin

@@ -23,7 +23,7 @@ class Mage_Sales_Model_Resource_Order_Tax_Collection extends Mage_Core_Model_Res
      *
      * @return $this
      */
-    public function loadByOrder(Mage_Sales_Model_Order $order)
+    public function loadByOrder(Mage_Sales_Model_Order $order): static
     {
         $orderId = $order->getId();
         $this->getSelect()

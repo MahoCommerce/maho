@@ -15,7 +15,7 @@ abstract class Mage_Eav_Model_Resource_Form_Attribute extends Mage_Core_Model_Re
      *
      * @return list<int|string>
      */
-    public function getFormAttributeIds(string $formCode)
+    public function getFormAttributeIds(string $formCode): array
     {
         $bind   = ['form_code' => $formCode];
         $select = $this->_getReadAdapter()->select()

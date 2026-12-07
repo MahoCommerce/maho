@@ -94,41 +94,31 @@ class Mage_Tax_Model_Config
 
     /**
      * Flag which notify what we need use prices exclude tax for calculations
-     *
-     * @var bool
      */
-    protected $_needUsePriceExcludeTax = false;
+    protected bool $_needUsePriceExcludeTax = false;
 
     /**
      * Flag which notify what we need use shipping prices exclude tax for calculations
-     *
-     * @var bool
      */
-    protected $_needUseShippingExcludeTax = false;
+    protected bool $_needUseShippingExcludeTax = false;
 
-    /**
-     * @var bool $_shippingPriceIncludeTax
-     */
-    protected $_shippingPriceIncludeTax = null;
+    protected ?bool $_shippingPriceIncludeTax = null;
 
     /**
      * Retrieve config value for store by path
      *
-     * @param string $path
      * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return mixed
      */
-    protected function _getStoreConfig($path, $store)
+    protected function _getStoreConfig(string $path, $store)
     {
         return Mage::getStoreConfig($path, $store);
     }
 
     /**
      * Check if product prices inputted include tax
-     *
-     * @param  null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function priceIncludesTax($store = null): bool
+    public function priceIncludesTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         if ($this->_needUsePriceExcludeTax) {
             return false;
@@ -138,10 +128,8 @@ class Mage_Tax_Model_Config
 
     /**
      * Check what taxes should be applied after discount
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function applyTaxAfterDiscount($store = null): bool
+    public function applyTaxAfterDiscount(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return (bool) $this->_getStoreConfig(self::CONFIG_XML_PATH_APPLY_AFTER_DISCOUNT, $store);
     }
@@ -151,10 +139,8 @@ class Mage_Tax_Model_Config
      *  1 - Excluding tax
      *  2 - Including tax
      *  3 - Both
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function getPriceDisplayType($store = null): int
+    public function getPriceDisplayType(string|bool|int|Mage_Core_Model_Store|null $store = null): int
     {
         return (int) $this->_getStoreConfig(self::CONFIG_XML_PATH_PRICE_DISPLAY_TYPE, $store);
     }
@@ -162,10 +148,9 @@ class Mage_Tax_Model_Config
     /**
      * Get configuration setting "Apply Discount On Prices Including Tax" value
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return bool 0|1
      */
-    public function discountTax($store = null): bool
+    public function discountTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return ((int) $this->_getStoreConfig(self::CONFIG_XML_PATH_DISCOUNT_TAX, $store) == 1);
     }
@@ -206,7 +191,7 @@ class Mage_Tax_Model_Config
      *
      * @return bool $flag
      */
-    public function getNeedUsePriceExcludeTax()
+    public function getNeedUsePriceExcludeTax(): bool
     {
         return $this->_needUsePriceExcludeTax;
     }
@@ -225,7 +210,7 @@ class Mage_Tax_Model_Config
      *
      * @return bool $flag
      */
-    public function getNeedUseShippingExcludeTax()
+    public function getNeedUseShippingExcludeTax(): bool
     {
         return $this->_needUseShippingExcludeTax;
     }
@@ -243,38 +228,29 @@ class Mage_Tax_Model_Config
 
     /**
      * Get tax class id specified for shipping tax estimation
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function getShippingTaxClass($store = null): int
+    public function getShippingTaxClass(string|bool|int|Mage_Core_Model_Store|null $store = null): int
     {
         return (int) $this->_getStoreConfig(self::CONFIG_XML_PATH_SHIPPING_TAX_CLASS, $store);
     }
 
     /**
      * Get shipping methods prices display type
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function getShippingPriceDisplayType($store = null): int
+    public function getShippingPriceDisplayType(string|bool|int|Mage_Core_Model_Store|null $store = null): int
     {
         return (int) $this->_getStoreConfig(self::CONFIG_XML_PATH_DISPLAY_SHIPPING, $store);
     }
 
     /**
      * Check if shipping prices include tax
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
-     * @return  bool
      */
-    public function shippingPriceIncludesTax($store = null)
+    public function shippingPriceIncludesTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
-        if ($this->_shippingPriceIncludeTax === null) {
-            $this->_shippingPriceIncludeTax = (bool) $this->_getStoreConfig(
-                self::CONFIG_XML_PATH_SHIPPING_INCLUDES_TAX,
-                $store,
-            );
-        }
+        $this->_shippingPriceIncludeTax ??= (bool) $this->_getStoreConfig(
+            self::CONFIG_XML_PATH_SHIPPING_INCLUDES_TAX,
+            $store,
+        );
         return $this->_shippingPriceIncludeTax;
     }
 
@@ -299,40 +275,32 @@ class Mage_Tax_Model_Config
 
     /**
      * Check if display cart prices included tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartPricesInclTax($store = null): bool
+    public function displayCartPricesInclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_PRICE, $store) == self::DISPLAY_TYPE_INCLUDING_TAX;
     }
 
     /**
      * Check if display cart prices excluded tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartPricesExclTax($store = null): bool
+    public function displayCartPricesExclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_PRICE, $store) == self::DISPLAY_TYPE_EXCLUDING_TAX;
     }
 
     /**
      * Check if display cart prices included and excluded tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartPricesBoth($store = null): bool
+    public function displayCartPricesBoth(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_PRICE, $store) == self::DISPLAY_TYPE_BOTH;
     }
 
     /**
      * Check if display cart subtotal included tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartSubtotalInclTax($store = null): bool
+    public function displayCartSubtotalInclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_SUBTOTAL, $store) == self::DISPLAY_TYPE_INCLUDING_TAX;
     }
@@ -347,20 +315,16 @@ class Mage_Tax_Model_Config
 
     /**
      * Check if display cart subtotal included and excluded tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartSubtotalBoth($store = null): bool
+    public function displayCartSubtotalBoth(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_SUBTOTAL, $store) == self::DISPLAY_TYPE_BOTH;
     }
 
     /**
      * Check if display cart shipping included tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartShippingInclTax($store = null): bool
+    public function displayCartShippingInclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_SHIPPING, $store) == self::DISPLAY_TYPE_INCLUDING_TAX;
     }
@@ -375,10 +339,8 @@ class Mage_Tax_Model_Config
 
     /**
      * Check if display cart shipping included and excluded tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartShippingBoth($store = null): bool
+    public function displayCartShippingBoth(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_SHIPPING, $store) == self::DISPLAY_TYPE_BOTH;
     }
@@ -409,10 +371,8 @@ class Mage_Tax_Model_Config
 
     /**
      * Get display cart tax with grand total
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displayCartTaxWithGrandTotal($store = null): bool
+    public function displayCartTaxWithGrandTotal(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return (bool) $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_GRANDTOTAL, $store);
     }
@@ -437,40 +397,32 @@ class Mage_Tax_Model_Config
 
     /**
      * Check if display sales prices include tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesPricesInclTax($store = null): bool
+    public function displaySalesPricesInclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_PRICE, $store) == self::DISPLAY_TYPE_INCLUDING_TAX;
     }
 
     /**
      * Check if display sales prices exclude tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesPricesExclTax($store = null): bool
+    public function displaySalesPricesExclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_PRICE, $store) == self::DISPLAY_TYPE_EXCLUDING_TAX;
     }
 
     /**
      * Check if display sales prices include and exclude tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesPricesBoth($store = null): bool
+    public function displaySalesPricesBoth(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_PRICE, $store) == self::DISPLAY_TYPE_BOTH;
     }
 
     /**
      * Check if display sales subtotal include tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesSubtotalInclTax($store = null): bool
+    public function displaySalesSubtotalInclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_SUBTOTAL, $store)
             == self::DISPLAY_TYPE_INCLUDING_TAX;
@@ -487,20 +439,16 @@ class Mage_Tax_Model_Config
 
     /**
      * Check if display sales subtotal include and exclude tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesSubtotalBoth($store = null): bool
+    public function displaySalesSubtotalBoth(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_SUBTOTAL, $store) == self::DISPLAY_TYPE_BOTH;
     }
 
     /**
      * Check if display sales shipping include tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesShippingInclTax($store = null): bool
+    public function displaySalesShippingInclTax(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_SHIPPING, $store)
             == self::DISPLAY_TYPE_INCLUDING_TAX;
@@ -517,10 +465,8 @@ class Mage_Tax_Model_Config
 
     /**
      * Check if display sales shipping include and exclude tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesShippingBoth($store = null): bool
+    public function displaySalesShippingBoth(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_SHIPPING, $store) == self::DISPLAY_TYPE_BOTH;
     }
@@ -553,20 +499,16 @@ class Mage_Tax_Model_Config
 
     /**
      * Get display sales tax with grand total
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesTaxWithGrandTotal($store = null): bool
+    public function displaySalesTaxWithGrandTotal(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return (bool) $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_GRANDTOTAL, $store);
     }
 
     /**
      * Get display sales full summary
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesFullSummary($store = null): bool
+    public function displaySalesFullSummary(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return (bool) $this->_getStoreConfig(self::XML_PATH_DISPLAY_SALES_FULL_SUMMARY, $store);
     }
@@ -585,10 +527,8 @@ class Mage_Tax_Model_Config
      * invalid settings if
      *      Tax Calculation Method Based On 'Total' or 'Row'
      *      and at least one Price Display Settings has 'Including and Excluding Tax' value
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function checkDisplaySettings($store = null): bool
+    public function checkDisplaySettings(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         if ($this->getAlgorithm($store) == Mage_Tax_Model_Calculation::CALC_UNIT_BASE) {
             return true;
@@ -609,10 +549,8 @@ class Mage_Tax_Model_Config
      * Matrix for invalid discount settings is as follows:
      *      Before Discount / Excluding Tax
      *      Before Discount / Including Tax
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function checkDiscountSettings($store = null): bool
+    public function checkDiscountSettings(string|bool|int|Mage_Core_Model_Store|null $store = null): bool
     {
         return $this->applyTaxAfterDiscount($store);
     }

@@ -15,10 +15,7 @@ declare(strict_types=1);
  */
 class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends Mage_Adminhtml_Block_Template implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
-    /**
-     * @var \Maho\Data\Form\Element\AbstractElement
-     */
-    protected $_element = null;
+    protected ?\Maho\Data\Form\Element\AbstractElement $_element = null;
 
     /**
      * Internal constructor

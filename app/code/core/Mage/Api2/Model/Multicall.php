@@ -13,15 +13,9 @@
  */
 class Mage_Api2_Model_Multicall
 {
-    /**
-     * @var Mage_Api2_Model_Request
-     */
-    protected $_parentCallRequest;
+    protected ?Mage_Api2_Model_Request $_parentCallRequest = null;
 
-    /**
-     * @var string
-     */
-    protected $_parentResourceId;
+    protected ?string $_parentResourceId = null;
 
     /**
      * Multicall to subresources of specified resource
@@ -44,10 +38,9 @@ class Mage_Api2_Model_Multicall
     /**
      * Make call to specified subresource with data from request
      *
-     * @param Mage_Core_Model_Config_Element $subresource
      * @return $this
      */
-    protected function _callSubresource($subresource): static
+    protected function _callSubresource(Mage_Core_Model_Config_Element $subresource): static
     {
         $bodyParams = $this->_getRequest()->getBodyParams();
         // check if subresource data exists in request
@@ -77,11 +70,9 @@ class Mage_Api2_Model_Multicall
     /**
      * Make internal call to specified subresource on with specified data via API2 server
      *
-     * @param Mage_Core_Model_Config_Element $subresource
-     * @param array $requestData
      * @return $this
      */
-    protected function _internalCall($subresource, $requestData): static
+    protected function _internalCall(Mage_Core_Model_Config_Element $subresource, array $requestData): static
     {
         try {
             if (!is_array($requestData)) {
@@ -134,12 +125,8 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Prepare internal request
-     *
-     * @param string $subresourceName
-     * @param array $data
-     * @param string|null $parentResourceIdFieldName
      */
-    protected function _prepareRequest($subresourceName, $data, $parentResourceIdFieldName = null): Mage_Api2_Model_Request_Internal
+    protected function _prepareRequest(string $subresourceName, array $data, ?string $parentResourceIdFieldName = null): Mage_Api2_Model_Request_Internal
     {
         $subresourceUri = $this->_createSubresourceUri($subresourceName, $parentResourceIdFieldName);
         /** @var Mage_Api2_Model_Request_Internal $internalRequest */
@@ -153,10 +140,9 @@ class Mage_Api2_Model_Multicall
     /**
      * Generate subresource uri
      *
-     * @param string $subresourceName
      * @param string $parentResourceIdFieldName
      */
-    protected function _createSubresourceUri($subresourceName, $parentResourceIdFieldName = null): string
+    protected function _createSubresourceUri(string $subresourceName, ?string $parentResourceIdFieldName = null): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');
@@ -176,11 +162,8 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Retrieve list of subresources declared in configuration
-     *
-     * @param string $parentResourceName
-     * @return array
      */
-    protected function _getDeclaredSubresources($parentResourceName)
+    protected function _getDeclaredSubresources(string $parentResourceName): array
     {
         return $this->_getConfig()->getResourceSubresources($parentResourceName);
     }
@@ -203,10 +186,8 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Retrieve parent request
-     *
-     * @return Mage_Api2_Model_Request
      */
-    protected function _getRequest()
+    protected function _getRequest(): Mage_Api2_Model_Request
     {
         return $this->_parentCallRequest;
     }
@@ -226,10 +207,8 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Retrieve created resource id from response
-     *
-     * @param Mage_Api2_Model_Response $response
      */
-    protected function _getCreatedResourceId($response): string|int
+    protected function _getCreatedResourceId(Mage_Api2_Model_Response $response): string|int
     {
         $resourceId = 0;
         $headers = $response->getHeaders();

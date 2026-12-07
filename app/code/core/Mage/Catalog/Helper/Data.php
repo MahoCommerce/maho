@@ -30,14 +30,14 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_MSRP_EXPLANATION_MESSAGE_WHATS_THIS = 'sales/msrp/explanation_message_whats_this';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Breadcrumb Path cache
      *
      * @var array<string, array{label: ?string, link?: string}>|null
      */
-    protected $_categoryPath;
+    protected ?array $_categoryPath = null;
 
     /**
      * Array of product types that MAP enabled
@@ -544,10 +544,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check whether MAP applied to product Product Type
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function canApplyMsrpToProductType($product): bool
+    public function canApplyMsrpToProductType(Mage_Catalog_Model_Product $product): bool
     {
         if ($this->_mapApplyToProductType === null) {
             /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
@@ -560,11 +558,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get MAP message for price
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getMsrpPriceMessage($product)
+    public function getMsrpPriceMessage(Mage_Catalog_Model_Product $product): string
     {
         $message = '';
         if ($this->canApplyMsrp($product, Mage_Catalog_Model_Product_Attribute_Source_Msrp_Type::TYPE_IN_CART)) {
@@ -578,10 +573,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check is product need gesture to show price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return bool
      */
-    public function isShowPriceOnGesture($product)
+    public function isShowPriceOnGesture(Mage_Catalog_Model_Product $product)
     {
         return $this->canApplyMsrp(
             $product,

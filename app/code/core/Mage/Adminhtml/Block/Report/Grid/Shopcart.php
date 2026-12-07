@@ -33,10 +33,8 @@ class Mage_Adminhtml_Block_Report_Grid_Shopcart extends Mage_Adminhtml_Block_Wid
 
     /**
      * Retrieve currency code based on selected store
-     *
-     * @return string
      */
-    public function getCurrentCurrencyCode()
+    public function getCurrentCurrencyCode(): string
     {
         if (is_null($this->_currentCurrencyCode)) {
             reset($this->_storeIds);

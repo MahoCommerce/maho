@@ -12,10 +12,8 @@ class Mage_Sales_Model_Resource_Report_Refunded_Collection_Order extends Mage_Sa
 {
     /**
      * Period format
-     *
-     * @var Maho\Db\Expr
      */
-    protected $_periodFormat;
+    protected ?Maho\Db\Expr $_periodFormat = null;
 
     /**
      * Selected columns

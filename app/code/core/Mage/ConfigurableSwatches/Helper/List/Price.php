@@ -16,7 +16,7 @@ class Mage_ConfigurableSwatches_Helper_List_Price extends Mage_Core_Helper_Abstr
     public const string XML_PATH_SWATCH_PRICE = 'configswatches/general/product_list_price_change';
 
     #[\Override]
-    protected $_moduleName = 'Mage_ConfigurableSwatches';
+    protected ?string $_moduleName = 'Mage_ConfigurableSwatches';
 
     /**
      * Set swatch_price on products where swatch option_id is set

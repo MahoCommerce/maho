@@ -22,10 +22,8 @@ class Mage_Directory_Model_Currency_Import_Fixerio extends Mage_Directory_Model_
 
     /**
      * URL template for currency rates import (always uses EUR as base for free tier compatibility)
-     *
-     * @var string
      */
-    protected $_url = 'https://data.fixer.io/api/latest?access_key={{ACCESS_KEY}}&symbols={{SYMBOLS}}';
+    protected string $_url = 'https://data.fixer.io/api/latest?access_key={{ACCESS_KEY}}&symbols={{SYMBOLS}}';
 
     #[\Override]
     protected function _getTimeout(): int

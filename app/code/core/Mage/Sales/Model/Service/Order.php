@@ -16,15 +16,9 @@
  */
 class Mage_Sales_Model_Service_Order
 {
-    /**
-     * @var Mage_Sales_Model_Order
-     */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
-    /**
-     * @var Mage_Sales_Model_Convert_Order
-     */
-    protected $_convertor;
+    protected ?Mage_Sales_Model_Convert_Order $_convertor = null;
 
     public function __construct(Mage_Sales_Model_Order $order)
     {

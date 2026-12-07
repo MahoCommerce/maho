@@ -17,17 +17,13 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
 {
     /**
      * Order object
-     *
-     * @var Mage_Sales_Model_Order
      */
-    protected $_salesOrder   = null;
+    protected ?Mage_Sales_Model_Order $_salesOrder   = null;
 
     /**
      * Order field for setOrderFilter
-     *
-     * @var string
      */
-    protected $_orderField   = 'parent_id';
+    protected string $_orderField   = 'parent_id';
 
     /**
      * Set sales order model as parent collection object
@@ -50,10 +46,8 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
 
     /**
      * Retrieve sales order as parent collection object
-     *
-     * @return Mage_Sales_Model_Order|null
      */
-    public function getSalesOrder()
+    public function getSalesOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_salesOrder;
     }

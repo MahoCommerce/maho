@@ -1,6 +1,7 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
@@ -11,10 +12,8 @@ class Mage_Page_Block_Html_CookieNotice extends Mage_Core_Block_Template
 {
     /**
      * Get content for cookie restriction block
-     *
-     * @return string
      */
-    public function getCookieRestrictionBlockContent()
+    public function getCookieRestrictionBlockContent(): string
     {
         $blockIdentifier = Mage::helper('core/cookie')->getCookieRestrictionNoticeCmsBlockIdentifier();
         $block = Mage::getModel('cms/block')->setStoreId(Mage::app()->getStore()->getId());

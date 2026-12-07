@@ -12,22 +12,18 @@ class Mage_Adminhtml_Block_Promo_Catalog_Edit_Tab_Actions extends Mage_Adminhtml
 {
     /**
      * Prepare content for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('catalogrule')->__('Actions');
     }
 
     /**
      * Prepare title for tab
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('catalogrule')->__('Actions');
     }

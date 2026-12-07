@@ -18,7 +18,7 @@ class Mage_Widget_Model_Resource_Widget_Instance_Collection extends Mage_Core_Mo
      * @var array<string, array<string, string|\Maho\Db\Expr>>|null
      */
     #[\Override]
-    protected $_map = ['fields' => ['type' => 'instance_type']];
+    protected ?array $_map = ['fields' => ['type' => 'instance_type']];
 
     #[\Override]
     protected function _construct(): void

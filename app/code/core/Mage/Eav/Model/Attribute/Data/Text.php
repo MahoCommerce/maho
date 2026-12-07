@@ -34,7 +34,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value)
+    public function validateValue($value): true|array
     {
         $errors     = [];
         $attribute  = $this->getAttribute();
@@ -107,7 +107,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * @return $this
      */
     #[\Override]
-    public function restoreValue($value)
+    public function restoreValue($value): static
     {
         return $this->compactValue($value);
     }

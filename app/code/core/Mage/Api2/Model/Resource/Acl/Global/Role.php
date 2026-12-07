@@ -81,10 +81,8 @@ class Mage_Api2_Model_Resource_Acl_Global_Role extends Mage_Core_Model_Resource_
 
     /**
      * Get users
-     *
-     * @return array
      */
-    public function getRoleUsers(Mage_Api2_Model_Acl_Global_Role $role)
+    public function getRoleUsers(Mage_Api2_Model_Acl_Global_Role $role): array
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

@@ -11,14 +11,12 @@
 class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
 {
     #[\Override]
-    protected $_moduleName = 'Mage_ProductAlert';
+    protected ?string $_moduleName = 'Mage_ProductAlert';
 
     /**
      * Current product instance (override registry one)
-     *
-     * @var null|Mage_Catalog_Model_Product
      */
-    protected $_product = null;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * Get current product instance

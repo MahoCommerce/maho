@@ -15,10 +15,8 @@ class Mage_Directory_Model_Currency_Import_Exchangerateapi extends Mage_Director
     /**
      * URL for currency rates import (the open endpoint needs no credentials and always
      * answers with every currency it knows, so symbols are filtered on our side)
-     *
-     * @var string
      */
-    protected $_url = 'https://open.er-api.com/v6/latest/EUR';
+    protected string $_url = 'https://open.er-api.com/v6/latest/EUR';
 
     #[\Override]
     protected function _getTimeout(): int

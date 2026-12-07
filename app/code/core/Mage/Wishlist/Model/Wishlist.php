@@ -23,11 +23,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 {
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'wishlist';
+    protected string $_eventPrefix = 'wishlist';
     /**
      * Wishlist item collection
      *
@@ -37,10 +35,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Store filter for wishlist
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store = null;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Entity cache tag
@@ -48,7 +44,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @var string|bool|list<string>
      */
     #[\Override]
-    protected $_cacheTag = 'wishlist';
+    protected string|bool|array $_cacheTag = 'wishlist';
 
     /**
      * Initialize resource model
@@ -96,7 +92,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @param bool $create Create wishlist if don't exists
      * @return $this
      */
-    public function loadByCustomer($customer, $create = false): static
+    public function loadByCustomer($customer, bool $create = false): static
     {
         if ($customer instanceof Mage_Customer_Model_Customer) {
             $customerId = $customer->getId();
@@ -240,7 +236,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @param int $customerId
      * @return $this
      */
-    public function setCustomerId($customerId)
+    public function setCustomerId($customerId): static
     {
         return $this->setData($this->_getResource()->getCustomerIdFieldName(), $customerId);
     }
@@ -481,11 +477,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Add catalog product object data to wishlist
-     *
-     * @param   int $qty
-     * @param   bool $forciblySetQty
      */
-    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1, $forciblySetQty = false): Mage_Wishlist_Model_Item
+    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, float $qty = 1, bool $forciblySetQty = false): Mage_Wishlist_Model_Item
     {
         $newItem = false;
         $item = $this->getItemByProduct($product);
@@ -559,7 +552,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
         $isForceSetQuantity = !array_any(
             $this->getItemsCollection()->getItems(),
-            fn($wishlistItem) => $wishlistItem->getProductId() == $product->getId()
+            fn(\Mage_Wishlist_Model_Item $wishlistItem) => $wishlistItem->getProductId() == $product->getId()
                 && $wishlistItem->representProduct($product)
                 && $wishlistItem->getId() != $item->getId(),
         );

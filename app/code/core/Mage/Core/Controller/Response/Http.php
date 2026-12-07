@@ -587,7 +587,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptionOfMessage(string $message): bool
     {
-        return array_any($this->_exceptions, fn($e) => $message == $e->getMessage());
+        return array_any($this->_exceptions, fn(\Throwable $e) => $message == $e->getMessage());
     }
 
     /**
@@ -596,7 +596,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     public function hasExceptionOfCode(int $code): bool
     {
         $code = (int) $code;
-        return array_any($this->_exceptions, fn($e) => $code == $e->getCode());
+        return array_any($this->_exceptions, fn(\Throwable $e) => $code == $e->getCode());
     }
 
     /**
@@ -861,7 +861,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         // Extract all scripts and transform based on mode
         $deferred = preg_replace_callback(
             '#<script(\s[^>]*)?>([^<]*+(?:<(?!/script>)[^<]*+)*+)</script>#i',
-            function ($matches) use (&$scriptIndex, $mode, &$scripts) {
+            function (array $matches) use (&$scriptIndex, $mode, &$scripts) {
                 // For load on intent mode, transform scripts
                 if ($mode == Mage_Core_Model_Source_Js_Defer::MODE_LOAD_ON_INTENT) {
                     // Skip if contains our loader, is not JavaScript (JSON-LD, speculation rules, templates...), or has data-maho-nodefer

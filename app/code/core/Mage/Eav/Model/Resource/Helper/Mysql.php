@@ -15,7 +15,7 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
      *
      * @var array<string, string>
      */
-    protected $_ddlColumnTypes      = [
+    protected array $_ddlColumnTypes      = [
         Maho\Db\Ddl\Table::TYPE_BOOLEAN       => 'bool',
         Maho\Db\Ddl\Table::TYPE_TINYINT       => 'tinyint',
         Maho\Db\Ddl\Table::TYPE_SMALLINT      => 'smallint',
@@ -42,10 +42,8 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
 
     /**
      * Prepares value fields for unions depend on type
-     *
-     * @return string
      */
-    public function prepareEavAttributeValue(string $value, string $eavType)
+    public function prepareEavAttributeValue(string $value, string $eavType): string
     {
         return $value;
     }
@@ -58,10 +56,8 @@ class Mage_Eav_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Help
      * `lib/Maho/Db/Adapter/Pdo/Mysql.php::_initConnection()`). When strict
      * mode is active, columns from LEFT-JOINed tables (like t_d.value /
      * t_s.value in EAV reads) must be wrapped in an aggregate.
-     *
-     * @return string|Maho\Db\Expr
      */
-    public function wrapForGroupBy(Maho\Db\Expr|string $value)
+    public function wrapForGroupBy(Maho\Db\Expr|string $value): string|Maho\Db\Expr
     {
         if ($this->requiresStrictGroupBy()) {
             return new Maho\Db\Expr("MAX($value)");

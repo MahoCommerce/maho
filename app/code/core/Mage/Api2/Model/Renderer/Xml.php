@@ -25,10 +25,8 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
 
     /**
      * Chars for replacement in the tag name
-     *
-     * @var array
      */
-    protected $_replacementInTagName = [
+    protected array $_replacementInTagName = [
         '!' => '', '"' => '', '#' => '', '$' => '', '%' => '', '&' => '', '\'' => '',
         '(' => '', ')' => '', '*' => '', '+' => '', ',' => '', '/' => '', ';' => '',
         '<' => '', '=' => '', '>' => '', '?' => '', '@' => '', '[' => '', '\\' => '',
@@ -38,19 +36,15 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
 
     /**
      * Chars for replacement in the tag value
-     *
-     * @var array
      */
-    protected $_replacementInTagValue = [
+    protected array $_replacementInTagValue = [
         '&' => '&amp;', // replace "&" with HTML entity, because by default not replaced
     ];
 
     /**
      * Protected pattern for check chars in the begin of tag name
-     *
-     * @var string
      */
-    protected $_protectedTagNamePattern = '/^[0-9,.-]/';
+    protected string $_protectedTagNamePattern = '/^[0-9,.-]/';
 
     /**
      * Convert Array to XML
@@ -70,11 +64,9 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
     /**
      * Prepare convert data
      *
-     * @param array|\Maho\DataObject $data
-     * @param bool $root
      * @throws Exception
      */
-    protected function _prepareData($data, $root = false): array
+    protected function _prepareData(array|\Maho\DataObject $data, bool $root = false): array
     {
         if (!is_array($data) && !is_object($data)) {
             if ($root) {
@@ -100,10 +92,8 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
 
     /**
      * Prepare value
-     *
-     * @param string $value
      */
-    protected function _prepareValue($value): string
+    protected function _prepareValue(string $value): string
     {
         return str_replace(
             array_keys($this->_replacementInTagValue),
@@ -114,10 +104,8 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
 
     /**
      * Prepare key and replace unavailable chars
-     *
-     * @param string $key
      */
-    protected function _prepareKey($key): string
+    protected function _prepareKey(string $key): string
     {
         $key = str_replace(array_keys($this->_replacementInTagName), array_values($this->_replacementInTagName), $key);
         $key = trim($key, '_');

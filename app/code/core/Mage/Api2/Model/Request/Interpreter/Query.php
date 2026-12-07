@@ -8,6 +8,8 @@
  * @package Mage_Api2
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -47,7 +49,7 @@ class Mage_Api2_Model_Request_Interpreter_Query implements Mage_Api2_Model_Reque
      * @param  string $query The query to validate
      * @link   http://www.faqs.org/rfcs/rfc2396.html
      */
-    protected function _validateQuery($query): int|false
+    protected function _validateQuery(string $query): int|false
     {
         return preg_match(self::URI_VALIDATE_PATTERN, $query);
     }

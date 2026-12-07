@@ -33,24 +33,18 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Product websites table name
-     *
-     * @var string
      */
-    protected $_productWebsiteTable;
+    protected ?string $_productWebsiteTable = null;
 
     /**
      * Product categories table name
-     *
-     * @var string
      */
-    protected $_productCategoryTable;
+    protected ?string $_productCategoryTable = null;
 
     /**
      * Is add URL rewrites to collection flag
-     *
-     * @var bool
      */
-    protected $_addUrlRewrite                = false;
+    protected bool $_addUrlRewrite                = false;
 
     /**
      * Add URL rewrite for category
@@ -61,31 +55,25 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Is add minimal price to product collection flag
-     *
-     * @var bool
      */
-    protected $_addMinimalPrice              = false;
+    protected bool $_addMinimalPrice              = false;
 
     /**
      * Is add final price to product collection flag
-     *
-     * @var bool
      */
-    protected $_addFinalPrice                = false;
+    protected bool $_addFinalPrice                = false;
 
     /**
      * Cache for all ids
      *
      * @var list<int>|null
      */
-    protected $_allIdsCache                  = null;
+    protected ?array $_allIdsCache                  = null;
 
     /**
      * Is add tax percents to product collection flag
-     *
-     * @var bool
      */
-    protected $_addTaxPercents               = false;
+    protected bool $_addTaxPercents               = false;
 
     /**
      * Product limitation filters
@@ -101,10 +89,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      */
     protected $_productCountSelect           = null;
 
-    /**
-     * @var bool
-     */
-    protected $_isWebsiteFilter              = false;
+    protected bool $_isWebsiteFilter              = false;
 
     /**
      * Additional field filters, applied in _productLimitationJoinPrice().
@@ -112,7 +97,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @var list<list<string>>
      */
-    protected $_priceDataFieldFilters = [];
+    protected array $_priceDataFieldFilters = [];
 
     /**
      * Map of price fields
@@ -120,7 +105,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @var array<string, array<string, string|\Maho\Db\Expr>>|null
      */
     #[\Override]
-    protected $_map = ['fields' => [
+    protected ?array $_map = ['fields' => [
         'price'         => 'price_index.price',
         'final_price'   => 'price_index.final_price',
         'min_price'     => 'price_index.min_price',
@@ -131,59 +116,43 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Price expression sql
-     *
-     * @var string|null
      */
-    protected $_priceExpression;
+    protected ?string $_priceExpression = null;
 
     /**
      * Additional price expression sql part
-     *
-     * @var string|null
      */
-    protected $_additionalPriceExpression;
+    protected ?string $_additionalPriceExpression = null;
 
     /**
      * Max prise (statistics data)
-     *
-     * @var float|null
      */
-    protected $_maxPrice;
+    protected ?float $_maxPrice = null;
 
     /**
      * Min prise (statistics data)
-     *
-     * @var float|null
      */
-    protected $_minPrice;
+    protected ?float $_minPrice = null;
 
     /**
      * Prise standard deviation (statistics data)
-     *
-     * @var float|null
      */
-    protected $_priceStandardDeviation;
+    protected ?float $_priceStandardDeviation = null;
 
     /**
      * Prises count (statistics data)
-     *
-     * @var int|null
      */
-    protected $_pricesCount = null;
+    protected ?int $_pricesCount = null;
 
     /**
      * Cloned Select after dispatching 'catalog_prepare_price_select' event
-     *
-     * @var Maho\Db\Select
      */
-    protected $_catalogPreparePriceSelect = null;
+    protected ?Maho\Db\Select $_catalogPreparePriceSelect = null;
 
     /**
      * Catalog factory instance
-     *
-     * @var Mage_Catalog_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Catalog_Model_Factory $_factory = null;
 
     public function __construct()
     {
@@ -193,10 +162,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get cloned Select after dispatching 'catalog_prepare_price_select' event
-     *
-     * @return Maho\Db\Select|null
      */
-    public function getCatalogPreparedSelect()
+    public function getCatalogPreparedSelect(): ?Maho\Db\Select
     {
         return $this->_catalogPreparePriceSelect;
     }
@@ -204,10 +171,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Prepare additional price expression sql part
      *
-     * @param Maho\Db\Select $select
      * @return $this
      */
-    protected function _preparePriceExpressionParameters($select): static
+    protected function _preparePriceExpressionParameters(Maho\Db\Select $select): static
     {
         // prepare response object for event
         $response = new \Maho\DataObject();
@@ -267,10 +233,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get currency rate
-     *
-     * @return float
      */
-    public function getCurrencyRate()
+    public function getCurrencyRate(): float
     {
         return Mage::app()->getStore($this->getStoreId())->getCurrentCurrencyRate();
     }
@@ -353,10 +317,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Add collection filters by identifiers
      *
      * @param mixed $productId
-     * @param bool $exclude
      * @return $this
      */
-    public function addIdFilter($productId, $exclude = false): static
+    public function addIdFilter($productId, bool $exclude = false): static
     {
         if (empty($productId)) {
             $this->_setIsLoaded(true);
@@ -626,7 +589,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param string $attribute attribute code
      * @return array<int, array<int, DbValue>>
      */
-    public function getAllAttributeValues($attribute): array
+    public function getAllAttributeValues(string|false|null $attribute): array
     {
         $select    = clone $this->getSelect();
         $attribute = $this->getEntity()->getAttribute($attribute);
@@ -656,12 +619,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get SQL for get record count
-     *
-     * @param Maho\Db\Select|null $select
-     * @param bool $resetLeftJoins
-     * @return Maho\Db\Select
      */
-    protected function _getSelectCountSql($select = null, $resetLeftJoins = true)
+    protected function _getSelectCountSql(?Maho\Db\Select $select = null, bool $resetLeftJoins = true): Maho\Db\Select
     {
         $this->_renderFilters();
         $countSelect = (is_null($select))
@@ -710,10 +669,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Retrieve clear select
-     *
-     * @return Maho\Db\Select
      */
-    protected function _getClearSelect()
+    protected function _getClearSelect(): Maho\Db\Select
     {
         return $this->_buildClearSelect();
     }
@@ -724,7 +681,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param Maho\Db\Select $select
      * @return Maho\Db\Select
      */
-    protected function _buildClearSelect($select = null)
+    protected function _buildClearSelect(?Maho\Db\Select $select = null)
     {
         $select ??= clone $this->getSelect();
         $select->reset(Maho\Db\Select::ORDER);
@@ -870,7 +827,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param int|string $categoryId
      * @return $this
      */
-    public function addUrlRewrite($categoryId = ''): static
+    public function addUrlRewrite(int|string|null $categoryId = ''): static
     {
         $this->_addUrlRewrite = true;
         if (Mage::getStoreConfig(Mage_Catalog_Helper_Product::XML_PATH_PRODUCT_URL_USE_CATEGORY, $this->getStoreId())) {
@@ -1000,7 +957,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return list<int>
      */
-    public function getAllIdsCache(bool $resetCache = false)
+    public function getAllIdsCache(bool $resetCache = false): array
     {
         $ids = null;
         if (!$resetCache) {
@@ -1034,7 +991,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param int $websiteId
      * @return $this
      */
-    public function addPriceData($customerGroupId = null, $websiteId = null): static
+    public function addPriceData(?int $customerGroupId = null, ?int $websiteId = null): static
     {
         $this->_productLimitationFilters['use_price_index'] = true;
 
@@ -1110,10 +1067,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get require tax percent flag value
-     *
-     * @return bool
      */
-    public function requireTaxPercent()
+    public function requireTaxPercent(): bool
     {
         return $this->_addTaxPercents;
     }
@@ -1174,7 +1129,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     #[\Override]
-    public function addAttributeToSort($attribute, $dir = self::SORT_ORDER_ASC)
+    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC)
     {
         $attribute = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($attribute);
         if ($attribute == 'position') {

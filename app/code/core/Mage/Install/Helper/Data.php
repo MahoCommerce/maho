@@ -17,7 +17,7 @@ class Mage_Install_Helper_Data extends Mage_Core_Helper_Abstract
     ];
 
     #[\Override]
-    protected $_moduleName = 'Mage_Install';
+    protected ?string $_moduleName = 'Mage_Install';
 
     private static ?string $composerBinary = null;
     private static ?string $phpBinary = null;

@@ -93,7 +93,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_VAT_OFFLINE_FALLBACK = 'customer/vat_validation/offline_fallback';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Customer';
+    protected ?string $_moduleName = 'Mage_Customer';
 
     /**
      * VAT format regex patterns by country
@@ -147,10 +147,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK', 'XI',
     ];
 
-    /**
-     * @var Mage_Customer_Model_Customer|null
-     */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Customer groups collection
@@ -216,10 +213,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current (logged in) customer object
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCurrentCustomer()
+    public function getCurrentCustomer(): Mage_Customer_Model_Customer
     {
         return $this->getCustomer();
     }
@@ -482,7 +477,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $email
      */
-    public function getEmailConfirmationUrl(#[\SensitiveParameter] $email = null): string
+    public function getEmailConfirmationUrl(#[\SensitiveParameter] ?string $email = null): string
     {
         return $this->_getUrl('customer/account/confirmation', ['email' => $email]);
     }
@@ -502,10 +497,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve name prefix dropdown options
      *
-     * @param Mage_Core_Model_Store|int|string|null $store
      * @return array<string, string>|false
      */
-    public function getNamePrefixOptions($store = null): array|false
+    public function getNamePrefixOptions(Mage_Core_Model_Store|int|string|null $store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('prefix_options', $store),
@@ -515,10 +509,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve name suffix dropdown options
      *
-     * @param Mage_Core_Model_Store|int|string|null $store
      * @return array<string, string>|false
      */
-    public function getNameSuffixOptions($store = null): array|false
+    public function getNameSuffixOptions(Mage_Core_Model_Store|int|string|null $store = null): array|false
     {
         return $this->_prepareNamePrefixSuffixOptions(
             Mage::helper('customer/address')->getConfig('suffix_options', $store),
@@ -659,7 +652,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getDefaultCustomerGroupId($store = null): int
+    public function getDefaultCustomerGroupId(Mage_Core_Model_Store|string|int|null $store = null): int
     {
         return Mage::getStoreConfigAsInt(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $store);
     }
@@ -714,10 +707,9 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve customer group ID based on his VAT number
      *
      * @param string $customerCountryCode
-     * @param \Maho\DataObject $vatValidationResult
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, $vatValidationResult, $store = null): ?int
+    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): ?int
     {
         $groupId = null;
 
@@ -742,10 +734,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $countryCode
      * @param string $vatNumber
-     * @param string $requesterCountryCode
-     * @param string $requesterVatNumber
      */
-    public function checkVatNumber($countryCode, $vatNumber, $requesterCountryCode = '', $requesterVatNumber = ''): \Maho\DataObject
+    public function checkVatNumber(?string $countryCode, ?string $vatNumber, string $requesterCountryCode = '', string $requesterVatNumber = ''): \Maho\DataObject
     {
         $vatCountryCode = $this->_getCountryCodeForVatNumber($countryCode);
         $normalizedVat = $this->normalizeVatNumber($vatNumber);
@@ -918,23 +908,14 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if parameters are valid to send to VAT validation service
-     *
-     * @param string $countryCode
-     * @param string $vatNumber
-     * @param string $requesterCountryCode
-     * @param string $requesterVatNumber
      */
-    public function canCheckVatNumber($countryCode, $vatNumber, $requesterCountryCode, $requesterVatNumber): bool
+    public function canCheckVatNumber(string $countryCode, string $vatNumber, string $requesterCountryCode, string $requesterVatNumber): bool
     {
         $result = true;
         /** @var Mage_Core_Helper_Data $coreHelper */
         $coreHelper = Mage::helper('core');
 
-        if (!is_string($countryCode)
-            || !is_string($vatNumber)
-            || !is_string($requesterCountryCode)
-            || !is_string($requesterVatNumber)
-            || empty($countryCode)
+        if (empty($countryCode)
             || !$coreHelper->isCountryInEU($countryCode)
             || empty($vatNumber)
             || (empty($requesterCountryCode) && !empty($requesterVatNumber))
@@ -951,10 +932,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Get VAT class
      *
      * @param string $customerCountryCode
-     * @param \Maho\DataObject $vatValidationResult
-     * @param Mage_Core_Model_Store|string|int|null $store
      */
-    public function getCustomerVatClass($customerCountryCode, $vatValidationResult, $store = null): string
+    public function getCustomerVatClass(?string $customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): string
     {
         $isVatNumberValid = $vatValidationResult->getIsValid();
 

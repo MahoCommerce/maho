@@ -12,10 +12,7 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Widget_Form_Renderer_Fieldset_Element extends Mage_Adminhtml_Block_Template implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
-    /**
-     * @var Maho\Data\Form\Element\AbstractElement
-     */
-    protected $_element;
+    protected ?Maho\Data\Form\Element\AbstractElement $_element = null;
 
     #[\Override]
     protected function _construct()

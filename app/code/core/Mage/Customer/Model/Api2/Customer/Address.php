@@ -49,12 +49,8 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
     /**
      * Get region id by name or code
      * If id is not found then return passed $region
-     *
-     * @param string $region
-     * @param string $countryId
-     * @return int|string
      */
-    protected function _getRegionIdByNameOrCode($region, $countryId)
+    protected function _getRegionIdByNameOrCode(string $region, string $countryId): int|string
     {
         /** @var Mage_Directory_Model_Resource_Region_Collection $collection */
         $collection = Mage::getResourceModel('directory/region_collection');
@@ -73,10 +69,8 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
 
     /**
      * Load customer address by id
-     *
-     * @param int $id
      */
-    protected function _loadCustomerAddressById($id): Mage_Customer_Model_Address
+    protected function _loadCustomerAddressById(int $id): Mage_Customer_Model_Address
     {
         /** @var Mage_Customer_Model_Address $address */
         $address = Mage::getModel('customer/address')->load($id);
@@ -92,10 +86,9 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
     /**
      * Load customer by id
      *
-     * @param int $id
      * @throws Mage_Api2_Exception
      */
-    protected function _loadCustomerById($id): Mage_Customer_Model_Customer
+    protected function _loadCustomerById(int $id): Mage_Customer_Model_Customer
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')->load($id);

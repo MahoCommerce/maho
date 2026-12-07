@@ -207,14 +207,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Deserialize renders from string
      *
-     * @param string $renders
      * @return $this
      */
-    public function deserializeRenders($renders): static
+    public function deserializeRenders(string $renders): static
     {
-        if (!is_string($renders)) {
-            return $this;
-        }
 
         $renders = explode('|', $renders);
         while (!empty($renders)) {

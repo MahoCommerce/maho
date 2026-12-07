@@ -35,7 +35,7 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     public bool $hasDeferredImages = false;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     protected ?Mage_Catalog_Model_Product $product = null;
 
@@ -195,10 +195,8 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
 
     /**
      * Set the skin path of the placeholder for a product with no image.
-     *
-     * @param string $fileName
      */
-    public function placeholder($fileName): void
+    public function placeholder(string $fileName): void
     {
         $this->placeholder = $fileName;
     }
@@ -292,14 +290,12 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param string $fileName
-     * @param string $position
      * @param string $size
      * @param int $imageOpacity
      * @return $this
      */
     #[\Deprecated(message: 'the store config sets the watermark of all product images', since: '26.11')]
-    public function watermark($fileName, $position, $size = null, $imageOpacity = null): static
+    public function watermark(string $fileName, string $position, ?string $size = null, ?int $imageOpacity = null): static
     {
         return $this;
     }

@@ -210,7 +210,7 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
      * @param string $fieldAlias alias to refer to this field by
      * @return $this
      */
-    public function addFieldMap($fieldId, $fieldAlias): static
+    public function addFieldMap(string $fieldId, string $fieldAlias): static
     {
         $this->_fields[$fieldAlias] = $fieldId;
         return $this;

@@ -22,10 +22,8 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
 {
     /**
      * Current Subscriber
-     *
-     * @var Mage_Newsletter_Model_Subscriber|null
      */
-    protected $_subscriber = null;
+    protected ?Mage_Newsletter_Model_Subscriber $_subscriber = null;
 
     /**
      * Initialize Newsletter Problem Model
@@ -72,10 +70,8 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Subscriber
-     *
-     * @return Mage_Newsletter_Model_Subscriber|null
      */
-    public function getSubscriber()
+    public function getSubscriber(): ?Mage_Newsletter_Model_Subscriber
     {
         if (!$this->getSubscriberId()) {
             return null;

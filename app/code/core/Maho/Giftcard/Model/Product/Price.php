@@ -18,10 +18,9 @@ class Maho_Giftcard_Model_Product_Price extends Mage_Catalog_Model_Product_Type_
      * Returns minimum possible gift card amount for display
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return float|null
      */
     #[\Override]
-    public function getPrice($product)
+    public function getPrice($product): ?float
     {
         // If custom price is set (from cart), use that
         if ($product->getCustomPrice()) {

@@ -11,35 +11,24 @@
 class Mage_Sales_Model_Resource_Order_Shipment extends Mage_Sales_Model_Resource_Order_Abstract
 {
     #[\Override]
-    protected $_serializableFields = [
+    protected array $_serializableFields = [
         'packages' => [null, []],
     ];
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix                  = 'sales_order_shipment_resource';
+    protected string $_eventPrefix                  = 'sales_order_shipment_resource';
 
     /**
      * Is grid available
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_grid                         = true;
+    protected bool $_grid                         = true;
 
-    /**
-     * @var bool
-     */
     #[\Override]
-    protected $_useIncrementId               = true;
+    protected bool $_useIncrementId               = true;
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_entityTypeForIncrementId     = 'shipment';
+    protected string $_entityTypeForIncrementId     = 'shipment';
 
     #[\Override]
     protected function _construct(): void

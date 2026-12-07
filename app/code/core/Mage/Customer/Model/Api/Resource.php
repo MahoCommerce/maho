@@ -15,24 +15,18 @@ class Mage_Customer_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 {
     /**
      * Default ignored attribute codes
-     *
-     * @var array
      */
-    protected $_ignoredAttributeCodes = ['entity_id', 'attribute_set_id', 'entity_type_id'];
+    protected array $_ignoredAttributeCodes = ['entity_id', 'attribute_set_id', 'entity_type_id'];
 
     /**
      * Default ignored attribute types
-     *
-     * @var array
      */
-    protected $_ignoredAttributeTypes = [];
+    protected array $_ignoredAttributeTypes = [];
 
     /**
      * Check is attribute allowed
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      */
-    protected function _isAllowedAttribute($attribute, ?array $filter = null): bool
+    protected function _isAllowedAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?array $filter = null): bool
     {
         if (!is_null($filter)
             && !(in_array($attribute->getAttributeCode(), $filter)

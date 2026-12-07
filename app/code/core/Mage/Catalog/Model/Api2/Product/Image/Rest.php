@@ -20,10 +20,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
 
     /**
      * Allowed MIME types for image
-     *
-     * @var array
      */
-    protected $_mimeTypes = [
+    protected array $_mimeTypes = [
         'image/webp' => 'webp',
         'image/avif' => 'avif',
         'image/jpg'  => 'jpg',
@@ -99,10 +97,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
 
     /**
      * Create image data representation for API
-     *
-     * @param array $image
      */
-    protected function _formatImageData($image): array
+    protected function _formatImageData(array $image): array
     {
         return [
             'id'        => $image['value_id'],
@@ -116,10 +112,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
 
     /**
      * Retrieve image types assigned to product (base, small, thumbnail)
-     *
-     * @param string $imageFile
      */
-    protected function _getImageTypesAssignedToProduct($imageFile): array
+    protected function _getImageTypesAssignedToProduct(string $imageFile): array
     {
         $types = [];
         foreach ($this->_getProduct()->getMediaAttributes() as $attribute) {
@@ -161,10 +155,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      * Retrieve file extension using MIME type
      *
      * @throws Mage_Api2_Exception
-     * @param string $mimeType
-     * @return string
      */
-    protected function _getExtensionByMimeType($mimeType)
+    protected function _getExtensionByMimeType(string $mimeType): string
     {
         if (!array_key_exists($mimeType, $this->_mimeTypes)) {
             $this->_critical('Unsuppoted image MIME type', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
@@ -176,10 +168,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
      * Get file URI by its id. File URI is used by media backend to identify image
      *
      * @throws Mage_Api2_Exception
-     * @param int $imageId
-     * @return string
      */
-    protected function _getImageFileById($imageId)
+    protected function _getImageFileById(int $imageId): string
     {
         $file = null;
         $mediaGalleryData = $this->_getProduct()->getData('media_gallery');

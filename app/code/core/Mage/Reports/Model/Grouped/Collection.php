@@ -14,14 +14,12 @@
 class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]
-    protected $_itemObjectClass = Mage_Adminhtml_Model_Report_Item::class;
+    protected string $_itemObjectClass = Mage_Adminhtml_Model_Report_Item::class;
 
     /**
      * Column name for group by clause
-     *
-     * @var string
      */
-    protected $_columnGroupBy       = null;
+    protected ?string $_columnGroupBy       = null;
 
     /**
      * Collection resource
@@ -36,7 +34,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      * @param string $column
      * @return $this
      */
-    public function setColumnGroupBy($column): static
+    public function setColumnGroupBy(?string $column): static
     {
         $this->_columnGroupBy = (string) $column;
         return $this;

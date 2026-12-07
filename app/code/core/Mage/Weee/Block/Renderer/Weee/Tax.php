@@ -8,6 +8,8 @@
  * @package Mage_Weee
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -15,10 +17,8 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 {
     /**
      * Object being rendered
-     *
-     * @var \Maho\Data\Form\Element\AbstractElement
      */
-    protected $_element = null;
+    protected ?\Maho\Data\Form\Element\AbstractElement $_element = null;
 
     /**
      * List of countries
@@ -209,10 +209,8 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Retrieve add button html
-     *
-     * @return string
      */
-    public function getAddButtonHtml()
+    public function getAddButtonHtml(): string
     {
         $this->getChild('add_button')->setData('aria_labelledby', $this->getElement()->getHtmlId() . '-label');
         return $this->getChildHtml('add_button');

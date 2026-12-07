@@ -44,7 +44,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * should be used to load the email template
      * @return   $this|null
      */
-    public function loadByConfigPath($configPath): ?static
+    public function loadByConfigPath(string $configPath): ?static
     {
         $templateId = Mage::getStoreConfig($configPath);
 
@@ -90,7 +90,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      *
      * @param  Mage_Core_Model_Store|int|string $store
      */
-    protected function _getLogoUrl($store): string
+    protected function _getLogoUrl(\Mage_Core_Model_Store|int|string|null $store): string
     {
         $store = Mage::app()->getStore($store);
         $fileName = $store->getConfig(self::XML_PATH_DESIGN_EMAIL_LOGO);
@@ -125,7 +125,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      * @param array<string, mixed> $variables
      * @return array<string, mixed>
      */
-    protected function _addEmailVariables(array $variables, int $storeId)
+    protected function _addEmailVariables(array $variables, int $storeId): array
     {
         $variables['store'] ??= Mage::app()->getStore($storeId);
         $variables['logo_url'] ??= $this->_getLogoUrl($storeId);
@@ -183,7 +183,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      *
      * @param string $filename
      */
-    protected function _getCssFileContent($filename): string
+    protected function _getCssFileContent(string|true $filename): string
     {
         $storeId = $this->getDesignConfig()->getStore();
         $area = $this->getDesignConfig()->getArea();

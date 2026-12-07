@@ -14,25 +14,22 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
     public const string PAYMENT_INFO_REFERENCE_ID      = 'ba_reference_id';
 
     #[\Override]
-    protected $_infoBlockType = 'sales/payment_info_billing_agreement';
+    protected string $_infoBlockType = 'sales/payment_info_billing_agreement';
     #[\Override]
-    protected $_formBlockType = 'sales/payment_form_billing_agreement';
+    protected string $_formBlockType = 'sales/payment_form_billing_agreement';
 
     /**
      * Is method instance available
-     *
-     * @var null|bool
      */
-    protected $_isAvailable = null;
+    protected ?bool $_isAvailable = null;
 
     /**
      * Check whether method is available
      *
      * @param Mage_Sales_Model_Quote|null $quote
-     * @return bool
      */
     #[\Override]
-    public function isAvailable($quote = null)
+    public function isAvailable($quote = null): bool
     {
         if (is_null($this->_isAvailable)) {
             if (is_object($quote) && $quote->getCustomer()) {
@@ -57,7 +54,7 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function assignData($data)
+    public function assignData($data): static
     {
         $result = parent::assignData($data);
 

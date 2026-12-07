@@ -15,32 +15,24 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
 {
     /**
      * Is grid available
-     *
-     * @var bool
      */
-    protected $_grid                         = false;
+    protected bool $_grid                         = false;
 
     /**
      * Use additional is object new check for this resource
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_useIsObjectNew               = true;
+    protected bool $_useIsObjectNew               = true;
 
     /**
      * Flag for using of increment id
-     *
-     * @var bool
      */
-    protected $_useIncrementId               = false;
+    protected bool $_useIncrementId               = false;
 
     /**
      * Entity code for increment id (Eav entity code)
-     *
-     * @var string
      */
-    protected $_entityTypeForIncrementId     = '';
+    protected string $_entityTypeForIncrementId     = '';
 
     /**
      * Grid virtual columns: each alias maps to the joined table, the join condition and the column
@@ -54,15 +46,9 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      */
     protected ?array $_gridColumns = null;
 
-    /**
-     * @var string
-     */
-    protected $_eventPrefix                  = 'sales_resource';
+    protected string $_eventPrefix                  = 'sales_resource';
 
-    /**
-     * @var string
-     */
-    protected $_eventObject                  = 'resource';
+    protected string $_eventObject                  = 'resource';
 
     /**
      * Add new virtual grid column

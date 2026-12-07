@@ -23,7 +23,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     public const int TEMPORARY_URL_LIFETIME = 60;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Downloadable';
+    protected ?string $_moduleName = 'Mage_Downloadable';
 
     /**
      * Type of link
@@ -34,10 +34,8 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
     /**
      * Resource file: a URL, or for a file link its path on the downloadable mount
-     *
-     * @var string
      */
-    protected $_resourceFile    = null;
+    protected ?string $_resourceFile    = null;
 
     /**
      * Resource open handle
@@ -55,17 +53,13 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
     /**
      * MIME Content-type for a file
-     *
-     * @var string
      */
-    protected $_contentType     = 'application/octet-stream';
+    protected string $_contentType     = 'application/octet-stream';
 
     /**
      * File name
-     *
-     * @var string
      */
-    protected $_fileName        = 'download';
+    protected string $_fileName        = 'download';
 
     protected bool $resourceChecked = false;
 
@@ -240,7 +234,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setResource($resourceFile, $linkType = self::LINK_TYPE_FILE): static
+    public function setResource(?string $resourceFile, $linkType = self::LINK_TYPE_FILE): static
     {
         if (self::LINK_TYPE_FILE == $linkType) {
             $legacyDir = Mage::getBaseDir('media') . DS . 'downloadable';
@@ -302,20 +296,16 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Http Request Object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
-    public function getHttpRequest()
+    public function getHttpRequest(): Mage_Core_Controller_Request_Http
     {
         return Mage::app()->getFrontController()->getRequest();
     }
 
     /**
      * Retrieve Http Response Object
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
-    public function getHttpResponse()
+    public function getHttpResponse(): Mage_Core_Controller_Response_Http
     {
         return Mage::app()->getFrontController()->getResponse();
     }

@@ -140,9 +140,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param string $sku
      * @param array $productData
      * @param string $store
-     * @return int
      */
-    public function create($type, $set, $sku, $productData, $store = null)
+    public function create($type, $set, $sku, $productData, $store = null): int
     {
         if (!$type || !$set || !$sku) {
             $this->_fault('data_invalid');
@@ -231,11 +230,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      *  Set additional data before product saved
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $productData
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _prepareDataForSave($product, $productData)
+    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array $productData)
     {
         if (isset($productData['website_ids']) && is_array($productData['website_ids'])) {
             $product->setWebsiteIds($productData['website_ids']);
@@ -392,10 +389,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Check if product type exists
      *
-     * @param string $productType
      * @throw Mage_Api_Exception
      */
-    protected function _checkProductTypeExists($productType)
+    protected function _checkProductTypeExists(string $productType)
     {
         if (!array_key_exists($productType, Mage::getModel('catalog/product_type')->getOptionArray())) {
             $this->_fault('product_type_not_exists');
@@ -405,10 +401,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Check if attributeSet is exits and in catalog_product entity group type
      *
-     * @param int $attributeSetId
      * @throw Mage_Api_Exception
      */
-    protected function _checkProductAttributeSet($attributeSetId)
+    protected function _checkProductAttributeSet(int $attributeSetId)
     {
         $attributeSet = Mage::getModel('eav/entity_attribute_set')->load($attributeSetId);
         if (is_null($attributeSet->getId())) {

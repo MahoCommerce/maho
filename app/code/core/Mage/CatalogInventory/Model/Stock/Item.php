@@ -51,32 +51,26 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * @var float|false
      */
-    protected $_qtyIncrements;
+    protected float|false|null $_qtyIncrements = null;
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'cataloginventory_stock_item';
+    protected string $_eventPrefix = 'cataloginventory_stock_item';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getItem() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'item';
+    protected string $_eventObject = 'item';
 
     /**
      * Associated product instance
-     *
-     * @var Mage_Catalog_Model_Product|null
      */
-    protected $_productInstance = null;
+    protected ?Mage_Catalog_Model_Product $_productInstance = null;
 
     /**
      * Customer group id
@@ -306,7 +300,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return float|false
      */
-    public function getQtyIncrements()
+    public function getQtyIncrements(): float|false
     {
         if ($this->_qtyIncrements === null) {
             if ($this->getEnableQtyIncrements()) {
@@ -384,10 +378,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Returns suggested qty that satisfies qty increments and minQty/maxQty/minSaleQty/maxSaleQty conditions
      * or original qty if such value does not exist
-     *
-     * @return int|float
      */
-    public function suggestQty(float|int $qty)
+    public function suggestQty(float|int $qty): int|float
     {
         // We do not manage stock
         if ($qty <= 0 || !$this->getManageStock()) {
@@ -424,11 +416,11 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * Second parameter of this method specifies quantity of this product in whole shopping cart
      * which should be checked for stock availability
      *
-     * @param mixed $qty quantity of this item (item qty x parent item qty)
-     * @param mixed $summaryQty quantity of this product
+     * @param float|int|string|null $qty quantity of this item (item qty x parent item qty), also a localized string
+     * @param float $summaryQty quantity of this product
      * @param mixed $origQty original qty of item (not multiplied on parent item qty)
      */
-    public function checkQuoteItemQty($qty, $summaryQty, $origQty = 0): \Maho\DataObject
+    public function checkQuoteItemQty(float|int|string|null $qty, float $summaryQty, $origQty = 0): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         $result->setHasError(false);
@@ -575,7 +567,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @param int|float $qty
      */
-    public function checkQtyIncrements($qty): \Maho\DataObject
+    public function checkQtyIncrements(int|float|string|null $qty): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         if ($this->getSuppressCheckQtyIncrements()) {
@@ -607,10 +599,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Add join for catalog in stock field to product collection
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
      * @return $this
      */
-    public function addCatalogInventoryToProductCollection($productCollection): static
+    public function addCatalogInventoryToProductCollection(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         $this->_getResource()->addCatalogInventoryToProductCollection($productCollection);
         return $this;

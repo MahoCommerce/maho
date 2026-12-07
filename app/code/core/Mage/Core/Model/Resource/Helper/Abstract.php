@@ -19,24 +19,18 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 {
     /**
      * Read adapter instance
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_readAdapter;
+    protected ?Maho\Db\Adapter\AdapterInterface $_readAdapter = null;
 
     /**
      * Write adapter instance
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_writeAdapter;
+    protected ?Maho\Db\Adapter\AdapterInterface $_writeAdapter = null;
 
     /**
      * Resource helper module prefix
-     *
-     * @var string
      */
-    protected $_modulePrefix;
+    protected ?string $_modulePrefix = null;
 
     /**
      * Initialize resource helper instance
@@ -55,9 +49,7 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
      */
     protected function _getReadAdapter()
     {
-        if ($this->_readAdapter === null) {
-            $this->_readAdapter = $this->_getConnection('read');
-        }
+        $this->_readAdapter ??= $this->_getConnection('read');
 
         return $this->_readAdapter;
     }
@@ -69,9 +61,7 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
      */
     protected function _getWriteAdapter()
     {
-        if ($this->_writeAdapter === null) {
-            $this->_writeAdapter = $this->_getConnection('write');
-        }
+        $this->_writeAdapter ??= $this->_getConnection('write');
 
         return $this->_writeAdapter;
     }

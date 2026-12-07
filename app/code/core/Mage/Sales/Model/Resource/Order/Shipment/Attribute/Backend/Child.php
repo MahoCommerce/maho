@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Order_Shipment_Attribute_Backend_Child extends M
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         if ($object->getShipment()) {
             $object->setParentId($object->getShipment()->getId());

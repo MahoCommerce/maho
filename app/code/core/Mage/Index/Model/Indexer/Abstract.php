@@ -19,14 +19,12 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
     /**
      * @var array<string, list<string>>
      */
-    protected $_matchedEntities = [];
+    protected array $_matchedEntities = [];
 
     /**
      * Whether the indexer should be displayed on process/list page
-     *
-     * @var bool
      */
-    protected $_isVisible = true;
+    protected bool $_isVisible = true;
 
     /**
      * Whether a partial reindex of this indexer uses the _tmp tables that all processes share
@@ -42,10 +40,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Get Indexer description
-     *
-     * @return string
      */
-    public function getDescription()
+    public function getDescription(): string
     {
         return '';
     }
@@ -96,11 +92,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Check if indexer matched specific entity and action type
-     *
-     * @param   string $entity
-     * @param   string $type
      */
-    public function matchEntityAndType($entity, $type): bool
+    public function matchEntityAndType(string $entity, string $type): bool
     {
         if (!isset($this->_matchedEntities[$entity])) {
             return false;
@@ -176,10 +169,8 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
 
     /**
      * Whether the indexer should be displayed on process/list page
-     *
-     * @return bool
      */
-    public function isVisible()
+    public function isVisible(): bool
     {
         return $this->_isVisible;
     }

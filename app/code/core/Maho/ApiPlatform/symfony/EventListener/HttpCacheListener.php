@@ -132,7 +132,7 @@ class HttpCacheListener
     {
         return array_any(
             self::PUBLIC_PATHS,
-            fn($publicPath) => $path === $publicPath || str_starts_with($path, $publicPath . '/'),
+            fn(string $publicPath) => $path === $publicPath || str_starts_with($path, $publicPath . '/'),
         );
     }
 }

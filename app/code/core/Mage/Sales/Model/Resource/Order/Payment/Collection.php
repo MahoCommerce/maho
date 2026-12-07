@@ -13,17 +13,11 @@
  */
 class Mage_Sales_Model_Resource_Order_Payment_Collection extends Mage_Sales_Model_Resource_Order_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_payment_collection';
+    protected string $_eventPrefix    = 'sales_order_payment_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'order_payment_collection';
+    protected string $_eventObject    = 'order_payment_collection';
 
     #[\Override]
     protected function _construct(): void

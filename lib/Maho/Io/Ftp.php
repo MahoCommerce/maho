@@ -26,21 +26,19 @@ class Ftp extends \Maho\Io
      *
      * @var array<string, mixed>
      */
-    protected $_config;
+    protected ?array $_config = null;
 
     /**
      * An FTP connection
      *
      * @var Connection|false
      */
-    protected $_conn;
+    protected Connection|false|null $_conn = null;
 
     /**
      * Error code
-     *
-     * @var int
      */
-    protected $_error;
+    protected ?int $_error = null;
 
     protected string|false|null $_tmpFilename = null;
 

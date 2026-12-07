@@ -13,15 +13,9 @@
  */
 class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Resource_Abstract
 {
-    /**
-     * @var float
-     */
-    protected $_rate               = 1;
+    protected float $_rate               = 1;
 
-    /**
-     * @var int
-     */
-    protected $_customerGroupId;
+    protected ?int $_customerGroupId = null;
 
     #[\Override]
     protected function _construct(): void
@@ -34,10 +28,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
         $this->_rate = $rate;
     }
 
-    /**
-     * @return float
-     */
-    public function getRate()
+    public function getRate(): float
     {
         if (!$this->_rate) {
             $this->_rate = 1;

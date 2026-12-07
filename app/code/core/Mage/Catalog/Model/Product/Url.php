@@ -16,17 +16,13 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * URL instance
-     *
-     * @var Mage_Core_Model_Url
      */
-    protected $_url;
+    protected ?Mage_Core_Model_Url $_url = null;
 
     /**
      * URL Rewrite Instance
-     *
-     * @var Mage_Core_Model_Url_Rewrite
      */
-    protected $_urlRewrite;
+    protected ?Mage_Core_Model_Url_Rewrite $_urlRewrite = null;
 
     /**
      * Factory instance
@@ -52,27 +48,19 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Retrieve URL Instance
-     *
-     * @return Mage_Core_Model_Url
      */
-    public function getUrlInstance()
+    public function getUrlInstance(): Mage_Core_Model_Url
     {
-        if ($this->_url === null) {
-            $this->_url = Mage::getModel('core/url');
-        }
+        $this->_url ??= Mage::getModel('core/url');
         return $this->_url;
     }
 
     /**
      * Retrieve URL Rewrite Instance
-     *
-     * @return Mage_Core_Model_Url_Rewrite
      */
-    public function getUrlRewrite()
+    public function getUrlRewrite(): Mage_Core_Model_Url_Rewrite
     {
-        if ($this->_urlRewrite === null) {
-            $this->_urlRewrite = $this->_factory->getUrlRewriteInstance();
-        }
+        $this->_urlRewrite ??= $this->_factory->getUrlRewriteInstance();
         return $this->_urlRewrite;
     }
 

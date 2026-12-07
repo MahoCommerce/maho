@@ -18,24 +18,18 @@ class Node extends \Maho\DataObject
 {
     /**
      * Parent node
-     *
-     * @var Node
      */
-    protected $_parent;
+    protected ?Node $_parent = null;
 
     /**
      * Main tree object
-     *
-     * @var Tree
      */
-    protected $_tree;
+    protected ?Tree $_tree = null;
 
     /**
      * Child nodes
-     *
-     * @var NodeCollection
      */
-    protected $_childNodes;
+    protected ?NodeCollection $_childNodes = null;
 
     /**
      * Node ID field name
@@ -167,10 +161,8 @@ class Node extends \Maho\DataObject
 
     /**
      * Load node children
-     *
-     * @param   int  $recursionLevel
      */
-    public function loadChildren($recursionLevel = 0): static
+    public function loadChildren(int $recursionLevel = 0): static
     {
         $this->_tree->load($this, $recursionLevel);
         return $this;

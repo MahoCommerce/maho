@@ -16,9 +16,9 @@ class Mage_Reports_Block_Product_Widget_Bestsellers extends Mage_Catalog_Block_P
     public const string DEFAULT_PERIOD = 'all_time';
 
     #[\Override]
-    protected $_pageVarName = 'bs';
+    protected string $_pageVarName = 'bs';
     #[\Override]
-    protected $_cacheKeyPrefix = 'REPORTS_PRODUCT_WIDGET_BESTSELLERS';
+    protected string $_cacheKeyPrefix = 'REPORTS_PRODUCT_WIDGET_BESTSELLERS';
 
     public function getPeriod(): string
     {

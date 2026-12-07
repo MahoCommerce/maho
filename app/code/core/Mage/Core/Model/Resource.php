@@ -53,10 +53,9 @@ class Mage_Core_Model_Resource
     /**
      * Creates a connection to resource whenever needed
      *
-     * @param string $name
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    public function getConnection($name)
+    public function getConnection(string $name)
     {
         if (isset($this->_connections[$name])) {
             $connection = $this->_connections[$name];
@@ -298,10 +297,9 @@ class Mage_Core_Model_Resource
     /**
      * Retrieve default connection name by required connection name
      *
-     * @param string $requiredConnectionName
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    protected function _getDefaultConnection($requiredConnectionName)
+    protected function _getDefaultConnection(string $requiredConnectionName): Maho\Db\Adapter\AdapterInterface|false
     {
         if (str_contains($requiredConnectionName, 'read')) {
             return $this->getConnection(self::DEFAULT_READ_RESOURCE);
@@ -402,10 +400,9 @@ class Mage_Core_Model_Resource
     /**
      * Get mapped table name
      *
-     * @param string $tableName
      * @return bool|string
      */
-    public function getMappedTableName($tableName)
+    public function getMappedTableName(string $tableName)
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }

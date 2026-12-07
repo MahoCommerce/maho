@@ -33,11 +33,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix                         = 'eav_entity_attribute';
+    protected string $_eventPrefix                         = 'eav_entity_attribute';
 
     public const int ATTRIBUTE_CODE_MAX_LENGTH                 = 64;
 
@@ -56,15 +54,13 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getAttribute() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'attribute';
+    protected string $_eventObject = 'attribute';
 
     public const string CACHE_TAG         = 'EAV_ATTRIBUTE';
     #[\Override]
-    protected $_cacheTag    = 'EAV_ATTRIBUTE';
+    protected string|bool|array $_cacheTag    = 'EAV_ATTRIBUTE';
 
     /**
      * Retrieve default attribute backend model by attribute code

@@ -77,7 +77,7 @@ abstract class AbstractAction implements ActionInterface
      *
      * @param array<string, string> $params
      */
-    public function setParams($params): AbstractAction
+    public function setParams(array $params): AbstractAction
     {
         $this->_params = $params;
         return $this;

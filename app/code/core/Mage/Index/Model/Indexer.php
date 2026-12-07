@@ -12,17 +12,13 @@ class Mage_Index_Model_Indexer
 {
     /**
      * Collection of available processes
-     *
-     * @var Mage_Index_Model_Resource_Process_Collection|null
      */
-    protected $_processesCollection;
+    protected ?Mage_Index_Model_Resource_Process_Collection $_processesCollection = null;
 
     /**
      * Whether table changes are allowed
-     *
-     * @var bool
      */
-    protected $_allowTableChanges = true;
+    protected bool $_allowTableChanges = true;
 
     /**
      * Current processing event(s)
@@ -49,10 +45,8 @@ class Mage_Index_Model_Indexer
 
     /**
      * Get collection of all available processes
-     *
-     * @return Mage_Index_Model_Resource_Process_Collection
      */
-    public function getProcessesCollection()
+    public function getProcessesCollection(): Mage_Index_Model_Resource_Process_Collection
     {
         $this->_processesCollection ??= Mage::getResourceModel('index/process_collection');
         return $this->_processesCollection;
@@ -79,7 +73,7 @@ class Mage_Index_Model_Indexer
      * @param string $code
      * @return Mage_Index_Model_Process|false
      */
-    public function getProcessByCode($code)
+    public function getProcessByCode(?string $code)
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getIndexerCode() == $code) {
@@ -132,11 +126,9 @@ class Mage_Index_Model_Indexer
      * Indexing all pending events.
      * Events set can be limited by event entity and type
      *
-     * @param   null | string $entity
-     * @param   null | string $type
      * @throws Exception
      */
-    public function indexEvents($entity = null, $type = null): static
+    public function indexEvents(?string $entity = null, ?string $type = null): static
     {
         Mage::dispatchEvent('start_index_events' . $this->_getEventTypeName($entity, $type));
 
@@ -359,9 +351,8 @@ class Mage_Index_Model_Indexer
      * Check if the event will be processed and disable/enable keys in index tables
      *
      * @param mixed|Mage_Index_Model_Process $process
-     * @param bool $enable
      */
-    protected function _changeProcessKeyStatus($process, $enable = true): bool
+    protected function _changeProcessKeyStatus($process, bool $enable = true): bool
     {
         $event = $this->_currentEvent;
         if ($process instanceof Mage_Index_Model_Process
@@ -407,11 +398,8 @@ class Mage_Index_Model_Indexer
 
     /**
      * Get event type name
-     *
-     * @param null|string $entityType
-     * @param null|string $eventType
      */
-    protected function _getEventTypeName($entityType = null, $eventType = null): string
+    protected function _getEventTypeName(?string $entityType = null, ?string $eventType = null): string
     {
         $eventName = $entityType . '_' . $eventType;
         $eventName = trim($eventName, '_');

@@ -57,9 +57,9 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     public const int STATUS_RETURNED       = 4; // When qty ordered = qty returned // not used at the moment
 
     #[\Override]
-    protected $_eventPrefix = 'sales_order_item';
+    protected string $_eventPrefix = 'sales_order_item';
     #[\Override]
-    protected $_eventObject = 'item';
+    protected string $_eventObject = 'item';
 
     /**
      * @var array<int, string>|null the label of each item status, by status ID
@@ -68,10 +68,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Order instance
-     *
-     * @var Mage_Sales_Model_Order|null
      */
-    protected $_order       = null;
+    protected ?Mage_Sales_Model_Order $_order       = null;
 
     protected ?Mage_Sales_Model_Order_Item $_parentItem = null;
 
@@ -353,10 +351,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve status
-     *
-     * @return string
      */
-    public function getStatus()
+    public function getStatus(): string
     {
         return self::getStatusName($this->getStatusId());
     }

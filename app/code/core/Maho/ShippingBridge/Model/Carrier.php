@@ -17,7 +17,7 @@ declare(strict_types=1);
 class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     #[\Override]
-    protected $_code = 'shippingbridge';
+    protected ?string $_code = 'shippingbridge';
 
     /**
      * @var array<string, string>

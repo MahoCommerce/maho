@@ -23,10 +23,8 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
 {
     /**
      * Coupon's owner rule instance
-     *
-     * @var Mage_SalesRule_Model_Rule
      */
-    protected $_rule;
+    protected ?Mage_SalesRule_Model_Rule $_rule = null;
 
     #[\Override]
     protected function _construct(): void
@@ -41,7 +39,7 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getRuleId() && $this->_rule instanceof Mage_SalesRule_Model_Rule) {
             $this->setRuleId((int) $this->_rule->getId());
@@ -66,7 +64,7 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
      * @param Mage_SalesRule_Model_Rule|int $rule
      * @return $this
      */
-    public function loadPrimaryByRule($rule): static
+    public function loadPrimaryByRule(Mage_SalesRule_Model_Rule|int|string|null $rule): static
     {
         $this->getResource()->loadPrimaryByRule($this, $rule);
         return $this;

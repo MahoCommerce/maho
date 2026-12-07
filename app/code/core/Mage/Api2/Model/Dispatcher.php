@@ -20,10 +20,8 @@ class Mage_Api2_Model_Dispatcher
 
     /**
      * API User object
-     *
-     * @var Mage_Api2_Model_Auth_User_Abstract
      */
-    protected $_apiUser;
+    protected ?Mage_Api2_Model_Auth_User_Abstract $_apiUser = null;
 
     /**
      * Instantiate resource class, set parameters to the instance, run resource internal dispatch method
@@ -96,10 +94,8 @@ class Mage_Api2_Model_Dispatcher
 
     /**
      * Get API user object
-     *
-     * @return Mage_Api2_Model_Auth_User_Abstract
      */
-    public function getApiUser()
+    public function getApiUser(): Mage_Api2_Model_Auth_User_Abstract
     {
         if (!$this->_apiUser) {
             throw new Exception('API user is not set.');

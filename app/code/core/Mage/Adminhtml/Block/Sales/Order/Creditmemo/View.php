@@ -81,11 +81,9 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
 
     /**
      * Retrieve text for header
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($this->getCreditmemo()->getEmailSent()) {
             $emailSent = Mage::helper('sales')->__('the credit memo email was sent');

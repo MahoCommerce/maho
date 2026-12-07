@@ -51,17 +51,13 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
 
     /**
      * No references found in the project. Variable kept for backward compatibility
-     *
-     * @var Mage_Tax_Model_Calculation_Rate
      */
-    protected $_rateModel           = null;
+    protected ?Mage_Tax_Model_Calculation_Rate $_rateModel           = null;
 
     /**
      * Holds the tax Calculation model
-     *
-     * @var Mage_Tax_Model_Calculation|null
      */
-    protected $_calculationModel    = null;
+    protected ?Mage_Tax_Model_Calculation $_calculationModel    = null;
 
     /**
      * Varien model constructor
@@ -182,10 +178,7 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
         }
     }
 
-    /**
-     * @return Mage_Core_Model_Abstract|Mage_Tax_Model_Calculation|null
-     */
-    public function getCalculationModel()
+    public function getCalculationModel(): Mage_Core_Model_Abstract|Mage_Tax_Model_Calculation|null
     {
         $this->_calculationModel ??= Mage::getSingleton('tax/calculation');
         return $this->_calculationModel;

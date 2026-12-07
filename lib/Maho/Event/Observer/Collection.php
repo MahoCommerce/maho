@@ -21,7 +21,7 @@ class Collection
      *
      * @var array<string, Observer>
      */
-    protected $_observers;
+    protected ?array $_observers = null;
 
     /**
      * Initializes observers

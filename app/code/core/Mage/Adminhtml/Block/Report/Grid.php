@@ -73,10 +73,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
      */
     protected ?string $_currentCurrencyCode = null;
 
-    /**
-     * @var Mage_Core_Model_Locale
-     */
-    protected $_locale;
+    protected ?Mage_Core_Model_Locale $_locale = null;
 
     /**
      * @var array<string, StringTree|string>|null
@@ -241,20 +238,16 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of store switcher
-     *
-     * @return bool
      */
-    public function getStoreSwitcherVisibility()
+    public function getStoreSwitcherVisibility(): bool
     {
         return $this->_storeSwitcherVisibility;
     }
 
     /**
      * Return store switcher html
-     *
-     * @return string
      */
-    public function getStoreSwitcherHtml()
+    public function getStoreSwitcherHtml(): string
     {
         return $this->getChildHtml('store_switcher');
     }
@@ -271,10 +264,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of date filter
-     *
-     * @return bool
      */
-    public function getDateFilterVisibility()
+    public function getDateFilterVisibility(): bool
     {
         return $this->_dateFilterVisibility;
     }
@@ -291,10 +282,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of export action
-     *
-     * @return bool
      */
-    public function getExportVisibility()
+    public function getExportVisibility(): bool
     {
         return $this->_exportVisibility;
     }
@@ -311,10 +300,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Return visibility of subtotals
-     *
-     * @return bool
      */
-    public function getSubtotalVisibility()
+    public function getSubtotalVisibility(): bool
     {
         return $this->_subtotalVisibility;
     }
@@ -368,10 +355,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Retrieve locale
-     *
-     * @return Mage_Core_Model_Locale
      */
-    public function getLocale()
+    public function getLocale(): Mage_Core_Model_Locale
     {
         if (!$this->_locale) {
             $this->_locale = Mage::app()->getLocale();
@@ -589,27 +574,18 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $xmlObj->getData();
     }
 
-    /**
-     * @return string
-     */
-    public function getSubtotalText()
+    public function getSubtotalText(): string
     {
         return $this->__('Subtotal');
     }
 
-    /**
-     * @return string
-     */
-    public function getTotalText()
+    public function getTotalText(): string
     {
         return $this->__('Total');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getEmptyText()
+    public function getEmptyText(): string
     {
         return $this->__('No records found for this period.');
     }

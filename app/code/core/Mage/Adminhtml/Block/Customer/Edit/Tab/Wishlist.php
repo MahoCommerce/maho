@@ -27,10 +27,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Parent template name
-     *
-     * @var string
      */
-    protected $_parentTemplate;
+    protected ?string $_parentTemplate = null;
 
     /**
      * List of helpers to show options for product cells
@@ -71,7 +69,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $customer = Mage::registry('current_customer');
         $storeIds = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();
@@ -104,7 +102,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      * @return $this
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('product_name', [
             'header'    => Mage::helper('catalog')->__('Product Name'),
@@ -250,12 +248,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
     /**
      * Adds product type helper depended on product type (used to show options in item cell)
      *
-     * @param string $productType
-     * @param string $helperName
-     *
      * @return $this
      */
-    public function addProductConfigurationHelper($productType, $helperName): static
+    public function addProductConfigurationHelper(string $productType, string $helperName): static
     {
         $this->_productHelpers[$productType] = $helperName;
         return $this;

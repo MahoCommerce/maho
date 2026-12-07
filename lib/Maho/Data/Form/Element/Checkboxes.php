@@ -175,7 +175,7 @@ class Checkboxes extends AbstractElement
     /**
      * @param array{label: mixed, value: mixed} $option
      */
-    protected function _optionToHtml($option): string
+    protected function _optionToHtml(array $option): string
     {
         $id = $this->getHtmlId() . '_' . $this->_escape($option['value']);
 

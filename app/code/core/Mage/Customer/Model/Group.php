@@ -36,21 +36,17 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'customer_group';
+    protected string $_eventPrefix = 'customer_group';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getObject() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'object';
+    protected string $_eventObject = 'object';
 
     /**
      * @var array<int, int|string|null>

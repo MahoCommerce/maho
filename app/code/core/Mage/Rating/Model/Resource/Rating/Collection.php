@@ -13,10 +13,7 @@
  */
 class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
-    /**
-     * @var bool
-     */
-    protected $_isStoreJoined = false;
+    protected bool $_isStoreJoined = false;
 
     #[\Override]
     protected function _construct(): void
@@ -128,7 +125,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function addEntitySummaryToItem($entityPkValue, $storeId): static
+    public function addEntitySummaryToItem($entityPkValue, ?int $storeId): static
     {
         $arrRatingId = $this->getColumnValues('rating_id');
         if (count($arrRatingId) == 0) {
@@ -191,7 +188,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function addRatingPerStoreName($storeId): static
+    public function addRatingPerStoreName(?int $storeId): static
     {
         $adapter = $this->getConnection();
         $ratingCodeCond = $adapter->getIfNullSql('title.value', 'main_table.rating_code');

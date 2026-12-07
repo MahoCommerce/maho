@@ -30,7 +30,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
      * @var array<string, list<string>>
      */
     #[\Override]
-    protected $_matchedEntities = [
+    protected array $_matchedEntities = [
         Mage_Catalog_Model_Product::ENTITY => [
             Mage_Index_Model_Event::TYPE_SAVE,
             Mage_Index_Model_Event::TYPE_DELETE,
@@ -77,11 +77,9 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
 
     /**
      * Retrieve Indexer description
-     *
-     * @return string
      */
     #[\Override]
-    public function getDescription()
+    public function getDescription(): string
     {
         return Mage::helper('catalog')->__('Index product prices');
     }

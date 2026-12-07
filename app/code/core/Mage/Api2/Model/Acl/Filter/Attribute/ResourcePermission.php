@@ -13,17 +13,12 @@
  */
 class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Api2_Model_Acl_PermissionInterface
 {
-    /**
-     * @var array
-     */
-    protected $_resourcesPermissions;
+    protected ?array $_resourcesPermissions = null;
 
     /**
      * Filter item value
-     *
-     * @var string
      */
-    protected $_userType;
+    protected ?string $_userType = null;
 
     /**
      * Flag if resource has entity only attributes
@@ -34,11 +29,9 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
 
     /**
      * Get resources permissions for selected role
-     *
-     * @return array
      */
     #[\Override]
-    public function getResourcesPermissions()
+    public function getResourcesPermissions(): array
     {
         if ($this->_resourcesPermissions === null) {
             $rulesPairs = [];
@@ -150,10 +143,8 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
 
     /**
      * Get flag value
-     *
-     * @return bool
      */
-    public function getHasEntityOnlyAttributes()
+    public function getHasEntityOnlyAttributes(): bool
     {
         return $this->_hasEntityOnlyAttributes;
     }

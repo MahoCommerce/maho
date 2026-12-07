@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type TotalConfig array{before: list<string>, after: list<string>, _code: string, ...<string, mixed>}
  */
@@ -15,36 +17,26 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 {
     /**
      * Total Code name
-     *
-     * @var string
      */
-    protected $_code;
+    protected ?string $_code = null;
 
-    /**
-     * @var Mage_Sales_Model_Quote_Address
-     */
-    protected $_address = null;
+    protected ?Mage_Sales_Model_Quote_Address $_address = null;
 
     /**
      * Various abstract abilities
-     * @var bool
      */
-    protected $_canAddAmountToAddress = true;
+    protected bool $_canAddAmountToAddress = true;
     protected bool $_canSetAddressAmount   = true;
 
     /**
      * Key for item row total getting
-     *
-     * @var string
      */
-    protected $_itemRowTotalKey = null;
+    protected ?string $_itemRowTotalKey = null;
 
     /**
      * Set total code code name
-     *
-     * @param string $code
      */
-    public function setCode($code): Mage_Sales_Model_Quote_Address_Total_Abstract
+    public function setCode(string $code): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         $this->_code = $code;
         return $this;
@@ -62,10 +54,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Label getter
-     *
-     * @return string
      */
-    public function getLabel()
+    public function getLabel(): string
     {
         return '';
     }
@@ -127,7 +117,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      *
      * @param   float $amount
      */
-    protected function _setAmount($amount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setAmount(float|string $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setTotalAmount($this->getCode(), $amount);
@@ -137,10 +127,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Set total model base amount value to address
-     *
-     * @param   float $baseAmount
      */
-    protected function _setBaseAmount($baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setBaseAmount(float $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setBaseTotalAmount($this->getCode(), $baseAmount);
@@ -150,10 +138,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Add total model amount value to address
-     *
-     * @param   float $amount
      */
-    protected function _addAmount($amount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _addAmount(float $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addTotalAmount($this->getCode(), $amount);
@@ -163,10 +149,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Add total model base amount value to address
-     *
-     * @param   float $baseAmount
      */
-    protected function _addBaseAmount($baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _addBaseAmount(float $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addBaseTotalAmount($this->getCode(), $baseAmount);
@@ -210,10 +194,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Whether the item row total may be compounded with others
-     *
-     * @return bool
      */
-    public function getIsItemRowTotalCompoundable(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function getIsItemRowTotalCompoundable(Mage_Sales_Model_Quote_Item_Abstract $item): bool
     {
         if ($item->getData("skip_compound_{$this->_itemRowTotalKey}")) {
             return false;

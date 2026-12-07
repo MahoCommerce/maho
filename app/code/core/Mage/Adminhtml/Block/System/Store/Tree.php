@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 {
     /**
      * Cell Template
-     *
-     * @var Mage_Adminhtml_Block_Template
      */
-    protected $_cellTemplate;
+    protected ?Mage_Adminhtml_Block_Template $_cellTemplate = null;
 
     /**
      * Internal constructor, that is called from real constructor
@@ -33,7 +31,7 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_cellTemplate = $this->getLayout()
             ->createBlock('adminhtml/template')

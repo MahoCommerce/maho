@@ -49,10 +49,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts extends Mage_Adminhtm
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getAccordionHtml()
+    public function getAccordionHtml(): string
     {
         return $this->getChildHtml('accordion');
     }

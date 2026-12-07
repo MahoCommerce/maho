@@ -165,10 +165,8 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
 
     /**
      * Retrieve Order Item
-     *
-     * @return Mage_Sales_Model_Order_Item
      */
-    public function getOrderItem()
+    public function getOrderItem(): Mage_Sales_Model_Order_Item
     {
         return $this->getItem()->getOrderItem();
     }
@@ -196,7 +194,7 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
     /**
      * @param Mage_Sales_Model_Order_Invoice_Item $item
      */
-    public function canShowPriceInfo($item): bool
+    public function canShowPriceInfo(\Mage_Sales_Model_Order_Invoice_Item|\Mage_Sales_Model_Order_Creditmemo_Item|\Mage_Sales_Model_Order_Shipment_Item $item): bool
     {
         if (($item->getOrderItem()->getParentItem() && $this->isChildCalculated())
                 || (!$item->getOrderItem()->getParentItem() && !$this->isChildCalculated())

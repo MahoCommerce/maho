@@ -14,7 +14,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         // add Home breadcrumb
         /** @var Mage_Page_Block_Html_Breadcrumbs $breadcrumbs */
@@ -107,9 +107,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
      * Retrieve currency code for attribute
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return string
      */
-    public function getCurrency($attribute)
+    public function getCurrency($attribute): string
     {
         return Mage::app()->getStore()->getCurrentCurrencyCode();
     }

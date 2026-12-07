@@ -31,10 +31,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Form extends Mage_Adminhtml
 
     /**
      * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getSource()
+    public function getSource(): Mage_Sales_Model_Order_Shipment
     {
         return $this->getShipment();
     }

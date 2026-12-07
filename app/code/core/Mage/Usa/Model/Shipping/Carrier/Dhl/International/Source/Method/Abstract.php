@@ -12,17 +12,13 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Dhl_International_Source_Method_A
 {
     /**
      * Carrier Product Type Indicator
-     *
-     * @var string $_contentType
      */
-    protected $_contentType;
+    protected ?string $_contentType = null;
 
     /**
      * Show 'none' in methods list or not;
-     *
-     * @var bool
      */
-    protected $_noneMethod = false;
+    protected bool $_noneMethod = false;
 
     /**
      * Returns array to be used in multiselect on back-end

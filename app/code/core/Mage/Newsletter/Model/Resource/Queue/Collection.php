@@ -12,17 +12,13 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 {
     /**
      * True when subscribers info joined
-     *
-     * @var bool
      */
-    protected $_addSubscribersFlag   = false;
+    protected bool $_addSubscribersFlag   = false;
 
     /**
      * True when filtered by store
-     *
-     * @var bool
      */
-    protected $_isStoreFilter        = false;
+    protected bool $_isStoreFilter        = false;
 
     /**
      * Initializes collection
@@ -148,6 +144,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
     /**
      * Checks if field is 'subscribers_total', 'subscribers_sent'
      * to add specific filter or adds reguler filter
+     * @param list<string>|string|null $field
      */
     #[\Override]
     public function addFieldToFilter($field, $condition = null)

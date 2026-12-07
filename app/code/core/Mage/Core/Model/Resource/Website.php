@@ -87,9 +87,8 @@ class Mage_Core_Model_Resource_Website extends Mage_Core_Model_Resource_Db_Abstr
      * Select fields website_id, store_id
      *
      * @param bool $withDefault include/exclude default admin website
-     * @return Maho\Db\Select
      */
-    public function getDefaultStoresSelect($withDefault = false)
+    public function getDefaultStoresSelect(bool $withDefault = false): Maho\Db\Select
     {
         $ifNull  = $this->_getReadAdapter()
             ->getCheckSql('store_group_table.default_store_id IS NULL', '0', 'store_group_table.default_store_id');

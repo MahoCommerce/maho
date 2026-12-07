@@ -11,11 +11,11 @@
 class Mage_Payment_Model_Method_Purchaseorder extends Mage_Payment_Model_Method_Abstract
 {
     #[\Override]
-    protected $_code  = 'purchaseorder';
+    protected ?string $_code  = 'purchaseorder';
     #[\Override]
-    protected $_formBlockType = 'payment/form_purchaseorder';
+    protected string $_formBlockType = 'payment/form_purchaseorder';
     #[\Override]
-    protected $_infoBlockType = 'payment/info_purchaseorder';
+    protected string $_infoBlockType = 'payment/info_purchaseorder';
 
     /**
      * Assign data to info model instance

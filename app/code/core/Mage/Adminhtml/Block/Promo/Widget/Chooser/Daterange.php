@@ -18,10 +18,8 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
 {
     /**
      * HTML ID of the element that will obtain the joined chosen values
-     *
-     * @var string
      */
-    protected $_targetElementId = '';
+    protected string $_targetElementId = '';
 
     /**
      * From/To values to be rendered
@@ -32,10 +30,8 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
 
     /**
      * Range string delimiter for from/to dates
-     *
-     * @var string
      */
-    protected $_rangeDelimiter  = '...';
+    protected string $_rangeDelimiter  = '...';
 
     /**
      * Render the chooser HTML

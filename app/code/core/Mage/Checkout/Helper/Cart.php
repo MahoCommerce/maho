@@ -18,7 +18,7 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
     public const int COUPON_CODE_MAX_LENGTH = 255;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Checkout';
+    protected ?string $_moduleName = 'Mage_Checkout';
 
     /**
      * Retrieve cart instance

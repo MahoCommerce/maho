@@ -58,30 +58,24 @@ class Mage_Api2_Block_Adminhtml_Roles_Buttons extends Mage_Adminhtml_Block_Templ
 
     /**
      * Get back button HTML
-     *
-     * @return string
      */
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('backButton');
     }
 
     /**
      * Get reset button HTML
-     *
-     * @return string
      */
-    public function getResetButtonHtml()
+    public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('resetButton');
     }
 
     /**
      * Get save button HTML
-     *
-     * @return string
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         $privilege = $this->getRole() && $this->getRole()->getId() ? 'edit' : 'add';
         if (!Mage::getSingleton('admin/session')->isAllowed('system/api/rest_roles/' . $privilege)) {
@@ -93,10 +87,8 @@ class Mage_Api2_Block_Adminhtml_Roles_Buttons extends Mage_Adminhtml_Block_Templ
 
     /**
      * Get delete button HTML
-     *
-     * @return string
      */
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): string
     {
         if (!$this->getRole() || !$this->getRole()->getId()
             || Mage_Api2_Model_Acl_Global_Role::isSystemRole($this->getRole())
@@ -116,10 +108,8 @@ class Mage_Api2_Block_Adminhtml_Roles_Buttons extends Mage_Adminhtml_Block_Templ
 
     /**
      * Get block caption
-     *
-     * @return string
      */
-    public function getCaption()
+    public function getCaption(): string
     {
         return $this->getRole() && $this->getRole()->getId()
                 ? ($this->__('Edit Role') . " '{$this->escapeHtml($this->getRole()->getRoleName())}'")

@@ -108,6 +108,6 @@ describe('Frankfurter currency import', function () {
 
         expect($this->requests)->toBe([]);
         expect($importer->getMessages())->toBe([]);
-        expect($rates)->toBe(['EUR' => ['EUR' => 1]]);
+        expect($rates)->toBe(['EUR' => ['EUR' => 1.0]]);
     });
 });

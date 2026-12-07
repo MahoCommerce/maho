@@ -26,17 +26,15 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         return parent::_prepareLayout();
     }
 
     /**
      * Returns page header
-     *
-     * @return string
      */
-    public function getHeader()
+    public function getHeader(): string
     {
         return Mage::helper('adminhtml')->__('Manage Currency Symbols');
     }
@@ -102,10 +100,8 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
 
     /**
      * Returns inheritance text
-     *
-     * @return string
      */
-    public function getInheritText()
+    public function getInheritText(): string
     {
         return Mage::helper('currencysymbol')->__('Use Standard');
     }

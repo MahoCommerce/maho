@@ -41,9 +41,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
     /**
      * Retrieve indexer instance by type
      *
-     * @param string $type
+     * @param string|array<int<0, max>|string, bool|int|list<int|string>|string|null>|bool|int|null $type
      */
-    public function getIndexer($type): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
+    public function getIndexer(string|array|bool|int|null $type): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {
         $indexers = $this->getIndexers();
         if (!isset($indexers[$type])) {

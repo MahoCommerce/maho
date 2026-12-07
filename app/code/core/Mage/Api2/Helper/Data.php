@@ -30,7 +30,7 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_USER_TYPES    = 'global/api2/user_types';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Api2';
+    protected ?string $_moduleName = 'Mage_Api2';
 
     /**
      * Compare order to be used in adapters list sort
@@ -46,9 +46,8 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve Auth adapters info from configuration file as array
      *
      * @param bool $enabledOnly
-     * @return array
      */
-    public function getAuthAdapters($enabledOnly = false)
+    public function getAuthAdapters($enabledOnly = false): array
     {
         $adapters = Mage::getConfig()->getNode(self::XML_PATH_AUTH_ADAPTERS);
 

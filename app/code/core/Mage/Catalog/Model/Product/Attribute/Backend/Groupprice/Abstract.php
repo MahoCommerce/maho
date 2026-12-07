@@ -38,9 +38,8 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * Error message when duplicates
      *
      * @abstract
-     * @return string
      */
-    abstract protected function _getDuplicateErrorMessage();
+    abstract protected function _getDuplicateErrorMessage(): string;
 
     /**
      * Retrieve websites currency rates and base currency codes
@@ -98,10 +97,8 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
 
     /**
      * Whether group price value fixed or percent of original price
-     *
-     * @return bool
      */
-    protected function _isPriceFixed(Mage_Catalog_Model_Product_Type_Price $priceObject)
+    protected function _isPriceFixed(Mage_Catalog_Model_Product_Type_Price $priceObject): bool
     {
         return $priceObject->isGroupPriceFixed();
     }

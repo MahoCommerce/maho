@@ -42,19 +42,15 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Currently used area
-     *
-     * @var string
      */
     #[\Override]
-    protected $_currentArea = Mage_Core_Model_App_Area::AREA_ADMINHTML;
+    protected ?string $_currentArea = Mage_Core_Model_App_Area::AREA_ADMINHTML;
 
     /**
      * Namespace for session.
-     *
-     * @var string
      */
     #[\Override]
-    protected $_sessionNamespace = self::SESSION_NAMESPACE;
+    protected ?string $_sessionNamespace = self::SESSION_NAMESPACE;
 
     /**
      * Check current user permission on resource and privilege
@@ -68,10 +64,8 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Retrieve adminhtml session model object
-     *
-     * @return Mage_Core_Model_Session_Abstract
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         return Mage::getSingleton('adminhtml/session');
     }
@@ -259,7 +253,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      *
      * Is overridden here to set defaultUrl to admin url
      *
-     * @param   string $defaultUrl
+     * @param   string|null $defaultUrl
      * @return $this
      */
     #[\Override]

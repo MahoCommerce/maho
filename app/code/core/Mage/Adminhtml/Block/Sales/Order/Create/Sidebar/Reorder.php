@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Reorder extends Mage_Admin
 {
     /**
      * Storage action on selected item
-     *
-     * @var string
      */
     #[\Override]
-    protected $_sidebarStorageAction = 'add_order_item';
+    protected string $_sidebarStorageAction = 'add_order_item';
 
     #[\Override]
     protected function _construct(): void
@@ -26,10 +24,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Reorder extends Mage_Admin
         $this->setDataId('reorder');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Last Ordered Items');
     }

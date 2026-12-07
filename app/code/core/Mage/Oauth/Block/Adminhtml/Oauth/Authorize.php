@@ -24,22 +24,18 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Authorize extends Mage_Oauth_Block_Author
 
     /**
      * Get form identity label
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdentityLabel()
+    public function getIdentityLabel(): string
     {
         return $this->__('User Name');
     }
 
     /**
      * Get form identity label
-     *
-     * @return string
      */
     #[\Override]
-    public function getFormTitle()
+    public function getFormTitle(): string
     {
         return $this->__('Log in as admin');
     }

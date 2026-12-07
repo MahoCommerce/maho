@@ -12,17 +12,13 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
 {
     /**
      * Product object
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * Product option object
-     *
-     * @var Mage_Catalog_Model_Product_Option
      */
-    protected $_option;
+    protected ?Mage_Catalog_Model_Product_Option $_option = null;
 
     /**
      * Set Product object

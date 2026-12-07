@@ -10,10 +10,7 @@
 
 class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Minsaleqty extends Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract
 {
-    /**
-     * @var Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup
-     */
-    protected $_groupRenderer;
+    protected ?Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup $_groupRenderer = null;
 
     /**
      * Retrieve group column renderer

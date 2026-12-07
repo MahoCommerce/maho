@@ -11,7 +11,7 @@
 class Mage_Rss_Helper_Catalog extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Rss';
+    protected ?string $_moduleName = 'Mage_Rss';
 
     public function getTagFeedUrl(): string
     {

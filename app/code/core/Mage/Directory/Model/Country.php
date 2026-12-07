@@ -31,11 +31,10 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string $code
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadByCode($code): static
+    public function loadByCode(string $code): static
     {
         $this->_getResource()->loadByCode($this, $code);
         return $this;

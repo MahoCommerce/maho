@@ -65,10 +65,8 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 
     /**
      * Price attribute HTML getter
-     *
-     * @return string
      */
-    public function displayPriceAttribute(string $code, bool $strong = false, string $separator = '<br>')
+    public function displayPriceAttribute(string $code, bool $strong = false, string $separator = '<br>'): string
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');

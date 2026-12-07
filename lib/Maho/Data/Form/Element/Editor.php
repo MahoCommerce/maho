@@ -107,7 +107,7 @@ class Editor extends Textarea
      *
      * @param bool $visible Display button or not
      */
-    protected function _getPluginButtonsHtml($visible = true): string
+    protected function _getPluginButtonsHtml(bool $visible = true): string
     {
         $buttonsHtml = '';
 
@@ -243,9 +243,8 @@ class Editor extends Textarea
      * If 'no_display' config option is set to true, the div will be invisible
      *
      * @param string $html HTML code to wrap
-     * @return string
      */
-    protected function _wrapIntoContainer(string $html)
+    protected function _wrapIntoContainer(string $html): string
     {
         if (!$this->getConfig('use_container')) {
             return $html;

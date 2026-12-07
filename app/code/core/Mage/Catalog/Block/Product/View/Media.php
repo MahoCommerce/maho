@@ -41,10 +41,8 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
 
     /**
      * Flag, that defines whether gallery is disabled
-     *
-     * @var bool
      */
-    protected $_isGalleryDisabled;
+    protected ?bool $_isGalleryDisabled = null;
 
     /**
      * Retrieve list of gallery images

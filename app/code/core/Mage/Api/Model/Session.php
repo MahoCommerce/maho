@@ -200,10 +200,8 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      *  Renew user by session ID if session not expired
-     *
-     *  @param string $sessId
      */
-    protected function _renewBySessId($sessId): bool
+    protected function _renewBySessId(string $sessId): bool
     {
         $user = Mage::getModel('api/user')->loadBySessId($sessId);
         if (!$user->getId() || !$user->getSessid()) {

@@ -91,7 +91,7 @@ final class CountryProvider extends \Maho\ApiPlatform\Provider
             $countries[] = Country::fromModel($mahoCountry);
         }
 
-        usort($countries, fn($a, $b) => strcmp($a->name, $b->name));
+        usort($countries, fn(Country $a, Country $b) => strcmp($a->name, $b->name));
 
         // Cache for 1 hour
         $cacheData = array_map($this->dtoToArray(...), $countries);

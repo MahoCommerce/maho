@@ -14,11 +14,9 @@ class Mage_Adminhtml_Block_Store_Switcher_Form_Renderer_Fieldset_Element extends
 {
     /**
      * Form element which re-rendering
-     *
-     * @var Maho\Data\Form\Element\AbstractElement
      */
     #[\Override]
-    protected $_element;
+    protected ?Maho\Data\Form\Element\AbstractElement $_element = null;
 
     #[\Override]
     protected function _construct(): void

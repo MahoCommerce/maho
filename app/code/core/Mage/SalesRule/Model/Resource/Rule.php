@@ -22,7 +22,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * @var array<string, AssociatedEntityInfo>
      */
     #[\Override]
-    protected $_associatedEntitiesMap = [
+    protected array $_associatedEntitiesMap = [
         'website' => [
             'associations_table' => 'salesrule/website',
             'rule_id_field'      => 'rule_id',
@@ -242,10 +242,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * Return codes of all product attributes currently used in promo rules for specified customer group and website
      *
      * @param int $websiteId
-     * @param int $customerGroupId
      * @return mixed
      */
-    public function getActiveAttributes($websiteId, $customerGroupId)
+    public function getActiveAttributes(int|string|null $websiteId, int $customerGroupId)
     {
         $read = $this->_getReadAdapter();
         $distinctAttributeIds = $read->select()
@@ -260,11 +259,10 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Save product attributes currently used in conditions and actions of rule
      *
-     * @param Mage_SalesRule_Model_Rule $rule
-     * @param mixed $attributes
+     * @param list<string> $attributes
      * @return $this
      */
-    public function setActualProductAttributes($rule, $attributes): static
+    public function setActualProductAttributes(Mage_SalesRule_Model_Rule $rule, array $attributes): static
     {
         $write = $this->_getWriteAdapter();
         $write->delete($this->getTable('salesrule/product_attribute'), ['rule_id=?' => $rule->getId()]);

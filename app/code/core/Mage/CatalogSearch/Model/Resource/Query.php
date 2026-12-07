@@ -22,7 +22,7 @@ class Mage_CatalogSearch_Model_Resource_Query extends Mage_Core_Model_Resource_D
      * @param string $value
      * @return $this
      */
-    public function loadByQuery(Mage_Core_Model_Abstract $object, $value): static
+    public function loadByQuery(Mage_Core_Model_Abstract $object, ?string $value): static
     {
         $readAdapter = $this->_getReadAdapter();
         $select = $readAdapter->select();
@@ -53,10 +53,9 @@ class Mage_CatalogSearch_Model_Resource_Query extends Mage_Core_Model_Resource_D
     /**
      * Custom load model only by query text (skip synonym for)
      *
-     * @param string $value
      * @return $this
      */
-    public function loadByQueryText(Mage_Core_Model_Abstract $object, $value): static
+    public function loadByQueryText(Mage_Core_Model_Abstract $object, string $value): static
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable())

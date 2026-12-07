@@ -19,7 +19,7 @@ interface Mage_Catalog_Helper_Product_Url_Rewrite_Interface
      * @param int $categoryId
      * @param int $storeId
      */
-    public function getTableSelect(array $productIds, $categoryId, $storeId): Maho\Db\Select;
+    public function getTableSelect(array $productIds, int|string $categoryId, ?int $storeId): Maho\Db\Select;
 
     /**
      * Prepare url rewrite left join statement for given select instance and store_id parameter.

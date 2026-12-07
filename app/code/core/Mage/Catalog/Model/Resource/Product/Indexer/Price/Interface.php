@@ -52,8 +52,6 @@ interface Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
 
     /**
      * Check product type is composite
-     *
-     * @return bool
      */
-    public function getIsComposite();
+    public function getIsComposite(): bool;
 }

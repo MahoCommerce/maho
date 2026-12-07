@@ -25,30 +25,16 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Error message of "customer already exists"
-     *
-     * @var string
      */
-    private $_customerEmailExistsMessage = '';
+    private string $_customerEmailExistsMessage = '';
 
-    /**
-     * @var Mage_Customer_Model_Session
-     */
-    protected $_customerSession;
+    protected ?Mage_Customer_Model_Session $_customerSession = null;
 
-    /**
-     * @var Mage_Checkout_Model_Session
-     */
-    protected $_checkoutSession;
+    protected ?Mage_Checkout_Model_Session $_checkoutSession = null;
 
-    /**
-     * @var Mage_Sales_Model_Quote|null
-     */
-    protected $_quote = null;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
-    /**
-     * @var Mage_Checkout_Helper_Data
-     */
-    protected $_helper;
+    protected ?Mage_Checkout_Helper_Data $_helper = null;
 
     /**
      * Class constructor
@@ -599,7 +585,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @param int $websiteId
      * @return false|Mage_Customer_Model_Customer
      */
-    protected function _customerEmailExists(#[\SensitiveParameter] $email, $websiteId = null): false|Mage_Customer_Model_Customer
+    protected function _customerEmailExists(#[\SensitiveParameter] ?string $email, int|string|null $websiteId = null): false|Mage_Customer_Model_Customer
     {
         $customer = Mage::getModel('customer/customer');
         if ($websiteId) {

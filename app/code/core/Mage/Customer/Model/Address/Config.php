@@ -23,10 +23,8 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Current store instance
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store           = null;
+    protected ?Mage_Core_Model_Store $_store           = null;
 
     /**
      * Default type per store, for an invalid code
@@ -129,10 +127,9 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
     /**
      * Retrieve address format by code
      *
-     * @param string $typeCode
      * @return \Maho\DataObject
      */
-    public function getFormatByCode($typeCode)
+    public function getFormatByCode(string $typeCode)
     {
         foreach ($this->getFormats() as $type) {
             if ($type->getCode() == $typeCode) {

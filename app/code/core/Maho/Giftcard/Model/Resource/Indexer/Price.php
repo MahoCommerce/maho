@@ -60,7 +60,7 @@ class Maho_Giftcard_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Reso
      *
      * @param int|array<mixed>|null $entityIds
      */
-    protected function _prepareGiftcardPriceData($entityIds = null): self
+    protected function _prepareGiftcardPriceData(int|array|null $entityIds = null): self
     {
         $this->_prepareDefaultFinalPriceTable();
 
@@ -179,7 +179,7 @@ class Maho_Giftcard_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Reso
      *
      * @param int|array<mixed>|null $entityIds
      */
-    protected function _updateGiftcardPrices($entityIds = null): void
+    protected function _updateGiftcardPrices(int|array|null $entityIds = null): void
     {
         $write = $this->_getWriteAdapter();
         $table = $this->_getDefaultFinalPriceTable();

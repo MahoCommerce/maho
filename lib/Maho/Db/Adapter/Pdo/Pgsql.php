@@ -811,7 +811,7 @@ class Pgsql extends AbstractPdoAdapter
             if (count($keys) === 1) {
                 $extract = sprintf('%s::jsonb -> %s', $column, $this->quote($keys[0]));
             } else {
-                $escapedKeys = array_map(fn($k) => str_replace("'", "''", $k), $keys);
+                $escapedKeys = array_map(fn(string $k) => str_replace("'", "''", $k), $keys);
                 $pgPath = '{' . implode(',', $escapedKeys) . '}';
                 $extract = sprintf("%s::jsonb #> '%s'", $column, $pgPath);
             }
@@ -1612,7 +1612,7 @@ class Pgsql extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn($column) => $column['COLUMN_NAME'] == $columnName);
+        return array_any($describe, fn(array $column) => $column['COLUMN_NAME'] == $columnName);
     }
 
     /**
@@ -2798,7 +2798,7 @@ class Pgsql extends AbstractPdoAdapter
         // in a transaction states a MySQL truth that does not apply here. Same
         // approach as Maho\Db\Schema\Applier::execute().
         $this->_connect();
-        $this->_connection->transactional(static function ($connection) use ($statements): void {
+        $this->_connection->transactional(static function (\Doctrine\DBAL\Connection $connection) use ($statements): void {
             foreach ($statements as $statement) {
                 $connection->executeStatement($statement);
             }

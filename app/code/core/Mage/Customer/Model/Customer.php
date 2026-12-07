@@ -75,19 +75,15 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Model event prefix
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'customer';
+    protected string $_eventPrefix = 'customer';
 
     /**
      * Name of the event object
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'customer';
+    protected string $_eventObject = 'customer';
 
     /**
      * List of errors
@@ -108,35 +104,27 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @var Mage_Customer_Model_Address[]|null
      */
-    protected $_addresses = null;
+    protected ?array $_addresses = null;
 
     /**
      * Customer addresses collection
-     *
-     * @var Mage_Customer_Model_Resource_Address_Collection|null
      */
-    protected $_addressesCollection;
+    protected ?Mage_Customer_Model_Resource_Address_Collection $_addressesCollection = null;
 
     /**
      * Customer subscription status
-     *
-     * @var bool|null
      */
-    protected $_isSubscribed;
+    protected ?bool $_isSubscribed = null;
 
     /**
      * Is model deleteable
-     *
-     * @var bool
      */
-    protected $_isDeleteable = true;
+    protected bool $_isDeleteable = true;
 
     /**
      * Is model readonly
-     *
-     * @var bool
      */
-    protected $_isReadonly = false;
+    protected bool $_isReadonly = false;
 
     /**
      * Model cache tag for clear cache in after save and after delete
@@ -144,7 +132,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @var string|bool|list<string>
      */
     #[\Override]
-    protected $_cacheTag = self::CACHE_TAG;
+    protected string|bool|array $_cacheTag = self::CACHE_TAG;
 
     /**
      * The reset password link token that this instance issued. The store keeps only its hash in rp_token, so this
@@ -173,11 +161,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Authenticate customer
      *
      * @param  string $login
-     * @param  string $password
      * @throws Mage_Core_Exception
      * @return true
      */
-    public function authenticate($login, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
+    public function authenticate(?string $login, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
     {
         $this->loadByEmail($login);
         if ($this->getConfirmation() && $this->isConfirmationRequired()) {
@@ -285,11 +272,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Change customer password
      *
-     * @param   string $newPassword
      * @return  $this
      */
     public function changePassword(#[\SensitiveParameter]
-        $newPassword): static
+        string $newPassword): static
     {
         $this->_getResource()->changePassword($this, $newPassword);
         return $this;
@@ -407,7 +393,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address[]
      * @throws Mage_Core_Exception
      */
-    public function getAddresses()
+    public function getAddresses(): array
     {
         $this->_addresses = $this->getAddressesCollection()->getItems();
         return $this->_addresses;
@@ -485,10 +471,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Validate password with salted hash
-     *
-     * @param string $password
      */
-    public function validatePassword(#[\SensitiveParameter] $password): bool
+    public function validatePassword(#[\SensitiveParameter] string $password): bool
     {
         $hash = $this->getPasswordHash();
         if (!$hash) {
@@ -510,7 +494,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @param   string $password
      */
-    public function decryptPassword(#[\SensitiveParameter] $password): string
+    public function decryptPassword(#[\SensitiveParameter] ?string $password): string
     {
         return Mage::helper('core')->decrypt($password);
     }
@@ -785,10 +769,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param string $sender configuration path of email identity
      * @param array{customer?: Mage_Customer_Model_Customer, back_url?: string, new_email?: string, link_url?: string, link_hours?: int, token?: string} $templateParams
      * @param int|null $storeId
-     * @param string|null $customerEmail
      * @return $this
      */
-    protected function _sendEmailTemplate($template, $sender, array $templateParams = [], $storeId = null, $customerEmail = null): static
+    protected function _sendEmailTemplate(string $template, string $sender, array $templateParams = [], int|string|null $storeId = null, ?string $customerEmail = null): static
     {
         $customerEmail = $customerEmail ?: $this->getEmail();
         /** @var Mage_Core_Model_Email_Template_Mailer $mailer */
@@ -1478,10 +1461,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Add error
      *
-     * @param string $error
      * @return $this
      */
-    public function addError($error): static
+    public function addError(string $error): static
     {
         $this->_errors[] = $error;
         return $this;
@@ -1511,11 +1493,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Print error
      *
-     * @param null|string $error
-     * @param int|null $line
      * @return false|void
      */
-    public function printError($error, $line = null)
+    public function printError(?string $error, ?int $line = null)
     {
         if ($error == null) {
             return false;
@@ -1609,10 +1589,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Checks model is deleteable
-     *
-     * @return bool
      */
-    public function isDeleteable()
+    public function isDeleteable(): bool
     {
         return $this->_isDeleteable;
     }
@@ -1631,10 +1609,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Checks model is readonly
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): bool
     {
         return $this->_isReadonly;
     }
@@ -1723,13 +1699,12 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Stores the hash of a new reset password link token. This instance keeps the token itself for the email that
      * carries the link, see sendPasswordResetConfirmationEmail().
      *
-     * @param string $newResetPasswordLinkToken
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function changeResetPasswordLinkToken($newResetPasswordLinkToken): static
+    public function changeResetPasswordLinkToken(string $newResetPasswordLinkToken): static
     {
-        if (!is_string($newResetPasswordLinkToken) || empty($newResetPasswordLinkToken)) {
+        if ($newResetPasswordLinkToken === '') {
             throw Mage::exception(
                 'Mage_Core',
                 Mage::helper('customer')->__('Invalid password reset token.'),
@@ -1746,13 +1721,12 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * Stores new reset password link customer Id
      *
-     * @param string $newResetPasswordLinkCustomerId
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function changeResetPasswordLinkCustomerId($newResetPasswordLinkCustomerId): static
+    public function changeResetPasswordLinkCustomerId(string $newResetPasswordLinkCustomerId): static
     {
-        if (!is_string($newResetPasswordLinkCustomerId) || empty($newResetPasswordLinkCustomerId)) {
+        if ($newResetPasswordLinkCustomerId === '' || $newResetPasswordLinkCustomerId === '0') {
             throw Mage::exception(
                 'Mage_Core',
                 Mage::helper('customer')->__('Invalid password reset customer Id.'),

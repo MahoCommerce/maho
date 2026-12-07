@@ -41,10 +41,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Has data process validation done?
-     *
-     * @var bool
      */
-    protected $_dataValidated = false;
+    protected bool $_dataValidated = false;
 
     /**
      * DB data source model.
@@ -55,10 +53,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Entity type id.
-     *
-     * @var int|null
      */
-    protected $_entityTypeId;
+    protected ?int $_entityTypeId = null;
 
     /**
      * Error codes with arrays of corresponding row numbers.
@@ -69,31 +65,25 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Error counter.
-     *
-     * @var int
      */
-    protected $_errorsCount = 0;
+    protected int $_errorsCount = 0;
 
     /**
      * Limit of errors after which pre-processing will exit.
-     *
-     * @var int
      */
-    protected $_errorsLimit = 100;
+    protected int $_errorsLimit = 100;
 
     /**
      * Flag to disable import.
-     *
-     * @var bool
      */
-    protected $_importAllowed = true;
+    protected bool $_importAllowed = true;
 
     /**
      * Attributes with index (not label) value.
      *
      * @var list<string>
      */
-    protected $_indexValueAttributes = [];
+    protected array $_indexValueAttributes = [];
 
     /**
      * Array of invalid rows numbers.
@@ -107,7 +97,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @var array<string, string>
      */
-    protected $_messageTemplates = [];
+    protected array $_messageTemplates = [];
 
     /**
      * Notice messages.
@@ -128,28 +118,24 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @var list<string>
      */
-    protected $_particularAttributes = [];
+    protected array $_particularAttributes = [];
 
     /**
      * Permanent entity columns.
      *
      * @var list<string>
      */
-    protected $_permanentAttributes = [];
+    protected array $_permanentAttributes = [];
 
     /**
      * Number of entities processed by validation.
-     *
-     * @var int
      */
-    protected $_processedEntitiesCount = 0;
+    protected int $_processedEntitiesCount = 0;
 
     /**
      * Number of rows processed by validation.
-     *
-     * @var int
      */
-    protected $_processedRowsCount = 0;
+    protected int $_processedRowsCount = 0;
 
     /**
      * Rows to skip. Valid rows but we have some reasons to skip them.
@@ -171,10 +157,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Source model.
-     *
-     * @var Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    protected $_source;
+    protected ?Mage_ImportExport_Model_Import_Adapter_Abstract $_source = null;
 
     /**
      * Array of unique attributes
@@ -311,7 +295,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @param int $errorRowNum Row number.
      * @param string $colName OPTIONAL Column name.
      */
-    public function addRowError($errorCode, $errorRowNum, $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
+    public function addRowError(string $errorCode, int $errorRowNum, ?string $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_errors[$errorCode][] = [$errorRowNum + 1, $colName]; // one added for human readability
         $this->_invalidRows[$errorRowNum] = true;
@@ -326,7 +310,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @param string $errorCode Error code
      * @param string $message Message template
      */
-    public function addMessageTemplate($errorCode, $message): Mage_ImportExport_Model_Import_Entity_Abstract
+    public function addMessageTemplate(string $errorCode, string $message): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->_messageTemplates[$errorCode] = $message;
 
@@ -395,10 +379,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Entity type ID getter.
-     *
-     * @return int|null
      */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): ?int
     {
         return $this->_entityTypeId;
     }
@@ -427,20 +409,16 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Returns error counter value.
-     *
-     * @return int
      */
-    public function getErrorsCount()
+    public function getErrorsCount(): int
     {
         return $this->_errorsCount;
     }
 
     /**
      * Returns error limit value.
-     *
-     * @return int
      */
-    public function getErrorsLimit()
+    public function getErrorsLimit(): int
     {
         return $this->_errorsLimit;
     }
@@ -465,20 +443,16 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Returns number of checked entities.
-     *
-     * @return int
      */
-    public function getProcessedEntitiesCount()
+    public function getProcessedEntitiesCount(): int
     {
         return $this->_processedEntitiesCount;
     }
 
     /**
      * Returns number of checked rows.
-     *
-     * @return int
      */
-    public function getProcessedRowsCount()
+    public function getProcessedRowsCount(): int
     {
         return $this->_processedRowsCount;
     }
@@ -509,10 +483,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Is attribute contains particular data (not plain entity attribute).
-     *
-     * @param string $attrCode
      */
-    public function isAttributeParticular($attrCode): bool
+    public function isAttributeParticular(string $attrCode): bool
     {
         return in_array($attrCode, $this->_particularAttributes);
     }
@@ -608,10 +580,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Import possibility getter.
-     *
-     * @return bool
      */
-    public function isImportAllowed()
+    public function isImportAllowed(): bool
     {
         return $this->_importAllowed;
     }

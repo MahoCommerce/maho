@@ -26,21 +26,17 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     public const int MAX_QUERY_LEN  = 200;
 
     #[\Override]
-    protected $_moduleName = 'Mage_CatalogSearch';
+    protected ?string $_moduleName = 'Mage_CatalogSearch';
 
     /**
      * Query object
-     *
-     * @var Mage_CatalogSearch_Model_Query|null
      */
-    protected $_query;
+    protected ?Mage_CatalogSearch_Model_Query $_query = null;
 
     /**
      * Query string
-     *
-     * @var string|null
      */
-    protected $_queryText;
+    protected ?string $_queryText = null;
 
     /**
      * Note messages
@@ -51,10 +47,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Is a maximum length cut
-     *
-     * @var bool
      */
-    protected $_isMaxLength = false;
+    protected bool $_isMaxLength = false;
 
     /**
      * Memoized rate limiter verdict, so one request records one hit
@@ -73,10 +67,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve query model object
-     *
-     * @return Mage_CatalogSearch_Model_Query
      */
-    public function getQuery()
+    public function getQuery(): Mage_CatalogSearch_Model_Query
     {
         if (!$this->_query) {
             $this->_query = Mage::getModel('catalogsearch/query')
@@ -118,10 +110,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve search query text
-     *
-     * @return string
      */
-    public function getQueryText()
+    public function getQueryText(): string
     {
         $this->_queryText ??= $this->_cleanQueryText($this->_getRequest()->getParam($this->getQueryParamName()));
         return $this->_queryText;
@@ -179,10 +169,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve suggest collection for query
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Query_Collection
      */
-    public function getSuggestCollection()
+    public function getSuggestCollection(): Mage_CatalogSearch_Model_Resource_Query_Collection
     {
         return $this->getQuery()->getSuggestCollection();
     }
@@ -261,10 +249,9 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Add Note message
      *
-     * @param string $message
      * @return $this
      */
-    public function addNoteMessage($message): static
+    public function addNoteMessage(string $message): static
     {
         $this->_messages[] = $message;
         return $this;
@@ -312,7 +299,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
             $minWordLength = (int) $this->getMinQueryLength();
             $wordsFull = array_filter(
                 $stringHelper->splitWords($this->getQueryText(), true),
-                fn($word) => mb_strlen($word) >= $minWordLength,
+                fn(string $word) => mb_strlen($word) >= $minWordLength,
             );
             $wordsLike = array_slice($wordsFull, 0, (int) $this->getMaxQueryWords() ?: null);
             if (count($wordsFull) > count($wordsLike)) {

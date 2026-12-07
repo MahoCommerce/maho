@@ -39,22 +39,21 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Payment instance. Required for most transaction writing and search operations
-     * @var Mage_Sales_Model_Order_Payment
      */
-    protected $_paymentObject = null;
+    protected ?Mage_Sales_Model_Order_Payment $_paymentObject = null;
 
     /**
      * Order instance
      *
      * @var Mage_Sales_Model_Order|false
      */
-    protected $_order = null;
+    protected Mage_Sales_Model_Order|false|null $_order = null;
 
     /**
      * Parent transaction instance
      * @var Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    protected $_parentTransaction = null;
+    protected Mage_Sales_Model_Order_Payment_Transaction|false|null $_parentTransaction = null;
 
     /**
      * Child transactions, assoc array of transaction_id => instance
@@ -75,41 +74,32 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Whether to perform automatic actions on transactions, such as auto-closing and putting as a parent
-     * @var bool
      */
-    protected $_transactionsAutoLinking = true;
+    protected bool $_transactionsAutoLinking = true;
 
     /**
      * Whether to throw exceptions on different operations
-     *
-     * @var bool
      */
-    protected $_isFailsafe = false;
+    protected bool $_isFailsafe = false;
 
     /**
      * Whether transaction has children
-     * @var bool
      */
-    protected $_hasChild = null;
+    protected ?bool $_hasChild = null;
 
     /**
      * @see Mage_Core_Model_Absctract::$_eventPrefix
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'sales_order_payment_transaction';
+    protected string $_eventPrefix = 'sales_order_payment_transaction';
 
     /**
      * @see Mage_Core_Model_Absctract::$_eventObject
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'order_payment_transaction';
+    protected string $_eventObject = 'order_payment_transaction';
 
-    /**
-     * @var int|null
-     */
-    protected $_orderWebsiteId = null;
+    protected ?int $_orderWebsiteId = null;
 
     #[\Override]
     protected function _construct(): void
@@ -134,7 +124,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $txnId
      * @return $this
      */
-    public function setTxnId($txnId)
+    public function setTxnId($txnId): static
     {
         $this->_verifyTxnId($txnId);
         return $this->setData('txn_id', $txnId);
@@ -148,7 +138,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setParentTxnId($parentTxnId, $txnId = null)
+    public function setParentTxnId($parentTxnId, $txnId = null): static
     {
         $this->_verifyTxnId($parentTxnId);
         if (empty($txnId)) {
@@ -169,7 +159,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $txnType
      * @return $this
      */
-    public function setTxnType($txnType)
+    public function setTxnType($txnType): static
     {
         $this->_verifyTxnType($txnType);
         return $this->setData('txn_type', $txnType);
@@ -365,10 +355,9 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Load self by specified transaction ID. Requires the valid payment object to be set
-     * @param string $txnId
      * @return $this
      */
-    public function loadByTxnId($txnId): static
+    public function loadByTxnId(string $txnId): static
     {
         $this->_beforeLoadByTxnId($txnId);
         $this->getResource()->loadObjectByTxnId(
@@ -401,7 +390,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setAdditionalInformation($key, $value)
+    public function setAdditionalInformation($key, $value): static
     {
         if (is_object($value)) {
             Mage::throwException(Mage::helper('sales')->__('Payment transactions disallow storing objects.'));
@@ -435,7 +424,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Unsetter for entire additional_information value or one of its element by key
      * @return $this
      */
-    public function unsAdditionalInformation(?string $key = null)
+    public function unsAdditionalInformation(?string $key = null): static
     {
         if ($key) {
             $info = $this->_getData('additional_information');
@@ -450,11 +439,10 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Close this transaction
-     * @param bool $shouldSave
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function close($shouldSave = true): static
+    public function close(bool $shouldSave = true): static
     {
         if (!$this->_isFailsafe) {
             $this->_verifyThisTransactionExists();
@@ -680,10 +668,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Retrieve order website id
-     *
-     * @return int
      */
-    public function getOrderWebsiteId()
+    public function getOrderWebsiteId(): int
     {
         $this->_orderWebsiteId ??= (int) $this->getResource()->getOrderWebsiteId((int) $this->getOrderId());
         return $this->_orderWebsiteId;
@@ -694,7 +680,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @param string $txnType
      * @throws Mage_Core_Exception
      */
-    protected function _verifyTxnType($txnType = null): void
+    protected function _verifyTxnType(?string $txnType = null): void
     {
         $txnType ??= $this->getTxnType();
         switch ($txnType) {
@@ -716,7 +702,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * @return Mage_Sales_Model_Order_Payment|null|false
      * @throws Mage_Core_Exception
      */
-    protected function _verifyPaymentObject(bool $dryRun = false)
+    protected function _verifyPaymentObject(bool $dryRun = false): Mage_Sales_Model_Order_Payment|false|null
     {
         if (!$this->_paymentObject || !$this->getOrderId()) {
             if (!$dryRun) {
@@ -728,12 +714,11 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Check whether specified transaction ID is valid
-     * @param string $txnId
      * @throws Mage_Core_Exception
      */
-    protected function _verifyTxnId($txnId): void
+    protected function _verifyTxnId(string $txnId): void
     {
-        if ($txnId !== null && strlen($txnId) == 0) {
+        if ($txnId === '') {
             Mage::throwException(Mage::helper('sales')->__('Transaction ID must not be empty.'));
         }
     }

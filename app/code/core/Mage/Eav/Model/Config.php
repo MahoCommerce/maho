@@ -41,17 +41,17 @@ class Mage_Eav_Model_Config
     /**
      * @var Mage_Eav_Model_Entity_Type[]|null
      */
-    protected $_entityTypes;
+    protected ?array $_entityTypes = null;
 
     /**
      * @var Mage_Eav_Model_Entity_Type[]|null
      */
-    protected $_entityTypeByCode;
+    protected ?array $_entityTypeByCode = null;
 
     /**
      * @var Mage_Eav_Model_Entity_Attribute_Abstract[][][]|mixed[][][]|null
      */
-    protected $_entityTypeAttributes;
+    protected ?array $_entityTypeAttributes = null;
 
     /**
      * @var Mage_Eav_Model_Entity_Attribute_Abstract[][][]|null
@@ -77,19 +77,14 @@ class Mage_Eav_Model_Config
      * Special local cache for default attributes to avoid re-hydrating them
      * @var Mage_Eav_Model_Entity_Attribute_Abstract[][][]|false[][][]
      */
-    protected $_defaultAttributes = [];
+    protected array $_defaultAttributes = [];
 
     /**
      * Cache flag
-     *
-     * @var bool
      */
-    protected $_isCacheEnabled = null;
+    protected ?bool $_isCacheEnabled = null;
 
-    /**
-     * @var int|false|null
-     */
-    protected $_currentStoreId;
+    protected int|false|null $_currentStoreId = null;
 
 
     /**
@@ -112,10 +107,7 @@ class Mage_Eav_Model_Config
         return $this;
     }
 
-    /**
-     * @param int|false|null $storeId
-     */
-    public function setCurrentStoreId($storeId): void
+    public function setCurrentStoreId(int|false|null $storeId): void
     {
         $this->_currentStoreId = $storeId;
     }
@@ -210,11 +202,10 @@ class Mage_Eav_Model_Config
     }
 
     /**
-     * @param Mage_Eav_Model_Entity_Type $entityType
      * @param int $storeId
      * @throws Exception
      */
-    protected function _loadEntityAttributes($entityType, $storeId): void
+    protected function _loadEntityAttributes(Mage_Eav_Model_Entity_Type $entityType, ?int $storeId): void
     {
         // preload attributes in array form to avoid instantiating
         // models for every attribute even if it is never accessed
@@ -266,7 +257,7 @@ class Mage_Eav_Model_Config
      * @return bool true if successfully loaded from cache, false otherwise
      * @throws Exception
      */
-    protected function _loadFromCache($storeId): bool
+    protected function _loadFromCache(?int $storeId): bool
     {
         \Maho\Profiler::start('EAV: ' . __METHOD__);
 
@@ -332,14 +323,10 @@ class Mage_Eav_Model_Config
 
     /**
      * Check EAV cache availability
-     *
-     * @return bool
      */
-    protected function _isCacheEnabled()
+    protected function _isCacheEnabled(): bool
     {
-        if ($this->_isCacheEnabled === null) {
-            $this->_isCacheEnabled = Mage::app()->useCache('eav');
-        }
+        $this->_isCacheEnabled ??= Mage::app()->useCache('eav');
         return $this->_isCacheEnabled;
     }
 
@@ -363,8 +350,7 @@ class Mage_Eav_Model_Config
             $attribute->setData($attributeData);
 
             $entity = $entityType->getEntity();
-            if (method_exists($entity, 'getDefaultAttributes')
-                && in_array($attribute->getAttributeCode(), $entity->getDefaultAttributes())
+            if (in_array($attribute->getAttributeCode(), $entity->getDefaultAttributes())
             ) {
                 $attribute
                     ->setBackendType(Mage_Eav_Model_Entity_Attribute_Abstract::TYPE_STATIC)
@@ -382,12 +368,11 @@ class Mage_Eav_Model_Config
      * Get entity type object by entity type code/identifier
      *
      * @param mixed $code
-     * @param string|null $field
      * @throws Mage_Core_Exception
      * @throws Exception
      * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType($code, $field = null)
+    public function getEntityType($code, ?string $field = null)
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;
@@ -428,20 +413,18 @@ class Mage_Eav_Model_Config
      * Default attributes are loaded only on getAttribute(...) call to avoid infinite loading loop between
      * Entity_Type->getEntity() which itself requires this class and re-triggers loading.
      *
-     * @param Mage_Eav_Model_Entity_Type $entityType
      * @param string $attributeCode
      * @param int $storeId
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    protected function _getDefaultAttributeIfExists($entityType, $attributeCode, $storeId)
+    protected function _getDefaultAttributeIfExists(Mage_Eav_Model_Entity_Type $entityType, $attributeCode, ?int $storeId)
     {
         if (isset($this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode])) {
             return $this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode];
         }
 
         $entity = $entityType->getEntity();
-        if (method_exists($entity, 'getDefaultAttributes')
-            && in_array($attributeCode, $entity->getDefaultAttributes())
+        if (in_array($attributeCode, $entity->getDefaultAttributes())
         ) {
             $attributeData = [
                 'entity_type_id' => $entityType->getId(),

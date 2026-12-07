@@ -20,10 +20,7 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
     #[\Override]
     protected $_template = 'checkout/total/default.phtml';
 
-    /**
-     * @var Mage_Core_Model_Store
-     */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     #[\Override]
     protected function _construct(): void

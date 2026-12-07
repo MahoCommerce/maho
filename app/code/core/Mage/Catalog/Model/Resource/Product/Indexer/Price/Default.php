@@ -18,17 +18,13 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 {
     /**
      * Product type code
-     *
-     * @var string|null
      */
-    protected $_typeId;
+    protected ?string $_typeId = null;
 
     /**
      * Product Type is composite flag
-     *
-     * @var bool
      */
-    protected $_isComposite    = false;
+    protected bool $_isComposite    = false;
 
     #[\Override]
     protected function _construct(): void
@@ -76,11 +72,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Check product type is composite
-     *
-     * @return bool
      */
     #[\Override]
-    public function getIsComposite()
+    public function getIsComposite(): bool
     {
         return $this->_isComposite;
     }

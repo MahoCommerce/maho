@@ -17,10 +17,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 {
     /**
      * Add attribute set info flag
-     *
-     * @var bool
      */
-    protected $_addSetInfoFlag   = false;
+    protected bool $_addSetInfoFlag   = false;
 
     /**
      * Tracks if addStoreLabel has been called to avoid conflicts on duplicate calls
@@ -198,7 +196,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param array<int|string> $attributes The attribute IDs
      * @return $this
      */
-    public function setAttributesExcludeFilter($attributes)
+    public function setAttributesExcludeFilter($attributes): static
     {
         return $this->addFieldToFilter('main_table.attribute_id', ['nin' => $attributes]);
     }
@@ -237,7 +235,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addIsUniqueFilter()
+    public function addIsUniqueFilter(): static
     {
         return $this->addFieldToFilter('is_unique', ['gt' => 0]);
     }
@@ -247,7 +245,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function addIsNotUniqueFilter()
+    public function addIsNotUniqueFilter(): static
     {
         return $this->addFieldToFilter('is_unique', 0);
     }
@@ -279,7 +277,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @return $this
      */
-    public function setFrontendInputTypeFilter(string $frontendInputType)
+    public function setFrontendInputTypeFilter(string $frontendInputType): static
     {
         return $this->addFieldToFilter('frontend_input', $frontendInputType);
     }
@@ -364,7 +362,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param string|array<string> $code
      * @return $this
      */
-    public function setCodeFilter(array|string $code)
+    public function setCodeFilter(array|string $code): static
     {
         if (empty($code)) {
             return $this;
@@ -382,7 +380,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param int $storeId
      * @return $this
      */
-    public function addStoreLabel($storeId): static
+    public function addStoreLabel(?int $storeId): static
     {
         // if not called previously
         if ($this->_addedStoreLabelsFlag === false) {

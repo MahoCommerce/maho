@@ -10,25 +10,13 @@
 
 class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Widget_Container
 {
-    /**
-     * @var string|null
-     */
-    protected $_addButtonLabel;
+    protected ?string $_addButtonLabel = null;
 
-    /**
-     * @var string|null
-     */
-    protected $_backButtonLabel;
+    protected ?string $_backButtonLabel = null;
 
-    /**
-     * @var string
-     */
-    protected $_blockGroup = 'adminhtml';
+    protected string $_blockGroup = 'adminhtml';
 
-    /**
-     * @var string
-     */
-    protected $_block;
+    protected ?string $_block = null;
 
     /**
      * Mage_Adminhtml_Block_Widget_Grid_Container constructor.
@@ -62,18 +50,12 @@ class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Wi
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getCreateUrl()
+    public function getCreateUrl(): string
     {
         return $this->getUrl('*/*/new');
     }
 
-    /**
-     * @return string
-     */
-    public function getGridHtml()
+    public function getGridHtml(): string
     {
         return $this->getChildHtml('grid');
     }

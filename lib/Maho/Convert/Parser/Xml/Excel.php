@@ -18,10 +18,8 @@ class Excel extends AbstractParser
 {
     /**
      * XML instance for a cell data
-     *
-     * @var SimpleXMLElement|null
      */
-    protected $_xmlElement;
+    protected ?SimpleXMLElement $_xmlElement = null;
 
     #[\Override]
     public function parse(): static
@@ -146,7 +144,7 @@ class Excel extends AbstractParser
      *
      * @param string $sheetName the Worksheet name
      */
-    public function getHeaderXml($sheetName = ''): string
+    public function getHeaderXml(string $sheetName = ''): string
     {
         if (empty($sheetName)) {
             $sheetName = 'Sheet 1';

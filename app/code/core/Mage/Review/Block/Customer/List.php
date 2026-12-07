@@ -12,10 +12,8 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 {
     /**
      * Product reviews collection
-     *
-     * @var Mage_Review_Model_Resource_Review_Product_Collection
      */
-    protected $_collection;
+    protected ?Mage_Review_Model_Resource_Review_Product_Collection $_collection = null;
 
     /**
      * Initializes collection
@@ -40,10 +38,8 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Get html code for toolbar
-     *
-     * @return string
      */
-    public function getToolbarHtml()
+    public function getToolbarHtml(): string
     {
         return $this->getChildHtml('toolbar');
     }
@@ -54,7 +50,7 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $toolbar = $this->getLayout()->createBlock('page/html_pager', 'customer_review_list.toolbar')
             ->setCollection($this->getCollection());
@@ -75,10 +71,8 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Get collection
-     *
-     * @return Mage_Review_Model_Resource_Review_Product_Collection
      */
-    public function getCollection()
+    public function getCollection(): Mage_Review_Model_Resource_Review_Product_Collection
     {
         return $this->_getCollection();
     }
@@ -113,7 +107,7 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->_getCollection()
             ->load()

@@ -43,10 +43,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Indexer stategy object
-     *
-     * @var Mage_Index_Model_Indexer_Abstract
      */
-    protected $_indexer = null;
+    protected ?Mage_Index_Model_Indexer_Abstract $_indexer = null;
 
     /**
      * Initialize resource
@@ -73,10 +71,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Remove indexer namespace from event
      *
-     * @param Mage_Index_Model_Event $event
      * @return $this
      */
-    protected function _resetEventNamespace($event): static
+    protected function _resetEventNamespace(Mage_Index_Model_Event $event): static
     {
         $event->setDataNamespace(null);
         $event->setProcess(null);
@@ -117,9 +114,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      *
      * @param   string $entity
      * @param   string $type
-     * @return  bool
      */
-    public function matchEntityAndType($entity, $type)
+    public function matchEntityAndType(?string $entity, ?string $type): bool
     {
         if ($entity !== null && $type !== null) {
             return $this->getIndexer()->matchEntityAndType($entity, $type);
@@ -286,11 +282,9 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Index pending events addressed to the process
      *
-     * @param   null|string $entity
-     * @param   null|string $type
      * @return  $this
      */
-    public function indexEvents($entity = null, $type = null): static
+    public function indexEvents(?string $entity = null, ?string $type = null): static
     {
         /**
          * Check if process indexer can match entity code and action type

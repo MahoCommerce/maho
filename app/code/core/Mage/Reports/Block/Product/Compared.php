@@ -16,11 +16,9 @@ class Mage_Reports_Block_Product_Compared extends Mage_Reports_Block_Product_Abs
 
     /**
      * Compared Product Index model name
-     *
-     * @var string
      */
     #[\Override]
-    protected $_indexName = 'reports/product_index_compared';
+    protected ?string $_indexName = 'reports/product_index_compared';
 
     /**
      * Retrieve page size (count)

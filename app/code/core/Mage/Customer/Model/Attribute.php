@@ -26,19 +26,15 @@ class Mage_Customer_Model_Attribute extends Mage_Eav_Model_Attribute
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'customer_entity_attribute';
+    protected string $_eventPrefix = 'customer_entity_attribute';
 
     /**
      * Prefix of model events object
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'attribute';
+    protected string $_eventObject = 'attribute';
 
     /**
      * Init resource model

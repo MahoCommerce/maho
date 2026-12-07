@@ -39,28 +39,22 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'newsletter_subscriber';
+    protected string $_eventPrefix = 'newsletter_subscriber';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getObject() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'subscriber';
+    protected string $_eventObject = 'subscriber';
 
     /**
      * True if data changed
-     *
-     * @var bool
      */
-    protected $_isStatusChanged = false;
+    protected bool $_isStatusChanged = false;
 
     #[\Override]
     protected function _construct(): void
@@ -194,10 +188,8 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Return status change flag value
-     *
-     * @return bool
      */
-    public function getIsStatusChanged()
+    public function getIsStatusChanged(): bool
     {
         return $this->_isStatusChanged;
     }
@@ -267,10 +259,9 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
      * Subscribe $email for the customer who is logged in, or for a guest, and return the new status.
      * Mage::getService('newsletter/subscriber')->subscribe() also checks the guest switch and the rate limits.
      *
-     * @param string $email
      * @throws Exception
      */
-    public function subscribe(#[\SensitiveParameter] $email): int
+    public function subscribe(#[\SensitiveParameter] string $email): int
     {
         $customerSession = Mage::getSingleton('customer/session');
         $customerId = $customerSession->isLoggedIn() ? (int) $customerSession->getCustomerId() : null;

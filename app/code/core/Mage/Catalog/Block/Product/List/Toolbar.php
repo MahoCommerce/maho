@@ -21,38 +21,28 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * GET parameter page variable
-     *
-     * @var string
      */
-    protected $_pageVarName     = 'p';
+    protected string $_pageVarName     = 'p';
 
     /**
      * GET parameter order variable
-     *
-     * @var string
      */
-    protected $_orderVarName        = 'order';
+    protected string $_orderVarName        = 'order';
 
     /**
      * GET parameter direction variable
-     *
-     * @var string
      */
-    protected $_directionVarName    = 'dir';
+    protected string $_directionVarName    = 'dir';
 
     /**
      * GET parameter mode variable
-     *
-     * @var string
      */
-    protected $_modeVarName         = 'mode';
+    protected string $_modeVarName         = 'mode';
 
     /**
      * GET parameter limit variable
-     *
-     * @var string
      */
-    protected $_limitVarName        = 'limit';
+    protected string $_limitVarName        = 'limit';
 
     /**
      * List of available order fields
@@ -70,17 +60,13 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Is enable View switcher
-     *
-     * @var bool
      */
-    protected $_enableViewSwitcher  = true;
+    protected bool $_enableViewSwitcher  = true;
 
     /**
      * Is Expanded
-     *
-     * @var bool
      */
-    protected $_isExpanded          = true;
+    protected bool $_isExpanded          = true;
 
     /**
      * Default Order field
@@ -91,17 +77,13 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Default direction
-     *
-     * @var string
      */
-    protected $_direction           = 'asc';
+    protected string $_direction           = 'asc';
 
     /**
      * Default View mode
-     *
-     * @var string
      */
-    protected $_viewMode            = null;
+    protected ?string $_viewMode            = null;
 
     /**
      * Available page limits for different list modes
@@ -117,10 +99,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      */
     protected array $_defaultAvailableLimit = [10 => 10,20 => 20,50 => 50];
 
-    /**
-     * @var bool $_paramsMemorizeAllowed
-     */
-    protected $_paramsMemorizeAllowed = true;
+    protected bool $_paramsMemorizeAllowed = true;
 
     /**
      * Retrieve Catalog Config object
@@ -179,7 +158,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param mixed $value parameter value
      * @return $this
      */
-    protected function _memorizeParam($param, $value): static
+    protected function _memorizeParam(string $param, $value): static
     {
         $session = Mage::getSingleton('catalog/session');
         if ($this->_paramsMemorizeAllowed && !$session->getParamsMemorizeDisabled()) {
@@ -212,50 +191,40 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Getter for $_pageVarName
-     *
-     * @return string
      */
-    public function getPageVarName()
+    public function getPageVarName(): string
     {
         return $this->_pageVarName;
     }
 
     /**
      * Retrieve order field GET var name
-     *
-     * @return string
      */
-    public function getOrderVarName()
+    public function getOrderVarName(): string
     {
         return $this->_orderVarName;
     }
 
     /**
      * Retrieve sort direction GET var name
-     *
-     * @return string
      */
-    public function getDirectionVarName()
+    public function getDirectionVarName(): string
     {
         return $this->_directionVarName;
     }
 
     /**
      * Retrieve view mode GET var name
-     *
-     * @return string
      */
-    public function getModeVarName()
+    public function getModeVarName(): string
     {
         return $this->_modeVarName;
     }
 
     /**
      * Getter for $_limitVarName
-     *
-     * @return string
      */
-    public function getLimitVarName()
+    public function getLimitVarName(): string
     {
         return $this->_limitVarName;
     }
@@ -565,10 +534,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Is a enabled view switcher
-     *
-     * @return bool
      */
-    public function isEnabledViewSwitcher()
+    public function isEnabledViewSwitcher(): bool
     {
         return $this->_enableViewSwitcher;
     }
@@ -597,10 +564,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Check is Expanded
-     *
-     * @return bool
      */
-    public function isExpanded()
+    public function isExpanded(): bool
     {
         return $this->_isExpanded;
     }
@@ -630,12 +595,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Add new limit to pager for mode
      *
-     * @param string $mode
-     * @param string $value
-     * @param string $label
      * @return $this
      */
-    public function addPagerLimit($mode, $value, $label = ''): static
+    public function addPagerLimit(string $mode, string $value, string $label = ''): static
     {
         $this->_availableLimit[$mode] ??= [];
         $this->_availableLimit[$mode][$value] = empty($label) ? $value : $label;

@@ -48,7 +48,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function setWithoutDefaultFilter()
+    public function setWithoutDefaultFilter(): static
     {
         return $this->addFieldToFilter('main_table.group_id', ['gt' => 0]);
     }
@@ -58,7 +58,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function setWithoutStoreViewFilter()
+    public function setWithoutStoreViewFilter(): static
     {
         return $this->addFieldToFilter('main_table.default_store_id', ['gt' => 0]);
     }

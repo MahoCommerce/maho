@@ -15,7 +15,7 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
     public const string XML_PATH_NO_COOKIES_PAGE      = 'web/default/cms_no_cookies';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Cms';
+    protected ?string $_moduleName = 'Mage_Cms';
 
     /**
      * Renders CMS page on front end
@@ -33,9 +33,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Renders CMS page
      *
      * @param string $pageId
-     * @param bool $renderLayout
      */
-    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, $pageId = null, $renderLayout = true): bool
+    protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, ?string $pageId = null, bool $renderLayout = true): bool
     {
         $page = Mage::getSingleton('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {

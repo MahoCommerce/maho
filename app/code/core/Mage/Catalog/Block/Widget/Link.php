@@ -21,16 +21,13 @@ class Mage_Catalog_Block_Widget_Link extends Mage_Core_Block_Html_Link implement
 {
     /**
      * Entity model name which must be used to retrieve entity specific data.
-     * @var null|Mage_Catalog_Model_Resource_Abstract
      */
-    protected $_entityResource = null;
+    protected ?Mage_Catalog_Model_Resource_Abstract $_entityResource = null;
 
     /**
      * Prepared href attribute
-     *
-     * @var string
      */
-    protected $_href;
+    protected ?string $_href = null;
 
     /**
      * Prepared anchor text

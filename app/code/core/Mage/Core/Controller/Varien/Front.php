@@ -66,10 +66,8 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
     /**
      * Retrieve response object
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
-    public function getResponse()
+    public function getResponse(): Mage_Core_Controller_Response_Http
     {
         return Mage::app()->getResponse();
     }

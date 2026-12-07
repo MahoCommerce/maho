@@ -18,7 +18,7 @@ class Mage_ImportExport_Model_Export_Entity_Product_Type_Simple extends Mage_Imp
      * @var array<string, array<string, string>>
      */
     #[\Override]
-    protected $_attributeOverrides = [
+    protected array $_attributeOverrides = [
         'has_options'      => ['source_model' => 'eav/entity_attribute_source_boolean'],
         'required_options' => ['source_model' => 'eav/entity_attribute_source_boolean'],
         'created_at'       => ['backend_type' => 'datetime'],
@@ -31,7 +31,7 @@ class Mage_ImportExport_Model_Export_Entity_Product_Type_Simple extends Mage_Imp
      * @var list<string>
      */
     #[\Override]
-    protected $_disabledAttrs = [
+    protected array $_disabledAttrs = [
         'old_id',
         'tier_price',
         'group_price',

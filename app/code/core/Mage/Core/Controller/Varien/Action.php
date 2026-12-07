@@ -37,24 +37,18 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Request object
-     *
-     * @var Mage_Core_Controller_Request_Http
      */
-    protected $_request;
+    protected ?Mage_Core_Controller_Request_Http $_request = null;
 
     /**
      * Response object
-     *
-     * @var Mage_Core_Controller_Response_Http
      */
-    protected $_response;
+    protected ?Mage_Core_Controller_Response_Http $_response = null;
 
     /**
      * Real module name (like 'Mage_Module')
-     *
-     * @var string
      */
-    protected $_realModuleName;
+    protected ?string $_realModuleName = null;
 
     /**
      * Action flags
@@ -63,30 +57,25 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @var array<string, array<string, bool>>
      */
-    protected $_flags = [];
+    protected array $_flags = [];
 
     /**
      * Currently used area
-     *
-     * @var string
      */
-    protected $_currentArea;
+    protected ?string $_currentArea = null;
 
     /**
      * Namespace for session.
      * Should be defined for proper working session.
-     *
-     * @var string
      */
-    protected $_sessionNamespace;
+    protected ?string $_sessionNamespace = null;
 
     /**
      * Whether layout is loaded
      *
      * @see self::loadLayout()
-     * @var bool
      */
-    protected $_isLayoutLoaded = false;
+    protected bool $_isLayoutLoaded = false;
 
     /**
      * Title parts to be rendered in the page head title
@@ -94,15 +83,14 @@ abstract class Mage_Core_Controller_Varien_Action
      * @see self::_title()
      * @var list<string>
      */
-    protected $_titles = [];
+    protected array $_titles = [];
 
     /**
      * Whether the default title should be removed
      *
      * @see self::_title()
-     * @var bool
      */
-    protected $_removeDefaultTitle = false;
+    protected bool $_removeDefaultTitle = false;
 
     public function __construct(Mage_Core_Controller_Request_Http $request, Mage_Core_Controller_Response_Http $response)
     {
@@ -601,7 +589,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   string $url
      * @return  $this
      */
-    protected function _redirectUrl($url): static
+    protected function _redirectUrl(?string $url): static
     {
         $this->getResponse()->setRedirect($url);
         return $this;
@@ -610,21 +598,19 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Set redirect into response
      *
-     * @param   string $path
      * @param   RouteParams $arguments
      * @return  $this
      */
-    protected function _redirect($path, $arguments = []): static
+    protected function _redirect(string $path, $arguments = []): static
     {
         return $this->setRedirectWithCookieCheck($path, $arguments);
     }
 
     /**
-     * @param   string $path
      * @param   RouteParams $arguments
      * @return  $this
      */
-    public function setRedirectWithCookieCheck($path, array $arguments = []): static
+    public function setRedirectWithCookieCheck(string $path, array $arguments = []): static
     {
         $this->getResponse()->setRedirect(Mage::getUrl($path, $arguments));
         return $this;
@@ -673,7 +659,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   string $defaultUrl
      * @return  $this
      */
-    protected function _redirectReferer($defaultUrl = null): static
+    protected function _redirectReferer(?string $defaultUrl = null): static
     {
         $refererUrl = $this->_getRefererUrl();
         if (empty($refererUrl)) {
@@ -719,10 +705,8 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Get real module name (like 'Mage_Module')
-     *
-     * @return  string
      */
-    protected function _getRealModuleName()
+    protected function _getRealModuleName(): string
     {
         if (empty($this->_realModuleName)) {
             $class = static::class;
@@ -821,10 +805,9 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @see self::_renderTitles()
      * @param string|false|int|null $text
-     * @param bool $resetIfExists
      * @return $this
      */
-    protected function _title($text = null, $resetIfExists = true): static
+    protected function _title($text = null, bool $resetIfExists = true): static
     {
         if (is_string($text)) {
             $this->_titles[] = $text;
@@ -893,7 +876,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   list<string> $dateFields
      * @return  array<string, mixed>
      */
-    protected function _filterDateTime($array, $dateFields)
+    protected function _filterDateTime(array $array, array $dateFields): array
     {
         if (empty($dateFields)) {
             return $array;
@@ -912,17 +895,16 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Declare headers and content file in response for file download
      *
-     * @param string $fileName
      * @param string|DownloadContent $content
      * @param string $contentType
      * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this
      */
     protected function _prepareDownloadResponse(
-        $fileName,
+        string $fileName,
         $content,
-        $contentType = 'application/octet-stream',
-        $contentLength = null,
+        string|true $contentType = 'application/octet-stream',
+        ?int $contentLength = null,
     ) {
         $session = Mage::getSingleton('admin/session');
         if ($session->isFirstPageAfterLogin()) {

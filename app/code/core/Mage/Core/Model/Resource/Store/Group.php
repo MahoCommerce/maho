@@ -41,7 +41,7 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
      * @param int $groupId
      * @return $this
      */
-    protected function _updateWebsiteDefaultGroup($websiteId, $groupId): static
+    protected function _updateWebsiteDefaultGroup(?int $websiteId, int|string|null $groupId): static
     {
         $select = $this->_getWriteAdapter()->select()
             ->from($this->getMainTable(), 'COUNT(*)')
@@ -85,7 +85,7 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
      * @param int $websiteId
      * @return $this
      */
-    protected function _updateStoreWebsite($groupId, $websiteId): static
+    protected function _updateStoreWebsite(int|string|null $groupId, ?int $websiteId): static
     {
         $bind  = ['website_id' => $websiteId];
         $where = ['group_id = ?' => $groupId];

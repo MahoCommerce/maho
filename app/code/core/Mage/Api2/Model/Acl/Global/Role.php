@@ -39,10 +39,8 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
 
     /**
      * Permissions model
-     *
-     * @var Mage_Api2_Model_Acl_Global_Rule_ResourcePermission
      */
-    protected $_permissionModel;
+    protected ?Mage_Api2_Model_Acl_Global_Rule_ResourcePermission $_permissionModel = null;
 
     #[\Override]
     protected function _construct(): void
@@ -102,10 +100,8 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
 
     /**
      * Get pairs resources-permissions for current role
-     *
-     * @return Mage_Api2_Model_Acl_Global_Rule_ResourcePermission
      */
-    public function getPermissionModel()
+    public function getPermissionModel(): Mage_Api2_Model_Acl_Global_Rule_ResourcePermission
     {
         if ($this->_permissionModel == null) {
             $this->_permissionModel = Mage::getModel('api2/acl_global_rule_resourcePermission');

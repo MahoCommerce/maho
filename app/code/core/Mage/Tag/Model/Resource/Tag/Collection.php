@@ -15,10 +15,8 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 {
     /**
      * Use getFlag('store_filter') & setFlag('store_filter', true) instead.
-     *
-     * @var bool
      */
-    protected $_isStoreFilter  = false;
+    protected bool $_isStoreFilter  = false;
 
     /**
      * Mapping for fields
@@ -26,7 +24,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @var array<string, array<string, string|\Maho\Db\Expr>>|null
      */
     #[\Override]
-    public $_map               = [
+    public ?array $_map               = [
         'fields' => [
             'tag_id' => 'main_table.tag_id',
         ],
@@ -198,7 +196,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Adds field to filter
      *
-     * @param string|list<string> $field
+     * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
      */
     #[\Override]
@@ -227,7 +225,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @return $this
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC)
+    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
     {
         return parent::setOrder($this->_getSummaryOrderExpression($field), $direction);
     }
@@ -249,13 +247,11 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * Ordering by summary columns must use the aggregate expression because
      * addSummary() groups the select by main_table.tag_id
      *
-     * @param string $field
      * @return string
      */
-    protected function _getSummaryOrderExpression($field)
+    protected function _getSummaryOrderExpression(string $field)
     {
         if ($this->getFlag('summary')
-            && is_string($field)
             && in_array($field, ['store_id', 'popularity', 'customers', 'products'])
         ) {
             return 'MAX(summary.' . $field . ')';

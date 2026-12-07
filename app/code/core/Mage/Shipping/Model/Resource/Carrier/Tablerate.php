@@ -16,10 +16,8 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
 {
     /**
      * Import table rates website ID
-     *
-     * @var int
      */
-    protected $_importWebsiteId     = 0;
+    protected int $_importWebsiteId     = 0;
 
     /**
      * Errors in import process
@@ -30,10 +28,8 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
 
     /**
      * Count of imported table rates
-     *
-     * @var int
      */
-    protected $_importedRows        = 0;
+    protected int $_importedRows        = 0;
 
     /**
      * Array of unique table rate keys to protect from duplicates

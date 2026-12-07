@@ -63,20 +63,16 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
 
     /**
      * Retrieve delete button html
-     *
-     * @return string
      */
-    public function getSelectionDeleteButtonHtml()
+    public function getSelectionDeleteButtonHtml(): string
     {
         return $this->getChildHtml('selection_delete_button');
     }
 
     /**
      * Retrieve price type select html
-     *
-     * @return string
      */
-    public function getPriceTypeSelectHtml()
+    public function getPriceTypeSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('adminhtml/html_select')
             ->setData([
@@ -93,10 +89,8 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
 
     /**
      * Retrieve qty type select html
-     *
-     * @return string
      */
-    public function getQtyTypeSelectHtml()
+    public function getQtyTypeSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('adminhtml/html_select')
             ->setData([

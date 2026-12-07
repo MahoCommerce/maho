@@ -24,19 +24,13 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     public const string CACHE_TAG      = 'store_group';
 
     #[\Override]
-    protected $_cacheTag = true;
+    protected string|bool|array $_cacheTag = true;
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'store_group';
+    protected string $_eventPrefix = 'store_group';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'store_group';
+    protected string $_eventObject = 'store_group';
 
     /**
      * Group Store collection array
@@ -61,10 +55,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * The number of stores in a group
-     *
-     * @var int
      */
-    protected $_storesCount = 0;
+    protected int $_storesCount = 0;
 
     /**
      * Group default store
@@ -75,10 +67,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Website model
-     *
-     * @var Mage_Core_Model_Website|null
      */
-    protected $_website;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     private bool $_isReadOnly = false;
 
@@ -183,10 +173,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
         return $this->_storeCodes;
     }
 
-    /**
-     * @return int
-     */
-    public function getStoresCount()
+    public function getStoresCount(): int
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();

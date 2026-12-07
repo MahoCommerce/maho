@@ -30,17 +30,13 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Part of carrier xml config path
-     *
-     * @var string
      */
-    protected $_availabilityConfigField = 'active';
+    protected string $_availabilityConfigField = 'active';
 
     /**
      * Get shipping rate result model
-     *
-     * @return Mage_Shipping_Model_Rate_Result
      */
-    public function getResult()
+    public function getResult(): Mage_Shipping_Model_Rate_Result
     {
         if (empty($this->_result)) {
             $this->_result = Mage::getModel('shipping/rate_result');
@@ -111,10 +107,9 @@ class Mage_Shipping_Model_Shipping
      * Collect rates of given carrier
      *
      * @param string                           $carrierCode
-     * @param Mage_Shipping_Model_Rate_Request $request
      * @return $this
      */
-    public function collectCarrierRates($carrierCode, $request): static
+    public function collectCarrierRates($carrierCode, Mage_Shipping_Model_Rate_Request $request): static
     {
         $carrier = $this->getCarrierByCode($carrierCode, $request->getStoreId());
         if (!$carrier) {
@@ -378,11 +373,9 @@ class Mage_Shipping_Model_Shipping
     /**
      * Get carrier by its code
      *
-     * @param string $carrierCode
-     * @param null|int $storeId
      * @return Mage_Shipping_Model_Carrier_Abstract|false
      */
-    public function getCarrierByCode($carrierCode, $storeId = null): false|\Mage_Shipping_Model_Carrier_Abstract
+    public function getCarrierByCode(string $carrierCode, ?int $storeId = null): false|\Mage_Shipping_Model_Carrier_Abstract
     {
         if (!Mage::getStoreConfigFlag('carriers/' . $carrierCode . '/' . $this->_availabilityConfigField, $storeId)) {
             return false;

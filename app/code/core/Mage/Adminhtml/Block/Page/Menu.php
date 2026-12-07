@@ -32,10 +32,8 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 
     /**
      * Adminhtml URL instance
-     *
-     * @var Mage_Adminhtml_Model_Url
      */
-    protected $_url;
+    protected ?Mage_Adminhtml_Model_Url $_url = null;
 
     /**
      * Initialize template and cache settings
@@ -94,10 +92,8 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 
     /**
      * Retrieve Title value for menu node
-     *
-     * @return string
      */
-    protected function _getHelperValue(\Maho\Simplexml\Element $child)
+    protected function _getHelperValue(\Maho\Simplexml\Element $child): string
     {
         $helperName         = 'adminhtml';
         $titleNodeName      = 'title';
@@ -293,10 +289,8 @@ class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 
     /**
      * Check is module output enabled
-     *
-     * @return bool
      */
-    protected function _isEnabledModuleOutput(\Maho\Simplexml\Element $child)
+    protected function _isEnabledModuleOutput(\Maho\Simplexml\Element $child): bool
     {
         $helperName      = 'adminhtml';
         $childAttributes = $child->attributes();

@@ -12,11 +12,9 @@ class Mage_Catalog_Block_Product_List_Related extends Mage_Catalog_Block_Product
 {
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
     #[\Override]
-    protected $_mapRenderer = 'msrp_noform';
+    protected string $_mapRenderer = 'msrp_noform';
 
     protected ?Mage_Catalog_Model_Resource_Product_Link_Product_Collection $_itemCollection = null;
 
@@ -55,7 +53,7 @@ class Mage_Catalog_Block_Product_List_Related extends Mage_Catalog_Block_Product
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->_prepareData();
         return parent::_beforeToHtml();

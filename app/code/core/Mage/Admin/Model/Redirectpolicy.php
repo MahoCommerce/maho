@@ -26,14 +26,12 @@ class Mage_Admin_Model_Redirectpolicy
 
     /**
      * Redirect to startup page after logging in if request contains any params (except security key)
-     *
-     * @return null|string
      */
     public function getRedirectUrl(
         Mage_Admin_Model_User $user,
         ?Mage_Core_Controller_Request_Http $request = null,
         ?string $alternativeUrl = null,
-    ) {
+    ): ?string {
         if (empty($request)) {
             return null;
         }

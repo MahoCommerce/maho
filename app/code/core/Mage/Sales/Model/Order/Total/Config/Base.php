@@ -16,11 +16,9 @@ class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_O
 {
     /**
      * Cache key for collectors
-     *
-     * @var string
      */
     #[\Override]
-    protected $_collectorsCacheKey = 'sorted_collectors';
+    protected ?string $_collectorsCacheKey = 'sorted_collectors';
 
     /**
      * Total models list
@@ -38,11 +36,9 @@ class Mage_Sales_Model_Order_Total_Config_Base extends Mage_Sales_Model_Config_O
 
     /**
      * Configuration path where to collect registered totals
-     *
-     * @var string
      */
     #[\Override]
-    protected $_totalsConfigNode = 'totals';
+    protected ?string $_totalsConfigNode = 'totals';
 
     /**
      * Init model class by configuration

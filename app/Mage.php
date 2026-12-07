@@ -44,7 +44,7 @@ final class Mage
      *
      * @var array<string, mixed>
      */
-    private static $_registry = [];
+    private static array $_registry = [];
 
     /**
      * Application root absolute path
@@ -78,10 +78,8 @@ final class Mage
 
     /**
      * Is allow throw Exception about headers already sent
-     *
-     * @var bool
      */
-    public static $headersSentThrowsException = true;
+    public static bool $headersSentThrowsException = true;
 
     /**
      * Is installed flag
@@ -185,10 +183,9 @@ final class Mage
     /**
      * Retrieve a value from registry by a key
      *
-     * @param string $key
      * @return mixed
      */
-    public static function registry($key)
+    public static function registry(string $key)
     {
         return self::$_registry[$key] ?? null;
     }
@@ -199,7 +196,7 @@ final class Mage
      * @param string $appRoot
      * @throws Mage_Core_Exception
      */
-    public static function setRoot($appRoot = ''): void
+    public static function setRoot(?string $appRoot = ''): void
     {
         if (self::$_appRoot) {
             return ;
@@ -311,10 +308,7 @@ final class Mage
         return (float) self::getStoreConfig($path, $store);
     }
 
-    /**
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     */
-    public static function getStoreConfigAsInt(string $path, $store = null): int
+    public static function getStoreConfigAsInt(string $path, string|bool|int|Mage_Core_Model_Store|null $store = null): int
     {
         return (int) self::getStoreConfig($path, $store);
     }
@@ -339,10 +333,8 @@ final class Mage
      * Get base URL path by type
      *
      * @param Mage_Core_Model_Store::URL_TYPE_* $type
-     * @param null|bool $secure
-     * @return string
      */
-    public static function getBaseUrl($type = Mage_Core_Model_Store::URL_TYPE_LINK, $secure = null)
+    public static function getBaseUrl($type = Mage_Core_Model_Store::URL_TYPE_LINK, ?bool $secure = null): string
     {
         return self::app()->getStore()->getBaseUrl($type, $secure);
     }
@@ -617,7 +609,7 @@ final class Mage
      * @return never
      * @throws Mage_Core_Exception
      */
-    public static function throwException($message, $messageStorage = null): void
+    public static function throwException($message, ?string $messageStorage = null): void
     {
         if ($messageStorage && ($storage = self::getSingleton($messageStorage)) instanceof Mage_Core_Model_Session_Abstract) {
             $storage->addError($message);
@@ -818,11 +810,8 @@ final class Mage
      * log facility (??)
      *
      * @param array<mixed>|object|string $message
-     * @param Level|int|null $level
-     * @param string|null $file
-     * @param bool $forceLog
      */
-    public static function log($message, $level = null, $file = '', $forceLog = false): void
+    public static function log($message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
     {
         if (!self::getConfig()) {
             return;
@@ -955,10 +944,8 @@ final class Mage
 
     /**
      * Set enabled developer mode
-     *
-     * @param bool $mode
      */
-    public static function setIsDeveloperMode($mode): bool
+    public static function setIsDeveloperMode(bool $mode): bool
     {
         self::$_isDeveloperMode = (bool) $mode;
         return self::$_isDeveloperMode;

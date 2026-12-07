@@ -18,9 +18,9 @@ declare(strict_types=1);
 class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract implements Mage_Sales_Model_Order_DocumentItemInterface
 {
     #[\Override]
-    protected $_eventPrefix = 'sales_shipment_item';
+    protected string $_eventPrefix = 'sales_shipment_item';
     #[\Override]
-    protected $_eventObject = 'shipment_item';
+    protected string $_eventObject = 'shipment_item';
 
     protected ?\Mage_Sales_Model_Order_Shipment $_shipment = null;
     protected ?Mage_Sales_Model_Order_Item $_orderItem = null;

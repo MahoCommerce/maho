@@ -30,9 +30,9 @@ class Maho_FeedManager_Model_Feed extends Mage_Rule_Model_Abstract
     public const int STATUS_DISABLED = 0;
 
     #[\Override]
-    protected $_eventPrefix = 'feedmanager_feed';
+    protected string $_eventPrefix = 'feedmanager_feed';
     #[\Override]
-    protected $_eventObject = 'feed';
+    protected string $_eventObject = 'feed';
 
     #[\Override]
     protected function _construct(): void

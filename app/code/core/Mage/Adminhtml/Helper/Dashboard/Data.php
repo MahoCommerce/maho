@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Helper_Dashboard_Data extends Mage_Core_Helper_Data
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     protected ?Mage_Core_Model_Locale $_locale = null;
     protected ?Mage_Core_Model_Resource_Store_Collection $_stores = null;

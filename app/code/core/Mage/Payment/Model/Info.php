@@ -140,7 +140,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function unsAdditionalInformation(?string $key = null)
+    public function unsAdditionalInformation(?string $key = null): static
     {
         if ($key && isset($this->_additionalInformation[$key])) {
             unset($this->_additionalInformation[$key]);

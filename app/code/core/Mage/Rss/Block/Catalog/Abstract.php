@@ -24,23 +24,19 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
 
     /**
      * Default values for price block and template
-     * @var string
      */
-    protected $_priceBlockDefaultTemplate = 'catalog/product/price.phtml';
+    protected string $_priceBlockDefaultTemplate = 'catalog/product/price.phtml';
     protected string $_priceBlockDefaultType = 'catalog/product_price';
 
     /**
      * Whether to show "As low as" as a link
-     * @var bool
      */
-    protected $_useLinkForAsLowAs = true;
+    protected bool $_useLinkForAsLowAs = true;
 
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
-    protected $_mapRenderer = 'msrp_rss';
+    protected string $_mapRenderer = 'msrp_rss';
 
     /**
      * Return Price Block renderer for specified product type
@@ -68,7 +64,7 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * @param string $productTypeId Catalog Product type
      * @return string
      */
-    protected function _getPriceBlockTemplate($productTypeId)
+    protected function _getPriceBlockTemplate(?string $productTypeId)
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -113,7 +109,7 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * @param string $block Block Type
      * @param string $template Template
      */
-    public function addPriceBlockType($type, $block = '', $template = ''): void
+    public function addPriceBlockType(string $type, string $block = '', string $template = ''): void
     {
         if ($type) {
             $this->_priceBlockTypes[$type] = [

@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Dashboard_Searches_Last extends Mage_Adminhtml_Block_Dashboard_Grid
 {
     #[\Override]
-    protected $_collection;
+    protected ?\Maho\Data\Collection $_collection = null;
 
     public function __construct()
     {

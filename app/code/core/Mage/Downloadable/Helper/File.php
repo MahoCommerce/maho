@@ -11,7 +11,7 @@
 class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Downloadable';
+    protected ?string $_moduleName = 'Mage_Downloadable';
 
     /**
      * Checking file for moving and move it
@@ -118,7 +118,7 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      *
      * @param string $file
      */
-    protected function _prepareFileForPath($file): string
+    protected function _prepareFileForPath(?string $file): string
     {
         return str_replace('/', DS, $file);
     }
@@ -128,7 +128,7 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      *
      * @param string $pathFile
      */
-    public function getFileFromPathFile($pathFile): string
+    public function getFileFromPathFile(?string $pathFile): string
     {
         return substr($pathFile, strrpos($this->_prepareFileForPath($pathFile), DS) + 1);
     }

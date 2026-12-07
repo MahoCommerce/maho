@@ -69,7 +69,7 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
      * @param list<int>|null $productId the product IDs, or null for all products
      * @return $this
      */
-    public function cleanIndex($storeId = null, $productId = null): static
+    public function cleanIndex(?int $storeId = null, ?array $productId = null): static
     {
         $this->getResource()->cleanIndex($storeId, $productId);
         return $this;

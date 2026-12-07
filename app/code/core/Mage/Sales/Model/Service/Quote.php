@@ -16,34 +16,21 @@
  */
 class Mage_Sales_Model_Service_Quote
 {
-    /**
-     * @var Mage_Sales_Model_Quote
-     */
-    protected $_quote;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
-    /**
-     * @var Mage_Sales_Model_Convert_Quote
-     */
-    protected $_convertor;
+    protected ?Mage_Sales_Model_Convert_Quote $_convertor = null;
 
     /**
      * Fields that the order gets before its save
-     *
-     * @var array
      */
-    protected $_orderData = [];
+    protected array $_orderData = [];
 
-    /**
-     * @var Mage_Sales_Model_Order|null
-     */
-    protected $_order = null;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * False keeps the cart active after its order is placed
-     *
-     * @var bool
      */
-    protected $_shouldInactivateQuote = true;
+    protected bool $_shouldInactivateQuote = true;
 
     public function __construct(Mage_Sales_Model_Quote $quote)
     {

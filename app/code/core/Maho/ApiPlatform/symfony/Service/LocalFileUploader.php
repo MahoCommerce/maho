@@ -35,8 +35,11 @@ class LocalFileUploader extends \Mage_Core_Model_File_Uploader
         $this->_fileExists = true;
     }
 
+    /**
+     * @param int|string $tmpPath
+     */
     #[\Override]
-    protected function _moveFile($tmpPath, $destPath): bool
+    protected function _moveFile($tmpPath, string $destPath): bool
     {
         return rename($tmpPath, $destPath);
     }

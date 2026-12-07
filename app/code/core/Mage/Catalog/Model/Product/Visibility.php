@@ -17,10 +17,8 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
 
     /**
      * Reference to the attribute instance
-     *
-     * @var Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    protected $_attribute;
+    protected ?Mage_Catalog_Model_Resource_Eav_Attribute $_attribute = null;
 
     /**
      * Initialize object

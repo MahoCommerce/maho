@@ -25,7 +25,7 @@ class Mage_Customer_Model_Attribute_Data_Postcode extends Mage_Eav_Model_Attribu
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value)
+    public function validateValue($value): true|array
     {
         $countryId      = $this->getExtractedData('country_id');
         $optionalZip    = Mage::helper('directory')->getCountriesWithOptionalZip();

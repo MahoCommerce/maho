@@ -15,31 +15,23 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 {
     /**
      * Order model
-     *
-     * @var Mage_Sales_Model_Order|null
      */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * Source model (invoice, shipment, creditmemo)
-     *
-     * @var Mage_Core_Model_Abstract|null
      */
-    protected $_source;
+    protected ?Mage_Core_Model_Abstract $_source = null;
 
     /**
      * Item object
-     *
-     * @var \Maho\DataObject|null
      */
-    protected $_item;
+    protected ?\Maho\DataObject $_item = null;
 
     /**
      * Pdf object
-     *
-     * @var Mage_Sales_Model_Order_Pdf_Abstract|null
      */
-    protected $_pdf;
+    protected ?Mage_Sales_Model_Order_Pdf_Abstract $_pdf = null;
 
     /**
      * Set order model
@@ -75,10 +67,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get source model
-     *
-     * @return Mage_Core_Model_Abstract|null
      */
-    public function getSource()
+    public function getSource(): ?Mage_Core_Model_Abstract
     {
         return $this->_source;
     }
@@ -96,10 +86,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item object
-     *
-     * @return \Maho\DataObject|null
      */
-    public function getItem()
+    public function getItem(): ?\Maho\DataObject
     {
         return $this->_item;
     }
@@ -117,10 +105,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get Pdf model
-     *
-     * @return Mage_Sales_Model_Order_Pdf_Abstract|null
      */
-    public function getPdf()
+    public function getPdf(): ?Mage_Sales_Model_Order_Pdf_Abstract
     {
         return $this->_pdf;
     }
@@ -283,7 +269,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return list<ItemOption>
      */
-    public function getItemOptions()
+    public function getItemOptions(): array
     {
         $result = [];
         $options = $this->getOrderItem()->getProductOptions();

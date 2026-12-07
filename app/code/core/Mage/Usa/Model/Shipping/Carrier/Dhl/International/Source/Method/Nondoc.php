@@ -14,9 +14,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International_Source_Method_Nondoc ext
 {
     /**
      * Carrier Product Type Indicator
-     *
-     * @var string $_contentType
      */
     #[\Override]
-    protected $_contentType = Mage_Usa_Model_Shipping_Carrier_Dhl_International::DHL_CONTENT_TYPE_NON_DOC;
+    protected ?string $_contentType = Mage_Usa_Model_Shipping_Carrier_Dhl_International::DHL_CONTENT_TYPE_NON_DOC;
 }

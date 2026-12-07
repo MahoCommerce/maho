@@ -16,7 +16,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_API_WSI = 'api/config/compliance_wsi';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Api';
+    protected ?string $_moduleName = 'Mage_Api';
 
     /**
      * Method to find adapter code depending on WS-I compatibility setting
@@ -26,10 +26,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->isComplianceWSI() ? 'soap_wsi' : 'soap_v2';
     }
 
-    /**
-     * @return bool
-     */
-    public function isComplianceWSI()
+    public function isComplianceWSI(): bool
     {
         return Mage::getStoreConfig(self::XML_PATH_API_WSI);
     }
@@ -175,7 +172,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
     {
         if (is_array($mixed)) {
             $arrKeys = array_keys($mixed);
-            $isDigit = array_any($arrKeys, fn($key) => is_int($key));
+            $isDigit = array_any($arrKeys, fn(int|string $key) => is_int($key));
             if ($isDigit) {
                 $mixed = $this->packArrayToObject($mixed);
             } else {
@@ -270,10 +267,8 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Parses complex filter, which may contain several nodes, e.g. when user want to fetch orders which were updated
      * between two dates.
-     *
-     * @param array $complexFilter
      */
-    protected function _parseComplexFilter($complexFilter): array
+    protected function _parseComplexFilter(array $complexFilter): array
     {
         $parsedFilters = [];
 

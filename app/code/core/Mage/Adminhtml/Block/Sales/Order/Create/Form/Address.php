@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 {
     /**
      * Customer Address Form instance
-     *
-     * @var Mage_Customer_Model_Form|null
      */
-    protected $_addressForm;
+    protected ?Mage_Customer_Model_Form $_addressForm = null;
 
     /**
      * Return Customer Address Collection as array
@@ -39,10 +37,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Return customer address form instance
-     *
-     * @return Mage_Customer_Model_Form
      */
-    protected function _getAddressForm()
+    protected function _getAddressForm(): Mage_Customer_Model_Form
     {
         $this->_addressForm ??= Mage::getModel('customer/form')
             ->setFormCode('adminhtml_customer_address')

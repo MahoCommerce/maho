@@ -392,15 +392,11 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
     }
 
     /**
-     * @param int $userId
-     * @param string $resetPasswordLinkToken
      * @throws Mage_Core_Exception
      */
-    private function _checkResetPasswordLinkToken($userId, $resetPasswordLinkToken): void
+    private function _checkResetPasswordLinkToken(int $userId, string $resetPasswordLinkToken): void
     {
-        if (!is_int($userId)
-            || !is_string($resetPasswordLinkToken)
-            || empty($resetPasswordLinkToken)
+        if ($resetPasswordLinkToken === ''
             || empty($userId)
             || $userId < 0
         ) {

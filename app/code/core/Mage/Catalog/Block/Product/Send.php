@@ -12,11 +12,8 @@ class Mage_Catalog_Block_Product_Send extends Mage_Catalog_Block_Product_Abstrac
 {
     /**
      * Retrieve username for form field
-     *
-     * @return string
      */
-
-    public function getUserName()
+    public function getUserName(): string
     {
         return Mage::getSingleton('customer/session')->getCustomer()->getName();
     }

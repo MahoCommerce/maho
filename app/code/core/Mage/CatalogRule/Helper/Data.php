@@ -13,17 +13,16 @@ declare(strict_types=1);
 class Mage_CatalogRule_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_CatalogRule';
+    protected ?string $_moduleName = 'Mage_CatalogRule';
 
     /**
      * Algorithm for calculating price rule
      *
      * @param  string $actionOperator
      * @param  int $ruleAmount
-     * @param  float $price
      * @return float|int
      */
-    public function calcPriceRule($actionOperator, $ruleAmount, $price)
+    public function calcPriceRule($actionOperator, $ruleAmount, float $price)
     {
         $priceRule = 0;
         $priceRule = match ($actionOperator) {

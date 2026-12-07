@@ -36,17 +36,15 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 {
     /**
      * Parent item for sub items for bundle product, configurable product, etc.
-     *
-     * @var Mage_Sales_Model_Quote_Item_Abstract|null
      */
-    protected $_parentItem  = null;
+    protected ?Mage_Sales_Model_Quote_Item_Abstract $_parentItem  = null;
 
     /**
      * Children items in bundle product, configurable product, etc.
      *
      * @var list<static>
      */
-    protected $_children    = [];
+    protected array $_children    = [];
 
     /**
      * @var array<int, string>
@@ -134,10 +132,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Get parent item
-     *
-     * @return Mage_Sales_Model_Quote_Item_Abstract|null
      */
-    public function getParentItem()
+    public function getParentItem(): ?Mage_Sales_Model_Quote_Item_Abstract
     {
         return $this->_parentItem;
     }
@@ -201,10 +197,9 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Removes message by text
      *
-     * @param string $text
      * @return $this
      */
-    public function removeMessageByText($text): static
+    public function removeMessageByText(string $text): static
     {
         foreach ($this->_messages as $key => $message) {
             if ($message == $text) {
@@ -228,10 +223,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Retrieve store model object
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         return $this->getQuote()->getStore();
     }
@@ -433,7 +426,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @param   float $price
      * @return  $this
      */
-    public function setOriginalPrice($price)
+    public function setOriginalPrice($price): static
     {
         return $this->setData('original_price', $price);
     }
@@ -450,7 +443,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @param   float $value
      * @return  $this
      */
-    public function setCustomPrice($value)
+    public function setCustomPrice($value): static
     {
         $this->setCalculationPrice($value);
         $this->setBaseCalculationPrice(null);
@@ -469,7 +462,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @param   float $value
      * @return  $this
      */
-    public function setPrice($value)
+    public function setPrice($value): static
     {
         $this->setBaseCalculationPrice(null);
         $this->setConvertedPrice(null);

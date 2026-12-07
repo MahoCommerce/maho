@@ -91,7 +91,7 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
         $comment = null,
         $notifyCustomer = false,
         $includeComment = false,
-    ) {
+    ): string {
         /** @var Mage_Sales_Model_Order $order */
         $order = Mage::getModel('sales/order')->load($orderIncrementId, 'increment_id');
         if (!$order->getId()) {
@@ -167,11 +167,8 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
 
     /**
      * Hook method, could be replaced in derived classes
-     *
-     * @param  array|null $data
-     * @return array
      */
-    protected function _prepareCreateData($data)
+    protected function _prepareCreateData(?array $data): array
     {
         $data ??= [];
 

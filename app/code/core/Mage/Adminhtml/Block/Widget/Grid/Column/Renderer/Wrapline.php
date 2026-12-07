@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Wrapline extends Mage_Adm
 {
     /**
      * Default max length of a line at one row
-     *
-     * @var int
      */
-    protected $_defaultMaxLineLength = 60;
+    protected int $_defaultMaxLineLength = 60;
 
     #[\Override]
     public function render(\Maho\DataObject $row): string

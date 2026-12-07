@@ -11,7 +11,7 @@
 class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Paygate';
+    protected ?string $_moduleName = 'Mage_Paygate';
 
     /**
      * Cancel the active partial authorizations of the payment of $quote in the store of $quote, and save the
@@ -46,20 +46,16 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return message for gateway transaction request
      *
-     * @param Mage_Payment_Model_Info $payment
-     * @param string $requestType
      * @param string $lastTransactionId
-     * @param \Maho\DataObject $card
      * @param float|false $amount
-     * @param string|false $exception
      */
     public function getTransactionMessage(
-        $payment,
-        $requestType,
+        Mage_Payment_Model_Info $payment,
+        string $requestType,
         $lastTransactionId,
-        $card,
+        \Maho\DataObject $card,
         $amount = false,
-        $exception = false,
+        string|false $exception = false,
     ): ?string {
         return $this->getExtendedTransactionMessage(
             $payment,
@@ -129,11 +125,8 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return operation name for request type
-     *
-     * @param  string $requestType
-     * @return bool|string
      */
-    protected function _getOperation($requestType)
+    protected function _getOperation(string $requestType): bool|string
     {
         return match ($requestType) {
             Mage_Paygate_Model_Authorizenet::REQUEST_TYPE_AUTH_ONLY => $this->__('authorize'),
@@ -147,11 +140,10 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Format price with currency sign
-     * @param  Mage_Payment_Model_Info $payment
      * @param float $amount
      * @return string
      */
-    protected function _formatPrice($payment, $amount)
+    protected function _formatPrice(Mage_Payment_Model_Info $payment, ?float $amount)
     {
         return $payment->getOrder()->getBaseCurrency()->formatTxt($amount);
     }

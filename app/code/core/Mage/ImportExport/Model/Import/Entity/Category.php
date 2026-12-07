@@ -83,14 +83,14 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_particularAttributes = [self::COL_STORE, self::COL_ROOT, self::COL_PATH, self::COL_ATTRIBUTE_SET];
+    protected array $_particularAttributes = [self::COL_STORE, self::COL_ROOT, self::COL_PATH, self::COL_ATTRIBUTE_SET];
 
     /**
      * Category ID to parent ID, for every category below the tree root.
      *
      * @var array<int, int>
      */
-    protected $_categoryIds = [];
+    protected array $_categoryIds = [];
 
     /**
      * Category ID to attribute set ID, for every category below the tree root.
@@ -149,7 +149,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
      * @var array<string, string>
      */
     #[\Override]
-    protected $_messageTemplates = [
+    protected array $_messageTemplates = [
         self::ERROR_CATEGORY_PATH_EMPTY => 'Category path is empty',
         self::ERROR_CATEGORY_PATH_INVALID => 'Category path "%s" is invalid',
         self::ERROR_PARENT_NOT_FOUND => 'Parent category for path "%s" not found',

@@ -28,10 +28,7 @@ class Mage_Sales_Block_Order_Print extends Mage_Sales_Block_Items_Abstract
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getPaymentInfoHtml()
+    public function getPaymentInfoHtml(): string
     {
         return $this->getChildHtml('payment_info');
     }
@@ -48,7 +45,7 @@ class Mage_Sales_Block_Order_Print extends Mage_Sales_Block_Items_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _prepareItem(Mage_Core_Block_Abstract $renderer)
+    protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
     {
         $renderer->setPrintStatus(true);
         return parent::_prepareItem($renderer);

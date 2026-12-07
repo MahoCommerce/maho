@@ -19,10 +19,8 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
 
     /**
      * Current Store scope object
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Set Store scope

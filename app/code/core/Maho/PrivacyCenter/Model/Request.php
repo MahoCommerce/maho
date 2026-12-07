@@ -31,10 +31,10 @@ class Maho_PrivacyCenter_Model_Request extends Mage_Core_Model_Abstract
     public const string STATUS_EXPIRED = 'expired';
 
     #[\Override]
-    protected $_eventPrefix = 'privacy_request';
+    protected string $_eventPrefix = 'privacy_request';
 
     #[\Override]
-    protected $_eventObject = 'request';
+    protected string $_eventObject = 'request';
 
     #[\Override]
     protected function _construct(): void

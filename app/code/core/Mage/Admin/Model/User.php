@@ -54,18 +54,14 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Model event prefix
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'admin_user';
+    protected string $_eventPrefix = 'admin_user';
 
     /**
      * Admin role
-     *
-     * @var Mage_Admin_Model_Roles
      */
-    protected $_role;
+    protected ?Mage_Admin_Model_Roles $_role = null;
 
     /**
      * Available resources flag
@@ -189,10 +185,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Get admin role model
-     *
-     * @return Mage_Admin_Model_Roles
      */
-    public function getRole()
+    public function getRole(): Mage_Admin_Model_Roles
     {
         if ($this->_role === null) {
             $this->_role = Mage::getModel('admin/roles');
@@ -607,10 +601,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Find first menu item that user is able to access
      *
      * @param Mage_Core_Model_Config_Element|\Maho\Simplexml\Element $parent
-     * @param string $path
-     * @param int $level
      */
-    public function findFirstAvailableMenu($parent = null, $path = '', $level = 0): string
+    public function findFirstAvailableMenu(Mage_Core_Model_Config_Element|\Maho\Simplexml\Element|null $parent = null, string $path = '', int $level = 0): string
     {
         if ($parent == null) {
             $parent = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('menu');
@@ -748,13 +740,12 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Sets the hash of a new reset password link token and its creation time, which save() stores. This instance
      * keeps the token itself for sendPasswordResetConfirmationEmail().
      *
-     * @param string $newResetPasswordLinkToken
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function changeResetPasswordLinkToken($newResetPasswordLinkToken): static
+    public function changeResetPasswordLinkToken(string $newResetPasswordLinkToken): static
     {
-        if (!is_string($newResetPasswordLinkToken) || empty($newResetPasswordLinkToken)) {
+        if ($newResetPasswordLinkToken === '') {
             throw Mage::exception('Mage_Core', Mage::helper('adminhtml')->__('Invalid password reset token.'));
         }
         $this->_resetPasswordLinkToken = $newResetPasswordLinkToken;

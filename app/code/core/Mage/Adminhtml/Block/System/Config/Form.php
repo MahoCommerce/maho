@@ -26,30 +26,22 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Adminhtml config data instance
-     *
-     * @var Mage_Adminhtml_Model_Config_Data
      */
-    protected $_configDataObject;
+    protected ?Mage_Adminhtml_Model_Config_Data $_configDataObject = null;
 
-    /**
-     * @var \Maho\Simplexml\Element
-     */
-    protected $_configRoot;
+    protected ?\Maho\Simplexml\Element $_configRoot = null;
 
-    /**
-     * @var Mage_Adminhtml_Model_Config
-     */
-    protected $_configFields;
+    protected ?Mage_Adminhtml_Model_Config $_configFields = null;
 
     /**
      * @var Mage_Adminhtml_Block_System_Config_Form_Fieldset|false
      */
-    protected $_defaultFieldsetRenderer;
+    protected Mage_Adminhtml_Block_System_Config_Form_Fieldset|false|null $_defaultFieldsetRenderer = null;
 
     /**
      * @var Mage_Adminhtml_Block_System_Config_Form_Field|false
      */
-    protected $_defaultFieldRenderer;
+    protected Mage_Adminhtml_Block_System_Config_Form_Field|false|null $_defaultFieldRenderer = null;
 
     /**
      * @var array<string, \Maho\Data\Form\Element\Fieldset>
@@ -479,10 +471,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Set "original_data" array to the element, composed from nodes with scalar values
      *
-     * @param \Maho\Data\Form\Element\AbstractElement $field
      * @param \Maho\Simplexml\Element $xmlElement
      */
-    protected function _prepareFieldOriginalData($field, $xmlElement): void
+    protected function _prepareFieldOriginalData(\Maho\Data\Form\Element\AbstractElement $field, $xmlElement): void
     {
         $originalData = [];
         foreach ($xmlElement as $key => $value) {
@@ -527,10 +518,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Prepare additional comment for field like tooltip
      *
      * @param Mage_Core_Model_Config_Element $element
-     * @param string $helper
      * @return string
      */
-    protected function _prepareFieldTooltip($element, $helper)
+    protected function _prepareFieldTooltip($element, string $helper)
     {
         if ($element->tooltip) {
             return Mage::helper($helper)->__((string) $element->tooltip);

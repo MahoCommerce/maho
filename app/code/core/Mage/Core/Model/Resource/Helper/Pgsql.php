@@ -26,11 +26,10 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns analytic expression for database column
      *
-     * @param string $column
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
      * @param string $orderBy
      */
-    public function prepareColumn($column, $groupAliasName = null, $orderBy = null): \Maho\Db\Expr
+    public function prepareColumn(string $column, string|array|null $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
     {
         return new Maho\Db\Expr((string) $column);
     }
@@ -46,20 +45,17 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns Insert From Select On Duplicate query with analytic functions
      *
-     * @param string $table
      * @param list<string> $fields the columns of $table that the select fills, in the order of the select
      */
-    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, $table, $fields): string
+    public function getInsertFromSelectUsingAnalytic(\Maho\Db\Select $select, string $table, array $fields): string
     {
         return $select->insertFromSelect($table, $fields);
     }
 
     /**
      * Correct limitation of queries with UNION
-     *
-     * @return Maho\Db\Select
      */
-    public function limitUnion(Maho\Db\Select $select)
+    public function limitUnion(Maho\Db\Select $select): Maho\Db\Select
     {
         return $select;
     }
@@ -100,9 +96,8 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Truncate alias name from field.
      *
      * @param bool   $reverse OPTIONAL
-     * @return string
      */
-    protected function _truncateAliasName(string $field, bool $reverse = false)
+    protected function _truncateAliasName(string $field, bool $reverse = false): string
     {
         $string = $field;
         if (!is_numeric($field) && (str_contains($field, '.'))) {
@@ -229,15 +224,10 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Add prepared column group_concat expression.
      * PostgreSQL uses STRING_AGG instead of GROUP_CONCAT.
      *
-     * @param Maho\Db\Select $select
      * @param string $fieldAlias Field alias which will be added with column group_concat expression
      * @param string $fields
-     * @param string $groupConcatDelimiter
-     * @param string $fieldsDelimiter
-     * @param string $additionalWhere
-     * @return Maho\Db\Select
      */
-    public function addGroupConcatColumn($select, $fieldAlias, $fields, $groupConcatDelimiter = ',', $fieldsDelimiter = '', $additionalWhere = '')
+    public function addGroupConcatColumn(Maho\Db\Select $select, string $fieldAlias, $fields, string $groupConcatDelimiter = ',', string $fieldsDelimiter = '', string $additionalWhere = ''): Maho\Db\Select
     {
         if (is_array($fields)) {
             $fieldExpr = $this->_getReadAdapter()->getConcatSql($fields, $fieldsDelimiter);

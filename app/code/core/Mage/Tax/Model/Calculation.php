@@ -93,7 +93,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @var Mage_Customer_Model_Customer|false
      */
-    protected $_customer = null;
+    protected Mage_Customer_Model_Customer|false|null $_customer = null;
 
     protected ?int $_defaultCustomerTaxClass = null;
 
@@ -259,10 +259,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Get cache key value for specific tax rate request
-     *
-     * @param \Maho\DataObject $request
      */
-    protected function _getRequestCacheKey($request): string
+    protected function _getRequestCacheKey(\Maho\DataObject $request): string
     {
         $key = $request->getStore() ? $request->getStore()->getId() . '|' : '';
         $key .= $request->getProductClassId() . '|' . $request->getCustomerClassId() . '|'
@@ -580,13 +578,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Calculate rated tax abount based on price and tax rate.
      * If you are using price including tax $priceIncludeTax should be true.
      *
-     * @param   float $price
      * @param   float $taxRate
-     * @param   bool $priceIncludeTax
-     * @param   bool $round
-     * @return  float
      */
-    public function calcTaxAmount($price, $taxRate, $priceIncludeTax = false, $round = true)
+    public function calcTaxAmount(float $price, $taxRate, bool $priceIncludeTax = false, bool $round = true): float
     {
         $taxRate = $taxRate / 100;
 
@@ -605,11 +599,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Truncate number to specified precision
-     *
-     * @param   float $price
-     * @param   int $precision
      */
-    public function truncate($price, $precision = 4): float
+    public function truncate(float $price, int $precision = 4): float
     {
         $exp = 10 ** $precision;
         $price = floor($price * $exp) / $exp;
@@ -618,11 +609,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Round tax amount
-     *
-     * @param   float $price
-     * @return  float
      */
-    public function round($price)
+    public function round(float $price): float
     {
         return Mage::app()->getStore()->roundPrice($price);
     }

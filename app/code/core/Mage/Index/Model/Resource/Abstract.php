@@ -22,17 +22,13 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Flag that defines if need to use "_idx" index table suffix instead of "_tmp"
-     *
-     * @var bool
      */
-    protected $_isNeedUseIdxTable = false;
+    protected bool $_isNeedUseIdxTable = false;
 
     /**
      * Flag that defines if need to disable keys during data inserting
-     *
-     * @var bool
      */
-    protected $_isDisableKeys = false;
+    protected bool $_isDisableKeys = false;
 
     /**
      * Run $callback while this process holds TMP_TABLE_LOCK. All processes share the _tmp tables.
@@ -186,11 +182,9 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
     /**
      * Copy data from source table of read adapter to destination table of index adapter
      *
-     * @param string $sourceTable
-     * @param string $destTable
      * @param bool $readToIndex data migration direction (true - read=>index, false - index=>read)
      */
-    public function insertFromTable($sourceTable, $destTable, $readToIndex = true): Mage_Index_Model_Resource_Abstract
+    public function insertFromTable(string $sourceTable, string $destTable, bool $readToIndex = true): Mage_Index_Model_Resource_Abstract
     {
         if ($readToIndex) {
             $sourceColumns = array_keys($this->_getReadAdapter()->describeTable($sourceTable));
@@ -250,10 +244,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Set or get what either "_idx" or "_tmp" suffixed temporary index table need to use
-     *
-     * @return bool
      */
-    public function useIdxTable(?bool $value = null)
+    public function useIdxTable(?bool $value = null): bool
     {
         if (!is_null($value)) {
             $this->_isNeedUseIdxTable = (bool) $value;
@@ -263,10 +255,8 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Set or get flag that defines if need to disable keys during data inserting
-     *
-     * @return bool
      */
-    public function useDisableKeys(?bool $value = null)
+    public function useDisableKeys(?bool $value = null): bool
     {
         if (!is_null($value)) {
             $this->_isDisableKeys = (bool) $value;

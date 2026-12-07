@@ -20,9 +20,9 @@ class Maho_Blog_Model_Post extends Mage_Core_Model_Abstract
     public const string URL_KEY_PATTERN = '/^[a-z0-9]+(-[a-z0-9]+)*$/';
 
     #[\Override]
-    protected $_eventPrefix = 'blog_post';
+    protected string $_eventPrefix = 'blog_post';
     #[\Override]
-    protected $_cacheTag = self::ENTITY;
+    protected string|bool|array $_cacheTag = self::ENTITY;
 
 
     #[\Override]

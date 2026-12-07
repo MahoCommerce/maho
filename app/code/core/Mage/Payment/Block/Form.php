@@ -46,10 +46,8 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 
     /**
      * Check whether current payment method can create billing agreement
-     *
-     * @return bool
      */
-    public function canCreateBillingAgreement()
+    public function canCreateBillingAgreement(): bool
     {
         return $this->getMethod()->canCreateBillingAgreement();
     }

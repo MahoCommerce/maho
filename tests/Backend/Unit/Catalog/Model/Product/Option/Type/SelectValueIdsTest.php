@@ -54,7 +54,7 @@ describe('Mage_Catalog_Model_Product_Option_Type_Select::validateUserValue()', f
         expect($subject->getIsValid())->toBeTrue()
             ->and((string) $subject->prepareForCart())->toBe($expected)
             ->and($subject->getOptionPrice((string) $subject->prepareForCart(), 100.0))
-            ->toBe(array_sum(array_map(fn($id) => [5 => -10.0, 6 => 2.5][(int) $id] ?? 0.0, array_filter(explode(',', $expected)))));
+            ->toBe((float) array_sum(array_map(fn($id) => [5 => -10.0, 6 => 2.5][(int) $id] ?? 0.0, array_filter(explode(',', $expected)))));
     })->with([
         'checkbox, two IDs' => ['checkbox', ['5', '6'], '5,6'],
         'checkbox, comma-separated form' => ['checkbox', '5,6', '5,6'],

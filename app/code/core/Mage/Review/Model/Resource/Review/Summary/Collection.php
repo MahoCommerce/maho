@@ -10,10 +10,7 @@
 
 class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Collection\Db
 {
-    /**
-     * @var string
-     */
-    protected $_summaryTable;
+    protected ?string $_summaryTable = null;
 
     public function __construct()
     {

@@ -189,10 +189,8 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
 
     /**
      * Get URL for back (reset) button
-     *
-     * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         return $this->getUrl('*/*/');
     }
@@ -232,10 +230,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
         return $this->getUrl('*/' . $this->_controller . '/save');
     }
 
-    /**
-     * @return string
-     */
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         $this->getChild('form')->setData('action', $this->getFormActionUrl());
         return $this->getChildHtml('form');
@@ -268,7 +263,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
      * @param \Maho\DataObject $object
      * @return $this
      */
-    public function setDataObject($object)
+    public function setDataObject($object): static
     {
         $this->getChild('form')->setDataObject($object);
         return $this->setData('data_object', $object);

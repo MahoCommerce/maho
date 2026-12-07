@@ -29,11 +29,9 @@ class Mage_Adminhtml_Block_Sitemap_Edit extends Mage_Adminhtml_Block_Widget_Form
 
     /**
      * Get edit form container header text
-     *
-     * @return string
      */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('sitemap_sitemap')->getId()) {
             return Mage::helper('sitemap')->__('Edit Sitemap');

@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -24,10 +26,9 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
      *
      * @param string $scope
      * @param int $scopeId
-     * @param string $section
      * @return $this
      */
-    public function addScopeFilter($scope, $scopeId, $section): static
+    public function addScopeFilter(?string $scope, ?int $scopeId, string $section): static
     {
         $this->addFieldToFilter('scope', $scope);
         $this->addFieldToFilter('scope_id', $scopeId);

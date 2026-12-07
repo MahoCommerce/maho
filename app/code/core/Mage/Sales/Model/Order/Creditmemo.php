@@ -59,10 +59,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      */
     protected $_items;
 
-    /**
-     * @var Mage_Sales_Model_Order
-     */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * @var Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection|Mage_Sales_Model_Order_Creditmemo_Comment[]|null
@@ -77,9 +74,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     protected array $_calculators = [];
 
     #[\Override]
-    protected $_eventPrefix = 'sales_order_creditmemo';
+    protected string $_eventPrefix = 'sales_order_creditmemo';
     #[\Override]
-    protected $_eventObject = 'creditmemo';
+    protected string $_eventObject = 'creditmemo';
 
     /**
      * Initialize creditmemo resource model
@@ -100,11 +97,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve creditmemo store instance
-     *
-     * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         return $this->getOrder()->getStore();
     }
@@ -565,12 +560,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * and show it in customer account
      *
      * @param string $comment
-     * @param bool $notify
-     * @param bool $visibleOnFront
      *
      * @return $this
      */
-    public function addComment($comment, $notify = false, $visibleOnFront = false): static
+    public function addComment($comment, bool $notify = false, bool $visibleOnFront = false): static
     {
         if (!($comment instanceof Mage_Sales_Model_Order_Creditmemo_Comment)) {
             $comment = Mage::getModel('sales/order_creditmemo_comment')
@@ -616,11 +609,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Send email with creditmemo data
      *
-     * @param bool $notifyCustomer
-     * @param string $comment
      * @return $this
      */
-    public function sendEmail($notifyCustomer = true, $comment = ''): static
+    public function sendEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -711,11 +702,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Send email with creditmemo update information
      *
-     * @param bool $notifyCustomer
-     * @param string $comment
      * @return $this
      */
-    public function sendUpdateEmail($notifyCustomer = true, $comment = ''): static
+    public function sendUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
         $order = $this->getOrder();
         $storeId = $order->getStore()->getId();
@@ -794,7 +783,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();

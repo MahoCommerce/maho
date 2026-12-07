@@ -10,10 +10,7 @@
 
 class Mage_Adminhtml_Block_Newsletter_Subscriber extends Mage_Adminhtml_Block_Template
 {
-    /**
-     * @var Mage_Newsletter_Model_Resource_Queue_Collection|null
-     */
-    protected $_queueCollection = null;
+    protected ?Mage_Newsletter_Model_Resource_Queue_Collection $_queueCollection = null;
 
     /**
      * @param array<string, mixed> $args
@@ -30,7 +27,7 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber extends Mage_Adminhtml_Block_Te
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->setChild('grid', $this->getLayout()->createBlock('adminhtml/newsletter_subscriber_grid', 'grid'));
         return parent::_beforeToHtml();

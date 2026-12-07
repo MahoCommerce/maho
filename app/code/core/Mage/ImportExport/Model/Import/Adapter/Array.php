@@ -22,17 +22,13 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
 
     /**
      * Data pointer
-     *
-     * @var int
      */
-    protected $_position = -1;
+    protected int $_position = -1;
 
     /**
      * Total number of data rows (excluding header)
-     *
-     * @var int
      */
-    protected $_count = 0;
+    protected int $_count = 0;
 
     /**
      * Handle array source data during construction.

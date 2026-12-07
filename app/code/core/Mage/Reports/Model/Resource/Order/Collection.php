@@ -12,25 +12,20 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 {
     /**
      * Is live
-     *
-     * @var bool
      */
-    protected $_isLive   = false;
+    protected bool $_isLive   = false;
 
     /**
      * Sales amount expression
-     *
-     * @var string|null
      */
-    protected $_salesAmountExpression;
+    protected ?string $_salesAmountExpression = null;
 
     /**
      * Check range for live mode
      *
-     * @param mixed $range
      * @return $this
      */
-    public function checkIsLive($range): static
+    public function checkIsLive(?string $range): static
     {
         $this->_isLive = (bool) !Mage::getStoreConfig('sales/dashboard/use_aggregated_data');
         return $this;
@@ -38,10 +33,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Retrieve is live flag for rep
-     *
-     * @return bool
      */
-    public function isLive()
+    public function isLive(): bool
     {
         return $this->_isLive;
     }
@@ -60,10 +53,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Get sales amount expression
-     *
-     * @return string
      */
-    protected function _getSalesAmountExpression()
+    protected function _getSalesAmountExpression(): string
     {
         if (is_null($this->_salesAmountExpression)) {
             $adapter = $this->getConnection();
@@ -185,7 +176,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param string $range
      * @return Maho\Db\Expr
      */
-    protected function _getRangeExpression($range)
+    protected function _getRangeExpression(?string $range)
     {
         $expression = match ($range) {
             // The minutes are part of the format: SQLite quotes the string '00' as the number 0.
@@ -201,9 +192,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Retrieve range expression adapted for attribute
      *
      * @param string $range
-     * @param string $attribute
      */
-    protected function _getRangeExpressionForAttribute($range, $attribute): string
+    protected function _getRangeExpressionForAttribute(?string $range, string $attribute): string
     {
         $expression = $this->_getRangeExpression($range);
         return str_replace('{{attribute}}', $this->getConnection()->quoteIdentifier($attribute), $expression);
@@ -213,11 +203,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Retrieve query for attribute with timezone conversion
      *
      * @param string $range
-     * @param string $attribute
-     * @param mixed $from
-     * @param mixed $to
      */
-    protected function _getTZRangeOffsetExpression($range, $attribute, $from = null, $to = null): string
+    protected function _getTZRangeOffsetExpression(?string $range, string $attribute, ?\DateTime $from = null, ?\DateTime $to = null): string
     {
         return str_replace(
             '{{attribute}}',
@@ -341,7 +328,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param int $isFilter
      * @return $this
      */
-    protected function _calculateTotalsLive($isFilter = 0): static
+    protected function _calculateTotalsLive(int|bool $isFilter = 0): static
     {
         $this->setMainTable('sales/order');
         $this->removeAllFieldsFromSelect();
@@ -392,7 +379,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * @param int $isFilter
      * @return $this
      */
-    protected function _calculateTotalsAggregated($isFilter = 0): static
+    protected function _calculateTotalsAggregated(int|bool $isFilter = 0): static
     {
         $this->setMainTable('sales/order_aggregated_created');
         $this->removeAllFieldsFromSelect();
@@ -690,10 +677,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Sort order by total amount
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByTotalAmount($dir = self::SORT_ORDER_DESC): static
+    public function orderByTotalAmount(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->getSelect()->order('orders_sum_amount ' . $dir);
         return $this;
@@ -702,10 +688,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Order by orders count
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByOrdersCount($dir = self::SORT_ORDER_DESC): static
+    public function orderByOrdersCount(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->getSelect()->order('orders_count ' . $dir);
         return $this;
@@ -714,10 +699,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Order by customer registration
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByCustomerRegistration($dir = self::SORT_ORDER_DESC): static
+    public function orderByCustomerRegistration(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->setOrder('customer_id', $dir);
         return $this;
@@ -726,10 +710,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     /**
      * Sort order by order created_at date
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByCreatedAt($dir = self::SORT_ORDER_DESC): static
+    public function orderByCreatedAt(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->setOrder('created_at', $dir);
         return $this;

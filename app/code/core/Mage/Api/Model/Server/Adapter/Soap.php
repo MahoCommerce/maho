@@ -18,17 +18,13 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 {
     /**
      * Wsdl config
-     *
-     * @var \Maho\DataObject
      */
-    protected $wsdlConfig = null;
+    protected \Maho\DataObject|Mage_Api_Model_Wsdl_Config|null $wsdlConfig = null;
 
     /**
      * Soap server
-     *
-     * @var LaminasSoapServer
      */
-    protected $_soap = null;
+    protected ?LaminasSoapServer $_soap = null;
 
     /**
      * Internal constructor

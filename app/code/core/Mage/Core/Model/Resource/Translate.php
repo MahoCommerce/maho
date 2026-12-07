@@ -87,7 +87,7 @@ class Mage_Core_Model_Resource_Translate extends Mage_Core_Model_Resource_Db_Abs
      *
      * @return array<string, int|string|null>|int|string|null|false
      */
-    public function getMainChecksum()
+    public function getMainChecksum(): array|int|string|false|null
     {
         return $this->getChecksum($this->getMainTable());
     }

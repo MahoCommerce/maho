@@ -46,10 +46,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
 
     /**
      * Product entity type id
-     *
-     * @var int
      */
-    protected $_entityTypeId;
+    protected ?int $_entityTypeId = null;
 
     public function __construct()
     {
@@ -470,10 +468,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
 
     /**
      * Load a product attribute by ID or code. The attribute of another entity type does not exist for this API.
-     *
-     * @param int|string $attribute
      */
-    protected function _getAttribute($attribute): Mage_Catalog_Model_Resource_Eav_Attribute
+    protected function _getAttribute(int|string $attribute): Mage_Catalog_Model_Resource_Eav_Attribute
     {
         $model = Mage::getResourceModel('catalog/eav_attribute');
 

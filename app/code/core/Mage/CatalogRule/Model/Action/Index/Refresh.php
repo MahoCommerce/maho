@@ -14,24 +14,18 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
 
     /**
      * Connection instance
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_connection;
+    protected ?Maho\Db\Adapter\AdapterInterface $_connection = null;
 
     /**
      * Core factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Resource instance
-     *
-     * @var Mage_Core_Model_Resource_Db_Abstract
      */
-    protected $_resource;
+    protected ?Mage_Core_Model_Resource_Db_Abstract $_resource = null;
 
     /**
      * Application instance
@@ -228,10 +222,8 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
 
     /**
      * Prepare temporary data
-     *
-     * @return Maho\Db\Select
      */
-    protected function _prepareTemporarySelect(Mage_Core_Model_Website $website)
+    protected function _prepareTemporarySelect(Mage_Core_Model_Website $website): Maho\Db\Select
     {
         $eavConfig = $this->_factory->getSingleton('eav/config');
         if (!$eavConfig instanceof Mage_Eav_Model_Config) {
@@ -493,10 +485,8 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
 
     /**
      * Reindex catalog prices by website for timestamp
-     *
-     * @param int $timestamp
      */
-    protected function _reindex(Mage_Core_Model_Website $website, $timestamp): void
+    protected function _reindex(Mage_Core_Model_Website $website, int $timestamp): void
     {
         // No rate, no price to discount: the website is not selling, so it keeps no rule prices either
         if ($this->_websitePriceRate($website) === null) {

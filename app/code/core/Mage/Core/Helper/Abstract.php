@@ -12,24 +12,18 @@ abstract class Mage_Core_Helper_Abstract
 {
     /**
      * Helper module name
-     *
-     * @var string
      */
-    protected $_moduleName;
+    protected ?string $_moduleName = null;
 
     /**
      * Request object
-     *
-     * @var Mage_Core_Controller_Request_Http
      */
-    protected $_request;
+    protected ?Mage_Core_Controller_Request_Http $_request = null;
 
     /**
      * Layout model object
-     *
-     * @var Mage_Core_Model_Layout
      */
-    protected $_layout;
+    protected ?Mage_Core_Model_Layout $_layout = null;
 
     /** @var array<string, bool> */
     protected array $modulesDisabled = [];
@@ -61,10 +55,9 @@ abstract class Mage_Core_Helper_Abstract
      * Saving cache
      *
      * @param mixed $data
-     * @param string $id
      * @param list<string> $tags
      */
-    protected function _saveCache($data, $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
+    protected function _saveCache($data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;
@@ -92,10 +85,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Retrieve helper module name
-     *
-     * @return string
      */
-    protected function _getModuleName()
+    protected function _getModuleName(): string
     {
         if (!$this->_moduleName) {
             $class = static::class;
@@ -147,10 +138,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Translate
-     *
-     * @return string
      */
-    public function __()
+    public function __(): string
     {
         $args = func_get_args();
         $expr = new Mage_Core_Model_Translate_Expr((string) array_shift($args), $this->_getModuleName());
@@ -205,7 +194,7 @@ abstract class Mage_Core_Helper_Abstract
             $previous = $html;
             $html = (string) preg_replace_callback(
                 "# <(?![/a-z]) | (?<=\s)>(?![a-z]) #xi",
-                fn($matches) => htmlentities($matches[0]),
+                fn(array $matches) => htmlentities($matches[0]),
                 $html,
             );
             $html = htmlspecialchars_decode(strip_tags($html));
@@ -233,10 +222,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Escape html entities in url
-     *
-     * @param string $data
      */
-    public function escapeUrl($data): string
+    public function escapeUrl(string $data): string
     {
         return htmlspecialchars(
             $this->escapeScriptIdentifiers((string) $data),
@@ -321,10 +308,9 @@ abstract class Mage_Core_Helper_Abstract
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
      *
      * @param string $data
-     * @param bool $addSlashes
      * @return string
      */
-    public function quoteEscape($data, $addSlashes = false)
+    public function quoteEscape($data, bool $addSlashes = false)
     {
         if (!$data) {
             return $data;
@@ -404,7 +390,7 @@ abstract class Mage_Core_Helper_Abstract
      * @param array<array-key, mixed> $arr
      * @return array<array-key, mixed>
      */
-    public function translateArray(array $arr = [])
+    public function translateArray(array $arr = []): array
     {
         foreach ($arr as $k => $v) {
             if (is_array($v)) {
@@ -424,7 +410,7 @@ abstract class Mage_Core_Helper_Abstract
      * @param list<string> $arrayKeys keys of the array being checked that are excluded and included in the check
      * @param bool $skipTags skip transferred array keys, if false then check only them
      */
-    public function hasTags($data, array $arrayKeys = [], $skipTags = true): bool
+    public function hasTags($data, array $arrayKeys = [], bool $skipTags = true): bool
     {
         if (is_array($data)) {
             foreach ($data as $key => $item) {
@@ -446,11 +432,6 @@ abstract class Mage_Core_Helper_Abstract
             }
             return false;
         }
-        if (is_string($data)) {
-            if ((bool) strcmp($data, $this->removeTags($data))) {
-                return true;
-            }
-        }
-        return false;
+        return (bool) strcmp($data, $this->removeTags($data));
     }
 }

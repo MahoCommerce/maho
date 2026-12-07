@@ -29,10 +29,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
 
     /**
      * Giftmessage object
-     *
-     * @var Mage_GiftMessage_Model_Message|null
      */
-    protected $_giftMessage;
+    protected ?Mage_GiftMessage_Model_Message $_giftMessage = null;
 
     #[\Override]
     protected function _beforeToHtml()
@@ -66,10 +64,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         $this->getChild('save_button')->setOnclick(
             'GiftMessagesController.saveGiftMessage(\'' . $this->getHtmlId() . '\')',

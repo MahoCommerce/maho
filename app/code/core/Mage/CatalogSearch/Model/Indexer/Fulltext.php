@@ -37,7 +37,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
      * @var array<string, list<string>>
      */
     #[\Override]
-    protected $_matchedEntities = [
+    protected array $_matchedEntities = [
         Mage_Catalog_Model_Product::ENTITY => [
             Mage_Index_Model_Event::TYPE_SAVE,
             Mage_Index_Model_Event::TYPE_MASS_ACTION,
@@ -70,7 +70,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
      *
      * @var list<string>
      */
-    protected $_relatedConfigSettings = [
+    protected array $_relatedConfigSettings = [
         Mage_CatalogSearch_Model_Fulltext::XML_PATH_CATALOG_SEARCH_TYPE,
     ];
 
@@ -95,11 +95,9 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve Indexer description
-     *
-     * @return string
      */
     #[\Override]
-    public function getDescription()
+    public function getDescription(): string
     {
         return Mage::helper('catalogsearch')->__('Rebuild Catalog product fulltext search index');
     }

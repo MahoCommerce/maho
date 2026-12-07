@@ -313,7 +313,7 @@ CODE_SAMPLE,
         }
 
         $docText = $docComment->getText();
-        $hasRefiningTag = array_any(self::REFINING_TAGS, fn($refiningTag) => preg_match('#' . preg_quote($refiningTag, '#') . '\b#', $docText) === 1);
+        $hasRefiningTag = array_any(self::REFINING_TAGS, fn(string $refiningTag) => preg_match('#' . preg_quote($refiningTag, '#') . '\b#', $docText) === 1);
 
         if (!$hasRefiningTag) {
             return true;

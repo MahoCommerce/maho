@@ -62,11 +62,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
 
     /**
      * Load specific db-select data
-     *
-     * @param Maho\Db\Select $select
-     * @return Maho\Db\Select
      */
-    protected function _loadPriceDataSelect($select)
+    protected function _loadPriceDataSelect(Maho\Db\Select $select): Maho\Db\Select
     {
         return $select;
     }
@@ -79,7 +76,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Groupprice_
      * @param int $priceId
      * @return int The number of affected rows
      */
-    public function deletePriceData($productId, $websiteId = null, $priceId = null)
+    public function deletePriceData(int|string|null $productId, ?int $websiteId = null, $priceId = null): int
     {
         $adapter = $this->_getWriteAdapter();
 

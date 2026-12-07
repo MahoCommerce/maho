@@ -39,10 +39,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * For sorting tabs.
-     *
-     * @var int
      */
-    protected $_tabPosition = 100;
+    protected int $_tabPosition = 100;
 
     /**
      * Active tab key
@@ -208,11 +206,10 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Find the root parent Tab ID recursively.
      *
-     * @param string $currentAfterTabId
      * @param int $degree Degrees of separation between child and root parent.
      * @return string The parent tab ID.
      */
-    protected function _getRootParentTabId($currentAfterTabId, &$degree)
+    protected function _getRootParentTabId(string $currentAfterTabId, &$degree): string
     {
         if (array_key_exists($currentAfterTabId, $this->_afterTabIds)) {
             $degree++;
@@ -375,11 +372,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Mark tabs as dependent of each other
      * Arbitrary number of tabs can be specified, but at least two
-     *
-     * @param string $tabOneId
-     * @param string $tabTwoId
      */
-    public function bindShadowTabs($tabOneId, $tabTwoId): void
+    public function bindShadowTabs(string $tabOneId, string $tabTwoId): void
     {
         $tabs = [];
         $args = func_get_args();

@@ -33,15 +33,13 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
 
     public const string CACHE_TAG              = 'cms_page';
     #[\Override]
-    protected $_cacheTag         = 'cms_page';
+    protected string|bool|array $_cacheTag         = 'cms_page';
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'cms_page';
+    protected string $_eventPrefix = 'cms_page';
 
     #[\Override]
     protected function _construct(): void
@@ -97,7 +95,7 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
      * @param int $storeId
      * @return string
      */
-    public function checkIdentifier($identifier, $storeId)
+    public function checkIdentifier($identifier, ?int $storeId)
     {
         return $this->_getResource()->checkIdentifier($identifier, $storeId);
     }

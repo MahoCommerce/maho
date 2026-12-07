@@ -75,10 +75,7 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
         return Mage::getUrl('*/*/print');
     }
 
-    /**
-     * @return string
-     */
-    public function getPaymentInfoHtml()
+    public function getPaymentInfoHtml(): string
     {
         return $this->getChildHtml('payment_info');
     }

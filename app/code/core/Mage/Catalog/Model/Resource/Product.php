@@ -16,17 +16,13 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 {
     /**
      * Product to website linkage table
-     *
-     * @var string
      */
-    protected $_productWebsiteTable;
+    protected ?string $_productWebsiteTable = null;
 
     /**
      * Product to category linkage table
-     *
-     * @var string
      */
-    protected $_productCategoryTable;
+    protected ?string $_productCategoryTable = null;
 
     /**
      * Initialize resource
@@ -66,10 +62,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Retrieve product website identifiers
      *
-     * @param Mage_Catalog_Model_Product|int $product
      * @return list<int> the website IDs of the product
      */
-    public function getWebsiteIds($product): array
+    public function getWebsiteIds(Mage_Catalog_Model_Product|int $product): array
     {
         $adapter = $this->_getReadAdapter();
 
@@ -208,10 +203,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Save product website relations
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    protected function _saveWebsiteIds($product): static
+    protected function _saveWebsiteIds(Mage_Catalog_Model_Product $product): static
     {
         $websiteIds = $product->getWebsiteIds();
 
@@ -426,10 +420,8 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Get collection of product categories
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCategoryCollection(Mage_Catalog_Model_Product $product)
+    public function getCategoryCollection(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Resource_Category_Collection
     {
         return Mage::getResourceModel('catalog/category_collection')
             ->joinField(
@@ -573,7 +565,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * @param int $newId
      * @return $this
      */
-    public function duplicate($oldId, $newId): static
+    public function duplicate(int|string|null $oldId, int|string|null $newId): static
     {
         $eavTables = ['datetime', 'decimal', 'int', 'text', 'varchar'];
 

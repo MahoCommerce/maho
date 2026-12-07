@@ -14,10 +14,8 @@ class Mage_Adminhtml_Block_Notification_Window extends Mage_Adminhtml_Block_Noti
 {
     /**
      * Is available flag
-     *
-     * @var bool|null
      */
-    protected $_available = null;
+    protected ?bool $_available = null;
 
     /**
      * Initialize block window
@@ -59,10 +57,8 @@ class Mage_Adminhtml_Block_Notification_Window extends Mage_Adminhtml_Block_Noti
 
     /**
      * Can we show notification window
-     *
-     * @return bool
      */
-    public function canShow()
+    public function canShow(): bool
     {
         if (!is_null($this->_available)) {
             return $this->_available;
@@ -89,10 +85,8 @@ class Mage_Adminhtml_Block_Notification_Window extends Mage_Adminhtml_Block_Noti
 
     /**
      * Retrieve Last Notice object
-     *
-     * @return Mage_AdminNotification_Model_Inbox
      */
-    public function getLastNotice()
+    public function getLastNotice(): Mage_AdminNotification_Model_Inbox
     {
         return $this->_getHelper()->getLatestNotice();
     }

@@ -10,17 +10,14 @@
 
 abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Directory_Model_Currency_Import_Abstract
 {
-    /**
-     * @var \Symfony\Contracts\HttpClient\HttpClientInterface
-     */
-    protected $_httpClient;
+    protected ?\Symfony\Contracts\HttpClient\HttpClientInterface $_httpClient = null;
 
     /**
      * Cached EUR-based rates from the service
      *
      * @var array<string, float>|null
      */
-    protected $_eurRates = null;
+    protected ?array $_eurRates = null;
 
     public function __construct()
     {
@@ -61,7 +58,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @return array<string, array<string, float|null>>
      */
     #[\Override]
-    public function fetchRates()
+    public function fetchRates(): array
     {
         $data = [];
         $currencies = $this->_getCurrencyCodes();
@@ -97,7 +94,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param array<int, string> $currencies
      * @return array<string, float>|null Returns rates array or null on error
      */
-    protected function _fetchEurRates(array $currencies)
+    protected function _fetchEurRates(array $currencies): ?array
     {
         if ($this->_eurRates !== null) {
             return $this->_eurRates;
@@ -147,10 +144,8 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * Formula: rate(FROM→TO) = rate(EUR→TO) / rate(EUR→FROM)
      *
      * @param array<string, float> $eurRates
-     * @param string $currencyFrom
-     * @param string $currencyTo
      */
-    protected function _calculateCrossRate(array $eurRates, $currencyFrom, $currencyTo): ?float
+    protected function _calculateCrossRate(array $eurRates, string $currencyFrom, string $currencyTo): ?float
     {
         $eurToFrom = $eurRates[$currencyFrom] ?? null;
         $eurToTo = $eurRates[$currencyTo] ?? null;
@@ -197,7 +192,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * @param array<int, string> $currenciesTo
      * @return array<string, null>
      */
-    protected function _makeEmptyResponse(array $currenciesTo)
+    protected function _makeEmptyResponse(array $currenciesTo): array
     {
         return array_fill_keys($currenciesTo, null);
     }

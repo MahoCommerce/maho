@@ -22,10 +22,8 @@ class Mage_Core_Model_Cookie
 
     /**
      * Store object
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Set Store object
@@ -51,20 +49,16 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Request object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
-    protected function _getRequest()
+    protected function _getRequest(): Mage_Core_Controller_Request_Http
     {
         return Mage::app()->getRequest();
     }
 
     /**
      * Retrieve Response object
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
-    protected function _getResponse()
+    protected function _getResponse(): Mage_Core_Controller_Response_Http
     {
         return Mage::app()->getResponse();
     }
@@ -151,10 +145,8 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve use secure cookie
-     *
-     * @return bool
      */
-    public function isSecure()
+    public function isSecure(): bool
     {
         if ($this->getStore()->isAdmin()) {
             return $this->_getRequest()->isSecure();

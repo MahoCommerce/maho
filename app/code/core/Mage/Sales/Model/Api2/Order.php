@@ -139,7 +139,7 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      * @param int $orderId Order identifier
      * @return Mage_Sales_Model_Resource_Order_Collection
      */
-    protected function _getCollectionForSingleRetrieve($orderId)
+    protected function _getCollectionForSingleRetrieve(int $orderId)
     {
         /** @var Mage_Sales_Model_Resource_Order_Collection $collection */
         $collection = Mage::getResourceModel('sales/order_collection');
@@ -172,9 +172,8 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      * Prepare and return order comments collection
      *
      * @param array $orderIds Orders' identifiers
-     * @return Mage_Sales_Model_Resource_Order_Status_History_Collection|Object
      */
-    protected function _getCommentsCollection(array $orderIds)
+    protected function _getCommentsCollection(array $orderIds): object
     {
         /** @var Mage_Sales_Model_Resource_Order_Status_History_Collection $collection */
         $collection = Mage::getResourceModel('sales/order_status_history_collection');

@@ -57,39 +57,31 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix     = 'catalog_category';
+    protected string $_eventPrefix     = 'catalog_category';
 
     /**
      * Parameter name in event
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject     = 'category';
+    protected string $_eventObject     = 'category';
 
     /**
      * Model cache tag for clear cache in after save and after delete
      */
     #[\Override]
-    protected $_cacheTag        = self::CACHE_TAG;
+    protected string|bool|array $_cacheTag        = self::CACHE_TAG;
 
     /**
      * URL Model instance
-     *
-     * @var Mage_Core_Model_Url
      */
-    protected static $_url;
+    protected static ?Mage_Core_Model_Url $_url = null;
 
     /**
      * URL rewrite model
-     *
-     * @var Mage_Core_Model_Url_Rewrite
      */
-    protected static $_urlRewrite;
+    protected static ?Mage_Core_Model_Url_Rewrite $_urlRewrite = null;
 
     /**
      * Category design attributes
@@ -107,17 +99,13 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Category tree model
-     *
-     * @var Mage_Catalog_Model_Resource_Category_Tree|null
      */
-    protected $_treeModel = null;
+    protected ?Mage_Catalog_Model_Resource_Category_Tree $_treeModel = null;
 
     /**
      * Category Url instance
-     *
-     * @var Mage_Catalog_Model_Category_Url
      */
-    protected $_urlModel;
+    protected ?Mage_Catalog_Model_Category_Url $_urlModel = null;
 
     /**
      * Initialize resource mode
@@ -130,10 +118,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve URL instance
-     *
-     * @return Mage_Core_Model_Url
      */
-    public function getUrlInstance()
+    public function getUrlInstance(): Mage_Core_Model_Url
     {
         if (!self::$_url) {
             self::$_url = Mage::getModel('core/url');
@@ -143,10 +129,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get url rewrite model
-     *
-     * @return Mage_Core_Model_Url_Rewrite
      */
-    public function getUrlRewrite()
+    public function getUrlRewrite(): Mage_Core_Model_Url_Rewrite
     {
         if (!self::$_urlRewrite) {
             self::$_urlRewrite = Mage::getSingleton('core/factory')->getUrlRewriteInstance();
@@ -162,10 +146,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return Mage::getResourceModel('catalog/category_tree');
     }
 
-    /**
-     * @return Mage_Catalog_Model_Resource_Category_Tree
-     */
-    public function getTreeModelInstance()
+    public function getTreeModelInstance(): Mage_Catalog_Model_Resource_Category_Tree
     {
         $this->_treeModel ??= Mage::getResourceSingleton('catalog/category_tree');
         return $this->_treeModel;
@@ -177,7 +158,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * @param   int $parentId new parent category id
      * @param   int|null $afterCategoryId category id after which we have put current category
      */
-    public function move($parentId, $afterCategoryId): static
+    public function move(int $parentId, ?int $afterCategoryId): static
     {
         /**
          * Validate new parent category id. (category model is used for backward
@@ -416,23 +397,17 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product url model
-     *
-     * @return Mage_Catalog_Model_Category_Url
      */
-    public function getUrlModel()
+    public function getUrlModel(): Mage_Catalog_Model_Category_Url
     {
-        if ($this->_urlModel === null) {
-            $this->_urlModel = Mage::getSingleton('catalog/factory')->getCategoryUrlInstance();
-        }
+        $this->_urlModel ??= Mage::getSingleton('catalog/factory')->getCategoryUrlInstance();
         return $this->_urlModel;
     }
 
     /**
      * Retrieve category id URL
-     *
-     * @return string
      */
-    public function getCategoryIdUrl()
+    public function getCategoryIdUrl(): string
     {
         \Maho\Profiler::start('REGULAR: ' . __METHOD__);
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $this->getStoreId());
@@ -704,10 +679,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve attribute by code
      *
-     * @param string $attributeCode
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    private function _getAttribute($attributeCode): \Mage_Eav_Model_Entity_Attribute_Abstract|false
+    private function _getAttribute(string $attributeCode): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         return $this->getResource()->getAttribute($attributeCode);
     }
@@ -755,10 +729,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Check category id existing
-     *
-     * @param   int $id
      */
-    public function checkId($id): bool
+    public function checkId(int $id): bool
     {
         return (bool) $this->_getResource()->checkId((int) $id);
     }
@@ -773,7 +745,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     {
         $ids = $this->getData('path_ids');
         if (is_null($ids)) {
-            $ids = array_map(intval(...), array_filter(explode('/', (string) $this->getPath()), fn($id) => $id !== ''));
+            $ids = array_map(intval(...), array_filter(explode('/', (string) $this->getPath()), fn(string $id) => $id !== ''));
             $this->setData('path_ids', $ids);
         }
         return $ids;

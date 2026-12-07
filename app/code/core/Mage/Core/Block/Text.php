@@ -30,11 +30,7 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
         return $this->getData('text');
     }
 
-    /**
-     * @param string $text
-     * @param bool $before
-     */
-    public function addText($text, $before = false): void
+    public function addText(string $text, bool $before = false): void
     {
         if ($before) {
             $this->setText($text . $this->getText());
@@ -53,6 +49,6 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
             return '';
         }
 
-        return $this->getText();
+        return $this->getText() ?? '';
     }
 }

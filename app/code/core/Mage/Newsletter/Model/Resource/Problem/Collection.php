@@ -19,17 +19,13 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
 {
     /**
      * True when subscribers info joined
-     *
-     * @var bool
      */
-    protected $_subscribersInfoJoinedFlag  = false;
+    protected bool $_subscribersInfoJoinedFlag  = false;
 
     /**
      * True when grouped
-     *
-     * @var bool
      */
-    protected $_problemGrouped             = false;
+    protected bool $_problemGrouped             = false;
 
     /**
      * Define resource model and model

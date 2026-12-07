@@ -36,17 +36,13 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
 
     /**
      * Chart width
-     *
-     * @var string
      */
-    protected $_width = '587';
+    protected string $_width = '587';
 
     /**
      * Chart height
-     *
-     * @var string
      */
-    protected $_height = '300';
+    protected string $_height = '300';
 
     /**
      * Html identifier
@@ -245,31 +241,25 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
 
     /**
      * Get html id
-     *
-     * @return string
      */
     #[\Override]
-    public function getHtmlId()
+    public function getHtmlId(): string
     {
         return $this->_htmlId;
     }
 
     /**
      * Return chart width
-     *
-     * @return string
      */
-    protected function getWidth()
+    protected function getWidth(): string
     {
         return $this->_width;
     }
 
     /**
      * Return chart height
-     *
-     * @return string
      */
-    protected function getHeight()
+    protected function getHeight(): string
     {
         return $this->_height;
     }

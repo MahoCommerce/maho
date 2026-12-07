@@ -16,7 +16,7 @@ class Mage_Cms_Helper_Preview extends Mage_Core_Helper_Abstract
     public const int USAGE_LIMIT = 20;
 
     #[\Override]
-    protected $_moduleName = 'Mage_Cms';
+    protected ?string $_moduleName = 'Mage_Cms';
 
     /** @var array<int, list<int>> */
     private array $pageStoreIds = [];

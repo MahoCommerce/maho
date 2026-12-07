@@ -64,7 +64,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      *
      * @param string $sessionId
      */
-    protected function _startSession($sessionId = null): Mage_Api_Model_Server_Handler_Abstract
+    protected function _startSession(?string $sessionId = null): Mage_Api_Model_Server_Handler_Abstract
     {
         $this->_getSession()->setSessionId($sessionId);
         $this->_getSession()->init('api', 'api');
@@ -89,10 +89,9 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
     /**
      * Check current user permission on resource and privilege
      *
-     * @param   string $resource
      * @param   string $privilege
      */
-    protected function _isAllowed($resource, $privilege = null): bool
+    protected function _isAllowed(string $resource, ?string $privilege = null): bool
     {
         return $this->_getSession()->isAllowed($resource, $privilege);
     }
@@ -100,11 +99,10 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
     /**
      * Dispatch webservice fault
      *
-     * @param string $faultName
      * @param string $resourceName
      * @param string $customMessage
      */
-    protected function _fault($faultName, $resourceName = null, $customMessage = null)
+    protected function _fault(string $faultName, ?string $resourceName = null, ?string $customMessage = null)
     {
         $faults = $this->_getConfig()->getFaults($resourceName);
         if (!isset($faults[$faultName]) && !is_null($resourceName)) {
@@ -124,11 +122,10 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
     /**
      * Retrieve webservice fault as array
      *
-     * @param string $faultName
      * @param string $resourceName
      * @param string $customMessage
      */
-    protected function _faultAsArray($faultName, $resourceName = null, $customMessage = null): array
+    protected function _faultAsArray(string $faultName, ?string $resourceName = null, ?string $customMessage = null): array
     {
         $faults = $this->_getConfig()->getFaults($resourceName);
         if (!isset($faults[$faultName]) && !is_null($resourceName)) {
@@ -167,11 +164,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
         return true;
     }
 
-    /**
-     * @param string $resource
-     * @return string
-     */
-    protected function _prepareResourceModelName($resource)
+    protected function _prepareResourceModelName(string $resource): string
     {
         if ($this->_resourceSuffix !== null) {
             return $resource . $this->_resourceSuffix;
@@ -583,7 +576,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
     {
         $row = preg_replace_callback(
             '/[^\x{0009}\x{000a}\x{000d}\x{0020}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u',
-            fn($matches) => '&#' . Mage::helper('core/string')->uniOrd($matches[0]) . ';',
+            fn(array $matches) => '&#' . Mage::helper('core/string')->uniOrd($matches[0]) . ';',
             $row,
         );
         return $row;

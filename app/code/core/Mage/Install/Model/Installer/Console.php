@@ -26,17 +26,13 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Installer data model to store data between installations steps
-     *
-     * @var Mage_Install_Model_Installer_Data|Mage_Install_Model_Session|null
      */
-    protected $_dataModel;
+    protected Mage_Install_Model_Installer_Data|Mage_Install_Model_Session|null $_dataModel = null;
 
     /**
      * Current application
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * Get available options list
@@ -407,7 +403,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      *
      * @param string $url fallback url to redirect to
      */
-    public function checkConsole($url = null): bool
+    public function checkConsole(?string $url = null): bool
     {
         if (defined('STDIN') && defined('STDOUT') && (defined('STDERR'))) {
             return true;

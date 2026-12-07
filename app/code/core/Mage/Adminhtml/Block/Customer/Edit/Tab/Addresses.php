@@ -78,10 +78,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         return $customer->isReadonly();
     }
 
-    /**
-     * @return string
-     */
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
@@ -270,18 +267,12 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         ]);
     }
 
-    /**
-     * @return string
-     */
-    public function getCancelButtonHtml()
+    public function getCancelButtonHtml(): string
     {
         return $this->getChildHtml('cancel_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getAddNewButtonHtml()
+    public function getAddNewButtonHtml(): string
     {
         return $this->getChildHtml('add_address_button');
     }

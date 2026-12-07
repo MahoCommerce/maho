@@ -165,10 +165,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
         return $price;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
-     */
-    public function getValuesCollection(Mage_Catalog_Model_Product_Option $option)
+    public function getValuesCollection(Mage_Catalog_Model_Product_Option $option): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
     {
         return Mage::getResourceModel('catalog/product_option_value_collection')
             ->addFieldToFilter('option_id', $option->getId())
@@ -189,7 +186,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteValue($optionId): static
+    public function deleteValue(int|string|null $optionId): static
     {
         $this->getResource()->deleteValue($optionId);
         return $this;
@@ -199,7 +196,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * @param int $optionTypeId
      * @return $this
      */
-    public function deleteValues($optionTypeId): static
+    public function deleteValues(int|string $optionTypeId): static
     {
         $this->getResource()->deleteValues($optionTypeId);
         return $this;
@@ -221,11 +218,10 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * Duplicate product options value
      *
-     * @param int $oldOptionId
      * @param int $newOptionId
      * @return $this
      */
-    public function duplicate($oldOptionId, $newOptionId): static
+    public function duplicate(int $oldOptionId, int|string $newOptionId): static
     {
         $this->getResource()->duplicate($this, $oldOptionId, $newOptionId);
         return $this;

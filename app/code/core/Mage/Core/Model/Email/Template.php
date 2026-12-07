@@ -86,10 +86,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Load template by code
      *
-     * @param   string $templateCode
      * @return   $this
      */
-    public function loadByCode($templateCode): static
+    public function loadByCode(string $templateCode): static
     {
         $this->addData($this->getResource()->loadByCode($templateCode));
         return $this;
@@ -321,7 +320,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   array<string, mixed>              $variables    template variables
      * @return bool
      **/
-    public function send(#[\SensitiveParameter] $email, $name = null, array $variables = [])
+    public function send(#[\SensitiveParameter] string|array|null $email, string|array|null $name = null, array $variables = [])
     {
         if (!$this->isValidForSend()) {
             Mage::logException(new Exception('This letter cannot be sent.'));
@@ -394,7 +393,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
             recipients: $recipients,
             replyTo: $this->_replyToEmail,
             returnPath: $this->_returnPathEmail ?? $returnPathEmail,
-            attachments: array_map(fn($a) => $a->toArray(), $this->_attachments),
+            attachments: array_map(fn(\Mage_Core_Model_Email_Attachment $a) => $a->toArray(), $this->_attachments),
             headers: $headers->getData(),
             entityId: $queueMeta?->getData('entity_id') !== null ? (int) $queueMeta->getData('entity_id') : null,
             entityType: $queueMeta?->getData('entity_type'),
@@ -445,13 +444,12 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   string|array<string> $email recipient email
      * @param   string|array<string|null>|null $name recipient name
      * @param   array<string, mixed> $vars variables which can be used in template
-     * @param   int|null $storeId
      *
      * @throws Mage_Core_Exception
      *
      * @return  $this
      */
-    public function sendTransactional($templateId, $sender, #[\SensitiveParameter] $email, $name, $vars = [], $storeId = null): static
+    public function sendTransactional($templateId, $sender, #[\SensitiveParameter] $email, $name, $vars = [], ?int $storeId = null): static
     {
         $this->setSentSuccess(false);
         if (($storeId === null) && $this->getDesignConfig()->getStore()) {

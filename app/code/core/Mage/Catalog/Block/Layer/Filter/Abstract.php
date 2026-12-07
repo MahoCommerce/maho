@@ -19,23 +19,18 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 {
     /**
      * Catalog Layer Filter model
-     *
-     * @var Mage_Catalog_Model_Layer_Filter_Abstract
      */
-    protected $_filter;
+    protected ?Mage_Catalog_Model_Layer_Filter_Abstract $_filter = null;
 
     /**
      * Filter Model Name
-     *
-     * @var string
      */
-    protected $_filterModelName;
+    protected ?string $_filterModelName = null;
 
     /**
      * Whether to display product count for layer navigation items
-     * @var bool
      */
-    protected $_displayProductCount = null;
+    protected ?bool $_displayProductCount = null;
 
     /**
      * Initialize filter template
@@ -107,24 +102,18 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Retrieve filter items count
-     *
-     * @return int
      */
-    public function getItemsCount()
+    public function getItemsCount(): int
     {
         return $this->_filter->getItemsCount();
     }
 
     /**
      * Getter for $_displayProductCount
-     *
-     * @return bool
      */
-    public function shouldDisplayProductCount()
+    public function shouldDisplayProductCount(): bool
     {
-        if ($this->_displayProductCount === null) {
-            $this->_displayProductCount = Mage::helper('catalog')->shouldDisplayProductCountOnLayer();
-        }
+        $this->_displayProductCount ??= Mage::helper('catalog')->shouldDisplayProductCountOnLayer();
         return $this->_displayProductCount;
     }
 

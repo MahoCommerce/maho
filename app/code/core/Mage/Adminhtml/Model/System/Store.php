@@ -416,7 +416,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
      * @param string $type
      * @return $this
      */
-    public function reload($type = null): static
+    public function reload(?string $type = null): static
     {
         if (is_null($type)) {
             $this->_loadWebsiteCollection();

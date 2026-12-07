@@ -43,11 +43,10 @@ class File extends \Maho\Io
      * If this variable is set to TRUE, our library will be able to automatically create
      * non-existent directories.
      *
-     * @var bool
      * @access protected
      */
     #[\Override]
-    protected $_allowCreateFolders = false;
+    protected bool $_allowCreateFolders = false;
 
     /**
      * Stream open file pointer
@@ -58,29 +57,20 @@ class File extends \Maho\Io
 
     /**
      * Stream mode filename
-     *
-     * @var string
      */
-    protected $_streamFileName;
+    protected ?string $_streamFileName = null;
 
     /**
      * Stream mode chmod
-     *
-     * @var int
      */
-    protected $_streamChmod;
+    protected ?int $_streamChmod = null;
 
     /**
      * Lock file
-     *
-     * @var bool
      */
-    protected $_streamLocked = false;
+    protected bool $_streamLocked = false;
 
-    /**
-     * @var \Exception
-     */
-    protected $_streamException;
+    protected ?\Exception $_streamException = null;
 
     /**
      * @var string[]
@@ -165,10 +155,8 @@ class File extends \Maho\Io
 
     /**
      * Binary-safe file read
-     *
-     * @param int $length
      */
-    public function streamRead($length = 1024): false|string
+    public function streamRead(int $length = 1024): false|string
     {
         if (!$this->_streamHandler) {
             return false;
@@ -194,10 +182,8 @@ class File extends \Maho\Io
 
     /**
      * Binary-safe file write
-     *
-     * @param string $str
      */
-    public function streamWrite($str): false|int
+    public function streamWrite(string $str): false|int
     {
         if (!$this->_streamHandler) {
             return false;
@@ -247,7 +233,7 @@ class File extends \Maho\Io
      * @param int|null $default default value for part
      * @return array<int|string, int>|int|false|null
      */
-    public function streamStat(int|string|null $part = null, ?int $default = null)
+    public function streamStat(int|string|null $part = null, ?int $default = null): array|int|false|null
     {
         if (!$this->_streamHandler) {
             return false;
@@ -346,10 +332,8 @@ class File extends \Maho\Io
 
     /**
      * Delete a directory recursively
-     * @param string $dir
-     * @param bool $recursive
      */
-    public static function rmdirRecursive($dir, $recursive = true): bool
+    public static function rmdirRecursive(string $dir, bool $recursive = true): bool
     {
         $result = true;
         if ($recursive) {
@@ -536,12 +520,11 @@ class File extends \Maho\Io
     /**
      * File put content wrapper
      *
-     * @param string $filename
      * @param string|resource $src
      *
      * @return int
      */
-    public function filePutContent($filename, $src): int|false
+    public function filePutContent(string $filename, $src): int|false
     {
         if ($this->_cwd) {
             @chdir($this->_cwd);
@@ -589,10 +572,8 @@ class File extends \Maho\Io
 
     /**
      * Create destination folder
-     *
-     * @param string $path
      */
-    public function createDestinationDir($path): bool
+    public function createDestinationDir(string $path): bool
     {
         if (!$this->_allowCreateFolders) {
             return false;
@@ -604,10 +585,9 @@ class File extends \Maho\Io
      * Check and create if not exists folder
      *
      * @param string $folder
-     * @param int $mode
      * @throws \Exception
      */
-    public function checkAndCreateFolder($folder, $mode = 0777): bool
+    public function checkAndCreateFolder(string|int|true $folder, int $mode = 0777): bool
     {
         if (is_dir($folder)) {
             return true;
@@ -659,9 +639,8 @@ class File extends \Maho\Io
      * Copy a file
      *
      * @param string $src
-     * @param string $dest
      */
-    public function cp($src, $dest): bool
+    public function cp(string|false $src, string $dest): bool
     {
         $this->_assertInsideCwd($dest);
         if ($this->_cwd) {
@@ -782,7 +761,7 @@ class File extends \Maho\Io
      * @param integer $mode
      * @access protected
      */
-    protected function _parsePermissions($mode): string
+    protected function _parsePermissions(int|false $mode): string
     {
         if ($mode & 0x1000) {
             $type = 'p';

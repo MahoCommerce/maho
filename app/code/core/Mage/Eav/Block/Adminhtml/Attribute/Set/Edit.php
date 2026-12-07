@@ -105,10 +105,8 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Attribute Set Edit Form HTML
-     *
-     * @return string
      */
-    public function getSetFormHtml()
+    public function getSetFormHtml(): string
     {
         if ($this->getIsReadOnly()) {
             $this->getChild('edit_set_form')->setIsReadOnly(true);
@@ -293,20 +291,16 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Back Button HTML
-     *
-     * @return string
      */
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
     /**
      * Retrieve Reset Button HTML
-     *
-     * @return string
      */
-    public function getResetButtonHtml()
+    public function getResetButtonHtml(): string
     {
         if ($this->getIsReadOnly()) {
             return '';
@@ -316,10 +310,8 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Save Button HTML
-     *
-     * @return string
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         if ($this->getIsReadOnly()) {
             return '';
@@ -329,10 +321,8 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Delete Button HTML
-     *
-     * @return string
      */
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): string
     {
         if ($this->getIsCurrentSetDefault() || $this->getIsReadOnly()) {
             return '';
@@ -342,30 +332,24 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Delete Group Button HTML
-     *
-     * @return string
      */
-    public function getDeleteGroupButton()
+    public function getDeleteGroupButton(): string
     {
         return $this->getChildHtml('delete_group_button');
     }
 
     /**
      * Retrieve Add New Group Button HTML
-     *
-     * @return string
      */
-    public function getAddGroupButton()
+    public function getAddGroupButton(): string
     {
         return $this->getChildHtml('add_group_button');
     }
 
     /**
      * Retrieve Rename Button HTML
-     *
-     * @return string
      */
-    public function getRenameButton()
+    public function getRenameButton(): string
     {
         return $this->getChildHtml('rename_button');
     }

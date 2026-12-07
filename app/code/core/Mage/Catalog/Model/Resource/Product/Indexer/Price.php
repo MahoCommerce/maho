@@ -300,10 +300,10 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Retrieve Price indexer by Product Type
      *
-     * @param string $productTypeId
+     * @param string|array<int<0, max>|string, bool|int|list<int|string>|string|null>|bool|int|null $productTypeId
      * @throws Mage_Core_Exception
      */
-    protected function _getIndexer($productTypeId): Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
+    protected function _getIndexer(string|array|bool|int|null $productTypeId): Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
     {
         $types = $this->getTypeIndexers();
         if (!isset($types[$productTypeId])) {

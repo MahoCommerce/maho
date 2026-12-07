@@ -257,7 +257,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 if (!$invoiceId) {
                     $itemTax = $memo->getTaxAmount() - $memo->getShippingTaxAmount();
                     $baseItemTax = $memo->getBaseTaxAmount() - $memo->getBaseShippingTaxAmount();
-                    if ($itemTax == 0 && $baseItemTax == 0 && !array_any($memo->getAllItems(), static fn($item): bool => $item->getQty() > 0)) {
+                    if ($itemTax == 0 && $baseItemTax == 0 && !array_any($memo->getAllItems(), static fn(\Mage_Sales_Model_Order_Creditmemo_Item $item): bool => $item->getQty() > 0)) {
                         continue;
                     }
                     $memo->setOrder($order);
@@ -353,7 +353,7 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
     /** @return array<int, array<string, float>> */
     private function getTaxRefundedOnHeaders(Mage_Sales_Model_Order_Creditmemo $creditmemo, Mage_Sales_Model_Order $order): array
     {
-        if (!array_any($order->getAllItems(), static fn($item): bool => $item->getQtyRefunded() > 0)) {
+        if (!array_any($order->getAllItems(), static fn(\Mage_Sales_Model_Order_Item $item): bool => $item->getQtyRefunded() > 0)) {
             return [];
         }
         $memos = $this->getPriorCreditmemos($creditmemo, $order);

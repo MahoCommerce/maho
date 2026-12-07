@@ -71,10 +71,9 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
      * @param string $name
      * @param bool $useCache
      * @param bool $sorted
-     * @return  string
      */
     #[\Override]
-    public function getChildHtml($name = '', $useCache = true, $sorted = true)
+    public function getChildHtml($name = '', $useCache = true, $sorted = true): string
     {
         return parent::getChildHtml($name, $useCache, $sorted);
     }

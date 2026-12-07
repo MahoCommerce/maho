@@ -27,11 +27,9 @@ class Mage_Core_Model_Logger
      * Log wrapper
      *
      * @param mixed $message
-     * @param Level|int|null $level
      * @param string $file
-     * @param bool $forceLog
      */
-    public function log($message, $level = null, $file = '', $forceLog = false): void
+    public function log($message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
     {
         // Check if XML log configuration exists - if so, bypass backend settings
         if (self::isLogConfigManagedByXml()) {

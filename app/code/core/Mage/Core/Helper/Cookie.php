@@ -25,7 +25,7 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
     public const string COOKIE_RESTRICTION_NOTICE_CMS_BLOCK_IDENTIFIER = 'cookie_restriction_notice_block';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
 
     /**
      * Store instance

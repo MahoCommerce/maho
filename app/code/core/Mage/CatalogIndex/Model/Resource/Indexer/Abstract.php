@@ -13,20 +13,11 @@
  */
 class Mage_CatalogIndex_Model_Resource_Indexer_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
-    /**
-     * @var string
-     */
-    protected $_attributeIdFieldName;
+    protected ?string $_attributeIdFieldName = null;
 
-    /**
-     * @var string
-     */
-    protected $_entityIdFieldName;
+    protected ?string $_entityIdFieldName = null;
 
-    /**
-     * @var string
-     */
-    protected $_storeIdFieldName;
+    protected ?string $_storeIdFieldName = null;
 
     #[\Override]
     protected function _construct(): void {}

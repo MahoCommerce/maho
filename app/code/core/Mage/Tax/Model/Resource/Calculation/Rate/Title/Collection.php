@@ -26,7 +26,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Title_Collection extends Mage_Cor
      *
      * @return $this
      */
-    public function loadByRateId(int $rateId)
+    public function loadByRateId(int $rateId): static
     {
         $this->addFieldToFilter('main_table.tax_calculation_rate_id', $rateId);
         return $this->load();

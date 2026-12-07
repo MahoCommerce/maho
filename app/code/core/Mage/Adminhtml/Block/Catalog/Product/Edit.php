@@ -113,50 +113,32 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getCancelButtonHtml()
+    public function getCancelButtonHtml(): string
     {
         return $this->getChildHtml('reset_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveAndEditButtonHtml()
+    public function getSaveAndEditButtonHtml(): string
     {
         return $this->getChildHtml('save_and_edit_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getDuplicateButtonHtml()
+    public function getDuplicateButtonHtml(): string
     {
         return $this->getChildHtml('duplicate_button');
     }

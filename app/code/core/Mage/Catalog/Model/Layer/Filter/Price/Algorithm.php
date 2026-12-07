@@ -34,17 +34,13 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Upper prices limit
-     *
-     * @var null|float
      */
-    protected $_upperLimit = null;
+    protected ?float $_upperLimit = null;
 
     /**
      * Lower prices limit
-     *
-     * @var null|float
      */
-    protected $_lowerLimit = null;
+    protected ?float $_lowerLimit = null;
 
     /**
      * Number of segmentation intervals
@@ -62,17 +58,13 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Total count of prices
-     *
-     * @var int
      */
-    protected $_count = 0;
+    protected int $_count = 0;
 
     /**
      * Prices model
-     *
-     * @var null|Mage_Catalog_Model_Layer_Filter_Price
      */
-    protected $_pricesModel = null;
+    protected ?Mage_Catalog_Model_Layer_Filter_Price $_pricesModel = null;
 
     /**
      * Current quantile interval: [from, to]
@@ -90,17 +82,13 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Max price
-     *
-     * @var float
      */
-    protected $_maxPrice = 0;
+    protected float $_maxPrice = 0;
 
     /**
      * Min price
-     *
-     * @var float
      */
-    protected $_minPrice = 0;
+    protected float $_minPrice = 0;
 
     /**
      * Last price query limiter: [index, value]
@@ -159,13 +147,9 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     /**
      * Set prices statistics
      *
-     * @param float $min
-     * @param float $max
-     * @param float $standardDeviation
-     * @param int $count
      * @return $this
      */
-    public function setStatistics($min, $max, $standardDeviation, $count): static
+    public function setStatistics(float $min, float $max, float $standardDeviation, int $count): static
     {
         $this->_count = $count;
         $this->_minPrice = $min;

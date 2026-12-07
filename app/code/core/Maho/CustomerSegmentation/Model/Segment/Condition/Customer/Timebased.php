@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased extends Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
 {
     #[\Override]
-    protected $_inputType = 'numeric';
+    protected ?string $_inputType = 'numeric';
 
     public function __construct()
     {

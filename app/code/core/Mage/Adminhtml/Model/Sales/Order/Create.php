@@ -57,31 +57,23 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Quote session object
-     *
-     * @var Mage_Adminhtml_Model_Session_Quote
      */
-    protected $_session;
+    protected ?Mage_Adminhtml_Model_Session_Quote $_session = null;
 
     /**
      * Quote customer wishlist model object
-     *
-     * @var Mage_Wishlist_Model_Wishlist|false|null
      */
-    protected $_wishlist;
+    protected Mage_Wishlist_Model_Wishlist|false|null $_wishlist = null;
 
     /**
      * Sales Quote instance
-     *
-     * @var Mage_Sales_Model_Quote|null
      */
-    protected $_cart;
+    protected ?Mage_Sales_Model_Quote $_cart = null;
 
     /**
      * Catalog Compare List instance
-     *
-     * @var Mage_Catalog_Model_Product_Compare_List|false|null
      */
-    protected $_compareList;
+    protected Mage_Catalog_Model_Product_Compare_List|false|null $_compareList = null;
 
     /**
      * Re-collect quote flag
@@ -92,24 +84,18 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Re-collect cart flag
-     *
-     * @var bool
      */
-    protected $_needCollectCart = false;
+    protected bool $_needCollectCart = false;
 
     /**
      * Collect (import) data and validate it flag
-     *
-     * @var bool
      */
-    protected $_isValidate              = false;
+    protected bool $_isValidate              = false;
 
     /**
      * Customer instance
-     *
-     * @var Mage_Customer_Model_Customer
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Customer Address Form instance
@@ -134,10 +120,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Quote associated with the model
-     *
-     * @var Mage_Sales_Model_Quote
      */
-    protected $_quote;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
     public function __construct()
     {
@@ -159,10 +143,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Return is validate data in import flag
-     *
-     * @return bool
      */
-    public function getIsValidate()
+    public function getIsValidate(): bool
     {
         return $this->_isValidate;
     }
@@ -590,11 +572,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Move quote item to another items list
      *
-     * @param   int|Mage_Sales_Model_Quote_Item $item
-     * @param   string $moveTo
-     * @param   int|float|null $qty null moves the full quantity of the item
+     * @param float|null $qty null moves the full quantity of the item
      */
-    public function moveQuoteItem($item, $moveTo, $qty = null): static
+    public function moveQuoteItem(int|Mage_Sales_Model_Quote_Item $item, string $moveTo, ?float $qty = null): static
     {
         $item = $this->_getQuoteItem($item);
         if ($item) {
@@ -792,10 +772,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Remove quote item
-     *
-     * @param   int $item
      */
-    public function removeQuoteItem($item): static
+    public function removeQuoteItem(int $item): static
     {
         $this->getQuote()->removeItem($item);
         $this->setRecollect(true);
@@ -1436,10 +1414,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Check whether we need to create new customer (for another website) during order creation
-     *
-     * @return bool
      */
-    protected function _customerIsInStore(Mage_Core_Model_Store $store)
+    protected function _customerIsInStore(Mage_Core_Model_Store $store): bool
     {
         $customer = $this->getSession()->getCustomer();
         if ($customer->getWebsiteId() == $store->getWebsiteId()) {

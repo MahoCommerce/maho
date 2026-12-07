@@ -18,13 +18,13 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
      * Event prefix
      */
     #[\Override]
-    protected $_eventPrefix = 'blog_entity_attribute';
+    protected string $_eventPrefix = 'blog_entity_attribute';
 
     /**
      * Event object name
      */
     #[\Override]
-    protected $_eventObject = 'attribute';
+    protected string $_eventObject = 'attribute';
 
     #[\Override]
     protected function _construct(): void
@@ -75,7 +75,7 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->setData('modulePrefix', 'Maho_Blog');
         // The blog resources save every value for store 0

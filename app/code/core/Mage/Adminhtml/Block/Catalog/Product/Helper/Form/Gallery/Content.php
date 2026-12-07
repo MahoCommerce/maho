@@ -8,14 +8,14 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends Mage_Adminhtml_Block_Widget
 {
     /**
      * Type of uploader block
-     *
-     * @var string
      */
-    protected $_uploaderType = 'adminhtml/uploader_multiple';
+    protected string $_uploaderType = 'adminhtml/uploader_multiple';
 
     public function __construct()
     {
@@ -66,10 +66,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
 
     /**
      * Retrieve uploader block html
-     *
-     * @return string
      */
-    public function getUploaderHtml()
+    public function getUploaderHtml(): string
     {
         return $this->getChildHtml('uploader');
     }
@@ -79,10 +77,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         return $this->getHtmlId() . 'JsObject';
     }
 
-    /**
-     * @return string
-     */
-    public function getAddImagesButton()
+    public function getAddImagesButton(): string
     {
         return $this->getButtonHtml(
             Mage::helper('catalog')->__('Add New Images'),
@@ -114,10 +109,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
         return '[]';
     }
 
-    /**
-     * @return string
-     */
-    public function getImagesValuesJson()
+    public function getImagesValuesJson(): string
     {
         $values = [];
         foreach ($this->getMediaAttributes() as $attribute) {
@@ -148,7 +140,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
 
     public function hasUseDefault(): bool
     {
-        return array_any($this->getMediaAttributes(), fn($attribute) => $this->getElement()->canDisplayUseDefault($attribute));
+        return array_any($this->getMediaAttributes(), fn(\Mage_Catalog_Model_Resource_Eav_Attribute $attribute) => $this->getElement()->canDisplayUseDefault($attribute));
     }
 
     /**

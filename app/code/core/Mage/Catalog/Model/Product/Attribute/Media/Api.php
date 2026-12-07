@@ -20,10 +20,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
 
     /**
      * Allowed mime types for image
-     *
-     * @var array
      */
-    protected $_mimeTypes = [
+    protected array $_mimeTypes = [
         'image/webp' => 'webp',
         'image/avif' => 'avif',
         'image/jpeg' => 'jpg',
@@ -94,9 +92,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param string|int $store
      * @param string|null $identifierType
      * @throws Mage_Api_Exception
-     * @return string
      */
-    public function create($productId, $data, $store = null, $identifierType = null)
+    public function create($productId, $data, $store = null, $identifierType = null): string
     {
         $data = $this->_prepareImageData($data);
 
@@ -333,11 +330,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
 
     /**
      * Prepare data to create or update image
-     *
-     * @param array $data
-     * @return array
      */
-    protected function _prepareImageData($data)
+    protected function _prepareImageData(array $data): array
     {
         if (isset($data['types']) && is_array($data['types'])) {
             $data['types'] = Mage_Catalog_Helper_Image::mapDeprecatedRoles($data['types']);
@@ -376,9 +370,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * Converts image to api array data
      *
      * @param array $image
-     * @param Mage_Catalog_Model_Product $product
      */
-    protected function _imageToArray(&$image, $product): array
+    protected function _imageToArray(&$image, Mage_Catalog_Model_Product $product): array
     {
         $result = [
             'file'      => $image['file'],

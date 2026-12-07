@@ -11,7 +11,7 @@
 class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Shipping';
+    protected ?string $_moduleName = 'Mage_Shipping';
 
     /**
      * Allowed hash keys
@@ -38,9 +38,8 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
      * Retrieve tracking url with params
      *
      * @param  string $method - option
-     * @return string
      */
-    protected function _getTrackingUrl(string $key, Mage_Sales_Model_Order|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Shipment_Track|int $model, string $method = 'getId')
+    protected function _getTrackingUrl(string $key, Mage_Sales_Model_Order|Mage_Sales_Model_Order_Shipment|Mage_Sales_Model_Order_Shipment_Track|int $model, string $method = 'getId'): string
     {
         $param = [
             'hash' => Mage::helper('core')->urlEncode("{$key}:{$model->$method()}:{$model->getProtectCode()}"),
@@ -51,11 +50,8 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Shipping tracking popup URL getter
-     *
-     * @param Mage_Sales_Model_Abstract $model
-     * @return string
      */
-    public function getTrackingPopupUrlBySalesModel($model)
+    public function getTrackingPopupUrlBySalesModel(Mage_Sales_Model_Abstract $model): string
     {
         if ($model instanceof Mage_Sales_Model_Order) {
             return $this->_getTrackingUrl('order_id', $model);

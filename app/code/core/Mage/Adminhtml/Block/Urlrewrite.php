@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Urlrewrite extends Mage_Adminhtml_Block_Widget_Grid_C
 {
     /**
      * Part for generating appropriate grid block name
-     *
-     * @var string
      */
     #[\Override]
-    protected $_controller = 'urlrewrite';
+    protected string $_controller = 'urlrewrite';
 
     /**
      * Set custom labels and headers

@@ -13,10 +13,9 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Store extends Mage_Eav_Model_Entit
     /**
      * Prepare data before save
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
-    protected function _beforeSave($object): static
+    protected function _beforeSave(\Maho\DataObject $object): static
     {
         if (!$object->getData($this->getAttribute()->getAttributeCode())) {
             $object->setData($this->getAttribute()->getAttributeCode(), Mage::app()->getStore()->getId());

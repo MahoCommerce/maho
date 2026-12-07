@@ -11,18 +11,14 @@
 class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     /**
      * Display price attribute value in base order currency and in place order currency
      *
-     * @param \Maho\DataObject $dataObject
-     * @param   string $code
-     * @param   bool $strong
-     * @param   string $separator
      * @return  string
      */
-    public function displayPriceAttribute($dataObject, $code, $strong = false, $separator = '<br>')
+    public function displayPriceAttribute(\Maho\DataObject $dataObject, string $code, bool $strong = false, string $separator = '<br>')
     {
         return $this->displayPrices(
             $dataObject,
@@ -37,13 +33,11 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
      * Get "double" prices html (block with base and place currency)
      *
      * @param \Maho\DataObject $dataObject
-     * @param   float $basePrice
-     * @param   float $price
      * @param   bool $strong
      * @param   string $separator
      * @return  string
      */
-    public function displayPrices($dataObject, $basePrice, $price, $strong = false, $separator = '<br>')
+    public function displayPrices($dataObject, ?float $basePrice, ?float $price, $strong = false, $separator = '<br>')
     {
         if ($dataObject instanceof Mage_Sales_Model_Order) {
             $order = $dataObject;
@@ -72,11 +66,8 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
 
     /**
      * Filter collection by removing not available product types
-     *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function applySalableProductTypesFilter($collection)
+    public function applySalableProductTypesFilter(Mage_Catalog_Model_Resource_Product_Collection $collection): Mage_Catalog_Model_Resource_Product_Collection
     {
         $productTypes = Mage::getConfig()->getNode('adminhtml/sales/order/create/available_product_types')->asArray();
         $productTypes = array_keys($productTypes);
@@ -104,7 +95,7 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
      * @param null|string[] $allowedTags
      * @return ($data is array ? array<?string> : ?string)
      */
-    public function escapeHtmlWithLinks($data, $allowedTags = null)
+    public function escapeHtmlWithLinks(string|array|null $data, ?array $allowedTags = null)
     {
         if (!empty($data) && is_array($allowedTags) && in_array('a', $allowedTags)) {
             $links = [];

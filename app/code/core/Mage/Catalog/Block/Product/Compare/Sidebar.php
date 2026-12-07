@@ -12,10 +12,8 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
 {
     /**
      * Compare Products Collection
-     *
-     * @var null|Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    protected $_itemsCollection = null;
+    protected ?Mage_Catalog_Model_Resource_Product_Compare_Item_Collection $_itemsCollection = null;
 
     /**
      * Initialize block
@@ -28,10 +26,8 @@ class Mage_Catalog_Block_Product_Compare_Sidebar extends Mage_Catalog_Block_Prod
 
     /**
      * Retrieve Compare Products Collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItems()
+    public function getItems(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
     {
         if ($this->_itemsCollection) {
             return $this->_itemsCollection;

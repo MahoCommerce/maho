@@ -105,10 +105,4 @@ class Mage_Payment_Model_Restriction_Rule extends Mage_Rule_Model_Abstract
 
         return true;
     }
-
-    #[\Override]
-    public function validate(\Maho\DataObject $object): bool
-    {
-        return $this->getConditions()->validate($object);
-    }
 }

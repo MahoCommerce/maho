@@ -14,10 +14,8 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
 {
     /**
      * Entity collection for summaries
-     *
-     * @var Mage_Eav_Model_Entity_Collection_Abstract|null
      */
-    protected $_entityCollection;
+    protected ?Mage_Eav_Model_Entity_Collection_Abstract $_entityCollection = null;
 
     /**
      * Filters the summaries by some period

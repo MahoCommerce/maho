@@ -12,74 +12,54 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 {
     /**
      * Tax calculation model
-     *
-     * @var Mage_Tax_Model_Calculation
      */
-    protected $_calculator = null;
+    protected ?Mage_Tax_Model_Calculation $_calculator = null;
 
     /**
      * Tax configuration object
-     *
-     * @var Mage_Tax_Model_Config
      */
-    protected $_config = null;
+    protected ?Mage_Tax_Model_Config $_config = null;
 
     /**
      * Tax helper instance
-     *
-     * @var Mage_Tax_Helper_Data|null
      */
-    protected $_helper = null;
+    protected ?Mage_Tax_Helper_Data $_helper = null;
 
     /**
      * Default value for subtotal that include taxes
-     *
-     * @var float
      */
-    protected $_subtotalInclTax = 0;
+    protected float $_subtotalInclTax = 0;
 
     /**
      * Default value for base subtotal that include taxes
-     *
-     * @var float
      */
-    protected $_baseSubtotalInclTax = 0;
+    protected float $_baseSubtotalInclTax = 0;
 
     /**
      * Default value for subtotal
-     *
-     * @var float
      */
-    protected $_subtotal = 0;
+    protected float $_subtotal = 0;
 
     /**
      * Default value for base subtotal
-     *
-     * @var float
      */
-    protected $_baseSubtotal = 0;
+    protected float $_baseSubtotal = 0;
 
     /**
      * Flag which is initialized when collect method is started and catalog prices include tax.
      * Is used for checking if store tax and customer tax requests are similar
-     *
-     * @var bool
      */
-    protected $_areTaxRequestsSimilar = false;
+    protected bool $_areTaxRequestsSimilar = false;
 
     /**
      * Request which can be used for tax rate calculation
-     *
-     * @var \Maho\DataObject|null
      */
-    protected $_storeTaxRequest = null;
+    protected ?\Maho\DataObject $_storeTaxRequest = null;
 
     /**
      *  Quote store
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Rounding deltas for prices
@@ -172,12 +152,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /**
      * Calculate item price and row total with configured rounding level
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param \Maho\DataObject $taxRequest
-     *
      * @return $this
      */
-    protected function _processItem($item, $taxRequest): static
+    protected function _processItem(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $taxRequest): static
     {
         switch ($this->_config->getAlgorithm($this->_store)) {
             case Mage_Tax_Model_Calculation::CALC_UNIT_BASE:
@@ -198,12 +175,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /**
      * Calculate item price and row total including/excluding tax based on unit price rounding level
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param \Maho\DataObject $request
-     *
      * @return $this
      */
-    protected function _unitBaseCalculation($item, $request): static
+    protected function _unitBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): static
     {
         $request->setProductClassId($item->getProduct()->getTaxClassId());
         $rate = $this->_calculator->getRate($request);
@@ -334,12 +308,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /**
      * Calculate item price and row total including/excluding tax based on row total price rounding level
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param \Maho\DataObject $request
-     *
      * @return $this
      */
-    protected function _rowBaseCalculation($item, $request): static
+    protected function _rowBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): static
     {
         $request->setProductClassId($item->getProduct()->getTaxClassId());
         $rate = $this->_calculator->getRate($request);
@@ -479,12 +450,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /**
      * Calculate item price and row total including/excluding tax based on total price rounding level
      *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param \Maho\DataObject $request
-     *
      * @return $this
      */
-    protected function _totalBaseCalculation($item, $request): static
+    protected function _totalBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): static
     {
         $calc = $this->_calculator;
         $request->setProductClassId($item->getProduct()->getTaxClassId());
@@ -642,13 +610,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     /**
      * Given a store price that includes tax at the store rate, this function will back out the store's tax, and add in
      * the customer's tax.  Returns this new price which is the customer's price including tax.
-     *
-     * @param float $storePriceInclTax
-     * @param float $storeRate
-     * @param float $customerRate
-     * @return float
      */
-    protected function _calculatePriceInclTax($storePriceInclTax, $storeRate, $customerRate)
+    protected function _calculatePriceInclTax(float $storePriceInclTax, float $storeRate, float $customerRate): float
     {
         $storeTax = $this->_calculator->calcTaxAmount($storePriceInclTax, $storeRate, true, false);
         $priceExclTax = $storePriceInclTax - $storeTax;
@@ -660,10 +623,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Checks whether request for an item has same rate as store one
      * Used only after collect() started, as far as uses optimized $_areTaxRequestsSimilar property
      * Used only in case of prices including tax
-     *
-     * @param \Maho\DataObject $request
      */
-    protected function _sameRateAsStore($request): bool
+    protected function _sameRateAsStore(\Maho\DataObject $request): bool
     {
         // Maybe we know that all requests for currently collected items have same rates
         if ($this->_areTaxRequestsSimilar) {
@@ -732,10 +693,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Get request for fetching store tax rate
-     *
-     * @return \Maho\DataObject
      */
-    protected function _getStoreTaxRequest(Mage_Sales_Model_Quote_Address $address)
+    protected function _getStoreTaxRequest(Mage_Sales_Model_Quote_Address $address): \Maho\DataObject
     {
         $this->_storeTaxRequest ??= $this->_calculator->getRateOriginRequest($address->getQuote()->getStore());
         return $this->_storeTaxRequest;
@@ -756,10 +715,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Add row total item amount to subtotal
-     *
-     * @param   Mage_Sales_Model_Quote_Item_Abstract $item
      */
-    protected function _addSubtotalAmount(Mage_Sales_Model_Quote_Address $address, $item): static
+    protected function _addSubtotalAmount(Mage_Sales_Model_Quote_Address $address, Mage_Sales_Model_Quote_Item_Abstract $item): static
     {
         if ($this->_config->priceIncludesTax($this->_store)) {
             $subTotal = $item->getRowTotalInclTax() - $item->getRowTax();

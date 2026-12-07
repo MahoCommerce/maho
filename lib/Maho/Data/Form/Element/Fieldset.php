@@ -94,10 +94,9 @@ class Fieldset extends AbstractElement
      * @param string $type
      * @param ElementConfig $config
      * @param string|false $after
-     * @return AbstractElement
      */
     #[\Override]
-    public function addField($elementId, $type, $config, $after = false)
+    public function addField($elementId, $type, $config, $after = false): AbstractElement
     {
         $element = parent::addField($elementId, $type, $config, $after);
         if ($renderer = Form::getFieldsetElementRenderer()) {

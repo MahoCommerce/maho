@@ -12,45 +12,33 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 {
     /**
      * Add order statistics flag
-     *
-     * @var bool
      */
-    protected $_addOrderStatistics           = false;
+    protected bool $_addOrderStatistics           = false;
 
     /**
      * Add order statistics is filter flag
-     *
-     * @var bool
      */
-    protected $_addOrderStatisticsIsFilter   = false;
+    protected bool $_addOrderStatisticsIsFilter   = false;
 
     /**
      * Customer id table name
-     *
-     * @var string
      */
-    protected $_customerIdTableName;
+    protected ?string $_customerIdTableName = null;
 
     /**
      * Customer id field name
-     *
-     * @var string
      */
-    protected $_customerIdFieldName;
+    protected ?string $_customerIdFieldName = null;
 
     /**
      * Order entity table name
-     *
-     * @var string
      */
-    protected $_orderEntityTableName;
+    protected ?string $_orderEntityTableName = null;
 
     /**
      * Order entity field name
-     *
-     * @var string
      */
-    protected $_orderEntityFieldName;
+    protected ?string $_orderEntityFieldName = null;
 
     /**
      * Add cart info to collection
@@ -146,10 +134,9 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
     /**
      * Order by total amount
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByTotalAmount($dir = self::SORT_ORDER_DESC): static
+    public function orderByTotalAmount(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->getSelect()
             ->order("orders_sum_amount {$dir}");
@@ -226,10 +213,9 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
     /**
      * Order by customer registration
      *
-     * @param string $dir
      * @return $this
      */
-    public function orderByCustomerRegistration($dir = self::SORT_ORDER_DESC): static
+    public function orderByCustomerRegistration(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->addAttributeToSort('entity_id', $dir);
         return $this;

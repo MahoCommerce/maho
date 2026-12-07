@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\File;
 
 /**
@@ -72,12 +74,9 @@ class Csv
     /**
      * Retrieve CSV file data as pairs
      *
-     * @param   string $file
-     * @param   int $keyIndex
-     * @param   int $valueIndex
      * @return  array<int|string, string|null>
      */
-    public function getDataPairs($file, $keyIndex = 0, $valueIndex = 1): array
+    public function getDataPairs(string $file, int $keyIndex = 0, int $valueIndex = 1): array
     {
         $data = [];
         $csvData = $this->getData($file);

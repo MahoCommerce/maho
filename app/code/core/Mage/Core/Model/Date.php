@@ -29,10 +29,8 @@ class Mage_Core_Model_Date
 
     /**
      * Gets the store config timezone
-     *
-     * @return string
      */
-    protected function _getConfigTimezone()
+    protected function _getConfigTimezone(): string
     {
         return Mage::app()->getStore()->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE);
     }
@@ -43,7 +41,7 @@ class Mage_Core_Model_Date
      * @param  string $timezone
      * @return int offset between timezone and gmt
      */
-    public function calculateOffset($timezone = null): int
+    public function calculateOffset(?string $timezone = null): int
     {
         $result = true;
         $offset = 0;

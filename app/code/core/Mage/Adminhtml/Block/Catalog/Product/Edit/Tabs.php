@@ -189,10 +189,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tabs extends Mage_Adminhtml_Bloc
 
     /**
      * Getting attribute block name for tabs
-     *
-     * @return string|null
      */
-    public function getAttributeTabBlock()
+    public function getAttributeTabBlock(): ?string
     {
         if (is_null(Mage::helper('adminhtml/catalog')->getAttributeTabBlock())) {
             return $this->_attributeTabBlock;

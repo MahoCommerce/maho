@@ -12,10 +12,8 @@ abstract class Mage_Downloadable_Model_Sales_Order_Pdf_Items_Abstract extends Ma
 {
     /**
      * Downloadable links purchased model
-     *
-     * @var Mage_Downloadable_Model_Link_Purchased
      */
-    protected $_purchasedLinks = null;
+    protected ?Mage_Downloadable_Model_Link_Purchased $_purchasedLinks = null;
 
     /**
      * Return Purchased link for order item

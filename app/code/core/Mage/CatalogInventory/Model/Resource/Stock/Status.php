@@ -24,7 +24,6 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      *
      * @param int $productId
      * @param int $status
-     * @param int|float $qty
      * @param int $stockId
      * @param int|null $websiteId
      * @return $this
@@ -33,10 +32,10 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     public function saveProductStatus(
         Mage_CatalogInventory_Model_Stock_Status $object,
         $productId,
-        $status,
-        $qty = 0,
+        int|bool|null $status,
+        float $qty = 0,
         $stockId = 1,
-        $websiteId = null,
+        int|string|null $websiteId = null,
     ): static {
         $websites = array_keys($object->getWebsites($websiteId));
         $adapter = $this->_getWriteAdapter();
@@ -91,11 +90,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Return array as key product id, value - stock status
      *
      * @param int|string|array<int|string> $productIds
-     * @param int $websiteId
-     * @param int $stockId
      * @return array<int|string, DbValue>
      */
-    public function getProductStatus($productIds, $websiteId, $stockId = 1): array
+    public function getProductStatus($productIds, int $websiteId, int $stockId = 1): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -113,11 +110,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Retrieve product(s) data array
      *
      * @param int|string|array<int|string> $productIds
-     * @param int $websiteId
-     * @param int $stockId
      * @return array<int|string, array<string, DbValue>>
      */
-    public function getProductData($productIds, $websiteId, $stockId = 1): array
+    public function getProductData(int|string|array $productIds, int $websiteId, int $stockId = 1): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -149,7 +144,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * @param int|string|array<int|string> $productIds
      * @return array<int|string, DbValue>
      */
-    public function getProductsType($productIds): array
+    public function getProductsType(int|string|array $productIds): array
     {
         if (!is_array($productIds)) {
             $productIds = [$productIds];
@@ -203,11 +198,10 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     /**
      * Add stock status limitation to catalog product price index select object
      *
-     * @param string|Maho\Db\Expr $entityField
      * @param string|Maho\Db\Expr $websiteField
      * @return $this
      */
-    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, $entityField, $websiteField): static
+    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, string|Maho\Db\Expr $entityField, string|int|\Maho\Db\Expr $websiteField): static
     {
         $inStock = $this->_getReadAdapter()->select()
             ->from(['ciss' => $this->getMainTable()], [new Maho\Db\Expr('1')])

@@ -28,10 +28,8 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Related orders collection
-     *
-     * @var Mage_Sales_Model_Resource_Order_Collection|null
      */
-    protected $_relatedOrders = null;
+    protected ?Mage_Sales_Model_Resource_Order_Collection $_relatedOrders = null;
 
     /**
      * Retrieve related orders collection

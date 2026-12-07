@@ -10,11 +10,7 @@
 
 class Mage_Core_Model_Config_Element extends \Maho\Simplexml\Element
 {
-    /**
-     * @param string $var
-     * @param string|true $value
-     */
-    public function is($var, $value = true): bool
+    public function is(string $var, string|true $value = true): bool
     {
         $flag = $this->$var;
 
@@ -32,7 +28,7 @@ class Mage_Core_Model_Config_Element extends \Maho\Simplexml\Element
     /**
      * @return false|string
      */
-    public function getClassName()
+    public function getClassName(): false|string
     {
         if ($this->class) {
             $model = (string) $this->class;

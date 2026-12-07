@@ -18,28 +18,22 @@
 class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Product Compare Items Collection
-     *
-     * @var Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    protected $_itemCollection;
+    protected ?Mage_Catalog_Model_Resource_Product_Compare_Item_Collection $_itemCollection = null;
 
     /**
      * Product Comapare Items Collection has items flag
-     *
-     * @var bool
      */
-    protected $_hasItems;
+    protected ?bool $_hasItems = null;
 
     /**
      * Customer id
-     *
-     * @var null|int
      */
-    protected $_customerId = null;
+    protected ?int $_customerId = null;
 
     /**
      * @var Mage_Log_Helper_Data
@@ -124,10 +118,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve url for adding product to conpare list
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
-    public function getAddUrl($product): string
+    public function getAddUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddUrlCustom($product);
     }
@@ -150,10 +142,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve remove item from compare list url
-     *
-     * @param   Mage_Catalog_Model_Product $item
      */
-    public function getRemoveUrl($item): string
+    public function getRemoveUrl(Mage_Catalog_Model_Product $item): string
     {
         $params = [
             'product' => $item->getId(),
@@ -175,10 +165,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve compare list items collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItemCollection()
+    public function getItemCollection(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
     {
         if (!$this->_itemCollection) {
             $this->_itemCollection = Mage::getResourceModel('catalog/product_compare_item_collection')
@@ -288,9 +276,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      * Retrieve url for adding product to conpare list with or without Form Key
      *
      * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddUrlCustom($product, $addFormKey = true): string
+    public function getAddUrlCustom($product, bool $addFormKey = true): string
     {
         if (!$this->isEnabled()) {
             return '';
@@ -315,11 +302,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve add to cart url with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddToCartUrlCustom($product, $addFormKey = true): string
+    public function getAddToCartUrlCustom(Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = [

@@ -15,17 +15,11 @@ declare(strict_types=1);
  */
 class Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection extends Mage_Sales_Model_Resource_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_creditmemo_item_collection';
+    protected string $_eventPrefix    = 'sales_order_creditmemo_item_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'order_creditmemo_item_collection';
+    protected string $_eventObject    = 'order_creditmemo_item_collection';
 
     #[\Override]
     protected function _construct(): void

@@ -18,10 +18,8 @@ class Mage_Sales_Model_Order_Creditmemo_Comment extends Mage_Sales_Model_Abstrac
 {
     /**
      * Creditmemo instance
-     *
-     * @var Mage_Sales_Model_Order_Creditmemo
      */
-    protected $_creditmemo;
+    protected ?Mage_Sales_Model_Order_Creditmemo $_creditmemo = null;
 
     #[\Override]
     protected function _construct(): void

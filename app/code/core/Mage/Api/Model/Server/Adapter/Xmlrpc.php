@@ -15,10 +15,8 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
 {
     /**
      * XmlRpc Server
-     *
-     * @var Laminas\XmlRpc\Server
      */
-    protected $_xmlRpc = null;
+    protected ?Laminas\XmlRpc\Server $_xmlRpc = null;
 
     /**
      * Set handler class name for webservice

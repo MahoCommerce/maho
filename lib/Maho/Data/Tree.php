@@ -16,10 +16,8 @@ class Tree
 {
     /**
      * Nodes collection
-     *
-     * @var NodeCollection
      */
-    protected $_nodes;
+    protected ?NodeCollection $_nodes = null;
 
     public function __construct()
     {
@@ -47,11 +45,9 @@ class Tree
 
     /**
      * @param array<string, mixed>|Node $data
-     * @param Node $parentNode
      * @param Node $prevNode
-     * @return Node
      */
-    public function appendChild(array|Node $data, $parentNode, $prevNode = null)
+    public function appendChild(array|Node $data, Node $parentNode, ?Node $prevNode = null): Node
     {
         if (is_array($data)) {
             return $this->addNode(
@@ -63,15 +59,14 @@ class Tree
     }
 
     /**
-     * @param Node $node
      * @param Node $parent
      * @return Node
      */
-    public function addNode($node, $parent = null)
+    public function addNode(Node $node, ?Node $parent = null)
     {
         $this->_nodes->add($node);
         $node->setParent($parent);
-        if (!is_null($parent) && ($parent instanceof Node)) {
+        if (!is_null($parent)) {
             $parent->addChild($node);
         }
         return $node;
@@ -81,10 +76,7 @@ class Tree
 
     public function copyNodeTo(\Maho\Data\Tree\Node $node, \Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): void {}
 
-    /**
-     * @param Node $node
-     */
-    public function removeNode($node): static
+    public function removeNode(Node $node): static
     {
         $this->_nodes->delete($node);
         if ($node->getParent()) {
@@ -130,9 +122,8 @@ class Tree
 
     /**
      * @param int $nodeId
-     * @return Node|null
      */
-    public function getNodeById($nodeId)
+    public function getNodeById($nodeId): ?Node
     {
         return $this->_nodes->searchById($nodeId);
     }
@@ -141,7 +132,7 @@ class Tree
      * @param Node $node
      * @return list<Node>
      */
-    public function getPath($node)
+    public function getPath($node): array
     {
         if ($node instanceof Node) {
         } elseif (is_numeric($node)) {

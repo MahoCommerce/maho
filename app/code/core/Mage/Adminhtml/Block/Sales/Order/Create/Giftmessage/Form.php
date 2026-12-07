@@ -12,17 +12,13 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 {
     /**
      * Entity for editing of gift message
-     *
-     * @var \Maho\DataObject
      */
-    protected $_entity;
+    protected ?\Maho\DataObject $_entity = null;
 
     /**
      * Giftmessage object
-     *
-     * @var Mage_GiftMessage_Model_Message|null
      */
-    protected $_giftMessage;
+    protected ?Mage_GiftMessage_Model_Message $_giftMessage = null;
 
     /**
      * Set entity for form

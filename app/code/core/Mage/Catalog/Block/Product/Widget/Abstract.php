@@ -20,22 +20,15 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
 
     /**
      * Request parameter name for the pager page number. Override per widget to avoid collisions.
-     *
-     * @var string
      */
-    protected $_pageVarName = 'p';
+    protected string $_pageVarName = 'p';
 
     /**
      * Prefix that namespaces this widget's block-cache key.
-     *
-     * @var string
      */
-    protected $_cacheKeyPrefix = 'CATALOG_PRODUCT_WIDGET';
+    protected string $_cacheKeyPrefix = 'CATALOG_PRODUCT_WIDGET';
 
-    /**
-     * @var Mage_Catalog_Block_Product_Widget_Html_Pager|null
-     */
-    protected $_pager;
+    protected ?Mage_Catalog_Block_Product_Widget_Html_Pager $_pager = null;
 
     #[\Override]
     protected function _construct()
@@ -87,7 +80,7 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
      * @return array<int|string, int|string|null>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return [
             $this->_cacheKeyPrefix,

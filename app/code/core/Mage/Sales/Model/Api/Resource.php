@@ -15,31 +15,24 @@ class Mage_Sales_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 {
     /**
      * Default ignored attribute codes per entity type
-     *
-     * @var array
      */
-    protected $_ignoredAttributeCodes = [
+    protected array $_ignoredAttributeCodes = [
         'global'    =>  ['entity_id', 'attribute_set_id', 'entity_type_id'],
     ];
 
     /**
      * Attributes map array per entity type
-     *
-     * @var array
      */
-    protected $_attributesMap = [
+    protected array $_attributesMap = [
         'global'    => [],
     ];
 
     /**
      * Update attributes for entity
      *
-     * @param array $data
-     * @param Mage_Core_Model_Abstract $object
-     * @param string $type
      * @return $this
      */
-    protected function _updateAttributes($data, $object, $type, ?array $attributes = null): static
+    protected function _updateAttributes(array $data, Mage_Core_Model_Abstract $object, string $type, ?array $attributes = null): static
     {
         foreach ($data as $attribute => $value) {
             if ($this->_isAllowedAttribute($attribute, $type, $attributes)) {
@@ -54,9 +47,8 @@ class Mage_Sales_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Retrieve entity attributes values
      *
      * @param Mage_Core_Model_Abstract $object
-     * @param string $type
      */
-    protected function _getAttributes($object, $type, ?array $attributes = null): array
+    protected function _getAttributes($object, string $type, ?array $attributes = null): array
     {
         $result = [];
 
@@ -87,11 +79,8 @@ class Mage_Sales_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Check is attribute allowed to usage
-     *
-     * @param string $attributeCode
-     * @param string $type
      */
-    protected function _isAllowedAttribute($attributeCode, $type, ?array $attributes = null): bool
+    protected function _isAllowedAttribute(string $attributeCode, string $type, ?array $attributes = null): bool
     {
         if (!empty($attributes)
             && !(in_array($attributeCode, $attributes))

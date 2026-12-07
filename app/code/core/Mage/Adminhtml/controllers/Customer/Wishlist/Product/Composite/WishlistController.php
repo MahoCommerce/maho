@@ -19,17 +19,13 @@ class Mage_Adminhtml_Customer_Wishlist_Product_Composite_WishlistController exte
 
     /**
      * Wishlist we're working with
-     *
-     * @var Mage_Wishlist_Model_Wishlist
      */
-    protected $_wishlist = null;
+    protected ?Mage_Wishlist_Model_Wishlist $_wishlist = null;
 
     /**
      * Wishlist item we're working with
-     *
-     * @var Mage_Wishlist_Model_Item
      */
-    protected $_wishlistItem = null;
+    protected ?Mage_Wishlist_Model_Item $_wishlistItem = null;
 
     /**
      * Loads wishlist and wishlist item

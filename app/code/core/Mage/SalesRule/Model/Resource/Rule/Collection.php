@@ -20,7 +20,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      * @var array<string, AssociatedEntityInfo>
      */
     #[\Override]
-    protected $_associatedEntitiesMap = [
+    protected array $_associatedEntitiesMap = [
         'website' => [
             'associations_table' => 'salesrule/website',
             'rule_id_field'      => 'rule_id',
@@ -48,15 +48,11 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      * Filter collection to use only active rules.
      * Involved sorting by sort_order column.
      *
-     * @param int $websiteId
-     * @param int $customerGroupId
-     * @param string $couponCode
-     * @param string|null $now
      * @uses Mage_SalesRule_Model_Resource_Rule_Collection::addWebsiteGroupDateFilter()
      *
      * @return $this
      */
-    public function setValidationFilter($websiteId, $customerGroupId, $couponCode = '', $now = null): static
+    public function setValidationFilter(int $websiteId, int $customerGroupId, string $couponCode = '', ?string $now = null): static
     {
         if (!$this->getFlag('validation_filter')) {
             /* We need to overwrite joinLeft if coupon is applied */
@@ -67,7 +63,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
             $select = $this->getSelect();
 
             $connection = $this->getConnection();
-            if ($couponCode !== null && strlen($couponCode)) {
+            if ($couponCode !== '') {
                 $codeCondition = (string) $connection->getCaseInsensitiveEqualsSql('rule_coupons.code', '?');
                 $select->joinLeft(
                     ['rule_coupons' => $this->getTable('salesrule/coupon')],
@@ -117,14 +113,11 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      * Filter collection to only active rules.
      * Sorting is not involved
      *
-     * @param int $websiteId
-     * @param int $customerGroupId
-     * @param string|null $now
      * @uses Mage_SalesRule_Model_Resource_Rule_Collection::addWebsiteFilter()
      *
      * @return $this
      */
-    public function addWebsiteGroupDateFilter($websiteId, $customerGroupId, $now = null): static
+    public function addWebsiteGroupDateFilter(int $websiteId, int $customerGroupId, ?string $now = null): static
     {
         if (!$this->getFlag('website_group_date_filter')) {
             $now ??= Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT);
@@ -184,7 +177,7 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      *
      * @return $this
      */
-    public function addAttributeInConditionFilter($attributeCode): static
+    public function addAttributeInConditionFilter(?string $attributeCode): static
     {
         $adapter = $this->getConnection();
         $conditionsField = (string) $this->_getMappedField('conditions_serialized');

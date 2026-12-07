@@ -38,15 +38,11 @@ abstract class Mage_Oauth_Block_AuthorizeBaseAbstract extends Mage_Oauth_Block_A
 
     /**
      * Get form identity label
-     *
-     * @return string
      */
-    abstract public function getIdentityLabel();
+    abstract public function getIdentityLabel(): string;
 
     /**
      * Get form identity label
-     *
-     * @return string
      */
-    abstract public function getFormTitle();
+    abstract public function getFormTitle(): string;
 }

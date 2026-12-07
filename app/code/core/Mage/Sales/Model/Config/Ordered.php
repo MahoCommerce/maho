@@ -16,17 +16,13 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
 {
     /**
      * Cache key for collectors
-     *
-     * @var string
      */
-    protected $_collectorsCacheKey;
+    protected ?string $_collectorsCacheKey = null;
 
     /**
      * Configuration path where to collect registered totals
-     *
-     * @var string
      */
-    protected $_totalsConfigNode;
+    protected ?string $_totalsConfigNode = null;
 
     /**
      * Prepared models

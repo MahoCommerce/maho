@@ -71,7 +71,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     /**
      * Check if product has options
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function hasOptions($product = null): bool
@@ -84,7 +84,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     /**
      * Check if product has required options
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function hasRequiredOptions($product = null): bool
@@ -100,7 +100,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function getLinkSelectionRequired($product = null): bool
+    public function getLinkSelectionRequired(?Mage_Catalog_Model_Product $product = null): bool
     {
         return (bool) $this->getProduct($product)->getLinksPurchasedSeparately();
     }
@@ -129,7 +129,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function hasSamples($product = null): bool
+    public function hasSamples(?Mage_Catalog_Model_Product $product = null): bool
     {
         return count($this->getSamples($product)) > 0;
     }
@@ -451,7 +451,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     /**
      * Check is product available for sale
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function isSalable($product = null): bool
@@ -476,7 +476,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     /**
      * Check if downloadable product has links and they can be purchased separately
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function canConfigure($product = null): bool

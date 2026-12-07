@@ -19,10 +19,8 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 {
     /**
      * Default toolbar block name
-     *
-     * @var string
      */
-    protected $_defaultToolbarBlock = 'catalog/product_list_toolbar';
+    protected string $_defaultToolbarBlock = 'catalog/product_list_toolbar';
 
     /**
      * Product Collection
@@ -168,20 +166,16 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Retrieve additional blocks html
-     *
-     * @return string
      */
-    public function getAdditionalHtml()
+    public function getAdditionalHtml(): string
     {
         return $this->getChildHtml('additional');
     }
 
     /**
      * Retrieve list toolbar HTML
-     *
-     * @return string
      */
-    public function getToolbarHtml()
+    public function getToolbarHtml(): string
     {
         return $this->getChildHtml('toolbar');
     }
@@ -225,10 +219,9 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Prepare Sort By fields from Category Data
      *
-     * @param Mage_Catalog_Model_Category $category
      * @return $this
      */
-    public function prepareSortableFieldsByCategory($category): static
+    public function prepareSortableFieldsByCategory(Mage_Catalog_Model_Category $category): static
     {
         if (!$this->getAvailableOrders()) {
             $this->setAvailableOrders($category->getAvailableSortByOptions());

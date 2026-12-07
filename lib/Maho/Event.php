@@ -16,10 +16,8 @@ class Event extends DataObject
 {
     /**
      * Observers collection
-     *
-     * @var ObserverCollection
      */
-    protected $_observers;
+    protected ?ObserverCollection $_observers = null;
 
     /**
      * Constructor

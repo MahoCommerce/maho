@@ -15,18 +15,14 @@ class Mage_Catalog_Model_Api2_Product_Rest_Customer_V1 extends Mage_Catalog_Mode
 {
     /**
      * Current logged in customer
-     *
-     * @var Mage_Customer_Model_Customer|null
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Get customer group
-     *
-     * @return int
      */
     #[\Override]
-    protected function _getCustomerGroupId()
+    protected function _getCustomerGroupId(): int
     {
         return $this->_getCustomer()->getGroupId();
     }
@@ -36,10 +32,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Customer_V1 extends Mage_Catalog_Mode
      *
      * @param float $price
      * @param bool $withTax
-     * @return float
      */
     #[\Override]
-    protected function _applyTaxToPrice($price, $withTax = true)
+    protected function _applyTaxToPrice($price, $withTax = true): float
     {
         $customer = $this->_getCustomer();
         /** @var Mage_Customer_Model_Session $session */
@@ -59,10 +54,8 @@ class Mage_Catalog_Model_Api2_Product_Rest_Customer_V1 extends Mage_Catalog_Mode
 
     /**
      * Retrieve current customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    protected function _getCustomer()
+    protected function _getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {
             /** @var Mage_Customer_Model_Customer $customer */

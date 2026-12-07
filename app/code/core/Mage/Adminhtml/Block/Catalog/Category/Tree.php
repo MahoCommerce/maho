@@ -57,26 +57,17 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getAddRootButtonHtml()
+    public function getAddRootButtonHtml(): string
     {
         return $this->getChildHtml('add_root_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getAddSubButtonHtml()
+    public function getAddSubButtonHtml(): string
     {
         return $this->getChildHtml('add_sub_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreSwitcherHtml()
+    public function getStoreSwitcherHtml(): string
     {
         return $this->getChildHtml('store_switcher');
     }

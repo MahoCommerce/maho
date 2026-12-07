@@ -82,11 +82,9 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Add report type option
      *
-     * @param string $key
-     * @param string $value
      * @return $this
      */
-    public function addReportTypeOption($key, $value): static
+    public function addReportTypeOption(string $key, string $value): static
     {
         $this->_reportTypeOptions[$key] = $this->__($value);
         return $this;
@@ -98,7 +96,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $actionUrl = $this->getUrl('*/*/sales');
         $form = new \Maho\Data\Form(
@@ -170,7 +168,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _initFormValues()
+    protected function _initFormValues(): static
     {
         $this->getForm()->addValues($this->getFilterData()->getData());
         return parent::_initFormValues();
@@ -182,7 +180,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $result = parent::_beforeToHtml();
 

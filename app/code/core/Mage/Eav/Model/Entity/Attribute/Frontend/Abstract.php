@@ -15,17 +15,13 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 {
     /**
      * Reference to the attribute instance
-     *
-     * @var Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected $_attribute;
+    protected ?Mage_Eav_Model_Entity_Attribute_Abstract $_attribute = null;
 
     /**
      * Set attribute instance
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      */
-    public function setAttribute($attribute): Mage_Eav_Model_Entity_Attribute_Frontend_Abstract
+    public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): Mage_Eav_Model_Entity_Attribute_Frontend_Abstract
     {
         $this->_attribute = $attribute;
         return $this;
@@ -186,7 +182,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      *
      * @return list<SourceOption>
      */
-    public function getSelectOptions()
+    public function getSelectOptions(): array
     {
         return $this->getAttribute()->getSource()->getAllOptions();
     }

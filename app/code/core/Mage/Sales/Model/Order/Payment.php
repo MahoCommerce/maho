@@ -41,10 +41,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Order model object
-     *
-     * @var Mage_Sales_Model_Order
      */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * Invoice currently being captured, exposed to gateway methods during capture()
@@ -53,16 +51,13 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Billing agreement instance that may be created during payment processing
-     *
-     * @var Mage_Sales_Model_Billing_Agreement
      */
-    protected $_billingAgreement = null;
+    protected ?Mage_Sales_Model_Billing_Agreement $_billingAgreement = null;
 
     /**
      * Whether can void
-     * @var bool|null
      */
-    protected $_canVoidLookup = null;
+    protected ?bool $_canVoidLookup = null;
 
     /**
      * Transactions registry to spare resource calls
@@ -74,17 +69,11 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      */
     protected array $_transactionsLookup = [];
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'sales_order_payment';
+    protected string $_eventPrefix = 'sales_order_payment';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'payment';
+    protected string $_eventObject = 'payment';
 
     /**
      * Transaction addditional information container
@@ -152,30 +141,24 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Check whether refund could be done
-     *
-     * @return bool
      */
-    public function canRefund()
+    public function canRefund(): bool
     {
         return $this->getMethodInstance()->canRefund();
     }
 
     /**
      * Check whether partial refund could be done
-     *
-     * @return bool
      */
-    public function canRefundPartialPerInvoice()
+    public function canRefundPartialPerInvoice(): bool
     {
         return $this->getMethodInstance()->canRefundPartialPerInvoice();
     }
 
     /**
      * Check whether partial capture could be done
-     *
-     * @return bool
      */
-    public function canCapturePartial()
+    public function canCapturePartial(): bool
     {
         return $this->getMethodInstance()->canCapturePartial();
     }
@@ -455,10 +438,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Cancel specified invoice: update self totals from it
      *
-     * @param Mage_Sales_Model_Order_Invoice $invoice
      * @return $this
      */
-    public function cancelInvoice($invoice): static
+    public function cancelInvoice(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $this->_updateTotals([
             'amount_paid' => -1 * $invoice->getGrandTotal(),
@@ -473,10 +455,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Create new invoice with maximum qty for invoice for each item
      * register this invoice and capture
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
-    protected function _invoice()
+    protected function _invoice(): Mage_Sales_Model_Order_Invoice
     {
         $invoice = $this->getOrder()->prepareInvoice();
 
@@ -493,9 +473,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Check order payment void availability
      *
      * @throws Mage_Core_Exception
-     * @return bool
      */
-    public function canVoid(\Maho\DataObject $document)
+    public function canVoid(\Maho\DataObject $document): bool
     {
         if ($this->_canVoidLookup === null) {
             if (Mage::helper('payment')->getMethodModelClassName($this->getMethod()) === null) {
@@ -900,10 +879,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
      *
-     * @param float $amount
      * @return $this
      */
-    protected function _order($amount): static
+    protected function _order(float $amount): static
     {
         // update totals
         $amount = $this->_formatAmount($amount, true);
@@ -943,11 +921,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
      *
-     * @param bool $isOnline
-     * @param float $amount
      * @return $this
      */
-    protected function _authorize($isOnline, $amount): static
+    protected function _authorize(bool $isOnline, float $amount): static
     {
         // check for authorization amount to be equal to grand total
         $this->setShouldCloseParentTransaction(false);
@@ -1088,12 +1064,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      *
      * To make sure transaction object won't cause trouble before saving, use $failsafe = true
      *
-     * @param string $type
      * @param Mage_Sales_Model_Abstract $salesDocument
-     * @param bool $failsafe
      * @return null|Mage_Sales_Model_Order_Payment_Transaction|void
      */
-    protected function _addTransaction($type, $salesDocument = null, $failsafe = false)
+    protected function _addTransaction(string $type, Mage_Sales_Model_Abstract|false|null $salesDocument = null, bool $failsafe = false)
     {
         if ($this->getSkipTransactionCreation()) {
             $this->unsTransactionId();
@@ -1131,7 +1105,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
             $this->setLastTransId($transactionId);
             $this->setCreatedTransaction($transaction);
             $this->getOrder()->addRelatedObject($transaction);
-            if ($salesDocument && $salesDocument instanceof Mage_Sales_Model_Abstract) {
+            if ($salesDocument) {
                 $salesDocument->setTransactionId($transactionId);
             }
 
@@ -1190,10 +1164,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Get the billing agreement, if any
-     *
-     * @return Mage_Sales_Model_Billing_Agreement|null
      */
-    public function getBillingAgreement()
+    public function getBillingAgreement(): ?Mage_Sales_Model_Billing_Agreement
     {
         return $this->_billingAgreement;
     }
@@ -1225,12 +1197,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Append transaction ID (if any) message to the specified message
-     *
-     * @param Mage_Sales_Model_Order_Payment_Transaction|string|null $transaction
-     * @param string $message
-     * @return string
      */
-    protected function _appendTransactionToMessage($transaction, $message)
+    protected function _appendTransactionToMessage(Mage_Sales_Model_Order_Payment_Transaction|string|null $transaction, string $message): string
     {
         if ($transaction) {
             $txnId = is_object($transaction) ? $transaction->getHtmlTxnId() : $transaction;
@@ -1261,10 +1229,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Round up and cast specified amount to float or string
      *
      * @param string|float $amount
-     * @param bool $asFloat
-     * @return string|float
      */
-    protected function _formatAmount($amount, $asFloat = false)
+    protected function _formatAmount(string|float|null $amount, bool $asFloat = false): string|float
     {
         $amount = Mage::app()->getStore()->roundPrice($amount);
         return $asFloat ? $amount : (string) $amount;
@@ -1273,10 +1239,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Format price with currency sign
      * @param float $amount
-     * @param null|string $currency
-     * @return string
      */
-    protected function _formatPrice($amount, $currency = null)
+    protected function _formatPrice(float|string $amount, ?string $currency = null): string
     {
         return $this->getOrder()->getBaseCurrency()->formatTxt(
             $amount,
@@ -1287,10 +1251,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Find one transaction by ID or type
      * @param string|false|null $txnId
-     * @param string|false $txnType
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    protected function _lookupTransaction($txnId, $txnType = false)
+    protected function _lookupTransaction($txnId, string|false $txnType = false)
     {
         if (!$txnId) {
             if ($txnType && $this->getId()) {
@@ -1327,7 +1290,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Find one transaction by ID or type
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function lookupTransaction(false|string $txnId, false|string $txnType = false)
+    public function lookupTransaction(false|string $txnId, false|string $txnType = false): Mage_Sales_Model_Order_Payment_Transaction|false
     {
         return $this->_lookupTransaction($txnId, $txnType);
     }
@@ -1336,7 +1299,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Lookup an authorization transaction using parent transaction id, if set
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function getAuthorizationTransaction()
+    public function getAuthorizationTransaction(): Mage_Sales_Model_Order_Payment_Transaction|false
     {
         if ($this->getParentTransactionId()) {
             $txn = $this->_lookupTransaction($this->getParentTransactionId());
@@ -1355,7 +1318,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string $transactionId
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function getTransaction($transactionId)
+    public function getTransaction($transactionId): Mage_Sales_Model_Order_Payment_Transaction|false
     {
         return $this->_lookupTransaction($transactionId);
     }
@@ -1363,11 +1326,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Update transaction ids for further processing
      * If no transactions were set before invoking, may generate an "offline" transaction id
-     *
-     * @param string $type
-     * @param Mage_Sales_Model_Order_Payment_Transaction|false $transactionBasedOn
      */
-    protected function _generateTransactionId($type, $transactionBasedOn = false): void
+    protected function _generateTransactionId(string $type, Mage_Sales_Model_Order_Payment_Transaction|false $transactionBasedOn = false): void
     {
         if (!$this->getParentTransactionId() && !$this->getTransactionId() && $transactionBasedOn) {
             $this->setParentTransactionId($transactionBasedOn->getTxnId());
@@ -1381,9 +1341,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Decide whether authorization transaction may close (if the amount to capture will cover entire order)
-     * @param float $amountToCapture
      */
-    protected function _isCaptureFinal($amountToCapture): bool
+    protected function _isCaptureFinal(float $amountToCapture): bool
     {
         $amountToCapture = $this->_formatAmount($amountToCapture, true);
         $orderGrandTotal = $this->_formatAmount($this->getOrder()->getBaseGrandTotal(), true);

@@ -26,10 +26,8 @@ class Mage_Catalog_Model_Url
 
     /**
      * Resource model
-     *
-     * @var Mage_Catalog_Model_Resource_Url|null
      */
-    protected $_resourceModel;
+    protected ?Mage_Catalog_Model_Resource_Url $_resourceModel = null;
 
     /**
      * Categories cache for products
@@ -61,17 +59,13 @@ class Mage_Catalog_Model_Url
 
     /**
      * Flag to overwrite config settings for Catalog URL rewrites history maintenance
-     *
-     * @var bool|null
      */
-    protected $_saveRewritesHistory = null;
+    protected ?bool $_saveRewritesHistory = null;
 
     /**
      * Singleton of category model for building URL path
-     *
-     * @var Mage_Catalog_Model_Category
      */
-    protected static $_categoryForUrlPath;
+    protected static ?Mage_Catalog_Model_Category $_categoryForUrlPath = null;
 
     /**
      * Singleton of category resource model to check default url_key
@@ -102,12 +96,10 @@ class Mage_Catalog_Model_Url
      *
      * Sometimes attribute 'url_path' can be empty, because url_path hasn't been generated yet,
      * in this case category is loaded with empty url_path and we should generate it manually.
-     *
-     * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      */
-    protected function _addCategoryUrlPath($category): void
+    protected function _addCategoryUrlPath(\Maho\DataObject|Mage_Catalog_Model_Category $category): void
     {
-        if (!($category instanceof \Maho\DataObject) || $category->getUrlPath()) {
+        if ($category->getUrlPath()) {
             return;
         }
 
@@ -118,9 +110,7 @@ class Mage_Catalog_Model_Url
             return;
         }
 
-        if (self::$_categoryForUrlPath === null) {
-            self::$_categoryForUrlPath = Mage::getModel('catalog/category');
-        }
+        self::$_categoryForUrlPath ??= Mage::getModel('catalog/category');
 
         // Generate url_path
         $urlPath = self::$_categoryForUrlPath
@@ -204,9 +194,8 @@ class Mage_Catalog_Model_Url
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
-     * @return bool
      */
-    public function getShouldSaveRewritesHistory($storeId = null)
+    public function getShouldSaveRewritesHistory($storeId = null): bool
     {
         return $this->_saveRewritesHistory ?? Mage::helper('catalog')->shouldSaveUrlRewritesHistory($storeId);
     }
@@ -262,10 +251,9 @@ class Mage_Catalog_Model_Url
      * Refresh category rewrite
      *
      * @param string $parentPath
-     * @param bool $refreshProducts
      * @return $this
      */
-    protected function _refreshCategoryRewrites(\Maho\DataObject $category, $parentPath = null, $refreshProducts = true): static
+    protected function _refreshCategoryRewrites(\Maho\DataObject $category, ?string $parentPath = null, bool $refreshProducts = true): static
     {
         $idCategory = (int) $category->getId();
         if ($idCategory != $this->getStores($category->getStoreId())->getRootCategoryId()) {
@@ -460,11 +448,9 @@ class Mage_Catalog_Model_Url
      * Called when reindexing all rewrites and as a reaction on category change that affects rewrites
      *
      * @param int $categoryId
-     * @param int|null $storeId
-     * @param bool $refreshProducts
      * @return $this
      */
-    public function refreshCategoryRewrite($categoryId, $storeId = null, $refreshProducts = true): static
+    public function refreshCategoryRewrite($categoryId, ?int $storeId = null, bool $refreshProducts = true): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {
@@ -497,11 +483,9 @@ class Mage_Catalog_Model_Url
      * Refresh product rewrite urls for one store or all stores
      * Called as a reaction on product change that affects rewrites
      *
-     * @param int $productId
-     * @param int|null $storeId
      * @return $this
      */
-    public function refreshProductRewrite($productId, $storeId = null): static
+    public function refreshProductRewrite(int $productId, ?int $storeId = null): static
     {
         $this->refreshProductsRewrites([(int) $productId], $storeId === null ? null : (int) $storeId);
         return $this;
@@ -578,10 +562,9 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh all product rewrites for designated store
      *
-     * @param int|null $storeId
      * @return $this
      */
-    public function refreshProductRewrites($storeId): static
+    public function refreshProductRewrites(?int $storeId): static
     {
         $store = $this->getStores($storeId);
         if (!$store instanceof Mage_Core_Model_Store) {
@@ -665,12 +648,8 @@ class Mage_Catalog_Model_Url
      * Will try to get unique path by adding -1 -2 etc. between url_key and optional url_suffix
      *
      * @param int $storeId
-     * @param string $requestPath
-     * @param string $idPath
-     * @param string $urlKey
-     * @return string
      */
-    public function getUnusedPathByUrlKey($storeId, $requestPath, $idPath, $urlKey)
+    public function getUnusedPathByUrlKey($storeId, string $requestPath, string $idPath, string $urlKey): string
     {
         if (str_contains($idPath, 'product')) {
             $suffix = $this->getProductUrlSuffix($storeId);
@@ -802,11 +781,9 @@ class Mage_Catalog_Model_Url
     /**
      * Check if current generated request path is one of the old paths
      *
-     * @param string $requestPath
-     * @param string $idPath
      * @param int $storeId
      */
-    protected function _deleteOldTargetPath($requestPath, $idPath, $storeId): bool
+    protected function _deleteOldTargetPath(string $requestPath, string $idPath, $storeId): bool
     {
         $finalOldTargetPath = $this->getResource()->findFinalTargetPath($requestPath, $storeId);
         if ($finalOldTargetPath && $finalOldTargetPath == $idPath) {
@@ -916,14 +893,12 @@ class Mage_Catalog_Model_Url
      * For generating request path - category is required
      * $parentPath used only for generating category path
      *
-     * @param string $type
      * @param \Maho\DataObject|Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @param string $parentPath
      * @throws Mage_Core_Exception
-     * @return string
      */
-    public function generatePath($type = 'target', $product = null, $category = null, $parentPath = null)
+    public function generatePath(string $type = 'target', $product = null, $category = null, ?string $parentPath = null): string
     {
         if (!$product && !$category) {
             Mage::throwException(Mage::helper('core')->__('Please specify either a category or a product, or both.'));

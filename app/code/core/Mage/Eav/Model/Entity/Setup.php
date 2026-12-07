@@ -19,33 +19,27 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
 {
     /**
      * General Attribute Group Name
-     *
-     * @var string
      */
-    protected $_generalGroupName        = 'General';
+    protected string $_generalGroupName        = 'General';
 
     /**
      * Default attribute group name to id pairs
      *
      * @var array<string, int>
      */
-    public $defaultGroupIdAssociations  = [
+    public array $defaultGroupIdAssociations  = [
         'General'   => 1,
     ];
 
     /**
      * Default attribute group name
-     *
-     * @var string
      */
-    protected $_defaultGroupName         = 'Default';
+    protected string $_defaultGroupName         = 'Default';
 
     /**
      * Default attribute set name
-     *
-     * @var string
      */
-    protected $_defaultAttributeSetName  = 'Default';
+    protected string $_defaultAttributeSetName  = 'Default';
 
     /**
      * Clean cache
@@ -213,7 +207,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param int $sortOrder
      * @return int
      */
-    public function getAttributeSetSortOrder($entityTypeId, $sortOrder = null): float|string|int
+    public function getAttributeSetSortOrder($entityTypeId, ?int $sortOrder = null): float|string|int
     {
         if (!is_numeric($sortOrder)) {
             $bind   = ['entity_type_id' => $this->getEntityTypeId($entityTypeId)];
@@ -230,12 +224,10 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     /**
      * Add Attribute Set
      *
-     * @param mixed $entityTypeId
-     * @param string $name
      * @param int $sortOrder
      * @return $this
      */
-    public function addAttributeSet($entityTypeId, $name, $sortOrder = null): static
+    public function addAttributeSet(string|int $entityTypeId, string $name, ?int $sortOrder = null): static
     {
         $data = [
             'entity_type_id'        => $this->getEntityTypeId($entityTypeId),
@@ -286,7 +278,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param string $field
      * @return mixed
      */
-    public function getAttributeSet($entityTypeId, $id, $field = null)
+    public function getAttributeSet($entityTypeId, $id, ?string $field = null)
     {
         return $this->getTableRow(
             'eav/attribute_set',
@@ -382,16 +374,14 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     }
 
     /******************* ATTRIBUTE GROUPS *****************/
-
     /**
      * Retrieve Attribute Group Sort order
      *
      * @param mixed $entityTypeId
-     * @param mixed $setId
      * @param int $sortOrder
      * @return int
      */
-    public function getAttributeGroupSortOrder($entityTypeId, $setId, $sortOrder = null): float|string|int
+    public function getAttributeGroupSortOrder($entityTypeId, float|int|string $setId, ?int $sortOrder = null): float|string|int
     {
         if (!is_numeric($sortOrder)) {
             $bind   = ['attribute_set_id' => $this->getAttributeSetId($entityTypeId, $setId)];
@@ -408,13 +398,12 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     /**
      * Add Attribute Group
      *
-     * @param mixed $entityTypeId
      * @param mixed $setId
      * @param string $name
      * @param int $sortOrder
      * @return $this
      */
-    public function addAttributeGroup($entityTypeId, $setId, $name, $sortOrder = null): static
+    public function addAttributeGroup(string|float|int $entityTypeId, $setId, $name, ?int $sortOrder = null): static
     {
         $setId  = $this->getAttributeSetId($entityTypeId, $setId);
         $data   = [
@@ -446,14 +435,11 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     /**
      * Update Attribute Group Data
      *
-     * @param mixed $entityTypeId
-     * @param mixed $setId
      * @param mixed $id
      * @param array<string, string|int|null>|string $field A column name, or the values by column name
-     * @param mixed $value
      * @return $this
      */
-    public function updateAttributeGroup($entityTypeId, $setId, $id, $field, $value = null): static
+    public function updateAttributeGroup(float|int|string $entityTypeId, int|float|string $setId, $id, $field, ?string $value = null): static
     {
         $this->updateTableRow(
             'eav/attribute_group',
@@ -472,12 +458,10 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * Retrieve Attribute Group Data
      *
      * @param mixed $entityTypeId
-     * @param mixed $setId
-     * @param mixed $id
      * @param string $field
      * @return mixed
      */
-    public function getAttributeGroup($entityTypeId, $setId, $id, $field = null)
+    public function getAttributeGroup($entityTypeId, float|int|string $setId, string $id, ?string $field = null)
     {
         $searchId = $id;
         if (is_numeric($id)) {
@@ -567,16 +551,13 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     }
 
     /******************* ATTRIBUTES *****************/
-
     /**
      * Retrieve value from array by key or return default value
      *
      * @param array<string, scalar|AttributeOption|array<string, AttributeDefinition>|null> $array An attribute or an entity definition
-     * @param string $key
-     * @param string|int|null $default
      * @return string|int|float|AttributeOption|array<string, AttributeDefinition>|null The value of $key, with a boolean as 0 or 1
      */
-    protected function _getValue($array, $key, $default = null)
+    protected function _getValue(array $array, string $key, string|int|null $default = null)
     {
         if (isset($array[$key]) && is_bool($array[$key])) {
             $array[$key] = (int) $array[$key];
@@ -638,12 +619,10 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      *
      * If attribute is system will add to all existing attribute sets
      *
-     * @param string|int $entityTypeId
-     * @param string $code
      * @param AttributeDefinition $attr
      * @return $this
      */
-    public function addAttribute($entityTypeId, $code, array $attr): static
+    public function addAttribute(string|int $entityTypeId, string $code, array $attr): static
     {
         $entityTypeId = $this->getEntityTypeId($entityTypeId);
         $data = array_merge(
@@ -784,7 +763,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param int $sortOrder
      * @return $this
      */
-    public function updateAttribute($entityTypeId, $id, $field, $value = null, $sortOrder = null): static
+    public function updateAttribute($entityTypeId, $id, array|string $field, $value = null, int|bool|float|string|null $sortOrder = null): static
     {
         $this->_updateAttribute($entityTypeId, $id, $field, $value, $sortOrder);
         $this->_updateAttributeAdditionalData($entityTypeId, $id, $field, $value);
@@ -801,7 +780,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param int $sortOrder
      * @return $this
      */
-    protected function _updateAttribute($entityTypeId, $id, $field, $value = null, $sortOrder = null): static
+    protected function _updateAttribute($entityTypeId, $id, $field, $value = null, int|bool|float|string|null $sortOrder = null): static
     {
         if ($sortOrder !== null) {
             $this->updateTableRow(
@@ -853,7 +832,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param mixed $value
      * @return $this
      */
-    protected function _updateAttributeAdditionalData($entityTypeId, $id, $field, $value = null): static
+    protected function _updateAttributeAdditionalData($entityTypeId, $id, array|string $field, $value = null): static
     {
         $additionalTable = $this->getEntityType($entityTypeId, 'additional_attribute_table');
         if (!$additionalTable) {
@@ -966,7 +945,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param int|string $id Attribute id or Attribute code
      * @return string|false
      */
-    public function getAttributeTable($entityTypeId, $id): string|false
+    public function getAttributeTable($entityTypeId, int|string|false|null $id): string|false
     {
         $entityKeyName    = is_numeric($entityTypeId) ? 'entity_type_id' : 'entity_type_code';
         $attributeKeyName = is_numeric($id) ? 'attribute_id' : 'attribute_code';
@@ -1024,13 +1003,10 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     /**
      * Retrieve Attribute Sort Order
      *
-     * @param mixed $entityTypeId
-     * @param mixed $setId
-     * @param mixed $groupId
      * @param int $sortOrder
      * @return int|string
      */
-    public function getAttributeSortOrder($entityTypeId, $setId, $groupId, $sortOrder = null): float|string|int
+    public function getAttributeSortOrder(float|int|string $entityTypeId, float|int|string $setId, float|int|string $groupId, int|bool|float|string|null $sortOrder = null): float|string|int
     {
         if (!is_numeric($sortOrder)) {
             $bind = ['attribute_group_id' => $this->getAttributeGroupId($entityTypeId, $setId, $groupId)];
@@ -1047,14 +1023,11 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     /**
      * Add Attribute to All Groups on Attribute Set
      *
-     * @param mixed $entityTypeId
      * @param mixed $setId
-     * @param mixed $groupId
-     * @param mixed $attributeId
      * @param int $sortOrder
      * @return $this
      */
-    public function addAttributeToSet($entityTypeId, $setId, $groupId, $attributeId, $sortOrder = null): static
+    public function addAttributeToSet(string|int|float $entityTypeId, $setId, float|int|string|true $groupId, string|int $attributeId, int|bool|float|string|null $sortOrder = null): static
     {
         $entityTypeId   = $this->getEntityTypeId($entityTypeId);
         $setId          = $this->getAttributeSetId($entityTypeId, $setId);
@@ -1097,13 +1070,12 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * Add or update attribute to group
      *
      * @param int|string $entityType
-     * @param int|string $setId
      * @param int|string $groupId
      * @param int|string $attributeId
      * @param int $sortOrder
      * @return $this
      */
-    public function addAttributeToGroup($entityType, $setId, $groupId, $attributeId, $sortOrder = null): static
+    public function addAttributeToGroup(int|string|float $entityType, int|string $setId, $groupId, $attributeId, ?int $sortOrder = null): static
     {
         $entityType  = $this->getEntityTypeId($entityType);
         $setId       = $this->getAttributeSetId($entityType, $setId);
@@ -1149,7 +1121,6 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
 
                 $sortOrder = (int) $this->getConnection()->fetchOne($select, $bind) + 10;
             }
-            $sortOrder = is_numeric($sortOrder) ? $sortOrder : 1;
             $data['sort_order'] = $sortOrder;
             $this->getConnection()->insert($this->getTable('eav/entity_attribute'), $data);
         }
@@ -1267,7 +1238,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
      * @param AttributeRow $data
      * @return $this
      */
-    protected function _insertAttributeAdditionalData($entityTypeId, array $data): static
+    protected function _insertAttributeAdditionalData(int|float|string|null $entityTypeId, array $data): static
     {
         $additionalTable = $this->getEntityType($entityTypeId, 'additional_attribute_table');
         if (!$additionalTable) {

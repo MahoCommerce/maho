@@ -17,9 +17,8 @@ abstract class Mage_CatalogInventory_Model_Api2_Stock_Item_Rest extends Mage_Cat
      * Retrieve information about specified stock item
      *
      * @throws Mage_Api2_Exception
-     * @return array
      */
-    protected function _retrieve()
+    protected function _retrieve(): array
     {
         $stockItem = $this->_loadStockItemById($this->getRequest()->getParam('id'));
         return $stockItem->getData();
@@ -27,10 +26,8 @@ abstract class Mage_CatalogInventory_Model_Api2_Stock_Item_Rest extends Mage_Cat
 
     /**
      * Get stock items list
-     *
-     * @return array
      */
-    protected function _retrieveCollection()
+    protected function _retrieveCollection(): array
     {
         $data = $this->_getCollectionForRetrieve()->load()->toArray();
         return $data['items'] ?? $data;

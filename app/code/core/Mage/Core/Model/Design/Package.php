@@ -50,17 +50,13 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Current Store for generation ofr base_dir and base_url
-     *
-     * @var string|integer|Mage_Core_Model_Store|null
      */
-    protected $_store = null;
+    protected string|int|Mage_Core_Model_Store|null $_store = null;
 
     /**
      * Package area
-     *
-     * @var string|null
      */
-    protected $_area;
+    protected ?string $_area = null;
 
     /**
      * Package name
@@ -78,33 +74,23 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Package root directory
-     *
-     * @var string
      */
-    protected $_rootDir;
+    protected ?string $_rootDir = null;
 
     /**
      * Directory of the css file
      * Using only to transmit additional parameter in callback functions
-     * @var string
      */
-    protected $_callbackFileDir;
+    protected ?string $_callbackFileDir = null;
 
-    /**
-     * @var Mage_Core_Model_Design_Config|null
-     */
-    protected $_config = null;
+    protected ?Mage_Core_Model_Design_Config $_config = null;
 
-    /**
-     * @var Mage_Core_Model_Design_Fallback|null
-     */
-    protected $_fallback = null;
+    protected ?Mage_Core_Model_Design_Fallback $_fallback = null;
 
     /**
      * Whether theme/skin hierarchy should be checked via fallback mechanism
-     * @var bool
      */
-    protected $_shouldFallback = true;
+    protected bool $_shouldFallback = true;
 
     public function __construct()
     {
@@ -120,7 +106,7 @@ class Mage_Core_Model_Design_Package
      * @param  string|int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store): static
+    public function setStore(string|int|\Mage_Core_Model_Store|null $store): static
     {
         if ($this->_fallback) {
             $this->_fallback->setStore($store);
@@ -142,10 +128,9 @@ class Mage_Core_Model_Design_Package
     /**
      * Set package area
      *
-     * @param  string $area
      * @return $this
      */
-    public function setArea($area): static
+    public function setArea(string $area): static
     {
         $this->_area = $area;
         return $this;
@@ -153,10 +138,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Retrieve package area
-     *
-     * @return string
      */
-    public function getArea()
+    public function getArea(): string
     {
         $this->_area ??= self::DEFAULT_AREA;
         return $this->_area;

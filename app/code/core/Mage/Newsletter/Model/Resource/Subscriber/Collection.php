@@ -12,31 +12,23 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 {
     /**
      * Queue link table name
-     *
-     * @var string
      */
-    protected $_queueLinkTable;
+    protected ?string $_queueLinkTable = null;
 
     /**
      * Store table name
-     *
-     * @var string
      */
-    protected $_storeTable;
+    protected ?string $_storeTable = null;
 
     /**
      * Queue joined flag
-     *
-     * @var bool
      */
-    protected $_queueJoinedFlag    = false;
+    protected bool $_queueJoinedFlag    = false;
 
     /**
      * Flag that indicates apply of customers info on load
-     *
-     * @var bool
      */
-    protected $_showCustomersInfo  = false;
+    protected bool $_showCustomersInfo  = false;
 
     #[\Override]
     protected function _construct(): void

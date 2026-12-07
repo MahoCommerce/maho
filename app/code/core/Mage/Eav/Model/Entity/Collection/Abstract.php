@@ -31,28 +31,26 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @var array<string, string>
      */
-    protected $_staticFields = [];
+    protected array $_staticFields = [];
 
     /**
      * Entity object to define collection's attributes
-     *
-     * @var Mage_Eav_Model_Entity_Abstract|null
      */
-    protected $_entity;
+    protected ?Mage_Eav_Model_Entity_Abstract $_entity = null;
 
     /**
      * Entity types to be fetched for objects in collection
      *
      * @var array<string, array{prefix: string}>
      */
-    protected $_selectEntityTypes = [];
+    protected array $_selectEntityTypes = [];
 
     /**
      * Attributes to be fetched for objects in collection, as attribute IDs by attribute code
      *
      * @var array<string, int|string|null>
      */
-    protected $_selectAttributes = [];
+    protected array $_selectAttributes = [];
 
     /**
      * Attributes to be filtered order sorted by, as attribute IDs by attribute code
@@ -80,22 +78,20 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @var array<int|string, JoinField>
      */
-    protected $_joinFields = [];
+    protected array $_joinFields = [];
 
     /**
      * Use analytic function flag
      * If true - allows to prepare final select with analytic functions
-     *
-     * @var bool
      */
-    protected $_useAnalyticFunction = false;
+    protected bool $_useAnalyticFunction = false;
 
     /**
      * Cast map for attribute order
      *
      * @var list<string>
      */
-    protected $_castToIntMap = [
+    protected array $_castToIntMap = [
         'validate-digits',
     ];
 
@@ -114,9 +110,8 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Retrieve table name
      *
      * @param string $table
-     * @return string
      */
-    public function getTable($table)
+    public function getTable($table): string
     {
         return $this->getResource()->getTable($table);
     }
@@ -176,10 +171,8 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Get collection's entity object
-     *
-     * @return Mage_Eav_Model_Entity_Abstract
      */
-    public function getEntity()
+    public function getEntity(): Mage_Eav_Model_Entity_Abstract
     {
         if (empty($this->_entity)) {
             throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('Entity is not initialized'));
@@ -191,9 +184,8 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Get resource instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Eav_Model_Entity_Abstract
      */
-    public function getResource()
+    public function getResource(): Mage_Eav_Model_Entity_Abstract
     {
         return $this->getEntity();
     }
@@ -283,6 +275,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Wrapper for compatibility with \Maho\Data\Collection\Db
+     * @param list<string>|string|null $attribute
      */
     #[\Override]
     public function addFieldToFilter($attribute, $condition = null)
@@ -294,10 +287,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Add attribute to sort order
      *
      * @param string $attribute
-     * @param string $dir
      * @return $this
      */
-    public function addAttributeToSort($attribute, $dir = self::SORT_ORDER_ASC)
+    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC)
     {
         if (isset($this->_joinFields[$attribute])) {
             $this->getSelect()->order($this->_getAttributeFieldName($attribute) . ' ' . $dir);
@@ -340,11 +332,8 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Retrieve attribute expression by specified column
-     *
-     * @param string $field
-     * @return string|Maho\Db\Expr
      */
-    protected function _prepareOrderExpression($field)
+    protected function _prepareOrderExpression(string $field): string|Maho\Db\Expr
     {
         foreach ($this->getSelect()->getPart(Maho\Db\Select::COLUMNS) as $columnEntry) {
             if ($columnEntry[2] != $field) {
@@ -436,12 +425,10 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * For some functions like SUM use groupByAttribute.
      *
-     * @param string $alias
-     * @param string|Maho\Db\Expr $expression
      * @param string|array<string> $attribute
      * @return $this
      */
-    public function addExpressionAttributeToSelect($alias, $expression, $attribute): static
+    public function addExpressionAttributeToSelect(string $alias, string|Maho\Db\Expr $expression, string|array $attribute): static
     {
         // validate alias
         if (isset($this->_joinFields[$alias])) {
@@ -490,7 +477,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param string|list<string> $attribute
      * @return $this
      */
-    public function groupByAttribute($attribute): static
+    public function groupByAttribute(string|array $attribute): static
     {
         if (is_array($attribute)) {
             foreach ($attribute as $attributeItem) {
@@ -546,7 +533,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * After first use of string entity name it will be cached in the collection
      *
      * @param string $alias alias for the joined attribute
-     * @param string|Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @param string $bind attribute of the main entity to link with joined $filter
      * @param string $filter primary key for the joined entity (entity_id default)
      * @param string $joinType inner|left
@@ -555,7 +541,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @throws Mage_Core_Exception
      * @throws Mage_Eav_Exception
      */
-    public function joinAttribute($alias, $attribute, $bind, $filter = null, $joinType = 'inner', $storeId = null): static
+    public function joinAttribute(string $alias, string|Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $bind, ?string $filter = null, string $joinType = 'inner', ?int $storeId = null): static
     {
         // validate alias
         if (isset($this->_joinAttributes[$alias])) {
@@ -771,7 +757,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param string $attribute
      * @return $this
      */
-    public function removeAttributeToSelect($attribute = null): static
+    public function removeAttributeToSelect(string|int|null $attribute = null): static
     {
         if ($attribute === null) {
             $this->_selectAttributes = [];
@@ -788,7 +774,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param int $pageSize
      * @return $this
      */
-    public function setPage($pageNum, $pageSize): static
+    public function setPage(?int $pageNum, ?int $pageSize): static
     {
         $this->setCurPage($pageNum)
             ->setPageSize($pageSize);
@@ -846,7 +832,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @return Maho\Db\Select
      * @throws Mage_Core_Exception
      */
-    protected function _getAllIdsSelect($limit = null, $offset = null)
+    protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null)
     {
         $idsSelect = clone $this->getSelect();
         $idsSelect->reset(Maho\Db\Select::ORDER);
@@ -958,12 +944,10 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     /**
      * Load entities records into items
      *
-     * @param bool $printQuery
-     * @param bool $logQuery
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function _loadEntities($printQuery = false, $logQuery = false): static
+    public function _loadEntities(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->_pageSize) {
             $this->getSelect()->limitPage($this->getCurPage(), $this->_pageSize);
@@ -991,13 +975,11 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     /**
      * Load attributes into loaded entities
      *
-     * @param bool $printQuery
-     * @param bool $logQuery
      * @return $this
      * @throws Mage_Core_Exception
      * @throws Mage_Eav_Exception
      */
-    public function _loadAttributes($printQuery = false, $logQuery = false): static
+    public function _loadAttributes(bool $printQuery = false, bool $logQuery = false): static
     {
         if (empty($this->_items) || empty($this->_itemsById) || empty($this->_selectAttributes)) {
             return $this;
@@ -1054,10 +1036,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Retrieve attributes load select
      *
      * @param array<int|string|null> $attributeIds
-     * @return  Maho\Db\Select
      * @throws Mage_Core_Exception
      */
-    protected function _getLoadAttributesSelect(string $table, array $attributeIds = [])
+    protected function _getLoadAttributesSelect(string $table, array $attributeIds = []): Maho\Db\Select
     {
         if (empty($attributeIds)) {
             $attributeIds = $this->_selectAttributes;
@@ -1071,12 +1052,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     }
 
     /**
-     * @param Maho\Db\Select $select
-     * @param string $table
      * @param string $type
-     * @return Maho\Db\Select
      */
-    protected function _addLoadAttributesSelectValues($select, $table, $type)
+    protected function _addLoadAttributesSelectValues(Maho\Db\Select $select, string $table, $type): Maho\Db\Select
     {
         $helper = Mage::getResourceHelper('eav');
         $select->columns([
@@ -1095,7 +1073,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @throws Mage_Eav_Exception
      * @return  $this
      */
-    protected function _setItemAttributeValue($valueInfo): static
+    protected function _setItemAttributeValue(array $valueInfo): static
     {
         $entityIdField  = $this->getEntity()->getEntityIdField();
         $entityId       = $valueInfo[$entityIdField];
@@ -1134,7 +1112,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @param string $attributeCode
      */
-    protected function _getAttributeTableAlias($attributeCode): string
+    protected function _getAttributeTableAlias(string|int|null $attributeCode): string
     {
         return 'at_' . $attributeCode;
     }
@@ -1185,7 +1163,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @throws  Mage_Eav_Exception
      * @return  $this
      */
-    protected function _addAttributeJoin($attributeCode, $joinType = 'inner'): static
+    protected function _addAttributeJoin(string|int|null $attributeCode, bool|string $joinType = 'inner'): static
     {
         if (!empty($this->_filterAttributes[$attributeCode])) {
             return $this;
@@ -1272,7 +1250,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param   string $fieldAlias
      * @return  $this
      */
-    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, $fieldCode, $fieldAlias): static
+    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, string|int|null $fieldCode, $fieldAlias): static
     {
         $this->getSelect()->$method(
             [$tableAlias => $attribute->getBackend()->getTable()],
@@ -1288,9 +1266,8 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @see self::_getConditionSql
      * @param string $attribute
      * @param int|string|SqlCondition|null $condition
-     * @param string $joinType
      */
-    protected function _getAttributeConditionSql($attribute, $condition, $joinType = 'inner'): string
+    protected function _getAttributeConditionSql($attribute, $condition, string $joinType = 'inner'): string
     {
         if (isset($this->_joinFields[$attribute])) {
             return $this->_getConditionSql($this->_getAttributeFieldName($attribute), $condition);
@@ -1342,7 +1319,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @return array<array-key, array<array-key, mixed>>
      */
     #[\Override]
-    public function toArray(array $arrAttributes = [])
+    public function toArray(array $arrAttributes = []): array
     {
         $arr = [];
         foreach ($this->_items as $k => $item) {

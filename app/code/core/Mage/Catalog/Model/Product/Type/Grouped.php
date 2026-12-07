@@ -14,52 +14,42 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Cache key for Associated Products
-     *
-     * @var string
      */
-    protected $_keyAssociatedProducts = '_cache_instance_associated_products';
+    protected string $_keyAssociatedProducts = '_cache_instance_associated_products';
 
     /**
      * Cache key for Associated Product Ids
-     *
-     * @var string
      */
-    protected $_keyAssociatedProductIds = '_cache_instance_associated_product_ids';
+    protected string $_keyAssociatedProductIds = '_cache_instance_associated_product_ids';
 
     /**
      * Cache key for Status Filters
-     *
-     * @var string
      */
-    protected $_keyStatusFilters = '_cache_instance_status_filters';
+    protected string $_keyStatusFilters = '_cache_instance_status_filters';
 
     /**
      * Product is composite properties
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_isComposite = true;
+    protected bool $_isComposite = true;
 
     /**
      * Product is configurable
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_canConfigure = true;
+    protected bool $_canConfigure = true;
 
     /**
      * Attributes used in associated products
      *
      * @var string|string[]
      */
-    protected $_attributesUsedInAssociatedProducts = '*';
+    protected string|array $_attributesUsedInAssociatedProducts = '*';
 
     /**
      * @return string|string[]
      */
-    public function getAttributesUsedInAssociatedProducts()
+    public function getAttributesUsedInAssociatedProducts(): string|array
     {
         return $this->_attributesUsedInAssociatedProducts;
     }
@@ -237,10 +227,8 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Retrieve collection of associated products
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
      */
-    public function getAssociatedProductCollection(?Mage_Catalog_Model_Product $product = null)
+    public function getAssociatedProductCollection(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getProduct($product)->getLinkInstance()->useGroupedLinks()
             ->getProductCollection()
@@ -254,7 +242,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Check is product available for sale
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function isSalable($product = null): bool

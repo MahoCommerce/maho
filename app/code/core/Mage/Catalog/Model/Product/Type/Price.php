@@ -27,21 +27,16 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Default action to get price of product
-     *
-     * @return float|null
      */
-    public function getPrice(Mage_Catalog_Model_Product $product)
+    public function getPrice(Mage_Catalog_Model_Product $product): ?float
     {
         return $product->getPriceAttributeValue('price');
     }
 
     /**
      * Get base price with apply Group, Tier, Special prises
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param float|null $qty
      */
-    public function getBasePrice($product, $qty = null): float
+    public function getBasePrice(Mage_Catalog_Model_Product $product, ?float $qty = null): float
     {
         $price = (float) $product->getPrice();
         return min(
@@ -89,11 +84,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply group price for product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param float $finalPrice
      * @return float
      */
-    protected function _applyGroupPrice($product, $finalPrice)
+    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
     {
         $groupPrice = $product->getGroupPrice();
         if (is_numeric($groupPrice)) {
@@ -139,12 +132,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply tier price for product if not return price that was before
      *
-     * @param   Mage_Catalog_Model_Product $product
-     * @param   float|null $qty
-     * @param   float $finalPrice
      * @return  float
      */
-    protected function _applyTierPrice($product, $qty, $finalPrice)
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice)
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -238,10 +228,7 @@ class Mage_Catalog_Model_Product_Type_Price
         return $prices ?: [];
     }
 
-    /**
-     * @return int
-     */
-    protected function _getCustomerGroupId(Mage_Catalog_Model_Product $product)
+    protected function _getCustomerGroupId(Mage_Catalog_Model_Product $product): int
     {
         // A guest cart sets group 0 on its products, which must not fall back to the caller
         return $product->getCustomerGroupId() ?? Mage::helper('customer')->getCurrentGroupId();
@@ -250,11 +237,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply special price for product if not return price that was before
      *
-     * @param   Mage_Catalog_Model_Product $product
-     * @param   float $finalPrice
      * @return  float
      */
-    protected function _applySpecialPrice($product, $finalPrice)
+    protected function _applySpecialPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
     {
         return static::calculateSpecialPrice(
             $finalPrice,
@@ -312,12 +297,11 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply options price
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param float $qty
      * @param float $finalPrice
      * @return float
      */
-    protected function _applyOptionsPrice($product, $qty, $finalPrice)
+    protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, ?float $qty, $finalPrice)
     {
         if ($optionIds = $product->getCustomOption('option_ids')) {
             $basePrice = $finalPrice;
@@ -394,19 +378,17 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Calculate and apply special price
      *
-     * @param float $finalPrice
      * @param float $specialPrice
      * @param string $specialPriceFrom
      * @param string $specialPriceTo
-     * @param mixed $store
      * @return float
      */
     public static function calculateSpecialPrice(
-        $finalPrice,
-        $specialPrice,
+        float $finalPrice,
+        ?float $specialPrice,
         $specialPriceFrom,
         $specialPriceTo,
-        $store = null,
+        \Mage_Core_Model_Store|int|null $store = null,
     ) {
         if (!is_null($specialPrice) && $specialPrice != false) {
             if (Mage::app()->getLocale()->isStoreDateInInterval($store, $specialPriceFrom, $specialPriceTo)) {

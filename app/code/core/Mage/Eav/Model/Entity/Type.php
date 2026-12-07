@@ -19,17 +19,15 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 {
     /**
      * Collection of attributes
-     *
-     * @var Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    protected $_attributes;
+    protected ?Mage_Eav_Model_Resource_Entity_Attribute_Collection $_attributes = null;
 
     /**
      * Array of attributes
      *
      * @var array<int|string, Mage_Eav_Model_Resource_Entity_Attribute_Collection>
      */
-    protected $_attributesBySet             = [];
+    protected array $_attributesBySet             = [];
 
     /**
      * Collection of sets

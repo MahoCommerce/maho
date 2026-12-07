@@ -147,7 +147,7 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
      * @return $this
      */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner')
+    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner'): static
     {
         // For static attributes, we need to ensure they're treated as fields in the main table
         // But we need to be careful not to create infinite loops. An array is the EAV
@@ -172,7 +172,7 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
      * @return $this
      */
     #[\Override]
-    public function addAttributeToSelect($attribute, $joinType = false)
+    public function addAttributeToSelect($attribute, $joinType = false): static
     {
         // The main table holds the static attributes, so the select reads them without a join
         if (is_string($attribute) && $this->isStaticAttribute($attribute)) {

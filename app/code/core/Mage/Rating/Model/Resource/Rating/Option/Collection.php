@@ -17,10 +17,8 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
 {
     /**
      * Rating votes table
-     *
-     * @var string
      */
-    protected $_ratingVoteTable;
+    protected ?string $_ratingVoteTable = null;
 
     /**
      * Define model

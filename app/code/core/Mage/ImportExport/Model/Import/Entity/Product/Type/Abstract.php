@@ -36,28 +36,28 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
      *
      * @var list<string>
      */
-    protected $_forcedAttributesCodes = [];
+    protected array $_forcedAttributesCodes = [];
 
     /**
      * Attributes with index (not label) value.
      *
      * @var list<string>
      */
-    protected $_indexValueAttributes = [];
+    protected array $_indexValueAttributes = [];
 
     /**
      * Validation failure message template definitions
      *
      * @var array<string, string>
      */
-    protected $_messageTemplates = [];
+    protected array $_messageTemplates = [];
 
     /**
      * Column names that holds values with particular meaning.
      *
      * @var list<string>
      */
-    protected $_particularAttributes = [];
+    protected array $_particularAttributes = [];
 
     /**
      * Product entity object.

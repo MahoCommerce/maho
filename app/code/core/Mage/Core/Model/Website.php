@@ -27,19 +27,13 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /** A website code: letters (a-z), digits (0-9) and underscores, starting with a letter. */
     public const string CODE_PATTERN = '/^[a-z]+[a-z0-9_]*$/';
     #[\Override]
-    protected $_cacheTag = true;
+    protected string|bool|array $_cacheTag = true;
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'website';
+    protected string $_eventPrefix = 'website';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'website';
+    protected string $_eventObject = 'website';
 
     /**
      * Cache configuration array
@@ -64,10 +58,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * The number of groups in a website
-     *
-     * @var int
      */
-    protected $_groupsCount;
+    protected ?int $_groupsCount = null;
 
     /**
      * Website Store collection array
@@ -92,10 +84,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * The number of stores in a website
-     *
-     * @var int
      */
-    protected $_storesCount = 0;
+    protected int $_storesCount = 0;
 
     /**
      * Website default group
@@ -113,10 +103,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * is can delete website
-     *
-     * @var bool|null
      */
-    protected $_isCanDelete;
+    protected ?bool $_isCanDelete = null;
 
     private bool $_isReadOnly = false;
 
@@ -391,10 +379,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve number stores in a website
-     *
-     * @return int
      */
-    public function getStoresCount()
+    public function getStoresCount(): int
     {
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -404,10 +390,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * is can delete website
-     *
-     * @return bool
      */
-    public function isCanDelete()
+    public function isCanDelete(): bool
     {
         if ($this->_isReadOnly || !$this->getId()) {
             return false;

@@ -24,24 +24,18 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Product Visibility Filter to product collection flag
-     *
-     * @var bool
      */
-    protected $_productVisible = false;
+    protected bool $_productVisible = false;
 
     /**
      * Product Salable Filter to product collection flag
-     *
-     * @var bool
      */
-    protected $_productSalable = false;
+    protected bool $_productSalable = false;
 
     /**
      * If product out of stock, its item will be removed after load
-     *
-     * @var bool
      */
-    protected $_productInStock = false;
+    protected bool $_productInStock = false;
 
     /**
      * Product Ids array
@@ -59,10 +53,8 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add days in wishlist filter of product collection
-     *
-     * @var bool
      */
-    protected $_addDaysInWishlist = false;
+    protected bool $_addDaysInWishlist = false;
 
     /**
      * Sum of items collection qty
@@ -73,24 +65,18 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Whether product name attribute value table is joined in select
-     *
-     * @var bool
      */
-    protected $_isProductNameJoined = false;
+    protected bool $_isProductNameJoined = false;
 
     /**
      * Customer website ID
-     *
-     * @var int
      */
-    protected $_websiteId = null;
+    protected ?int $_websiteId = null;
 
     /**
      * Customer group ID
-     *
-     * @var int
      */
-    protected $_customerGroupId = null;
+    protected ?int $_customerGroupId = null;
 
     #[\Override]
     protected function _construct(): void
@@ -430,7 +416,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param string $dir
      * @return $this
      */
-    public function setOrderByProductName($dir): static
+    public function setOrderByProductName(?string $dir): static
     {
         $this->_joinProductNameTable();
         $this->getSelect()->order('product_name_table.value ' . $dir);
@@ -458,7 +444,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId): static
+    public function setWebsiteId(?int $websiteId): static
     {
         $this->_websiteId = $websiteId;
         return $this;

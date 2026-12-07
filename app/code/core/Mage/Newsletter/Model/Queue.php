@@ -23,23 +23,18 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 {
     /**
      * Newsletter Template object
-     *
-     * @var Mage_Newsletter_Model_Template|null
      */
-    protected $_template;
+    protected ?Mage_Newsletter_Model_Template $_template = null;
 
     /**
      * Subscribers collection
-     * @var Mage_Newsletter_Model_Resource_Subscriber_Collection|null
      */
-    protected $_subscribersCollection = null;
+    protected ?Mage_Newsletter_Model_Resource_Subscriber_Collection $_subscribersCollection = null;
 
     /**
      * Save stores flag.
-     *
-     * @var bool
      */
-    protected $_saveStoresFlag = false;
+    protected bool $_saveStoresFlag = false;
 
     /**
      * Stores assigned to queue, null until set or loaded.
@@ -101,10 +96,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Returns subscribers collection for this queue
-     *
-     * @return Mage_Newsletter_Model_Resource_Subscriber_Collection
      */
-    public function getSubscribersCollection()
+    public function getSubscribersCollection(): Mage_Newsletter_Model_Resource_Subscriber_Collection
     {
         $this->_subscribersCollection ??= Mage::getResourceModel('newsletter/subscriber_collection')
             ->useQueue($this);
@@ -336,10 +329,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Getter for save stores flag.
-     *
-     * @return bool
      */
-    public function getSaveStoresFlag()
+    public function getSaveStoresFlag(): bool
     {
         return $this->_saveStoresFlag;
     }
@@ -378,10 +369,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Retrieve Newsletter Template object
-     *
-     * @return Mage_Newsletter_Model_Template
      */
-    public function getTemplate()
+    public function getTemplate(): Mage_Newsletter_Model_Template
     {
         $this->_template ??= Mage::getModel('newsletter/template')
             ->load($this->getTemplateId());

@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      * @return $this
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $this->_saveValuePrices($object);
         $this->_saveValueTitles($object);
@@ -103,7 +103,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
                 && !$object->getData('scope', 'price')
             ) {
                 $storeIds = Mage::app()->getStore($object->getStoreId())->getWebsite()->getStoreIds();
-                if (is_array($storeIds)) {
+                if ($storeIds !== []) {
                     foreach ($storeIds as $storeId) {
                         $statement = $readAdapter->select()
                             ->from($priceTable)
@@ -275,7 +275,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      * @param int|string $optionId
      * @return $this
      */
-    public function deletePrices($optionId): static
+    public function deletePrices(int|string|null $optionId): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('catalog/product_option_price'),
@@ -293,7 +293,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteTitles($optionId): static
+    public function deleteTitles(int|string|null $optionId): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('catalog/product_option_title'),
@@ -311,7 +311,7 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
      * @param int $oldProductId
      * @param int $newProductId
      */
-    public function duplicate(Mage_Catalog_Model_Product_Option $object, $oldProductId, $newProductId): Mage_Catalog_Model_Product_Option
+    public function duplicate(Mage_Catalog_Model_Product_Option $object, int|string|null $oldProductId, int|string|null $newProductId): Mage_Catalog_Model_Product_Option
     {
         $write  = $this->_getWriteAdapter();
         $read   = $this->_getReadAdapter();

@@ -23,11 +23,8 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Decode file from base64 and upload it to donwloadable 'tmp' folder
-     *
-     * @param array $fileInfo
-     * @param string $type
      */
-    protected function _uploadFile($fileInfo, $type): string
+    protected function _uploadFile(array $fileInfo, string $type): string
     {
         $tmpPath = '';
         if ($type == 'sample') {

@@ -39,10 +39,8 @@ class Element extends SimpleXMLElement
      * Returns parent node for the element
      *
      * Currently using xpath
-     *
-     * @return Element
      */
-    public function getParent()
+    public function getParent(): Element
     {
         if (!empty($this->_parent)) {
             $parent = $this->_parent;
@@ -143,7 +141,7 @@ class Element extends SimpleXMLElement
      * asArray() analog, but without attributes
      * @return array<int|string, array<mixed>|string>|string
      */
-    public function asCanonicalArray()
+    public function asCanonicalArray(): array|string
     {
         return $this->_asArray(true);
     }
@@ -154,7 +152,7 @@ class Element extends SimpleXMLElement
      * @param bool $isCanonical - whether to ignore attributes
      * @return array<int|string, array<mixed>|string>|string
      */
-    protected function _asArray(bool $isCanonical = false)
+    protected function _asArray(bool $isCanonical = false): array|string
     {
         $result = [];
         if (!$isCanonical) {
@@ -284,15 +282,9 @@ class Element extends SimpleXMLElement
      *
      * If $overwrite is false will merge only missing nodes
      * Otherwise will overwrite existing nodes
-     *
-     * @param Element $source
-     * @param boolean $overwrite
      */
-    public function extend($source, $overwrite = false): static
+    public function extend(Element $source, bool $overwrite = false): static
     {
-        if (!$source instanceof Element) {
-            return $this;
-        }
 
         foreach ($source->children() as $child) {
             $this->extendChild($child, $overwrite);
@@ -303,11 +295,8 @@ class Element extends SimpleXMLElement
 
     /**
      * Extends one node
-     *
-     * @param Element $source
-     * @param boolean $overwrite
      */
-    public function extendChild($source, $overwrite = false): static
+    public function extendChild(Element $source, bool $overwrite = false): static
     {
         // this will be our new target node
         $targetChild = null;

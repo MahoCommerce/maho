@@ -19,13 +19,10 @@ declare(strict_types=1);
 class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 {
     #[\Override]
-    protected $_eventPrefix = 'catalogsearch_query';
+    protected string $_eventPrefix = 'catalogsearch_query';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'catalogsearch_query';
+    protected string $_eventObject = 'catalogsearch_query';
 
     public const string CACHE_TAG                     = 'SEARCH_QUERY';
     public const string XML_PATH_MIN_QUERY_LENGTH     = 'catalog/search/min_query_length';
@@ -103,10 +100,9 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
     /**
      * Load Query object by query string
      *
-     * @param string $text
      * @return $this
      */
-    public function loadByQuery($text): static
+    public function loadByQuery(string $text): static
     {
         $this->_getResource()->loadByQuery($this, $text);
         $this->_afterLoad();

@@ -46,10 +46,8 @@ class Dbp extends Tree
 
     /**
      * SQL select object
-     *
-     * @var Select
      */
-    protected $_select;
+    protected ?Select $_select = null;
 
     /**
      * Tree ctructure field names
@@ -188,10 +186,8 @@ class Dbp extends Tree
     /**
      * @param Node|array<array-key, list<array<string, mixed>>> $children
      * @param string $path
-     * @param Node|null $parentNode
-     * @param int $level
      */
-    public function addChildNodes($children, $path, $parentNode, $level = 0): void
+    public function addChildNodes(Node|array $children, $path, ?Node $parentNode, int $level = 0): void
     {
         if (isset($children[$path])) {
             foreach ($children[$path] as $child) {
@@ -271,11 +267,9 @@ class Dbp extends Tree
      * Move tree node
      *
      * @todo Use adapter for generate conditions
-     * @param Node|\Maho\DataObject $node
-     * @param Node $newParent
      * @param Node $prevNode
      */
-    public function move($node, $newParent, $prevNode = null): void
+    public function move(Node|\Maho\DataObject $node, Node $newParent, ?Node $prevNode = null): void
     {
         $oldPath = $node->getData($this->_pathField);
         $newPath = $newParent->getData($this->_pathField);
@@ -359,16 +353,13 @@ class Dbp extends Tree
     /**
      * @param Node|array<array-key, list<array<string, mixed>>> $children
      * @param string $path
-     * @param Node $parentNode
-     * @param bool $withChildren
-     * @param int $level
      */
-    protected function _addChildNodes($children, $path, $parentNode, $withChildren = false, $level = 0): void
+    protected function _addChildNodes(Node|array $children, $path, Node $parentNode, bool $withChildren = false, int $level = 0): void
     {
         if (isset($children[$path])) {
             foreach ($children[$path] as $child) {
                 $nodeId = $child[$this->_idField] ?? false;
-                if ($parentNode && $nodeId && $node = $parentNode->getChildren()->searchById($nodeId)) {
+                if ($nodeId && $node = $parentNode->getChildren()->searchById($nodeId)) {
                     $node->addData($child);
                 } else {
                     $node = new Node($child, $this->_idField, $this, $parentNode);

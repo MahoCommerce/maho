@@ -16,7 +16,7 @@ declare(strict_types=1);
 class Mage_Sales_Helper_AccountToken extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Sales';
+    protected ?string $_moduleName = 'Mage_Sales';
 
     /**
      * Generate an HMAC-signed account token

@@ -216,10 +216,7 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
         );
     }
 
-    /**
-     * @return string
-     */
-    public function getProductListHtml()
+    public function getProductListHtml(): string
     {
         return $this->getChildHtml('product_list');
     }

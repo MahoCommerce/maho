@@ -37,52 +37,38 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Role
-     *
-     * @var Mage_Api2_Model_Acl_Global_Role
      */
-    protected $_role;
+    protected ?Mage_Api2_Model_Acl_Global_Role $_role = null;
 
     /**
      * Resources permissions
-     *
-     * @var array
      */
-    protected $_resourcesPermissions;
+    protected ?array $_resourcesPermissions = null;
 
     /**
      * Resources from config model
-     *
-     * @var \Maho\Simplexml\Element
      */
-    protected $_resourcesConfig;
+    protected ?\Maho\Simplexml\Element $_resourcesConfig = null;
 
     /**
      * Exist privileges
-     *
-     * @var array
      */
-    protected $_existPrivileges;
+    protected ?array $_existPrivileges = null;
 
     /**
      * Exist operations
-     *
-     * @var array
      */
-    protected $_existOperations;
+    protected ?array $_existOperations = null;
 
     /**
      * Tree type
-     *
-     * @var string
      */
-    protected $_type;
+    protected ?string $_type = null;
 
     /**
      * Initialized
-     *
-     * @var bool
      */
-    protected $_initialized = false;
+    protected bool $_initialized = false;
 
     /**
      * Flag if resource has entity only attributes
@@ -228,10 +214,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get tree resources
-     *
-     * @return array
      */
-    public function getTreeResources()
+    public function getTreeResources(): array
     {
         $this->_init();
         $root = $this->_getTreeNode($this->_resourcesConfig, 1);
@@ -240,12 +224,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get tree node
-     *
-     * @param \Maho\Simplexml\Element|array $node
-     * @param int $level
-     * @return array|null
      */
-    protected function _getTreeNode($node, $level = 0)
+    protected function _getTreeNode(\Maho\Simplexml\Element|array $node, int $level = 0): ?array
     {
         $item = [];
 
@@ -335,7 +315,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param \Maho\Simplexml\Element $node XML node
      * @param string $name                      Resource name
      */
-    protected function _addPrivileges(&$item, \Maho\Simplexml\Element $node, $name): bool
+    protected function _addPrivileges(&$item, \Maho\Simplexml\Element $node, string $name): bool
     {
         $roleConfigNodeName = $this->getRole()->getConfigNodeName();
         $possibleList = [];
@@ -375,7 +355,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param \Maho\Simplexml\Element $node XML node
      * @param string $name                      Resource name
      */
-    protected function _addOperations(&$item, \Maho\Simplexml\Element $node, $name): bool
+    protected function _addOperations(&$item, \Maho\Simplexml\Element $node, string $name): bool
     {
         $cnt = 0;
         foreach ($this->_existOperations as $key => $title) {
@@ -414,7 +394,7 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      * @param string $name Node name
      * @param string $privilege Privilege name
      */
-    protected function _addAttribute(&$item, \Maho\Simplexml\Element $node, $name, $privilege): bool
+    protected function _addAttribute(&$item, \Maho\Simplexml\Element $node, string $name, string $privilege): bool
     {
         $cnt = 0;
         foreach ($this->_resourcesPermissions[$name]['operations'][$privilege]['attributes'] as $key => $attribute) {
@@ -459,10 +439,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get role
-     *
-     * @return Mage_Api2_Model_Acl_Global_Role
      */
-    public function getRole()
+    public function getRole(): Mage_Api2_Model_Acl_Global_Role
     {
         return $this->_role;
     }
@@ -481,10 +459,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get resources permissions
-     *
-     * @return array
      */
-    public function getResourcesPermissions()
+    public function getResourcesPermissions(): array
     {
         return $this->_resourcesPermissions;
     }
@@ -503,10 +479,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Get has entity only attributes flag
-     *
-     * @return bool
      */
-    public function getHasEntityOnlyAttributes()
+    public function getHasEntityOnlyAttributes(): bool
     {
         return $this->_hasEntityOnlyAttributes;
     }

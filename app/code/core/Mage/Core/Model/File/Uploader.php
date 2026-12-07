@@ -12,24 +12,18 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
 {
     /**
      * Flag, that defines should DB processing be skipped
-     *
-     * @var bool
      */
-    protected $_skipDbProcessing = false;
+    protected bool $_skipDbProcessing = false;
 
     /**
      * Max file name length
-     *
-     * @var int
      */
-    protected $_fileNameMaxLength = 200;
+    protected int $_fileNameMaxLength = 200;
 
     /**
      * Getter/Setter for _skipDbProcessing flag
-     *
-     * @return bool|Mage_Core_Model_File_Uploader
      */
-    public function skipDbProcessing(?bool $flag = null)
+    public function skipDbProcessing(?bool $flag = null): bool|Mage_Core_Model_File_Uploader
     {
         if (is_null($flag)) {
             return $this->_skipDbProcessing;
@@ -65,7 +59,7 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
      * @throws Exception
      */
     #[\Override]
-    public function save($destinationFolder, $newFileName = null)
+    public function save($destinationFolder, $newFileName = null): array|false
     {
         $this->_checkFileNameLength($newFileName);
         return parent::save($destinationFolder, $newFileName);

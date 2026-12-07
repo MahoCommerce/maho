@@ -19,11 +19,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_Email_Logo extends Mage_Adminht
 
     /**
      * Upload max file size in kilobytes
-     *
-     * @var int
      */
     #[\Override]
-    protected $_maxFileSize = 2048;
+    protected int $_maxFileSize = 2048;
 
     /**
      * The upload directory on the media mount

@@ -21,8 +21,7 @@ declare(strict_types=1);
  */
 class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 {
-    /** @var Mage_Checkout_Model_Session */
-    protected $_checkoutSession;
+    protected ?Mage_Checkout_Model_Session $_checkoutSession = null;
     protected ?Mage_Sales_Model_Quote_Item $_item = null;
     protected ?string $_productUrl = null;
     protected ?Mage_Catalog_Helper_Image $_productThumbnail = null;
@@ -123,10 +122,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Retrieve URL to item Product
-     *
-     * @return string
      */
-    public function getProductUrl()
+    public function getProductUrl(): string
     {
         if (!is_null($this->_productUrl)) {
             return $this->_productUrl;
@@ -281,9 +278,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      */
     public function getCheckoutSession()
     {
-        if ($this->_checkoutSession === null) {
-            $this->_checkoutSession = Mage::getSingleton('checkout/session');
-        }
+        $this->_checkoutSession ??= Mage::getSingleton('checkout/session');
         return $this->_checkoutSession;
     }
 
@@ -406,10 +401,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
     /**
      * Common code to be called by product renders of gift registry to create a block, which is be used to
      * generate html for mrsp price
-     *
-     * @return Mage_Catalog_Block_Product_Price
      */
-    protected function _preparePriceBlock(Mage_Catalog_Model_Product $product)
+    protected function _preparePriceBlock(Mage_Catalog_Model_Product $product): Mage_Catalog_Block_Product_Price
     {
         return $this->getLayout()
             ->createBlock('catalog/product_price')

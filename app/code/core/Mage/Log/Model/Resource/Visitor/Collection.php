@@ -12,66 +12,48 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
 {
     /**
      * Visitor data table name
-     *
-     * @var string
      */
-    protected $_visitorTable;
+    protected ?string $_visitorTable = null;
 
     /**
      * Visitor data info table name
-     *
-     * @var string
      */
-    protected $_visitorInfoTable;
+    protected ?string $_visitorInfoTable = null;
 
     /**
      * Customer data table
-     *
-     * @var string
      */
-    protected $_customerTable;
+    protected ?string $_customerTable = null;
 
     /**
      * Log URL data table name.
-     *
-     * @var string
      */
-    protected $_urlTable;
+    protected ?string $_urlTable = null;
 
     /**
      * Log URL expanded data table name.
-     *
-     * @var string
      */
-    protected $_urlInfoTable;
+    protected ?string $_urlInfoTable = null;
 
     /**
      * Aggregator data table.
-     *
-     * @var string
      */
-    protected $_summaryTable;
+    protected ?string $_summaryTable = null;
 
     /**
      * Aggregator type data table.
-     *
-     * @var string
      */
-    protected $_summaryTypeTable;
+    protected ?string $_summaryTypeTable = null;
 
     /**
      * Quote data table.
-     *
-     * @var string
      */
-    protected $_quoteTable;
+    protected ?string $_quoteTable = null;
 
     /**
      * Online filter used flag
-     *
-     * @var bool
      */
-    protected $_isOnlineFilterUsed = false;
+    protected bool $_isOnlineFilterUsed = false;
 
     /**
      * Field map
@@ -130,6 +112,7 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Filter by customer ID, as 'type' field does not exist
+     * @param list<string>|string|null $fieldName
      */
     #[\Override]
     public function addFieldToFilter($fieldName, $condition = null)
@@ -164,7 +147,7 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
      * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -175,10 +158,8 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Return true if online filter used
-     *
-     * @return bool
      */
-    public function getIsOnlineFilterUsed()
+    public function getIsOnlineFilterUsed(): bool
     {
         return $this->_isOnlineFilterUsed;
     }

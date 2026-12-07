@@ -15,17 +15,11 @@ declare(strict_types=1);
  */
 class Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection extends Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_shipment_comment_collection';
+    protected string $_eventPrefix    = 'sales_order_shipment_comment_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'order_shipment_comment_collection';
+    protected string $_eventObject    = 'order_shipment_comment_collection';
 
     #[\Override]
     protected function _construct(): void
@@ -38,7 +32,7 @@ class Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection extends Mage_S
      *
      * @return $this
      */
-    public function setShipmentFilter(int $shipmentId)
+    public function setShipmentFilter(int $shipmentId): static
     {
         return $this->setParentFilter($shipmentId);
     }

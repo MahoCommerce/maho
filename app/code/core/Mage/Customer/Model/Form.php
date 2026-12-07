@@ -15,19 +15,15 @@ class Mage_Customer_Model_Form extends Mage_Eav_Model_Form
 {
     /**
      * Current module pathname
-     *
-     * @var string
      */
     #[\Override]
-    protected $_moduleName = 'customer';
+    protected string $_moduleName = 'customer';
 
     /**
      * Current EAV entity type code
-     *
-     * @var string
      */
     #[\Override]
-    protected $_entityTypeCode = 'customer';
+    protected string $_entityTypeCode = 'customer';
 
     /**
      * Get EAV Entity Form Attribute Collection for Customer

@@ -12,19 +12,15 @@ class Mage_Shipping_Model_Carrier_Freeshipping extends Mage_Shipping_Model_Carri
 {
     /**
      * Carrier's code
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = 'freeshipping';
+    protected ?string $_code = 'freeshipping';
 
     /**
      * Whether this carrier has fixed rates calculation
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_isFixed = true;
+    protected bool $_isFixed = true;
 
     /**
      * FreeShipping Rates Collector

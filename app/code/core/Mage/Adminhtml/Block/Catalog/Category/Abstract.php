@@ -39,10 +39,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Whether to load product count when calling self::getCategoryCollection()
-     *
-     * @var bool
      */
-    protected $_withProductCount = true;
+    protected bool $_withProductCount = true;
 
     /**
      * Return the number of children levels when loading a tree node
@@ -87,10 +85,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve current category's path
-     *
-     * @return ?string
      */
-    public function getCategoryPath()
+    public function getCategoryPath(): ?string
     {
         if ($this->getCategory()) {
             return $this->getCategory()->getPath();
@@ -396,10 +392,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get the metadata chips rendered next to the node label
      *
-     * @param \Maho\DataObject $node
      * @return list<array{key: string, value: string, title: string, visible: bool}>
      */
-    public function buildNodeMeta($node): array
+    public function buildNodeMeta(\Maho\DataObject $node): array
     {
         $helper = Mage::helper('catalog');
         $meta = [
@@ -423,12 +418,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Check if the node contains children categories that are selected
-     *
-     * @param \Maho\DataObject $node
      */
-    protected function _isParentSelectedCategory($node): bool
+    protected function _isParentSelectedCategory(\Maho\DataObject $node): bool
     {
-        if ($node && $this->getCategory()) {
+        if ($this->getCategory()) {
             $pathIds = $this->getCategory()->getPathIds();
             if (in_array($node->getId(), $pathIds)) {
                 return true;

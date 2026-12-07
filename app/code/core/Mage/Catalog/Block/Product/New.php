@@ -60,10 +60,8 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Prepare and return product collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection|Object|\Maho\Data\Collection
      */
-    protected function _getProductCollection()
+    protected function _getProductCollection(): object
     {
         $todayStartOfDayDate  = Mage::app()->getLocale()->utcToStore()
             ->setTime(0, 0, 0)
@@ -107,7 +105,7 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->setProductCollection($this->_getProductCollection());
         return parent::_beforeToHtml();

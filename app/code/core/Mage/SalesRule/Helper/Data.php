@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_SalesRule_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_SalesRule';
+    protected ?string $_moduleName = 'Mage_SalesRule';
 
     /**
      * Set store and base price which will be used during discount calculation to item object

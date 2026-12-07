@@ -21,10 +21,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Reference to the attribute instance
-     *
-     * @var Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    protected $_attribute;
+    protected ?Mage_Catalog_Model_Resource_Eav_Attribute $_attribute = null;
 
     #[\Override]
     protected function _construct(): void

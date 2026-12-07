@@ -21,38 +21,28 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 {
     /**
      * Attribute instance
-     *
-     * @var Mage_Eav_Model_Attribute
      */
-    protected $_attribite;
+    protected ?Mage_Eav_Model_Attribute $_attribite = null;
 
     /**
      * Entity instance
-     *
-     * @var Mage_Core_Model_Abstract
      */
-    protected $_entity;
+    protected ?Mage_Core_Model_Abstract $_entity = null;
 
     /**
      * Request Scope name
-     *
-     * @var string
      */
-    protected $_requestScope;
+    protected ?string $_requestScope = null;
 
     /**
      * Scope visibility flag
-     *
-     * @var bool
      */
-    protected $_requestScopeOnly    = true;
+    protected bool $_requestScopeOnly    = true;
 
     /**
      * Is AJAX request flag
-     *
-     * @var bool
      */
-    protected $_isAjax              = false;
+    protected bool $_isAjax              = false;
 
     /**
      * Array of full extracted data
@@ -60,14 +50,12 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      *
      * @var array<string, mixed>
      */
-    protected $_extractedData       = [];
+    protected array $_extractedData       = [];
 
     /**
      * Mage_Core_Model_Locale FORMAT
-     *
-     * @var string|null
      */
-    protected $_dateFilterFormat;
+    protected ?string $_dateFilterFormat = null;
 
     public function setAttribute(Mage_Eav_Model_Attribute $attribute): static
     {
@@ -95,7 +83,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param string $scope
      * @return $this
      */
-    public function setRequestScope($scope): static
+    public function setRequestScope(?string $scope): static
     {
         $this->_requestScope = $scope;
         return $this;
@@ -287,7 +275,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param string $value
      * @return list<string>|true
      */
-    protected function _validateInputRule($value)
+    protected function _validateInputRule($value): array|true
     {
         // skip validate empty value
         if (empty($value)) {
@@ -358,10 +346,9 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Set is AJAX Request flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setIsAjaxRequest($flag = true): static
+    public function setIsAjaxRequest(bool $flag = true): static
     {
         $this->_isAjax = (bool) $flag;
         return $this;
@@ -369,10 +356,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Return is AJAX Request
-     *
-     * @return bool
      */
-    public function getIsAjaxRequest()
+    public function getIsAjaxRequest(): bool
     {
         return $this->_isAjax;
     }
@@ -421,7 +406,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @throws Mage_Core_Exception
      * @return true|list<string>
      */
-    abstract public function validateValue($value);
+    abstract public function validateValue($value): true|array;
 
     /**
      * Export attribute value to entity model
@@ -437,7 +422,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @param InputValue $value
      * @return $this
      */
-    abstract public function restoreValue($value);
+    abstract public function restoreValue($value): static;
 
     /**
      * Return formatted attribute value from entity model

@@ -12,17 +12,13 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
 {
     /**
      * Product object
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * Product Link model class
-     *
-     * @var Mage_Catalog_Model_Product_Link
      */
-    protected $_linkModel;
+    protected ?Mage_Catalog_Model_Product_Link $_linkModel = null;
 
     /**
      * Product Link Type identifier

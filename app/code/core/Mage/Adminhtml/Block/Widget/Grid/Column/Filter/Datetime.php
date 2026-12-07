@@ -58,10 +58,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Datetime extends Mage_Admin
      *
      * @param string $date
      * @param string $locale
-     * @return string|null
      */
     #[\Override]
-    protected function _convertDate($date, $locale)
+    protected function _convertDate($date, $locale): ?string
     {
         if ($this->getColumn()->getFilterTime()) {
             if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $date)) {

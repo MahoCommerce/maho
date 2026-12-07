@@ -80,13 +80,8 @@ class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Return whether another change of $storeId applies on a day between $dateFrom and $dateTo.
      * A null date is an open bound. The change $currentId does not count.
-     *
-     * @param int $storeId
-     * @param string|null $dateFrom
-     * @param string|null $dateTo
-     * @param int $currentId
      */
-    protected function _checkIntersection($storeId, $dateFrom, $dateTo, $currentId): bool
+    protected function _checkIntersection(int $storeId, ?string $dateFrom, ?string $dateTo, int $currentId): bool
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

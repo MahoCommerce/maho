@@ -25,28 +25,22 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 {
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'sales_quote_item';
+    protected string $_eventPrefix = 'sales_quote_item';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getObject() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'item';
+    protected string $_eventObject = 'item';
 
     /**
      * Quote model object
-     *
-     * @var Mage_Sales_Model_Quote|null
      */
-    protected $_quote;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
     /**
      * Item options array
@@ -69,10 +63,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Array of errors associated with this quote item
-     *
-     * @var Mage_Sales_Model_Status_List
      */
-    protected $_errorInfos = null;
+    protected ?Mage_Sales_Model_Status_List $_errorInfos = null;
 
     #[\Override]
     protected function _construct(): void
@@ -124,12 +116,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     }
 
     /**
-     * Prepare quantity
-     *
-     * @param float|int|null $qty
-     * @return int|float
+     * Parse a quantity, also a localized string such as "2,5"
      */
-    protected function _prepareQty($qty)
+    protected function _prepareQty(float|int|string|null $qty): int|float
     {
         $qty = Mage::app()->getLocale()->getNumber($qty);
         $qty = ($qty > 0) ? $qty : 1;
@@ -312,13 +301,11 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Check product representation in item
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
-    public function representProduct($product): bool
+    public function representProduct(Mage_Catalog_Model_Product $product): bool
     {
         $itemProduct = $this->getProduct();
-        if (!$product || $itemProduct->getId() != $product->getId()) {
+        if ($itemProduct->getId() != $product->getId()) {
             return false;
         }
 
@@ -701,7 +688,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return $this
      */
-    protected function _setHasError(bool $flag)
+    protected function _setHasError(bool $flag): static
     {
         return $this->setData('has_error', $flag);
     }
@@ -748,7 +735,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($origin = null, $code = null, $message = null, $additionalData = null): static
+    public function addErrorInfo(?string $origin = null, ?int $code = null, $message = null, ?\Maho\DataObject $additionalData = null): static
     {
         $this->_errorInfos->addItem($origin, $code, $message, $additionalData);
         if ($message !== null) {

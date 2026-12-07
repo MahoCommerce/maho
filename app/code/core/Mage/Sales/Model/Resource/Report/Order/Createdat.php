@@ -32,12 +32,11 @@ class Mage_Sales_Model_Resource_Report_Order_Createdat extends Mage_Sales_Model_
      * Aggregate Orders data by custom field
      *
      * @throws Exception
-     * @param string $aggregationField
      * @param mixed $from
      * @param mixed $to
      * @return $this
      */
-    protected function _aggregateByField($aggregationField, $from, $to): static
+    protected function _aggregateByField(string $aggregationField, $from, $to): static
     {
         // convert input dates to UTC to be comparable with DATETIME fields in DB
         $from = $this->_dateToUtc($from);

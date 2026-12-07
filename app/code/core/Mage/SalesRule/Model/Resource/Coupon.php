@@ -28,7 +28,7 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
      * @throws Mage_Core_Exception_Conflict when another coupon has the new code
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $object->setExpirationDate($object->getExpirationDate() ?: null);
 
@@ -69,7 +69,7 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
      *
      * @param Mage_SalesRule_Model_Rule|int $rule
      */
-    public function loadPrimaryByRule(Mage_SalesRule_Model_Coupon $object, $rule): bool
+    public function loadPrimaryByRule(Mage_SalesRule_Model_Coupon $object, \Mage_SalesRule_Model_Rule|int|string|null $rule): bool
     {
         $read = $this->_getReadAdapter();
 
@@ -141,10 +141,8 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Check if code exists
-     *
-     * @param string $code
      */
-    public function exists($code): bool
+    public function exists(string $code): bool
     {
         $read = $this->_getReadAdapter();
         $select = $read->select();

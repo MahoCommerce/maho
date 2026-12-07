@@ -14,7 +14,7 @@
 class Mage_Downloadable_Helper_Catalog_Product_Configuration extends Mage_Core_Helper_Abstract implements Mage_Catalog_Helper_Product_Configuration_Interface
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Downloadable';
+    protected ?string $_moduleName = 'Mage_Downloadable';
 
     /**
      * Retrieves item links options
@@ -41,10 +41,8 @@ class Mage_Downloadable_Helper_Catalog_Product_Configuration extends Mage_Core_H
 
     /**
      * Retrieves product links section title
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getLinksTitle($product): string
+    public function getLinksTitle(Mage_Catalog_Model_Product $product): string
     {
         $title = $product->getLinksTitle();
         if (strlen($title)) {

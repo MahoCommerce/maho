@@ -88,18 +88,12 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return $this->getUrl('*/system_store', $params);
     }
 
-    /**
-     * @return string
-     */
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         if ($this->hasStoreRootCategory()) {
             return $this->getChildHtml('save_button');
@@ -107,10 +101,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return '';
     }
 
-    /**
-     * @return string
-     */
-    public function getResetButtonHtml()
+    public function getResetButtonHtml(): string
     {
         if ($this->hasStoreRootCategory()) {
             return $this->getChildHtml('reset_button');
@@ -163,18 +154,12 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getTabsHtml()
+    public function getTabsHtml(): string
     {
         return $this->getChildHtml('tabs');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeader()
+    public function getHeader(): string
     {
         if ($this->hasStoreRootCategory()) {
             if ($this->getCategoryId()) {

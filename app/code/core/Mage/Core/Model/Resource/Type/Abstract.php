@@ -14,24 +14,18 @@ abstract class Mage_Core_Model_Resource_Type_Abstract
 {
     /**
      * Name
-     *
-     * @var String
      */
-    protected $_name = '';
+    protected string $_name = '';
 
     /**
      * Entity class
-     *
-     * @var String
      */
-    protected $_entityClass = 'Mage_Core_Model_Resource_Entity_Abstract';
+    protected string $_entityClass = 'Mage_Core_Model_Resource_Entity_Abstract';
 
     /**
      * Retrieve entity type
-     *
-     * @return String
      */
-    public function getEntityClass()
+    public function getEntityClass(): string
     {
         return $this->_entityClass;
     }

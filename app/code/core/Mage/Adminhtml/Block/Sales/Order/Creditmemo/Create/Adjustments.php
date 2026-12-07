@@ -10,10 +10,7 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mage_Adminhtml_Block_Template
 {
-    /**
-     * @var Mage_Sales_Model_Order_Creditmemo
-     */
-    protected $_source;
+    protected ?Mage_Sales_Model_Order_Creditmemo $_source = null;
 
     /**
      * Initialize creditmemo adjustment totals
@@ -62,10 +59,8 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
 
     /**
      * Get label for shipping total based on configuration settings
-     *
-     * @return string
      */
-    public function getShippingLabel()
+    public function getShippingLabel(): string
     {
         $config = Mage::getSingleton('tax/config');
         $source = $this->getSource();

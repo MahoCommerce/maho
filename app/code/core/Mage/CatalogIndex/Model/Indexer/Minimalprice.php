@@ -23,10 +23,7 @@ declare(strict_types=1);
  */
 class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Model_Indexer_Abstract
 {
-    /**
-     * @var Mage_Directory_Model_Currency
-     */
-    protected $_currencyModel;
+    protected ?Mage_Directory_Model_Currency $_currencyModel = null;
 
     /**
      * @var Mage_Customer_Model_Resource_Group_Collection

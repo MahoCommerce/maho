@@ -11,7 +11,7 @@
 class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Model_Resource_Order_Abstract
 {
     #[\Override]
-    protected $_serializableFields   = [
+    protected array $_serializableFields   = [
         'additional_information' => [null, []],
     ];
 
@@ -88,13 +88,12 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
      *
      * @param int $orderId
      * @param int $paymentId
-     * @param string $txnId
      */
     public function loadObjectByTxnId(
         Mage_Sales_Model_Order_Payment_Transaction $transaction,
-        $orderId,
-        $paymentId,
-        $txnId,
+        ?int $orderId,
+        int|string|null $paymentId,
+        string $txnId,
     ): void {
         $select = $this->_getLoadByUniqueKeySelect($orderId, $paymentId, $txnId);
         $data   = $this->_getWriteAdapter()->fetchRow($select);

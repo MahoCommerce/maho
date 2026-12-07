@@ -19,14 +19,14 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_PATH_CUSTOM_ADMIN_PATH            = 'default/admin/url/custom_path';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     /**
      * List of adminhtml front names, by default only "admin"
      *
      * @var list<string>
      */
-    protected $adminFrontNames;
+    protected ?array $adminFrontNames = null;
 
     /**
      * @param RouteParams $params

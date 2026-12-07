@@ -19,7 +19,7 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
      */
     protected const array ALLOWED_CHARS = ['A-Z', '-', '_'];
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
     /** @var array<string, string> */
     protected array $envStore = [];
 

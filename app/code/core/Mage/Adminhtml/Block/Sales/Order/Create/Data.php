@@ -54,10 +54,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
 
     /**
      * Retrieve current order currency code
-     *
-     * @return string
      */
-    public function getCurrentCurrencyCode()
+    public function getCurrentCurrencyCode(): string
     {
         return $this->getStore()->getCurrentCurrencyCode();
     }

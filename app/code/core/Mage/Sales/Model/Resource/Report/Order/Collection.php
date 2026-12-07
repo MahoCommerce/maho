@@ -12,17 +12,13 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
 {
     /**
      * Period format
-     *
-     * @var Maho\Db\Expr
      */
-    protected $_periodFormat;
+    protected ?Maho\Db\Expr $_periodFormat = null;
 
     /**
      * Aggregated Data Table
-     *
-     * @var string
      */
-    protected $_aggregationTable = 'sales/order_aggregated_created';
+    protected string $_aggregationTable = 'sales/order_aggregated_created';
 
     /**
      * Selected columns

@@ -15,20 +15,15 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 {
     /**
      * Tax configuration model
-     *
-     * @var Mage_Tax_Model_Config
      */
-    protected $_config;
+    protected ?Mage_Tax_Model_Config $_config = null;
 
-    /**
-     * @var Mage_Sales_Model_Order
-     */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * @var Mage_Sales_Model_Order|Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Maho\DataObject
      */
-    protected $_source;
+    protected Mage_Sales_Model_Order|Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Maho\DataObject|null $_source = null;
 
     /**
      * Initialize configuration object

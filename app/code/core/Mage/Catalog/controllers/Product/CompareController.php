@@ -12,10 +12,8 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
 {
     /**
      * Customer id
-     *
-     * @var null|int
      */
-    protected $_customerId = null;
+    protected ?int $_customerId = null;
 
     /**
      * Check if module functionality is enabled

@@ -30,19 +30,15 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Prefix of model events
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'customer_address';
+    protected string $_eventPrefix = 'customer_address';
 
     /**
      * Name of event object
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'customer_address';
+    protected string $_eventObject = 'customer_address';
 
     /**
      * List of errors
@@ -298,10 +294,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve HTML address format
-     *
-     * @return \Maho\DataObject
      */
-    public function getHtmlFormat()
+    public function getHtmlFormat(): \Maho\DataObject
     {
         return $this->getConfig()->getFormatByCode('html');
     }
@@ -457,10 +451,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * Add error
      *
-     * @param string $error
      * @return $this
      */
-    public function addError($error): static
+    public function addError(string $error): static
     {
         $this->_errors[] = $error;
         return $this;

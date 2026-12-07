@@ -13,5 +13,5 @@ declare(strict_types=1);
 class Mage_Rule_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Rule';
+    protected ?string $_moduleName = 'Mage_Rule';
 }

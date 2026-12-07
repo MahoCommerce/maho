@@ -27,17 +27,13 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Quote instance
-     *
-     * @var null|Mage_Sales_Model_Quote
      */
-    protected $_quote;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
     /**
      * Customer instance
-     *
-     * @var null|Mage_Customer_Model_Customer
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Whether load only active quote
@@ -48,10 +44,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Loaded order instance
-     *
-     * @var Mage_Sales_Model_Order
      */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * Class constructor. Initialize checkout session namespace
@@ -421,10 +415,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get order instance based on last order ID
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getLastRealOrder()
+    public function getLastRealOrder(): Mage_Sales_Model_Order
     {
         $orderId = $this->getLastRealOrderId();
         if ($this->_order !== null && $orderId == $this->_order->getIncrementId()) {

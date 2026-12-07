@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tabs extends Mage_Adminhtml_Block_Widge
      * @throws Exception
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         /** @var Mage_Adminhtml_Block_Customer_Edit_Tab_Account $block */
         $block = $this->getLayout()->createBlock('adminhtml/customer_edit_tab_account');

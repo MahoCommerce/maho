@@ -16,21 +16,17 @@ class Mage_Payment_Model_Method_Banktransfer extends Mage_Payment_Model_Method_A
 
     /**
      * Payment method code
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = self::PAYMENT_METHOD_BANKTRANSFER_CODE;
+    protected ?string $_code = self::PAYMENT_METHOD_BANKTRANSFER_CODE;
 
     /**
      * Bank Transfer payment block paths
-     *
-     * @var string
      */
     #[\Override]
-    protected $_formBlockType = 'payment/form_banktransfer';
+    protected string $_formBlockType = 'payment/form_banktransfer';
     #[\Override]
-    protected $_infoBlockType = 'payment/info_banktransfer';
+    protected string $_infoBlockType = 'payment/info_banktransfer';
 
     /**
      * Get instructions text from config

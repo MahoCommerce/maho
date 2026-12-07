@@ -16,10 +16,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text extends Mage_Adminht
 {
     /**
      * Format variables pattern
-     *
-     * @var string
      */
-    protected $_variablePattern = '/\\$([a-z0-9_]+)/i';
+    protected string $_variablePattern = '/\\$([a-z0-9_]+)/i';
 
     /**
      * Renders grid column

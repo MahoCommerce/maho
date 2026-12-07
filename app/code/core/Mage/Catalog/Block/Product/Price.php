@@ -23,10 +23,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 {
     /**
      * Price display type
-     *
-     * @var int
      */
-    protected $_priceDisplayType = null;
+    protected ?int $_priceDisplayType = null;
 
     /**
      * The id suffix

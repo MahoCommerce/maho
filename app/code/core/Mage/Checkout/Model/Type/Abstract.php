@@ -42,7 +42,7 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
      *
      * @return Mage_Sales_Model_Quote_Item[]
      */
-    public function getQuoteItems()
+    public function getQuoteItems(): array
     {
         return $this->getQuote()->getAllItems();
     }
@@ -64,10 +64,8 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve customer object
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         return $this->getCustomerSession()->getCustomer();
     }

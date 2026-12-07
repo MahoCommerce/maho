@@ -15,10 +15,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 {
     protected $_handler = '';
 
-    /**
-     * @var \Maho\DataObject
-     */
-    protected $_wsdlVariables = null;
+    protected ?\Maho\DataObject $_wsdlVariables = null;
 
     protected $_loadedFiles = [];
 
@@ -54,10 +51,8 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     /**
      * Get handler
-     *
-     * @return string
      */
-    public function getHandler()
+    public function getHandler(): string
     {
         return $this->_handler;
     }

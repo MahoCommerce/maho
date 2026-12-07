@@ -12,10 +12,8 @@ abstract class Mage_Dataflow_Model_Convert_Parser_Abstract extends Mage_Dataflow
 {
     /**
      * Dataflow batch model
-     *
-     * @var Mage_Dataflow_Model_Batch|null
      */
-    protected $_batch;
+    protected ?Mage_Dataflow_Model_Batch $_batch = null;
 
     protected ?Mage_Dataflow_Model_Batch_Export $_batchExport = null;
 
@@ -23,17 +21,13 @@ abstract class Mage_Dataflow_Model_Convert_Parser_Abstract extends Mage_Dataflow
 
     /**
      * Count parse rows
-     *
-     * @var int
      */
-    protected $_countRows = 0;
+    protected int $_countRows = 0;
 
     /**
      * Retrieve Batch model singleton
-     *
-     * @return Mage_Dataflow_Model_Batch
      */
-    public function getBatchModel()
+    public function getBatchModel(): Mage_Dataflow_Model_Batch
     {
         $this->_batch ??= Mage::getSingleton('dataflow/batch');
         return $this->_batch;

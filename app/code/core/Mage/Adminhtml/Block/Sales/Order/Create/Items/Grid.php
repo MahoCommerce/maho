@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 {
     /**
      * Flag to check can items be move to customer storage
-     *
-     * @var bool
      */
-    protected $_moveToCustomerStorage = true;
+    protected bool $_moveToCustomerStorage = true;
 
     /**
      * Class constructor
@@ -101,10 +99,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns whether the item's gift message is available
-     *
-     * @return bool
      */
-    public function isGiftMessagesAvailable(?Mage_Sales_Model_Quote_Item $item = null)
+    public function isGiftMessagesAvailable(?Mage_Sales_Model_Quote_Item $item = null): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;
@@ -222,9 +218,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Returns the string that contains the 'quantity' title
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return string
      */
-    public function getQtyTitle($item)
+    public function getQtyTitle($item): string
     {
         $prices = $item->getProduct()->getTierPrice();
         if ($prices) {
@@ -290,10 +285,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Get flag for rights to move items to customer storage
-     *
-     * @return bool
      */
-    public function getMoveToCustomerStorage()
+    public function getMoveToCustomerStorage(): bool
     {
         return $this->_moveToCustomerStorage;
     }
@@ -340,10 +333,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the text for the custom price (whether it includes or excludes tax)
-     *
-     * @return string
      */
-    public function getInclExclTaxMessage()
+    public function getInclExclTaxMessage(): string
     {
         if (Mage::helper('tax')->priceIncludesTax($this->getStore())) {
             return Mage::helper('sales')->__('* Enter custom price including tax');
@@ -354,11 +345,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the store
-     *
-     * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         return $this->getQuote()->getStore();
     }
@@ -390,9 +379,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Get order item extra info block
      *
      * @param Mage_Sales_Model_Quote_Item $item
-     * @return Mage_Core_Block_Abstract
      */
-    public function getItemExtraInfo($item)
+    public function getItemExtraInfo($item): Mage_Core_Block_Abstract
     {
         return $this->getLayout()
             ->getBlock('order_item_extra_info')

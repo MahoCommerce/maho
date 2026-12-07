@@ -519,10 +519,8 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Unquote raw string (use for auto-bind)
-     *
-     * @param string $string
      */
-    protected function _unQuote($string): string
+    protected function _unQuote(string $string): string
     {
         $translate = [
             '\\000' => "\000",
@@ -648,10 +646,9 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Split multi statement query
      *
-     * @param string $sql
      * @return list<string>
      */
-    protected function _splitMultiQuery($sql): array
+    protected function _splitMultiQuery(string $sql): array
     {
         return \Maho\Db\Sql\StatementSplitter::split($sql, 'mysql', $this->getSessionSqlMode());
     }
@@ -740,7 +737,7 @@ class Mysql extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn($column) => $column['COLUMN_NAME'] == $columnName);
+        return array_any($describe, fn(array $column) => $column['COLUMN_NAME'] == $columnName);
     }
 
     /**
@@ -998,7 +995,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         return array_map(
-            fn($name) => $name->getUnqualifiedName()->getValue(),
+            fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name) => $name->getUnqualifiedName()->getValue(),
             $tableNames,
         );
     }
@@ -1301,16 +1298,14 @@ class Mysql extends AbstractPdoAdapter
      * @param string|float $value   Raw string
      * @return string|float         Quoted string
      */
-    protected function _quote($value): float|string
+    protected function _quote(string|float $value): float|string
     {
         if (is_float($value)) {
             $value = $this->_convertFloat($value);
             return $value;
         }
         // Fix for null-byte injection
-        if (is_string($value)) {
-            $value = addcslashes($value, "\000\032");
-        }
+        $value = addcslashes($value, "\000\032");
         return $this->_connection->quote($value);
     }
 
@@ -1792,11 +1787,9 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Change table storage engine
      *
-     * @param string $tableName
-     * @param string $engine
      * @param string $schemaName
      */
-    public function changeTableEngine($tableName, $engine, $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
+    public function changeTableEngine(string $tableName, string $engine, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql   = sprintf('ALTER TABLE %s ENGINE=%s', $table, $engine);
@@ -2338,9 +2331,8 @@ class Mysql extends AbstractPdoAdapter
      * Get column definition from description
      *
      * @param  ColumnDescription $options
-     * @param  null|string $ddlType
      */
-    public function getColumnDefinitionFromDescribe($options, $ddlType = null): string
+    public function getColumnDefinitionFromDescribe($options, ?string $ddlType = null): string
     {
         $columnInfo = $this->getColumnCreateByDescribe($options);
         foreach ($columnInfo['options'] as $key => $value) {
@@ -2357,7 +2349,7 @@ class Mysql extends AbstractPdoAdapter
      * @throws \Maho\Exception
      * @throws \Maho\Db\Exception
      */
-    protected function _getColumnDefinition($options, $ddlType = null): string
+    protected function _getColumnDefinition($options, ?string $ddlType = null): string
     {
         // convert keys to uppercase
         $options    = array_change_key_case($options, CASE_UPPER);
@@ -2908,10 +2900,9 @@ class Mysql extends AbstractPdoAdapter
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings
      *
-     * @param string $conditionKey
      * @param mixed $value
      */
-    protected function _transformStringSqlCondition($conditionKey, $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {

@@ -66,26 +66,17 @@ class Mage_Adminhtml_Block_Tax_Rate_Toolbar_Save extends Mage_Adminhtml_Block_Te
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('backButton');
     }
 
-    /**
-     * @return string
-     */
-    public function getResetButtonHtml()
+    public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('resetButton');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('saveButton');
     }

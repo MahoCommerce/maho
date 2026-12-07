@@ -36,12 +36,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Ajax_Serializer extends Mage
 
     /**
      * Initialize grid block under the "Related Products", "Up-sells", "Cross-sells" sections
-     *
-     * @param string $blockName
-     * @param string $getProductFunction
-     * @param string $inputName
      */
-    public function initSerializerBlock($blockName, $getProductFunction, $inputName): void
+    public function initSerializerBlock(string $blockName, string $getProductFunction, string $inputName): void
     {
         if ($block = $this->getLayout()->getBlock($blockName)) {
             $this->setGridBlock($block)

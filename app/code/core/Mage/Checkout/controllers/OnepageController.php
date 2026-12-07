@@ -21,10 +21,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         'review'          => '_getReviewHtml',
     ];
 
-    /**
-     * @var Mage_Sales_Model_Order
-     */
-    protected $_order;
+    protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * Predispatch: should set layout area
@@ -571,9 +568,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
      * Get Order by quoteId
      *
      * @throws Mage_Payment_Model_Info_Exception
-     * @return Mage_Sales_Model_Order
      */
-    protected function _getOrder()
+    protected function _getOrder(): Mage_Sales_Model_Order
     {
         if (is_null($this->_order)) {
             $this->_order = Mage::getModel('sales/order')->load($this->getOnepage()->getQuote()->getId(), 'quote_id');
@@ -702,9 +698,9 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * Prepare JSON formatted data for response to client
      *
-     * @param mixed $response
+     * @param array<string, int|list<string>|string>|array<string, array<int|string, string>|int|string>|array<string, array<string, string>|true> $response
      */
-    protected function _prepareDataJSON($response): \Mage_Core_Controller_Response_Http
+    protected function _prepareDataJSON(array $response): \Mage_Core_Controller_Response_Http
     {
         return $this->getResponse()->setBodyJson($response);
     }

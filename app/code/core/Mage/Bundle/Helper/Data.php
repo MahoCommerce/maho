@@ -13,7 +13,7 @@ class Mage_Bundle_Helper_Data extends Mage_Core_Helper_Abstract
     public const string XML_NODE_BUNDLE_PRODUCT_TYPE = 'global/catalog/product/type/bundle';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Bundle';
+    protected ?string $_moduleName = 'Mage_Bundle';
 
     /**
      * Retrieve array of allowed product types for bundle selection product

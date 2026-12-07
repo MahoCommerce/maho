@@ -22,9 +22,8 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
 {
     /**
      * Whether block should render its content if there are no children (no)
-     * @var bool
      */
-    protected $_dependsOnChildren = true;
+    protected bool $_dependsOnChildren = true;
 
     /**
      * Render the wrapper element html
@@ -81,12 +80,7 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
         if (!$this->hasMayBeInvisible()) {
             return false;
         }
-        foreach ($this->_children as $child) {
-            if ($child->hasWrapperMustBeVisible()) {
-                return false;
-            }
-        }
-        return true;
+        return array_all($this->_children, fn($child) => !$child->hasWrapperMustBeVisible());
     }
 
     public function getElementClass(): ?string

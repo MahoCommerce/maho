@@ -30,7 +30,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      * @var array<string, string>
      */
     #[\Override]
-    protected $_messageTemplates = [
+    protected array $_messageTemplates = [
         self::ERROR_ATTRIBUTE_CODE_IS_NOT_SUPER => 'Attribute with this code is not super',
         self::ERROR_INVALID_PRICE_CORRECTION    => 'Super attribute price correction value is invalid',
         self::ERROR_INVALID_OPTION_VALUE        => 'Invalid option value',
@@ -43,7 +43,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      * @var list<string>
      */
     #[\Override]
-    protected $_particularAttributes = [
+    protected array $_particularAttributes = [
         '_super_products_sku', '_super_attribute_code', '_super_attribute_option',
         '_super_attribute_price_corr', '_super_attribute_price_website',
     ];
@@ -141,7 +141,7 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
      * Is attribute is super-attribute?
      * @param string $attrCode
      */
-    protected function _isAttributeSuper($attrCode): bool
+    protected function _isAttributeSuper(string|float|int|true $attrCode): bool
     {
         return isset($this->_superAttributes[$attrCode]);
     }

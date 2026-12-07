@@ -51,10 +51,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute extends Mage_Ad
 
     /**
      * Retrieve selected products for update
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProducts()
+    public function getProducts(): Mage_Catalog_Model_Resource_Product_Collection
     {
         return $this->_getHelper()->getProducts();
     }
@@ -69,30 +67,24 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute extends Mage_Ad
 
     /**
      * Retrieve back button html code
-     *
-     * @return string
      */
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
     /**
      * Retrieve cancel button html code
-     *
-     * @return string
      */
-    public function getCancelButtonHtml()
+    public function getCancelButtonHtml(): string
     {
         return $this->getChildHtml('reset_button');
     }
 
     /**
      * Retrieve save button html code
-     *
-     * @return string
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }

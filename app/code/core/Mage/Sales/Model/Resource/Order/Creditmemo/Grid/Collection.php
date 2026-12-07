@@ -12,17 +12,11 @@ declare(strict_types=1);
 
 class Mage_Sales_Model_Resource_Order_Creditmemo_Grid_Collection extends Mage_Sales_Model_Resource_Order_Creditmemo_Collection
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_creditmemo_grid_collection';
+    protected string $_eventPrefix    = 'sales_order_creditmemo_grid_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'order_creditmemo_grid_collection';
+    protected string $_eventObject    = 'order_creditmemo_grid_collection';
 
     #[\Override]
     protected function _construct(): void

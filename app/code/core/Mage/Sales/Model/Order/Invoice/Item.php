@@ -17,19 +17,13 @@ declare(strict_types=1);
 class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract implements Mage_Sales_Model_Order_DocumentItemInterface
 {
     #[\Override]
-    protected $_eventPrefix = 'sales_invoice_item';
+    protected string $_eventPrefix = 'sales_invoice_item';
     #[\Override]
-    protected $_eventObject = 'invoice_item';
+    protected string $_eventObject = 'invoice_item';
 
-    /**
-     * @var Mage_Sales_Model_Order_Invoice
-     */
-    protected $_invoice = null;
+    protected ?Mage_Sales_Model_Order_Invoice $_invoice = null;
 
-    /**
-     * @var Mage_Sales_Model_Order_Item|null
-     */
-    protected $_orderItem = null;
+    protected ?Mage_Sales_Model_Order_Item $_orderItem = null;
 
     #[\Override]
     protected function _construct(): void

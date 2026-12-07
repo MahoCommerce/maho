@@ -412,7 +412,7 @@ class FrontendThemeCreate extends BaseMahoCommand
     private function formatAvailableThemes(): array
     {
         $themes = $this->getAvailableThemes();
-        return array_map(fn($theme) => "  • {$theme}", $themes);
+        return array_map(fn(string $theme) => "  • {$theme}", $themes);
     }
 
     /**

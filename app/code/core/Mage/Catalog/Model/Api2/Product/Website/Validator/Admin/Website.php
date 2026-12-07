@@ -53,12 +53,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
 
     /**
      * Validate "Copy To Stores" data and associations.
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Core_Model_Website $website
-     * @param array $data
      */
-    protected function _addErrorsIfCopyToStoresDataIsNotValid($product, $website, $data): static
+    protected function _addErrorsIfCopyToStoresDataIsNotValid(Mage_Catalog_Model_Product $product, Mage_Core_Model_Website $website, array $data): static
     {
         if (isset($data['copy_to_stores'])) {
             foreach ($data['copy_to_stores'] as $storeData) {
@@ -71,12 +67,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
 
     /**
      * Check if it possible to copy from store "store_from"
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Core_Model_Website $website
-     * @param array $storeData
      */
-    protected function _checkStoreFrom($product, $website, $storeData): static
+    protected function _checkStoreFrom(Mage_Catalog_Model_Product $product, Mage_Core_Model_Website $website, array $storeData): static
     {
         if (!isset($storeData['store_from']) || !is_numeric($storeData['store_from'])) {
             $this->_addError(sprintf(
@@ -108,11 +100,8 @@ class Mage_Catalog_Model_Api2_Product_Website_Validator_Admin_Website extends Ma
 
     /**
      * Check if it possible to copy into store "store_to"
-     *
-     * @param Mage_Core_Model_Website $website
-     * @param array $storeData
      */
-    protected function _checkStoreTo($website, $storeData): static
+    protected function _checkStoreTo(Mage_Core_Model_Website $website, array $storeData): static
     {
         if (!isset($storeData['store_to']) || !is_numeric($storeData['store_to'])) {
             $this->_addError(sprintf(

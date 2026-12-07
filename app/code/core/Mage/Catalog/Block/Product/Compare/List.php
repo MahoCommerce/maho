@@ -12,10 +12,8 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 {
     /**
      * Product Compare items collection
-     *
-     * @var Mage_Catalog_Model_Resource_Product_Compare_Item_Collection|null
      */
-    protected $_items;
+    protected ?Mage_Catalog_Model_Resource_Product_Compare_Item_Collection $_items = null;
 
     /**
      * Compare Products comparable attributes cache
@@ -26,11 +24,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Flag which allow/disallow to use link for as low as price
-     *
-     * @var bool
      */
     #[\Override]
-    protected $_useLinkForAsLowAs = false;
+    protected bool $_useLinkForAsLowAs = false;
 
     /**
      * Customer id
@@ -41,11 +37,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
     #[\Override]
-    protected $_mapRenderer = 'msrp_noform';
+    protected string $_mapRenderer = 'msrp_noform';
 
     /**
      * Retrieve url for adding product to wishlist with params
@@ -71,10 +65,8 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Retrieve Product Compare items collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
      */
-    public function getItems()
+    public function getItems(): Mage_Catalog_Model_Resource_Product_Compare_Item_Collection
     {
         if (is_null($this->_items)) {
             $this->_items = Mage::getResourceModel('catalog/product_compare_item_collection')

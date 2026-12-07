@@ -19,7 +19,7 @@ abstract class Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract exten
      *
      * @return $this
      */
-    public function setParentFilter(Mage_Core_Model_Abstract|int $parent)
+    public function setParentFilter(Mage_Core_Model_Abstract|int $parent): static
     {
         if ($parent instanceof Mage_Core_Model_Abstract) {
             $parent = $parent->getId();
@@ -32,7 +32,7 @@ abstract class Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract exten
      *
      * @return $this
      */
-    public function addVisibleOnFrontFilter(int $flag = 1)
+    public function addVisibleOnFrontFilter(int $flag = 1): static
     {
         return $this->addFieldToFilter('is_visible_on_front', $flag);
     }
@@ -42,7 +42,7 @@ abstract class Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract exten
      *
      * @return $this
      */
-    public function setCreatedAtOrder(string $direction = 'desc')
+    public function setCreatedAtOrder(string $direction = 'desc'): static
     {
         return $this->setOrder('created_at', $direction);
     }

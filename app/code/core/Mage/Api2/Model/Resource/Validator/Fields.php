@@ -20,25 +20,19 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
 
     /**
      * Resource
-     *
-     * @var Mage_Api2_Model_Resource
      */
-    protected $_resource;
+    protected ?Mage_Api2_Model_Resource $_resource = null;
 
     /**
      * List of validation rules
      * The key is a field name, a value is array of validation rules for this field
-     *
-     * @var array
      */
-    protected $_validators;
+    protected ?array $_validators = null;
 
     /**
      * List of required fields
-     *
-     * @var array
      */
-    protected $_requiredFields = [];
+    protected array $_requiredFields = [];
 
     /**
      * Construct. Set all depends.
@@ -104,11 +98,9 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      * Converts validation types to Core Helper validation calls
      *
      * @param mixed $value
-     * @param string $type
-     * @param array $options
      * @throws Mage_Core_Exception If validator type is not supported
      */
-    protected function _validateValue($value, $type, $options): bool
+    protected function _validateValue($value, string $type, array $options): bool
     {
         $coreHelper = Mage::helper('core');
         return match ($type) {

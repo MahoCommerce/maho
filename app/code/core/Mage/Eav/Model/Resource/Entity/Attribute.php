@@ -449,7 +449,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return array<string, ColumnDescription>
      */
-    public function describeTable(string $table)
+    public function describeTable(string $table): array
     {
         return $this->_getReadAdapter()->describeTable($table);
     }
@@ -520,7 +520,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param array<int|string> $attributeIds
      * @return list<int|string>
      */
-    public function getValidAttributeIds(array $attributeIds)
+    public function getValidAttributeIds(array $attributeIds): array
     {
         $adapter   = $this->_getReadAdapter();
         $select    = $adapter->select()

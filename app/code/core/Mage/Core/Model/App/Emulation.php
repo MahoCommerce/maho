@@ -65,12 +65,9 @@ class Mage_Core_Model_App_Emulation
     /**
      * Switch to the environment of the store $storeId. Pass the result to stopEnvironmentEmulation() to put back the
      * environment of the caller.
-     *
-     * @param int|string|Mage_Core_Model_Store $storeId
-     * @param string|null $area
      */
     #[\Deprecated(message: 'use Mage_Core_Model_App::emulate()', since: '27.1')]
-    public function startEnvironmentEmulation($storeId, $area = Mage_Core_Model_App_Area::AREA_FRONTEND): \Maho\DataObject
+    public function startEnvironmentEmulation(int|string|Mage_Core_Model_Store $storeId, ?string $area = Mage_Core_Model_App_Area::AREA_FRONTEND): \Maho\DataObject
     {
         $storeId = (int) $this->_app->getStore($storeId)->getId();
         return new \Maho\DataObject(['environment' => $this->start($storeId, $area ?? Mage_Core_Model_App_Area::AREA_FRONTEND)]);

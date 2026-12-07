@@ -16,7 +16,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
     public const string XML_PATH_CONFIGURABLE_ALLOWED_TYPES = 'global/catalog/product/type/configurable/allow_product_types';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Retrieves product configuration options
@@ -169,7 +169,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
         }
 
         $options = array_merge($options, $this->getCustomOptions($item));
-        $isUnConfigured = array_all($options, fn($option) => !$option['value']);
+        $isUnConfigured = array_all($options, fn(array $option) => !$option['value']);
         return $isUnConfigured ? [] : $options;
     }
 
@@ -261,10 +261,8 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
 
     /**
      * Get allowed product types for configurable product
-     *
-     * @return SimpleXMLElement
      */
-    public function getConfigurableAllowedTypes()
+    public function getConfigurableAllowedTypes(): SimpleXMLElement
     {
         return Mage::getConfig()
                 ->getNode(self::XML_PATH_CONFIGURABLE_ALLOWED_TYPES)

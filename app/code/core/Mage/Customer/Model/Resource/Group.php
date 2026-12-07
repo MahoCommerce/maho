@@ -77,7 +77,7 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
      * @return $this
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $group)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $group): static
     {
         /** @var Mage_Customer_Model_Group $group */
         $this->validateDelete($group);
@@ -90,7 +90,7 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
      * @return $this
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $group)
+    protected function _afterDelete(Mage_Core_Model_Abstract $group): static
     {
         $customerCollection = Mage::getResourceModel('customer/customer_collection')
             ->addAttributeToFilter('group_id', $group->getId())

@@ -24,30 +24,18 @@ class Config
      */
     protected $_xml = null;
 
-    /**
-     * @var string
-     */
-    protected $_cacheId = null;
+    protected ?string $_cacheId = null;
 
     /**
      * @var list<string>
      */
-    protected $_cacheTags = [];
+    protected array $_cacheTags = [];
 
-    /**
-     * @var int|null
-     */
-    protected $_cacheLifetime = null;
+    protected ?int $_cacheLifetime = null;
 
-    /**
-     * @var string|false|null
-     */
-    protected $_cacheChecksum = false;
+    protected string|false|null $_cacheChecksum = false;
 
-    /**
-     * @var boolean
-     */
-    protected $_cacheSaved = false;
+    protected bool $_cacheSaved = false;
 
     /**
      * Cache resource object
@@ -58,10 +46,8 @@ class Config
 
     /**
      * Class name of simplexml elements for this configuration
-     *
-     * @var string
      */
-    protected $_elementClass = \Maho\Simplexml\Element::class;
+    protected string $_elementClass = \Maho\Simplexml\Element::class;
 
     /**
      * Xpath describing nodes in configuration that need to be extended
@@ -128,7 +114,7 @@ class Config
      *
      * @return Element[]|false
      */
-    public function getXpath(string $xpath)
+    public function getXpath(string $xpath): array|false
     {
         if (empty($this->_xml)) {
             return false;
@@ -147,10 +133,7 @@ class Config
         return $this;
     }
 
-    /**
-     * @return Mage_Core_Model_Cache
-     */
-    public function getCache()
+    public function getCache(): Mage_Core_Model_Cache
     {
         return $this->_cache;
     }
@@ -164,10 +147,7 @@ class Config
         return $this;
     }
 
-    /**
-     * @return bool
-     */
-    public function getCacheSaved()
+    public function getCacheSaved(): bool
     {
         return $this->_cacheSaved;
     }
@@ -202,7 +182,7 @@ class Config
     /**
      * @return list<string>
      */
-    public function getCacheTags()
+    public function getCacheTags(): array
     {
         return $this->_cacheTags;
     }
@@ -216,10 +196,7 @@ class Config
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
-    public function getCacheLifetime()
+    public function getCacheLifetime(): ?int
     {
         return $this->_cacheLifetime;
     }
@@ -260,7 +237,7 @@ class Config
     /**
      * @return string|false|null
      */
-    public function getCacheChecksum()
+    public function getCacheChecksum(): string|false|null
     {
         return $this->_cacheChecksum;
     }
@@ -365,20 +342,14 @@ class Config
     }
 
     /**
-     * @param string $data
-     * @param string $id
      * @param list<string> $tags
-     * @param int|null $lifetime
      */
-    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
+    protected function _saveCache(string $data, string $id, array $tags = [], ?int $lifetime = null): bool
     {
         return $this->getCache()->save($data, $id, $tags, $lifetime);
     }
 
-    /**
-     * @param string $id
-     */
-    protected function _removeCache($id): bool
+    protected function _removeCache(string $id): bool
     {
         return $this->getCache()->remove($id);
     }
@@ -389,7 +360,7 @@ class Config
      * @param string $filePath
      * @return bool
      */
-    public function loadFile($filePath)
+    public function loadFile(string|false $filePath)
     {
         if (!strlen($filePath)) {
             return false;

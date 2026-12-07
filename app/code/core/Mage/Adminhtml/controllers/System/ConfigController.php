@@ -14,10 +14,8 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
 
     /**
      * Whether current section is allowed
-     *
-     * @var bool
      */
-    protected $_isSectionAllowedFlag = true;
+    protected bool $_isSectionAllowedFlag = true;
 
     /**
      * The table rates export has no section parameter, so check the Shipping Methods section here.

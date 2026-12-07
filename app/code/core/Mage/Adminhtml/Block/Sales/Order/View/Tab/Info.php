@@ -23,10 +23,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve source model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getSource()
+    public function getSource(): Mage_Sales_Model_Order
     {
         return $this->getOrder();
     }
@@ -69,10 +67,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve gift options container block html
-     *
-     * @return string
      */
-    public function getGiftOptionsHtml()
+    public function getGiftOptionsHtml(): string
     {
         return $this->getChildHtml('gift_options');
     }

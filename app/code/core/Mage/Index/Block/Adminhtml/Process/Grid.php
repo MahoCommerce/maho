@@ -14,10 +14,8 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 {
     /**
      * Process model
-     *
-     * @var Mage_Index_Model_Process
      */
-    protected $_processModel;
+    protected ?Mage_Index_Model_Process $_processModel = null;
 
     /**
      * Mass-action block

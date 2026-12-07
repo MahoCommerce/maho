@@ -162,10 +162,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $this->getAddress()->getId() && $this->getAddress()->getId() == $defaultShipping;
     }
 
-    /**
-     * @return Mage_Customer_Model_Customer
-     */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         return Mage::getSingleton('customer/session')->getCustomer();
     }

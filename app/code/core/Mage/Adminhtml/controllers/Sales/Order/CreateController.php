@@ -45,10 +45,8 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Retrieve quote object
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    protected function _getQuote()
+    protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_getSession()->getQuote();
     }

@@ -23,9 +23,8 @@ class Mage_Oauth_Model_Resource_Nonce extends Mage_Core_Model_Resource_Db_Abstra
      * Delete old entries
      *
      * @param int $minutes Delete entries older than
-     * @return int
      */
-    public function deleteOldEntries(int $minutes)
+    public function deleteOldEntries(int $minutes): int
     {
         if ($minutes > 0) {
             $adapter = $this->_getWriteAdapter();

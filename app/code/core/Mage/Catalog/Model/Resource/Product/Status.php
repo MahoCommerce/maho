@@ -25,11 +25,8 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve product attribute (public method for status model)
-     *
-     * @param string $attributeCode
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getProductAttribute($attributeCode)
+    public function getProductAttribute(string $attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_getProductAttribute($attributeCode);
     }

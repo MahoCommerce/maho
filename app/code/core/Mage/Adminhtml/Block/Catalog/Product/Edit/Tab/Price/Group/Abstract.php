@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * One group price or tier price of the product, as the price attribute of the product holds it.
@@ -20,10 +22,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 {
     /**
      * Form element instance
-     *
-     * @var \Maho\Data\Form\Element\AbstractElement
      */
-    protected $_element;
+    protected ?\Maho\Data\Form\Element\AbstractElement $_element = null;
 
     /**
      * The code of each customer group, by group ID
@@ -226,10 +226,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve default value for website
-     *
-     * @return int
      */
-    public function getDefaultWebsite()
+    public function getDefaultWebsite(): int
     {
         if ($this->isShowWebsiteColumn() && !$this->isAllowChangeWebsite()) {
             return Mage::app()->getStore($this->getProduct()->getStoreId())->getWebsiteId();
@@ -239,10 +237,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve 'add group price item' button HTML
-     *
-     * @return string
      */
-    public function getAddButtonHtml()
+    public function getAddButtonHtml(): string
     {
         $this->getChild('add_button')->setData('aria_labelledby', $this->getElement()->getHtmlId() . '-label');
         return $this->getChildHtml('add_button');
@@ -288,10 +284,8 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Check group price attribute scope is global
-     *
-     * @return bool
      */
-    public function isScopeGlobal()
+    public function isScopeGlobal(): bool
     {
         return $this->getAttribute()->isScopeGlobal();
     }

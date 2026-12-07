@@ -19,10 +19,8 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
 {
     /**
      * Form element
-     *
-     * @var \Maho\Data\Form\Element\AbstractElement|null
      */
-    protected $_element = null;
+    protected ?\Maho\Data\Form\Element\AbstractElement $_element = null;
 
     /**
      * List of bundle product options
@@ -87,10 +85,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this;
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement|null
-     */
-    public function getElement()
+    public function getElement(): ?\Maho\Data\Form\Element\AbstractElement
     {
         return $this->_element;
     }
@@ -104,7 +99,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'add_selection_button',
@@ -146,26 +141,17 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getAddButtonHtml()
+    public function getAddButtonHtml(): string
     {
         return $this->getChildHtml('add_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getCloseSearchButtonHtml()
+    public function getCloseSearchButtonHtml(): string
     {
         return $this->getChildHtml('close_search_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getAddSelectionButtonHtml()
+    public function getAddSelectionButtonHtml(): string
     {
         return $this->getChildHtml('add_selection_button');
     }
@@ -221,26 +207,17 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
                 ->getChild('add_button')->getId();
     }
 
-    /**
-     * @return string
-     */
-    public function getOptionDeleteButtonHtml()
+    public function getOptionDeleteButtonHtml(): string
     {
         return $this->getChildHtml('option_delete_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getSelectionHtml()
+    public function getSelectionHtml(): string
     {
         return $this->getChildHtml('selection_template');
     }
 
-    /**
-     * @return string
-     */
-    public function getTypeSelectHtml()
+    public function getTypeSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('adminhtml/html_select')
             ->setData([
@@ -254,10 +231,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $select->getHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getRequireSelectHtml()
+    public function getRequireSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('adminhtml/html_select')
             ->setData([

@@ -17,6 +17,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
 
     /**
      * Check if product can be configured
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function canConfigure($product = null): bool
@@ -27,6 +28,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
     /**
      * Check is product available for sale
      * Gift cards are always available (no stock management)
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function isSalable($product = null): bool
@@ -88,9 +90,10 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * @return list<Mage_Catalog_Model_Product>|string
      * @throws Mage_Core_Exception_Input when the delivery date is not a date in the format Y-m-d, or when a name,
      *     an email or the message is not a text
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function prepareForCartAdvanced(Maho\DataObject $buyRequest, $product = null, $processMode = null)
+    public function prepareForCartAdvanced(Maho\DataObject $buyRequest, $product = null, ?string $processMode = null): array|string
     {
         $result = parent::prepareForCartAdvanced($buyRequest, $product, $processMode);
 
@@ -265,6 +268,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
 
     /**
      * Check if product has required options
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function hasRequiredOptions($product = null): bool
@@ -276,6 +280,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
     /**
      * Check if product has options
      * Gift cards always have options (amount selection, recipient info)
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function hasOptions($product = null): bool

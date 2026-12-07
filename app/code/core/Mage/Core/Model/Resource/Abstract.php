@@ -110,13 +110,9 @@ abstract class Mage_Core_Model_Resource_Abstract
      * Format date to internal format
      *
      * @see Mage_Core_Model_Locale::formatDateForDb()
-     *
-     * @param int|string|DateTime|bool|null $date
-     * @param bool $withTime
-     * @return string|null
      */
     #[\Deprecated(message: 'since 26.5 Use Mage::app()->getLocale()->formatDateForDb() instead')]
-    public function formatDate($date, $withTime = true)
+    public function formatDate(int|string|DateTime|bool|null $date, bool $withTime = true): ?string
     {
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);
@@ -137,12 +133,10 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Serialize specified field in an object
      *
-     * @param string $field
      * @param mixed $defaultValue
-     * @param bool $unsetEmpty
      * @return $this
      */
-    protected function _serializeField(\Maho\DataObject $object, $field, $defaultValue = null, $unsetEmpty = false): static
+    protected function _serializeField(\Maho\DataObject $object, string $field, $defaultValue = null, bool $unsetEmpty = false): static
     {
         $value = $object->getData($field);
         if (empty($value)) {
@@ -164,10 +158,9 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Unserialize \Maho\DataObject field in an object
      *
-     * @param string $field
      * @param mixed $defaultValue
      */
-    protected function _unserializeField(\Maho\DataObject $object, $field, $defaultValue = null): void
+    protected function _unserializeField(\Maho\DataObject $object, string $field, $defaultValue = null): void
     {
         $value = $object->getData($field);
         if (empty($value)) {
@@ -204,7 +197,7 @@ abstract class Mage_Core_Model_Resource_Abstract
      * @param string $table
      * @return array<string, mixed> the value of each column, as prepareColumnValue() of the adapter returns it
      */
-    protected function _prepareDataForTable(\Maho\DataObject $object, $table)
+    protected function _prepareDataForTable(\Maho\DataObject $object, ?string $table): array
     {
         $data = [];
         $fields = $this->_getReadAdapter()->describeTable($table);
@@ -230,10 +223,9 @@ abstract class Mage_Core_Model_Resource_Abstract
      * Prepare value for save
      *
      * @param mixed $value
-     * @param string $type
      * @return mixed
      */
-    protected function _prepareTableValueForSave($value, $type)
+    protected function _prepareTableValueForSave($value, string $type)
     {
         if ($type == 'decimal' || $type == 'numeric' || $type == 'float') {
             return Mage::app()->getLocale()->getNumber($value);

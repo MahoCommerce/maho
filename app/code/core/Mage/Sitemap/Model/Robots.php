@@ -247,7 +247,7 @@ class Mage_Sitemap_Model_Robots
                 return true;
             }
             $path = trim($parts[1]);
-            return array_all(explode('/', $path), fn($segment) => strcasecmp(trim($segment, '*$'), $frontName) !== 0);
+            return array_all(explode('/', $path), fn(string $segment) => strcasecmp(trim($segment, '*$'), $frontName) !== 0);
         }));
     }
 

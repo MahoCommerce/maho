@@ -68,10 +68,8 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Retrieve Purchased Separately HTML select
-     *
-     * @return string
      */
-    public function getPurchasedSeparatelySelect()
+    public function getPurchasedSeparatelySelect(): string
     {
         $select = $this->getLayout()->createBlock('adminhtml/html_select')
             ->setName('product[links_purchased_separately]')

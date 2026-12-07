@@ -12,39 +12,29 @@ class Mage_Tax_Model_Sales_Total_Quote_Shipping extends Mage_Sales_Model_Quote_A
 {
     /**
      * Tax calculation model
-     *
-     * @var Mage_Tax_Model_Calculation
      */
-    protected $_calculator = null;
+    protected ?Mage_Tax_Model_Calculation $_calculator = null;
 
     /**
      * Tax configuration object
-     *
-     * @var Mage_Tax_Model_Config
      */
-    protected $_config = null;
+    protected ?Mage_Tax_Model_Config $_config = null;
 
     /**
      * Tax helper instance
-     *
-     * @var Mage_Tax_Helper_Data|null
      */
-    protected $_helper = null;
+    protected ?Mage_Tax_Helper_Data $_helper = null;
 
     /**
      * Flag which is initialized when collect method is started and catalog prices include tax.
      * It is used for checking if store tax and customer tax requests are similar
-     *
-     * @var bool
      */
-    protected $_areTaxRequestsSimilar = false;
+    protected bool $_areTaxRequestsSimilar = false;
 
     /**
      * Request which can be used for tax rate calculation
-     *
-     * @var \Maho\DataObject|null
      */
-    protected $_storeTaxRequest = null;
+    protected ?\Maho\DataObject $_storeTaxRequest = null;
 
     /**
      * Class constructor

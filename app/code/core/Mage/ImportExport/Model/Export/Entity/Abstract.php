@@ -53,10 +53,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Entity type id.
-     *
-     * @var int|null
      */
-    protected $_entityTypeId;
+    protected ?int $_entityTypeId = null;
 
     /**
      * Error codes with arrays of corresponding row numbers.
@@ -72,17 +70,13 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Error counter.
-     *
-     * @var int
      */
-    protected $_errorsCount = 0;
+    protected int $_errorsCount = 0;
 
     /**
      * Limit of errors after which pre-processing will exit.
-     *
-     * @var int
      */
-    protected $_errorsLimit = 100;
+    protected int $_errorsLimit = 100;
 
     /**
      * Attributes with index (not label) value.
@@ -96,7 +90,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @var array<string, string>
      */
-    protected $_messageTemplates = [];
+    protected array $_messageTemplates = [];
 
     /**
      * Parameters.
@@ -110,35 +104,29 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @var list<string>
      */
-    protected $_particularAttributes = [];
+    protected array $_particularAttributes = [];
 
     /**
      * Permanent entity columns.
      *
      * @var list<string>
      */
-    protected $_permanentAttributes = [];
+    protected array $_permanentAttributes = [];
 
     /**
      * Number of entities processed by validation.
-     *
-     * @var int
      */
-    protected $_processedEntitiesCount = 0;
+    protected int $_processedEntitiesCount = 0;
 
     /**
      * Number of rows processed by validation.
-     *
-     * @var int
      */
-    protected $_processedRowsCount = 0;
+    protected int $_processedRowsCount = 0;
 
     /**
      * Source model.
-     *
-     * @var Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    protected $_writer;
+    protected ?Mage_ImportExport_Model_Export_Adapter_Abstract $_writer = null;
 
     /**
      * Array of pairs store ID to its code.
@@ -416,10 +404,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Entity type ID getter.
-     *
-     * @return int|null
      */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): ?int
     {
         return $this->_entityTypeId;
     }
@@ -443,10 +429,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Returns error counter value.
-     *
-     * @return int
      */
-    public function getErrorsCount()
+    public function getErrorsCount(): int
     {
         return $this->_errorsCount;
     }
@@ -461,20 +445,16 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Returns number of checked entities.
-     *
-     * @return int
      */
-    public function getProcessedEntitiesCount()
+    public function getProcessedEntitiesCount(): int
     {
         return $this->_processedEntitiesCount;
     }
 
     /**
      * Returns number of checked rows.
-     *
-     * @return int
      */
-    public function getProcessedRowsCount()
+    public function getProcessedRowsCount(): int
     {
         return $this->_processedRowsCount;
     }

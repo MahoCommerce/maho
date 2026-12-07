@@ -21,12 +21,11 @@ interface Mage_Api_Model_Acl_Assert_Interface
      * privileges, respectively.
      *
      * @param ?string $privilege
-     * @return ?bool
      */
     public function assert(
         Mage_Api_Model_Acl $acl,
         ?Mage_Api_Model_Acl_Role $role = null,
         ?Mage_Api_Model_Acl_Resource $resource = null,
         $privilege = null,
-    );
+    ): ?bool;
 }

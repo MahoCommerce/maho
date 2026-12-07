@@ -72,6 +72,6 @@ final class CustomAttributesNormalizer implements NormalizerInterface, Normalize
      */
     private function hasBackendAccess(array $resourceIds): bool
     {
-        return array_any($resourceIds, fn($resourceId) => BackendAccess::isGrantedBy($this->security->isGranted(...), $resourceId));
+        return array_any($resourceIds, fn(string $resourceId) => BackendAccess::isGrantedBy($this->security->isGranted(...), $resourceId));
     }
 }

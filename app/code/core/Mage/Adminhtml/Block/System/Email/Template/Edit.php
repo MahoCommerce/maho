@@ -128,74 +128,47 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return string
-     */
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getToggleButtonHtml()
+    public function getToggleButtonHtml(): string
     {
         return $this->getChildHtml('toggle_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getResetButtonHtml()
+    public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('reset_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getToPlainButtonHtml()
+    public function getToPlainButtonHtml(): string
     {
         return $this->getChildHtml('to_plain_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getToHtmlButtonHtml()
+    public function getToHtmlButtonHtml(): string
     {
         return $this->getChildHtml('to_html_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getPreviewButtonHtml()
+    public function getPreviewButtonHtml(): string
     {
         return $this->getChildHtml('preview_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getLoadButtonHtml()
+    public function getLoadButtonHtml(): string
     {
         return $this->getChildHtml('load_button');
     }
@@ -212,10 +185,8 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Return header text for form
-     *
-     * @return string
      */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($this->getEditMode()) {
             return Mage::helper('adminhtml')->__('Edit Email Template');
@@ -225,10 +196,8 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Return form block HTML
-     *
-     * @return string
      */
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         return $this->getChildHtml('form');
     }

@@ -29,10 +29,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve default value for giftmessage sender
-     *
-     * @return string
      */
-    public function getDefaultSender()
+    public function getDefaultSender(): string
     {
         if (!$this->getItem()) {
             return '';

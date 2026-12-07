@@ -144,10 +144,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Remove index data for specifuc product
-     *
-     * @param   mixed $product
      */
-    public function cleanup($product): static
+    public function cleanup(\Mage_Catalog_Model_Product $product): static
     {
         $store = $product->getNeedStoreForReindex() === true ? $this->_getStores() : null;
         $this->_getResource()->clear(true, true, true, true, true, $product, $store);

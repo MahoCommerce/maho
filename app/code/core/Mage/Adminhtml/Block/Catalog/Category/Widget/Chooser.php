@@ -160,7 +160,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _isParentSelectedCategory($node): bool
+    protected function _isParentSelectedCategory(\Maho\DataObject $node): bool
     {
         $allChildrenIds = array_keys($node->getAllChildNodes());
         $selectedChildren = array_intersect($this->getSelectedCategories(), $allChildrenIds);
@@ -169,11 +169,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
 
     /**
      * Adds some extra params to categories collection
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
     #[\Override]
-    public function getCategoryCollection()
+    public function getCategoryCollection(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return parent::getCategoryCollection()->addAttributeToSelect('url_key')->addAttributeToSelect('is_anchor');
     }

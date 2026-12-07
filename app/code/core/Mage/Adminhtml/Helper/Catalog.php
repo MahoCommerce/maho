@@ -13,28 +13,22 @@ declare(strict_types=1);
 class Mage_Adminhtml_Helper_Catalog extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     /**
      * Attribute Tab block name for product edit
-     *
-     * @var string|null
      */
-    protected $_attributeTabBlock = null;
+    protected ?string $_attributeTabBlock = null;
 
     /**
      * Attribute Tab block name for category edit
-     *
-     * @var string
      */
-    protected $_categoryAttributeTabBlock;
+    protected ?string $_categoryAttributeTabBlock = null;
 
     /**
      * Retrieve Attribute Tab Block Name for Product Edit
-     *
-     * @return string|null
      */
-    public function getAttributeTabBlock()
+    public function getAttributeTabBlock(): ?string
     {
         return $this->_attributeTabBlock;
     }

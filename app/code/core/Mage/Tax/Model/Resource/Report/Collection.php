@@ -10,17 +10,12 @@
 
 class Mage_Tax_Model_Resource_Report_Collection extends Mage_Sales_Model_Resource_Report_Collection_Abstract
 {
-    /**
-     * @var Maho\Db\Expr
-     */
-    protected $_periodFormat;
+    protected ?Maho\Db\Expr $_periodFormat = null;
 
     /**
      * Aggregated Data Table
-     *
-     * @var string
      */
-    protected $_aggregationTable = 'tax/tax_order_aggregated_created';
+    protected string $_aggregationTable = 'tax/tax_order_aggregated_created';
 
     /**
      * @var array<string, string|\Maho\Db\Expr>

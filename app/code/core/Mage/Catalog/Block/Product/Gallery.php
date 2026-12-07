@@ -14,7 +14,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($headBlock = $this->getLayout()->getBlock('head')) {
             $headBlock->setTitle($this->getProduct()->getMetaTitle());
@@ -30,19 +30,15 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return Mage::registry('product');
     }
 
-    /**
-     * @return \Maho\Data\Collection
-     */
-    public function getGalleryCollection()
+    public function getGalleryCollection(): \Maho\Data\Collection
     {
         return $this->getProduct()->getMediaGalleryImages();
     }
 
     /**
-     * @return \Maho\DataObject|null
      * @throws Exception
      */
-    public function getCurrentImage()
+    public function getCurrentImage(): ?\Maho\DataObject
     {
         $imageId = $this->getRequest()->getParam('image');
         $image = null;

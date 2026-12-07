@@ -63,18 +63,12 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         return $this->getProduct()->getCompositeReadonly();
     }
 
-    /**
-     * @return string
-     */
-    public function getAddButtonHtml()
+    public function getAddButtonHtml(): string
     {
         return $this->getChildHtml('add_button');
     }
 
-    /**
-     * @return string
-     */
-    public function getOptionsBoxHtml()
+    public function getOptionsBoxHtml(): string
     {
         return $this->getChildHtml('options_box');
     }
@@ -92,20 +86,14 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle extends Mage_A
         return Mage::registry('product');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('bundle')->__('Bundle Items');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('bundle')->__('Bundle Items');
     }

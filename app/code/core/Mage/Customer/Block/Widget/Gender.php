@@ -38,10 +38,8 @@ class Mage_Customer_Block_Widget_Gender extends Mage_Customer_Block_Widget_Abstr
 
     /**
      * Get current customer from session
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer
     {
         return Mage::getSingleton('customer/session')->getCustomer();
     }

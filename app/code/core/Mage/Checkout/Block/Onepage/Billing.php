@@ -12,17 +12,13 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 {
     /**
      * Sales Quote Billing Address instance
-     *
-     * @var Mage_Sales_Model_Quote_Address|null
      */
-    protected $_address;
+    protected ?Mage_Sales_Model_Quote_Address $_address = null;
 
     /**
      * Customer Taxvat Widget block
-     *
-     * @var Mage_Customer_Block_Widget_Taxvat
      */
-    protected $_taxvat;
+    protected ?Mage_Customer_Block_Widget_Taxvat $_taxvat = null;
 
     /**
      * Initialize billing address step
@@ -128,10 +124,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     /**
      * Return Customer Address Middle Name
      * If Sales Quote Address Middle Name is not defined - return Customer Middle Name
-     *
-     * @return string|null
      */
-    public function getMiddlename()
+    public function getMiddlename(): ?string
     {
         $middlename = $this->getAddress()->getMiddlename();
         if (empty($middlename) && $this->getQuote()->getCustomer()) {

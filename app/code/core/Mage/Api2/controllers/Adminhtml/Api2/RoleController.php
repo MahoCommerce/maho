@@ -302,10 +302,9 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
     /**
      * Get users possessing the role
      *
-     * @param int $id
      * @return array|mixed
      */
-    protected function _getUsers($id)
+    protected function _getUsers(int $id)
     {
         if ($this->getRequest()->getParam('in_role_users') != '') {
             return $this->getRequest()->getParam('in_role_users');
@@ -328,11 +327,9 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
     /**
      * Take away user role
      *
-     * @param int $adminId
-     * @param int $roleId
      * @return $this
      */
-    protected function _deleteUserFromRole($adminId, $roleId): static
+    protected function _deleteUserFromRole(int $adminId, int $roleId): static
     {
         /** @var Mage_Api2_Model_Resource_Acl_Global_Role $resourceModel */
         $resourceModel = Mage::getResourceModel('api2/acl_global_role');
@@ -343,11 +340,9 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
     /**
      * Give user a role
      *
-     * @param int $adminId
-     * @param int $roleId
      * @return $this
      */
-    protected function _addUserToRole($adminId, $roleId): static
+    protected function _addUserToRole(int $adminId, int $roleId): static
     {
         /** @var Mage_Api2_Model_Resource_Acl_Global_Role $resourceModel */
         $resourceModel = Mage::getResourceModel('api2/acl_global_role');

@@ -31,7 +31,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @var list<string>
      */
     #[\Override]
-    protected $_customizableContainerTypes = [self::DHL_CONTENT_TYPE_NON_DOC];
+    protected array $_customizableContainerTypes = [self::DHL_CONTENT_TYPE_NON_DOC];
 
     /**
      * Code of the carrier
@@ -40,18 +40,14 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Rate request data
-     *
-     * @var Mage_Shipping_Model_Rate_Request|\Maho\DataObject|null
      */
-    protected $_request = null;
+    protected Mage_Shipping_Model_Rate_Request|\Maho\DataObject|null $_request = null;
 
     /**
      * Raw rate request data
-     *
-     * @var \Maho\DataObject|null
      */
     #[\Override]
-    protected $_rawRequest = null;
+    protected ?\Maho\DataObject $_rawRequest = null;
 
     /**
      * Rate result data
@@ -63,10 +59,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Countries parameters data
-     *
-     * @var SimpleXMLElement|null
      */
-    protected $_countryParams = null;
+    protected ?SimpleXMLElement $_countryParams = null;
 
     /**
      * Errors placeholder
@@ -81,39 +75,31 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * @var list<array{service: string, data: array{term: string|false, price_total: float|string}}>|null
      */
     #[\Override]
-    protected $_rates = [];
+    protected ?array $_rates = [];
 
     /**
      * Carrier's code
-     *
-     * @var string
      */
     #[\Override]
-    protected $_code = self::CODE;
+    protected ?string $_code = self::CODE;
 
     /**
      * Free Method config path
-     *
-     * @var string
      */
     #[\Override]
-    protected $_freeMethod = 'free_method_nondoc';
+    protected string $_freeMethod = 'free_method_nondoc';
 
     /**
      * Max weight without fee
-     *
-     * @var int
      */
-    protected $_maxWeight = 70;
+    protected int $_maxWeight = 70;
 
     private bool $roundWeights = true;
 
     /**
      * Flag if response is for shipping label creating
-     *
-     * @var bool
      */
-    protected $_isShippingLabelFlag = false;
+    protected bool $_isShippingLabelFlag = false;
 
     /**
      * Request variables array
@@ -134,10 +120,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Flag that shows if shipping is domestic
-     *
-     * @var bool
      */
-    protected $_isDomestic = false;
+    protected bool $_isDomestic = false;
 
     /**
      * Dhl International Class constructor
@@ -156,10 +140,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Returns value of given variable
      *
      * @param mixed $origValue
-     * @param string $pathToValue
      * @return mixed
      */
-    protected function _getDefaultValue($origValue, $pathToValue)
+    protected function _getDefaultValue($origValue, string $pathToValue)
     {
         if (!$origValue) {
             $origValue = Mage::getStoreConfig(
@@ -520,10 +503,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Convert item weight to needed weight based on config weight unit dimensions
      *
      * @param float $weight
-     * @param bool $maxWeight
      * @param string|bool $configWeightUnit
      */
-    protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = false): float
+    protected function _getWeight($weight, bool $maxWeight = false, $configWeightUnit = false): float
     {
         if ($maxWeight) {
             $configWeightUnit = Mage_Core_Model_Locale::WEIGHT_KILOGRAM;
@@ -795,7 +777,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      *
      * @param string $request
      */
-    protected function _getQuotesFromServer($request): string
+    protected function _getQuotesFromServer(string|false $request): string
     {
         $client = \Maho\Http\Client::create([
             'max_redirects' => 0,
@@ -1373,11 +1355,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Generation Shipment Details Node according to origin region
      *
-     * @param SimpleXMLElement $xml
      * @param Mage_Shipping_Model_Rate_Request|\Maho\DataObject $rawRequest
-     * @param string $originRegion
      */
-    protected function _shipmentDetails($xml, $rawRequest, $originRegion = ''): void
+    protected function _shipmentDetails(SimpleXMLElement $xml, ?\Maho\DataObject $rawRequest, string $originRegion = ''): void
     {
         $nodeShipmentDetails = $xml->addChild('ShipmentDetails', '', '');
         $nodeShipmentDetails->addChild('NumberOfPieces', (string) count($rawRequest->getPackages()));
@@ -1663,9 +1643,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get final price for shipping method with handling fee per package
      *
-     * @param float $cost
+     * @param float|int|string|null $cost
      * @param string $handlingType
-     * @param float $handlingFee
+     * @param float|int|string|null $handlingFee
      */
     #[\Override]
     protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float

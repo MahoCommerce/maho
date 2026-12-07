@@ -39,11 +39,9 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Event prefix for observer
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'tag';
+    protected string $_eventPrefix = 'tag';
 
     /**
      * This flag means should we or not add base popularity on tag load
@@ -89,10 +87,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Getter for addBasePopularity flag
-     *
-     * @return bool
      */
-    public function getAddBasePopularity()
+    public function getAddBasePopularity(): bool
     {
         return $this->_addBasePopularity;
     }
@@ -280,7 +276,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
@@ -289,12 +285,11 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * Save tag relation with product, customer and store
      *
-     * @param int $productId
      * @param int $customerId
      * @param int $storeId
      * @return string - relation add status
      */
-    public function saveRelation($productId, $customerId, $storeId): string
+    public function saveRelation(int $productId, ?int $customerId, ?int $storeId): string
     {
         /** @var Mage_Tag_Model_Tag_Relation $relationModel */
         $relationModel = Mage::getModel('tag/tag_relation');
@@ -394,7 +389,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->hasData('tag_assigned_products')) {
             $tagRelationModel = Mage::getModel('tag/tag_relation');

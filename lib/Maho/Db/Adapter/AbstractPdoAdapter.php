@@ -868,7 +868,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             // Use DBAL Platform for platform-agnostic concatenation
             // MySQL uses CONCAT(), PostgreSQL uses ||
             // Convert Expr objects to strings as DBAL expects string arguments
-            $strings = array_map(fn($item) => (string) $item, $data);
+            $strings = array_map(fn(string|\Maho\Db\Expr $item) => (string) $item, $data);
             return new Expr($this->getPlatform()->getConcatExpression(...$strings));
         }
         // CONCAT_WS not in DBAL - use platform-specific implementation
@@ -1869,7 +1869,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
         $schemaManager = $this->_connection->createSchemaManager();
         $names = $schemaManager->introspectTableNames();
         // Use getUnqualifiedName()->getValue() to get unquoted table name
-        return array_map(fn($name) => $name->getUnqualifiedName()->getValue(), $names);
+        return array_map(fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name) => $name->getUnqualifiedName()->getValue(), $names);
     }
 
     /**

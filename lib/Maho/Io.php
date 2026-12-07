@@ -22,10 +22,8 @@ abstract class Io implements IoInterface
     /**
      * If this variable is set to true, our library will be able to automatically
      * create non-existent directories
-     *
-     * @var bool
      */
-    protected $_allowCreateFolders = false;
+    protected bool $_allowCreateFolders = false;
 
     /**
      * Allow automatically create non-existent directories
@@ -55,10 +53,7 @@ abstract class Io implements IoInterface
         return '/';
     }
 
-    /**
-     * @param mixed $path
-     */
-    public function getCleanPath($path): string
+    public function getCleanPath(string $path): string
     {
         if (empty($path)) {
             return './';

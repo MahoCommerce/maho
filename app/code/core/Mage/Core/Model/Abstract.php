@@ -17,19 +17,15 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 {
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
-    protected $_eventPrefix = 'core_abstract';
+    protected string $_eventPrefix = 'core_abstract';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getObject() in this case
-     *
-     * @var string
      */
-    protected $_eventObject = 'object';
+    protected string $_eventObject = 'object';
 
     /**
      * Original data that was loaded
@@ -47,10 +43,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Resource model instance
-     *
-     * @var Mage_Core_Model_Resource_Db_Abstract
      */
-    protected $_resource;
+    protected ?Mage_Core_Model_Resource_Db_Abstract $_resource = null;
 
     /**
      * Name of the resource collection model
@@ -66,23 +60,19 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @var string|bool|list<string>
      */
-    protected $_cacheTag    = false;
+    protected string|bool|array $_cacheTag    = false;
 
     /**
      * Flag which can stop data saving after before save
      * Can be used for next sequence: we check data in _beforeSave, if data are
      * not valid - we can set this flag to false value and save process will be stopped
-     *
-     * @var bool
      */
-    protected $_dataSaveAllowed = true;
+    protected bool $_dataSaveAllowed = true;
 
     /**
      * Flag which allow detect object state: is it new object (without id) or existing one (with id)
-     *
-     * @var bool|null
      */
-    protected $_isObjectNew     = null;
+    protected ?bool $_isObjectNew     = null;
 
     /**
      * Standard model initialization
@@ -381,10 +371,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * This method can help detect if object just created in _afterSave method
      * problem is what in after save object has id and we can't detect what object was
      * created in this transaction
-     *
-     * @return bool
      */
-    public function isObjectNew(?bool $flag = null)
+    public function isObjectNew(?bool $flag = null): bool
     {
         if ($flag !== null) {
             $this->_isObjectNew = $flag;
@@ -413,7 +401,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return list<string>|false
      */
-    public function getCacheTags()
+    public function getCacheTags(): array|false
     {
         $tags = false;
         if ($this->_cacheTag) {

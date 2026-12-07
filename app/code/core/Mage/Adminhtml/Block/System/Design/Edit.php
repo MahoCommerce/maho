@@ -74,10 +74,7 @@ class Mage_Adminhtml_Block_System_Design_Edit extends Mage_Adminhtml_Block_Widge
         return $this->getUrl('*/*/validate', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
-    public function getHeader()
+    public function getHeader(): string
     {
         if (Mage::registry('design')->getId()) {
             return Mage::helper('core')->__('Edit Design Change');

@@ -15,10 +15,8 @@ class Mage_Index_Model_Observer
 
     /**
      * Indexer model
-     *
-     * @var Mage_Index_Model_Indexer
      */
-    protected $_indexer;
+    protected ?Mage_Index_Model_Indexer $_indexer = null;
 
     public function __construct()
     {

@@ -21,33 +21,25 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * Collection size
      *
      * Size of collection which may has a manual limitation
-     *
-     * @var int
      */
-    protected $_collectionSize;
+    protected ?int $_collectionSize = null;
 
     /**
      * Current page
-     *
-     * @var int
      */
-    protected $_currentPage;
+    protected ?int $_currentPage = null;
 
     /**
      * Last page
-     *
-     * @var int
      */
-    protected $_lastPage;
+    protected ?int $_lastPage = null;
 
     /**
      * Return collection size
      *
      * It may be limited by manual
-     *
-     * @return int
      */
-    public function getCollectionSize()
+    public function getCollectionSize(): int
     {
         if ($this->_collectionSize === null) {
             $this->_collectionSize = $this->getCollection()->getSize();
@@ -62,11 +54,9 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * Return number of current page
      *
      * If current page is grate then total count of page current page will be equals total count of page
-     *
-     * @return int
      */
     #[\Override]
-    public function getCurrentPage()
+    public function getCurrentPage(): int
     {
         if ($this->_currentPage === null) {
             $page = abs((int) $this->getRequest()->getParam($this->getPageVarName()));
@@ -150,22 +140,18 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * Return total number of collection
      *
      * It may be limited by manual
-     *
-     * @return int
      */
     #[\Override]
-    public function getTotalNum()
+    public function getTotalNum(): int
     {
         return $this->getCollectionSize();
     }
 
     /**
      * Return number of last page
-     *
-     * @return int
      */
     #[\Override]
-    public function getLastPageNum()
+    public function getLastPageNum(): int
     {
         if ($this->_lastPage === null) {
             $this->_lastPage = (int) ceil($this->getCollectionSize() / $this->getLimit());

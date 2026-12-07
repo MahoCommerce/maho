@@ -551,11 +551,10 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Create PDF from image string using HTML/CSS approach
      *
-     * @param string $imageString
      * @param string $filename
      * @return string|false
      */
-    protected function createPdfFromImageString($imageString, $filename = 'label'): string|false
+    protected function createPdfFromImageString(string $imageString, ?string $filename = 'label'): string|false
     {
         $html = $this->createHtmlFromImageString($imageString);
         if (!$html) {
@@ -568,10 +567,9 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Create HTML from image string
      *
-     * @param string $imageString
      * @return string|false
      */
-    protected function createHtmlFromImageString($imageString): false|string
+    protected function createHtmlFromImageString(string $imageString): false|string
     {
         $image = imagecreatefromstring($imageString);
         if (!$image) {

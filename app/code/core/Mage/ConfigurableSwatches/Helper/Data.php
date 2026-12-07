@@ -16,7 +16,7 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
     public const string CONFIG_PATH_LIST_SWATCH_ATTRIBUTE = 'configswatches/general/product_list_attribute';
 
     #[\Override]
-    protected $_moduleName = 'Mage_ConfigurableSwatches';
+    protected ?string $_moduleName = 'Mage_ConfigurableSwatches';
 
     protected ?bool $_enabled = null;
     /**
@@ -81,10 +81,8 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Determine if an attribute should be a swatch
-     *
-     * @param int|Mage_Eav_Model_Entity_Attribute_Abstract|null $attr
      */
-    public function attrIsSwatchType($attr): bool
+    public function attrIsSwatchType(int|Mage_Eav_Model_Entity_Attribute_Abstract|null $attr): bool
     {
         if ($attr instanceof \Maho\DataObject) {
             $attr = $attr->getId();

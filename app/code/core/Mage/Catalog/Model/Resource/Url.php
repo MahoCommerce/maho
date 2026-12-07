@@ -50,10 +50,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Limit products for select
-     *
-     * @var int
      */
-    protected $_productLimit                = 250;
+    protected int $_productLimit                = 250;
 
     #[\Override]
     protected function _construct(): void
@@ -148,12 +146,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Get last used increment part of rewrite request path
-     *
-     * @param string $prefix
-     * @param string $suffix
-     * @param int $storeId
      */
-    public function getLastUsedRewriteRequestIncrement($prefix, $suffix, $storeId): int
+    public function getLastUsedRewriteRequestIncrement(string $prefix, string $suffix, int $storeId): int
     {
         $adapter = $this->_getWriteAdapter();
         $requestPathField = new Maho\Db\Expr($adapter->quoteIdentifier('request_path'));
@@ -1310,11 +1304,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Delete rewrite path record from the database with RP checking.
      *
-     * @param string $requestPath
-     * @param int $storeId
      * @param bool $rp whether check rewrite option to be "Redirect = Permanent"
      */
-    public function deleteRewriteRecord($requestPath, $storeId, $rp = false): void
+    public function deleteRewriteRecord(string $requestPath, int $storeId, bool $rp = false): void
     {
         $conditions =  [
             'store_id = ?' => $storeId,

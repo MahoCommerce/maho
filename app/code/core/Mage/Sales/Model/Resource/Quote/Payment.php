@@ -11,7 +11,7 @@
 class Mage_Sales_Model_Resource_Quote_Payment extends Mage_Sales_Model_Resource_Abstract
 {
     #[\Override]
-    protected $_serializableFields   = [
+    protected array $_serializableFields   = [
         'additional_information' => [null, []],
     ];
 

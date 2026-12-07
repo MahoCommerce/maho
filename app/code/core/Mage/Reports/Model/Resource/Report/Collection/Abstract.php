@@ -43,24 +43,18 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Does filters should be applied
-     *
-     * @var bool
      */
-    protected $_applyFilters       = true;
+    protected bool $_applyFilters       = true;
 
     /**
      * Is totals
-     *
-     * @var bool
      */
-    protected $_isTotals           = false;
+    protected bool $_isTotals           = false;
 
     /**
      * Is subtotals
-     *
-     * @var bool
      */
-    protected $_isSubTotals        = false;
+    protected bool $_isSubTotals        = false;
 
     /**
      * The SQL expression of each aggregated column, keyed by the column ID

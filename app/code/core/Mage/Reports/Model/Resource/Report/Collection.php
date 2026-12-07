@@ -12,26 +12,20 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
 {
     /**
      * From value
-     *
-     * @var DateTime
      */
-    protected $_from;
+    protected ?DateTime $_from = null;
 
     /**
      * To value
-     *
-     * @var DateTime
      */
-    protected $_to;
+    protected ?DateTime $_to = null;
 
     protected ?string $_period = null;
 
     /**
      * Model object
-     *
-     * @var Mage_Reports_Model_Report
      */
-    protected $_model;
+    protected ?Mage_Reports_Model_Report $_model = null;
 
     /**
      * Intervals

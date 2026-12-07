@@ -21,10 +21,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 {
     /**
      * Current scope (store Id)
-     *
-     * @var int|null
      */
-    protected $_storeId;
+    protected ?int $_storeId = null;
 
     /**
      * Set store scope
@@ -32,7 +30,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param int|string|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store): static
+    public function setStore(int|string|\Mage_Core_Model_Store|null $store): static
     {
         $this->setStoreId(Mage::app()->getStore($store)->getId());
         return $this;
@@ -78,11 +76,10 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * Retrieve attributes load select
      *
      * @param array<int|string|null> $attributeIds the attribute IDs, as the parent method declares them
-     * @return Maho\Db\Select
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _getLoadAttributesSelect(string $table, array $attributeIds = [])
+    protected function _getLoadAttributesSelect(string $table, array $attributeIds = []): Maho\Db\Select
     {
         if (empty($attributeIds)) {
             $attributeIds = $this->_selectAttributes;
@@ -147,10 +144,9 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param Maho\Db\Select $select
      * @param string $table
      * @param string $type
-     * @return Maho\Db\Select
      */
     #[\Override]
-    protected function _addLoadAttributesSelectValues($select, $table, $type)
+    protected function _addLoadAttributesSelectValues($select, $table, $type): Maho\Db\Select
     {
         $storeId = $this->getStoreId();
         if ($storeId) {
@@ -211,7 +207,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param object $attribute
      * @param string $tableAlias
      * @param list<string> $condition the SQL conditions of the join
-     * @param string $fieldCode
+     * @param int|string|null $fieldCode
      * @param string $fieldAlias
      * @return $this
      */

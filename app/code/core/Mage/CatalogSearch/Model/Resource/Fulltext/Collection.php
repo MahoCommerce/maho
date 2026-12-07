@@ -24,31 +24,23 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Sort order by relevance
-     *
-     * @var int
      */
-    protected $_relevanceSortOrder = SORT_DESC;
+    protected int $_relevanceSortOrder = SORT_DESC;
 
     /**
      * Sort by relevance flag
-     *
-     * @var bool
      */
-    protected $_sortByRelevance = false;
+    protected bool $_sortByRelevance = false;
 
     /**
      * Is search filter applied flag
-     *
-     * @var bool
      */
-    protected $_isSearchFiltersApplied = false;
+    protected bool $_isSearchFiltersApplied = false;
 
     /**
      * Retrieve query model object
-     *
-     * @return Mage_CatalogSearch_Model_Query
      */
-    protected function _getQuery()
+    protected function _getQuery(): Mage_CatalogSearch_Model_Query
     {
         return Mage::helper('catalogsearch')->getQuery();
     }
@@ -59,7 +51,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      * @param string $query
      * @return $this
      */
-    public function addSearchFilter($query): static
+    public function addSearchFilter(?string $query): static
     {
         return $this;
     }
@@ -70,7 +62,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
      * @return $this
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         if (!$this->_isSearchFiltersApplied) {
             $this->_applySearchFilters();

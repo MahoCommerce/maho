@@ -20,10 +20,7 @@ class Mage_Adminhtml_Block_Report_Refresh_Statistics_Grid extends Mage_Adminhtml
         $this->setUseAjax(false);
     }
 
-    /**
-     * @return string
-     */
-    protected function _getUpdatedAt(string $reportCode)
+    protected function _getUpdatedAt(string $reportCode): string
     {
         $flag = Mage::getModel('reports/flag')->setReportFlagCode($reportCode)->loadSelf();
         if (!$flag->hasData()) {

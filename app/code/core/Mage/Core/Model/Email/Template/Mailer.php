@@ -111,7 +111,7 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
      * @param int $templateId
      * @return $this
      */
-    public function setTemplateId($templateId)
+    public function setTemplateId($templateId): static
     {
         return $this->setData('template_id', $templateId);
     }

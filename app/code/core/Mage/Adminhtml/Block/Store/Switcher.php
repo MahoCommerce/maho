@@ -22,10 +22,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
      */
     protected $_storeVarName = 'store';
 
-    /**
-     * @var bool
-     */
-    protected $_hasDefaultOption = true;
+    protected bool $_hasDefaultOption = true;
 
     public function __construct()
     {
@@ -72,9 +69,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * @param Mage_Core_Model_Website|int|string $website
-     * @return Mage_Core_Model_Resource_Store_Group_Collection
      */
-    public function getGroupCollection($website)
+    public function getGroupCollection($website): Mage_Core_Model_Resource_Store_Group_Collection
     {
         if (!$website instanceof Mage_Core_Model_Website) {
             $website = Mage::getModel('core/website')->load($website);
@@ -94,9 +90,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * @param Mage_Core_Model_Store_Group|int|string $group
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection($group)
+    public function getStoreCollection($group): Mage_Core_Model_Resource_Store_Collection
     {
         if (!$group instanceof Mage_Core_Model_Store_Group) {
             $group = Mage::getModel('core/store_group')->load($group);
@@ -193,10 +188,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * Set/Get whether the switcher should show default option
-     *
-     * @return bool
      */
-    public function hasDefaultOption(?bool $hasDefaultOption = null)
+    public function hasDefaultOption(?bool $hasDefaultOption = null): bool
     {
         if ($hasDefaultOption !== null) {
             $this->_hasDefaultOption = $hasDefaultOption;

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implements Mage_Widget_Block_Interface
 {
     /**
@@ -20,10 +22,8 @@ class Mage_Sales_Block_Widget_Guest_Form extends Mage_Core_Block_Template implem
 
     /**
      * Select element for choosing registry type
-     *
-     * @return string
      */
-    public function getTypeSelectHtml()
+    public function getTypeSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('core/html_select')
             ->setData([

@@ -114,9 +114,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      * Prepare custom option data for saving by model. Used for custom option add and update
      *
      * @param array $data
-     * @param string $groupType
      */
-    protected function _prepareAdditionalFields(&$data, $groupType)
+    protected function _prepareAdditionalFields(&$data, string $groupType)
     {
         if (is_array($data['additional_fields'])) {
             if ($groupType != Mage_Catalog_Model_Product_Option::OPTION_GROUP_SELECT) {
@@ -317,10 +316,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Check is type in allowed set
-     *
-     * @param string $type
      */
-    protected function _isTypeAllowed($type): bool
+    protected function _isTypeAllowed(string $type): bool
     {
         $allowedTypes = [];
         foreach ($this->types() as $optionType) {

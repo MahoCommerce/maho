@@ -49,18 +49,14 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Quote address
-     *
-     * @var null|Mage_Sales_Model_Quote_Address
      */
-    protected $_address = null;
+    protected ?Mage_Sales_Model_Quote_Address $_address = null;
 
     /**
      * Defines if method Mage_SalesRule_Model_Validator::reset() wasn't called
      * Used for clearing applied rule ids in Quote and in Address
-     *
-     * @var bool
      */
-    protected $_isFirstTimeResetRun = true;
+    protected bool $_isFirstTimeResetRun = true;
 
     /**
      * Information about item totals for rules, by rule ID
@@ -77,10 +73,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Defines if rule with stop further rules is already applied
-     *
-     * @var bool
      */
-    protected $_stopFurtherRules = false;
+    protected bool $_stopFurtherRules = false;
 
     /** @var array<int, list<array{qty: float, rate: float}>> */
     private array $appliedPercentageRules = [];
@@ -130,10 +124,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Get address object which can be used for discount calculation
-     *
-     * @return  Mage_Sales_Model_Quote_Address
      */
-    protected function _getAddress(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _getAddress(Mage_Sales_Model_Quote_Item_Abstract $item): Mage_Sales_Model_Quote_Address
     {
         if ($this->_address) {
             $address = $this->_address;
@@ -147,12 +139,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Check if rule can be applied for specific address/quote/customer
-     *
-     * @param   Mage_SalesRule_Model_Rule $rule
-     * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  bool
      */
-    protected function _canProcessRule($rule, $address)
+    protected function _canProcessRule(Mage_SalesRule_Model_Rule $rule, Mage_Sales_Model_Quote_Address $address): bool
     {
         if ($rule->hasIsValidForAddress($address) && !$address->isObjectNew()) {
             return $rule->getIsValidForAddress($address);
@@ -798,24 +786,16 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Round the amount with deltas collected
-     *
-     * @param string $key
-     * @param float $amount
-     * @param Mage_Core_Model_Store $store
      */
-    protected function _roundWithDeltas($key, $amount, $store): float
+    protected function _roundWithDeltas(string $key, float $amount, Mage_Core_Model_Store $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_roundingDeltas);
     }
 
     /**
      * Round the amount with deltas collected
-     *
-     * @param string $key
-     * @param float $amount
-     * @param Mage_Core_Model_Store $store
      */
-    protected function _roundWithDeltasForBase($key, $amount, $store): float
+    protected function _roundWithDeltasForBase(string $key, float $amount, Mage_Core_Model_Store $store): float
     {
         return $this->roundDiscountWithDelta((float) $amount, (string) $key, $store, $this->_baseRoundingDeltas);
     }
@@ -1291,12 +1271,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Set coupon code to address if $rule contains validated coupon
      *
-     * @param  Mage_Sales_Model_Quote_Address $address
-     * @param  Mage_SalesRule_Model_Rule $rule
-     *
      * @return $this
      */
-    protected function _maintainAddressCouponCode($address, $rule): static
+    protected function _maintainAddressCouponCode(Mage_Sales_Model_Quote_Address $address, Mage_SalesRule_Model_Rule $rule): static
     {
         /*
         Rule is a part of rules collection, which includes only rules with 'No Coupon' type or with validated coupon.
@@ -1312,11 +1289,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Add rule discount description label to address object
-     *
-     * @param   Mage_Sales_Model_Quote_Address $address
-     * @param   Mage_SalesRule_Model_Rule $rule
      */
-    protected function _addDiscountDescription($address, $rule): static
+    protected function _addDiscountDescription(Mage_Sales_Model_Quote_Address $address, Mage_SalesRule_Model_Rule $rule): static
     {
         $description = $address->getDiscountDescriptionArray();
         $ruleLabel = $rule->getStoreLabel($address->getQuote()->getStore());
@@ -1385,9 +1359,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return discount item qty
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param Mage_SalesRule_Model_Rule $rule
      */
-    protected function _getItemQty($item, $rule): float
+    protected function _getItemQty($item, Mage_SalesRule_Model_Rule $rule): float
     {
         return $this->getRuleQty((float) $item->getTotalQty(), $rule);
     }
@@ -1435,7 +1408,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @return Mage_Core_Helper_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::helper()')]
-    protected function _getHelper(string $name)
+    protected function _getHelper(string $name): Mage_Core_Helper_Abstract|false
     {
         return Mage::helper($name);
     }

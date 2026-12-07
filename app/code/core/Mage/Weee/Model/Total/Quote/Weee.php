@@ -15,19 +15,15 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
 {
     /**
      * Store model
-     *
-     * @var Mage_Core_Model_Store
      */
     #[\Override]
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Tax configuration object
-     *
-     * @var Mage_Tax_Model_Config
      */
     #[\Override]
-    protected $_config;
+    protected ?Mage_Tax_Model_Config $_config = null;
 
     /**
      * Initialize Weee totals collector
@@ -88,10 +84,9 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
     /**
      * Calculate item fixed tax and prepare information for discount and regular taxation
      *
-     * @param   Mage_Sales_Model_Quote_Item_Abstract $item
      * @return  bool Whether tax was affected
      */
-    protected function _process(Mage_Sales_Model_Quote_Address $address, $item): bool
+    protected function _process(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item): bool
     {
         if (!$this->_weeeHelper->isEnabled($this->_store)) {
             return false;
@@ -223,11 +218,9 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
     /**
      * Get the default store rate
      *
-     * @param Mage_Sales_Model_Quote_Address $address
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @return mixed
      */
-    protected function _customerRatePercent($address, $item)
+    protected function _customerRatePercent(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item)
     {
         $taxCalculationModel = Mage::getSingleton('tax/calculation');
 
@@ -277,7 +270,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      */
-    protected function _resetItemData($item): void
+    protected function _resetItemData(\Maho\DataObject $item): void
     {
         $this->_weeeHelper->setApplied($item, []);
 
@@ -342,7 +335,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      *
      * @param  Mage_Core_Model_Store $store
      */
-    public function setStore($store): void
+    public function setStore(?\Mage_Core_Model_Store $store): void
     {
         $this->_store = $store;
     }

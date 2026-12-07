@@ -317,7 +317,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
      * @param string $aggregation One of Mage_Sales_Model_Resource_Report_Bestsellers::AGGREGATION_XXX constants
      * @return $this
      */
-    protected function _updateRatingPos($aggregation): static
+    protected function _updateRatingPos(string $aggregation): static
     {
         $aggregationTable   = $this->getTable('sales/bestsellers_aggregated_' . $aggregation);
 

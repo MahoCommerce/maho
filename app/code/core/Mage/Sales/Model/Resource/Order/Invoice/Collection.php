@@ -15,25 +15,17 @@ declare(strict_types=1);
  */
 class Mage_Sales_Model_Resource_Order_Invoice_Collection extends Mage_Sales_Model_Resource_Order_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix    = 'sales_order_invoice_collection';
+    protected string $_eventPrefix    = 'sales_order_invoice_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject    = 'order_invoice_collection';
+    protected string $_eventObject    = 'order_invoice_collection';
 
     /**
      * Order field for setOrderFilter
-     *
-     * @var string
      */
     #[\Override]
-    protected $_orderField     = 'order_id';
+    protected string $_orderField     = 'order_id';
 
     #[\Override]
     protected function _construct()

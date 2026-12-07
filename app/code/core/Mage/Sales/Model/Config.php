@@ -15,7 +15,7 @@ class Mage_Sales_Model_Config
     /**
      * @return Mage_Core_Model_Abstract|false
      */
-    public function getQuoteRuleConditionInstance(string $type)
+    public function getQuoteRuleConditionInstance(string $type): Mage_Core_Model_Abstract|false
     {
         return Mage::getConfig()->getNodeClassInstance("global/sales/quote/rule/conditions/$type");
     }
@@ -23,7 +23,7 @@ class Mage_Sales_Model_Config
     /**
      * @return Mage_Core_Model_Abstract|false
      */
-    public function getQuoteRuleActionInstance(string $type)
+    public function getQuoteRuleActionInstance(string $type): Mage_Core_Model_Abstract|false
     {
         return Mage::getConfig()->getNodeClassInstance("global/sales/quote/rule/actions/$type");
     }

@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 {
     /**
      * Part for building some blocks names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_controller = 'urlrewrite';
+    protected string $_controller = 'urlrewrite';
 
     /**
      * Generated buttons html cache

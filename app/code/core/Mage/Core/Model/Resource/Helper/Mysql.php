@@ -53,10 +53,8 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
     /**
      * Correct limitation of queries with UNION
      * No need to do additional actions on MySQL
-     *
-     * @return Maho\Db\Select
      */
-    public function limitUnion(Maho\Db\Select $select)
+    public function limitUnion(Maho\Db\Select $select): Maho\Db\Select
     {
         return $select;
     }
@@ -101,9 +99,8 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Field can be with 'dot' delimiter.
      *
      * @param bool   $reverse OPTIONAL
-     * @return string
      */
-    protected function _truncateAliasName(string $field, bool $reverse = false)
+    protected function _truncateAliasName(string $field, bool $reverse = false): string
     {
         $string = $field;
         if (!is_numeric($field) && (str_contains($field, '.'))) {
@@ -235,15 +232,10 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
     /**
      * Add prepared column group_concat expression
      *
-     * @param Maho\Db\Select $select
      * @param string $fieldAlias Field alias which will be added with column group_concat expression
      * @param string $fields
-     * @param string $groupConcatDelimiter
-     * @param string $fieldsDelimiter
-     * @param string $additionalWhere
-     * @return Maho\Db\Select
      */
-    public function addGroupConcatColumn($select, $fieldAlias, $fields, $groupConcatDelimiter = ',', $fieldsDelimiter = '', $additionalWhere = '')
+    public function addGroupConcatColumn(Maho\Db\Select $select, string $fieldAlias, $fields, string $groupConcatDelimiter = ',', string $fieldsDelimiter = '', string $additionalWhere = ''): Maho\Db\Select
     {
         if (is_array($fields)) {
             $fieldExpr = $this->_getReadAdapter()->getConcatSql($fields, $fieldsDelimiter);

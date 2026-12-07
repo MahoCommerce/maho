@@ -25,7 +25,7 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
     public const int ERROR_QTY_INCREMENTS =    2;
 
     #[\Override]
-    protected $_moduleName = 'Mage_CatalogInventory';
+    protected ?string $_moduleName = 'Mage_CatalogInventory';
 
     /**
      * All product types registry in scope of quantity availability
@@ -40,7 +40,7 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $productTypeId
      * @return bool
      */
-    public function isQty($productTypeId)
+    public function isQty(?string $productTypeId)
     {
         $this->getIsQtyTypeIds();
         return self::$_isQtyTypeIds[$productTypeId] ?? false;

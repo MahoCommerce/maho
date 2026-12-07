@@ -12,10 +12,8 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
 {
     /**
      * Top menu data tree
-     *
-     * @var \Maho\Data\Tree\Node
      */
-    protected $_menu;
+    protected ?\Maho\Data\Tree\Node $_menu = null;
 
     /**
      * Current entity key

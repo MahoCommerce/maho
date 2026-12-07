@@ -70,10 +70,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Product instance
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * The option rows of the product save, as the admin form or the API sends them
@@ -84,10 +82,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Value instance
-     *
-     * @var Mage_Catalog_Model_Product_Option_Value
      */
-    protected $_valueInstance;
+    protected ?Mage_Catalog_Model_Product_Option_Value $_valueInstance = null;
 
     /**
      * The values of the option, by value ID
@@ -153,10 +149,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve value instance
-     *
-     * @return Mage_Catalog_Model_Product_Option_Value
      */
-    public function getValueInstance()
+    public function getValueInstance(): Mage_Catalog_Model_Product_Option_Value
     {
         if (!$this->_valueInstance) {
             $this->_valueInstance = Mage::getSingleton('catalog/product_option_value');
@@ -426,7 +420,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @return $this
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $this->getValueInstance()->unsetValues();
         if (is_array($this->getData('values'))) {
@@ -466,7 +460,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @param int|string $optionId
      * @return $this
      */
-    public function deletePrices($optionId): static
+    public function deletePrices(int|string|null $optionId): static
     {
         $this->getResource()->deletePrices($optionId);
         return $this;
@@ -478,7 +472,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @param int|string $optionId
      * @return $this
      */
-    public function deleteTitles($optionId): static
+    public function deleteTitles(int|string|null $optionId): static
     {
         $this->getResource()->deleteTitles($optionId);
         return $this;
@@ -509,10 +503,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Get collection of values for current option
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Option_Value_Collection
      */
-    public function getValuesCollection()
+    public function getValuesCollection(): Mage_Catalog_Model_Resource_Product_Option_Value_Collection
     {
         return $this->getValueInstance()
             ->getValuesCollection($this);
@@ -558,7 +550,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @param int $newProductId
      * @return $this
      */
-    public function duplicate($oldProductId, $newProductId): static
+    public function duplicate(int|string|null $oldProductId, int|string|null $newProductId): static
     {
         $this->getResource()->duplicate($this, $oldProductId, $newProductId);
 

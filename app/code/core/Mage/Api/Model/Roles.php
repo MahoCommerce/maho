@@ -20,10 +20,8 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
 {
     /**
      * Filters
-     *
-     * @var array
      */
-    protected $_filters;
+    protected ?array $_filters = null;
 
     #[\Override]
     protected function _construct(): void
@@ -48,7 +46,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * @return array|false|\Maho\Simplexml\Element
      */
-    public function getResourcesTree()
+    public function getResourcesTree(): array|false|\Maho\Simplexml\Element
     {
         return $this->_buildResourcesArray(null, null, 0, null, true);
     }
@@ -56,7 +54,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * @return array|false|\Maho\Simplexml\Element
      */
-    public function getResourcesList()
+    public function getResourcesList(): array|false|\Maho\Simplexml\Element
     {
         return $this->_buildResourcesArray();
     }
@@ -64,35 +62,27 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     /**
      * @return array|false|\Maho\Simplexml\Element
      */
-    public function getResourcesList2D()
+    public function getResourcesList2D(): array|false|\Maho\Simplexml\Element
     {
         return $this->_buildResourcesArray(null, null, 0, true);
     }
 
-    /**
-     * @return array
-     */
-    public function getRoleUsers()
+    public function getRoleUsers(): array
     {
         return $this->getResource()->getRoleUsers($this);
     }
 
     /**
-     * @param string|null $parentName
-     * @param int $level
-     * @param bool|null $represent2Darray
-     * @param bool $rawNodes
-     * @param string $module
      * @return array|false|\Maho\Simplexml\Element
      */
     protected function _buildResourcesArray(
         ?\Maho\Simplexml\Element $resource = null,
-        $parentName = null,
-        $level = 0,
-        $represent2Darray = null,
-        $rawNodes = false,
-        $module = 'adminhtml',
-    ) {
+        ?string $parentName = null,
+        int $level = 0,
+        ?bool $represent2Darray = null,
+        bool $rawNodes = false,
+        string $module = 'adminhtml',
+    ): array|false|\Maho\Simplexml\Element {
         static $result;
 
         if (is_null($resource)) {

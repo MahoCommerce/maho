@@ -157,10 +157,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->_cssClass;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getCssProperty()
+    public function getCssProperty(): ?string
     {
         return $this->getRenderer()->renderCss();
     }

@@ -42,9 +42,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
      *
      * @param string $valueId
      * @param int|string|null $store
-     * @return array
      */
-    public function info($valueId, $store = null)
+    public function info($valueId, $store = null): array
     {
         /** @var Mage_Catalog_Model_Product_Option_Value $productOptionValue */
         $productOptionValue = Mage::getModel('catalog/product_option_value')->load($valueId);

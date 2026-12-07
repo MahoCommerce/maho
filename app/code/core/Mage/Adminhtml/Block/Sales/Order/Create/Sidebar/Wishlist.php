@@ -15,11 +15,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
 {
     /**
      * Storage action on selected item
-     *
-     * @var string
      */
     #[\Override]
-    protected $_sidebarStorageAction = 'add_wishlist_item';
+    protected string $_sidebarStorageAction = 'add_wishlist_item';
 
     #[\Override]
     protected function _construct(): void
@@ -29,10 +27,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
         $this->setDataId('wishlist');
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Wishlist');
     }

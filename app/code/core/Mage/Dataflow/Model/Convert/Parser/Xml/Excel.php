@@ -12,10 +12,8 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
 {
     /**
      * Simple Xml object
-     *
-     * @var SimpleXMLElement|null
      */
-    protected $_xmlElement;
+    protected ?SimpleXMLElement $_xmlElement = null;
 
     /**
      * Field list

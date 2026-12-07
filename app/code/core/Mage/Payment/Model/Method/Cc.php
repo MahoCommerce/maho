@@ -11,9 +11,9 @@
 class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
 {
     #[\Override]
-    protected $_formBlockType = 'payment/form_cc';
+    protected string $_formBlockType = 'payment/form_cc';
     #[\Override]
-    protected $_infoBlockType = 'payment/info_cc';
+    protected string $_infoBlockType = 'payment/info_cc';
     protected bool $_canSaveCc = false;
 
     /**
@@ -184,7 +184,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * @param string $expYear
      * @param string $expMonth
      */
-    protected function _validateExpDate($expYear, $expMonth): bool
+    protected function _validateExpDate(?string $expYear, ?string $expMonth): bool
     {
         $date = Mage::app()->getLocale()->utcToStore();
         if (!$expYear || !$expMonth || ((int) $date->format('Y') > $expYear)
@@ -198,7 +198,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
     /**
      * @param string $type
      */
-    public function otherCcType($type): bool
+    public function otherCcType(?string $type): bool
     {
         return $type == 'OT';
     }
@@ -208,7 +208,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      *
      * @param string $ccNumber
      */
-    public function validateCcNum($ccNumber): bool
+    public function validateCcNum(?string $ccNumber): bool
     {
         $cardNumber = strrev($ccNumber);
         $numSum = 0;
@@ -246,7 +246,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      *
      * @param string $ccNumber
      */
-    public function validateCcNumOther($ccNumber): int|false
+    public function validateCcNumOther(?string $ccNumber): int|false
     {
         return preg_match('/^\\d+$/', $ccNumber);
     }

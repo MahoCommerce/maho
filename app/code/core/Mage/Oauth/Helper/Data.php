@@ -41,14 +41,12 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
     public const string QUERY_PARAM_REJECTED = 'rejected';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Oauth';
+    protected ?string $_moduleName = 'Mage_Oauth';
 
     /**
      * Available endpoints list
-     *
-     * @var array
      */
-    protected $_endpoints = [
+    protected array $_endpoints = [
         self::ENDPOINT_AUTHORIZE_ADMIN,
         self::ENDPOINT_AUTHORIZE_ADMIN_SIMPLE,
         self::ENDPOINT_INITIATE,
@@ -161,7 +159,7 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
         parse_str($callback['query'] ?? '', $callbackParams);
         return array_all(
             $requiredParams,
-            fn($value, $name) => array_key_exists($name, $callbackParams) && $callbackParams[$name] === $value,
+            fn(array|string $value, $name) => array_key_exists($name, $callbackParams) && $callbackParams[$name] === $value,
         );
     }
 
@@ -231,13 +229,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Send Email to Token owner
-     *
-     * @param string $userEmail
-     * @param string $userName
-     * @param string $applicationName
-     * @param string $status
      */
-    public function sendNotificationOnTokenStatusChange(#[\SensitiveParameter] $userEmail, #[\SensitiveParameter] $userName, $applicationName, $status): void
+    public function sendNotificationOnTokenStatusChange(#[\SensitiveParameter] string $userEmail, #[\SensitiveParameter] string $userName, string $applicationName, string $status): void
     {
         /** @var Mage_Core_Model_Email_Template $mailTemplate */
         $mailTemplate = Mage::getModel('core/email_template');
@@ -285,10 +278,8 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve oauth_token param from request
-     *
-     * @return string|null
      */
-    public function getOauthToken()
+    public function getOauthToken(): ?string
     {
         return $this->_getRequest()->getParam('oauth_token');
     }

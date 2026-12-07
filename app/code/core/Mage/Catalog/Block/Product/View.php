@@ -22,11 +22,9 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
 {
     /**
      * Default MAP renderer type
-     *
-     * @var string
      */
     #[\Override]
-    protected $_mapRenderer = 'msrp_item';
+    protected string $_mapRenderer = 'msrp_item';
 
     /**
      * Add meta information from product to head block

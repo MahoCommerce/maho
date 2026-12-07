@@ -17,10 +17,7 @@ declare(strict_types=1);
  */
 class Mage_Api2_Block_Adminhtml_Attribute_Tab_Resource extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * @var Mage_Api2_Model_Acl_Global_Rule_Tree|false
-     */
-    protected $_treeModel = false;
+    protected Mage_Api2_Model_Acl_Global_Rule_Tree|false $_treeModel = false;
 
     public function __construct()
     {
@@ -56,42 +53,34 @@ class Mage_Api2_Block_Adminhtml_Attribute_Tab_Resource extends Mage_Adminhtml_Bl
 
     /**
      * Check if everything is allowed
-     *
-     * @return bool
      */
-    public function getEverythingAllowed()
+    public function getEverythingAllowed(): bool
     {
         return $this->_treeModel->getEverythingAllowed();
     }
 
     /**
      * Check if tree has entity only attributes
-     *
-     * @return bool
      */
-    public function hasEntityOnlyAttributes()
+    public function hasEntityOnlyAttributes(): bool
     {
         return $this->_treeModel->getHasEntityOnlyAttributes();
     }
 
     /**
      * Get tab label
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return $this->__('ACL Attribute Rules');
     }
 
     /**
      * Get tab title
-     *
-     * @return string
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->getTabLabel();
     }

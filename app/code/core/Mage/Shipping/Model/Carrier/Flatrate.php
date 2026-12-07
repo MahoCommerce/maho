@@ -18,9 +18,9 @@ declare(strict_types=1);
 class Mage_Shipping_Model_Carrier_Flatrate extends Mage_Shipping_Model_Carrier_Abstract implements Mage_Shipping_Model_Carrier_Interface
 {
     #[\Override]
-    protected $_code = 'flatrate';
+    protected ?string $_code = 'flatrate';
     #[\Override]
-    protected $_isFixed = true;
+    protected bool $_isFixed = true;
 
     /**
      * @return Mage_Shipping_Model_Rate_Result|false

@@ -13,17 +13,11 @@
  */
 class Mage_Index_Model_Resource_Process_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventObject = 'process_collection';
+    protected string $_eventObject = 'process_collection';
 
-    /**
-     * @var string
-     */
     #[\Override]
-    protected $_eventPrefix = 'process_collection';
+    protected string $_eventPrefix = 'process_collection';
 
     /**
      * Initialize resource

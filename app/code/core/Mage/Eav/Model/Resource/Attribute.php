@@ -147,7 +147,7 @@ abstract class Mage_Eav_Model_Resource_Attribute extends Mage_Eav_Model_Resource
      *
      * @return array<string, DbValue>
      */
-    public function getScopeValues(Mage_Eav_Model_Attribute $object)
+    public function getScopeValues(Mage_Eav_Model_Attribute $object): array
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [

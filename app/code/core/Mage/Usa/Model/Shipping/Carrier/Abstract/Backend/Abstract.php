@@ -13,17 +13,13 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract_Backend_Abstract extends
 {
     /**
      * Source model to get allowed values
-     *
-     * @var string
      */
-    protected $_sourceModel;
+    protected ?string $_sourceModel = null;
 
     /**
      * Field name to display in error block
-     *
-     * @var string
      */
-    protected $_nameErrorField;
+    protected ?string $_nameErrorField = null;
 
     /**
      * Set source model to get allowed values

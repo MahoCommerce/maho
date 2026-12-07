@@ -46,10 +46,9 @@ class Mage_Sales_Model_Api2_Order_Rest_Customer_V1 extends Mage_Sales_Model_Api2
      * Prepare and return order comments collection
      *
      * @param array $orderIds Orders' identifiers
-     * @return Mage_Sales_Model_Resource_Order_Status_History_Collection|Object
      */
     #[\Override]
-    protected function _getCommentsCollection(array $orderIds)
+    protected function _getCommentsCollection(array $orderIds): object
     {
         return parent::_getCommentsCollection($orderIds)->addFieldToFilter('is_visible_on_front', 1);
     }

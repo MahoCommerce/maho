@@ -15,11 +15,8 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
 {
     /**
      * Return an Array of attributes.
-     *
-     * @param array $arr
-     * @return array
      */
-    protected function _prepareData($arr)
+    protected function _prepareData(array $arr): array
     {
         if (is_array($arr)) {
             return $arr;
@@ -30,12 +27,9 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
     /**
      * Raise event for setting a giftMessage.
      *
-     * @param String $entityId
-     * @param Mage_Core_Controller_Request_Http $request
-     * @param Mage_Sales_Model_Quote $quote
      * @return array<string, mixed>|\stdClass
      */
-    protected function _setGiftMessage($entityId, $request, $quote): array|\stdClass
+    protected function _setGiftMessage(string $entityId, Mage_Core_Controller_Request_Http $request, Mage_Sales_Model_Quote $quote): array|\stdClass
     {
         /**
          * Below code will catch exceptions only in DeveloperMode

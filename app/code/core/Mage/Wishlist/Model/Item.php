@@ -35,21 +35,17 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'wishlist_item';
+    protected string $_eventPrefix = 'wishlist_item';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getItem() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'item';
+    protected string $_eventObject = 'item';
 
     /**
      * Item options array
@@ -302,12 +298,11 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Add the product of the item to the cart of $cart, and delete the item when $delete is true.
      *
-     * @param bool $delete
      * @return true
      * @throws Mage_Core_Exception see Mage_Checkout_Service_Cart::addProduct()
      */
     #[\Deprecated(message: 'use Mage_Wishlist_Service_Wishlist::moveToCart()', since: '27.1')]
-    public function addToCart(Mage_Checkout_Model_Cart $cart, $delete = false): bool
+    public function addToCart(Mage_Checkout_Model_Cart $cart, bool $delete = false): bool
     {
         $wishlist = Mage::getModel('wishlist/wishlist')->load($this->getWishlistId());
         Mage::getService('wishlist/wishlist')->moveToCart($wishlist, $this, $cart->getQuote(), keepItem: !$delete);

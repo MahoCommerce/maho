@@ -96,10 +96,7 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
         return $html;
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getNewChildElement()
+    public function getNewChildElement(): \Maho\Data\Form\Element\AbstractElement
     {
         $element = $this->getForm()->addField('action:' . $this->getId() . ':new_child', 'select', [
             'name' => 'rule[actions][' . $this->getId() . '][new_child]',
@@ -126,20 +123,14 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
         return $html;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asString(string $format = '')
+    public function asString(string $format = ''): string
     {
         return Mage::helper('rule')->__('Perform following actions');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asStringRecursive(int $level = 0)
+    public function asStringRecursive(int $level = 0): string
     {
         $str = $this->asString();
         foreach ($this->getActions() as $action) {

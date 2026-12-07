@@ -113,13 +113,10 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     /**
      * Add CSS file to HEAD entity
      *
-     * @param string $name
-     * @param string $params
-     * @param string $referenceName
      * @param bool $before
      * @return $this
      */
-    public function addCss($name, $params = '', $referenceName = '*', $before = null): static
+    public function addCss(string $name, string $params = '', string $referenceName = '*', $before = null): static
     {
         $this->addItem('skin_css', $name, $params, null, $referenceName, $before);
         return $this;
@@ -128,13 +125,10 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     /**
      * Add JavaScript file to HEAD entity
      *
-     * @param string $name
-     * @param string $params
-     * @param string $referenceName
      * @param bool $before
      * @return $this
      */
-    public function addJs($name, $params = '', $referenceName = '*', $before = null): static
+    public function addJs(string $name, string $params = '', string $referenceName = '*', $before = null): static
     {
         $this->addItem('js', $name, $params, null, $referenceName, $before);
         return $this;
@@ -147,7 +141,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $href URI for linked resource
      * @return $this
      */
-    public function addLinkRel($rel, $href): static
+    public function addLinkRel(string $rel, string $href): static
     {
         $this->addItem('link_rel', $href, 'rel="' . $rel . '"');
         return $this;
@@ -163,19 +157,19 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *  - skin_css
      *  - rss
      *
-     * @param string $type
      * @param string $name
      * @param string $params
      * @param string $cond
      * @param string $referenceName name of the item to insert the element before. If name is not found, insert at the end, * has special meaning (before all / before all)
-     * @param string|bool $before If true insert before the $referenceName instead of after
+     * @param string|bool|null $before If true insert before the $referenceName instead of after. Layout XML passes the string "true" or "false"
      * @return $this
      */
-    public function addItem($type, $name, $params = null, $cond = null, $referenceName = '*', $before = false): static
+    public function addItem(string $type, $name, ?string $params = null, ?string $cond = null, string $referenceName = '*', $before = false): static
     {
         // An empty element in layout XML skips a parameter. It arrives as an object, not as ''
         $params = (string) $params ?: null;
         $cond = (string) $cond ?: null;
+        $before = filter_var($before, FILTER_VALIDATE_BOOLEAN);
 
         if ($type === 'skin_css' && empty($params)) {
             $params = 'media="all"';
@@ -649,16 +643,8 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         return is_file($filename);
     }
 
-    /**
-     * @param string $referenceName
-     * @param string|bool $before
-     * @param string $type
-     */
-    protected function _sortItems($referenceName, $before, $type): void
+    protected function _sortItems(string $referenceName, bool $before, string $type): void
     {
-        // Convert string values ("true"/"false") to bool
-        $before = filter_var($before, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-
         $items = $this->_data['items'];
         $newKey = array_key_last($items);
         $newVal = array_pop($items);

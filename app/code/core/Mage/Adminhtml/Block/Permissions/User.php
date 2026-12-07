@@ -17,11 +17,8 @@ class Mage_Adminhtml_Block_Permissions_User extends Mage_Adminhtml_Block_Widget_
         parent::__construct();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('permissions_user_html_before', ['block' => $this]);
         return parent::_toHtml();

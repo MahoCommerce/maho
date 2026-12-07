@@ -25,17 +25,13 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
 
     /**
      * Enable the "Add after" button or not
-     *
-     * @var bool
      */
-    protected $_addAfter = true;
+    protected bool $_addAfter = true;
 
     /**
      * Label of add button
-     *
-     * @var string
      */
-    protected $_addButtonLabel;
+    protected ?string $_addButtonLabel = null;
 
     /**
      * Rows cache
@@ -46,10 +42,8 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
 
     /**
      * Indication whether block is prepared to render or no
-     *
-     * @var bool
      */
-    protected $_isPreparedToRender = false;
+    protected bool $_isPreparedToRender = false;
 
     /**
      * Check if columns are defined, set template
@@ -86,11 +80,9 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
 
     /**
      * Get the grid and scripts contents
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         $html = $this->_toHtml();

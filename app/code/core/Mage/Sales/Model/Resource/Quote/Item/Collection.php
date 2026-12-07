@@ -15,10 +15,8 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
 {
     /**
      * Collection quote instance
-     *
-     * @var Mage_Sales_Model_Quote
      */
-    protected $_quote;
+    protected ?Mage_Sales_Model_Quote $_quote = null;
 
     /**
      * Product Ids array

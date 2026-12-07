@@ -75,10 +75,7 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
         return $this->_minPopularity;
     }
 
-    /**
-     * @return string
-     */
-    protected function _getHeadText()
+    protected function _getHeadText(): string
     {
         return Mage::helper('tag')->__('All Tags');
     }

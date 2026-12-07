@@ -12,17 +12,13 @@ class Mage_Sales_Block_Order_Comments extends Mage_Core_Block_Template
 {
     /**
      * Current entity (model instance) with getCommentsCollection() method
-     *
-     * @var Mage_Sales_Model_Abstract
      */
-    protected $_entity;
+    protected ?Mage_Sales_Model_Abstract $_entity = null;
 
     /**
      * Current comments collection
-     *
-     * @var Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract|null
      */
-    protected $_commentCollection;
+    protected ?Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract $_commentCollection = null;
 
     /**
      * Sets comments parent model instance

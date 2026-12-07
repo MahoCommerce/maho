@@ -35,17 +35,15 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Item object class name
-     *
-     * @var string
      */
-    protected $_itemObjectClass = DataObject::class;
+    protected string $_itemObjectClass = DataObject::class;
 
     /**
      * Order configuration
      *
      * @var array<string, string>
      */
-    protected $_orders = [];
+    protected array $_orders = [];
 
     /**
      * Filters configuration
@@ -56,10 +54,8 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Filter rendered flag
-     *
-     * @var bool
      */
-    protected $_isFiltersRendered = false;
+    protected bool $_isFiltersRendered = false;
 
     /**
      * Current page number for items pager
@@ -79,17 +75,13 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Total items number
-     *
-     * @var int|null
      */
-    protected $_totalRecords;
+    protected ?int $_totalRecords = null;
 
     /**
      * Loading state flag
-     *
-     * @var bool
      */
-    protected $_isCollectionLoaded;
+    protected ?bool $_isCollectionLoaded = null;
 
     protected ?string $_cacheKey = null;
 
@@ -105,7 +97,7 @@ class Collection implements IteratorAggregate, Countable
      *
      * @var array<string, mixed>
      */
-    protected $_flags = [];
+    protected array $_flags = [];
 
     public function __construct() {}
 
@@ -178,10 +170,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set collection loading status flag
      *
-     * @param bool $flag
      * @return $this
      */
-    protected function _setIsLoaded($flag = true): static
+    protected function _setIsLoaded(bool $flag = true): static
     {
         $this->_isCollectionLoaded = $flag;
         return $this;
@@ -274,10 +265,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Retrieve field values from all items
      *
-     * @param   string $colName
      * @return  list<mixed>
      */
-    public function getColumnValues($colName): array
+    public function getColumnValues(string $colName): array
     {
         $this->load();
 
@@ -384,10 +374,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Remove item from collection by item key
      *
-     * @param   mixed $key
      * @return  $this
      */
-    public function removeItemByKey($key): static
+    public function removeItemByKey(int|string|null $key): static
     {
         if (isset($this->_items[$key])) {
             unset($this->_items[$key]);
@@ -413,11 +402,10 @@ class Collection implements IteratorAggregate, Countable
      *
      * Returns array with results of callback for each item
      *
-     * @param string|callable $callback
      * @param list<mixed> $args
      * @return array<array-key, mixed>
      */
-    public function walk($callback, array $args = []): array
+    public function walk(string|callable $callback, array $args = []): array
     {
         $results = [];
         $useItemCallback = is_string($callback) && !str_contains($callback, '::');
@@ -488,10 +476,9 @@ class Collection implements IteratorAggregate, Countable
      * Set select order
      *
      * @param   string $field
-     * @param   string $direction
      * @return  $this
      */
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC)
+    public function setOrder($field, string $direction = self::SORT_ORDER_DESC)
     {
         $this->_orders[$field] = $direction;
         return $this;
@@ -500,10 +487,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set collection item class name
      *
-     * @param   string $className
      * @return  $this
      */
-    public function setItemObjectClass($className): static
+    public function setItemObjectClass(string $className): static
     {
         $className = Mage::getConfig()->getModelClassName($className);
         /**
@@ -553,10 +539,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set select distinct
      *
-     * @param bool $flag
      * @return $this
      */
-    public function distinct($flag): static
+    public function distinct(bool $flag): static
     {
         return $this;
     }
@@ -564,11 +549,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Load data
      *
-     * @param bool $printQuery
-     * @param bool $logQuery
      * @return $this
      */
-    public function loadData($printQuery = false, $logQuery = false)
+    public function loadData(bool $printQuery = false, bool $logQuery = false): static
     {
         return $this;
     }
@@ -609,7 +592,7 @@ class Collection implements IteratorAggregate, Countable
      * @param list<string> $arrRequiredFields
      * @return array{totalRecords: int, items: list<array<array-key, mixed>>}|array<array-key, array<array-key, mixed>>
      */
-    public function toArray(array $arrRequiredFields = [])
+    public function toArray(array $arrRequiredFields = []): array
     {
         $arrItems = [];
         $arrItems['totalRecords'] = $this->getSize();
@@ -632,12 +615,10 @@ class Collection implements IteratorAggregate, Countable
      *      )
      * )
      *
-     * @param string $valueField
-     * @param string $labelField
      * @param array<string, string> $additional
      * @return ($additional is array{} ? list<array{value: mixed, label: mixed}> : list<array{value: mixed, label: mixed, ...<string, mixed>}>)
      */
-    protected function _toOptionArray($valueField = 'id', $labelField = 'name', $additional = []): array
+    protected function _toOptionArray(string $valueField = 'id', string $labelField = 'name', array $additional = []): array
     {
         $res = [];
         foreach ($this as $item) {
@@ -773,11 +754,10 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set Flag
      *
-     * @param string $flag
      * @param mixed $value
      * @return $this
      */
-    public function setFlag($flag, $value = null): static
+    public function setFlag(string $flag, $value = null): static
     {
         $this->_flags[$flag] = $value;
         return $this;

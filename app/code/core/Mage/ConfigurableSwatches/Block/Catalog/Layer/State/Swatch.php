@@ -41,10 +41,8 @@ class Mage_ConfigurableSwatches_Block_Catalog_Layer_State_Swatch extends Mage_Co
     /**
      * Set the swatch dimensions once, and the swatch URL of $filter.
      * The layer state renders all active filters with one instance of this block.
-     *
-     * @param Mage_Catalog_Model_Layer_Filter_Item $filter
      */
-    protected function _init($filter): void
+    protected function _init(Mage_Catalog_Model_Layer_Filter_Item $filter): void
     {
         if (!$this->_initDone) {
             $dimHelper = Mage::helper('configurableswatches/swatchdimensions');

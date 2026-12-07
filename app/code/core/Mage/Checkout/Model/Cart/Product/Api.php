@@ -17,9 +17,8 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
      * Base preparation of product data
      *
      * @param mixed $data
-     * @return null|array
      */
-    protected function _prepareProductsData($data)
+    protected function _prepareProductsData($data): ?array
     {
         return is_array($data) ? $data : null;
     }

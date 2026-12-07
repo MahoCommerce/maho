@@ -312,7 +312,7 @@ final class ConfigSettingProvider extends \Maho\ApiPlatform\Provider
             } else {
                 $raw = $source->$method() ?? [];
                 if (!$multiselect) {
-                    $raw = array_map(static fn($value, $label): array => ['value' => $value, 'label' => $label], array_keys($raw), $raw);
+                    $raw = array_map(static fn(int|string $value, $label): array => ['value' => $value, 'label' => $label], array_keys($raw), $raw);
                 }
             }
         } catch (\Throwable) {

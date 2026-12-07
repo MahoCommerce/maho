@@ -47,21 +47,17 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Prefix of model events names
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventPrefix = 'catalogrule_rule';
+    protected string $_eventPrefix = 'catalogrule_rule';
 
     /**
      * Parameter name in event
      *
      * In observe method you can use $observer->getEvent()->getRule() in this case
-     *
-     * @var string
      */
     #[\Override]
-    protected $_eventObject = 'rule';
+    protected string $_eventObject = 'rule';
 
     /**
      * Store matched product Ids
@@ -215,10 +211,8 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Retrieve current date for current rule
-     *
-     * @return string
      */
-    public function getNow()
+    public function getNow(): string
     {
         if (!$this->_now) {
             return Mage::app()->getLocale()->nowUtc();
@@ -390,10 +384,9 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Apply all price rules to product
      *
-     * @param  int|Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function applyAllRulesToProduct($product): static
+    public function applyAllRulesToProduct(int|Mage_Catalog_Model_Product $product): static
     {
         if (is_numeric($product)) {
             /** @var Mage_Catalog_Model_Product $product */

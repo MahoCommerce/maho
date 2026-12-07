@@ -92,7 +92,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * @var list<string>
      */
     #[\Override]
-    protected $_indexValueAttributes = ['country_id'];
+    protected array $_indexValueAttributes = ['country_id'];
 
     /**
      * Validation failure message template definitions
@@ -100,7 +100,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * @var array<string, string>
      */
     #[\Override]
-    protected $_messageTemplates = [self::ERROR_INVALID_REGION => 'Region is invalid'];
+    protected array $_messageTemplates = [self::ERROR_INVALID_REGION => 'Region is invalid'];
 
     /**
      * Column names that holds values with particular meaning.
@@ -108,7 +108,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * @var list<string>
      */
     #[\Override]
-    protected $_particularAttributes = [self::COL_NAME_DEFAULT_BILLING, self::COL_NAME_DEFAULT_SHIPPING];
+    protected array $_particularAttributes = [self::COL_NAME_DEFAULT_BILLING, self::COL_NAME_DEFAULT_SHIPPING];
 
     /**
      * Region ID to region default name pairs.
@@ -317,7 +317,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      */
     protected function _isRowWithAddress(array $rowData): bool
     {
-        return array_any(array_keys($this->_attributes), fn($colName) => isset($rowData[$colName]) && strlen($rowData[$colName]));
+        return array_any(array_keys($this->_attributes), fn(string $colName) => isset($rowData[$colName]) && strlen($rowData[$colName]));
     }
 
     /**
@@ -400,7 +400,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * @static
      * @param string $attrCode
      */
-    public static function getColNameForAttrCode($attrCode): string
+    public static function getColNameForAttrCode(?string $attrCode): string
     {
         return self::COL_NAME_PREFIX . $attrCode;
     }

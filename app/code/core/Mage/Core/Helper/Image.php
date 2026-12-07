@@ -16,7 +16,7 @@ declare(strict_types=1);
 class Mage_Core_Helper_Image extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Core';
+    protected ?string $_moduleName = 'Mage_Core';
 
     /**
      * The resized files of $file, an image of $entity, in the current store view. Null when

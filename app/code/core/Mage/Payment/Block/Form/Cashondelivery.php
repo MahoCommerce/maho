@@ -14,10 +14,8 @@ class Mage_Payment_Block_Form_Cashondelivery extends Mage_Payment_Block_Form
 {
     /**
      * Instructions text
-     *
-     * @var string|null
      */
-    protected $_instructions;
+    protected ?string $_instructions = null;
 
     /**
      * Block construction. Set block template.

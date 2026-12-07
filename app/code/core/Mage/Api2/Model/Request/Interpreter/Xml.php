@@ -22,10 +22,8 @@ class Mage_Api2_Model_Request_Interpreter_Xml implements Mage_Api2_Model_Request
      * Load error string.
      *
      * Is null if there was no error while loading
-     *
-     * @var string
      */
-    protected $_loadErrorStr = null;
+    protected ?string $_loadErrorStr = null;
 
     /**
      * Parse Request body into array of params

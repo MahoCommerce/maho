@@ -15,34 +15,27 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 {
     /**
      * Attributes map array per entity type
-     *
-     * @var array
      */
-    protected $_attributesMap = [
+    protected array $_attributesMap = [
         'global' => [],
     ];
 
     /**
      * Default ignored attribute codes per entity type
-     *
-     * @var array
      */
-    protected $_ignoredAttributeCodes = [
+    protected array $_ignoredAttributeCodes = [
         'global'    =>  ['entity_id', 'attribute_set_id', 'entity_type_id'],
     ];
 
     /**
      * Field name in session for saving store id
-     * @var string
      */
-    protected $_storeIdSessionField   = 'store_id';
+    protected string $_storeIdSessionField   = 'store_id';
 
     /**
      * Check if quote already exist with provided quoteId for creating
-     *
-     * @param int $quoteId
      */
-    protected function _isQuoteExist($quoteId): bool
+    protected function _isQuoteExist(int $quoteId): bool
     {
         if (empty($quoteId)) {
             return false;
@@ -66,9 +59,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * it uses set session or admin store
      *
      * @param string|int $store
-     * @return int
      */
-    protected function _getStoreId($store = null)
+    protected function _getStoreId(string|int|null $store = null): int
     {
         $store ??= $this->_getSession()->hasData($this->_storeIdSessionField)
                     ? $this->_getSession()->getData($this->_storeIdSessionField) : 0;
@@ -110,11 +102,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Get store identifier by quote identifier
-     *
-     * @param int $quoteId
-     * @return int
      */
-    protected function _getStoreIdFromQuote($quoteId)
+    protected function _getStoreIdFromQuote(int $quoteId): int
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = Mage::getModel('sales/quote')
@@ -126,12 +115,9 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
     /**
      * Update attributes for entity
      *
-     * @param array $data
-     * @param Mage_Core_Model_Abstract $object
-     * @param string $type
      * @return $this
      */
-    protected function _updateAttributes($data, $object, $type, ?array $attributes = null): static
+    protected function _updateAttributes(array $data, Mage_Core_Model_Abstract $object, string $type, ?array $attributes = null): static
     {
         foreach ($data as $attribute => $value) {
             if ($this->_isAllowedAttribute($attribute, $type, $attributes)) {
@@ -146,9 +132,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Retrieve entity attributes values
      *
      * @param Mage_Core_Model_Abstract $object
-     * @param string $type
      */
-    protected function _getAttributes($object, $type, ?array $attributes = null): array
+    protected function _getAttributes($object, string $type, ?array $attributes = null): array
     {
         $result = [];
 
@@ -181,11 +166,8 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Check is attribute allowed to usage
-     *
-     * @param string $attributeCode
-     * @param string $type
      */
-    protected function _isAllowedAttribute($attributeCode, $type, ?array $attributes = null): bool
+    protected function _isAllowedAttribute(string $attributeCode, string $type, ?array $attributes = null): bool
     {
         if (!empty($attributes)
             && !(in_array($attributeCode, $attributes))

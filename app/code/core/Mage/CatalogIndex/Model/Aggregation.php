@@ -112,10 +112,8 @@ class Mage_CatalogIndex_Model_Aggregation extends Mage_Core_Model_Abstract
 
     /**
      * Prepare data key
-     *
-     * @return  string
      */
-    protected function _processKey(string $key)
+    protected function _processKey(string $key): string
     {
         return $key;
     }

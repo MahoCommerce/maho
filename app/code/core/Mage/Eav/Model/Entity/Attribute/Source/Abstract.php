@@ -16,10 +16,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
 {
     /**
      * Reference to the attribute instance
-     *
-     * @var Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected $_attribute;
+    protected ?Mage_Eav_Model_Entity_Attribute_Abstract $_attribute = null;
 
     /**
      * Options array

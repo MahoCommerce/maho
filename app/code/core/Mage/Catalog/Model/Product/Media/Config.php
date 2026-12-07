@@ -168,10 +168,7 @@ class Mage_Catalog_Model_Product_Media_Config
         return $this->getBaseTmpMediaPath() . DS . $file;
     }
 
-    /**
-     * @param string $file
-     */
-    protected function _prepareFileForUrl($file): string
+    protected function _prepareFileForUrl(string $file): string
     {
         return str_replace(DS, '/', $file);
     }

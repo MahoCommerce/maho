@@ -18,10 +18,8 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
 
     /**
      * Associated rule instance
-     *
-     * @var Mage_Payment_Model_Restriction_Rule|null
      */
-    protected $_rule;
+    protected ?Mage_Payment_Model_Restriction_Rule $_rule = null;
 
     public function __construct()
     {
@@ -33,10 +31,8 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
 
     /**
      * Get rule
-     *
-     * @return Mage_Payment_Model_Restriction_Rule|null
      */
-    public function getRule()
+    public function getRule(): ?Mage_Payment_Model_Restriction_Rule
     {
         return $this->_rule;
     }

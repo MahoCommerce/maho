@@ -121,10 +121,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $this->getAggregatorOption()[$this->getAggregator()] ?? null;
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getAggregatorElement()
+    public function getAggregatorElement(): \Maho\Data\Form\Element\AbstractElement
     {
         if (is_null($this->getAggregator())) {
             foreach (array_keys((array) $this->getAggregatorOption()) as $k) {
@@ -166,7 +163,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @param Mage_Rule_Model_Condition_Abstract $condition
      * @return $this
      */
-    public function addCondition($condition): static
+    public function addCondition(\Mage_Rule_Model_Condition_Abstract|true $condition): static
     {
         $condition->setRule($this->getRule());
         $condition->setObject($this->getObject());
@@ -282,10 +279,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $html;
     }
 
-    /**
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getNewChildElement()
+    public function getNewChildElement(): \Maho\Data\Form\Element\AbstractElement
     {
         $element = $this->getForm()->addField($this->getPrefix() . '__' . $this->getId() . '__new_child', 'select', [
             'name' => 'rule[' . $this->getPrefix() . '][' . $this->getId() . '][new_child]',
@@ -312,11 +306,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $html;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asString(string $format = '')
+    public function asString(string $format = ''): string
     {
         return Mage::helper('rule')->__('If %s of these conditions are %s:', $this->getAggregatorName(), $this->getValueName());
     }
@@ -384,7 +375,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @param array<int, Mage_Rule_Model_Condition_Abstract> $conditions
      * @return $this
      */
-    public function setConditions($conditions)
+    public function setConditions($conditions): static
     {
         $key = $this->getPrefix() ?: 'conditions';
         return $this->setData($key, $conditions);

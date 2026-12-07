@@ -15,10 +15,8 @@ class Mage_Api_Model_Resource_Abstract
 {
     /**
      * Resource configuration
-     *
-     * @var \Maho\Simplexml\Element
      */
-    protected $_resourceConfig = null;
+    protected ?\Maho\Simplexml\Element $_resourceConfig = null;
 
     /**
      * Fields that an API read never returns, for every entity type.
@@ -99,10 +97,8 @@ class Mage_Api_Model_Resource_Abstract
 
     /**
      * Retrieve configuration for api resource
-     *
-     * @return \Maho\Simplexml\Element
      */
-    public function getResourceConfig()
+    public function getResourceConfig(): \Maho\Simplexml\Element
     {
         return $this->_resourceConfig;
     }
@@ -118,11 +114,9 @@ class Mage_Api_Model_Resource_Abstract
     /**
      * Dispatches fault
      *
-     * @param string $code
-     * @param string|null $customMessage
      * @throws Mage_Api_Exception
      */
-    protected function _fault($code, $customMessage = null): never
+    protected function _fault(string $code, ?string $customMessage = null): never
     {
         throw new Mage_Api_Exception($code, $customMessage);
     }

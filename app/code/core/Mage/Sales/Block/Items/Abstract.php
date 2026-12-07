@@ -33,12 +33,9 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
     /**
      * Add renderer for item product type
      *
-     * @param   string $type
-     * @param   string $block
-     * @param   string $template
      * @return  $this
      */
-    public function addItemRender($type, $block, $template): static
+    public function addItemRender(string $type, string $block, string $template): static
     {
         $this->_itemRenders[$type] = [
             'block'     => $block,

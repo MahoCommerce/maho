@@ -31,7 +31,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @var list<Mage_Catalog_Model_Layer_Filter_Item>|null
      */
-    protected $_items;
+    protected ?array $_items = null;
 
     /**
      * Set request variable name which is used for apply filter
@@ -201,17 +201,15 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return list<int|string>
      */
-    protected function _getFilterEntityIds()
+    protected function _getFilterEntityIds(): array
     {
         return $this->getLayer()->getProductCollection()->getAllIdsCache();
     }
 
     /**
      * Get product collection select object with applied filters
-     *
-     * @return Maho\Db\Select
      */
-    protected function _getBaseCollectionSql()
+    protected function _getBaseCollectionSql(): Maho\Db\Select
     {
         return $this->getLayer()->getProductCollection()->getSelect();
     }
@@ -271,7 +269,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId)
+    public function setStoreId($storeId): static
     {
         return $this->setData('store_id', $storeId);
     }
@@ -294,7 +292,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId)
+    public function setWebsiteId($websiteId): static
     {
         return $this->setData('website_id', $websiteId);
     }
@@ -304,7 +302,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return false|string
      */
-    public function getClearLinkText()
+    public function getClearLinkText(): false|string
     {
         return false;
     }

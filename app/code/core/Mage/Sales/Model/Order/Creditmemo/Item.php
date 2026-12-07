@@ -21,9 +21,9 @@ declare(strict_types=1);
 class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract implements Mage_Sales_Model_Order_DocumentItemInterface
 {
     #[\Override]
-    protected $_eventPrefix = 'sales_creditmemo_item';
+    protected string $_eventPrefix = 'sales_creditmemo_item';
     #[\Override]
-    protected $_eventObject = 'creditmemo_item';
+    protected string $_eventObject = 'creditmemo_item';
     protected ?\Mage_Sales_Model_Order_Creditmemo $_creditmemo = null;
     protected ?Mage_Sales_Model_Order_Item $_orderItem = null;
 

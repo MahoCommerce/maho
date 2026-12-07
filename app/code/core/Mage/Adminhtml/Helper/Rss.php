@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Helper_Rss extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Adminhtml';
+    protected ?string $_moduleName = 'Mage_Adminhtml';
 
     /**
      * @see Mage_Rss_Helper_Data::authAdmin()

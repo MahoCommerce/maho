@@ -22,7 +22,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
     public const string MEDIA_GALLERY_ATTRIBUTE_CODE = 'media_gallery';
 
     #[\Override]
-    protected $_moduleName = 'Mage_ConfigurableSwatches';
+    protected ?string $_moduleName = 'Mage_ConfigurableSwatches';
 
     /**
      * Set child_attribute_label_mapping on products with attribute label -> product mapping,
@@ -68,7 +68,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
         }
 
         // normalize to all lower case before we start using them
-        $optionLabels = array_map(fn($value) => array_map(Mage_ConfigurableSwatches_Helper_Data::normalizeKey(...), $value), $optionLabels);
+        $optionLabels = array_map(fn(array $value) => array_map(Mage_ConfigurableSwatches_Helper_Data::normalizeKey(...), $value), $optionLabels);
 
         foreach ($parentProducts as $parentProduct) {
             $mapping = [];
@@ -194,7 +194,7 @@ class Mage_ConfigurableSwatches_Helper_Mediafallback extends Mage_Core_Helper_Ab
             $imageTypes = array_intersect(['image', Mage_ConfigurableSwatches_Helper_Productimg::MEDIA_IMAGE_TYPE_SMALL], $imageTypes);
 
             $imagesByLabel = [];
-            $imageHaystack = array_map(fn($value) => Mage_ConfigurableSwatches_Helper_Data::normalizeKey($value['label']), $mediaGallery['images']);
+            $imageHaystack = array_map(fn(array $value) => Mage_ConfigurableSwatches_Helper_Data::normalizeKey($value['label']), $mediaGallery['images']);
 
             // load images from the configurable product for swapping
             foreach ($mapping as $map) {

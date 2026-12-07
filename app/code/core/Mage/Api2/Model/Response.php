@@ -8,6 +8,8 @@
  * @package Mage_Api2
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -27,10 +29,8 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
 
     /**
      * Messages
-     *
-     * @var array
      */
-    protected $_messages = [];
+    protected array $_messages = [];
 
     /**
      * Set header appropriate to specified MIME type
@@ -69,10 +69,8 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
 
     /**
      * Return messages
-     *
-     * @return array
      */
-    public function getMessages()
+    public function getMessages(): array
     {
         return $this->_messages;
     }

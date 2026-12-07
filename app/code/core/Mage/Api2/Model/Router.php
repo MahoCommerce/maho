@@ -15,10 +15,8 @@ class Mage_Api2_Model_Router
 {
     /**
      * Routes which are stored in module config files api2.xml
-     *
-     * @var array
      */
-    protected $_routes = [];
+    protected array $_routes = [];
 
     /**
      * Set routes
@@ -34,10 +32,8 @@ class Mage_Api2_Model_Router
 
     /**
      * Get routes
-     *
-     * @return array
      */
-    public function getRoutes()
+    public function getRoutes(): array
     {
         return $this->_routes;
     }

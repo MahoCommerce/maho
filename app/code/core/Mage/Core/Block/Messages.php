@@ -12,31 +12,23 @@ class Mage_Core_Block_Messages extends Mage_Core_Block_Template
 {
     /**
      * Messages collection
-     *
-     * @var Mage_Core_Model_Message_Collection
      */
-    protected $_messages;
+    protected ?Mage_Core_Model_Message_Collection $_messages = null;
 
     /**
      * Store first level html tag name for messages html output
-     *
-     * @var string
      */
-    protected $_messagesFirstLevelTagName = 'ul';
+    protected string $_messagesFirstLevelTagName = 'ul';
 
     /**
      * Store second level html tag name for messages html output
-     *
-     * @var string
      */
-    protected $_messagesSecondLevelTagName = 'li';
+    protected string $_messagesSecondLevelTagName = 'li';
 
     /**
      * Store content wrapper html tag name for messages html output
-     *
-     * @var string
      */
-    protected $_messagesContentWrapperTagName = 'span';
+    protected string $_messagesContentWrapperTagName = 'span';
 
     /**
      * Storage for used types of message storages

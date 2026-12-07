@@ -22,10 +22,8 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View_Comments extends Mage_Adminh
 
     /**
      * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getSource()
+    public function getSource(): Mage_Sales_Model_Order_Invoice
     {
         return $this->getInvoice();
     }

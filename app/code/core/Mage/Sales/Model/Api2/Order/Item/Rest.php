@@ -51,10 +51,9 @@ abstract class Mage_Sales_Model_Api2_Order_Item_Rest extends Mage_Sales_Model_Ap
     /**
      * Load order by id
      *
-     * @param int $id
      * @throws Mage_Api2_Exception
      */
-    protected function _loadOrderById($id): Mage_Sales_Model_Order
+    protected function _loadOrderById(int $id): Mage_Sales_Model_Order
     {
         /** @var Mage_Sales_Model_Order $order */
         $order = Mage::getModel('sales/order')->load($id);

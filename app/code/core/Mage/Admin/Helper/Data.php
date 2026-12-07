@@ -11,7 +11,7 @@
 class Mage_Admin_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_Admin';
+    protected ?string $_moduleName = 'Mage_Admin';
 
     /**
      * Configuration path to expiration period of reset password link

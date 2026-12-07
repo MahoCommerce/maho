@@ -21,7 +21,7 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
     public const string REGISTRY_LN_LANDING_PAGE              = 'layered_navigation_landing_page';
 
     #[\Override]
-    protected $_moduleName = 'Mage_Catalog';
+    protected ?string $_moduleName = 'Mage_Catalog';
 
     /**
      * Store categories cache
@@ -108,7 +108,7 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
      *
      * @param int $storeId
      */
-    public function getCategoryUrlSuffix($storeId = null): string
+    public function getCategoryUrlSuffix(?int $storeId = null): string
     {
         $storeId ??= Mage::app()->getStore()->getId();
 

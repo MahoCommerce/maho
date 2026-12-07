@@ -30,7 +30,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
      *
      * @var array<string, mixed>
      */
-    protected $_viewVars = [];
+    protected array $_viewVars = [];
 
     protected ?string $_baseUrl = null;
 
@@ -170,10 +170,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Check if direct output is allowed for block
-     *
-     * @return bool
      */
-    public function getDirectOutput()
+    public function getDirectOutput(): bool
     {
         if ($this->getLayout()) {
             return $this->getLayout()->getDirectOutput();

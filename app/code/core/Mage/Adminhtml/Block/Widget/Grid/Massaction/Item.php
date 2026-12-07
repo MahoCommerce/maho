@@ -88,10 +88,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
 
     /**
      * Retrieve additional action block HTML for this item
-     *
-     * @return string
      */
-    public function getAdditionalActionBlockHtml()
+    public function getAdditionalActionBlockHtml(): string
     {
         return $this->getChildHtml('additional_action');
     }

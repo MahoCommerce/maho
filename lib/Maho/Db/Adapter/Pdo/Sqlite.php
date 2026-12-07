@@ -1383,7 +1383,7 @@ class Sqlite extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn($column) => strcasecmp($column['COLUMN_NAME'], $columnName) === 0);
+        return array_any($describe, fn(array $column) => strcasecmp($column['COLUMN_NAME'], $columnName) === 0);
     }
 
     /**
@@ -2131,7 +2131,7 @@ class Sqlite extends AbstractPdoAdapter
 
         // Add composite PRIMARY KEY if no identity column and multiple primary columns
         if (!$hasIdentity && !empty($primary) && count($primary) > 0) {
-            $hasInlinePrimary = array_any($definition, fn($def) => str_contains($def, 'PRIMARY KEY'));
+            $hasInlinePrimary = array_any($definition, fn(string $def) => str_contains($def, 'PRIMARY KEY'));
             if (!$hasInlinePrimary) {
                 asort($primary, SORT_NUMERIC);
                 $primaryCols = array_map($this->quoteIdentifier(...), array_keys($primary));
@@ -2466,7 +2466,7 @@ class Sqlite extends AbstractPdoAdapter
         // in a transaction states a MySQL truth that does not apply here. Same
         // approach as Maho\Db\Schema\Applier::execute().
         $this->_connect();
-        $this->_connection->transactional(static function ($connection) use ($statements): void {
+        $this->_connection->transactional(static function (\Doctrine\DBAL\Connection $connection) use ($statements): void {
             foreach ($statements as $statement) {
                 $connection->executeStatement($statement);
             }

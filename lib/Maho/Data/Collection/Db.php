@@ -28,33 +28,27 @@ class Db extends Collection
 {
     /**
      * DB connection
-     *
-     * @var AdapterInterface
      */
-    protected $_conn;
+    protected ?AdapterInterface $_conn = null;
 
     /**
      * Select oblect
-     *
-     * @var Select
      */
-    protected $_select;
+    protected ?Select $_select = null;
 
     /**
      * Cache configuration array
      *
      * @var array{object: Mage_Core_Model_Cache, prefix: string, tags: list<string>}|null
      */
-    protected $_cacheConf = null;
+    protected ?array $_cacheConf = null;
 
     /**
      * Identifier fild name for collection items
      *
      * Can be used by collections with items without defined
-     *
-     * @var string
      */
-    protected $_idFieldName;
+    protected ?string $_idFieldName = null;
 
     /**
      * List of binded variables for select
@@ -76,7 +70,7 @@ class Db extends Collection
      *
      * @var array<string, array<string, string|Expr>>|null
      */
-    protected $_map = null;
+    protected ?array $_map = null;
 
     /**
      * Database's statement for fetch item one by one
@@ -85,10 +79,8 @@ class Db extends Collection
 
     /**
      * Whether orders are rendered
-     *
-     * @var bool
      */
-    protected $_isOrdersRendered = false;
+    protected bool $_isOrdersRendered = false;
 
     public function __construct(?AdapterInterface $conn = null)
     {
@@ -101,11 +93,10 @@ class Db extends Collection
     /**
      * Add variable to bind list
      *
-     * @param string $name
      * @param mixed $value
      * @return $this
      */
-    public function addBindParam($name, $value): static
+    public function addBindParam(string $name, $value): static
     {
         $this->_bindParams[$name] = $value;
         return $this;
@@ -129,10 +120,9 @@ class Db extends Collection
     /**
      * Specify collection objects id field name
      *
-     * @param string $fieldName
      * @return $this
      */
-    protected function _setIdFieldName($fieldName): static
+    protected function _setIdFieldName(string $fieldName): static
     {
         $this->_idFieldName = $fieldName;
         return $this;
@@ -168,7 +158,7 @@ class Db extends Collection
      * @param AdapterInterface $conn
      * @return $this
      */
-    public function setConnection($conn): static
+    public function setConnection(\Maho\Db\Adapter\AdapterInterface|false $conn): static
     {
         if (!$conn instanceof \Maho\Db\Adapter\AdapterInterface) {
             throw new \Mage_Core_Exception('dbModel read resource does not implement AdapterInterface');
@@ -268,11 +258,9 @@ class Db extends Collection
     /**
      * self::setOrder() alias
      *
-     * @param string $field
-     * @param string $direction
      * @return $this
      */
-    public function addOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function addOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction);
     }
@@ -280,11 +268,9 @@ class Db extends Collection
     /**
      * Add select order to the beginning
      *
-     * @param string $field
-     * @param string $direction
      * @return $this
      */
-    public function unshiftOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function unshiftOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction, true);
     }
@@ -292,11 +278,9 @@ class Db extends Collection
     /**
      * Add ORDERBY to the end or to the beginning
      *
-     * @param string $field
-     * @param string $direction
      * @return $this
      */
-    private function _setOrder($field, $direction, bool $unshift = false): static
+    private function _setOrder(string $field, string $direction, bool $unshift = false): static
     {
         $this->_isOrdersRendered = false;
         $field = (string) $this->_getMappedField($field);
@@ -370,7 +354,7 @@ class Db extends Collection
      * @param   int|string|SqlCondition|null $condition
      * @return  $this
      */
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter(string|array|null $field, $condition = null)
     {
         if (!is_array($field)) {
             $resultCondition = $this->_translateCondition($field, $condition);
@@ -397,7 +381,7 @@ class Db extends Collection
      * @param   string $field
      * @param   int|string|SqlCondition|null $condition
      */
-    protected function _translateCondition($field, $condition): string
+    protected function _translateCondition(?string $field, $condition): string
     {
         $mappedField = $this->_getMappedField($field);
 
@@ -433,7 +417,7 @@ class Db extends Collection
      *
      * @return array<string, array<string, string|Expr>>|bool|null
      */
-    protected function _getMapper()
+    protected function _getMapper(): array|bool|null
     {
         return $this->_map ?? false;
     }
@@ -473,10 +457,7 @@ class Db extends Collection
         return $this->getConnection()->prepareSqlCondition($fieldName, $condition);
     }
 
-    /**
-     * @return string
-     */
-    protected function _getConditionFieldName(string $fieldName)
+    protected function _getConditionFieldName(string $fieldName): string
     {
         return $fieldName;
     }
@@ -677,7 +658,7 @@ class Db extends Collection
      * @return $this
      */
     #[\Override]
-    public function loadData($printQuery = false, $logQuery = false)
+    public function loadData($printQuery = false, $logQuery = false): static
     {
         return $this->load($printQuery, $logQuery);
     }
@@ -685,13 +666,11 @@ class Db extends Collection
     /**
      * Print and/or log query
      *
-     * @param   bool $printQuery
-     * @param   bool $logQuery
      * @param   string $sql
      *
      * @return  $this
      */
-    public function printLogQuery($printQuery = false, $logQuery = false, $sql = null): static
+    public function printLogQuery(bool $printQuery = false, bool $logQuery = false, ?string $sql = null): static
     {
         if ($printQuery) {
             echo $sql ?? $this->getSelect()->__toString();
@@ -773,7 +752,7 @@ class Db extends Collection
      * @param Select $select
      * @return $this
      */
-    protected function _saveCache($data, $select): static
+    protected function _saveCache(array $data, $select): static
     {
         $object = $this->getCache();
         $object->save(serialize($data), $this->_getSelectCacheId($select), $this->_getCacheTags());
@@ -790,10 +769,8 @@ class Db extends Collection
 
     /**
      * Get cache identifier base on select
-     *
-     * @param Select|string $select
      */
-    protected function _getSelectCacheId($select): string
+    protected function _getSelectCacheId(Select|string $select): string
     {
         $id = md5((string) $select);
         if (isset($this->_cacheConf['prefix'])) {
@@ -821,12 +798,11 @@ class Db extends Collection
      * Add filter to Map
      *
      * @param string $filter
-     * @param string $alias
      * @param string $group default 'fields'
      *
      * @return $this
      */
-    public function addFilterToMap($filter, $alias, $group = 'fields'): static
+    public function addFilterToMap($filter, string $alias, string $group = 'fields'): static
     {
         if (is_null($this->_map)) {
             $this->_map = [$group => []];

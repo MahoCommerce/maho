@@ -16,10 +16,8 @@ class Mage_GoogleAnalytics_Block_Ga extends Mage_Core_Block_Template
     /**
      * Render regular page tracking javascript code
      * The custom "page name" may be set from layout or somewhere else. It must start from slash.
-     *
-     * @param string $accountId
      */
-    protected function _getPageTrackingCode($accountId): string
+    protected function _getPageTrackingCode(string $accountId): string
     {
         /** @var Mage_GoogleAnalytics_Helper_Data $helper */
         $helper = $this->helper('googleanalytics');
@@ -34,9 +32,8 @@ class Mage_GoogleAnalytics_Block_Ga extends Mage_Core_Block_Template
      * Render regular page tracking javascript code
      *
      * @link https://developers.google.com/tag-platform/gtagjs/reference
-     * @param string $accountId
      */
-    protected function _getPageTrackingCodeAnalytics4($accountId): string
+    protected function _getPageTrackingCodeAnalytics4(string $accountId): string
     {
         $trackingCode = "
 gtag('js', new Date());

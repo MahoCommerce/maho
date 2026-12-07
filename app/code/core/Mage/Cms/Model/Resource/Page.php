@@ -17,10 +17,8 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
      * Store model
-     *
-     * @var null|Mage_Core_Model_Store
      */
-    protected $_store = null;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     #[\Override]
     protected function _construct(): void
@@ -580,7 +578,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * @param Mage_Core_Model_Store $store
      * @return $this
      */
-    public function setStore($store): static
+    public function setStore(?\Mage_Core_Model_Store $store): static
     {
         $this->_store = $store;
         return $this;

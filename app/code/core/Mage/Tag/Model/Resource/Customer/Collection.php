@@ -12,17 +12,13 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 {
     /**
      * Allows disabling grouping
-     *
-     * @var bool
      */
-    protected $_allowDisableGrouping     = true;
+    protected bool $_allowDisableGrouping     = true;
 
     /**
      * Count attribute for count sql
-     *
-     * @var string
      */
-    protected $_countAttribute           = 'tr.tag_id';
+    protected string $_countAttribute           = 'tr.tag_id';
 
     /**
      * Prepare select
@@ -341,10 +337,8 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Gets attribure for count
-     *
-     * @return string
      */
-    public function getCountAttribute()
+    public function getCountAttribute(): string
     {
         return $this->_countAttribute;
     }

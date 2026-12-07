@@ -15,9 +15,8 @@ abstract class AbstractTokenizer
 {
     /**
      * Current index in string
-     * @var int
      */
-    protected $_currentIndex;
+    protected ?int $_currentIndex = null;
 
     /**
      * String for tokenize

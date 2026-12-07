@@ -40,19 +40,15 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Currently used area
-     *
-     * @var string
      */
     #[\Override]
-    protected $_currentArea = Mage_Core_Model_App_Area::AREA_FRONTEND;
+    protected ?string $_currentArea = Mage_Core_Model_App_Area::AREA_FRONTEND;
 
     /**
      * Namespace for session.
-     *
-     * @var string
      */
     #[\Override]
-    protected $_sessionNamespace = self::SESSION_NAMESPACE;
+    protected ?string $_sessionNamespace = self::SESSION_NAMESPACE;
 
     /**
      * Predispatch: should set layout area
@@ -167,8 +163,8 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      *
      * @param string $fileName
      * @param string|DownloadContent $content
-     * @param string $contentType
-     * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
+     * @param string|true $contentType
+     * @param int|null $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this
      */
     #[\Override]
@@ -177,7 +173,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
         $content,
         $contentType = 'application/octet-stream',
         $contentLength = null,
-    ) {
+    ): static {
         $session = Mage::getSingleton('admin/session');
         if ($session->isFirstPageAfterLogin()) {
             $this->_redirect($session->getUser()->getStartupPageUrl());

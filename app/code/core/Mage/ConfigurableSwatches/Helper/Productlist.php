@@ -11,7 +11,7 @@
 class Mage_ConfigurableSwatches_Helper_Productlist extends Mage_Core_Helper_Abstract
 {
     #[\Override]
-    protected $_moduleName = 'Mage_ConfigurableSwatches';
+    protected ?string $_moduleName = 'Mage_ConfigurableSwatches';
 
     /**
      * IDs of the attributes that can give the swatches of a product in the listing
@@ -93,7 +93,7 @@ class Mage_ConfigurableSwatches_Helper_Productlist extends Mage_Core_Helper_Abst
      *
      * @return Mage_Catalog_Model_Product_Type_Configurable_Attribute|Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    public function getSwatchAttribute()
+    public function getSwatchAttribute(): Mage_Catalog_Model_Product_Type_Configurable_Attribute|Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_swatchAttribute ??= Mage::getSingleton('eav/config')
             ->getAttribute('catalog_product', $this->getSwatchAttributeId());
