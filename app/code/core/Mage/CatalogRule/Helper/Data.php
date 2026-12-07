@@ -17,7 +17,6 @@ class Mage_CatalogRule_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Algorithm for calculating price rule
-     *
      */
     public function calcPriceRule(?string $actionOperator, float $ruleAmount, float $price): float
     {

@@ -664,7 +664,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Define if debugging is enabled
-     *
      */
     public function getDebugFlag(): bool
     {
