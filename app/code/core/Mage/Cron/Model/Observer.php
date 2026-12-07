@@ -391,6 +391,12 @@ class Mage_Cron_Model_Observer
             return;
         }
         try {
+            $resource = Mage::getSingleton('core/resource');
+            try {
+                \Maho\Db\TransactionCleanup::rollBackOpenTransactions($resource);
+            } catch (\Throwable) {
+                \Maho\Db\TransactionCleanup::assertIdle($resource);
+            }
             $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_ERROR)
                 ->setMessages("{$error['message']} in {$error['file']}:{$error['line']}")
                 ->setFinishedAt(Mage::app()->getLocale()->formatDateForDb('now'))
@@ -474,6 +480,8 @@ class Mage_Cron_Model_Observer
      */
     protected function _executeScheduledJob(Mage_Cron_Model_Schedule $schedule, callable $callback, bool $isAlways = false): self
     {
+        $resource = Mage::getSingleton('core/resource');
+        \Maho\Db\TransactionCleanup::assertIdle($resource);
         if (!$isAlways) {
             $scheduleLifetime = Mage::getStoreConfig(self::XML_PATH_SCHEDULE_LIFETIME) * 60;
             $now = time();
@@ -529,10 +537,22 @@ class Mage_Cron_Model_Observer
                 ->setMessages($e->__toString());
         }
 
+        if (\Maho\Db\TransactionCleanup::hasOpenTransactions($resource)) {
+            $message = Mage::helper('cron')->__('The cron job left a transaction open');
+            try {
+                \Maho\Db\TransactionCleanup::rollBackOpenTransactions($resource);
+            } catch (\Throwable $e) {
+                $message .= ': ' . $e->getMessage();
+            }
+            $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_ERROR)
+                ->setMessages(trim($schedule->getMessages() . "\n" . $message));
+        }
+
         if ($schedule->getIsError()) {
             $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_ERROR);
         }
 
+        \Maho\Db\TransactionCleanup::assertIdle($resource);
         $schedule->save();
 
         return $this;

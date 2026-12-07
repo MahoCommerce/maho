@@ -41,14 +41,14 @@ class Mage_Core_Model_Lock
     public const FILE_OPEN_MODE = 'ce';
 
     /**
-     * Held locks (SplFileObject for the file backend, true for the db backend);
+     * Held locks (SplFileObject for the file backend, a reference to the DBAL session for the db backend);
      * static so acquired locks stay held until release or process exit even if
      * the acquiring model instance is destroyed. Tracking held names also keeps
      * the backends consistent: a name we already hold is reported as taken
      * without reaching the backend, where MySQL would count the re-acquire and
      * SQLite would error on it.
      *
-     * @var array<string, \SplFileObject|true>
+     * @var array<string, \SplFileObject|true|\WeakReference<\Doctrine\DBAL\Connection>>
      */
     protected static array $_locks = [];
 
@@ -56,6 +56,7 @@ class Mage_Core_Model_Lock
 
     public function acquire(string $name, bool $blocking = false, bool $machineLocal = false): bool
     {
+        $this->_forgetClosedDbLock($name);
         // Already held by this process: not re-entrant, fail like a separate process would
         if (isset(self::$_locks[$name])) {
             return false;
@@ -68,7 +69,7 @@ class Mage_Core_Model_Lock
                 if (!$connection->getLock($dbLockName, 0)) {
                     return false;
                 }
-                self::$_locks[$name] = true;
+                $this->_rememberDbLock($name, $connection);
                 return true;
             }
             // Retry in DB_LOCK_TIMEOUT slices so blocking waits indefinitely, like flock.
@@ -82,7 +83,7 @@ class Mage_Core_Model_Lock
                     return false;
                 }
             } while (!$acquired);
-            self::$_locks[$name] = true;
+            $this->_rememberDbLock($name, $connection);
             return true;
         }
 
@@ -120,17 +121,18 @@ class Mage_Core_Model_Lock
 
     public function release(string $name): bool
     {
+        $this->_forgetClosedDbLock($name);
         if (!isset(self::$_locks[$name])) {
             return true;
         }
 
         $lock = self::$_locks[$name];
-        unset(self::$_locks[$name]);
         if ($lock instanceof SplFileObject) {
             $lock->flock(LOCK_UN);
         } else {
             $this->_getConnection()->releaseLock($this->_prepareDbLockName($name));
         }
+        unset(self::$_locks[$name]);
         return true;
     }
 
@@ -139,6 +141,7 @@ class Mage_Core_Model_Lock
      */
     public function isHeld(string $name, bool $machineLocal = false): bool
     {
+        $this->_forgetClosedDbLock($name);
         if (isset(self::$_locks[$name])) {
             return true;
         }
@@ -207,6 +210,21 @@ class Mage_Core_Model_Lock
     {
         $this->_useDb ??= (string) Mage::getConfig()->getNode(self::XML_PATH_BACKEND) === 'db';
         return $this->_useDb;
+    }
+
+    private function _forgetClosedDbLock(string $name): void
+    {
+        $lock = self::$_locks[$name] ?? null;
+        if ($lock instanceof \WeakReference && !($lock->get()?->isConnected() ?? false)) {
+            unset(self::$_locks[$name]);
+        }
+    }
+
+    private function _rememberDbLock(string $name, \Maho\Db\Adapter\AdapterInterface $adapter): void
+    {
+        self::$_locks[$name] = $adapter instanceof \Maho\Db\Adapter\Pdo\Mysql || $adapter instanceof \Maho\Db\Adapter\Pdo\Pgsql
+            ? \WeakReference::create($adapter->getConnection())
+            : true;
     }
 
     /**

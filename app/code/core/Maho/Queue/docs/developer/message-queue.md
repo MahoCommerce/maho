@@ -217,6 +217,10 @@ throw new UnrecoverableMessageHandlingException('Malformed recipient address');
 Use it for input that will never become valid; let ordinary exceptions bubble for transient problems
 (network timeouts, a mail server that is down) that a retry can fix.
 
+A handler must end every database transaction that it starts. If a handler returns with a transaction
+still open, the worker rolls the transaction back and treats the message as failed, with the retries above.
+The worker also refuses to claim, acknowledge or reject a message while a transaction is open.
+
 Failed messages are never silently dropped. They stay in the table, visible in the admin grid, and can
 be retried or discarded from there.
 
