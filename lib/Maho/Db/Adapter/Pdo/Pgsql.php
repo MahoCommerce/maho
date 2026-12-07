@@ -2787,6 +2787,7 @@ class Pgsql extends AbstractPdoAdapter
     #[\Override]
     public function renameTablesBatch(array $tablePairs): bool
     {
+        $this->_assertTransactionUsable();
         if (count($tablePairs) == 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }

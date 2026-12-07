@@ -83,6 +83,7 @@ it('retains the caller transaction levels after a PostgreSQL driver error', func
     $error = new DriverException(new class ('Driver failure') extends AbstractException {}, null);
     $connection->expects($this->once())->method('executeQuery')->willThrowException($error);
     $connection->expects($this->exactly(2))->method('rollBack')->willReturnCallback(static function (): void {});
+    $connection->expects($this->never())->method('transactional');
     $adapter = new class ($connection) extends Pgsql {
         public function __construct(Connection $connection)
         {
@@ -97,7 +98,8 @@ it('retains the caller transaction levels after a PostgreSQL driver error', func
     $adapter->beginTransaction()->beginTransaction();
     expect(fn() => $adapter->query('SELECT 1'))->toThrow(DriverException::class)
         ->and($adapter->getTransactionLevel())->toBe(2)
-        ->and(fn() => $adapter->getConnection())->toThrow(RuntimeException::class);
+        ->and(fn() => $adapter->getConnection())->toThrow(RuntimeException::class)
+        ->and(fn() => $adapter->renameTablesBatch([['oldName' => 'a', 'newName' => 'b']]))->toThrow(RuntimeException::class);
     $adapter->rollBack()->rollBack();
     expect($adapter->getTransactionLevel())->toBe(0);
 });
