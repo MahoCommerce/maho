@@ -14,24 +14,18 @@ interface Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     /**
      * Return Tab label
-     *
-     * @return string
      */
-    public function getTabLabel();
+    public function getTabLabel(): string;
 
     /**
      * Return Tab title
-     *
-     * @return string
      */
-    public function getTabTitle();
+    public function getTabTitle(): string;
 
     /**
      * Can show tab in tabs
-     *
-     * @return bool
      */
-    public function canShowTab();
+    public function canShowTab(): bool;
 
     /**
      * Tab is hidden

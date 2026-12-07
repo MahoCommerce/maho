@@ -385,7 +385,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
      */
     private function getCollectionCacheKey(array $filters): string
     {
-        $keyData = array_filter($filters, fn($v) => $v !== '' && $v !== null);
+        $keyData = array_filter($filters, fn(mixed $v) => $v !== '' && $v !== null);
         ksort($keyData);
         $scope = StoreContext::getStoreId() . '_' . $this->getCustomerGroupId() . '_' . $this->resolveCurrencyCode();
         return 'api_products_' . md5(\Mage::helper('core')->jsonEncode($keyData) . '_' . $scope);
@@ -690,7 +690,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         // Cache the results for non-search queries
         if ($cacheKey !== null && !empty($products)) {
             $cacheData = [
-                'products' => array_map(fn($dto) => $dto->toArray(), $products),
+                'products' => array_map(fn(Product $dto) => $dto->toArray(), $products),
                 'page' => $page,
                 'pageSize' => $pageSize,
                 'total' => (int) $result['total'],
@@ -954,7 +954,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             'type' => $opt->getType(),
             'required' => (bool) $opt->getIsRequire(),
             'sortOrder' => (int) $opt->getSortOrder(),
-            'values' => $opt->getValues() ? array_values(array_map(fn($v) => [
+            'values' => $opt->getValues() ? array_values(array_map(fn(\Mage_Catalog_Model_Product_Option_Value $v) => [
                 'id' => (int) $v->getId(),
                 'title' => $v->getTitle(),
                 'price' => (float) $v->getPrice(),
@@ -987,7 +987,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             /** @var \Mage_Catalog_Model_Product_Type_Grouped $typeInstance */
             $associated = $typeInstance->getAssociatedProducts($product);
             if (!empty($associated)) {
-                $childIds = array_map(fn($c) => (int) $c->getId(), $associated);
+                $childIds = array_map(fn(\Mage_Catalog_Model_Product $c) => (int) $c->getId(), $associated);
                 $stockByChild = $this->batchLoadStockItems($childIds);
                 $dto->groupedProducts = [];
                 foreach ($associated as $child) {
@@ -1103,7 +1103,7 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
             $links = $typeInstance->getLinks($product);
             // Base currency like every other price here; applyDisplayCurrency()
             // converts the whole DTO in one place.
-            $dto->downloadableLinks = $links ? array_values(array_map(function ($link) {
+            $dto->downloadableLinks = $links ? array_values(array_map(function (\Mage_Downloadable_Model_Link $link) {
                 $sampleUrl = $link->getSampleFile()
                     ? \Mage::getUrl('downloadable/download/linkSample', ['link_id' => $link->getId()])
                     : ($link->getSampleUrl() ?: null);

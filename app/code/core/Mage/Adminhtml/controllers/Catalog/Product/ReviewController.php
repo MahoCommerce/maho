@@ -16,7 +16,7 @@ class Mage_Adminhtml_Catalog_Product_ReviewController extends Mage_Adminhtml_Con
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['edit'];
+    protected mixed $_publicActions = ['edit'];
 
     #[Maho\Config\Route('/admin/catalog_product_review/index')]
     public function indexAction(): void
@@ -310,7 +310,7 @@ class Mage_Adminhtml_Catalog_Product_ReviewController extends Mage_Adminhtml_Con
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         $action = strtolower($this->getRequest()->getActionName());
         return match ($action) {

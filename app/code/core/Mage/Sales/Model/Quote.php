@@ -60,17 +60,13 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Quote items collection
-     *
-     * @var Mage_Sales_Model_Resource_Quote_Item_Collection|null
      */
-    protected $_items = null;
+    protected ?Mage_Sales_Model_Resource_Quote_Item_Collection $_items = null;
 
     /**
      * Quote payments
-     *
-     * @var Mage_Sales_Model_Resource_Quote_Payment_Collection|null
      */
-    protected $_payments = null;
+    protected ?Mage_Sales_Model_Resource_Quote_Payment_Collection $_payments = null;
 
     /**
      * Different groups of error infos
@@ -98,7 +94,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         if (!$this->hasStoreId()) {
             return Mage::app()->getStore()->getId();
@@ -111,7 +107,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      *
      * @return  Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore($this->getStoreId());
     }
@@ -150,7 +146,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->refreshCurrencyStamp();
 
@@ -267,7 +263,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * ones that nothing uses.
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         // A copy that fails keeps the quote, so the sweep keeps its files for the next attempt
         $this->_getResource()->copyOrderedItemFiles($this);
@@ -281,7 +277,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param int|Mage_Customer_Model_Customer $customer
      * @return $this
      */
-    public function loadByCustomer($customer): static
+    public function loadByCustomer(int|Mage_Customer_Model_Customer|string|null $customer): static
     {
         if ($customer instanceof Mage_Customer_Model_Customer) {
             $customerId = (int) $customer->getId();
@@ -417,10 +413,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getCustomerTaxClassId()
+    public function getCustomerTaxClassId(): mixed
     {
         /*
         * tax class can vary at any time. so instead of using the value from session,
@@ -517,10 +510,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $addressId
      * @return Mage_Sales_Model_Quote_Address|false
      */
-    public function getAddressById($addressId): \Mage_Sales_Model_Quote_Address|false
+    public function getAddressById(int $addressId): \Mage_Sales_Model_Quote_Address|false
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getId() == $addressId) {
@@ -531,10 +523,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $addressId
      * @return Mage_Sales_Model_Quote_Address|false
      */
-    public function getAddressByCustomerAddressId($addressId): \Mage_Sales_Model_Quote_Address|false
+    public function getAddressByCustomerAddressId(int $addressId): \Mage_Sales_Model_Quote_Address|false
     {
         foreach ($this->getAddressesCollection() as $address) {
             if (!$address->isDeleted() && $address->getCustomerAddressId() == $addressId) {
@@ -545,10 +536,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $addressId
      * @return Mage_Sales_Model_Quote_Address|false
      */
-    public function getShippingAddressByCustomerAddressId($addressId): \Mage_Sales_Model_Quote_Address|false
+    public function getShippingAddressByCustomerAddressId(int $addressId): \Mage_Sales_Model_Quote_Address|false
     {
         foreach ($this->getAddressesCollection() as $address) {
             if (!$address->isDeleted() && $address->getAddressType() == Mage_Sales_Model_Quote_Address::TYPE_SHIPPING
@@ -654,10 +644,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Retrieve quote items collection
      *
-     * @param bool $useCache
      * @return Mage_Sales_Model_Resource_Quote_Item_Collection
      */
-    public function getItemsCollection($useCache = true)
+    public function getItemsCollection(bool $useCache = true): ?Mage_Sales_Model_Resource_Quote_Item_Collection
     {
         if ($this->hasItemsCollection()) {
             return $this->getData('items_collection');
@@ -846,18 +835,13 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Advanced func to add product to quote - processing mode can be specified there.
      * Returns error message if product type instance can't prepare product.
      *
-     * @param null|float|\Maho\DataObject $request
-     * @param null|string $processMode
      * @return Mage_Sales_Model_Quote_Item|string
      */
-    public function addProductAdvanced(Mage_Catalog_Model_Product $product, $request = null, $processMode = null)
+    public function addProductAdvanced(Mage_Catalog_Model_Product $product, float|Maho\DataObject|null $request = null, ?string $processMode = null): Mage_Sales_Model_Quote_Item|string|null
     {
         $request ??= 1;
         if (is_numeric($request)) {
             $request = new \Maho\DataObject(['qty' => $request]);
-        }
-        if (!($request instanceof \Maho\DataObject)) {
-            Mage::throwException(Mage::helper('sales')->__('Invalid request for adding product to quote.'));
         }
 
         $cartCandidates = $product->getTypeInstance(true)
@@ -868,13 +852,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
          */
         if (is_string($cartCandidates)) {
             return $cartCandidates;
-        }
-
-        /**
-         * If prepare process return one object
-         */
-        if (!is_array($cartCandidates)) {
-            $cartCandidates = [$cartCandidates];
         }
 
         $parentItem = null;
@@ -926,10 +903,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Add product to quote
      *
      * return error message if product type instance can't prepare product
-     *
-     * @return Mage_Sales_Model_Quote_Item|string
      */
-    public function addProduct(Mage_Catalog_Model_Product $product, float|\Maho\DataObject|null $request = null)
+    public function addProduct(Mage_Catalog_Model_Product $product, float|\Maho\DataObject|null $request = null): Mage_Sales_Model_Quote_Item|string
     {
         return $this->addProductAdvanced(
             $product,
@@ -944,7 +919,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param int $qty
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, $qty = 1): Mage_Sales_Model_Quote_Item
+    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, ?int $qty = 1): Mage_Sales_Model_Quote_Item
     {
         $newItem = false;
         $item = $this->getItemByProduct($product);
@@ -1057,10 +1032,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Retrieve quote item by product id
      *
-     * @param   Mage_Catalog_Model_Product $product
      * @return  Mage_Sales_Model_Quote_Item|false
      */
-    public function getItemByProduct($product): Mage_Sales_Model_Quote_Item|false
+    public function getItemByProduct(Mage_Catalog_Model_Product $product): Mage_Sales_Model_Quote_Item|false
     {
         foreach ($this->getAllItems() as $item) {
             if ($item->representProduct($product)) {
@@ -1073,7 +1047,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * @return float|int|mixed
      */
-    public function getItemsSummaryQty()
+    public function getItemsSummaryQty(): mixed
     {
         $qty = $this->getData('all_items_qty');
         if (is_null($qty)) {
@@ -1099,7 +1073,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * @return int|mixed
      */
-    public function getItemVirtualQty()
+    public function getItemVirtualQty(): mixed
     {
         $qty = $this->getData('virtual_items_qty');
         if (is_null($qty)) {
@@ -1127,10 +1101,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-    /**
-     * @return Mage_Sales_Model_Resource_Quote_Payment_Collection
-     */
-    public function getPaymentsCollection()
+    public function getPaymentsCollection(): Mage_Sales_Model_Resource_Quote_Payment_Collection
     {
         if (is_null($this->_payments)) {
             $this->_payments = Mage::getModel('sales/quote_payment')->getCollection()
@@ -1148,7 +1119,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * @return Mage_Sales_Model_Quote_Payment
      */
-    public function getPayment()
+    public function getPayment(): ?Mage_Sales_Model_Quote_Payment
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if (!$payment->isDeleted()) {
@@ -1161,10 +1132,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $paymentId
      * @return false|Mage_Sales_Model_Quote_Payment
      */
-    public function getPaymentById($paymentId)
+    public function getPaymentById(int $paymentId): Mage_Sales_Model_Quote_Payment|false
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1359,7 +1329,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Message_Abstract[]
      */
-    public function getMessages()
+    public function getMessages(): ?array
     {
         $messages = $this->getData('messages');
         if (is_null($messages)) {
@@ -1401,11 +1371,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * When FALSE - clears whole list of quote errors.
      * It's recommended to use addErrorInfo() instead - to be able to remove error statuses later.
      *
-     * @param bool $flag
      * @return $this
      * @see addErrorInfo()
      */
-    public function setHasError($flag): static
+    public function setHasError(bool $flag): static
     {
         if ($flag) {
             $this->addErrorInfo();
@@ -1439,7 +1408,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo($type = 'error', ?string $origin = null, ?int $code = null, $message = null, ?\Maho\DataObject $additionalData = null): static
+    public function addErrorInfo(?string $type = 'error', ?string $origin = null, ?int $code = null, ?string $message = null, ?\Maho\DataObject $additionalData = null): static
     {
         $this->_errorInfoGroups[$type] ??= Mage::getModel('sales/status_list');
 
@@ -1682,7 +1651,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Trigger collect totals after loading, if required
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         // collect totals and save me, if required
         if ($this->getData('trigger_recollect') == 1) {
@@ -1706,7 +1675,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param bool $originalMethod if true return defined method from beginning
      * @return string
      */
-    public function getCheckoutMethod($originalMethod = false)
+    public function getCheckoutMethod(bool $originalMethod = false): ?string
     {
         if ($originalMethod) {
             return $this->_getData('checkout_method');
@@ -1716,10 +1685,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Check is allow Guest Checkout
-     *
-     * @return bool
      */
-    public function isAllowedGuestCheckout()
+    public function isAllowedGuestCheckout(): bool
     {
         return Mage::helper('checkout')->isAllowedGuestCheckout($this, $this->getStoreId());
     }
@@ -1739,7 +1706,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Save quote with prevention checking
      */
     #[\Override]
-    public function save()
+    public function save(): static
     {
         if ($this->_preventSaving) {
             return $this;

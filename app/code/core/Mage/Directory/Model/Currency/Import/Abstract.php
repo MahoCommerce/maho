@@ -27,7 +27,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
      *
      * @return array<int, string>
      */
-    protected function _getCurrencyCodes()
+    protected function _getCurrencyCodes(): array
     {
         return Mage::getModel('directory/currency')->getConfigAllowCurrencies();
     }
@@ -37,19 +37,15 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
      *
      * @return array<int, string>
      */
-    protected function _getDefaultCurrencyCodes()
+    protected function _getDefaultCurrencyCodes(): array
     {
         return Mage::getModel('directory/currency')->getConfigBaseCurrencies();
     }
 
     /**
      * Retrieve rate
-     *
-     * @param   string $currencyFrom
-     * @param   string $currencyTo
-     * @return  float
      */
-    abstract protected function _convert($currencyFrom, $currencyTo);
+    abstract protected function _convert(string $currencyFrom, string $currencyTo): float;
 
     /**
      * Saving currency rates
@@ -80,7 +76,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
     /**
      * @return array<string, array<string, float|null>>
      */
-    public function fetchRates()
+    public function fetchRates(): array
     {
         $data = [];
         $currencies = $this->_getCurrencyCodes();

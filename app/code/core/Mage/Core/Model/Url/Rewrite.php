@@ -121,7 +121,7 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     /**
      * @return int|null
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         return $this->_getData('store_id');
     }

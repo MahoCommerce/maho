@@ -18,7 +18,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Newsletter exte
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'subscriber_status' => Mage::helper('customersegmentation')->__('Subscription Status'),

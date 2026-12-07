@@ -62,7 +62,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      * @var list<string>
      */
     #[\Override]
-    protected $_indexValueAttributes = [
+    protected array $_indexValueAttributes = [
         'status',
         'tax_class_id',
         'visibility',

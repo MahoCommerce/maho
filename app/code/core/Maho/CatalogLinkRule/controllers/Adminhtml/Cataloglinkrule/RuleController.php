@@ -14,7 +14,7 @@ class Maho_CatalogLinkRule_Adminhtml_Cataloglinkrule_RuleController extends Mage
 
     /** The link of a notice from the message queue has no secret key: the grid only reads. */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected mixed $_publicActions = ['index'];
 
     #[Maho\Config\Route('/admin/cataloglinkrule_rule/index')]
     public function indexAction(): void

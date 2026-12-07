@@ -124,7 +124,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      * @param   Mage_Sales_Model_Order_Item $item
      * @return  $this
      */
-    public function setParentItem($item): static
+    public function setParentItem(?Mage_Sales_Model_Order_Item $item): static
     {
         if ($item) {
             $this->_parentItem = $item;
@@ -279,7 +279,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         if (is_null($this->_order) && ($orderId = $this->getOrderId())) {
             $order = Mage::getModel('sales/order');
@@ -359,11 +359,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve status name
-     *
-     * @param int $statusId
-     * @return string
      */
-    public static function getStatusName($statusId)
+    public static function getStatusName(int $statusId): string
     {
         if (is_null(self::$_statuses)) {
             self::getStatuses();
@@ -419,7 +416,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return float
      */
-    public function getOriginalPrice()
+    public function getOriginalPrice(): ?float
     {
         $price = $this->getData('original_price');
         if (is_null($price)) {
@@ -444,7 +441,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return ProductOptions
      */
-    public function getProductOptions()
+    public function getProductOptions(): ?array
     {
         if ($options = $this->_getData('product_options')) {
             return Mage::helper('core/string')->unserialize($options) ?: [];
@@ -600,7 +597,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!$this->getData('product')) {
             $product = Mage::getModel('catalog/product')->setStoreId($this->getStoreId())->load($this->getProductId());
@@ -623,7 +620,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return float
      */
-    public function getBaseDiscountAppliedForWeeeTax()
+    public function getBaseDiscountAppliedForWeeeTax(): ?float
     {
         $weeeTaxAppliedAmounts = Mage::helper('core/string')->unserialize($this->getWeeeTaxApplied());
         $totalDiscount = 0;
@@ -644,7 +641,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return float
      */
-    public function getDiscountAppliedForWeeeTax()
+    public function getDiscountAppliedForWeeeTax(): ?float
     {
         $weeeTaxAppliedAmounts = Mage::helper('core/string')->unserialize($this->getWeeeTaxApplied());
         $totalDiscount = 0;

@@ -151,7 +151,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
      *
      * @return false|string|null
      */
-    protected function _getMaxSortOrder(Mage_Core_Model_Abstract $object)
+    protected function _getMaxSortOrder(Mage_Core_Model_Abstract $object): false|string|null
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':attribute_set_id' => $object->getAttributeSetId()];

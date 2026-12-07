@@ -81,7 +81,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return Mage_Catalog_Model_Product_Link
      */
-    public function getLinkModel()
+    public function getLinkModel(): ?Mage_Catalog_Model_Product_Link
     {
         return $this->_linkModel;
     }
@@ -106,7 +106,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return $this->_product;
     }
@@ -170,7 +170,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * Join linked products when specified link model
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         if ($this->getLinkModel()) {
             $this->_joinLinks();
@@ -292,7 +292,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * $attribute can also be an array of attributes
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_ASC)
+    public function setOrder($attribute, $dir = self::SORT_ORDER_ASC): static
     {
         if ($attribute == 'position') {
             return $this->setPositionOrder($dir);
@@ -313,14 +313,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
         if (!$this->getProduct() || !$this->getProduct()->getId()) {
             return $this;
         }
-
-        $attribute = null;
-        foreach ($this->getLinkModel()->getAttributes() as $attributeData) {
-            if ($attributeData['code'] == $attributeCode) {
-                $attribute = $attributeData;
-                break;
-            }
-        }
+        $attribute = array_find($this->getLinkModel()->getAttributes(), fn(array $attributeData) => $attributeData['code'] == $attributeCode);
 
         if (!$attribute) {
             return $this;

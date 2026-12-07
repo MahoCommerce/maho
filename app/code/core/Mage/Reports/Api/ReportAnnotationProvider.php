@@ -38,7 +38,7 @@ final class ReportAnnotationProvider extends \Maho\ApiPlatform\Provider
             }
             ['page' => $page, 'pageSize' => $pageSize] = $this->extractPagination($context, $this->defaultPageSize, $this->maxPageSize);
             $collection->setPageSize($pageSize)->setCurPage($page);
-            $items = array_values(array_filter($collection->getItems(), static fn($item): bool => $item instanceof \Mage_Reports_Model_Annotation));
+            $items = array_values(array_filter($collection->getItems(), static fn(mixed $item): bool => $item instanceof \Mage_Reports_Model_Annotation));
             return new TraversablePaginator(new \ArrayIterator($items), $page, $pageSize, (int) $collection->getSize());
         }
         if ($operation instanceof Post && !isset($uriVariables['id'])) {

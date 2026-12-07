@@ -64,10 +64,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Customer import entity.
-     *
-     * @var Mage_ImportExport_Model_Import_Entity_Customer
      */
-    protected $_customer;
+    protected ?Mage_ImportExport_Model_Import_Entity_Customer $_customer = null;
 
     /**
      * Default addresses column names to appropriate customer attribute code.
@@ -81,10 +79,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Customer entity DB table name.
-     *
-     * @var string
      */
-    protected $_entityTable;
+    protected ?string $_entityTable = null;
 
     /**
      * Attributes with index (not label) value.

@@ -40,7 +40,7 @@ class Mage_Checkout_Model_Resource_Agreement_Collection extends Mage_Core_Model_
      * @param int|Mage_Core_Model_Store $store
      * @return $this
      */
-    public function addStoreFilter($store): static
+    public function addStoreFilter(int|Mage_Core_Model_Store|null $store): static
     {
         // check and prepare data
         if ($store instanceof Mage_Core_Model_Store) {

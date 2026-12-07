@@ -32,14 +32,12 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @var array<string, mixed>|null
      */
-    protected $_origData;
+    protected ?array $_origData = null;
 
     /**
      * Name of the resource model
-     *
-     * @var string
      */
-    protected $_resourceName;
+    protected ?string $_resourceName = null;
 
     /**
      * Resource model instance
@@ -48,10 +46,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Name of the resource collection model
-     *
-     * @var string
      */
-    protected $_resourceCollectionName;
+    protected ?string $_resourceCollectionName = null;
 
     /**
      * Model cache tag for clear cache in after save and after delete
@@ -86,9 +82,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Get object loaded data (original data)
      *
      * @param string $key
-     * @return mixed
      */
-    public function getOrigData($key = null)
+    public function getOrigData(?string $key = null): mixed
     {
         if (is_null($key)) {
             return $this->_origData;
@@ -100,10 +95,9 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Initialize object original data
      *
      * @param string $key
-     * @param mixed $data
      * @return $this
      */
-    public function setOrigData($key = null, $data = null): static
+    public function setOrigData(?string $key = null, mixed $data = null): static
     {
         if (is_null($key)) {
             $this->_origData = $this->_data;
@@ -118,7 +112,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @param string $field
      */
-    public function dataHasChangedFor($field): bool
+    public function dataHasChangedFor(?string $field): bool
     {
         $newData = $this->getData($field);
         $origData = $this->getOrigData($field);
@@ -140,10 +134,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Get resource instance
-     *
-     * @return Mage_Core_Model_Resource_Db_Abstract|object
      */
-    protected function _getResource()
+    protected function _getResource(): object
     {
         if (empty($this->_resourceName)) {
             Mage::throwException(Mage::helper('core')->__('Resource is not set.'));
@@ -163,7 +155,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * @return string
      */
     #[\Override]
-    public function getIdFieldName()
+    public function getIdFieldName(): ?string
     {
         if (!($fieldName = parent::getIdFieldName())) {
             $fieldName = $this->_getResource()->getIdFieldName();
@@ -178,7 +170,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * @return int|string|null
      */
     #[\Override]
-    public function getId()
+    public function getId(): mixed
     {
         $fieldName = $this->getIdFieldName();
         if ($fieldName) {
@@ -206,10 +198,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve model resource name
-     *
-     * @return string
      */
-    public function getResourceName()
+    public function getResourceName(): string
     {
         return $this->_resourceName;
     }
@@ -285,7 +275,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         Mage::dispatchEvent('model_load_after', ['object' => $this]);
         Mage::dispatchEvent($this->_eventPrefix . '_load_after', $this->_getEventData());
@@ -311,7 +301,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return bool
      */
-    protected function _hasModelChanged()
+    protected function _hasModelChanged(): ?bool
     {
         return $this->hasDataChanges();
     }
@@ -322,7 +312,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * @return $this
      * @throws Throwable
      */
-    public function save()
+    public function save(): static
     {
         /**
          * Direct deleted items to delete method
@@ -385,7 +375,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getId()) {
             $this->isObjectNew(true);
@@ -462,7 +452,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         Mage::dispatchEvent('model_save_after', ['object' => $this]);
         Mage::dispatchEvent($this->_eventPrefix . '_save_after', $this->_getEventData());
@@ -497,7 +487,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         Mage::dispatchEvent('model_delete_before', ['object' => $this]);
         Mage::dispatchEvent($this->_eventPrefix . '_delete_before', $this->_getEventData());
@@ -525,7 +515,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         Mage::dispatchEvent('model_delete_after', ['object' => $this]);
         Mage::dispatchEvent($this->_eventPrefix . '_delete_after', $this->_getEventData());
@@ -537,7 +527,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    protected function _afterDeleteCommit()
+    protected function _afterDeleteCommit(): static
     {
         Mage::dispatchEvent('model_delete_commit_after', ['object' => $this]);
         Mage::dispatchEvent($this->_eventPrefix . '_delete_commit_after', $this->_getEventData());
@@ -549,7 +539,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @return Mage_Core_Model_Resource_Db_Abstract
      */
-    public function getResource()
+    public function getResource(): ?object
     {
         return $this->_getResource();
     }
@@ -557,7 +547,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     /**
      * @return int
      */
-    public function getEntityId()
+    public function getEntityId(): ?int
     {
         return $this->_getData('entity_id');
     }

@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
      *
      * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
     }
@@ -42,7 +42,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
      * Prepare child blocks
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $this->setChild(
             'submit_button',

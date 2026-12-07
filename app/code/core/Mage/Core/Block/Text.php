@@ -16,7 +16,7 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
      * @param string $text
      * @return $this
      */
-    public function setText($text): static
+    public function setText(?string $text): static
     {
         $this->setData('text', $text);
         return $this;
@@ -25,7 +25,7 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
     /**
      * @return string
      */
-    public function getText()
+    public function getText(): ?string
     {
         return $this->getData('text');
     }
@@ -39,11 +39,8 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
         }
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->_beforeToHtml()) {
             return '';

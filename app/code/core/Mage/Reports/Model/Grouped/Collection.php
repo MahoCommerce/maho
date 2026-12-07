@@ -26,7 +26,7 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      *
      * @var \Maho\Data\Collection\Db<Mage_Adminhtml_Model_Report_Item>|null
      */
-    protected $_resourceCollection  = null;
+    protected ?Maho\Data\Collection\Db $_resourceCollection  = null;
 
     /**
      * Set column to group by

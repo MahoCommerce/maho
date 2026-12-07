@@ -43,7 +43,7 @@ class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Co
      * @param int $storeId
      * @return $this
      */
-    public function addStoreFilter($storeId): static
+    public function addStoreFilter(?int $storeId): static
     {
         $this->_select->where('store_id = ?', $storeId);
         return $this;

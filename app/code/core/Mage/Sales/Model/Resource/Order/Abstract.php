@@ -222,7 +222,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      *
      * @return string|false
      */
-    public function getGridTable()
+    public function getGridTable(): false|string
     {
         if ($this->_grid) {
             return $this->getTable($this->_mainTable . '_grid');
@@ -313,7 +313,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if ($this->_useIncrementId && !$object->getIncrementId()) {
             /** @var Mage_Eav_Model_Entity_Type $entityType */

@@ -15,45 +15,33 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 {
     /**
      * Review table
-     *
-     * @var string
      */
-    protected $_reviewTable;
+    protected ?string $_reviewTable = null;
 
     /**
      * Rating option table
-     *
-     * @var string
      */
-    protected $_ratingOptionTable;
+    protected ?string $_ratingOptionTable = null;
 
     /**
      * Rating vote table
-     *
-     * @var string
      */
-    protected $_ratingVoteTable;
+    protected ?string $_ratingVoteTable = null;
 
     /**
      * Aggregate table
-     *
-     * @var string
      */
-    protected $_aggregateTable;
+    protected ?string $_aggregateTable = null;
 
     /**
      * Review store table
-     *
-     * @var string
      */
-    protected $_reviewStoreTable;
+    protected ?string $_reviewStoreTable = null;
 
     /**
      * Rating store table
-     *
-     * @var string
      */
-    protected $_ratingStoreTable;
+    protected ?string $_ratingStoreTable = null;
 
     /**
      * Option data
@@ -64,10 +52,8 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 
     /**
      * Option id
-     *
-     * @var int
      */
-    protected $_optionId;
+    protected int|string|null $_optionId = null;
 
     #[\Override]
     protected function _construct(): void
@@ -130,10 +116,8 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 
     /**
      * Aggregate options
-     *
-     * @param Mage_Rating_Model_Rating_Option $option
      */
-    public function aggregate($option): void
+    public function aggregate(Mage_Rating_Model_Rating_Option $option): void
     {
         $vote = Mage::getModel('rating/rating_option_vote')->load($option->getVoteId());
         $this->aggregateEntityByRatingId($vote->getRatingId(), $vote->getEntityPkValue());

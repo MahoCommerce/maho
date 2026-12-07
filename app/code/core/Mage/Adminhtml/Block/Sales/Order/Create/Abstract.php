@@ -31,7 +31,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Abstract extends Mage_Adm
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->_getSession()->getQuote();
     }
@@ -74,7 +74,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Abstract extends Mage_Adm
      * @param   float $value
      * @return  string
      */
-    public function formatPrice($value)
+    public function formatPrice(float|int|null $value): float|string
     {
         return $this->getStore()->formatPrice($value);
     }

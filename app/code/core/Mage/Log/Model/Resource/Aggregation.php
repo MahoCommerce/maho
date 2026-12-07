@@ -27,7 +27,7 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
      *
      * @return string
      */
-    public function getLastRecordDate()
+    public function getLastRecordDate(): ?string
     {
         $adapter    = $this->_getReadAdapter();
         $select     = $adapter->select()
@@ -111,7 +111,7 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
      *
      * @return string
      */
-    public function getLogId(string $from, string $to)
+    public function getLogId(string $from, string $to): ?string
     {
         $adapter    = $this->_getReadAdapter();
         $select     = $adapter->select()

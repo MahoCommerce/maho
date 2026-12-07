@@ -10,10 +10,7 @@
 
 class Mage_Tax_Model_System_Config_Source_Tax_Region
 {
-    /**
-     * @var Mage_Directory_Model_Region|null
-     */
-    protected $_optionsModel;
+    protected ?Mage_Directory_Model_Region $_optionsModel = null;
 
     /**
      * @param array{region_model?: Mage_Directory_Model_Region} $arguments

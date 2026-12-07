@@ -495,7 +495,7 @@ class Maho_StructuredData_Block_Jsonld_Product extends Maho_StructuredData_Block
             $withTax = $helper->displayPriceIncludesTax($product->getStoreId());
             $min = (float) $store->convertPrice((float) $priceModel->getTotalPrices($product, 'min', $withTax));
             $max = (float) $store->convertPrice((float) $priceModel->getTotalPrices($product, 'max', $withTax));
-            $prices = array_filter([$min, $max], static fn($p) => $p > 0);
+            $prices = array_filter([$min, $max], static fn(?float $p) => $p > 0);
             return $min !== $max ? array_values($prices) : ($min > 0 ? [$min] : []);
         }
 

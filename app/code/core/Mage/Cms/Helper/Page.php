@@ -24,7 +24,7 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      *
      * @param string $pageId
      */
-    public function renderPage(Mage_Core_Controller_Front_Action $action, $pageId = null): bool
+    public function renderPage(Mage_Core_Controller_Front_Action $action, int|string|null $pageId = null): bool
     {
         return $this->_renderPage($action, $pageId);
     }
@@ -165,7 +165,7 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      *
      * @param string $pageId
      */
-    public function getPageUrl($pageId = null): ?string
+    public function getPageUrl(?string $pageId = null): ?string
     {
         $page = Mage::getModel('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {

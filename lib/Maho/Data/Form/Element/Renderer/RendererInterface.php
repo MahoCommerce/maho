@@ -16,7 +16,6 @@ use Maho\Data\Form\Element\AbstractElement;
 interface RendererInterface
 {
     /**
-     * @return mixed
      */
-    public function render(AbstractElement $element);
+    public function render(AbstractElement $element): ?string;
 }

@@ -17,17 +17,12 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     protected ?\Maho\Simplexml\Config $_config = null;
 
-    /**
-     * @var \Maho\Simplexml\Element
-     */
-    protected $_sections;
+    protected false|Maho\Simplexml\Element|null $_sections = null;
 
     /**
      * Tabs
-     *
-     * @var \Maho\Simplexml\Element
      */
-    protected $_tabs;
+    protected false|Maho\Simplexml\Element|null $_tabs = null;
 
     /**
      * @var list<string>|null
@@ -38,9 +33,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $sectionCode
      * @param string $websiteCode
      * @param string $storeCode
-     * @return \Maho\Simplexml\Element
      */
-    public function getSections($sectionCode = null, $websiteCode = null, $storeCode = null)
+    public function getSections(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null): Maho\Simplexml\Element
     {
         if (empty($this->_sections)) {
             $this->_initSectionsAndTabs();
@@ -51,10 +45,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve tabs
-     *
-     * @return \Maho\Simplexml\Element
      */
-    public function getTabs()
+    public function getTabs(): Maho\Simplexml\Element
     {
         if (empty($this->_tabs)) {
             $this->_initSectionsAndTabs();
@@ -126,7 +118,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $storeCode
      * @return \Maho\Simplexml\Element|void
      */
-    public function getSection($sectionCode = null, $websiteCode = null, $storeCode = null)
+    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null): mixed
     {
         if ($sectionCode) {
             return  $this->getSections()->$sectionCode;
@@ -137,6 +129,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         if ($storeCode) {
             return  $this->getSections()->$storeCode;
         }
+        return null;
     }
 
     /**
@@ -144,7 +137,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $websiteCode
      * @param string $storeCode
      */
-    public function hasChildren($node, $websiteCode = null, $storeCode = null, bool $isField = false): bool
+    public function hasChildren(?Maho\Simplexml\Element $node, ?string $websiteCode = null, ?string $storeCode = null, bool $isField = false): bool
     {
         $showTab = false;
         if ($storeCode) {
@@ -187,11 +180,11 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     /**
      * Get translate module name
      *
-     * @param \Maho\Simplexml\Element|false|null $sectionNode
+     * @param \Maho\Simplexml\Element|false|null|array<mixed> $sectionNode
      * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $groupNode
      * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $fieldNode
      */
-    public function getAttributeModule($sectionNode = null, \Maho\Simplexml\Element|false|array|null $groupNode = null, \Maho\Simplexml\Element|false|array|null $fieldNode = null): string
+    public function getAttributeModule(array|false|Maho\Simplexml\Element|null $sectionNode = null, \Maho\Simplexml\Element|false|array|null $groupNode = null, \Maho\Simplexml\Element|false|array|null $fieldNode = null): string
     {
         $moduleName = 'adminhtml';
         if ($sectionNode instanceof \Maho\Simplexml\Element) {
@@ -308,7 +301,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
             if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node['backend_model'])) {
                 continue;
             }
-            $names = array_map(static fn($ancestor) => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
+            $names = array_map(static fn(mixed $ancestor) => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
             array_shift($names);
             $scope = array_shift($names);
             if ($scope === 'websites' || $scope === 'stores') {

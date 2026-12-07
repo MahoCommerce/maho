@@ -55,14 +55,14 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @return $this
      */
     public function addLink(
-        $label,
+        false|string|null $label,
         string $url = '',
         string $title = '',
-        $prepare = false,
-        $urlParams = [],
-        $position = null,
-        $liParams = null,
-        $aParams = null,
+        ?bool $prepare = false,
+        array|Mage_Core_Model_Layout_Element|null $urlParams = [],
+        ?int $position = null,
+        array|Mage_Core_Model_Layout_Element|string|null $liParams = null,
+        array|Mage_Core_Model_Layout_Element|string|null $aParams = null,
         string $beforeText = '',
         string $afterText = '',
     ): static {
@@ -198,7 +198,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Set first/last
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         if (!empty($this->_links)) {
             array_first($this->_links)->setIsFirst(true);
@@ -211,9 +211,8 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Return new link position in list
      *
      * @param int $position
-     * @return int
      */
-    protected function _getNewPosition($position = 0)
+    protected function _getNewPosition(?int $position = 0): int
     {
         if ((int) $position > 0) {
             while (isset($this->_links[$position])) {

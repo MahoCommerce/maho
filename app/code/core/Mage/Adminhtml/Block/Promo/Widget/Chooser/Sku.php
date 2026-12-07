@@ -46,7 +46,7 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
      * Retrieve quote store object
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore();
     }
@@ -72,7 +72,7 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('catalog/product_collection')
             ->setStoreId(0)

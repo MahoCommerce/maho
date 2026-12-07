@@ -55,7 +55,7 @@ class Db extends Collection
      *
      * @var array<string, BindValue>
      */
-    protected $_bindParams = [];
+    protected array $_bindParams = [];
 
     /**
      * All collection data array
@@ -63,7 +63,7 @@ class Db extends Collection
      *
      * @var list<array<string, DbValue>>|null
      */
-    protected $_data = null;
+    protected ?array $_data = null;
 
     /**
      * Fields map for correlation names & real selected fields
@@ -93,10 +93,9 @@ class Db extends Collection
     /**
      * Add variable to bind list
      *
-     * @param mixed $value
      * @return $this
      */
-    public function addBindParam(string $name, $value): static
+    public function addBindParam(string $name, int|string|null $value): static
     {
         $this->_bindParams[$name] = $value;
         return $this;
@@ -133,18 +132,16 @@ class Db extends Collection
      *
      * @return string
      */
-    public function getIdFieldName()
+    public function getIdFieldName(): ?string
     {
         return $this->_idFieldName;
     }
 
     /**
      * Get collection item identifier
-     *
-     * @return int|string|null
      */
     #[\Override]
-    protected function _getItemId(\Maho\DataObject $item)
+    protected function _getItemId(\Maho\DataObject $item): int|string|null
     {
         if ($field = $this->getIdFieldName()) {
             return $item->getData($field);
@@ -175,7 +172,7 @@ class Db extends Collection
      *
      * @return Select
      */
-    public function getSelect()
+    public function getSelect(): ?Select
     {
         return $this->_select;
     }
@@ -185,7 +182,7 @@ class Db extends Collection
      *
      * @return AdapterInterface
      */
-    public function getConnection()
+    public function getConnection(): ?AdapterInterface
     {
         return $this->_conn;
     }
@@ -220,7 +217,7 @@ class Db extends Collection
             $countSelect->reset(Select::GROUP);
             $countSelect->distinct(true);
             $group = $this->getSelect()->getPart(Select::GROUP);
-            $group = array_map(fn($identifier) => $this->getSelect()->getAdapter()->quoteIdentifier($identifier, true), $group);
+            $group = array_map(fn(Expr|string $identifier) => $this->getSelect()->getAdapter()->quoteIdentifier($identifier, true), $group);
             $countSelect->columns('COUNT(DISTINCT ' . implode(', ', $group) . ')');
         } else {
             $countSelect->columns('COUNT(*)');
@@ -234,7 +231,7 @@ class Db extends Collection
      *
      * @return  string|Select
      */
-    public function getSelectSql(bool $stringMode = false)
+    public function getSelectSql(bool $stringMode = false): Select|string|null
     {
         if ($stringMode) {
             return $this->_select->__toString();
@@ -245,12 +242,12 @@ class Db extends Collection
     /**
      * Add select order
      *
-     * @param   string $field
+     * @param   array<mixed>|string|null $field
      * @param   string $direction
      * @return  $this
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC)
+    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction);
     }
@@ -354,7 +351,7 @@ class Db extends Collection
      * @param   int|string|SqlCondition|null $condition
      * @return  $this
      */
-    public function addFieldToFilter(string|array|null $field, $condition = null)
+    public function addFieldToFilter(string|array|null $field, array|int|string|null $condition = null): static
     {
         if (!is_array($field)) {
             $resultCondition = $this->_translateCondition($field, $condition);
@@ -381,7 +378,7 @@ class Db extends Collection
      * @param   string $field
      * @param   int|string|SqlCondition|null $condition
      */
-    protected function _translateCondition(?string $field, $condition): string
+    protected function _translateCondition(?string $field, mixed $condition): string
     {
         $mappedField = $this->_getMappedField($field);
 
@@ -399,7 +396,7 @@ class Db extends Collection
      * @param   string $field
      * @return  string
      */
-    protected function _getMappedField($field)
+    protected function _getMappedField(?string $field): Expr|string
     {
         $mapper = $this->_getMapper();
 
@@ -452,7 +449,7 @@ class Db extends Collection
      * @param string $fieldName Field name must be already escaped with AdapterInterface::quoteIdentifier()
      * @param integer|string|SqlCondition|null $condition
      */
-    protected function _getConditionSql($fieldName, $condition): string
+    protected function _getConditionSql(Expr|string|null $fieldName, array|int|string|null $condition): string
     {
         return $this->getConnection()->prepareSqlCondition($fieldName, $condition);
     }
@@ -514,7 +511,7 @@ class Db extends Collection
      *
      * @return $this
      */
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         return $this;
     }
@@ -528,7 +525,7 @@ class Db extends Collection
      * @return  $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): mixed
     {
         if ($this->isLoaded()) {
             return $this;
@@ -572,7 +569,7 @@ class Db extends Collection
         $this->_fetchStmt ??= $this->getConnection()
             ->query($this->getSelect());
         $data = $this->_fetchStmt->fetch();
-        if (!empty($data) && is_array($data)) {
+        if (!empty($data)) {
             $item = $this->getNewEmptyItem();
             if ($this->getIdFieldName()) {
                 $item->setIdFieldName($this->getIdFieldName());
@@ -611,7 +608,7 @@ class Db extends Collection
      *
      * @return list<array<string, DbValue>>
      */
-    public function getData()
+    public function getData(): mixed
     {
         if ($this->_data === null) {
             $this->_renderFilters()
@@ -647,7 +644,7 @@ class Db extends Collection
     /**
      * @return $this
      */
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         return $this;
     }
@@ -687,7 +684,7 @@ class Db extends Collection
      *
      * @return $this
      */
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         return $this;
     }
@@ -713,7 +710,7 @@ class Db extends Collection
      * @param   Select|string $select
      * @return  list<array<string, DbValue>>
      */
-    protected function _fetchAll($select)
+    protected function _fetchAll(Select|string|null $select): ?array
     {
         if ($this->_canUseCache()) {
             $data = $this->_loadCache($select);
@@ -735,7 +732,7 @@ class Db extends Collection
      * @param Select $select
      * @return string|false
      */
-    protected function _loadCache($select)
+    protected function _loadCache(Select|string $select): false|string|null
     {
         $data = false;
         $object = $this->getCache();
@@ -752,7 +749,7 @@ class Db extends Collection
      * @param Select $select
      * @return $this
      */
-    protected function _saveCache(array $data, $select): static
+    protected function _saveCache(array $data, Select|string $select): static
     {
         $object = $this->getCache();
         $object->save(serialize($data), $this->_getSelectCacheId($select), $this->_getCacheTags());
@@ -789,7 +786,7 @@ class Db extends Collection
      *
      * @return list<string>
      */
-    protected function _getCacheTags()
+    protected function _getCacheTags(): array
     {
         return $this->_cacheConf['tags'] ?? [];
     }
@@ -797,12 +794,11 @@ class Db extends Collection
     /**
      * Add filter to Map
      *
-     * @param string $filter
      * @param string $group default 'fields'
      *
      * @return $this
      */
-    public function addFilterToMap($filter, string $alias, string $group = 'fields'): static
+    public function addFilterToMap(string $filter, string $alias, string $group = 'fields'): static
     {
         if (is_null($this->_map)) {
             $this->_map = [$group => []];

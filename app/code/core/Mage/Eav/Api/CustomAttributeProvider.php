@@ -70,7 +70,7 @@ final class CustomAttributeProvider extends \Maho\ApiPlatform\Provider
     private function listAttributes(\Mage_Eav_Model_Entity_Type $entityType): array
     {
         $attributes = array_values(\Maho\ApiPlatform\Service\CustomAttributes::userDefined($entityType->getEntityTypeCode()));
-        usort($attributes, fn($a, $b): int => strcmp((string) $a->getAttributeCode(), (string) $b->getAttributeCode()));
+        usort($attributes, fn(\Mage_Eav_Model_Entity_Attribute_Abstract $a, \Mage_Eav_Model_Entity_Attribute_Abstract $b): int => strcmp((string) $a->getAttributeCode(), (string) $b->getAttributeCode()));
         $sets = $this->getSetsOf(array_map(fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute): int => (int) $attribute->getId(), $attributes));
         return array_map(fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute) => $this->toCustomAttribute($attribute, $sets), $attributes);
     }

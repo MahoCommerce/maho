@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Api_Roles extends Mage_Adminhtml_Block_Template
         return $this->getUrl('*/*/editrole');
     }
 
-    public function getGridHtml()
+    public function getGridHtml(): string
     {
         return $this->getLayout()->createBlock('adminhtml/api_grid_role')->toHtml();
     }

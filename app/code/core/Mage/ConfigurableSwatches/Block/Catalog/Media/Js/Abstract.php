@@ -14,7 +14,7 @@
 abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends Mage_Core_Block_Template
 {
     #[\Override]
-    protected $_template = 'configurableswatches/catalog/media/js.phtml';
+    protected ?string $_template = 'configurableswatches/catalog/media/js.phtml';
 
     /**
      * A list of blocks that contain products. Used to get the current display mode (grid/list).
@@ -101,7 +101,7 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
      *
      * @return string
      */
-    public function getImageType()
+    public function getImageType(): ?string
     {
         return parent::getImageType();
     }
@@ -109,11 +109,9 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
     /**
      * Prevent actual block render if we are disabled, and i.e. via the module
      * config as opposed to the advanced module settings page
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!Mage::helper('configurableswatches')->isEnabled()) { // functionality disabled
             return ''; // do not render block

@@ -37,7 +37,7 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getTypeId()) {
             Mage::throwException(Mage::helper('eav')->__('Invalid form type.'));
@@ -54,7 +54,7 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
      *
      * @return array<int|string, string> The labels by store ID
      */
-    public function getLabels()
+    public function getLabels(): ?array
     {
         if (!$this->hasData('labels')) {
             $this->setData('labels', $this->_getResource()->getLabels($this));
@@ -77,11 +77,9 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
     /**
      * Set fieldset store label
      *
-     * @param int $storeId
-     * @param string $label
      * @return $this
      */
-    public function setStoreLabel($storeId, $label): static
+    public function setStoreLabel(int $storeId, string $label): static
     {
         $labels = $this->getLabels();
         $labels[$storeId] = $label;
@@ -94,7 +92,7 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         if (!$this->hasStoreId()) {
             $this->setData('store_id', Mage::app()->getStore()->getId());

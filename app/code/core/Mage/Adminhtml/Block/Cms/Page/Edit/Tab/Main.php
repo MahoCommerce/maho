@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Main extends Mage_Adminhtml_Block_W
     use Mage_Adminhtml_Block_Cms_Page_Edit_AttributeFieldsTrait;
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         /** @var Mage_Cms_Model_Page $model */
         $model = Mage::registry('cms_page');

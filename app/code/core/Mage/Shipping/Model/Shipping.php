@@ -23,10 +23,8 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Cached result
-     *
-     * @var Mage_Shipping_Model_Rate_Result|null
      */
-    protected $_result = null;
+    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
 
     /**
      * Part of carrier xml config path
@@ -109,7 +107,7 @@ class Mage_Shipping_Model_Shipping
      * @param string                           $carrierCode
      * @return $this
      */
-    public function collectCarrierRates($carrierCode, Mage_Shipping_Model_Rate_Request $request): static
+    public function collectCarrierRates(?string $carrierCode, Mage_Shipping_Model_Rate_Request $request): static
     {
         $carrier = $this->getCarrierByCode($carrierCode, $request->getStoreId());
         if (!$carrier) {

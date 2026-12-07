@@ -102,7 +102,7 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
      *
      * @return string
      */
-    public function getDisplayType()
+    public function getDisplayType(): ?string
     {
         if (!$this->hasData('display_type')) {
             $this->setData('display_type', self::DISPLAY_TYPE_ALL_PRODUCTS);
@@ -116,7 +116,7 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
      * @return int
      */
     #[\Override]
-    public function getProductsCount()
+    public function getProductsCount(): ?int
     {
         if (!$this->hasData('products_count')) {
             return parent::getProductsCount();
@@ -148,10 +148,8 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Render pagination HTML
-     *
-     * @return string
      */
-    public function getPagerHtml()
+    public function getPagerHtml(): string
     {
         if ($this->showPager()) {
             if (!$this->_pager) {

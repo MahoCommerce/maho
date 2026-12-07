@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_Catalog_Search_Grid extends Mage_Adminhtml_Block_Widg
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getModel('catalogsearch/query')
             ->getResourceCollection();
@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Catalog_Search_Grid extends Mage_Adminhtml_Block_Widg
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('query_id', [
             'header'    => Mage::helper('catalog')->__('ID'),
@@ -116,7 +116,7 @@ class Mage_Adminhtml_Block_Catalog_Search_Grid extends Mage_Adminhtml_Block_Widg
     }
 
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('query_id');
         $this->getMassactionBlock()->setFormFieldName('search');

@@ -202,7 +202,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @param  Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Eav_Attribute[]
      */
-    public function getUsedProductAttributes($product = null)
+    public function getUsedProductAttributes(?Mage_Catalog_Model_Product $product = null): ?array
     {
         if (!$this->getProduct($product)->hasData($this->_usedProductAttributes)) {
             $usedProductAttributes = [];
@@ -353,7 +353,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      *
      * @param  Mage_Catalog_Model_Product $product
      */
-    public function getUsedProductCollection($product = null): Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection
+    public function getUsedProductCollection(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection
     {
         $collection = Mage::getResourceModel('catalog/product_type_configurable_product_collection')
             ->setFlag('require_stock_items', true)
@@ -411,7 +411,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Before save process
      *
-     * @param  Mage_Catalog_Model_Product $product
+     * @param  Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
@@ -447,7 +447,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Save configurable product depended data
      *
-     * @param  Mage_Catalog_Model_Product $product
+     * @param  Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
@@ -514,7 +514,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function getIsSalable($product = null): bool
+    public function getIsSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
         return $this->isSalable($product);
     }
@@ -747,11 +747,11 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check is virtual product
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @return bool
      */
     #[\Override]
-    public function isVirtual($product = null)
+    public function isVirtual($product = null): ?bool
     {
         if (!$productOption = $this->getProduct($product)->getCustomOption('simple_product')) {
             return parent::isVirtual($product);
@@ -795,7 +795,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * @return float
      */
     #[\Override]
-    public function getWeight(?Mage_Catalog_Model_Product $product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
     {
         if ($this->getProduct($product)->hasCustomOptions()
             && ($simpleProductOption = $this->getProduct($product)->getCustomOption('simple_product'))
@@ -844,11 +844,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Get sku of product
-     *
-     * @return string
      */
     #[\Override]
-    public function getSku(?Mage_Catalog_Model_Product $product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null): string
     {
         /** @var Mage_Sales_Model_Quote_Item_Option $simpleOption */
         $simpleOption = $this->getProduct($product)->getCustomOption('simple_product');

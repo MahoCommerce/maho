@@ -26,10 +26,10 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     }
 
     /**
-     * @return mixed
+     * @return array<mixed>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTags()
+    public function getTags(): array
     {
         return $this->_getCollection()->getItems();
     }
@@ -37,7 +37,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     /**
      * @return int|false
      */
-    public function getProductId()
+    public function getProductId(): false|int|null
     {
         if ($product = Mage::registry('current_product')) {
             return $product->getId();
@@ -65,7 +65,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         if (!$this->getProductId()) {
             return $this;
@@ -104,17 +104,15 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
 
     /**
      * Generate unique html id
-     *
-     * @param string $prefix
      */
-    public function getUniqueHtmlId($prefix = ''): string
+    public function getUniqueHtmlId(string $prefix = ''): string
     {
         $this->_uniqueHtmlId ??= Mage::helper('core/data')->uniqHash($prefix);
         return $this->_uniqueHtmlId;
     }
 
     #[\Override]
-    public function renderView()
+    public function renderView(): string
     {
         $helper = $this->helper('tag');
         if ($this->getCount() === 0 && $helper->isAddingTagsEnabledOnFrontend() === false) {

@@ -25,11 +25,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Compared extends Mage_Admi
 
     /**
      * Retrieve item collection
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getItemCollection()
+    public function getItemCollection(): mixed
     {
         $collection = $this->getData('item_collection');
         if (is_null($collection)) {
@@ -51,7 +49,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Compared extends Mage_Admi
     }
 
     #[\Override]
-    public function getItemId($item)
+    public function getItemId($item): ?int
     {
         return $item->getCatalogCompareItemId();
     }

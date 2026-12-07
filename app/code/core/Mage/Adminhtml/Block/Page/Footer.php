@@ -41,7 +41,7 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
     /**
      * @return string
      */
-    public function getLanguageSelect()
+    public function getLanguageSelect(): ?string
     {
         $locale  = Mage::app()->getLocale();
         $cacheId = self::LOCALE_CACHE_KEY . $locale->getLocaleCode();

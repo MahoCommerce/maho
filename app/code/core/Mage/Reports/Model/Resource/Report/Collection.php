@@ -191,11 +191,8 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
 
     /**
      * get report full
-     *
-     * @param string $from
-     * @param string $to
      */
-    public function getReportFull($from, $to): \Maho\Data\Collection
+    public function getReportFull(string $from, string $to): \Maho\Data\Collection
     {
         return $this->_model->getReportFull($this->timeShift($from), $this->timeShift($to));
     }
@@ -203,20 +200,18 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     /**
      * Get report
      *
-     * @param string $from
-     * @param string $to
+     * @param string|array<mixed> $from
+     * @param string|array<mixed> $to
      */
-    public function getReport($from, $to): \Maho\Data\Collection
+    public function getReport(array|string $from, array|string $to): \Maho\Data\Collection
     {
         return $this->_model->getReport($this->timeShift($from), $this->timeShift($to));
     }
 
     /**
      * Retrieve time shift
-     *
-     * @param string $datetime
      */
-    public function timeShift($datetime): string
+    public function timeShift(string $datetime): string
     {
         return Mage::app()->getLocale()
             ->storeToUtc(null, $datetime)

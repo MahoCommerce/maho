@@ -97,7 +97,7 @@ class Form extends AbstractForm
     /**
      * Add form element
      *
-     * @param string|false $after
+     * @param string|false|null $after
      * @return $this
      * @throws \Exception
      */
@@ -161,7 +161,7 @@ class Form extends AbstractForm
      * @param array<string, mixed> $values
      * @return $this
      */
-    public function setValues($values): static
+    public function setValues(?array $values): static
     {
         foreach ($this->_allElements as $element) {
             if (isset($values[$element->getId()])) {
@@ -177,7 +177,7 @@ class Form extends AbstractForm
      * @param array<string, mixed> $values
      * @return $this
      */
-    public function addValues($values): static
+    public function addValues(?array $values): static
     {
         if (!is_array($values)) {
             return $this;
@@ -207,7 +207,7 @@ class Form extends AbstractForm
     /**
      * @param string $name
      */
-    public function addSuffixToName($name, string $suffix): string
+    public function addSuffixToName(?string $name, string $suffix): string
     {
         if (!$name) {
             return $suffix;
@@ -234,10 +234,9 @@ class Form extends AbstractForm
     }
 
     /**
-     * @param string $prefix
      * @return $this
      */
-    public function setFieldContainerIdPrefix($prefix): static
+    public function setFieldContainerIdPrefix(string $prefix): static
     {
         $this->setData('field_container_id_prefix', $prefix);
         return $this;
@@ -246,7 +245,7 @@ class Form extends AbstractForm
     /**
      * @return string
      */
-    public function getFieldContainerIdPrefix()
+    public function getFieldContainerIdPrefix(): ?string
     {
         return $this->getData('field_container_id_prefix');
     }

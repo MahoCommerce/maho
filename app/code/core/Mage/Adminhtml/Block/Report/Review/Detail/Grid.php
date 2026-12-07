@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Report_Review_Detail_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('nickname', [
             'header'    => Mage::helper('reports')->__('Customer'),

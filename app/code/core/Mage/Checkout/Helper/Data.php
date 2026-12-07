@@ -33,7 +33,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->getCheckout()->getQuote();
     }
@@ -42,7 +42,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param float $price
      * @return string
      */
-    public function formatPrice($price)
+    public function formatPrice(float|int|null $price): float|string
     {
         return $this->getQuote()->getStore()->formatPrice($price);
     }
@@ -50,7 +50,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @return float
      */
-    public function convertPrice(float $price, bool $format = true)
+    public function convertPrice(float $price, bool $format = true): float|string
     {
         return $this->getQuote()->getStore()->convertPrice($price, $format);
     }
@@ -96,7 +96,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return  float
      */
-    public function getPriceInclTax($item)
+    public function getPriceInclTax(?Maho\DataObject $item): ?float
     {
         if ($item->getPriceInclTax()) {
             return $item->getPriceInclTax();
@@ -113,7 +113,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      * @return  float
      */
-    public function getSubtotalInclTax($item)
+    public function getSubtotalInclTax(?Maho\DataObject $item): ?float
     {
         if ($item->getRowTotalInclTax()) {
             return $item->getRowTotalInclTax();
@@ -281,7 +281,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * @param int|Mage_Core_Model_Store $store
      * @return bool
      */
-    public function isAllowedGuestCheckout(Mage_Sales_Model_Quote $quote, $store = null)
+    public function isAllowedGuestCheckout(Mage_Sales_Model_Quote $quote, int|Mage_Core_Model_Store|null $store = null): ?bool
     {
         $store ??= $quote->getStoreId();
         $guestCheckout = Mage::getStoreConfigFlag(self::XML_PATH_GUEST_CHECKOUT, $store);

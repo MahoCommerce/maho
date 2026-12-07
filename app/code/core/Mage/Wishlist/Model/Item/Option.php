@@ -34,7 +34,7 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      * @return bool
      */
     #[\Override]
-    protected function _hasModelChanged()
+    protected function _hasModelChanged(): ?bool
     {
         if (!$this->hasDataChanges()) {
             return false;
@@ -45,10 +45,8 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
 
     /**
      * Set quote item
-     *
-     * @param   Mage_Wishlist_Model_Item $item
      */
-    public function setItem($item): static
+    public function setItem(Mage_Wishlist_Model_Item $item): static
     {
         $this->_item = $item;
         if ($this->getWishlistItemId() != $item->getId()) {
@@ -72,7 +70,7 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      *
      * @param   Mage_Catalog_Model_Product $product
      */
-    public function setProduct($product): static
+    public function setProduct(?Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         if ($this->getProductId() != $product->getId()) {
@@ -93,11 +91,9 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
 
     /**
      * Get option value
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getValue()
+    public function getValue(): mixed
     {
         return $this->_getData('value');
     }
@@ -106,7 +102,7 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      * Initialize item identifier before save data
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->getItem()) {
             $this->setWishlistItemId($this->getItem()->getId());

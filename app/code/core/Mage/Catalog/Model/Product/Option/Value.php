@@ -98,10 +98,9 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product): static
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         return $this;
@@ -110,7 +109,7 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         $this->_product ??= $this->getOption()->getProduct();
         return $this->_product;
@@ -152,10 +151,9 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
      * Return price. If $flag is true and price is percent
      *  return converted percent to price
      *
-     * @param bool $flag
      * @return float|int
      */
-    public function getPrice($flag = false)
+    public function getPrice(bool $flag = false): float|int|null
     {
         $price = Mage::helper('catalog')->deriveOptionPrice($this, $this->getPriceStoreId() ?? $this->getStoreId());
         if ($flag && $this->getPriceType() == 'percent') {

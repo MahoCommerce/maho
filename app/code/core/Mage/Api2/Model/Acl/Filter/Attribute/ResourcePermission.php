@@ -22,10 +22,8 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
 
     /**
      * Flag if resource has entity only attributes
-     *
-     * @var bool
      */
-    protected $_hasEntityOnlyAttributes = false;
+    protected bool $_hasEntityOnlyAttributes = false;
 
     /**
      * Get resources permissions for selected role

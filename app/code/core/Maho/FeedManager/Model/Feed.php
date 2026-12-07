@@ -56,7 +56,7 @@ class Maho_FeedManager_Model_Feed extends Mage_Rule_Model_Abstract
      * Prepare data before saving
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         // Sanitize filename to prevent path traversal
         $filename = $this->getFilename();
@@ -124,7 +124,7 @@ class Maho_FeedManager_Model_Feed extends Mage_Rule_Model_Abstract
      * Delete the feed file from the media mount after the delete of the feed is committed
      */
     #[\Override]
-    protected function _afterDeleteCommit()
+    protected function _afterDeleteCommit(): static
     {
         try {
             $this->deleteFile();

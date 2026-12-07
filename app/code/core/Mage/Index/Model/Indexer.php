@@ -57,7 +57,7 @@ class Mage_Index_Model_Indexer
      *
      * @return Mage_Index_Model_Process | false
      */
-    public function getProcessById(int $processId)
+    public function getProcessById(int $processId): Mage_Index_Model_Process|false
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getId() == $processId) {
@@ -73,7 +73,7 @@ class Mage_Index_Model_Indexer
      * @param string $code
      * @return Mage_Index_Model_Process|false
      */
-    public function getProcessByCode(?string $code)
+    public function getProcessByCode(?string $code): Mage_Index_Model_Process|false
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getIndexerCode() == $code) {
@@ -352,7 +352,7 @@ class Mage_Index_Model_Indexer
      *
      * @param mixed|Mage_Index_Model_Process $process
      */
-    protected function _changeProcessKeyStatus($process, bool $enable = true): bool
+    protected function _changeProcessKeyStatus(mixed $process, bool $enable = true): bool
     {
         $event = $this->_currentEvent;
         if ($process instanceof Mage_Index_Model_Process

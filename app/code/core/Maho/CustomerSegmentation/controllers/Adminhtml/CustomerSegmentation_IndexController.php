@@ -12,7 +12,7 @@ class Maho_CustomerSegmentation_Adminhtml_CustomerSegmentation_IndexController e
 {
     /** The link of a notice from the message queue has no secret key: the grid only reads. */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected mixed $_publicActions = ['index'];
 
     protected function _initAction(): self
     {

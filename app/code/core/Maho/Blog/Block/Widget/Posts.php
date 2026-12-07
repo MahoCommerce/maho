@@ -94,7 +94,7 @@ class Maho_Blog_Block_Widget_Posts extends Mage_Core_Block_Template implements M
     }
 
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!Mage::helper('blog')->isEnabled()) {
             return '';

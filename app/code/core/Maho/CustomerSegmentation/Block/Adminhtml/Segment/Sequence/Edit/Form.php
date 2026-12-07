@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Sequence_Edit_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $sequence = Mage::registry('current_email_sequence');
         $segment = Mage::registry('current_customer_segment');

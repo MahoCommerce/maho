@@ -36,7 +36,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return \Maho\DataObject
      */
-    public function getEntity()
+    public function getEntity(): ?Maho\DataObject
     {
         return $this->_entity;
     }
@@ -51,7 +51,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return string
      */
-    public function getDefaultSender()
+    public function getDefaultSender(): ?string
     {
         if (!$this->getEntity()) {
             return '';
@@ -75,7 +75,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return string
      */
-    public function getDefaultRecipient()
+    public function getDefaultRecipient(): ?string
     {
         if (!$this->getEntity()) {
             return '';
@@ -239,7 +239,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      *
      * @return Mage_GiftMessage_Model_Message
      */
-    public function getMessage()
+    public function getMessage(): ?Mage_GiftMessage_Model_Message
     {
         if (is_null($this->_giftMessage)) {
             $this->_initMessage();

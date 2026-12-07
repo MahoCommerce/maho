@@ -435,11 +435,11 @@ class Mysql extends AbstractPdoAdapter
      * with named binds.
      *
      * @param \Maho\Db\Select|string $sql
-     * @param mixed $bind
+     * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
      * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string|null &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -499,9 +499,8 @@ class Mysql extends AbstractPdoAdapter
      * This method requires further normalizing, if bind array is positional.
      *
      * @param array<int, string> $matches
-     * @return string
      */
-    public function proccessBindCallback(array $matches)
+    public function proccessBindCallback(array $matches): string
     {
         if (isset($matches[6])
             && (
@@ -538,11 +537,10 @@ class Mysql extends AbstractPdoAdapter
      * Normalizes mixed positional-named bind to positional bind, and replaces named placeholders in query to
      * '?' placeholders.
      *
-     * @param string $sql
      * @param array<int|string, BindValue> $bind
      * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind): static
+    protected function _convertMixedBind(string &$sql, array &$bind): static
     {
         $positions  = [];
         $offset     = 0;
@@ -2332,7 +2330,7 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param  ColumnDescription $options
      */
-    public function getColumnDefinitionFromDescribe($options, ?string $ddlType = null): string
+    public function getColumnDefinitionFromDescribe(array $options, ?string $ddlType = null): string
     {
         $columnInfo = $this->getColumnCreateByDescribe($options);
         foreach ($columnInfo['options'] as $key => $value) {
@@ -2349,7 +2347,7 @@ class Mysql extends AbstractPdoAdapter
      * @throws \Maho\Exception
      * @throws \Maho\Db\Exception
      */
-    protected function _getColumnDefinition($options, ?string $ddlType = null): string
+    protected function _getColumnDefinition(array $options, ?string $ddlType = null): string
     {
         // convert keys to uppercase
         $options    = array_change_key_case($options, CASE_UPPER);
@@ -2899,10 +2897,8 @@ class Mysql extends AbstractPdoAdapter
      * Transforms sql condition key 'seq' / 'sneq' that is used for comparing string values to its analog:
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings
-     *
-     * @param mixed $value
      */
-    protected function _transformStringSqlCondition(string $conditionKey, $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {

@@ -14,7 +14,7 @@ class Mage_Dataflow_Model_Convert_Adapter_Io extends Mage_Dataflow_Model_Convert
      * @return \Maho\Io\IoInterface
      */
     #[\Override]
-    public function getResource(bool $forWrite = false)
+    public function getResource(bool $forWrite = false): ?object
     {
         if (!$this->_resource) {
             $type = $this->getVar('type', 'file');

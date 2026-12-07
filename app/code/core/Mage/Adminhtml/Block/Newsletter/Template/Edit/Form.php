@@ -15,7 +15,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
      *
      * @return Mage_Newsletter_Model_Template
      */
-    public function getModel()
+    public function getModel(): mixed
     {
         return Mage::registry('_current_template');
     }

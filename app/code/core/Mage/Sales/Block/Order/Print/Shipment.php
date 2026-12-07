@@ -28,7 +28,7 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
      * Load all tracks and save it to local cache by shipments
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $tracksCollection = $this->getOrder()->getTracksCollection();
 
@@ -48,7 +48,7 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -83,7 +83,7 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     /**
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -91,13 +91,13 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     /**
      * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
     }
 
     #[\Override]
-    protected function _prepareItem(Mage_Core_Block_Abstract $renderer)
+    protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
     {
         $renderer->setPrintStatus(true);
 
@@ -131,10 +131,9 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     /**
      * Getter for shipment address by format
      *
-     * @param Mage_Sales_Model_Order_Shipment $shipment
      * @return string
      */
-    public function getShipmentAddressFormattedHtml($shipment)
+    public function getShipmentAddressFormattedHtml(Mage_Sales_Model_Order_Shipment $shipment): ?string
     {
         $shippingAddress = $shipment->getShippingAddress();
         if (!($shippingAddress instanceof Mage_Sales_Model_Order_Address)) {
@@ -146,10 +145,9 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
     /**
      * Getter for billing address of order by format
      *
-     * @param Mage_Sales_Model_Order $order
      * @return string
      */
-    public function getBillingAddressFormattedHtml($order)
+    public function getBillingAddressFormattedHtml(Mage_Sales_Model_Order $order): ?string
     {
         $billingAddress = $order->getBillingAddress();
         if (!($billingAddress instanceof Mage_Sales_Model_Order_Address)) {

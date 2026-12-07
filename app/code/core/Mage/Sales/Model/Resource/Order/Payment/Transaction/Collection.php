@@ -41,10 +41,8 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Payment ID filter
-     *
-     * @var int
      */
-    protected $_paymentId              = null;
+    protected ?int $_paymentId              = null;
 
     /**
      * Parent ID filter
@@ -115,7 +113,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * @param Mage_Sales_Model_Order_Payment|int $payment
      * @return $this
      */
-    public function addPaymentIdFilter($payment): static
+    public function addPaymentIdFilter(int|Mage_Sales_Model_Order_Payment|string|null $payment): static
     {
         $id = $payment;
         if (is_object($payment)) {
@@ -209,7 +207,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * Unserialize additional_information in each item
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         foreach ($this->_items as $item) {
             $this->getResource()->unserializeFields($item);

@@ -13,13 +13,19 @@
  */
 class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
 {
-    protected $_filtersMap = [
+    /**
+     * @var array<mixed>
+     */
+    protected array $_filtersMap = [
         'product_id' => 'entity_id',
         'set'        => 'attribute_set_id',
         'type'       => 'type_id',
     ];
 
-    protected $_defaultProductAttributeList = [
+    /**
+     * @var array<mixed>
+     */
+    protected array $_defaultProductAttributeList = [
         'type_id',
         'category_ids',
         'website_ids',
@@ -61,10 +67,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Retrieve list of products with basic info (id, sku, type, set, name)
      *
-     * @param null|object|array $filters
      * @param string|int $store
      */
-    public function items($filters = null, $store = null): array
+    public function items(array|object|null $filters = null, mixed $store = null): array
     {
         $collection = Mage::getModel('catalog/product')->getCollection()
             ->setStoreId($this->_getStoreId($store))
@@ -103,7 +108,7 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param array      $attributes
      * @param string     $identifierType
      */
-    public function info($productId, $store = null, $attributes = null, $identifierType = null): array
+    public function info(mixed $productId, mixed $store = null, mixed $attributes = null, mixed $identifierType = null): array
     {
         // make sku flag case-insensitive
         if (!empty($identifierType)) {
@@ -141,7 +146,7 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param array $productData
      * @param string $store
      */
-    public function create($type, $set, $sku, $productData, $store = null): int
+    public function create(mixed $type, mixed $set, mixed $sku, mixed $productData, mixed $store = null): int
     {
         if (!$type || !$set || !$sku) {
             $this->_fault('data_invalid');
@@ -192,14 +197,10 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Update product data
      *
-     * @param int|string $productId
-     * @param array $productData
-     * @param string|int|null $store
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function update($productId, $productData, $store = null, $identifierType = null): bool
+    public function update(int|string $productId, array $productData, int|string|null $store = null, ?string $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -232,7 +233,7 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array $productData)
+    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array $productData): void
     {
         if (isset($productData['website_ids']) && is_array($productData['website_ids'])) {
             $product->setWebsiteIds($productData['website_ids']);
@@ -290,13 +291,12 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Update product special price
      *
-     * @param int|string $productId
      * @param float $specialPrice
      * @param string $fromDate
      * @param string $toDate
      * @param string|int $store
      */
-    public function setSpecialPrice($productId, $specialPrice = null, $fromDate = null, $toDate = null, $store = null): bool
+    public function setSpecialPrice(int|string $productId, mixed $specialPrice = null, mixed $fromDate = null, mixed $toDate = null, mixed $store = null): bool
     {
         return $this->update($productId, [
             'special_price'     => $specialPrice,
@@ -308,10 +308,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Retrieve product special price
      *
-     * @param int|string $productId
      * @param string|int $store
      */
-    public function getSpecialPrice($productId, $store = null): array
+    public function getSpecialPrice(int|string $productId, mixed $store = null): array
     {
         $product = $this->_getProduct($productId, $store);
 
@@ -326,10 +325,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * Delete product
      *
      * @param int|string $productId
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      */
-    public function delete($productId, $identifierType = null): bool
+    public function delete(mixed $productId, ?string $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, null, $identifierType);
 
@@ -348,7 +346,7 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      * @param  string $productType
      * @param  int $attributeSetId
      */
-    public function getAdditionalAttributes($productType, $attributeSetId): array
+    public function getAdditionalAttributes(mixed $productType, mixed $attributeSetId): array
     {
         $this->_checkProductTypeExists($productType);
         $this->_checkProductAttributeSet($attributeSetId);
@@ -391,7 +389,7 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @throw Mage_Api_Exception
      */
-    protected function _checkProductTypeExists(string $productType)
+    protected function _checkProductTypeExists(string $productType): void
     {
         if (!array_key_exists($productType, Mage::getModel('catalog/product_type')->getOptionArray())) {
             $this->_fault('product_type_not_exists');
@@ -403,7 +401,7 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @throw Mage_Api_Exception
      */
-    protected function _checkProductAttributeSet(int $attributeSetId)
+    protected function _checkProductAttributeSet(int $attributeSetId): void
     {
         $attributeSet = Mage::getModel('eav/entity_attribute_set')->load($attributeSetId);
         if (is_null($attributeSet->getId())) {

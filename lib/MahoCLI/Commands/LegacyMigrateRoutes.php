@@ -561,7 +561,7 @@ class LegacyMigrateRoutes extends BaseMahoCommand
         $classes = array_values(array_unique($classes));
         $maximal = 0;
         foreach ($classes as $candidate) {
-            $isMaximal = array_all($classes, fn($other) => !($other !== $candidate && is_subclass_of($other, $candidate)));
+            $isMaximal = array_all($classes, fn(?string $other) => !($other !== $candidate && is_subclass_of($other, $candidate)));
             if ($isMaximal) {
                 $maximal++;
             }

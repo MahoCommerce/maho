@@ -87,9 +87,8 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
 
     /**
      * @param int $storeId
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getCollection($storeId)
+    public function getCollection(mixed $storeId): Mage_Catalog_Model_Resource_Product_Collection
     {
         if (!isset($this->_collections[$storeId])) {
             $this->_collections[$storeId] = Mage::getResourceModel('catalog/product_collection');
@@ -115,7 +114,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
      *
      * @return string
      */
-    public function getProductTypeName(string $code)
+    public function getProductTypeName(string $code): false|string
     {
         $productTypes = $this->getProductTypes();
         return $productTypes[$code] ?? false;
@@ -127,7 +126,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
      * @param string $name
      * @return string|false
      */
-    public function getProductTypeId($name): int|string|false
+    public function getProductTypeId(mixed $name): int|string|false
     {
         $productTypes = $this->getProductTypes();
         if ($code = array_search($name, $productTypes)) {
@@ -146,7 +145,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
      *
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         if (is_null($this->_store)) {
             try {
@@ -168,7 +167,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         $this->_storeId ??= $this->getStore()->getId();
         return $this->_storeId;

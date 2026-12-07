@@ -299,11 +299,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 
     /**
      * Retrieve Website name by Id
-     *
-     * @param int $websiteId
-     * @return string|null
      */
-    public function getWebsiteName($websiteId)
+    public function getWebsiteName(int $websiteId): ?string
     {
         foreach ($this->_websiteCollection as $website) {
             if ($website->getId() == $websiteId) {
@@ -315,11 +312,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 
     /**
      * Retrieve Group name by Id
-     *
-     * @param int $groupId
-     * @return string|null
      */
-    public function getGroupName($groupId)
+    public function getGroupName(int $groupId): ?string
     {
         foreach ($this->_groupCollection as $group) {
             if ($group->getId() == $groupId) {
@@ -331,11 +325,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 
     /**
      * Retrieve Store name by Id
-     *
-     * @param int $storeId
-     * @return string|null
      */
-    public function getStoreName($storeId)
+    public function getStoreName(int $storeId): ?string
     {
         if (isset($this->_storeCollection[$storeId])) {
             return $this->_storeCollection[$storeId]->getName();
@@ -346,10 +337,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve store name with website and website store
      *
-     * @param  int $storeId
      * @return Mage_Core_Model_Store
      **/
-    public function getStoreData($storeId)
+    public function getStoreData(int $storeId): ?Mage_Core_Model_Store
     {
         return $this->_storeCollection[$storeId] ?? null;
     }
@@ -357,9 +347,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve store name with website and website store
      *
-     * @param  int $storeId
+     * @param  int|array<mixed> $storeId
      **/
-    public function getStoreNameWithWebsite($storeId): string
+    public function getStoreNameWithWebsite(array|int $storeId): string
     {
         $name = '';
         if (is_array($storeId)) {
@@ -443,9 +433,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve store path with website and website store
      *
-     * @param  int $storeId
+     * @param  int|array<mixed> $storeId
      **/
-    public function getStoreNamePath($storeId): string
+    public function getStoreNamePath(array|int $storeId): string
     {
         $name = '';
         if (is_array($storeId)) {
@@ -467,10 +457,9 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Specify whether to show admin-scope options
      *
-     * @param bool $value
      * @return $this
      */
-    public function setIsAdminScopeAllowed($value): static
+    public function setIsAdminScopeAllowed(bool $value): static
     {
         $this->_isAdminScopeAllowed = (bool) $value;
         return $this;

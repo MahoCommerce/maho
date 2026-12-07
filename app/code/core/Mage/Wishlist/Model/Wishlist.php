@@ -28,10 +28,8 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     protected string $_eventPrefix = 'wishlist';
     /**
      * Wishlist item collection
-     *
-     * @var Mage_Wishlist_Model_Resource_Item_Collection|null
      */
-    protected $_itemCollection = null;
+    protected ?Mage_Wishlist_Model_Resource_Item_Collection $_itemCollection = null;
 
     /**
      * Store filter for wishlist
@@ -59,7 +57,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Set date of last update for wishlist
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->setUpdatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
         return parent::_beforeSave();
@@ -79,7 +77,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         $this->_hasDataChanges = true;
         return parent::save();
@@ -92,7 +90,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @param bool $create Create wishlist if don't exists
      * @return $this
      */
-    public function loadByCustomer($customer, bool $create = false): static
+    public function loadByCustomer(int|Mage_Customer_Model_Customer|null $customer, bool $create = false): static
     {
         if ($customer instanceof Mage_Customer_Model_Customer) {
             $customerId = $customer->getId();
@@ -128,7 +126,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         if (!$this->hasStoreId()) {
             return Mage::app()->getStore()->getId();
@@ -141,7 +139,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return  Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore($this->getStoreId());
     }
@@ -181,7 +179,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         $name = $this->_getData('name');
         if (!strlen((string) $name)) {
@@ -236,7 +234,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * @param int $customerId
      * @return $this
      */
-    public function setCustomerId($customerId): static
+    public function setCustomerId(int|string|null $customerId): static
     {
         return $this->setData($this->_getResource()->getCustomerIdFieldName(), $customerId);
     }
@@ -246,7 +244,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getCustomerId()
+    public function getCustomerId(): ?int
     {
         return $this->getData($this->_getResource()->getCustomerIdFieldName());
     }
@@ -410,11 +408,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Returns new item or string on error.
      *
      * @param int|Mage_Catalog_Model_Product $product
-     * @param mixed $buyRequest
-     * @param bool $forciblySetQty
      * @return Mage_Wishlist_Model_Item|string
      */
-    public function addNewItem($product, $buyRequest = null, $forciblySetQty = false)
+    public function addNewItem(int|Mage_Catalog_Model_Product|null $product, mixed $buyRequest = null, bool $forciblySetQty = false): Mage_Wishlist_Model_Item|string|null
     {
         if (is_array($buyRequest)) {
             $buyRequest = new \Maho\DataObject($buyRequest);

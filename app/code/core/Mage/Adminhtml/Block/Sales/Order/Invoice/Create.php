@@ -27,7 +27,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create extends Mage_Adminhtml_Blo
      *
      * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getInvoice()
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_invoice');
     }

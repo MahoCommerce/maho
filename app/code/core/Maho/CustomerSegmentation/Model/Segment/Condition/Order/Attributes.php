@@ -27,7 +27,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'total_qty' => Mage::helper('customersegmentation')->__('Total Items Quantity'),
@@ -109,7 +109,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
 
             case 'currency_code':
                 $options = Mage::getSingleton('directory/currency')->getConfigAllowCurrencies();
-                $options = array_map(fn($code) => ['value' => $code, 'label' => $code], $options);
+                $options = array_map(fn(?string $code) => ['value' => $code, 'label' => $code], $options);
                 break;
 
             case 'payment_method':

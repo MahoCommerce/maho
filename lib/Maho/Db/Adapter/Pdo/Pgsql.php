@@ -318,11 +318,11 @@ class Pgsql extends AbstractPdoAdapter
      * Prepares SQL query by normalizing bind parameters
      *
      * @param \Maho\Db\Select|string $sql
-     * @param mixed $bind
+     * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
      * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string|null &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -373,11 +373,10 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Normalizes mixed positional-named bind to positional bind
      *
-     * @param string $sql
      * @param array<int|string, BindValue> $bind
      * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind): static
+    protected function _convertMixedBind(string &$sql, array &$bind): static
     {
         $positions = [];
         $offset = 0;
@@ -764,7 +763,7 @@ class Pgsql extends AbstractPdoAdapter
             ));
         }
 
-        $escapedKeys = array_map(fn($k) => str_replace("'", "''", $k), $keys);
+        $escapedKeys = array_map(fn(?string $k) => str_replace("'", "''", $k), $keys);
         $pgPath = '{' . implode(',', $escapedKeys) . '}';
         return new \Maho\Db\Expr(sprintf(
             "%s::jsonb #>> '%s'",

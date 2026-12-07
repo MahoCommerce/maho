@@ -35,9 +35,10 @@ class Mage_Payment_Model_Method_Cashondelivery extends Mage_Payment_Model_Method
 
     /**
      * Not available for quote without delivery
+     * @param Mage_Sales_Model_Quote|null $quote
      */
     #[\Override]
-    public function isApplicableToQuote($quote, $checksBitMask)
+    public function isApplicableToQuote($quote, ?int $checksBitMask): bool
     {
         if ($quote->getIsVirtual()) {
             return false;

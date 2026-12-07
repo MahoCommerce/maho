@@ -26,10 +26,10 @@ class Mage_Core_Model_Logger
     /**
      * Log wrapper
      *
-     * @param mixed $message
+     * @param array<mixed>|object|string $message
      * @param string $file
      */
-    public function log($message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
+    public function log(array|object|string $message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
     {
         // Check if XML log configuration exists - if so, bypass backend settings
         if (self::isLogConfigManagedByXml()) {
@@ -400,7 +400,7 @@ class Mage_Core_Model_Logger
      */
     protected static function isRotatingFileHandler(Logger $logger): bool
     {
-        return array_any($logger->getHandlers(), fn($handler) => $handler instanceof \Monolog\Handler\RotatingFileHandler);
+        return array_any($logger->getHandlers(), fn(Monolog\Handler\HandlerInterface $handler) => $handler instanceof \Monolog\Handler\RotatingFileHandler);
     }
 
     /**

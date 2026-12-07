@@ -25,7 +25,7 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
     protected ?Mage_Customer_Model_Address $_address = null;
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->getLayout()->getBlock('head')->setTitle(Mage::helper('customer')->__('Create New Customer Account'));
         return parent::_prepareLayout();
@@ -46,7 +46,7 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
      *
      * @return string
      */
-    public function getBackUrl()
+    public function getBackUrl(): ?string
     {
         $url = $this->getData('back_url');
         if (is_null($url)) {
@@ -62,7 +62,7 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
      *
      * @return \Maho\DataObject
      */
-    public function getFormData()
+    public function getFormData(): ?Maho\DataObject
     {
         $data = $this->getData('form_data');
         if (is_null($data)) {
@@ -90,7 +90,7 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
      * @return string
      */
     #[\Override]
-    public function getCountryId()
+    public function getCountryId(): ?string
     {
         $countryId = $this->getFormData()->getCountryId();
         if ($countryId) {
@@ -101,10 +101,8 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Retrieve customer region identifier
-     *
-     * @return string|int|null
      */
-    public function getRegion()
+    public function getRegion(): int|string|null
     {
         if (($region = $this->getFormData()->getRegion()) !== false) {
             return $region;

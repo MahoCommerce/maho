@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts_Price extends Mage_Ad
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $productId = $this->getRequest()->getParam('id');
         $websiteId = 0;
@@ -39,7 +39,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts_Price extends Mage_Ad
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('firstname', [
             'header'    => Mage::helper('catalog')->__('First Name'),

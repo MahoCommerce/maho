@@ -32,7 +32,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         if (is_null($this->_store)) {
             try {
@@ -198,7 +198,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      * @param array{alias?: string, attribute?: string, bind?: string, joinType?: string, storeId?: int|string|null} $joinAttr
      * @throws Exception
      */
-    public function setJoinAttr($joinAttr): void
+    public function setJoinAttr(mixed $joinAttr): void
     {
         if (is_array($joinAttr)) {
             $joinArrAttr = [];
@@ -231,7 +231,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      *         ]
      *     NOTE: Optional key must be have NULL at least
      */
-    public function setJoinField($joinField): void
+    public function setJoinField(mixed $joinField): void
     {
         if (is_array($joinField)) {
             $this->_joinField[] = $joinField;
@@ -306,7 +306,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      * @param string $entityType
      * @return Mage_Eav_Model_Entity_Collection_Abstract|false
      */
-    protected function _getCollectionForLoad($entityType)
+    protected function _getCollectionForLoad(?string $entityType): false|object
     {
         return Mage::getResourceModel($entityType . '_collection');
     }

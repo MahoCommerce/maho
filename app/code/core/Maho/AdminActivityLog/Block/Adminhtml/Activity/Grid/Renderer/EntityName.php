@@ -27,8 +27,11 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_EntityName ex
         return nl2br($this->escapeHtml($entityName));
     }
 
+    /**
+     * @return array<mixed>|string
+     */
     #[\Override]
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): array|string
     {
         $entityName = $row->getData($this->getColumn()->getIndex());
 

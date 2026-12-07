@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      * Class constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('widget/form.phtml');
@@ -35,7 +35,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $renderer = $this->getLayout()->createBlock('adminhtml/widget_form_renderer_element');
         if ($renderer instanceof \Maho\Data\Form\Element\Renderer\RendererInterface) {
@@ -60,7 +60,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      *
      * @return \Maho\Data\Form
      */
-    public function getForm()
+    public function getForm(): ?Maho\Data\Form
     {
         return $this->_form;
     }
@@ -94,7 +94,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      *
      * @return $this
      */
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         return $this;
     }
@@ -105,7 +105,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $this->_prepareForm();
         $this->_initFormValues();
@@ -120,7 +120,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml(string $html): string
     {
         return parent::_afterToHtml($html) . $this->getAttributeDependenceHtml();
     }
@@ -201,7 +201,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      *
      * @return $this
      */
-    protected function _initFormValues()
+    protected function _initFormValues(): static
     {
         return $this;
     }

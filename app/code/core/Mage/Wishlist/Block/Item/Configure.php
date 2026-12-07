@@ -22,7 +22,7 @@ class Mage_Wishlist_Block_Item_Configure extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function getProduct()
+    protected function getProduct(): mixed
     {
         return Mage::registry('product');
     }
@@ -32,7 +32,7 @@ class Mage_Wishlist_Block_Item_Configure extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item
      */
-    protected function getWishlistItem()
+    protected function getWishlistItem(): Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|null
     {
         return Mage::registry('wishlist_item');
     }
@@ -41,7 +41,7 @@ class Mage_Wishlist_Block_Item_Configure extends Mage_Core_Block_Template
      * Configure product view blocks
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         // Set custom add to cart url
         $block = $this->getLayout()->getBlock('product.info');

@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Tax_Rate_Toolbar_Save extends Mage_Adminhtml_Block_Te
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'backButton',
@@ -82,13 +82,12 @@ class Mage_Adminhtml_Block_Tax_Rate_Toolbar_Save extends Mage_Adminhtml_Block_Te
     }
 
     /**
-     * @return string|void
      * @throws Exception
      */
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): ?string
     {
         if ((int) $this->getRequest()->getParam('rate') == 0) {
-            return;
+            return null;
         }
         return $this->getChildHtml('deleteButton');
     }

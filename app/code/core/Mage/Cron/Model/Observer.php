@@ -77,7 +77,7 @@ class Mage_Cron_Model_Observer
      * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('default', area: 'crontab', id: 'cron_observer')]
-    public function dispatch($observer): void
+    public function dispatch(?Maho\Event\Observer $observer): void
     {
         $schedules = $this->getPendingSchedules();
         $jobsRoot = Mage::getConfig()->getNode('crontab/jobs');
@@ -379,21 +379,21 @@ class Mage_Cron_Model_Observer
     /**
      * Processing cron task which is marked as always
      *
-     * @return $this|void
+     * @return $this|null
      */
-    protected function _processAlwaysTask(string $jobCode, SimpleXMLElement $jobConfig)
+    protected function _processAlwaysTask(string $jobCode, SimpleXMLElement $jobConfig): ?static
     {
         if (!$jobConfig || !$jobConfig->run) {
-            return;
+            return null;
         }
 
         if (!Mage::helper('cron')->isJobEnabled($jobCode)) {
-            return;
+            return null;
         }
 
         $cronExpr = isset($jobConfig->schedule->cron_expr) ? (string) $jobConfig->schedule->cron_expr : '';
         if ($cronExpr != 'always') {
-            return;
+            return null;
         }
 
         $this->_processJob($this->_getAlwaysJobSchedule($jobCode), $jobConfig, true);
@@ -404,10 +404,9 @@ class Mage_Cron_Model_Observer
     /**
      * Process cron task
      *
-     * @param Mage_Cron_Model_Schedule $schedule
      * @param SimpleXMLElement $jobConfig
      */
-    protected function _processJob($schedule, $jobConfig, bool $isAlways = false): self
+    protected function _processJob(Mage_Cron_Model_Schedule $schedule, ?SimpleXMLElement $jobConfig, bool $isAlways = false): self
     {
         $runConfig = $jobConfig->run;
         if (!$runConfig->model) {

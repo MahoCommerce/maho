@@ -23,17 +23,13 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
 {
     /**
      * Table name of catalogindex/aggregation_tag table
-     *
-     * @var string
      */
-    protected $_tagTable;
+    protected ?string $_tagTable = null;
 
     /**
      * Table name of catalogindex/aggregation_to_tag table
-     *
-     * @var string
      */
-    protected $_toTagTable;
+    protected ?string $_toTagTable = null;
 
     #[\Override]
     protected function _construct(): void

@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Tax_Class_Edit_Form extends Mage_Adminhtml_Block_Widg
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model  = Mage::registry('tax_class');
         $form   = new \Maho\Data\Form([

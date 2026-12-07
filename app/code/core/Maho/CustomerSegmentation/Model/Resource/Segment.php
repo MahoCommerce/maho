@@ -244,7 +244,7 @@ class Maho_CustomerSegmentation_Model_Resource_Segment extends Mage_Core_Model_R
     }
 
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object): self
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         // The columns hold comma-separated IDs, and the typed setters of the model take lists
         foreach (['website_ids', 'customer_group_ids'] as $field) {

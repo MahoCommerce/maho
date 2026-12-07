@@ -72,11 +72,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * Tracking result data
@@ -279,10 +277,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Get result of request
-     *
-     * @return Mage_Shipping_Model_Rate_Result|null
      */
-    public function getResult()
+    public function getResult(): ?Mage_Shipping_Model_Rate_Result
     {
         return $this->_result;
     }
@@ -625,10 +621,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Get tracking
-     *
-     * @param mixed $trackings
      */
-    public function getTracking($trackings): ?Mage_Shipping_Model_Tracking_Result
+    public function getTracking(mixed $trackings): ?Mage_Shipping_Model_Tracking_Result
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];
@@ -964,11 +958,10 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Return country code according to UPS
      *
-     * @param string|null $countryCode
      * @param string $regionCode
      * @param string $postCode
      */
-    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode): ?string
+    private function getNormalizedCountryCode(?string $countryCode, ?string $regionCode, ?string $postCode): ?string
     {
         //for UPS, puerto rico state for US will assume as puerto rico country
         if ($countryCode == self::USA_COUNTRY_ID && ($postCode == '00912' || $regionCode == self::PUERTORICO_COUNTRY_ID)) {
@@ -1325,7 +1318,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      *
      * @param string $countyDest
      */
-    protected function _getDeliveryConfirmationLevel($countyDest = null): ?int
+    protected function _getDeliveryConfirmationLevel(?string $countyDest = null): ?int
     {
         if (is_null($countyDest)) {
             return null;

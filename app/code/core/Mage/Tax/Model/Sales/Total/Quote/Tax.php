@@ -138,10 +138,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $address->setBaseShippingTaxAmount(0);
 
         $this->_store = $address->getQuote()->getStore();
-        $customer = $address->getQuote()->getCustomer();
-        if ($customer) {
-            $this->_calculator->setCustomer($customer);
-        }
+        $this->_calculator->setCustomer($address->getQuote()->getCustomer());
 
         if (!$address->getAppliedTaxesReset()) {
             $address->setAppliedTaxes([]);
@@ -1259,14 +1256,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
     /**
      * Calculates the weee tax based on the customer tax rate and discount
-     *
-     * @param float $discountAmount
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param float $rate
-     * @param bool $base
-     * @return float
      */
-    protected function _calculateWeeeTax($discountAmount, $item, $rate, $base = true)
+    protected function _calculateWeeeTax(float $discountAmount, Mage_Sales_Model_Quote_Item_Abstract $item, float $rate, bool $base = true): float
     {
         $totalWeeeAmountInclTax = 0;
         $totalWeeeAmountExclTax = 0;
@@ -1310,12 +1301,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * Calculates and updates the wee tax based on the customer tax rate and discount for Row
      *
      * @param float $discountAmount
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param float $rate
-     * @param bool $base
-     * @return float
      */
-    protected function _calculateRowWeeeTax($discountAmount, $item, $rate, $base = true)
+    protected function _calculateRowWeeeTax(?float $discountAmount, Mage_Sales_Model_Quote_Item_Abstract $item, float $rate, bool $base = true): float
     {
         //We want to update the weee tax for the unit too. discount amount set on the item is by row
         $discountAmountByUnit = $discountAmount / ($item->getTotalQty() ?: 1);
@@ -1362,13 +1349,10 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate the Weee tax based on the discount and rate
      *
-     * @param float $rate
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param float $discountAmount
      * @param float $weeeAmountIncludingTax
      * @param float $weeeAmountExclTax
      */
-    private function _getWeeeTax($rate, $item, $discountAmount, $weeeAmountIncludingTax, $weeeAmountExclTax): float
+    private function _getWeeeTax(float $rate, Mage_Sales_Model_Quote_Item_Abstract $item, float $discountAmount, float|int|null $weeeAmountIncludingTax, float|int|null $weeeAmountExclTax): float
     {
         $isWeeeTaxAlreadyIncluded = $this->_weeeHelper->isTaxIncluded($this->_store);
 

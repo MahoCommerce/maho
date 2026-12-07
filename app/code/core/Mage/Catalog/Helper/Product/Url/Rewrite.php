@@ -12,10 +12,8 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
 {
     /**
      * Adapter instance
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_connection;
+    protected false|Maho\Db\Adapter\AdapterInterface|null $_connection = null;
 
     /**
      * Resource instance

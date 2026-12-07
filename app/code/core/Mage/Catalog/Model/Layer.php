@@ -66,10 +66,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve current layer product collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Catalog_Model_Resource_Product_Collection
     {
         $categoryId = (int) $this->getCurrentCategory()->getId();
         if (isset($this->_productCollections[$categoryId])) {
@@ -89,7 +87,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * @param TCollection $collection
      * @return $this
      */
-    public function prepareProductCollection($collection): static
+    public function prepareProductCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $collection
             ->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
@@ -129,7 +127,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      *
      * @return Mage_Catalog_Model_Category
      */
-    public function getCurrentCategory()
+    public function getCurrentCategory(): ?Mage_Catalog_Model_Category
     {
         $category = $this->getData('current_category');
         if (is_null($category)) {
@@ -147,10 +145,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Change current category object
      *
-     * @param mixed $category
      * @return $this
      */
-    public function setCurrentCategory($category): static
+    public function setCurrentCategory(float|int|Mage_Catalog_Model_Category|string $category): static
     {
         if (is_numeric($category)) {
             $category = Mage::getModel('catalog/category')->load($category);
@@ -174,7 +171,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      *
      * @return Mage_Core_Model_Store
      */
-    public function getCurrentStore()
+    public function getCurrentStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore();
     }
@@ -244,7 +241,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      *
      * @return Mage_Catalog_Model_Layer_State
      */
-    public function getState()
+    public function getState(): ?Mage_Catalog_Model_Layer_State
     {
         $state = $this->getData('state');
         if (is_null($state)) {

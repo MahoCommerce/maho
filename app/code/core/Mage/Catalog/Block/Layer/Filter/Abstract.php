@@ -85,7 +85,7 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
      *
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_filter->getName();
     }
@@ -119,10 +119,8 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Retrieve block html
-     *
-     * @return string
      */
-    public function getHtml()
+    public function getHtml(): string
     {
         return parent::_toHtml();
     }

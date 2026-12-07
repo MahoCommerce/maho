@@ -40,10 +40,9 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
     /**
      * Set store filter
      *
-     * @param int $storeId
      * @return $this
      */
-    public function setStoreFilter($storeId): static
+    public function setStoreFilter(int $storeId): static
     {
         return $this;
     }
@@ -53,7 +52,7 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
      *
      * @return Mage_Eav_Model_Entity_Collection_Abstract
      */
-    public function getCollection()
+    public function getCollection(): ?Mage_Eav_Model_Entity_Collection_Abstract
     {
         if (empty($this->_entityCollection)) {
             $this->_initCollection();

@@ -56,13 +56,12 @@ class Mage_Api2_Model_Dispatcher
     /**
      * Pack resource model class path from components and try to load it
      *
-     * @param string $model
      * @param string $apiType API type
      * @param string $userType API User type (e.g. admin, customer, guest)
      * @param int $version Requested version
      * @throws Mage_Api2_Exception
      */
-    public static function loadResourceModel($model, $apiType, $userType, $version): Mage_Api2_Model_Resource
+    public static function loadResourceModel(string $model, string $apiType, string $userType, int $version): Mage_Api2_Model_Resource
     {
         $class = strtr(
             self::RESOURCE_CLASS_TEMPLATE,
@@ -108,10 +107,9 @@ class Mage_Api2_Model_Dispatcher
      * Get correct version of the resource model
      *
      * @param string $resourceType
-     * @param string|bool $requestedVersion
      * @throws Mage_Api2_Exception
      */
-    public function getVersion($resourceType, $requestedVersion): int
+    public function getVersion(mixed $resourceType, bool|string $requestedVersion): int
     {
         if ($requestedVersion !== false && !preg_match('/^[1-9]\d*$/', $requestedVersion)) {
             throw new Mage_Api2_Exception(

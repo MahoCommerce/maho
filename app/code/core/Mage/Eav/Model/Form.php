@@ -97,7 +97,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return Mage_Eav_Model_Resource_Form_Attribute_Collection<TAttribute>
      */
-    protected function _getFormAttributeCollection()
+    protected function _getFormAttributeCollection(): false|object
     {
         return Mage::getResourceModel($this->_moduleName . '/form_attribute_collection');
     }
@@ -133,7 +133,7 @@ abstract class Mage_Eav_Model_Form
      * @param Mage_Eav_Model_Entity_Type|string|int $entityType
      * @return $this
      */
-    public function setEntityType($entityType): static
+    public function setEntityType(int|Mage_Eav_Model_Entity_Type|string|null $entityType): static
     {
         $this->_entityType = Mage::getSingleton('eav/config')->getEntityType($entityType);
         return $this;
@@ -155,7 +155,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();
         return $this->_store;
@@ -165,9 +165,8 @@ abstract class Mage_Eav_Model_Form
      * Return current form code
      *
      * @throws Mage_Core_Exception
-     * @return string
      */
-    public function getFormCode()
+    public function getFormCode(): string
     {
         if (empty($this->_formCode)) {
             Mage::throwException(Mage::helper('eav')->__('Form code is not defined'));
@@ -181,7 +180,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType()
+    public function getEntityType(): ?Mage_Eav_Model_Entity_Type
     {
         if (is_null($this->_entityType)) {
             $this->setEntityType($this->_entityTypeCode);
@@ -193,9 +192,8 @@ abstract class Mage_Eav_Model_Form
      * Return current entity instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Core_Model_Abstract
      */
-    public function getEntity()
+    public function getEntity(): Mage_Core_Model_Abstract
     {
         if (is_null($this->_entity)) {
             Mage::throwException(Mage::helper('eav')->__('Entity instance is not defined'));
@@ -236,10 +234,9 @@ abstract class Mage_Eav_Model_Form
     /**
      * Return attribute instance by code or false
      *
-     * @param string $attributeCode
      * @return TAttribute|false
      */
-    public function getAttribute($attributeCode)
+    public function getAttribute(string $attributeCode): mixed
     {
         $attributes = $this->getAttributes();
         return $attributes[$attributeCode] ?? false;
@@ -250,7 +247,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return array<string, TAttribute>
      */
-    public function getUserAttributes()
+    public function getUserAttributes(): ?array
     {
         if (is_null($this->_userAttributes)) {
             // load attributes
@@ -264,7 +261,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return array<string, TAttribute>
      */
-    public function getSystemAttributes()
+    public function getSystemAttributes(): ?array
     {
         if (is_null($this->_systemAttributes)) {
             // load attributes
@@ -467,10 +464,9 @@ abstract class Mage_Eav_Model_Form
     /**
      * Combined getter/setter whether to omit invisible attributes during rendering/validation
      *
-     * @param mixed $setValue
      * @return bool|$this
      */
-    public function ignoreInvisible($setValue = null)
+    public function ignoreInvisible(?bool $setValue = null): bool|static
     {
         if ($setValue !== null) {
             $this->_ignoreInvisible = (bool) $setValue;

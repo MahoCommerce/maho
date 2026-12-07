@@ -122,7 +122,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * Adds subscribers info to select and loads collection
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): mixed
     {
         if ($this->_addSubscribersFlag && !$this->isLoaded()) {
             $this->_addSubscriberInfoToSelect();
@@ -147,7 +147,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * @param list<string>|string|null $field
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter($field, $condition = null): static
     {
         if (in_array($field, ['subscribers_total', 'subscribers_sent'])) {
             $this->addFieldToFilter('main_table.queue_id', ['in' => $this->_getIdsFromLink($field, $condition)]);

@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'delete_button',
@@ -72,7 +72,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         $customer = Mage::registry('current_customer');
         return $customer->isReadonly();

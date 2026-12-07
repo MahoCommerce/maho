@@ -28,10 +28,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * The id suffix
-     *
-     * @var string
      */
-    protected $_idSuffix = '';
+    protected ?string $_idSuffix = '';
 
     /**
      * Retrieve product
@@ -39,7 +37,7 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): mixed
     {
         $product = $this->_getData('product');
         if (!$product) {
@@ -53,7 +51,7 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      *
      * @return float
      */
-    public function getDisplayMinimalPrice()
+    public function getDisplayMinimalPrice(): ?float
     {
         return $this->_getData('display_minimal_price');
     }
@@ -70,10 +68,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Returns the id suffix
-     *
-     * @return string
      */
-    public function getIdSuffix()
+    public function getIdSuffix(): string
     {
         return $this->_idSuffix;
     }
@@ -167,11 +163,9 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Prevent displaying if the price is not available
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->getProduct() || $this->getProduct()->getCanShowPrice() === false) {
             return '';
@@ -181,10 +175,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Get Product Price valid JS string
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getRealPriceJs($product): string
+    public function getRealPriceJs(Mage_Catalog_Model_Product $product): string
     {
         $html = $this->hasRealPriceHtml() ? $this->getRealPriceHtml() : $product->getRealPriceHtml();
         return Mage::helper('core')->jsonEncode($html);
@@ -206,10 +198,9 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      *
      * If attribute is not found false is returned
      *
-     * @param string|int|Mage_Core_Model_Config_Element $attribute
      * @return Mage_Eav_Model_Entity_Attribute_Abstract | false
      */
-    public function getProductAttribute($attribute): \Mage_Eav_Model_Entity_Attribute_Abstract|false
+    public function getProductAttribute(Mage_Core_Model_Config_Element|int|string $attribute): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         return $this->getProduct()->getResource()->getAttribute($attribute);
     }
@@ -217,7 +208,7 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
     /**
      * Retrieve url for direct adding product to cart with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @param array<mixed> $additional
      * @param bool $addFormKey
      */

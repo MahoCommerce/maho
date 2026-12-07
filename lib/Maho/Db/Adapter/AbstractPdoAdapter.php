@@ -1654,7 +1654,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             if ($primaryKeyConstraint !== null) {
                 // getColumnNames() returns array of UnqualifiedName objects
                 $primaryColumns = array_map(
-                    fn($col) => strtolower($col->getIdentifier()->getValue()),
+                    fn(\Doctrine\DBAL\Schema\Name\UnqualifiedName $col) => strtolower($col->getIdentifier()->getValue()),
                     $primaryKeyConstraint->getColumnNames(),
                 );
             }
@@ -1737,7 +1737,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             $pkName = $primaryKey->getObjectName();
             $pkNameStr = $pkName ? $pkName->getIdentifier()->getValue() : $tableName . '_pkey';
             $pkColumns = array_map(
-                fn($col) => $col->getIdentifier()->getValue(),
+                fn(\Doctrine\DBAL\Schema\Name\UnqualifiedName $col) => $col->getIdentifier()->getValue(),
                 $primaryKey->getColumnNames(),
             );
             $result['PRIMARY'] = [
@@ -1767,7 +1767,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
 
             $keyName = strtoupper($indexNameStr);
             $columns = array_map(
-                fn($col) => $col->getColumnName()->getIdentifier()->getValue(),
+                fn(\Doctrine\DBAL\Schema\Index\IndexedColumn $col) => $col->getColumnName()->getIdentifier()->getValue(),
                 $index->getIndexedColumns(),
             );
 

@@ -21,10 +21,8 @@ class Mage_ConfigurableSwatches_Block_Catalog_Layer_State_Swatch extends Mage_Co
 
     /**
      * Determine if we should use this block to render a state filter
-     *
-     * @param Mage_Catalog_Model_Layer_Filter_Item $filter
      */
-    public function shouldRender($filter): bool
+    public function shouldRender(Mage_Catalog_Model_Layer_Filter_Item $filter): bool
     {
         $helper = Mage::helper('configurableswatches');
         if ($helper->isEnabled() && $filter->getFilter()->hasAttributeModel()) {

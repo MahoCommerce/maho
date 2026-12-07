@@ -128,11 +128,8 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
      *     ...
      *   ]
      * ]
-     *
-     * @param \Maho\Simplexml\Element $source
-     * @param null|string $namespace
      */
-    public function getAttributes($source, $namespace = null): array
+    public function getAttributes(Maho\Simplexml\Element $source, ?string $namespace = null): array
     {
         $attributes = [];
         if (!is_null($namespace)) {
@@ -193,11 +190,10 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
     /**
      * Return element by tag name, and checking attributes with namespaces
      *
-     * @param \Maho\Simplexml\Element $source
      * @param string $elmNamespace
      * @return SimpleXMLElement|\Maho\Simplexml\Element|null
      */
-    public function getElementByName($source, $elmNamespace = ''): ?\Mage_Api_Model_Wsdl_Config_Element
+    public function getElementByName(Maho\Simplexml\Element $source, mixed $elmNamespace = ''): ?\Mage_Api_Model_Wsdl_Config_Element
     {
         $sourceName = $source->getName();
         $extendElmAttributes = $this->getAttributes($source);

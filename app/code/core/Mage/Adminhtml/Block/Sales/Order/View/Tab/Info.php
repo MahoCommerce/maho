@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
      * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -84,13 +84,13 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('sales')->__('Information');
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('sales')->__('Information');
     }

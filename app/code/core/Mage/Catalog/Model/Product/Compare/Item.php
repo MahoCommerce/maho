@@ -116,10 +116,9 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     /**
      * Load compare item by product
      *
-     * @param mixed $product
      * @return $this
      */
-    public function loadByProduct($product): static
+    public function loadByProduct(int|Mage_Catalog_Model_Product $product): static
     {
         $this->_getResource()->loadByProduct($this, $product);
         return $this;
@@ -201,7 +200,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getCustomerId()
+    public function getCustomerId(): ?int
     {
         if (!$this->hasData('customer_id')) {
             $customerId = Mage::getSingleton('customer/session')->getCustomerId();
@@ -215,7 +214,7 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getVisitorId()
+    public function getVisitorId(): ?int
     {
         if (!$this->hasData('visitor_id')) {
             $visitorId = Mage::getSingleton('log/visitor')->getVisitorId();

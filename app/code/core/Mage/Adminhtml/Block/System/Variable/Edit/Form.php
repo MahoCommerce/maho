@@ -15,7 +15,7 @@ class Mage_Adminhtml_Block_System_Variable_Edit_Form extends Mage_Adminhtml_Bloc
      *
      * @return Mage_Core_Model_Variable
      */
-    public function getVariable()
+    public function getVariable(): ?Mage_Core_Model_Variable
     {
         return Mage::registry('current_variable');
     }

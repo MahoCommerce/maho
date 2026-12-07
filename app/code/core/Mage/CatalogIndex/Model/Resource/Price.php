@@ -44,7 +44,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
     /**
      * @return int
      */
-    public function getCustomerGroupId()
+    public function getCustomerGroupId(): int|string|null
     {
         return $this->_customerGroupId;
     }

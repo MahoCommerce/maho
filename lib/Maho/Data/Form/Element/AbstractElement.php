@@ -116,7 +116,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * Add form element
      *
-     * @param string|false $after
+     * @param string|false|null $after
      * @return  $this
      */
     #[\Override]
@@ -135,7 +135,7 @@ abstract class AbstractElement extends AbstractForm
      * @return string
      */
     #[\Override]
-    public function getId()
+    public function getId(): mixed
     {
         return $this->_id;
     }
@@ -143,7 +143,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return string
      */
-    public function getType()
+    public function getType(): ?string
     {
         return $this->_type;
     }
@@ -151,7 +151,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return Form|AbstractForm
      */
-    public function getForm()
+    public function getForm(): ?AbstractForm
     {
         return $this->_form;
     }
@@ -160,7 +160,7 @@ abstract class AbstractElement extends AbstractForm
      * @return $this
      */
     #[\Override]
-    public function setId($id): static
+    public function setId(mixed $id): static
     {
         $this->_id = $id;
         $this->setData('html_id', $id);
@@ -175,7 +175,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         $name = $this->getData('name');
         if ($suffix = $this->getForm()->getFieldNameSuffix()) {
@@ -185,10 +185,9 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @param string $type
      * @return $this
      */
-    public function setType($type): static
+    public function setType(string $type): static
     {
         $this->_type = $type;
         $this->setData('type', $type);
@@ -199,7 +198,7 @@ abstract class AbstractElement extends AbstractForm
      * @param AbstractForm $form
      * @return $this
      */
-    public function setForm($form): static
+    public function setForm(?AbstractForm $form): static
     {
         $this->_form = $form;
         return $this;
@@ -224,7 +223,7 @@ abstract class AbstractElement extends AbstractForm
      * @param string $class
      * @return $this
      */
-    public function addClass($class): static
+    public function addClass(?string $class): static
     {
         $oldClass = $this->getClass();
         $this->setClass($oldClass . ' ' . $class);
@@ -249,7 +248,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @param string $string
      */
-    protected function _escape($string): string
+    protected function _escape(?string $string): string
     {
         return htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8');
     }
@@ -290,7 +289,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return RendererInterface
      */
-    public function getRenderer()
+    public function getRenderer(): ?RendererInterface
     {
         return $this->_renderer;
     }
@@ -298,7 +297,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return string
      */
-    public function getElementHtml()
+    public function getElementHtml(): ?string
     {
         $html = '<input id="' . $this->getHtmlId() . '" name="' . $this->getName()
              . '" value="' . $this->getEscapedValue() . '" ' . $this->serialize($this->getHtmlAttributes()) . '>' . "\n";
@@ -309,7 +308,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return string
      */
-    public function getAfterElementHtml()
+    public function getAfterElementHtml(): ?string
     {
         return $this->getData('after_element_html');
     }
@@ -331,7 +330,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return string
      */
-    public function getDefaultHtml()
+    public function getDefaultHtml(): ?string
     {
         $html = $this->getData('default_html');
         if (is_null($html)) {
@@ -346,7 +345,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return string
      */
-    public function getHtml()
+    public function getHtml(): ?string
     {
         if ($this->getRequired()) {
             $this->addClass('required-entry');
@@ -359,10 +358,7 @@ abstract class AbstractElement extends AbstractForm
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function toHtml()
+    public function toHtml(): string
     {
         return $this->getHtml();
     }
@@ -371,7 +367,7 @@ abstract class AbstractElement extends AbstractForm
      * @param list<string> $attributes
      */
     #[\Override]
-    public function serialize($attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"')
+    public function serialize($attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"'): string
     {
         if (in_array('disabled', $attributes) && !empty($this->_data['disabled'])) {
             $this->_data['disabled'] = 'disabled';
@@ -394,7 +390,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return bool
      */
-    public function getReadonly()
+    public function getReadonly(): ?bool
     {
         if ($this->hasData('readonly_disabled')) {
             return $this->_getData('readonly_disabled');
@@ -406,7 +402,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @return string
      */
-    public function getHtmlContainerId()
+    public function getHtmlContainerId(): ?string
     {
         if ($this->hasData('container_id')) {
             return $this->getData('container_id');
@@ -423,7 +419,7 @@ abstract class AbstractElement extends AbstractForm
      * @param string|int|array<array-key, string> $values
      * @return $this
      */
-    public function addElementValues($values, bool $overwrite = false): static
+    public function addElementValues(array|int|string|null $values, bool $overwrite = false): static
     {
         if (empty($values) || (is_string($values) && trim($values) == '')) {
             return $this;

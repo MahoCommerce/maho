@@ -579,7 +579,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
      */
     public function hasExceptionOfType(string $type): bool
     {
-        return array_any($this->_exceptions, fn($e) => $e instanceof $type);
+        return array_any($this->_exceptions, fn(Throwable $e) => $e instanceof $type);
     }
 
     /**

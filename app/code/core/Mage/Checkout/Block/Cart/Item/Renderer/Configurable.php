@@ -21,7 +21,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getConfigurableProduct()
+    public function getConfigurableProduct(): ?Mage_Catalog_Model_Product
     {
         if ($option = $this->getItem()->getOptionByCode('product_type')) {
             return $option->getProduct();
@@ -34,7 +34,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getChildProduct()
+    public function getChildProduct(): ?Mage_Catalog_Model_Product
     {
         if ($option = $this->getItem()->getOptionByCode('simple_product')) {
             return $option->getProduct();
@@ -67,7 +67,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
      * @return string
      */
     #[\Override]
-    public function getProductName()
+    public function getProductName(): ?string
     {
         return $this->getProduct()->getName();
     }

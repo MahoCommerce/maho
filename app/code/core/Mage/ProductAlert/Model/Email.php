@@ -16,10 +16,8 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Type
-     *
-     * @var string
      */
-    protected $_type = 'price';
+    protected string $_type = 'price';
 
     /**
      * Website Model
@@ -57,10 +55,8 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Set model type
-     *
-     * @param string $type
      */
-    public function setType($type): void
+    public function setType(string $type): void
     {
         $this->_type = $type;
     }
@@ -87,10 +83,9 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
     /**
      * Set website id
      *
-     * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId): static
+    public function setWebsiteId(int $websiteId): static
     {
         $this->_website = Mage::app()->getWebsite($websiteId);
         return $this;
@@ -99,10 +94,9 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
     /**
      * Set customer by id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function setCustomerId($customerId): static
+    public function setCustomerId(int $customerId): static
     {
         $this->_customer = Mage::getModel('customer/customer')->load($customerId);
         return $this;

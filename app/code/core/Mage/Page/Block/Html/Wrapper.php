@@ -55,7 +55,7 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
      * Wrapper element tag name getter
      * @return string
      */
-    public function getElementTagName()
+    public function getElementTagName(): ?string
     {
         $tagName = $this->_getData('html_tag_name');
         return $tagName ?: 'div';
@@ -80,7 +80,7 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
         if (!$this->hasMayBeInvisible()) {
             return false;
         }
-        return array_all($this->_children, fn($child) => !$child->hasWrapperMustBeVisible());
+        return array_all($this->_children, fn(Mage_Core_Block_Abstract $child) => !$child->hasWrapperMustBeVisible());
     }
 
     public function getElementClass(): ?string

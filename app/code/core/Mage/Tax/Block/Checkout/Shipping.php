@@ -11,24 +11,20 @@
 class Mage_Tax_Block_Checkout_Shipping extends Mage_Checkout_Block_Total_Default
 {
     #[\Override]
-    protected $_template = 'tax/checkout/shipping.phtml';
+    protected ?string $_template = 'tax/checkout/shipping.phtml';
 
     /**
      * Check if we need display shipping include and exclude tax
-     *
-     * @return bool
      */
-    public function displayBoth()
+    public function displayBoth(): bool
     {
         return Mage::getSingleton('tax/config')->displayCartShippingBoth($this->getStore());
     }
 
     /**
      * Check if we need display shipping include tax
-     *
-     * @return bool
      */
-    public function displayIncludeTax()
+    public function displayIncludeTax(): bool
     {
         return Mage::getSingleton('tax/config')->displayCartShippingInclTax($this->getStore());
     }

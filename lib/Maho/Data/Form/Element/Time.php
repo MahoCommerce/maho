@@ -32,7 +32,7 @@ class Time extends AbstractElement
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         $name = parent::getName();
         if (!str_contains((string) $name, '[]')) {

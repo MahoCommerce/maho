@@ -29,7 +29,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
      * Add fields to form and create template info form
      */
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form();
 
@@ -134,7 +134,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
      *
      * @return Mage_Core_Model_Email_Template
      */
-    public function getEmailTemplate()
+    public function getEmailTemplate(): ?Mage_Core_Model_Email_Template
     {
         return Mage::registry('current_email_template');
     }

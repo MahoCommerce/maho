@@ -27,7 +27,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Items extends Maho
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         // Load product attributes from EAV
         $productAttributes = Mage::getResourceSingleton('catalog/product')

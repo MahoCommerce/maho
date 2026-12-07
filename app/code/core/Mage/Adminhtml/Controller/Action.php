@@ -33,7 +33,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      *
      * @var string[]
      */
-    protected $_publicActions = [];
+    protected mixed $_publicActions = [];
 
     /**
      * Used module name in current adminhtml controller
@@ -54,10 +54,8 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Check current user permission on resource and privilege
-     *
-     * @return bool
      */
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed(static::ADMIN_RESOURCE);
     }
@@ -203,7 +201,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * @return $this
      */
     #[\Override]
-    public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true): static
+    public function loadLayout($ids = null, bool $generateBlocks = true, bool $generateXml = true): static
     {
         parent::loadLayout($ids, $generateBlocks, $generateXml);
         $this->_initLayoutMessages('adminhtml/session');
@@ -268,7 +266,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set redirect into response
      *
      * @param string $path
-     * @param RouteParams $arguments
+     * @param array<string, array<array<mixed>|bool|float|int|string|null>|bool|float|int|Mage_Core_Model_Store|string|null>|string|null $arguments
      * @return $this
      */
     #[\Override]
@@ -280,10 +278,12 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
+     * @param string|null $action
+     * @param array<mixed>|string|null $controller
      * @param array<string, string>|null $params
      */
     #[\Override]
-    protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
+    protected function _forward($action, $controller = null, ?string $module = null, ?array $params = null): void
     {
         $this->_getSession()->setIsUrlNotice($this->getFlag('', self::FLAG_IS_URLS_CHECKED));
         parent::_forward($action, $controller, $module, $params);
@@ -321,9 +321,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      *
      * @param string $password - current password
      *
-     * @return mixed - returns true or array of errors
+     * @return array<mixed>|true - returns true or array of errors
      */
-    protected function _validateCurrentPassword(#[\SensitiveParameter] $password)
+    protected function _validateCurrentPassword(#[\SensitiveParameter] ?string $password): array|true
     {
         $user = Mage::getSingleton('admin/session')->getUser();
         return $user->validateCurrentPassword($password);
@@ -351,6 +351,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      */
     protected function _validateRequestParams(array $params, string $pattern = ''): bool
     {
-        return array_all($params, fn($param) => $this->_validateRequestParam($param, $pattern));
+        return array_all($params, fn(mixed $param) => $this->_validateRequestParam($param, $pattern));
     }
 }

@@ -112,7 +112,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct($product = null)
+    public function getProduct(?Mage_Catalog_Model_Product $product = null): mixed
     {
         if (is_object($product)) {
             return $product;
@@ -229,7 +229,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return bool
      */
-    public function isVirtual($product = null)
+    public function isVirtual(?Mage_Catalog_Model_Product $product = null): ?bool
     {
         return false;
     }
@@ -360,7 +360,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
-    public function prepareForCart(\Maho\DataObject $buyRequest, $product = null): array|string
+    public function prepareForCart(\Maho\DataObject $buyRequest, ?Mage_Catalog_Model_Product $product = null): array|string
     {
         return $this->prepareForCartAdvanced($buyRequest, $product, self::PROCESS_MODE_FULL);
     }
@@ -441,11 +441,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Process custom defined options for product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param string $processMode
      * @return array<int, int|string> the value of each custom option by option ID
      */
-    protected function _prepareOptions(\Maho\DataObject $buyRequest, $product, $processMode)
+    protected function _prepareOptions(\Maho\DataObject $buyRequest, Mage_Catalog_Model_Product $product, string $processMode): array|string
     {
         $transport = new stdClass();
         $transport->options = [];
@@ -561,7 +559,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function save($product = null): static
+    public function save(?Mage_Catalog_Model_Product $product = null): static
     {
         return $this;
     }
@@ -593,7 +591,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function beforeSave($product = null): Mage_Catalog_Model_Product_Type_Abstract
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
     {
         $this->_removeNotApplicableAttributes($product);
         $this->getProduct($product)->canAffectOptions(true);
@@ -682,7 +680,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @return string
      */
-    public function getSku(?Mage_Catalog_Model_Product $product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null): ?string
     {
         $sku = $this->getProduct($product)->getData('sku');
         if ($this->getProduct($product)->getCustomOption('option_ids')) {
@@ -698,7 +696,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param string $sku Product SKU without option
      * @return string
      */
-    public function getOptionSku($product = null, $sku = '')
+    public function getOptionSku(?Mage_Catalog_Model_Product $product = null, ?string $sku = ''): ?string
     {
         $skuDelimiter = '-';
         if (empty($sku)) {
@@ -733,7 +731,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      *
      * @return float
      */
-    public function getWeight(?Mage_Catalog_Model_Product $product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
     {
         return $this->getProduct($product)->getData('weight');
     }
@@ -776,11 +774,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Retrieve store filter for associated products
-     *
-     * @param Mage_Catalog_Model_Product|null $product
-     * @return Mage_Core_Model_Store|int|null
      */
-    public function getStoreFilter($product = null)
+    public function getStoreFilter(?Mage_Catalog_Model_Product $product = null): int|Mage_Core_Model_Store|null
     {
         $cacheKey = '_cache_instance_store_filter';
         return $this->getProduct($product)->getData($cacheKey);
@@ -790,10 +785,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Set store filter for associated products
      *
      * @param int|Mage_Core_Model_Store $store
-     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
-    public function setStoreFilter($store = null, $product = null): static
+    public function setStoreFilter(int|Mage_Core_Model_Store|null $store = null, ?Mage_Catalog_Model_Product $product = null): static
     {
         $cacheKey = '_cache_instance_store_filter';
         $this->getProduct($product)->setData($cacheKey, $store);

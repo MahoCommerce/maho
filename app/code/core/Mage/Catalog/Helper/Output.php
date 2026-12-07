@@ -64,11 +64,9 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
     /**
      * Process all method handlers
      *
-     * @param mixed $result
      * @param array{product: Mage_Catalog_Model_Product, attribute: string}|array{category: Mage_Catalog_Model_Category, attribute: string} $params
-     * @return mixed
      */
-    public function process(string $method, $result, array $params)
+    public function process(string $method, ?string $result, array $params): mixed
     {
         foreach ($this->getHandlers($method) as $handler) {
             if (method_exists($handler, $method)) {
@@ -86,7 +84,7 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
      * @param   string $attributeName
      * @return  string
      */
-    public function productAttribute($product, $attributeHtml, $attributeName)
+    public function productAttribute(?Mage_Catalog_Model_Product $product, ?string $attributeHtml, ?string $attributeName): ?string
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $attributeName);
@@ -130,12 +128,10 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
     /**
      * Prepare category attribute html output
      *
-     * @param   Mage_Catalog_Model_Category $category
      * @param   string $attributeHtml
-     * @param   string $attributeName
      * @return  string
      */
-    public function categoryAttribute($category, $attributeHtml, $attributeName)
+    public function categoryAttribute(Mage_Catalog_Model_Category $category, ?string $attributeHtml, string $attributeName): ?string
     {
         /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Category::ENTITY, $attributeName);

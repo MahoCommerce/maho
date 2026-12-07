@@ -22,7 +22,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      *
      * @var list<int|string>|null
      */
-    protected $_itemIds;
+    protected ?array $_itemIds = null;
 
     /**
      * True when selections a
@@ -169,7 +169,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      * @return list<int|string>
      */
     #[\Override]
-    public function getAllIds()
+    public function getAllIds(): array
     {
         $this->_itemIds ??= parent::getAllIds();
         return $this->_itemIds;

@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Notification_Inbox extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_removeButton('add');
 

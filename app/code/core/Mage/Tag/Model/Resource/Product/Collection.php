@@ -17,10 +17,8 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Tag Id Filter
-     *
-     * @var int
      */
-    protected $_tagIdFilter;
+    protected ?int $_tagIdFilter = null;
 
     /**
      * Initialize collection select
@@ -148,7 +146,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param int $tagId
      * @return $this
      */
-    public function addTagFilter($tagId): static
+    public function addTagFilter(int|string|null $tagId): static
     {
         $this->getSelect()->where('relation.tag_id = ?', $tagId);
         $this->setFlag('distinct', true);
@@ -186,7 +184,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * @param int $storeId
      * @return $this
      */
-    public function addPopularity($tagId, ?int $storeId = null): static
+    public function addPopularity(?int $tagId, ?int $storeId = null): static
     {
         $tagRelationTable = $this->getTable('tag/relation');
 

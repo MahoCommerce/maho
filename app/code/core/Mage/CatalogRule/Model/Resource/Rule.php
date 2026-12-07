@@ -40,17 +40,13 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * App instance
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App} $args
@@ -73,7 +69,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * Add customer group ids and website ids to rule data after load
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $object->setData('customer_group_ids', (array) $this->getCustomerGroupIds((int) $object->getId()));
         $object->setData('website_ids', (array) $this->getWebsiteIds((int) $object->getId()));
@@ -453,7 +449,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * @param int $gId
      * @param int $pId
      */
-    public function getRulePrice($date, $wId, $gId, $pId): float|bool
+    public function getRulePrice(DateTimeImmutable|DateTimeInterface|int|string|null $date, ?int $wId, ?int $gId, int|string|null $pId): float|bool
     {
         if ($pId === null) {
             return false;

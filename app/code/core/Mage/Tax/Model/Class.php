@@ -31,7 +31,7 @@ class Mage_Tax_Model_Class extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Input with one error for each invalid field
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $helper = Mage::helper('tax');
         $errors = new Mage_Core_Exception_Input();
@@ -53,7 +53,7 @@ class Mage_Tax_Model_Class extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $helper = Mage::helper('tax');
         $type = (string) $this->getClassType();

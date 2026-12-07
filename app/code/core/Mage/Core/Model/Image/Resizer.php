@@ -156,7 +156,7 @@ class Mage_Core_Model_Image_Resizer
     public function createFilesAfterCommit(string $entity, array $files): void
     {
         $files = array_values(array_filter(
-            array_unique(array_filter($files, fn($file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')),
+            array_unique(array_filter($files, fn(?string $file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')),
             fn(string $file): bool => !isset($this->scheduled[$entity][$file]),
         ));
         if ($files === []) {
@@ -216,7 +216,7 @@ class Mage_Core_Model_Image_Resizer
      */
     public function queue(string $entity, array $files): void
     {
-        $files = array_values(array_unique(array_filter($files, fn($file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')));
+        $files = array_values(array_unique(array_filter($files, fn(?string $file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')));
         if ($files === []) {
             return;
         }

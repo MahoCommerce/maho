@@ -178,7 +178,7 @@ class Maho_CustomerSegmentation_Model_EmailSequence extends Mage_Core_Model_Abst
     }
 
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -229,7 +229,7 @@ class Maho_CustomerSegmentation_Model_EmailSequence extends Mage_Core_Model_Abst
     }
 
     #[\Override]
-    protected function _afterSave(): self
+    protected function _afterSave(): static
     {
         parent::_afterSave();
 

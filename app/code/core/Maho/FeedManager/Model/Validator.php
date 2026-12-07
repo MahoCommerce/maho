@@ -214,7 +214,7 @@ class Maho_FeedManager_Model_Validator
      * @param resource $handle
      * @return list<string|null>|false
      */
-    protected function _readCsvRow($handle, string $delimiter, string $enclosure): array|false
+    protected function _readCsvRow(mixed $handle, string $delimiter, string $enclosure): array|false
     {
         if ($enclosure !== '') {
             return fgetcsv($handle, 0, $delimiter, $enclosure, escape: '');

@@ -21,23 +21,23 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     /**
      * Manage Stock flag
      *
-     * @var bool
+     * @var bool|array<mixed>
      */
-    protected $_isConfigManageStock;
+    protected array|bool|string|null $_isConfigManageStock = null;
 
     /**
      * Backorders
      *
-     * @var bool
+     * @var bool|array<mixed>
      */
-    protected $_isConfigBackorders;
+    protected array|bool|string|null $_isConfigBackorders = null;
 
     /**
      * Minimum quantity allowed in shopping card
      *
-     * @var int
+     * @var int|array<mixed>
      */
-    protected $_configMinQty;
+    protected array|int|string|null $_configMinQty = null;
 
     /**
      * Product types that could have quantities
@@ -48,10 +48,8 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
 
     /**
      * Notify for quantity below _configNotifyStockQty value
-     *
-     * @var string
      */
-    protected $_configNotifyStockQty;
+    protected ?string $_configNotifyStockQty = null;
 
     /**
      * Catalog Inventory Stock instance

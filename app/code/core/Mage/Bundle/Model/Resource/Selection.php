@@ -23,9 +23,8 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
      * @param float $qty
      * @param int $storeId
      * @param int $groupId
-     * @return mixed
      */
-    public function getPriceFromIndex($productId, $qty, ?int $storeId, $groupId)
+    public function getPriceFromIndex(?int $productId, ?float $qty, ?int $storeId, ?int $groupId): mixed
     {
         $adapter = $this->_getReadAdapter();
         $select = clone $adapter->select();

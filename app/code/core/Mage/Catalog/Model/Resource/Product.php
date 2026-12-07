@@ -144,10 +144,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     /**
      * Get product identifier by sku
      *
-     * @param string $sku
      * @return string
      */
-    public function getIdBySku($sku)
+    public function getIdBySku(string $sku): ?string
     {
         $adapter = $this->_getReadAdapter();
 
@@ -164,7 +163,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * @param Mage_Catalog_Model_Product $object
      */
     #[\Override]
-    protected function _beforeSave(\Maho\DataObject $object)
+    protected function _beforeSave(\Maho\DataObject $object): static
     {
         /**
          * Try to detect product id by sku if id is not declared
@@ -192,7 +191,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * @param Mage_Catalog_Model_Product $product
      */
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $product)
+    protected function _afterSave(\Maho\DataObject $product): static
     {
         $this->_saveWebsiteIds($product)
             ->_saveCategories($product);
@@ -464,7 +463,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      *
      * @return string
      */
-    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, int $categoryId)
+    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, int $categoryId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/category_product_index'), 'product_id')

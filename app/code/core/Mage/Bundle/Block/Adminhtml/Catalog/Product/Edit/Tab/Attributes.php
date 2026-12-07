@@ -147,7 +147,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Attributes extends Ma
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!$this->getData('product')) {
             $this->setData('product', Mage::registry('product'));

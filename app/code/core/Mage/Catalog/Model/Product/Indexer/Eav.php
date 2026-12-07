@@ -59,7 +59,7 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         return Mage::helper('catalog')->__('Product Attributes');
     }

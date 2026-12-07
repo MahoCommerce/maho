@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Coupons_Form extends Mage_Adminhtm
     /**
      * @return string
      */
-    public function getCouponCode()
+    public function getCouponCode(): ?string
     {
         return $this->getParentBlock()->getQuote()->getCouponCode();
     }

@@ -36,11 +36,10 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * Add store filter to collection
      *
      * @param int $storeId
-     * @param bool $useDefaultValue
      * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function setStoreFilter($storeId = null, $useDefaultValue = true): static
+    public function setStoreFilter(?int $storeId = null, bool $useDefaultValue = true): static
     {
         $storeId ??= Mage::app()->getStore()->getId();
         $adapter = $this->getConnection();

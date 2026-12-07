@@ -15,10 +15,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Use absolute links flag
-     *
-     * @var bool
      */
-    protected $_useAbsoluteLinks = false;
+    protected ?bool $_useAbsoluteLinks = false;
 
     /**
      * Modifier Callbacks
@@ -32,10 +30,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     protected bool $_plainTemplateMode = false;
 
-    /**
-     * @var bool|string
-     */
-    protected $_inlineCssFile = false;
+    protected bool|string $_inlineCssFile = false;
 
     protected ?Mage_Admin_Model_Variable $_permissionVariable = null;
 
@@ -396,11 +391,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      *
      * Modifier syntax: modifier1[:param1:param2:...][|modifier2:...]
      *
-     * @param string $value
-     * @param string $modifiers
      * @return string
      */
-    protected function _amplifyModifiers($value, $modifiers)
+    protected function _amplifyModifiers(string $value, string $modifiers): ?string
     {
         foreach (explode('|', $modifiers) as $part) {
             if (empty($part)) {
@@ -526,7 +519,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @param string $filename
      * @return $this
      */
-    protected function _setInlineCssFile($filename): static
+    protected function _setInlineCssFile(?string $filename): static
     {
         $this->_inlineCssFile = $filename;
         return $this;
@@ -544,7 +537,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Filter the string as template.
      * Rewritten for logging exceptions
      *
-     * @param string $value
+     * @param string|null $value
      */
     #[\Override]
     public function filter($value): string
@@ -566,7 +559,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @return string
      */
     #[\Override]
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable($value, $default = '{no_value_defined}'): DateTimeInterface|string
     {
         try {
             return parent::_getVariable($value, $default);

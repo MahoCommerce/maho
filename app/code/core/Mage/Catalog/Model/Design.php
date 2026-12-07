@@ -27,9 +27,9 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
      * Apply custom design
      *
      * @param string $design
-     * @return void|false
+     * @return null|false
      */
-    public function applyCustomDesign($design)
+    public function applyCustomDesign(?string $design): ?false
     {
         $designInfo = explode('/', $design);
         if (count($designInfo) != 2) {
@@ -38,14 +38,13 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
         $package = $designInfo[0];
         $theme   = $designInfo[1];
         $this->_apply($package, $theme);
+        return null;
     }
 
     /**
      * Get custom layout settings
-     *
-     * @param Mage_Catalog_Model_Category|Mage_Catalog_Model_Product $object
      */
-    public function getDesignSettings($object): \Maho\DataObject
+    public function getDesignSettings(Mage_Catalog_Model_Category|Mage_Catalog_Model_Product $object): \Maho\DataObject
     {
         if ($object instanceof Mage_Catalog_Model_Product) {
             $currentCategory = $object->getCategory();

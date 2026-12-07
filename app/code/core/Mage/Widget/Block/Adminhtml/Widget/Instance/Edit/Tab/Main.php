@@ -63,13 +63,13 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adm
      *
      * @return Mage_Widget_Model_Widget_Instance
      */
-    public function getWidgetInstance()
+    public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {
         return Mage::registry('current_widget_instance');
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $widgetInstance = $this->getWidgetInstance();
         $form = new \Maho\Data\Form([
@@ -175,7 +175,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adm
     }
 
     #[\Override]
-    protected function _initFormValues()
+    protected function _initFormValues(): static
     {
         $this->getForm()->addValues($this->getWidgetInstance()->getData());
         return parent::_initFormValues();

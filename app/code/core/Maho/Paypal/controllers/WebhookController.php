@@ -16,7 +16,7 @@ class Maho_Paypal_WebhookController extends Mage_Core_Controller_Front_Action
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected ?array $_publicActions = ['index'];
 
     #[Maho\Config\Route('/paypal/webhook', methods: ['POST'])]
     public function indexAction(): void

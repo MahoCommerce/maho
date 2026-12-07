@@ -25,35 +25,24 @@ function destruct(mixed $object): void
  * Tiny function to enhance functionality of ucwords
  *
  * Will capitalize first letters and convert separators if needed
- *
- * @param string $str
- * @param string $destSep
- * @param string $srcSep
  */
-function uc_words($str, $destSep = '_', $srcSep = '_'): string
+function uc_words(?string $str, string $destSep = '_', string $srcSep = '_'): string
 {
     return str_replace(' ', $destSep, ucwords(str_replace($srcSep, ' ', $str)));
 }
 
 /**
  * Check whether sql date is empty
- *
- * @param string $date
  */
-function is_empty_date($date): bool
+function is_empty_date(?string $date): bool
 {
     return $date === null || preg_replace('#[ 0:-]#', '', $date) === '';
 }
 
 /**
  * Custom error handler
- *
- * @param int $errno
- * @param string $errstr
- * @param string $errfile
- * @param int $errline
  */
-function mageCoreErrorHandler($errno, $errstr, $errfile, $errline): ?bool
+function mageCoreErrorHandler(int $errno, string $errstr, string $errfile, int $errline): ?bool
 {
     if (str_contains($errstr, 'DateTimeZone::__construct')) {
         // there's no way to distinguish between caught system exceptions and warnings
@@ -144,12 +133,7 @@ function mageCoreErrorHandler($errno, $errstr, $errfile, $errline): ?bool
     return null;
 }
 
-/**
- * @param bool $return
- * @param bool $html
- * @param bool $showFirst
- */
-function mageDebugBacktrace($return = false, $html = true, $showFirst = false): ?string
+function mageDebugBacktrace(bool $return = false, bool $html = true, bool $showFirst = false): ?string
 {
     $d = debug_backtrace();
     $out = '';

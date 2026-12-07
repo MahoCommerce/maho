@@ -52,7 +52,7 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
      *
      * @return string
      */
-    public function getNumber()
+    public function getNumber(): ?string
     {
         return $this->getData('track_number');
     }
@@ -154,7 +154,7 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
      * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         if ($this->getShipment()) {
             return $this->getShipment()->getStore();

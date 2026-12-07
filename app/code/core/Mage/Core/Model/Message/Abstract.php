@@ -23,10 +23,9 @@ abstract class Mage_Core_Model_Message_Abstract
 
     /**
      * Mage_Core_Model_Message_Abstract constructor.
-     * @param string $type
-     * @param string $code
+     * @param string|array<mixed> $type
      */
-    public function __construct($type, $code = '')
+    public function __construct(array|string $type, string $code = '')
     {
         $this->_type = $type;
         $this->_code = $code;
@@ -35,7 +34,7 @@ abstract class Mage_Core_Model_Message_Abstract
     /**
      * @return string
      */
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->_code;
     }
@@ -83,7 +82,7 @@ abstract class Mage_Core_Model_Message_Abstract
     /**
      * @return string
      */
-    public function getType()
+    public function getType(): ?string
     {
         return $this->_type;
     }
@@ -125,7 +124,7 @@ abstract class Mage_Core_Model_Message_Abstract
      *
      *  @return string
      */
-    public function getIdentifier()
+    public function getIdentifier(): ?string
     {
         return $this->_identifier;
     }

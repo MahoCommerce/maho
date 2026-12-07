@@ -97,7 +97,7 @@ class Mage_Core_Model_Date
     since 26.5 Use Mage::app()->getLocale()->utcToStore($store, $input)->format($format).
                  For "now" in store TZ, omit the second argument: utcToStore()->format($format).
     TXT)]
-    public function date($format = null, $input = null): string
+    public function date(mixed $format = null, mixed $input = null): string
     {
         $format ??= Mage_Core_Model_Locale::DATETIME_FORMAT;
 
@@ -154,7 +154,7 @@ class Mage_Core_Model_Date
                  Prefer Mage::app()->getLocale()->utcToStore($store, $input) and call ->format(...) /
                  ->getTimestamp() on the result. For "now" use time().
     TXT)]
-    public function timestamp($input = null): int
+    public function timestamp(mixed $input = null): int
     {
         if (is_null($input)) {
             $result = $this->gmtTimestamp();

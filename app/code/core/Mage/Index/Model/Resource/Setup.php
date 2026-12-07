@@ -57,9 +57,7 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
                     'status' => Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX,
                 ];
             }
-            if (method_exists($connection, 'insertArray')) {
-                $connection->insertArray($table, ['indexer_code', 'status'], $insertData);
-            }
+            $connection->insertArray($table, ['indexer_code', 'status'], $insertData);
         }
 
         return $this;

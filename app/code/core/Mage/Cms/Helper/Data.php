@@ -22,7 +22,7 @@ class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Core_Model_Abstract|\Maho\Filter\Template
      */
-    public function getPageTemplateProcessor()
+    public function getPageTemplateProcessor(): false|object
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_NODE_PAGE_TEMPLATE_FILTER);
         return Mage::getModel($model);
@@ -57,7 +57,7 @@ class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Core_Model_Abstract|\Maho\Filter\Template
      */
-    public function getBlockTemplateProcessor()
+    public function getBlockTemplateProcessor(): false|object
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_NODE_BLOCK_TEMPLATE_FILTER);
         return Mage::getModel($model);

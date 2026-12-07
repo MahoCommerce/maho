@@ -19,11 +19,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 {
     /**
      * Default sort field
-     *
-     * @var string|false
      */
     #[\Override]
-    protected $_defaultSort = 'added_at';
+    protected false|string $_defaultSort = 'added_at';
 
     /**
      * Parent template name
@@ -53,10 +51,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Create customer wishlist item collection
-     *
-     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    protected function _createCollection()
+    protected function _createCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         return Mage::getModel('wishlist/item')->getCollection()
             ->setWebsiteId($this->_getCustomer()->getWebsiteId())
@@ -206,7 +202,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
      *
      * @return Mage_Customer_Model_Customer
      */
-    protected function _getCustomer()
+    protected function _getCustomer(): ?Mage_Customer_Model_Customer
     {
         return Mage::registry('current_customer');
     }

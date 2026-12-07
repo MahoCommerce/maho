@@ -16,24 +16,18 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
 {
     /**
      * DB read connection
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_read;
+    protected false|Maho\Db\Adapter\AdapterInterface|null $_read = null;
 
     /**
      * DB write connection
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_write;
+    protected false|Maho\Db\Adapter\AdapterInterface|null $_write = null;
 
     /**
      * Name of subscriber link DB table
-     *
-     * @var string
      */
-    protected $_subscriberLinkTable;
+    protected ?string $_subscriberLinkTable = null;
 
     /**
      * Name of scope for error messages

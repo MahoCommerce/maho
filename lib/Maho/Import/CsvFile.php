@@ -38,7 +38,7 @@ final class CsvFile implements \IteratorAggregate
             throw new RowException($path, 1, 'header row is missing');
         }
         $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', (string) $header[0]);
-        $this->columns = array_map(static fn($column) => trim((string) $column), $header);
+        $this->columns = array_map(static fn(?string $column) => trim((string) $column), $header);
 
         if (in_array('', $this->columns, true)) {
             throw new RowException($path, 1, 'header has an empty column name');
@@ -105,7 +105,7 @@ final class CsvFile implements \IteratorAggregate
                     throw new RowException($this->path, $line, sprintf('%d values for %d columns', count($row), $width));
                 }
                 $row = array_pad($row, $width, '');
-                $values = array_map(static fn($value) => trim((string) $value), $row);
+                $values = array_map(static fn(?string $value) => trim((string) $value), $row);
                 yield $line => array_combine($this->columns, $values);
             }
         } finally {

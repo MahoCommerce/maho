@@ -46,10 +46,8 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
 
     /**
      * Html identifier
-     *
-     * @var string
      */
-    protected $_htmlId = '';
+    protected string $_htmlId = '';
 
     /**
      * Initialize object
@@ -231,10 +229,8 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
 
     /**
      * Set html id
-     *
-     * @param string $htmlId
      */
-    public function setHtmlId($htmlId): void
+    public function setHtmlId(string $htmlId): void
     {
         $this->_htmlId = $htmlId;
     }

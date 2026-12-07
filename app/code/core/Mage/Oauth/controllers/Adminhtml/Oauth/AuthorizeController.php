@@ -26,7 +26,7 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
      * @var array
      */
     #[\Override]
-    public $_publicActions = ['index', 'simple'];
+    public mixed $_publicActions = ['index', 'simple'];
 
     /**
      * Disable showing of login form

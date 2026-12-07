@@ -36,7 +36,7 @@ abstract class Mage_Adminhtml_Block_Dashboard_Abstract extends Mage_Adminhtml_Bl
     protected function _prepareData(): void {}
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_prepareData();
         return parent::_prepareLayout();

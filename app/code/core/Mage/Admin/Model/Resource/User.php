@@ -68,7 +68,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param int|Mage_Core_Model_Abstract|Mage_Admin_Model_User $user
      * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role($user): ?array
+    public function hasAssigned2Role(int|Mage_Core_Model_Abstract|null $user): ?array
     {
         if (is_numeric($user)) {
             $userId = $user;
@@ -101,7 +101,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param Mage_Admin_Model_User $user
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $user)
+    protected function _beforeSave(Mage_Core_Model_Abstract $user): static
     {
         if ($user->isObjectNew()) {
             $user->setCreated(Mage::app()->getLocale()->formatDateForDb('now'));
@@ -129,7 +129,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param Mage_Admin_Model_User $user
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $user)
+    protected function _afterLoad(Mage_Core_Model_Abstract $user): static
     {
         $this->_unserializeExtraData($user);
         return parent::_afterLoad($user);

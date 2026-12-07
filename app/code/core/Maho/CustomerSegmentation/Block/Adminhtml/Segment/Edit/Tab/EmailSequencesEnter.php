@@ -21,7 +21,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_EmailSequencesE
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $segment = Mage::registry('current_customer_segment');
         $collection = Mage::getResourceModel('customersegmentation/emailSequence_collection');
@@ -47,7 +47,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_EmailSequencesE
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('step_number', [
             'header' => Mage::helper('customersegmentation')->__('Step'),
@@ -146,7 +146,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_EmailSequencesE
      * Get add new sequence button HTML
      */
     #[\Override]
-    public function getMainButtonsHtml()
+    public function getMainButtonsHtml(): string
     {
         $html = parent::getMainButtonsHtml();
         if ($this->getChild('add_sequence_button')) {

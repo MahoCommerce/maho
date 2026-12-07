@@ -99,7 +99,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
      *
      * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getInvoice()
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_invoice');
     }
@@ -179,7 +179,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
      * @param string $flag
      * @return $this
      */
-    public function updateBackButtonUrl($flag): static
+    public function updateBackButtonUrl(?string $flag): static
     {
         if ($flag) {
             if ($this->getInvoice()->getBackUrl()) {

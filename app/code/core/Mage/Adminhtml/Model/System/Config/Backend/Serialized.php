@@ -33,7 +33,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Serialized extends Mage_Core_Mo
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (is_array($this->getValue())) {
             $this->setValue(Mage::helper('core')->jsonEncode($this->getValue()));

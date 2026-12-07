@@ -22,17 +22,15 @@ class Mage_Sales_Block_Order_Info_Buttons extends Mage_Core_Block_Template
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
     /**
      * Get url for printing order
-     *
-     * @param Mage_Sales_Model_Order $order
      */
-    public function getPrintUrl($order): string
+    public function getPrintUrl(Mage_Sales_Model_Order $order): string
     {
         if (!Mage::getSingleton('customer/session')->isLoggedIn()) {
             return $this->getUrl('sales/guest/print', ['order_id' => $order->getId()]);
@@ -42,10 +40,8 @@ class Mage_Sales_Block_Order_Info_Buttons extends Mage_Core_Block_Template
 
     /**
      * Get url for reorder action
-     *
-     * @param Mage_Sales_Model_Order $order
      */
-    public function getReorderUrl($order): string
+    public function getReorderUrl(Mage_Sales_Model_Order $order): string
     {
         if (!Mage::getSingleton('customer/session')->isLoggedIn()) {
             return $this->getUrl('sales/guest/reorder', ['order_id' => $order->getId()]);

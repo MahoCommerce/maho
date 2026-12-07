@@ -78,7 +78,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         /**
          * Fix saving attribute in admin
@@ -92,7 +92,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * Register indexing event before delete catalog eav attribute
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         if ($this->_getResource()->isUsedBySuperProducts($this)) {
             throw new Mage_Core_Exception_Conflict(Mage::helper('catalog')->__('This attribute is used in configurable products.'));
@@ -126,7 +126,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      *
      * @return int
      */
-    public function getIsGlobal()
+    public function getIsGlobal(): ?int
     {
         return $this->_getData('is_global');
     }

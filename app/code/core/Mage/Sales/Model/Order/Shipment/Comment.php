@@ -44,7 +44,7 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return $this->_shipment;
     }
@@ -55,7 +55,7 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
      * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         if ($this->getShipment()) {
             return $this->getShipment()->getStore();

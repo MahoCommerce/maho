@@ -114,7 +114,7 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
      *
      * @return int
      */
-    protected function _isValidCategory(Mage_Catalog_Model_Category $category)
+    protected function _isValidCategory(Mage_Catalog_Model_Category $category): int|string|null
     {
         return $category->getId();
     }
@@ -125,7 +125,7 @@ class Mage_Catalog_Model_Layer_Filter_Category extends Mage_Catalog_Model_Layer_
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         return Mage::helper('catalog')->__('Category');
     }

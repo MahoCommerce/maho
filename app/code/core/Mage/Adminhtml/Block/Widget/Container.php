@@ -98,10 +98,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Update specified button property
      *
-     * @param mixed $data
      * @return $this
      */
-    protected function _updateButton(string $id, string $key, $data): static
+    protected function _updateButton(string $id, string $key, mixed $data): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -127,16 +126,15 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _updateButton method
      *
-     * @param mixed $data
      * @return $this
      */
-    public function updateButton(string $id, string $key, $data): static
+    public function updateButton(string $id, string $key, mixed $data): static
     {
         return $this->_updateButton($id, $key, $data);
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         foreach ($this->_buttons as $buttons) {
             foreach ($buttons as $id => $data) {
@@ -169,9 +167,8 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
      * Produce buttons HTML
      *
      * @param string $area
-     * @return string
      */
-    public function getButtonsHtml($area = null)
+    public function getButtonsHtml(?string $area = null): string
     {
         $out = '';
         foreach ($this->_buttons as $cachedButtons) {
@@ -207,9 +204,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Get header text
      *
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getHeaderText()
+    public function getHeaderText(): array|string|null
     {
         return $this->_headerText;
     }
@@ -247,11 +244,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('adminhtml_widget_container_html_before', ['block' => $this]);
         return parent::_toHtml();

@@ -70,7 +70,7 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         return Mage::helper('catalog')->__('Product Prices');
     }
@@ -107,10 +107,10 @@ class Mage_Catalog_Model_Product_Indexer_Price extends Mage_Index_Model_Indexer_
      * Check if event can be matched by process.
      * Rewritten for checking configuration settings save (like price scope).
      *
-     * @return bool
+     * @return bool|array<mixed>
      */
     #[\Override]
-    public function matchEvent(Mage_Index_Model_Event $event)
+    public function matchEvent(Mage_Index_Model_Event $event): array|bool|int|string
     {
         $data       = $event->getNewData();
         if (isset($data[self::EVENT_MATCH_RESULT_KEY])) {

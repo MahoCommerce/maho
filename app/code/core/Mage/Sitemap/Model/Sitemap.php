@@ -49,7 +49,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         /**
          * Check path is allowed (must be within the sitemaps mount, the public directory by default)

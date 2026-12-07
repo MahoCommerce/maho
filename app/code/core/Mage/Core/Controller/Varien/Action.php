@@ -102,10 +102,7 @@ abstract class Mage_Core_Controller_Varien_Action
         $this->_construct();
     }
 
-    /**
-     * @return void
-     */
-    protected function _construct() {}
+    protected function _construct(): void {}
 
     public function hasAction(string $action): bool
     {
@@ -117,7 +114,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest()
+    public function getRequest(): mixed
     {
         return $this->_request;
     }
@@ -127,7 +124,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @return Mage_Core_Controller_Response_Http
      */
-    public function getResponse()
+    public function getResponse(): ?Mage_Core_Controller_Response_Http
     {
         return $this->_response;
     }
@@ -180,11 +177,9 @@ abstract class Mage_Core_Controller_Varien_Action
      * Load layout by handles(s)
      *
      * @param   array<string>|string|null|bool $handles
-     * @param   bool $generateBlocks
-     * @param   bool $generateXml
      * @return  $this
      */
-    public function loadLayout($handles = null, $generateBlocks = true, $generateXml = true)
+    public function loadLayout(array|bool|string|null $handles = null, bool $generateBlocks = true, bool $generateXml = true): static
     {
         // if handles were specified in arguments load them first
         if ($handles !== false && $handles !== '') {
@@ -309,18 +304,18 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Rendering layout
      *
-     * @return  $this|void
+     * @return  $this|null
      */
-    public function renderLayout(string $output = '')
+    public function renderLayout(string $output = ''): ?static
     {
         $profilerKey = self::PROFILER_KEY . '.' . $this->getFullActionName();
 
         if ($this->getFlag('', 'no-renderLayout')) {
-            return;
+            return null;
         }
 
         if (Mage::app()->getFrontController()->getNoRender()) {
-            return;
+            return null;
         }
 
         $this->_renderTitles();
@@ -418,15 +413,15 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Dispatch event before action
      *
-     * @return void
+     * @return $this
      */
-    public function preDispatch()
+    public function preDispatch(): static
     {
         if (!$this->getFlag('', self::FLAG_NO_CHECK_INSTALLATION)) {
             if (!Mage::isInstalled()) {
                 $this->setFlag('', self::FLAG_NO_DISPATCH, true);
                 $this->_redirectUrl(Mage::getUrl('install'));
-                return;
+                return $this;
             }
         }
 
@@ -436,7 +431,7 @@ abstract class Mage_Core_Controller_Varien_Action
         }
 
         if ($this->_rewrite()) {
-            return;
+            return $this;
         }
 
         Mage::dispatchEvent('controller_action_predispatch_session_start', ['controller_action' => $this]);
@@ -448,7 +443,7 @@ abstract class Mage_Core_Controller_Varien_Action
         Mage::app()->loadArea($this->getLayout()->getArea());
 
         if ($this->getFlag('', self::FLAG_NO_PRE_DISPATCH)) {
-            return;
+            return $this;
         }
 
         Mage::dispatchEvent('controller_action_predispatch', ['controller_action' => $this]);
@@ -464,6 +459,8 @@ abstract class Mage_Core_Controller_Varien_Action
             'controller_action_predispatch_' . $this->getFullActionName(),
             ['controller_action' => $this],
         );
+
+        return $this;
     }
 
     /**
@@ -494,7 +491,7 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * @param mixed|null $coreRoute
      */
-    public function norouteAction($coreRoute = null): void
+    public function norouteAction(mixed $coreRoute = null): void
     {
         $status = $this->getRequest()->getParam('__status__') ?: new \Maho\DataObject();
 
@@ -520,11 +517,10 @@ abstract class Mage_Core_Controller_Varien_Action
      * Throw control to different action (control and module if was specified).
      *
      * @param string $action
-     * @param string|null $controller
-     * @param string|null $module
+     * @param string|null|array<mixed> $controller
      * @param array<string, string>|null $params
      */
-    protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
+    protected function _forward(?string $action, array|string|null $controller = null, ?string $module = null, ?array $params = null): void
     {
         $request = $this->getRequest();
 
@@ -601,7 +597,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   RouteParams $arguments
      * @return  $this
      */
-    protected function _redirect(string $path, $arguments = []): static
+    protected function _redirect(string $path, array|string|null $arguments = []): static
     {
         return $this->setRedirectWithCookieCheck($path, $arguments);
     }
@@ -622,7 +618,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param string $defaultUrl
      * @return $this
      */
-    protected function _redirectSuccess($defaultUrl): static
+    protected function _redirectSuccess(?string $defaultUrl): static
     {
         $successUrl = $this->getRequest()->getParam(self::PARAM_NAME_SUCCESS_URL);
         if (empty($successUrl)) {
@@ -675,7 +671,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @return string
      */
-    protected function _getRefererUrl()
+    protected function _getRefererUrl(): ?string
     {
         $refererUrl = $this->getRequest()->getServer('HTTP_REFERER');
         if ($url = $this->getRequest()->getParam(self::PARAM_NAME_REFERER_URL)) {
@@ -698,7 +694,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @param   string $url
      */
-    protected function _isUrlInternal($url): bool
+    protected function _isUrlInternal(?string $url): bool
     {
         return Mage::helper('core/url')->isInternalUrl((string) $url);
     }
@@ -804,10 +800,9 @@ abstract class Mage_Core_Controller_Varien_Action
      * bar / <default title>
      *
      * @see self::_renderTitles()
-     * @param string|false|int|null $text
      * @return $this
      */
-    protected function _title($text = null, bool $resetIfExists = true): static
+    protected function _title(false|int|string|null $text = null, bool $resetIfExists = true): static
     {
         if (is_string($text)) {
             $this->_titles[] = $text;
@@ -860,7 +855,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   list<string> $dateFields
      * @return  array<string, mixed>
      */
-    protected function _filterDates($array, $dateFields)
+    protected function _filterDates(?array $array, array $dateFields): array
     {
         if (empty($dateFields)) {
             return $array;
@@ -902,10 +897,10 @@ abstract class Mage_Core_Controller_Varien_Action
      */
     protected function _prepareDownloadResponse(
         string $fileName,
-        $content,
+        array|string|null $content,
         string|true $contentType = 'application/octet-stream',
         ?int $contentLength = null,
-    ) {
+    ): static {
         $session = Mage::getSingleton('admin/session');
         if ($session->isFirstPageAfterLogin()) {
             $this->_redirect($session->getUser()->getStartupPageUrl());

@@ -69,7 +69,7 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getOldValue()
+    public function getOldValue(): ?string
     {
         $storeCode   = $this->getStoreCode();
         $websiteCode = $this->getWebsiteCode();
@@ -87,10 +87,9 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
     /**
      * Get value by key for new user data from <section>/groups/<group>/fields/<field>
      *
-     * @param string $key
      * @return string
      */
-    public function getFieldsetDataValue($key)
+    public function getFieldsetDataValue(string $key): ?string
     {
         $data = $this->_getData('fieldset_data');
         return (is_array($data) && isset($data[$key])) ? $data[$key] : null;

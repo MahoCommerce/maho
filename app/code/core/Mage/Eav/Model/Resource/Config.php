@@ -62,7 +62,7 @@ class Mage_Eav_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstrac
      * @param int $typeId
      * @return list<array<string, DbValue>>
      */
-    protected function _loadTypeAttributes($typeId)
+    protected function _loadTypeAttributes(?int $typeId): array
     {
         if (!isset(self::$_attributes[$typeId])) {
             $adapter = $this->_getReadAdapter();

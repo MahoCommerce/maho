@@ -33,10 +33,8 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
 
     /**
      * Catalog factory instance
-     *
-     * @var Mage_Catalog_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Catalog_Model_Factory $_factory = null;
 
     /**
      * Initialize factory instance

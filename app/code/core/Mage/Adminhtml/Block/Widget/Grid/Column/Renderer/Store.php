@@ -26,7 +26,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store extends Mage_Adminh
      *
      * @return bool
      */
-    protected function _getShowAllStoresLabelFlag()
+    protected function _getShowAllStoresLabelFlag(): ?bool
     {
         return $this->getColumn()->getData('skipAllStoresLabel') ?: $this->_skipAllStoresLabel;
     }
@@ -36,7 +36,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store extends Mage_Adminh
      *
      * @return bool
      */
-    protected function _getShowEmptyStoresLabelFlag()
+    protected function _getShowEmptyStoresLabelFlag(): ?bool
     {
         return $this->getColumn()->getData('skipEmptyStoresLabel') ?: $this->_skipEmptyStoresLabel;
     }

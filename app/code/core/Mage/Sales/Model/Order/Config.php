@@ -39,16 +39,16 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     /**
      * @return \Maho\Simplexml\Element
      */
-    protected function _getStatus(string $status)
+    protected function _getStatus(string $status): false|Maho\Simplexml\Element
     {
         return $this->getNode('statuses/' . $status);
     }
 
     /**
-     * @param string $state
+     * @param string|array<mixed> $state
      * @return \Maho\Simplexml\Element
      */
-    protected function _getState($state)
+    protected function _getState(array|string|null $state): false|Maho\Simplexml\Element
     {
         return $this->getNode('states/' . $state);
     }
@@ -59,7 +59,7 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
      * @param   string $state
      * @return  string
      */
-    public function getStateDefaultStatus($state)
+    public function getStateDefaultStatus(?string $state): false|string|null
     {
         $status = false;
         $stateNode = $this->_getState($state);
@@ -75,9 +75,8 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
      * Retrieve status label
      *
      * @param   string $code
-     * @return  string
      */
-    public function getStatusLabel(?string $code)
+    public function getStatusLabel(?string $code): string
     {
         $key = $code . '/' . Mage::app()->getStore()->getStoreId();
         if (!isset($this->_statuses[$key])) {

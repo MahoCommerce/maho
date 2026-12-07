@@ -14,7 +14,7 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
      * Add payment info block to layout
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($info = $this->getPaymentInfo()) {
             $this->setChild(
@@ -54,7 +54,7 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
      * @param   string $method
      * @param   string $template
      */
-    public function setInfoTemplate($method = '', $template = ''): static
+    public function setInfoTemplate(?string $method = '', ?string $template = ''): static
     {
         if ($info = $this->getPaymentInfo()) {
             if ($info->getMethodInstance()->getCode() == $method) {

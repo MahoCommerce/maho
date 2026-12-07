@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      *
      * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
     }
@@ -129,9 +129,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Return name of container type by its code
      *
      * @param string $code
-     * @return string
      */
-    public function getContainerTypeByCode($code)
+    public function getContainerTypeByCode(?string $code): string
     {
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
         if ($carrier) {
@@ -145,9 +144,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Return name of delivery confirmation type by its code
      *
      * @param string $code
-     * @return string
      */
-    public function getDeliveryConfirmationTypeByCode($code)
+    public function getDeliveryConfirmationTypeByCode(?string $code): string
     {
         $countryId = $this->getShipment()->getOrder()->getShippingAddress()->getCountryId();
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
@@ -164,7 +162,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      *
      * @param string $code
      */
-    public function getContentTypeByCode($code): string
+    public function getContentTypeByCode(?string $code): string
     {
         $contentTypes = $this->getContentTypes();
         if (!empty($contentTypes[$code])) {
@@ -185,12 +183,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Get item of shipment by its id
-     *
-     * @param int $itemId
-     * @param string $itemsOf
-     * @return \Maho\DataObject
      */
-    public function getShipmentItem($itemId, $itemsOf)
+    public function getShipmentItem(int $itemId, string $itemsOf): Maho\DataObject
     {
         $items = $this->getShipment()->getAllItems();
         foreach ($items as $item) {
@@ -233,7 +227,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
         $countryId = $this->getShipment()->getOrder()->getShippingAddress()->getCountryId();
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
         $params = new \Maho\DataObject(['country_recipient' => $countryId]);
-        if ($carrier && is_array($carrier->getDeliveryConfirmationTypes($params))) {
+        if ($carrier) {
             return $carrier->getDeliveryConfirmationTypes($params);
         }
         return [];
@@ -241,10 +235,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Print button for creating pdf
-     *
-     * @return string
      */
-    public function getPrintButton()
+    public function getPrintButton(): string
     {
         $data = [];
         $data['shipment_id'] = $this->getShipment()->getId();
@@ -294,10 +286,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Get Currency Code for Custom Value
-     *
-     * @return string
      */
-    public function getCustomValueCurrencyCode()
+    public function getCustomValueCurrencyCode(): string
     {
         $orderInfo = $this->getShipment()->getOrder();
         return $orderInfo->getBaseCurrency()->getCurrencyCode();
@@ -316,7 +306,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      *
      * @param float $price
      */
-    public function displayCustomsPrice($price): string
+    public function displayCustomsPrice(?float $price): string
     {
         $orderInfo = $this->getShipment()->getOrder();
         return $orderInfo->getBaseCurrency()->formatTxt($price);
@@ -328,7 +318,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * @param int $itemId
      * @return int|null
      */
-    public function getQtyOrderedItem($itemId): int|float|null
+    public function getQtyOrderedItem(?int $itemId): int|float|null
     {
         if ($itemId) {
             return $this->getShipment()->getOrder()->getItemById($itemId)->getQtyOrdered() * 1;

@@ -14,11 +14,9 @@ class Mage_CatalogRule_Model_Flag extends Mage_Core_Model_Flag
 {
     /**
      * Flag code
-     *
-     * @var string
      */
     #[\Override]
-    protected $_flagCode = 'catalog_rules_dirty';
+    protected ?string $_flagCode = 'catalog_rules_dirty';
 
     /**
      * Return true when the rules changed after the last apply. With no rule and no rule price,

@@ -22,10 +22,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
         return $productType->getLinkSelectionRequired($this->getProduct());
     }
 
-    /**
-     * @return bool
-     */
-    public function hasLinks()
+    public function hasLinks(): bool
     {
         /** @var Mage_Downloadable_Model_Product_Type $productType */
         $productType = $this->getProduct()->getTypeInstance(true);
@@ -55,10 +52,9 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
     }
 
     /**
-     * @param Mage_Downloadable_Model_Link $link
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getFormattedLinkPrice($link): string
+    public function getFormattedLinkPrice(Mage_Downloadable_Model_Link $link): string
     {
         $price = $link->getPrice();
         $store = $this->getProduct()->getStore();
@@ -100,7 +96,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
      * @param float $price
      * @return float
      */
-    public function getCurrencyPrice($price)
+    public function getCurrencyPrice(?float $price): ?float
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');
@@ -120,10 +116,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
         return $coreHelper->jsonEncode($config);
     }
 
-    /**
-     * @param Mage_Downloadable_Model_Link $link
-     */
-    public function getLinkSamlpeUrl($link): string
+    public function getLinkSamlpeUrl(Mage_Downloadable_Model_Link $link): string
     {
         return $this->getUrl('downloadable/download/linkSample', ['link_id' => $link->getId()]);
     }
@@ -133,7 +126,7 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
      *
      * @return string
      */
-    public function getLinksTitle()
+    public function getLinksTitle(): ?string
     {
         if ($this->getProduct()->getLinksTitle()) {
             return $this->getProduct()->getLinksTitle();
@@ -151,10 +144,8 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * Returns whether link checked by default or not
-     *
-     * @param Mage_Downloadable_Model_Link $link
      */
-    public function getIsLinkChecked($link): bool
+    public function getIsLinkChecked(Mage_Downloadable_Model_Link $link): bool
     {
         $configValue = $this->getProduct()->getPreconfiguredValues()->getLinks();
         if (!$configValue || !is_array($configValue)) {
@@ -166,10 +157,8 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * Returns value for link's input checkbox - either 'checked' or ''
-     *
-     * @param Mage_Downloadable_Model_Link $link
      */
-    public function getLinkCheckedValue($link): string
+    public function getLinkCheckedValue(Mage_Downloadable_Model_Link $link): string
     {
         return $this->getIsLinkChecked($link) ? 'checked' : '';
     }

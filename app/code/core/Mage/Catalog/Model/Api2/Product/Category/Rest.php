@@ -17,16 +17,17 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
      * Product category assign is not available
      */
     #[\Override]
-    protected function _create(array $data)
+    protected function _create(array $data): ?string
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
+        return null;
     }
 
     /**
      * Product category update is not available
      */
     #[\Override]
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
     }
@@ -49,9 +50,10 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
      * Only admin have permissions for product category unassign
      */
     #[\Override]
-    protected function _delete()
+    protected function _delete(): ?bool
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
+        return null;
     }
 
     /**

@@ -21,13 +21,13 @@ class Mage_Adminhtml_Block_System_Variable_Edit extends Mage_Adminhtml_Block_Wid
     /**
      * @return Mage_Core_Model_Variable
      */
-    public function getVariable()
+    public function getVariable(): ?Mage_Core_Model_Variable
     {
         return Mage::registry('current_variable');
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_addButton('save_and_edit', [
             'label'     => Mage::helper('adminhtml')->__('Save and Continue'),

@@ -126,15 +126,12 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * @return string
      */
-    public function getStreetFull()
+    public function getStreetFull(): ?string
     {
         return $this->getData('street');
     }
 
-    /**
-     * @param string $street
-     */
-    public function setStreetFull($street): static
+    public function setStreetFull(string $street): static
     {
         return $this->setStreet($street);
     }
@@ -181,7 +178,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getRegion()
+    public function getRegion(): ?string
     {
         $regionId = $this->getData('region_id');
         $region   = $this->getData('region');
@@ -252,7 +249,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     /**
      * @return string
      */
-    public function getCountry()
+    public function getCountry(): ?string
     {
         /*if ($this->getData('country_id') && !$this->getData('country')) {
             $this->setData('country', Mage::getModel('directory/country')
@@ -265,10 +262,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve country model
-     *
-     * @return Mage_Directory_Model_Country
      */
-    public function getCountryModel()
+    public function getCountryModel(): Mage_Directory_Model_Country
     {
         $countryId = (string) $this->getCountryId();
         self::$_countryModels[$countryId] ??= Mage::getModel('directory/country')
@@ -281,9 +276,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      * Retrieve region model
      *
      * @param int|string|null $region
-     * @return Mage_Directory_Model_Region
      */
-    public function getRegionModel($region = null)
+    public function getRegionModel(float|int|string|null $region = null): Mage_Directory_Model_Region
     {
         $region ??= $this->getRegionId();
 
@@ -301,10 +295,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param bool $html
      * @return string
      */
-    public function getFormated($html = false)
+    public function getFormated(bool $html = false): ?string
     {
         return $this->format($html ? 'html' : 'text');
     }
@@ -313,7 +306,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      * @param string $type
      * @return string|null
      */
-    public function format($type)
+    public function format(?string $type): mixed
     {
         if (!($formatType = $this->getConfig()->getFormatByCode($type))
             || !$formatType->getRenderer()

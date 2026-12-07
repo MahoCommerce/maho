@@ -22,7 +22,7 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         $condition = [
             'block_id = ?'     => (int) $object->getId(),
@@ -67,7 +67,7 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $oldStores = $this->lookupStoreIds($object->getId());
         $newStores = (array) $object->getStores();
@@ -112,7 +112,7 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         if ($object->getId()) {
             $stores = $this->lookupStoreIds($object->getId());

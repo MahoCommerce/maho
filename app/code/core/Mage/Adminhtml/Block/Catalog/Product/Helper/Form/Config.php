@@ -36,10 +36,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Config extends \Maho\Data
 
     /**
      * Get config value data
-     *
-     * @return mixed
      */
-    protected function _getValueFromConfig()
+    protected function _getValueFromConfig(): bool|string
     {
         return '';
     }

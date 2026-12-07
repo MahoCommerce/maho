@@ -17,9 +17,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
 
     /**
      * Remote address cache
-     * @var string|null
      */
-    protected $_remoteAddr;
+    protected ?string $_remoteAddr = null;
 
     /**
      * Validate and retrieve user and password from HTTP
@@ -102,7 +101,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * @param bool $ipToLong converting IP to long format
      * @return false|string IPv4|long
      */
-    public function getRemoteAddr(bool $ipToLong = false)
+    public function getRemoteAddr(bool $ipToLong = false): false|string|null
     {
         if (is_null($this->_remoteAddr)) {
             $headers = $this->getRemoteAddrHeaders();
@@ -136,7 +135,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * @param bool $ipToLong converting IP to long format
      * @return false|string IPv4|long
      */
-    public function getServerAddr(bool $ipToLong = false)
+    public function getServerAddr(bool $ipToLong = false): false|string|null
     {
         $address = $this->_getRequest()->getServer('SERVER_ADDR');
         if (!$address) {
@@ -151,7 +150,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * @param bool $clean clean non UTF-8 characters
      * @return string
      */
-    protected function _getHttpCleanValue(string $var, bool $clean = true)
+    protected function _getHttpCleanValue(string $var, bool $clean = true): ?string
     {
         $value = $this->_getRequest()->getServer($var, '');
         if ($clean) {
@@ -165,9 +164,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP HOST
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpHost(bool $clean = true)
+    public function getHttpHost(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_HOST', $clean);
     }
@@ -176,9 +174,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP USER AGENT
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpUserAgent(bool $clean = true)
+    public function getHttpUserAgent(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_USER_AGENT', $clean);
     }
@@ -187,9 +184,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP ACCEPT LANGUAGE
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpAcceptLanguage(bool $clean = true)
+    public function getHttpAcceptLanguage(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_ACCEPT_LANGUAGE', $clean);
     }
@@ -198,9 +194,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP ACCEPT CHARSET
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpAcceptCharset(bool $clean = true)
+    public function getHttpAcceptCharset(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_ACCEPT_CHARSET', $clean);
     }
@@ -209,9 +204,8 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP REFERER
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
-    public function getHttpReferer(bool $clean = true)
+    public function getHttpReferer(bool $clean = true): string
     {
         return $this->_getHttpCleanValue('HTTP_REFERER', $clean);
     }
@@ -223,7 +217,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * @param bool $clean clean non UTF-8 characters
      * @return string
      */
-    public function getRequestUri(bool $clean = false)
+    public function getRequestUri(bool $clean = false): ?string
     {
         $uri = $this->_getRequest()->getRequestUri();
         if ($clean) {

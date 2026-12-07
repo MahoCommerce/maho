@@ -20,7 +20,7 @@ class Mage_Directory_Block_Adminhtml_Region_Grid extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('directory/region_collection');
         $collection->getSelect()->reset(Maho\Db\Select::ORDER);
@@ -29,7 +29,7 @@ class Mage_Directory_Block_Adminhtml_Region_Grid extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('region_id', [
             'header' => Mage::helper('directory')->__('Region ID'),
@@ -89,7 +89,7 @@ class Mage_Directory_Block_Adminhtml_Region_Grid extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('region_id');
         $this->getMassactionBlock()->setFormFieldName('regions');

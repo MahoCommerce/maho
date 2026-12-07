@@ -30,10 +30,8 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Customer id
-     *
-     * @var null|int
      */
-    protected $_customerId = null;
+    protected ?int $_customerId = null;
 
     /**
      * Default MAP renderer type
@@ -45,16 +43,15 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
      * Retrieve url for adding product to wishlist with params
      *
      * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
     #[\Override]
-    public function getAddToWishlistUrl($product)
+    public function getAddToWishlistUrl($product): string
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $headBlock = $this->getLayout()->getBlock('head');
         if ($headBlock) {
@@ -107,11 +104,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     /**
      * Retrieve Product Attribute Value
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return string
      */
-    public function getProductAttributeValue($product, $attribute)
+    public function getProductAttributeValue(Mage_Catalog_Model_Product $product, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
         if (!$product->hasData($attribute->getAttributeCode())) {
             return Mage::helper('catalog')->__('N/A');
@@ -139,10 +134,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     /**
      * Setter for customer id
      *
-     * @param int $id
      * @return $this
      */
-    public function setCustomerId($id): static
+    public function setCustomerId(int $id): static
     {
         $this->_customerId = $id;
         return $this;
@@ -151,12 +145,12 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     /**
      * Retrieve url for adding product to wishlist with params with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @param bool $addFormKey
      * @return string
      */
     #[\Override]
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true)
+    public function getAddToWishlistUrlCustom($product, $addFormKey = true): false|string
     {
         $continueUrl = Mage::helper('core')->urlEncode($this->getUrl('customer/account'));
         $params = [

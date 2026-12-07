@@ -25,7 +25,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @return InputValue
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request)
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
     {
         if ($this->getIsAjaxRequest()) {
             return false;
@@ -81,7 +81,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @param array<int|string, bool|int|string> $value An upload of $_FILES
      * @return list<string>
      */
-    protected function _validateByRules($value): array
+    protected function _validateByRules(array $value): array
     {
         $label  = $this->getAttribute()->getStoreLabel();
         $rules  = $this->getAttribute()->getValidateRules();
@@ -254,7 +254,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT)
+    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $output = '';
         $value  = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());

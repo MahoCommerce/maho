@@ -34,11 +34,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
 
     /**
      * Retrieve item collection
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getItemCollection()
+    public function getItemCollection(): mixed
     {
         $collection = $this->getData('item_collection');
         if (is_null($collection)) {
@@ -76,7 +74,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
      * @return  int
      */
     #[\Override]
-    public function getProductId($item)
+    public function getProductId($item): int|string|null
     {
         return $item->getProduct()->getId();
     }

@@ -88,7 +88,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         return Mage::helper('catalogsearch')->__('Catalog Search Index');
     }
@@ -106,10 +106,10 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
      * Check if event can be matched by process
      * Overwrote for specific save of attribute, store, store_group
      *
-     * @return bool
+     * @return bool|array<mixed>
      */
     #[\Override]
-    public function matchEvent(Mage_Index_Model_Event $event)
+    public function matchEvent(Mage_Index_Model_Event $event): array|bool|int|string|null
     {
         $data       = $event->getNewData();
         if (isset($data[self::EVENT_MATCH_RESULT_KEY])) {

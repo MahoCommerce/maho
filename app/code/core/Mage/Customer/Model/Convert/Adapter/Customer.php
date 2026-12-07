@@ -123,7 +123,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
      * @param string $store
      * @return Mage_Core_Model_Store|false
      */
-    public function getStoreByCode($store)
+    public function getStoreByCode(mixed $store): Mage_Core_Model_Store|false
     {
         $this->_stores ??= Mage::app()->getStores(true, true);
         return $this->_stores[$store] ?? false;
@@ -135,7 +135,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
      * @param string $websiteCode
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsiteByCode($websiteCode)
+    public function getWebsiteByCode(mixed $websiteCode): Mage_Core_Model_Website|false
     {
         $this->_websites ??= Mage::app()->getWebsites(true, true);
         return $this->_websites[$websiteCode] ?? false;
@@ -147,7 +147,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
      * @param string $code
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    public function getAttribute($code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
+    public function getAttribute(mixed $code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getCustomerModel()->getResource()->getAttribute($code);
         return $this->_attributes[$code];
@@ -158,9 +158,8 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
      *
      * @param string $country
      * @param string $regionName
-     * @return int
      */
-    public function getRegionId($country, $regionName)
+    public function getRegionId(mixed $country, mixed $regionName): int
     {
         if (is_null($this->_regions)) {
             $this->_regions = [];
@@ -355,7 +354,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
     /**
      * @return Mage_Customer_Model_Customer|object
      */
-    public function getCustomer()
+    public function getCustomer(): ?object
     {
         return Mage::objects()->load(Mage::registry('Object_Cache_Customer'));
     }

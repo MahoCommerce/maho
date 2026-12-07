@@ -69,11 +69,9 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
 
     /**
      * Get config payment action, do nothing if status is pending
-     *
-     * @return string|null
      */
     #[\Override]
-    public function getConfigPaymentAction()
+    public function getConfigPaymentAction(): ?string
     {
         return $this->getConfigData('order_status') == 'pending' ? null : parent::getConfigPaymentAction();
     }

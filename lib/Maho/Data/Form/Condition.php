@@ -160,7 +160,7 @@ final class Condition
                 continue;
             }
             $values = is_array($entry) ? $entry : [$entry];
-            if ($values === [] || array_filter($values, fn($value) => !is_scalar($value)) !== []) {
+            if ($values === [] || array_filter($values, fn(mixed $value) => !is_scalar($value)) !== []) {
                 $errors[] = sprintf('The field %s needs a list of values.', $field);
             }
         }

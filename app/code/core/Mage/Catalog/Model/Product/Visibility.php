@@ -145,10 +145,9 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     /**
      * Retrieve option text
      *
-     * @param int $optionId
      * @return string
      */
-    public static function getOptionText($optionId)
+    public static function getOptionText(int $optionId): mixed
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;
@@ -156,10 +155,8 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
 
     /**
      * Set attribute instance
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      */
-    public function setAttribute($attribute): static
+    public function setAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -170,7 +167,7 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
      *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): mixed
     {
         return $this->_attribute;
     }

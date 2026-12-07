@@ -68,7 +68,7 @@ class CmsPages extends AbstractCmsImporter
             if ($row['page_id'] === null) {
                 // The save checks the attributes of a new page with the same call, so a row fails here and not in the write
                 $page = Mage::getService('cms/page')->newPage()->setIsActive((bool) $row['is_active'])
-                    ->addData(array_filter(array_intersect_key($row, array_flip(self::TEXT_COLUMNS)), fn($value) => $value !== ''))
+                    ->addData(array_filter(array_intersect_key($row, array_flip(self::TEXT_COLUMNS)), fn(array|bool|int|string|null $value) => $value !== ''))
                     ->addData($row['custom']);
                 try {
                     Mage::getResourceSingleton('cms/page')->prepareCustomAttributes($page);

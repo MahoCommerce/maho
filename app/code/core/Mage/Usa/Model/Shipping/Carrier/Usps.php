@@ -71,11 +71,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * REST API client
@@ -241,10 +239,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get result of request
-     *
-     * @return Mage_Shipping_Model_Rate_Result|null
      */
-    public function getResult()
+    public function getResult(): ?Mage_Shipping_Model_Rate_Result
     {
         return $this->_result;
     }
@@ -265,7 +261,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * @return float Weight in pounds
      */
     #[\Override]
-    public function convertWeightToLbs($weight)
+    public function convertWeightToLbs($weight): ?float
     {
         if (!$weight) {
             return 0;
@@ -289,7 +285,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * @param float $dimension
      * @return float Dimension in inches
      */
-    protected function convertDimensionToInches($dimension)
+    protected function convertDimensionToInches(?float $dimension): ?float
     {
         if (!$dimension) {
             return 0;
@@ -1037,11 +1033,8 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get tracking
-     *
-     * @param mixed $trackingData
-     * @return Mage_Shipping_Model_Rate_Result|null
      */
-    public function getTracking($trackingData)
+    public function getTracking(mixed $trackingData): ?Mage_Shipping_Model_Rate_Result
     {
         $this->setTrackingRequest();
 

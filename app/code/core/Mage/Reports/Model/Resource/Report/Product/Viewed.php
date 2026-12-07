@@ -23,11 +23,9 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed extends Mage_Sales_Model
     /**
      * Aggregate products view data
      *
-     * @param mixed $from
-     * @param mixed $to
      * @throws Mage_Core_Exception
      */
-    public function aggregate($from = null, $to = null): static
+    public function aggregate(?DateTimeImmutable $from = null, mixed $to = null): static
     {
         $mainTable   = $this->getMainTable();
         $adapter = $this->_getWriteAdapter();

@@ -34,10 +34,9 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Retrieve product attribute
      *
-     * @param string|int|Mage_Core_Model_Config_Element $attribute
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected function _getProductAttribute($attribute)
+    protected function _getProductAttribute(Mage_Core_Model_Config_Element|int|string $attribute): false|Mage_Eav_Model_Entity_Attribute_Abstract
     {
         if (empty($this->_productAttributes[$attribute])) {
             $this->_productAttributes[$attribute]

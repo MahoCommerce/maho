@@ -63,7 +63,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      * @param  mixed $flag OPTIONAL (notification is not applicable by default)
      * @return $this
      */
-    public function setIsCustomerNotified($flag = null): static
+    public function setIsCustomerNotified(mixed $flag = null): static
     {
         $flag ??= self::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
 
@@ -83,7 +83,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
@@ -106,7 +106,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         if ($this->getOrder()) {
             return $this->getOrder()->getStore();

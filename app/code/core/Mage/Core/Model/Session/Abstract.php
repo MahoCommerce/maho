@@ -616,12 +616,11 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
     /**
      * Additional get data with clear mode
      *
-     * @param string $key
+     * @param array<mixed>|int|string|false|null $key
      * @param mixed $index For compatibility with parent; when bool, acts as clear flag
-     * @return mixed
      */
     #[\Override]
-    public function getData($key = '', $index = null)
+    public function getData($key = '', $index = null): mixed
     {
         // If $index is a boolean, treat it as the clear flag for backward compatibility
         if (is_bool($index) && $index && isset($this->_data[$key])) {

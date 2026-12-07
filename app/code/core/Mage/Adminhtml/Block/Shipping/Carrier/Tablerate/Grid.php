@@ -21,14 +21,12 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      *
      * @var int|null
      */
-    protected $_websiteId;
+    protected int|string|null $_websiteId = null;
 
     /**
      * Condition filter
-     *
-     * @var string
      */
-    protected $_conditionName;
+    protected ?string $_conditionName = null;
 
     /**
      * Define grid properties
@@ -46,7 +44,7 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      * @param int $websiteId
      * @return $this
      */
-    public function setWebsiteId($websiteId): static
+    public function setWebsiteId(int|string|null $websiteId): static
     {
         $this->_websiteId = Mage::app()->getWebsite($websiteId)->getId();
         return $this;
@@ -57,7 +55,7 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      *
      * @return int
      */
-    public function getWebsiteId()
+    public function getWebsiteId(): int|string|null
     {
         $this->_websiteId ??= Mage::app()->getWebsite()->getId();
         return $this->_websiteId;
@@ -69,16 +67,13 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
      * @param string $name
      * @return $this
      */
-    public function setConditionName($name): static
+    public function setConditionName(?string $name): static
     {
         $this->_conditionName = $name;
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getConditionName()
+    public function getConditionName(): string
     {
         return $this->_conditionName;
     }

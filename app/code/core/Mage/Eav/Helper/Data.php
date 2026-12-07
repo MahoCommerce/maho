@@ -104,7 +104,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $entityTypeCode
      * @return array<string, list<string>> The locked fields by attribute code
      */
-    public function getAttributeLockedFields(?string $entityTypeCode)
+    public function getAttributeLockedFields(?string $entityTypeCode): array
     {
         if (!$entityTypeCode) {
             return [];
@@ -128,7 +128,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return array<string, string> The input types that the attribute form accepts, by input type
      */
-    public function getInputTypesValidatorData()
+    public function getInputTypesValidatorData(): ?array
     {
         return Mage::getStoreConfig(self::XML_PATH_VALIDATOR_DATA_INPUT_TYPES);
     }

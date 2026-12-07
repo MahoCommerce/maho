@@ -83,17 +83,13 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Default locale code
-     *
-     * @var string
      */
-    protected $_defaultLocale;
+    protected ?string $_defaultLocale = null;
 
     /**
      * Locale code
-     *
-     * @var string
      */
-    protected $_localeCode;
+    protected ?string $_localeCode = null;
 
     /**
      * Emulated locales stack, false for an emulate() that changed nothing

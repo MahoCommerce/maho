@@ -24,10 +24,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Product Index Collection
-     *
-     * @var Mage_Reports_Model_Resource_Product_Index_Collection_Abstract|null
      */
-    protected $_collection;
+    protected ?Mage_Reports_Model_Resource_Product_Index_Collection_Abstract $_collection = null;
 
     /**
      * Defines whether specified products ids order should be used
@@ -43,9 +41,9 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     /**
      * Retrieve page size
      *
-     * @return int
+     * @return int|array<mixed>
      */
-    public function getPageSize()
+    public function getPageSize(): array|int|string|null
     {
         if ($this->hasData('page_size')) {
             return $this->getData('page_size');
@@ -90,17 +88,15 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
      *
      * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function getModel()
+    public function getModel(): mixed
     {
         return $this->_getModel();
     }
 
     /**
      * Retrieve Index Product Collection
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (is_null($this->_collection)) {
             $attributes = Mage::getSingleton('catalog/config')->getProductAttributes();
@@ -148,10 +144,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Retrieve count of product index items
-     *
-     * @return int
      */
-    public function getCount()
+    public function getCount(): int
     {
         if (!$this->_getModel()->getCount()) {
             return 0;

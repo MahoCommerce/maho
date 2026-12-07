@@ -230,7 +230,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
      *
      * @param int $optionTypeId
      */
-    public function deleteValues($optionTypeId): void
+    public function deleteValues(int|string|null $optionTypeId): void
     {
         $condition = [
             'option_type_id = ?' => $optionTypeId,
@@ -250,10 +250,9 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
     /**
      * Duplicate product options value
      *
-     * @param int $oldOptionId
      * @param int $newOptionId
      */
-    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, $oldOptionId, int|string $newOptionId): Mage_Catalog_Model_Product_Option_Value
+    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, int $oldOptionId, int|string $newOptionId): Mage_Catalog_Model_Product_Option_Value
     {
         $writeAdapter = $this->_getWriteAdapter();
         $readAdapter  = $this->_getReadAdapter();

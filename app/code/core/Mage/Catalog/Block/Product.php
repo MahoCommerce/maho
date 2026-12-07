@@ -15,10 +15,7 @@ class Mage_Catalog_Block_Product extends Mage_Core_Block_Template
      */
     protected array $_finalPrice = [];
 
-    /**
-     * @return mixed
-     */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!$this->getData('product') instanceof Mage_Catalog_Model_Product) {
             if ($this->getData('product')->getProductId()) {
@@ -32,28 +29,18 @@ class Mage_Catalog_Block_Product extends Mage_Core_Block_Template
         return $this->getData('product');
     }
 
-    /**
-     * @return mixed
-     */
-    public function getPrice()
+    public function getPrice(): mixed
     {
         return $this->getProduct()->getPrice();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getFinalPrice()
+    public function getFinalPrice(): mixed
     {
         $this->_finalPrice[$this->getProduct()->getId()] ??= $this->getProduct()->getFinalPrice();
         return $this->_finalPrice[$this->getProduct()->getId()];
     }
 
-    /**
-     * @param Mage_Catalog_Model_Product $product
-     * @return string
-     */
-    public function getPriceHtml($product)
+    public function getPriceHtml(Mage_Catalog_Model_Product $product): string
     {
         $this->setTemplate('catalog/product/price.phtml');
         $this->setProduct($product);

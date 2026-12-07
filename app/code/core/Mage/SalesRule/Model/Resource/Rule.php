@@ -112,7 +112,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * @param Mage_SalesRule_Model_Rule $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->hasStoreLabels()) {
             $this->saveStoreLabels((int) $object->getId(), $object->getStoreLabels());
@@ -155,7 +155,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      *
      * @return string
      */
-    public function getCustomerUses(Mage_SalesRule_Model_Rule $rule, int $customerId)
+    public function getCustomerUses(Mage_SalesRule_Model_Rule $rule, int $customerId): ?string
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()->from($this->getTable('rule_customer'), ['cnt' => 'count(*)'])
@@ -219,7 +219,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), ['store_id', 'label'])
             ->where('rule_id = :rule_id');
-        $labels = array_filter($this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]), fn($label) => $label !== null);
+        $labels = array_filter($this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]), fn(mixed $label) => $label !== null);
         return array_map(strval(...), $labels);
     }
 
@@ -228,7 +228,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      *
      * @return string
      */
-    public function getStoreLabel(int $ruleId, int $storeId)
+    public function getStoreLabel(int $ruleId, int $storeId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), 'label')
@@ -242,9 +242,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * Return codes of all product attributes currently used in promo rules for specified customer group and website
      *
      * @param int $websiteId
-     * @return mixed
+     * @return array<mixed>
      */
-    public function getActiveAttributes(int|string|null $websiteId, int $customerGroupId)
+    public function getActiveAttributes(int|string|null $websiteId, int $customerGroupId): array
     {
         $read = $this->_getReadAdapter();
         $distinctAttributeIds = $read->select()

@@ -32,7 +32,7 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
      * @param bool $isDefault make the status as default one for state
      * @return $this
      */
-    public function assignState($state, $isDefault = false): static
+    public function assignState(?string $state, ?bool $isDefault = false): static
     {
         $this->_getResource()->beginTransaction();
         try {
@@ -51,7 +51,7 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
      * @param string  $state
      * @return $this
      */
-    public function unassignState($state): static
+    public function unassignState(?string $state): static
     {
         $this->_getResource()->beginTransaction();
         try {
@@ -81,11 +81,8 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
 
     /**
      * Get status label by store
-     *
-     * @param mixed $store
-     * @return string
      */
-    public function getStoreLabel($store = null)
+    public function getStoreLabel(mixed $store = null): string
     {
         $store = Mage::app()->getStore($store);
         if (!$store->isAdmin()) {
@@ -99,10 +96,8 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
 
     /**
      * Load default status per state
-     *
-     * @param string $state
      */
-    public function loadDefaultByState($state): static
+    public function loadDefaultByState(string $state): static
     {
         $this->load($state, 'default_state');
         return $this;

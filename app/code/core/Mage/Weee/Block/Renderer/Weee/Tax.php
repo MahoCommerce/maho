@@ -50,18 +50,16 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('product');
     }
 
     /**
      * Renders html of block
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         $this->_setAddButton();
@@ -84,7 +82,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @return \Maho\Data\Form\Element\AbstractElement
      */
-    public function getElement()
+    public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
         return $this->_element;
     }

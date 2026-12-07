@@ -47,7 +47,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      *
      * @return bool
      */
-    public function getLoadDefault()
+    public function getLoadDefault(): ?bool
     {
         return $this->getFlag('load_default_website');
     }
@@ -72,10 +72,10 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     /**
      * Add website filter to collection
      *
-     * @param int $ids|array
+     * @param int|array<mixed> $ids|array
      * @return $this
      */
-    public function addIdFilter($ids): static
+    public function addIdFilter(array|int|null $ids): static
     {
         if (is_array($ids)) {
             if (empty($ids)) {
@@ -90,7 +90,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): mixed
     {
         if (!$this->getLoadDefault()) {
             $this->getSelect()->where('main_table.website_id > ?', 0);

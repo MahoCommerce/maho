@@ -21,7 +21,7 @@ class Mage_Catalog_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
      * @return AttributeRow
      */
     #[\Override]
-    protected function _prepareValues($attr)
+    protected function _prepareValues($attr): array
     {
         $data = parent::_prepareValues($attr);
         $data = array_merge($data, [

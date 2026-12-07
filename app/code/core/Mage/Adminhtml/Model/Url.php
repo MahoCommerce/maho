@@ -27,7 +27,7 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
      * @return bool
      */
     #[\Override]
-    public function getSecure()
+    public function getSecure(): ?bool
     {
         if ($this->hasData('secure_is_forced')) {
             return $this->getData('secure');
@@ -102,7 +102,7 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
      * @param string $controller Controller name
      * @param string $action Action name
      */
-    public function getSecretKey($controller = null, $action = null, ?string $formKey = null): string
+    public function getSecretKey(?string $controller = null, ?string $action = null, ?string $formKey = null): string
     {
         $salt = $formKey ?? Mage::getSingleton('core/session')->getFormKey();
 

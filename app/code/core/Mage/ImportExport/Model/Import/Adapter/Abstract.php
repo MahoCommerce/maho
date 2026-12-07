@@ -41,10 +41,8 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
 
     /**
      * Source file path.
-     *
-     * @var string
      */
-    protected $_source;
+    protected ?string $_source = null;
 
     /**
      * Adapter object constructor.
@@ -115,7 +113,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function current()
+    public function current(): array
     {
         return array_combine(
             $this->_colNames,
@@ -142,7 +140,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function key()
+    public function key(): mixed
     {
         return $this->_currentKey;
     }
@@ -184,7 +182,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      *
      * @return string
      */
-    public function getSource()
+    public function getSource(): mixed
     {
         return $this->_source;
     }

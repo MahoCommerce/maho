@@ -38,7 +38,7 @@ class Uploader
      * @var array<string, string|int>
      * @access protected
      */
-    protected $_file;
+    protected ?array $_file = null;
 
     /**
      * Uploaded file mime type
@@ -59,10 +59,9 @@ class Uploader
      * The name of uploaded file. By default it is original file name, but when
      * we will change file name, this variable will be changed too.
      *
-     * @var string
      * @access protected
      */
-    protected $_uploadedFileName;
+    protected ?string $_uploadedFileName = null;
 
     /**
      * The name of destination directory
@@ -75,37 +74,33 @@ class Uploader
      * If this variable is set to TRUE, our library will be able to automatically create
      * non-existent directories.
      *
-     * @var bool
      * @access protected
      */
-    protected $_allowCreateFolders = true;
+    protected bool $_allowCreateFolders = true;
 
     /**
      * If this variable is set to TRUE, uploaded file name will be changed if some file with the same
      * name already exists in the destination directory (if enabled).
      *
-     * @var bool
      * @access protected
      */
-    protected $_allowRenameFiles = false;
+    protected bool $_allowRenameFiles = false;
 
     /**
      * If this variable is set to TRUE, files despersion will be supported.
      *
-     * @var bool
      * @access protected
      */
-    protected $_enableFilesDispersion = false;
+    protected bool $_enableFilesDispersion = false;
 
     /**
      * This variable is used both with $_enableFilesDispersion == true
      * It helps to avoid problems after migrating from case-insensitive file system to case-insensitive
      * (e.g. NTFS->ext or ext->NTFS)
      *
-     * @var bool
      * @access protected
      */
-    protected $_caseInsensitiveFilenames = true;
+    protected bool $_caseInsensitiveFilenames = true;
 
     /**
      * @access protected
@@ -141,7 +136,7 @@ class Uploader
      * @var array<string, string|int>|bool Array with file info keys: path, file. Result is
      *                      FALSE when file not uploaded
      */
-    protected $_result;
+    protected array|bool|null $_result = null;
 
     /**
      * Read the file $fileId from $_FILES. A subclass for a file that is already on the server passes null and sets the file.
@@ -178,12 +173,11 @@ class Uploader
      * Used to save uploaded file into destination folder with
      * original or new file name (if specified)
      *
-     * @param string $destinationFolder
      * @param string $newFileName
      * @access public
      * @return array<string, string|int>|false
      */
-    public function save($destinationFolder, $newFileName = null): array|false
+    public function save(string $destinationFolder, ?string $newFileName = null): array|false
     {
         $this->_validateFile();
 
@@ -383,7 +377,7 @@ class Uploader
      * @param string $fileName
      * @return string
      */
-    public static function getCorrectFileName($fileName)
+    public static function getCorrectFileName(int|string|null $fileName): ?string
     {
         $fileName = preg_replace('/[^a-z0-9_\\-\\.]+/i', '_', $fileName);
         $fileInfo = pathinfo($fileName);
@@ -438,9 +432,8 @@ class Uploader
      * Returns a name of uploaded file
      *
      * @access public
-     * @return string
      */
-    public function getUploadedFileName()
+    public function getUploadedFileName(): string
     {
         return $this->_uploadedFileName;
     }

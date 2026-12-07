@@ -110,7 +110,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     }
 
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         Mage::dispatchEvent(
             $this->_eventPrefix . '_load_before',
@@ -120,7 +120,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     }
 
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         Mage::dispatchEvent(
             $this->_eventPrefix . '_load_after',

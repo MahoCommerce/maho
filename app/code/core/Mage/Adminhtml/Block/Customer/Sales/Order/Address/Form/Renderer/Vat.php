@@ -54,10 +54,8 @@ class Mage_Adminhtml_Block_Customer_Sales_Order_Address_Form_Renderer_Vat extend
 
     /**
      * Retrieve validate button block
-     *
-     * @return Mage_Adminhtml_Block_Widget_Button
      */
-    public function getValidateButton()
+    public function getValidateButton(): Mage_Adminhtml_Block_Widget_Button
     {
         if (is_null($this->_validateButton)) {
             /** @var \Maho\Data\Form $form */

@@ -60,7 +60,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
      *
      * @return Mage_Widget_Model_Widget_Instance
      */
-    public function getWidgetInstance()
+    public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {
         return Mage::registry('current_widget_instance');
     }
@@ -70,7 +70,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
      * Set widget type and widget parameters if available
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setWidgetType($this->getWidgetInstance()->getType())
             ->setWidgetValues($this->getWidgetInstance()->getWidgetParameters());
@@ -80,7 +80,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
     /**
      * Add field to Options form based on option configuration
      *
-     * @param \Maho\DataObject $parameter
+     * @param Maho\DataObject|null $parameter
      * @return \Maho\Data\Form\Element\AbstractElement|false
      */
     #[\Override]

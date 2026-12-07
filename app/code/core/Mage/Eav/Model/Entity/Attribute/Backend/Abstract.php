@@ -33,24 +33,18 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Table name for this attribute
-     *
-     * @var string
      */
-    protected $_table;
+    protected ?string $_table = null;
 
     /**
      * Name of the entity_id field for the value table of this attribute
-     *
-     * @var string
      */
-    protected $_entityIdField;
+    protected ?string $_entityIdField = null;
 
     /**
      * Default value for the attribute
-     *
-     * @var mixed
      */
-    protected $_defaultValue = null;
+    protected mixed $_defaultValue = null;
 
     /**
      * Set attribute instance
@@ -68,7 +62,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      *
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttribute()
+    public function getAttribute(): mixed
     {
         return $this->_attribute;
     }
@@ -167,10 +161,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Retrieve default value
-     *
-     * @return mixed
      */
-    public function getDefaultValue()
+    public function getDefaultValue(): mixed
     {
         if ($this->_defaultValue === null) {
             if ($this->getAttribute()->getDefaultValue()) {
@@ -190,7 +182,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this|bool
      * @throws Mage_Eav_Exception|Mage_Core_Exception
      */
-    public function validate($object)
+    public function validate(Maho\DataObject $object): mixed
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = $object->getData($attrCode);
@@ -246,7 +238,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave($object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         if (!$object->hasData($attrCode) && $this->getDefaultValue()) {

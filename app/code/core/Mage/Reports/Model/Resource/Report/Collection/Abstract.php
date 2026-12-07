@@ -15,31 +15,25 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 {
     /**
      * From date
-     *
-     * @var string|null
      */
-    protected $_from               = null;
+    protected ?string $_from               = null;
 
     /**
      * To date
-     *
-     * @var string|null
      */
-    protected $_to                 = null;
+    protected ?string $_to                 = null;
 
     /**
      * Period
-     *
-     * @var string
      */
-    protected $_period             = null;
+    protected ?string $_period             = null;
 
     /**
      * Store ids
      *
      * @var int|string|array<int|string|null>|null
      */
-    protected $_storesIds          = 0;
+    protected array|int|string|null $_storesIds          = 0;
 
     /**
      * Does filters should be applied
@@ -87,11 +81,9 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set date range
      *
-     * @param mixed $from
-     * @param mixed $to
      * @return $this
      */
-    public function setDateRange($from = null, $to = null): static
+    public function setDateRange(mixed $from = null, mixed $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -104,7 +96,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * @param string $period
      * @return $this
      */
-    public function setPeriod($period): static
+    public function setPeriod(?string $period): static
     {
         $this->_period = $period;
         return $this;
@@ -131,10 +123,10 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set store ids
      *
-     * @param mixed $storeIds (null, int|string, array, array may contain null)
+     * @param array<mixed>|int|null $storeIds (null, int|string, array, array may contain null)
      * @return $this
      */
-    public function addStoreFilter($storeIds): static
+    public function addStoreFilter(array|int|null $storeIds): static
     {
         $this->_storesIds = $storeIds;
         return $this;
@@ -198,7 +190,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this|bool
      */
-    public function isTotals(?bool $flag = null)
+    public function isTotals(?bool $flag = null): bool|static
     {
         if (is_null($flag)) {
             return $this->_isTotals;
@@ -212,7 +204,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this|bool
      */
-    public function isSubTotals(?bool $flag = null)
+    public function isSubTotals(?bool $flag = null): bool|static
     {
         if (is_null($flag)) {
             return $this->_isSubTotals;
@@ -235,7 +227,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * Redeclare parent load method just for adding method _beforeLoad
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): mixed
     {
         if ($this->isLoaded()) {
             return $this;

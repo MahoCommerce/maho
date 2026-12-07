@@ -87,7 +87,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      * @return Mage_Sales_Model_Order_Item
      */
     #[\Override]
-    public function getOrderItem()
+    public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         if (is_null($this->_orderItem)) {
             if ($this->getCreditmemo()) {
@@ -106,7 +106,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
      * @param   float $qty
      * @return  $this
      */
-    public function setQty($qty): static
+    public function setQty(?float $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;

@@ -47,10 +47,8 @@ class Mage_Adminhtml_Block_Report_Grid_Shopcart extends Mage_Adminhtml_Block_Wid
 
     /**
      * Get currency rate (base to given currency)
-     *
-     * @param string|Mage_Directory_Model_Currency $toCurrency
      */
-    public function getRate($toCurrency): ?float
+    public function getRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
     {
         return Mage::helper('directory')->getRate(
             Mage::app()->getStore()->getBaseCurrencyCode(),

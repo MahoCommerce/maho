@@ -51,7 +51,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @var int|string
      */
-    protected $_urlRewriteCategory           = '';
+    protected int|string|null $_urlRewriteCategory           = '';
 
     /**
      * Is add minimal price to product collection flag
@@ -80,14 +80,12 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @var LimitationFilters
      */
-    protected $_productLimitationFilters     = [];
+    protected array $_productLimitationFilters     = [];
 
     /**
      * Category product count select
-     *
-     * @var Maho\Db\Select|null
      */
-    protected $_productCountSelect           = null;
+    protected ?Maho\Db\Select $_productCountSelect           = null;
 
     protected bool $_isWebsiteFilter              = false;
 
@@ -206,10 +204,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Get price expression sql part
      *
-     * @param Maho\Db\Select $select
      * @return string
      */
-    public function getPriceExpression($select)
+    public function getPriceExpression(Maho\Db\Select $select): ?string
     {
         if (is_null($this->_priceExpression)) {
             $this->_preparePriceExpressionParameters($select);
@@ -220,10 +217,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Get additional price expression sql part
      *
-     * @param Maho\Db\Select $select
      * @return string
      */
-    public function getAdditionalPriceExpression($select)
+    public function getAdditionalPriceExpression(Maho\Db\Select $select): ?string
     {
         if (is_null($this->_additionalPriceExpression)) {
             $this->_preparePriceExpressionParameters($select);
@@ -273,7 +269,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Add tax class id attribute to select and join price rules data if needed
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         Mage::dispatchEvent('catalog_product_collection_load_before', ['collection' => $this]);
 
@@ -316,10 +312,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add collection filters by identifiers
      *
-     * @param mixed $productId
+     * @param array<mixed>|float|int|string|null $productId
      * @return $this
      */
-    public function addIdFilter($productId, bool $exclude = false): static
+    public function addIdFilter(array|float|int|string|null $productId, bool $exclude = false): static
     {
         if (empty($productId)) {
             $this->_setIsLoaded(true);
@@ -385,10 +381,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Add store availability filter. Include availability product
      * for store website
      *
-     * @param Mage_Core_Model_Store|int|string|bool|null $store
      * @return $this
      */
-    public function addStoreFilter($store = null): static
+    public function addStoreFilter(bool|int|Mage_Core_Model_Store|string|null $store = null): static
     {
         $store ??= $this->getStoreId();
         $store = Mage::app()->getStore($store);
@@ -424,7 +419,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return LimitationFilters
      */
-    public function getLimitationFilters()
+    public function getLimitationFilters(): array
     {
         return $this->_productLimitationFilters;
     }
@@ -466,10 +461,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Retrieve max value by attribute
-     *
-     * @return mixed
      */
-    public function getMaxAttributeValue(string $attribute)
+    public function getMaxAttributeValue(string $attribute): mixed
     {
         $select        = clone $this->getSelect();
         $attribute     = $this->getEntity()->getAttribute($attribute);
@@ -679,9 +672,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Build clear select
      *
      * @param Maho\Db\Select $select
-     * @return Maho\Db\Select
      */
-    protected function _buildClearSelect(?Maho\Db\Select $select = null)
+    protected function _buildClearSelect(?Maho\Db\Select $select = null): Maho\Db\Select
     {
         $select ??= clone $this->getSelect();
         $select->reset(Maho\Db\Select::ORDER);
@@ -705,10 +697,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Retrieve product count select for categories
-     *
-     * @return Maho\Db\Select
      */
-    public function getProductCountSelect()
+    public function getProductCountSelect(): Maho\Db\Select
     {
         if ($this->_productCountSelect === null) {
             $this->_productCountSelect = clone $this->getSelect();
@@ -745,10 +735,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Adding product count to categories collection
      *
-     * @param Mage_Eav_Model_Entity_Collection_Abstract $categoryCollection
      * @return $this
      */
-    public function addCountToCategories($categoryCollection): static
+    public function addCountToCategories(Mage_Eav_Model_Entity_Collection_Abstract $categoryCollection): static
     {
         $isAnchor    = [];
         $isNotAnchor = [];
@@ -1014,8 +1003,11 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
+    /**
+     * @param array<string>|int|string|false|null $attribute
+     */
     #[\Override]
-    public function addAttributeToSelect($attribute, $joinType = false)
+    public function addAttributeToSelect($attribute, $joinType = false): ?static
     {
         $attribute = is_array($attribute)
             ? array_map(Mage_Catalog_Helper_Image::mapDeprecatedAttribute(...), $attribute)
@@ -1023,8 +1015,11 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return parent::addAttributeToSelect($attribute, $joinType);
     }
 
+    /**
+     * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
+     */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner')
+    public function addAttributeToFilter($attribute, $condition = null, string $joinType = 'inner'): ?static
     {
         $this->_allIdsCache = null;
         $attribute = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($attribute);
@@ -1128,8 +1123,11 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
+    /**
+     * @param string|null $attribute
+     */
     #[\Override]
-    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC)
+    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC): static
     {
         $attribute = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($attribute);
         if ($attribute == 'position') {
@@ -1704,7 +1702,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     #[\Override]
-    public function clear()
+    public function clear(): static
     {
         foreach ($this->_items as $i => $item) {
             if ($item->hasStockItem()) {
@@ -1725,12 +1723,12 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Set Order field
      *
-     * @param string $attribute
+     * @param array<mixed>|string|null $attribute
      * @param string $dir
      * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = 'desc')
+    public function setOrder($attribute, $dir = 'desc'): static
     {
         if ($attribute == 'price') {
             $this->addAttributeToSort($attribute, $dir);
@@ -1745,7 +1743,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return float
      */
-    public function getMaxPrice()
+    public function getMaxPrice(): ?float
     {
         if (is_null($this->_maxPrice)) {
             $this->_prepareStatisticsData();
@@ -1759,7 +1757,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return float
      */
-    public function getMinPrice()
+    public function getMinPrice(): ?float
     {
         if (is_null($this->_minPrice)) {
             $this->_prepareStatisticsData();
@@ -1773,7 +1771,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return float
      */
-    public function getPriceStandardDeviation()
+    public function getPriceStandardDeviation(): ?float
     {
         if (is_null($this->_priceStandardDeviation)) {
             $this->_prepareStatisticsData();
@@ -1787,7 +1785,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return int
      */
-    public function getPricesCount()
+    public function getPricesCount(): ?int
     {
         if (is_null($this->_pricesCount)) {
             $this->_prepareStatisticsData();

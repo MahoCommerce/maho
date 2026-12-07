@@ -58,7 +58,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
      * @param   string $carrierCode
      * @return  string
      */
-    public function getCarrierName($carrierCode)
+    public function getCarrierName(?string $carrierCode): ?string
     {
         if ($name = Mage::getStoreConfig('carriers/' . $carrierCode . '/title', $this->getStore()->getId())) {
             return $name;
@@ -81,7 +81,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
      *
      * @param   string $code
      */
-    public function isMethodActive($code): bool
+    public function isMethodActive(?string $code): bool
     {
         return $code === $this->getShippingMethod();
     }

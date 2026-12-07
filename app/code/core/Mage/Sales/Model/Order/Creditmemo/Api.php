@@ -27,10 +27,8 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
 
     /**
      * Retrieve credit memos list. Filtration could be applied
-     *
-     * @param null|object|array $filters
      */
-    public function items($filters = null): array
+    public function items(array|object|null $filters = null): array
     {
         $creditmemos = [];
         /** @var Mage_Api_Helper_Data $apiHelper */
@@ -54,7 +52,7 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      *
      * @param string $creditmemoIncrementId
      */
-    public function info($creditmemoIncrementId): array
+    public function info(mixed $creditmemoIncrementId): array
     {
         $creditmemo = $this->_getCreditmemo($creditmemoIncrementId);
         // get credit memo attributes with entity_id' => 'creditmemo_id' mapping
@@ -80,17 +78,16 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      * @param string $orderIncrementId
      * @param array $creditmemoData ['qtys' => ['sku1' => qty1, ... , 'skuN' => qtyN],
      *      'shipping_amount' => value, 'adjustment_positive' => value, 'adjustment_negative' => value]
-     * @param string|null $comment
      * @param bool $notifyCustomer
      * @param bool $includeComment
      * @return string $creditmemoIncrementId
      */
     public function create(
-        $orderIncrementId,
-        $creditmemoData = null,
-        $comment = null,
-        $notifyCustomer = false,
-        $includeComment = false,
+        mixed $orderIncrementId,
+        mixed $creditmemoData = null,
+        ?string $comment = null,
+        mixed $notifyCustomer = false,
+        mixed $includeComment = false,
     ): string {
         /** @var Mage_Sales_Model_Order $order */
         $order = Mage::getModel('sales/order')->load($orderIncrementId, 'increment_id');
@@ -130,7 +127,7 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      * @param bool $notifyCustomer
      * @param bool $includeComment
      */
-    public function addComment($creditmemoIncrementId, $comment, $notifyCustomer = false, $includeComment = false): bool
+    public function addComment(mixed $creditmemoIncrementId, mixed $comment, mixed $notifyCustomer = false, mixed $includeComment = false): bool
     {
         $creditmemo = $this->_getCreditmemo($creditmemoIncrementId);
         try {
@@ -149,7 +146,7 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
      *
      * @param string $creditmemoIncrementId
      */
-    public function cancel($creditmemoIncrementId): bool
+    public function cancel(mixed $creditmemoIncrementId): bool
     {
         $creditmemo = $this->_getCreditmemo($creditmemoIncrementId);
 
@@ -191,10 +188,8 @@ class Mage_Sales_Model_Order_Creditmemo_Api extends Mage_Sales_Model_Api_Resourc
 
     /**
      * Load CreditMemo by IncrementId
-     *
-     * @param mixed $incrementId
      */
-    protected function _getCreditmemo($incrementId): Mage_Sales_Model_Order_Creditmemo
+    protected function _getCreditmemo(mixed $incrementId): Mage_Sales_Model_Order_Creditmemo
     {
         /** @var Mage_Sales_Model_Order_Creditmemo $creditmemo */
         $creditmemo = Mage::getModel('sales/order_creditmemo')->load($incrementId, 'increment_id');

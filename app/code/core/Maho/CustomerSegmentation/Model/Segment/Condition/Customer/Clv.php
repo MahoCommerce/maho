@@ -21,7 +21,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Clv extends Mah
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'lifetime_sales' => Mage::helper('customersegmentation')->__('Lifetime Sales Amount'),

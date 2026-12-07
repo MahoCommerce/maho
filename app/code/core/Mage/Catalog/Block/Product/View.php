@@ -30,7 +30,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * Add meta information from product to head block
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->getLayout()->createBlock('catalog/breadcrumbs');
 
@@ -76,7 +76,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!Mage::registry('product') && $this->getProductId()) {
             $product = Mage::getModel('catalog/product')->load($this->getProductId());
@@ -171,11 +171,9 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * Get default qty - either as preconfigured, or as 1.
      * Also restricts it by minimal qty.
      *
-     * @param null|Mage_Catalog_Model_Product $product
-     * @return int|float
      * @throws Mage_Core_Exception
      */
-    public function getProductDefaultQty($product = null)
+    public function getProductDefaultQty(?Mage_Catalog_Model_Product $product = null): float|int
     {
         if (!$product) {
             $product = $this->getProduct();
@@ -199,7 +197,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve url for direct adding product to cart with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @param array<mixed> $additional
      * @param bool $addFormKey
      * @throws Exception

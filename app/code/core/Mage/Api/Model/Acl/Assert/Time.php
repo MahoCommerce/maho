@@ -30,11 +30,9 @@ class Mage_Api_Model_Acl_Assert_Time implements Mage_Api_Model_Acl_Assert_Interf
         return $this->_isCleanTime(time());
     }
 
-    /**
-     * @return bool|null
-     */
-    protected function _isCleanTime(int $time)
+    protected function _isCleanTime(int $time): ?bool
     {
         // ...
+        return null;
     }
 }

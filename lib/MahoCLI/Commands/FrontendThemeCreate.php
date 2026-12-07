@@ -251,7 +251,7 @@ class FrontendThemeCreate extends BaseMahoCommand
             $packageName = $io->ask(
                 'Package name (e.g., mystore)',
                 null,
-                fn($value) => $this->validateName($value, 'Package name'),
+                fn(mixed $value) => $this->validateName($value, 'Package name'),
             );
         } else {
             try {
@@ -272,7 +272,7 @@ class FrontendThemeCreate extends BaseMahoCommand
             $themeName = $io->ask(
                 'Theme name',
                 'default',
-                fn($value) => $this->validateName($value, 'Theme name'),
+                fn(mixed $value) => $this->validateName($value, 'Theme name'),
             );
         } else {
             // Non-interactive - validate provided value
@@ -332,7 +332,7 @@ class FrontendThemeCreate extends BaseMahoCommand
                 $parentTheme = $io->ask(
                     'Enter parent theme (format: package/theme)',
                     $suggestedParent,
-                    function ($value) {
+                    function (mixed $value) {
                         if (!preg_match('/^[a-z][a-z0-9_-]*\/[a-z][a-z0-9_-]*$/', $value)) {
                             throw new \RuntimeException(
                                 'Parent theme must be in format "package/theme" using lowercase letters, numbers, hyphens, or underscores.',

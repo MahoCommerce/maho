@@ -30,10 +30,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Customer Wishlist instance
-     *
-     * @var Mage_Wishlist_Model_Wishlist|null
      */
-    protected $_wishlist = null;
+    protected ?Mage_Wishlist_Model_Wishlist $_wishlist = null;
 
     /**
      * Wishlist Items Collection
@@ -61,7 +59,7 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Customer_Model_Customer
      */
-    protected function _getCurrentCustomer()
+    protected function _getCurrentCustomer(): ?Mage_Customer_Model_Customer
     {
         return $this->getCustomer();
     }
@@ -90,7 +88,7 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Wishlist_Model_Wishlist
      */
-    public function getWishlist()
+    public function getWishlist(): ?Mage_Wishlist_Model_Wishlist
     {
         if (is_null($this->_wishlist)) {
             if (Mage::registry('shared_wishlist')) {
@@ -154,7 +152,7 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      * @return Mage_Core_Model_Store
      */
-    protected function _getUrlStore($item)
+    protected function _getUrlStore(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|string $item): ?Mage_Core_Model_Store
     {
         $storeId = null;
         $product = null;
@@ -214,7 +212,7 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getUpdateUrl($item): string|false
+    public function getUpdateUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|null $item): string|false
     {
         $itemId = null;
         if ($item instanceof Mage_Catalog_Model_Product) {
@@ -397,9 +395,9 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Should display item quantities in my wishlist link
      *
-     * @return bool
+     * @return bool|array<mixed>
      */
-    public function isDisplayQty()
+    public function isDisplayQty(): array|bool|string|null
     {
         return Mage::getStoreConfig(self::XML_PATH_WISHLIST_LINK_USE_QTY);
     }

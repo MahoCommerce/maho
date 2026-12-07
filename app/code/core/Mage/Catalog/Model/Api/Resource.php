@@ -30,9 +30,8 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Name of resource model in ACL list
-     * @var string
      */
-    protected $_resourceAttributeAclName = 'catalog/category/attributes/field_';
+    protected string $_resourceAttributeAclName = 'catalog/category/attributes/field_';
 
     /**
      * Check is attribute allowed
@@ -85,7 +84,7 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * @param  int|string $store
      * @param  string $identifierType
      */
-    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
+    protected function _getProduct(mixed $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (is_null($product->getId())) {
@@ -99,7 +98,7 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param string|int $store
      */
-    public function currentStore($store = null): int
+    public function currentStore(mixed $store = null): int
     {
         if (!is_null($store)) {
             try {

@@ -11,15 +11,17 @@
 class Mage_Install_WizardController extends Mage_Install_Controller_Action
 {
     #[\Override]
-    public function preDispatch(): void
+    public function preDispatch(): static
     {
         if (Mage::isInstalled()) {
             $this->setFlag('', self::FLAG_NO_DISPATCH, true);
             $this->_redirect('/');
-            return;
+            return $this;
         }
         $this->setFlag('', self::FLAG_NO_CHECK_INSTALLATION, true);
         parent::preDispatch();
+
+        return $this;
     }
 
     protected function _getInstaller(): Mage_Install_Model_Installer
@@ -165,10 +167,10 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
     }
 
     /**
-     * @return Mage_Core_Controller_Varien_Action|void
+     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/install/wizard/configurationPost', methods: ['POST'])]
-    public function configurationPostAction()
+    public function configurationPostAction(): Mage_Core_Controller_Varien_Action|static|null
     {
         $this->_checkIfInstalled();
         $step = $this->_getWizard()->getStepByName('configuration');
@@ -193,6 +195,7 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
             }
         }
         $this->getResponse()->setRedirect($step->getUrl());
+        return null;
     }
 
     #[Maho\Config\Route('/install/wizard/installDb')]
@@ -363,10 +366,10 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
     }
 
     /**
-     * @return false|void
+     * @return false|null
      */
     #[Maho\Config\Route('/install/wizard/administratorPost', methods: ['POST'])]
-    public function administratorPostAction()
+    public function administratorPostAction(): ?false
     {
         $this->_checkIfInstalled();
 
@@ -391,6 +394,7 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
             return false;
         }
         $this->getResponse()->setRedirect($step->getNextUrl());
+        return null;
     }
 
     #[Maho\Config\Route('/install/wizard/complete')]

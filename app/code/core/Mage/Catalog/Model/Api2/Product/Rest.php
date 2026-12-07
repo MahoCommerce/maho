@@ -70,7 +70,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
     /**
      * Apply filter by category id
      */
-    protected function _applyCategoryFilter(Mage_Catalog_Model_Resource_Product_Collection $collection)
+    protected function _applyCategoryFilter(Mage_Catalog_Model_Resource_Product_Collection $collection): void
     {
         $categoryId = $this->getRequest()->getParam('category_id');
         if ($categoryId) {
@@ -85,7 +85,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
     /**
      * Add special fields to product get response
      */
-    protected function _prepareProductForResponse(Mage_Catalog_Model_Product $product)
+    protected function _prepareProductForResponse(Mage_Catalog_Model_Product $product): void
     {
         $productData = $product->getData();
         $product->setWebsiteId($this->_getStore()->getWebsiteId());
@@ -222,15 +222,16 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
     /**
      * Product create only available for admin
      */
-    protected function _create(array $data)
+    protected function _create(array $data): ?string
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
+        return null;
     }
 
     /**
      * Product update only available for admin
      */
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
     }
@@ -238,9 +239,10 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
     /**
      * Product delete only available for admin
      */
-    protected function _delete()
+    protected function _delete(): mixed
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
+        return null;
     }
 
     /**
@@ -280,7 +282,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
     /**
      * Set product
      */
-    protected function _setProduct(Mage_Catalog_Model_Product $product)
+    protected function _setProduct(Mage_Catalog_Model_Product $product): void
     {
         $this->_product = $product;
     }

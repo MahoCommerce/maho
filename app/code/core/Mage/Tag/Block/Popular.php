@@ -78,11 +78,10 @@ class Mage_Tag_Block_Popular extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (count($this->getTags()) > 0) {
             return parent::_toHtml();

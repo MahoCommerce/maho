@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @param string $fieldId Field id
      * @param bool $visibility Field visibility
      */
-    public function setFieldVisibility($fieldId, $visibility): void
+    public function setFieldVisibility(?string $fieldId, ?bool $visibility): void
     {
         $this->_fieldVisibility[$fieldId] = (bool) $visibility;
     }
@@ -47,9 +47,8 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      *
      * @param string $fieldId Field id
      * @param bool $defaultVisibility Default field visibility
-     * @return bool
      */
-    public function getFieldVisibility($fieldId, $defaultVisibility = true)
+    public function getFieldVisibility(string $fieldId, bool $defaultVisibility = true): bool
     {
         if (!array_key_exists($fieldId, $this->_fieldVisibility)) {
             return $defaultVisibility;
@@ -64,7 +63,7 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      * @param mixed $option Field option name
      * @param mixed $value Field option value
      */
-    public function setFieldOption($fieldId, $option, $value = null): void
+    public function setFieldOption(?string $fieldId, mixed $option, mixed $value = null): void
     {
         if (is_array($option)) {
             $options = $option;

@@ -62,7 +62,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
      *
      * @return Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
      */
-    abstract protected function _prepareForm();
+    abstract protected function _prepareForm(): Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract|static;
 
     /**
      * Return array of additional form element types by type

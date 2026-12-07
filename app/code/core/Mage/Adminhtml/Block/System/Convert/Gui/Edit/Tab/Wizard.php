@@ -74,9 +74,9 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
      * @param string $key
      * @param string $default
      * @param string|null $defaultNew
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getValue($key, $default = '', $defaultNew = null)
+    public function getValue(mixed $key, mixed $default = '', mixed $defaultNew = null): array|string|null
     {
         if ($defaultNew !== null) {
             if ($this->getProfileId() == 0) {
@@ -92,7 +92,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
      * @param string $key
      * @param string|bool|int $value
      */
-    public function getSelected($key, $value): string
+    public function getSelected(mixed $key, mixed $value): string
     {
         return $this->getData($key) == $value ? 'selected="selected"' : '';
     }
@@ -111,10 +111,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $maps ?: [];
     }
 
-    /**
-     * @return string
-     */
-    public function getAddMapButtonHtml()
+    public function getAddMapButtonHtml(): string
     {
         if (!$this->_addMapButtonHtml) {
             $this->_addMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')
@@ -124,10 +121,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_addMapButtonHtml;
     }
 
-    /**
-     * @return string
-     */
-    public function getRemoveMapButtonHtml()
+    public function getRemoveMapButtonHtml(): string
     {
         if (!$this->_removeMapButtonHtml) {
             $this->_removeMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')

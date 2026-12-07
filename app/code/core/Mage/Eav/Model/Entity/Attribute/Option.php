@@ -28,7 +28,7 @@ class Mage_Eav_Model_Entity_Attribute_Option extends Mage_Core_Model_Abstract
      *
      * @return string|false
      */
-    public function getSwatchValue()
+    public function getSwatchValue(): false|string|null
     {
         $swatch = Mage::getModel('eav/entity_attribute_option_swatch')
             ->load($this->getId(), 'option_id');

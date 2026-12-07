@@ -21,7 +21,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_Customers exten
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $segment = Mage::registry('current_customer_segment');
 
@@ -43,7 +43,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_Customers exten
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('entity_id', [
             'header'    => Mage::helper('customersegmentation')->__('ID'),

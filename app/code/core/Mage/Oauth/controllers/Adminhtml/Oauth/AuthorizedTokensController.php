@@ -153,7 +153,7 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizedTokensController extends Mage_Adminht
      */
     #[\Deprecated('No core code calls it. Use Mage_Oauth_Model_Token::changeRevoked() and deleteAndNotify().', since: '27.1')]
     protected function _sendTokenStatusChangeNotification(#[\SensitiveParameter]
-        Mage_Oauth_Model_Token $token, string $newStatus)
+        Mage_Oauth_Model_Token $token, string $newStatus): void
     {
         if (($adminId = $token->getAdminId())) {
             /** @var Mage_Admin_Model_Session $session */

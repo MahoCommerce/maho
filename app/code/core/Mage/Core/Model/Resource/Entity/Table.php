@@ -12,9 +12,9 @@ declare(strict_types=1);
 class Mage_Core_Model_Resource_Entity_Table extends Mage_Core_Model_Resource_Entity_Abstract
 {
     /**
-     * @return String
+     * @return String|array<mixed>
      */
-    public function getTable()
+    public function getTable(): array|false|Maho\Simplexml\Config|string
     {
         return $this->getConfig('table');
     }

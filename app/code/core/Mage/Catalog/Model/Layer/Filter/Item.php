@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * @return Mage_Catalog_Model_Layer_Filter_Abstract
      */
-    public function getFilter()
+    public function getFilter(): object
     {
         $filter = $this->getData('filter');
         if (!is_object($filter)) {
@@ -133,7 +133,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->getFilter()->getName();
     }

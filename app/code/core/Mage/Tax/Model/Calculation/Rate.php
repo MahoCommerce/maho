@@ -93,7 +93,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * Save rate titles
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         // A save without titles keeps the stored ones
         if ($this->getTitle() !== null) {
@@ -152,7 +152,7 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
      * Redeclared for dispatch tax_settings_change_after event
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         Mage::dispatchEvent('tax_settings_change_after');
         return parent::_afterDelete();

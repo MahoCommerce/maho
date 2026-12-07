@@ -1885,7 +1885,7 @@ class Maho_FeedManager_Model_Mapper
 
             // Convert arrays to comma-separated string
             if (is_array($value)) {
-                $value = implode(',', array_filter($value, fn($v) => $v !== null && $v !== ''));
+                $value = implode(',', array_filter($value, fn(mixed $v) => $v !== null && $v !== ''));
             }
 
             // Build XML element

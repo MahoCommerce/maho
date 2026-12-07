@@ -59,7 +59,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!$this->getData('product')) {
             $this->setData('product', Mage::registry('product'));
@@ -67,10 +67,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this->getData('product');
     }
 
-    /**
-     * @return string
-     */
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         return $this->toHtml();
@@ -200,7 +197,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
     /**
      * @return int
      */
-    public function getAddButtonId()
+    public function getAddButtonId(): ?int
     {
         return $this->getLayout()
                 ->getBlock('admin.product.bundle.items')

@@ -149,7 +149,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
     /**
      * Set Order field
      *
-     * @param string $attribute
+     * @param array<mixed>|string|null $attribute
      * @param string $dir
      * @return $this
      */

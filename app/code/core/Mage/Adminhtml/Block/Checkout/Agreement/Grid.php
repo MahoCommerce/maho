@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Checkout_Agreement_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getModel('checkout/agreement')
             ->getCollection();
@@ -46,7 +46,7 @@ class Mage_Adminhtml_Block_Checkout_Agreement_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn(
             'agreement_id',
@@ -109,7 +109,7 @@ class Mage_Adminhtml_Block_Checkout_Agreement_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _afterLoadCollection()
+    protected function _afterLoadCollection(): static
     {
         $this->getCollection()->walk('afterLoad');
         return parent::_afterLoadCollection();

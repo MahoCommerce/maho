@@ -19,7 +19,7 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @param float $price
      * @param bool $isPercent
      */
-    public function preparePrice(Mage_Catalog_Model_Product $product, $price, $isPercent = false, ?int $storeId = null): string
+    public function preparePrice(Mage_Catalog_Model_Product $product, ?float $price, ?bool $isPercent = false, ?int $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getFinalPrice() * $price / 100;
@@ -34,7 +34,7 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * @param float $price
      * @param bool $isPercent
      */
-    public function prepareOldPrice(Mage_Catalog_Model_Product $product, $price, $isPercent = false, ?int $storeId = null): string
+    public function prepareOldPrice(Mage_Catalog_Model_Product $product, ?float $price, ?bool $isPercent = false, ?int $storeId = null): string
     {
         if ($isPercent && !empty($price)) {
             $price = $product->getPrice() * $price / 100;
@@ -57,11 +57,9 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
      * Convert price from default currency to current currency
      *
      * @param float $price
-     * @param bool $round
-     * @param null|int $storeId
      * @return int|float
      */
-    public function convertPrice($price, $round = false, $storeId = null)
+    public function convertPrice(?float $price, bool $round = false, ?int $storeId = null): float|int|string
     {
         if (empty($price)) {
             return 0;
@@ -129,7 +127,7 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
         $store = Mage::app()->getStore();
         // The cart rounds the price to cents before it adds the tax, as the price template does. A bundle
         // calculates in the base currency, like its selections, and converts at the end.
-        $toCurrentCurrency = static fn($price) => $isBundle ? Mage::helper('core')->currency($price, false, false) : $price;
+        $toCurrentCurrency = static fn(?float $price) => $isBundle ? Mage::helper('core')->currency($price, false, false) : $price;
         if ($isBundle) {
             $_shownFinalPrice = $product->getStore()->roundPrice($_finalPrice);
             $_shownRegularPrice = $product->getStore()->roundPrice($_regularPrice);

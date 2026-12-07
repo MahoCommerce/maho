@@ -74,7 +74,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
      *
      * @return Mage_Sales_Model_Order_Creditmemo
      */
-    public function getCreditmemo()
+    public function getCreditmemo(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return Mage::registry('current_creditmemo');
     }

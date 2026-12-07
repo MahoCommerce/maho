@@ -22,5 +22,5 @@ interface Mage_SalesRule_Model_Coupon_CodegeneratorInterface
      *
      * @return string
      */
-    public function getDelimiter();
+    public function getDelimiter(): ?string;
 }

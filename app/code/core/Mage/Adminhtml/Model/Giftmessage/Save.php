@@ -220,10 +220,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Checks allowed quote item for gift messages
-     *
-     * @param \Maho\DataObject $item
      */
-    public function getIsAllowedQuoteItem($item): bool
+    public function getIsAllowedQuoteItem(Maho\DataObject $item): bool
     {
         if (!in_array($item->getId(), $this->getAllowQuoteItems())) {
             if ($item->getGiftMessageId() && $this->isGiftMessagesAvailable($item)) {
@@ -238,10 +236,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Retrieve is gift message available for item (product)
-     *
-     * @param \Maho\DataObject $item
      */
-    public function isGiftMessagesAvailable($item): bool
+    public function isGiftMessagesAvailable(Maho\DataObject $item): bool
     {
         return Mage::helper('giftmessage/message')->getIsMessagesAvailable(
             'item',
@@ -309,10 +305,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Retrieve quote object
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    protected function _getQuote()
+    protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_getSession()->getQuote();
     }

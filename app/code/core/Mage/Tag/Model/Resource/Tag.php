@@ -38,9 +38,9 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Loading tag by name
      *
-     * @return false|void
+     * @return false|null
      */
-    public function loadByName(Mage_Tag_Model_Tag $model, string $name)
+    public function loadByName(Mage_Tag_Model_Tag $model, string $name): ?false
     {
         if ($name) {
             $read = $this->_getReadAdapter();
@@ -57,6 +57,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
         } else {
             return false;
         }
+        return null;
     }
 
     /**
@@ -88,7 +89,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
      * @param Mage_Tag_Model_Tag $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getStore() || !Mage::app()->getStore()->isAdmin()) {
             return parent::_afterSave($object);
@@ -255,10 +256,8 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Getting statistics data into buffer.
      * Replacing our buffer array with new statistics and incoming data.
-     *
-     * @param Mage_Tag_Model_Tag $object
      */
-    public function aggregate($object): Mage_Tag_Model_Tag
+    public function aggregate(Mage_Tag_Model_Tag $object): Mage_Tag_Model_Tag
     {
         $tagId   = (int) $object->getId();
         $storeId = (int) $object->getStore();

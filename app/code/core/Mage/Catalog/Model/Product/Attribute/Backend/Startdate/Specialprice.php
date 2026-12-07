@@ -17,7 +17,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate_Specialprice extend
      * @return string|bool
      */
     #[\Override]
-    protected function _getValueForSave($object)
+    protected function _getValueForSave($object): bool|string|null
     {
         $attributeName  = $this->getAttribute()->getName();
         $startDate      = $object->getData($attributeName);

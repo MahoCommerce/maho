@@ -19,11 +19,9 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Mass-action block
-     *
-     * @var string
      */
     #[\Override]
-    protected $_massactionBlockName = 'index/adminhtml_process_grid_massaction';
+    protected string $_massactionBlockName = 'index/adminhtml_process_grid_massaction';
 
     /**
      * Class constructor
@@ -162,13 +160,8 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Decorate status column values
-     *
-     * @param string $value
-     * @param Mage_Index_Model_Process $row
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @param bool $isExport
      */
-    public function decorateStatus($value, $row, $column, $isExport): string
+    public function decorateStatus(string $value, Mage_Index_Model_Process $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {
         $class = '';
         switch ($row->getStatus()) {
@@ -187,13 +180,8 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Decorate "Update Required" column values
-     *
-     * @param string $value
-     * @param Mage_Index_Model_Process $row
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @param bool $isExport
      */
-    public function decorateUpdateRequired($value, $row, $column, $isExport): string
+    public function decorateUpdateRequired(string $value, Mage_Index_Model_Process $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {
         $class = '';
         switch ($row->getUpdateRequired()) {
@@ -209,14 +197,8 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Decorate last run date coumn
-     *
-     * @param string $value
-     * @param Mage_Index_Model_Process $row
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @param bool $isExport
-     * @return string
      */
-    public function decorateDate($value, $row, $column, $isExport)
+    public function decorateDate(string $value, Mage_Index_Model_Process $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {
         if (!$value) {
             return $this->__('Never');

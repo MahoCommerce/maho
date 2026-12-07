@@ -48,7 +48,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      *
      * @return array<int, array{code: string, rate: float|null}>
      */
-    protected function _getWebsiteCurrencyRates(?int $websiteId = null)
+    protected function _getWebsiteCurrencyRates(?int $websiteId = null): array
     {
         $rates = [];
         $baseCurrency = Mage::app()->getBaseCurrencyCode();
@@ -322,7 +322,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
 
         // prepare data for save
         foreach ($priceRows as $data) {
-            $hasEmptyData = array_any($this->_getAdditionalUniqueFields($data), fn($field) => empty($field));
+            $hasEmptyData = array_any($this->_getAdditionalUniqueFields($data), fn(?float $field) => empty($field));
             if ($hasEmptyData || !isset($data['cust_group']) || !empty($data['delete'])) {
                 continue;
             }

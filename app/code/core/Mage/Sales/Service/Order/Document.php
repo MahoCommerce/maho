@@ -86,7 +86,7 @@ class Mage_Sales_Service_Order_Document
         $commentsByShipment = [];
         if ($visibleCommentsOnly && $models !== []) {
             $comments = \Mage::getResourceModel('sales/order_shipment_comment_collection')
-                ->addFieldToFilter('parent_id', ['in' => array_map(static fn($s): int => (int) $s->getId(), $models)])
+                ->addFieldToFilter('parent_id', ['in' => array_map(static fn(Shipment $s): int => (int) $s->getId(), $models)])
                 ->addVisibleOnFrontFilter();
             foreach ($comments as $comment) {
                 $commentsByShipment[(int) $comment->getParentId()][] = $comment;
@@ -543,7 +543,7 @@ class Mage_Sales_Service_Order_Document
         ?callable $beforeRegister = null,
     ): Creditmemo {
         if (isset($data['qtys'])) {
-            $data['qtys'] = array_filter($this->parseLocaleNumbers($data['qtys']), fn($qty) => $qty !== 0.0);
+            $data['qtys'] = array_filter($this->parseLocaleNumbers($data['qtys']), fn(mixed $qty) => $qty !== 0.0);
             if ($data['qtys'] === []) {
                 // prepareCreditmemo() refunds every item for an empty map, so give it a key that names no order item
                 $data['qtys'] = [0 => 0.0];

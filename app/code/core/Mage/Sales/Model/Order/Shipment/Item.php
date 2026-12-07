@@ -72,7 +72,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      * @return Mage_Sales_Model_Order_Item
      */
     #[\Override]
-    public function getOrderItem()
+    public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         if (is_null($this->_orderItem)) {
             if ($this->getShipment()) {
@@ -92,7 +92,7 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setQty($qty): static
+    public function setQty(float|int|null $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;

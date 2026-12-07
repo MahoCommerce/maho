@@ -34,10 +34,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * DB connection.
-     *
-     * @var Maho\Db\Adapter\Pdo\Mysql
      */
-    protected $_connection;
+    protected ?Maho\Db\Adapter\Pdo\Mysql $_connection = null;
 
     /**
      * Has data process validation done?
@@ -46,10 +44,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * DB data source model.
-     *
-     * @var Mage_ImportExport_Model_Resource_Import_Data
      */
-    protected $_dataSourceModel;
+    protected ?Mage_ImportExport_Model_Resource_Import_Data $_dataSourceModel = null;
 
     /**
      * Entity type id.
@@ -180,10 +176,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Inner source object getter.
-     *
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    protected function _getSource()
+    protected function _getSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('No source specified'));
@@ -232,9 +226,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * Validate data rows and save bunches to DB.
      *
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract|void
+     * @return Mage_ImportExport_Model_Import_Entity_Abstract|null
      */
-    protected function _saveValidatedBunches()
+    protected function _saveValidatedBunches(): Mage_ImportExport_Model_Import_Entity_Abstract|static|null
     {
         $source          = $this->_getSource();
         $productDataSize = 0;
@@ -262,7 +256,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
             }
             if ($source->valid()) {
                 if ($this->_errorsCount >= $this->_errorsLimit) { // errors limit check
-                    return;
+                    return null;
                 }
                 $rowData = $coreHelper->unEscapeCSVData($source->current());
 
@@ -355,10 +349,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Import behavior getter.
-     *
-     * @return string
      */
-    public function getBehavior()
+    public function getBehavior(): string
     {
         if (!isset($this->_parameters['behavior'])
             || ($this->_parameters['behavior'] != Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
@@ -463,7 +455,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @throws Exception
      * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public function getSource()
+    public function getSource(): mixed
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('Source is not set'));
@@ -629,9 +621,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Validate data.
      *
      * @throws Exception
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    public function validateData()
+    public function validateData(): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         if (!$this->_dataValidated) {
             // does all permanent columns exists?

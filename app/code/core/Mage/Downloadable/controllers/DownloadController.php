@@ -144,10 +144,10 @@ class Mage_Downloadable_DownloadController extends Mage_Core_Controller_Front_Ac
     /**
      * Download link action
      *
-     * @return Mage_Core_Controller_Varien_Action|void
+     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/downloadable/download/link/{id}', name: 'downloadable.download.link', methods: ['GET'])]
-    public function linkAction()
+    public function linkAction(): Mage_Core_Controller_Varien_Action|static|null
     {
         // The hash is the only credential on a shareable link, and hashes issued before the
         // random ones were derived from a timestamp, so cap the guesses against them.
@@ -186,7 +186,7 @@ class Mage_Downloadable_DownloadController extends Mage_Core_Controller_Front_Ac
                 $this->_getCustomerSession()->setBeforeAuthUrl(
                     Mage::getUrl('downloadable/customer/products/', ['_secure' => true]),
                 );
-                return;
+                return null;
             }
             $linkPurchased = Mage::getModel('downloadable/link_purchased')->load($linkPurchasedItem->getPurchasedId());
             if ($linkPurchased->getCustomerId() != $customerId) {

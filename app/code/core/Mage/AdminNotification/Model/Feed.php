@@ -15,17 +15,15 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Feed url
-     *
-     * @var string|null
      */
-    protected $_feedUrl;
+    protected ?string $_feedUrl = null;
 
     /**
      * Retrieve feed url
      *
      * @return string
      */
-    public function getFeedUrl()
+    public function getFeedUrl(): ?string
     {
         $this->_feedUrl ??= Mage::getStoreConfig(self::XML_FEED_URL_PATH);
         return $this->_feedUrl;
@@ -68,10 +66,9 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
     /**
      * Retrieve DB date from RSS date
      *
-     * @param string $rssDate
      * @return string YYYY-MM-DD YY:HH:SS
      */
-    public function getDate($rssDate): string
+    public function getDate(string $rssDate): string
     {
         return gmdate(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT, strtotime($rssDate));
     }
@@ -91,7 +88,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      *
      * @return string|false
      */
-    public function getLastUpdate()
+    public function getLastUpdate(): false|string|null
     {
         return Mage::app()->loadCache('admin_notifications_lastcheck');
     }

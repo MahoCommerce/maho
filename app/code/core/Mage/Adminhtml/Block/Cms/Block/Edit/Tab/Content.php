@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Cms_Block_Edit_Tab_Content extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model = Mage::registry('cms_block');
 
@@ -102,13 +102,13 @@ class Mage_Adminhtml_Block_Cms_Block_Edit_Tab_Content extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('cms')->__('Content');
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('cms')->__('Block Content');
     }

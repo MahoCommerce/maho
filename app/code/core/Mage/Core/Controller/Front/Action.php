@@ -36,7 +36,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      *
      * @var string[]
      */
-    protected $_publicActions = [];
+    protected ?array $_publicActions = [];
 
     /**
      * Currently used area
@@ -56,7 +56,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->getLayout()->setArea($this->_currentArea);
 
@@ -162,7 +162,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      * Declare headers and content file in response for file download
      *
      * @param string $fileName
-     * @param string|DownloadContent $content
+     * @param array{type: 'filename', value: string, rm?: bool}|array{type: 'stream', value: resource}|string|null $content
      * @param string|true $contentType
      * @param int|null $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this

@@ -75,11 +75,10 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
     /**
      * Get a text for index option value
      *
-     * @param  string|int $value
-     * @return string|bool
+     * @param  int|string|null $value
      */
     #[\Override]
-    public function getIndexOptionText($value)
+    public function getIndexOptionText($value): bool|string
     {
         switch ($value) {
             case self::VALUE_YES:

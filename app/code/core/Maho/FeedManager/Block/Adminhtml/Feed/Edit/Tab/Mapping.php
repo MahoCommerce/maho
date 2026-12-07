@@ -13,7 +13,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Mapping extends Mage_Adminh
     use Maho_FeedManager_Block_Adminhtml_Feed_Edit_FeedRegistryTrait;
 
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $feed = $this->_getFeed();
         $platform = Maho_FeedManager_Model_Platform::getAdapter($feed->getPlatform() ?: 'custom');

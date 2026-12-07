@@ -39,7 +39,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
@@ -68,7 +68,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Catalog_Model_Resource_Product_Link_Product_Collection $collection */
         $collection = Mage::getModel('catalog/product_link')->useCrossSellLinks()
@@ -94,13 +94,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
      *
      * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         return $this->_getProduct()->getCrosssellReadonly();
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         if (!$this->isReadonly()) {
             $this->addColumn('in_products', [
@@ -191,7 +191,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
      * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): ?string
     {
         return $this->_getData('grid_url') ?: $this->getUrl('*/*/crosssellGrid', ['_current' => true]);
     }

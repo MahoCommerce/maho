@@ -31,23 +31,18 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Setup resource name
-     * @var string
      */
-    protected $_resourceName;
+    protected ?string $_resourceName = null;
 
     /**
      * Setup resource configuration object
-     *
-     * @var Mage_Core_Model_Config_Element
      */
-    protected $_resourceConfig;
+    protected ?Mage_Core_Model_Config_Element $_resourceConfig = null;
 
     /**
      * Connection configuration object
-     *
-     * @var Mage_Core_Model_Config_Element
      */
-    protected $_connectionConfig;
+    protected false|Mage_Core_Model_Config_Element|null $_connectionConfig = null;
 
     /**
      * Setup module configuration object
@@ -64,7 +59,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @var Maho\Db\Adapter\AdapterInterface|Maho\Db\Adapter\Pdo\Mysql
      */
-    protected $_conn;
+    protected false|Maho\Db\Adapter\AdapterInterface|null $_conn = null;
     /**
      * Tables cache array
      *
@@ -97,12 +92,12 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Initialize resource configurations, setup connection, etc
      *
-     * @param string $resourceName the setup resource name
+     * @param string|array<mixed> $resourceName the setup resource name
      * @param string|null $moduleName owning module, for resources discovered by
      *        convention (a sql/data <name>_setup directory with no <resources>
      *        declaration). Ignored when the resource is declared in config.
      */
-    public function __construct($resourceName, ?string $moduleName = null)
+    public function __construct(array|string $resourceName, ?string $moduleName = null)
     {
         $config = Mage::getConfig();
         $this->_resourceName = $resourceName;
@@ -137,7 +132,7 @@ class Mage_Core_Model_Resource_Setup
      *
      * @return Maho\Db\Adapter\AdapterInterface|Maho\Db\Adapter\Pdo\Mysql
      */
-    public function getConnection()
+    public function getConnection(): ?Maho\Db\Adapter\AdapterInterface
     {
         return $this->_conn;
     }
@@ -770,7 +765,7 @@ class Mage_Core_Model_Resource_Setup
      * @param string|int $parentId
      * @return mixed|boolean
      */
-    public function getTableRow(string $table, string $idField, $id, ?string $field = null, ?string $parentField = null, string|int|float $parentId = 0)
+    public function getTableRow(string $table, string $idField, int|string|null $id, ?string $field = null, ?string $parentField = null, string|int|float $parentId = 0): mixed
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -801,7 +796,7 @@ class Mage_Core_Model_Resource_Setup
      * @param int|string $id
      * @return $this
      */
-    public function deleteTableRow(string $table, string $idField, $id, ?string $parentField = null, int|string $parentId = 0): static
+    public function deleteTableRow(string $table, string $idField, float|int|string|null $id, ?string $parentField = null, int|string $parentId = 0): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -830,7 +825,7 @@ class Mage_Core_Model_Resource_Setup
      * @param BindValue $value
      * @param string|int $parentId
      */
-    public function updateTableRow(string $table, string $idField, $id, string|array $field, $value = null, ?string $parentField = null, $parentId = 0): static
+    public function updateTableRow(string $table, string $idField, false|float|int|string|null $id, string|array $field, bool|DateTime|float|int|Maho\Db\Expr|string|null $value = null, ?string $parentField = null, float|int|string $parentId = 0): static
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);
@@ -905,10 +900,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Run plain SQL query(ies)
      *
-     * @param string $sql
      * @return $this
      */
-    public function run($sql): static
+    public function run(string $sql): static
     {
         $this->getConnection()->multiQuery($sql);
         return $this;

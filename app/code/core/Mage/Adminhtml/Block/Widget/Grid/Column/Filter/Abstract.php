@@ -33,10 +33,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
 
     /**
      * Retrieve html name of filter
-     *
-     * @return string
      */
-    protected function _getHtmlName()
+    protected function _getHtmlName(): string
     {
         return $this->getColumn()->getId();
     }
@@ -62,10 +60,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
     /**
      * Retrieve escaped value
      *
-     * @param ?string $index
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getEscapedValue($index = null)
+    public function getEscapedValue(?string $index = null): array|string|null
     {
         return htmlspecialchars((string) $this->getValue($index));
     }

@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Tax_Model_Class>
  */
@@ -25,7 +27,7 @@ class Mage_Tax_Model_Resource_Class_Collection extends Mage_Core_Model_Resource_
      * @param string $classTypeId
      * @return $this
      */
-    public function setClassTypeFilter($classTypeId): static
+    public function setClassTypeFilter(?string $classTypeId): static
     {
         return $this->addFieldToFilter('main_table.class_type', $classTypeId);
     }

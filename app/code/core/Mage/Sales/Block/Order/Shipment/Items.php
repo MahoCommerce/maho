@@ -15,23 +15,17 @@ class Mage_Sales_Block_Order_Shipment_Items extends Mage_Sales_Block_Items_Abstr
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Shipment $shipment
-     */
-    public function getPrintShipmentUrl($shipment): string
+    public function getPrintShipmentUrl(Mage_Sales_Model_Order_Shipment $shipment): string
     {
         return Mage::getUrl('*/*/printShipment', ['shipment_id' => $shipment->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getPrintAllShipmentsUrl($order): string
+    public function getPrintAllShipmentsUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/printShipment', ['order_id' => $order->getId()]);
     }
@@ -39,10 +33,9 @@ class Mage_Sales_Block_Order_Shipment_Items extends Mage_Sales_Block_Items_Abstr
     /**
      * Get html of shipment comments block
      *
-     * @param   Mage_Sales_Model_Order_Shipment $shipment
      * @return  string
      */
-    public function getCommentsHtml($shipment)
+    public function getCommentsHtml(Mage_Sales_Model_Order_Shipment $shipment): ?string
     {
         $html = '';
         $comments = $this->getChild('shipment_comments');

@@ -35,7 +35,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Downloadable_Model_Link[]
      */
-    public function getLinks($product = null): ?array
+    public function getLinks(?Mage_Catalog_Model_Product $product = null): ?array
     {
         $product = $this->getProduct($product);
         if (is_null($product->getDownloadableLinks())) {
@@ -60,7 +60,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * @param Mage_Catalog_Model_Product $product
      * @return bool
      */
-    public function hasLinks($product = null)
+    public function hasLinks(?Mage_Catalog_Model_Product $product = null): ?bool
     {
         if ($this->getProduct($product)->hasData('links_exist')) {
             return $this->getProduct($product)->getData('links_exist');
@@ -111,7 +111,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Downloadable_Model_Resource_Sample_Collection
      */
-    public function getSamples($product = null): ?\Mage_Downloadable_Model_Resource_Sample_Collection
+    public function getSamples(?Mage_Catalog_Model_Product $product = null): ?\Mage_Downloadable_Model_Resource_Sample_Collection
     {
         $product = $this->getProduct($product);
         if (is_null($product->getDownloadableSamples())) {
@@ -137,7 +137,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     /**
      * Save Product downloadable information (links and samples)
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
@@ -390,7 +390,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * Setting flag if dowenloadable product can be or not in complex product
      * based on link can be purchased separately or not
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]

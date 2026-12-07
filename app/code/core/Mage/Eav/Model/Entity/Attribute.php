@@ -164,7 +164,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * @throws Mage_Eav_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $code = $this->_data['attribute_code'] ?? null;
         if ($code !== null && (!is_string($code) || !preg_match(self::ATTRIBUTE_CODE_IDENTIFIER_PATTERN, $code))
@@ -562,7 +562,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * Save additional data
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $this->_getResource()->saveInSetIncluding($this);
         return parent::_afterSave();
@@ -731,7 +731,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * @return string backend_type field value
      * @param string $type frontend_input field value
      */
-    public function getBackendTypeByInput($type): ?string
+    public function getBackendTypeByInput(string $type): ?string
     {
         $field = null;
         $field = match ($type) {
@@ -752,7 +752,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * @return string default_value field value
      * @param string $type frontend_input field name
      */
-    public function getDefaultValueByInput($type): ?string
+    public function getDefaultValueByInput(string $type): ?string
     {
         $field = '';
         switch ($type) {
@@ -790,10 +790,9 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     /**
      * Retrieve attribute codes by frontend type
      *
-     * @param string $type
      * @return list<string>
      */
-    public function getAttributeCodesByFrontendType($type)
+    public function getAttributeCodesByFrontendType(string $type): array
     {
         return $this->getResource()->getAttributeCodesByFrontendType($type);
     }
@@ -803,7 +802,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      *
      * @return array<int|string, ?string> The labels by store ID
      */
-    public function getStoreLabels()
+    public function getStoreLabels(): ?array
     {
         if (!$this->getData('store_labels')) {
             $storeLabel = $this->getResource()->getStoreLabelsByAttributeId((int) $this->getId());

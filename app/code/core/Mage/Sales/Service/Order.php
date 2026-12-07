@@ -1103,7 +1103,7 @@ class Mage_Sales_Service_Order
         // Newest first, as the admin shows them. The collection loads in that order, but a
         // comment added in this request sits at its end, so sort again.
         $history = array_values($order->getStatusHistoryCollection()->getItems());
-        usort($history, fn($a, $b) => [(string) $b->getCreatedAt(), (int) $b->getId()] <=> [(string) $a->getCreatedAt(), (int) $a->getId()]);
+        usort($history, fn(Mage_Sales_Model_Order_Status_History $a, Mage_Sales_Model_Order_Status_History $b) => [(string) $b->getCreatedAt(), (int) $b->getId()] <=> [(string) $a->getCreatedAt(), (int) $a->getId()]);
 
         foreach ($history as $status) {
             if ($visibleOnly && ($status->isDeleted() || !$status->getIsVisibleOnFront())) {

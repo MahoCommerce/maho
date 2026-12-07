@@ -77,10 +77,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Re-collect quote flag
-     *
-     * @var bool
      */
-    protected $_needCollect;
+    protected ?bool $_needCollect = null;
 
     /**
      * Re-collect cart flag
@@ -102,14 +100,14 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @var Mage_Customer_Model_Form|null
      */
-    protected $_customerAddressForm;
+    protected bool|Mage_Customer_Model_Form|null $_customerAddressForm = null;
 
     /**
      * Customer Form instance
      *
      * @var Mage_Customer_Model_Form|null
      */
-    protected $_customerForm;
+    protected bool|Mage_Customer_Model_Form|null $_customerForm = null;
 
     /**
      * Array of validate errors
@@ -132,10 +130,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     /**
      * Set validate data in import data flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setIsValidate($flag): static
+    public function setIsValidate(bool $flag): static
     {
         $this->_isValidate = (bool) $flag;
         return $this;
@@ -155,7 +152,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @param   int|Mage_Sales_Model_Quote_Item $item
      * @return  Mage_Sales_Model_Quote_Item|false
      */
-    protected function _getQuoteItem($item)
+    protected function _getQuoteItem(int|Mage_Sales_Model_Quote_Item|null $item): false|Mage_Sales_Model_Quote_Item|null
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item) {
             return $item;
@@ -184,10 +181,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Set collect totals flag for quote
-     *
-     * @param   bool $flag
      */
-    public function setRecollect($flag): static
+    public function setRecollect(bool $flag): static
     {
         $this->_needCollect = $flag;
         return $this;
@@ -233,7 +228,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return Mage_Adminhtml_Model_Session_Quote
      */
-    public function getSession()
+    public function getSession(): ?Mage_Adminhtml_Model_Session_Quote
     {
         return $this->_session;
     }
@@ -244,7 +239,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * @return Mage_Sales_Model_Quote
      */
     #[\Override]
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         if (!$this->_quote) {
             $this->_quote = $this->getSession()->getQuote();
@@ -521,7 +516,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getCustomerCart()
+    public function getCustomerCart(): ?Mage_Sales_Model_Quote
     {
         if (!is_null($this->_cart)) {
             return $this->_cart;
@@ -546,7 +541,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return Mage_Catalog_Model_Product_Compare_List
      */
-    public function getCustomerCompareList()
+    public function getCustomerCompareList(): false|Mage_Catalog_Model_Product_Compare_List
     {
         if (!is_null($this->_compareList)) {
             return $this->_compareList;
@@ -738,11 +733,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Remove item from some of customer items storage (shopping cart, wishlist etc.)
-     *
-     * @param   int $itemId
-     * @param   string $from
      */
-    public function removeItem($itemId, $from): static
+    public function removeItem(int $itemId, string $from): static
     {
         switch ($from) {
             case 'quote':
@@ -1137,7 +1129,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return Mage_Customer_Model_Form
      */
-    protected function _getCustomerForm()
+    protected function _getCustomerForm(): bool|Mage_Customer_Model_Form
     {
         $this->_customerForm ??= Mage::getModel('customer/form')
             ->setFormCode('adminhtml_checkout')
@@ -1150,7 +1142,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return Mage_Customer_Model_Form
      */
-    protected function _getCustomerAddressForm()
+    protected function _getCustomerAddressForm(): bool|Mage_Customer_Model_Form
     {
         $this->_customerAddressForm ??= Mage::getModel('customer/form')
             ->setFormCode('adminhtml_customer_address')
@@ -1463,7 +1455,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     {
         $quote = $this->getQuote();
 
-        /** @var Mage_Customer_Model_Customer $customer */
         $customer = $this->getSession()->getCustomer();
         /** @var Mage_Core_Model_Store $store */
         $store = $this->getSession()->getStore();
@@ -1642,7 +1633,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      *
      * @return  string
      */
-    protected function _getNewCustomerEmail(Mage_Customer_Model_Customer $customer)
+    protected function _getNewCustomerEmail(Mage_Customer_Model_Customer $customer): ?string
     {
         $email = $this->getData('account/email');
         if (empty($email)) {

@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Report_Product_Sold_Grid extends Mage_Adminhtml_Block
 {
     /**
      * Sub report size
-     *
-     * @var int
      */
     #[\Override]
-    protected $_subReportSize = 0;
+    protected ?int $_subReportSize = 0;
 
     /**
      * Initialize Grid settings

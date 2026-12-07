@@ -834,7 +834,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * @return string|false
      */
-    protected function getCustomerId()
+    protected function getCustomerId(): false|string|null
     {
         $customerId = $this->getRequest()->getQuery('id', false);
         if (is_string($customerId) && strlen($customerId) > 12) {

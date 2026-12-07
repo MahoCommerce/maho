@@ -88,7 +88,7 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
      * @param string|null $imageFile path below catalog/product, such as /a/b/shirt.jpg
      * @return $this
      */
-    public function init(Mage_Catalog_Model_Product $product, $attributeName, $imageFile = null): static
+    public function init(Mage_Catalog_Model_Product $product, ?string $attributeName, ?string $imageFile = null): static
     {
         $this->product = $product;
         $this->attributeName = (string) self::mapDeprecatedAttribute($attributeName);
@@ -321,10 +321,9 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     /**
      * Check - is this file an image
      *
-     * @param string $filePath
      * @throws Mage_Core_Exception
      */
-    public function validateUploadFile($filePath): bool
+    public function validateUploadFile(string $filePath): bool
     {
         $maxDimension = Mage::getStoreConfig(self::XML_NODE_PRODUCT_MAX_DIMENSION);
         $imageInfo = \Maho\Io::getImageSize($filePath);

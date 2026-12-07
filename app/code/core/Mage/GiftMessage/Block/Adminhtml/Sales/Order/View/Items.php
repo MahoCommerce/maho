@@ -22,7 +22,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
      *
      * @return Mage_Sales_Model_Order_Item
      */
-    public function getItem()
+    public function getItem(): ?Mage_Sales_Model_Order_Item
     {
         return $this->getParentBlock()->getItem();
     }
@@ -73,20 +73,16 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve real name for field
-     *
-     * @param string $name
      */
-    public function getFieldName($name): string
+    public function getFieldName(string $name): string
     {
         return 'giftmessage[' . $this->getItem()->getId() . '][' . $name . ']';
     }
 
     /**
      * Retrieve real html id for field
-     *
-     * @param string $id
      */
-    public function getFieldId($id): string
+    public function getFieldId(string $id): string
     {
         return $this->getFieldIdPrefix() . $id;
     }
@@ -121,10 +117,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve gift message for entity
-     *
-     * @return Mage_GiftMessage_Model_Message
      */
-    public function getMessage()
+    public function getMessage(): Mage_GiftMessage_Model_Message
     {
         if (!isset($this->_giftMessage[$this->getItem()->getGiftMessageId()])) {
             $this->_initMessage();
@@ -166,7 +160,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
      *
      * @return string
      */
-    public function getSender()
+    public function getSender(): ?string
     {
         return $this->escapeHtml($this->getMessage()->getSender());
     }
@@ -176,7 +170,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
      *
      * @return string
      */
-    public function getRecipient()
+    public function getRecipient(): ?string
     {
         return $this->escapeHtml($this->getMessage()->getRecipient());
     }
@@ -186,7 +180,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
      *
      * @return string
      */
-    public function getMessageText()
+    public function getMessageText(): ?string
     {
         return $this->escapeHtml($this->getMessage()->getMessage());
     }

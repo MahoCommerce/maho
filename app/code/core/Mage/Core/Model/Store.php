@@ -255,7 +255,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->_getData('code');
     }
@@ -263,10 +263,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Retrieve store configuration data
      *
-     * @param   string $path
-     * @return  string|null
+     * @return  string|null|array<mixed>
      */
-    public function getConfig($path)
+    public function getConfig(string $path): array|false|string|null
     {
         if (isset($this->_configCache[$path]) && !$this->isConfigValueHidden((string) $path)) {
             return $this->_configCache[$path];
@@ -317,11 +316,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * This value don't save in config
      *
-     * @param string $path
-     * @param mixed $value
      * @return $this
      */
-    public function setConfig($path, $value): static
+    public function setConfig(string $path, mixed $value): static
     {
         if (isset($this->_configCache[$path])) {
             $this->_configCache[$path] = $value;
@@ -345,7 +342,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite()
+    public function getWebsite(): Mage_Core_Model_Website|false
     {
         $this->_website ??= Mage::app()->getWebsite($this->getWebsiteId());
         return $this->_website;
@@ -480,10 +477,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Retrieve base URL
      *
      * @param self::URL_TYPE_* $type
-     * @param bool|null $secure
-     * @return string
      */
-    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null)
+    public function getBaseUrl(string $type = self::URL_TYPE_LINK, ?bool $secure = null): string
     {
         $cacheKey = $type . '/' . (is_null($secure) ? 'null' : ($secure ? 'true' : 'false'));
         if (!isset($this->_baseUrlCache[$cacheKey])) {
@@ -536,9 +531,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Add store code to url in case if it is enabled in configuration
      *
      * @param   string $url
-     * @return  string
      */
-    protected function _updatePathUseStoreView($url)
+    protected function _updatePathUseStoreView(?string $url): string
     {
         if ($this->getStoreInUrl()) {
             $url .= $this->getCode() . '/';
@@ -627,7 +621,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Directory_Model_Currency
      */
-    public function getBaseCurrency()
+    public function getBaseCurrency(): ?Mage_Directory_Model_Currency
     {
         $currency = $this->getData('base_currency');
         if (is_null($currency)) {
@@ -650,7 +644,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Directory_Model_Currency
      */
-    public function getDefaultCurrency()
+    public function getDefaultCurrency(): ?Mage_Directory_Model_Currency
     {
         $currency = $this->getData('default_currency');
         if (is_null($currency)) {
@@ -667,10 +661,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * to the session. To apply a currency for this request alone, use
      * setRequestedCurrencyCode().
      *
-     * @param   string $code
      * @return  $this
      */
-    public function setCurrentCurrencyCode($code): static
+    public function setCurrentCurrencyCode(string $code): static
     {
         $code = $this->_normalizeCurrencyCode((string) $code);
         if (in_array($code, $this->getAvailableCurrencyCodes())) {
@@ -726,10 +719,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * Resolved through getCurrentCurrency(), so the code and the currency
      * object can never name different currencies.
-     *
-     * @return string
      */
-    public function getCurrentCurrencyCode()
+    public function getCurrentCurrencyCode(): string
     {
         return $this->getCurrentCurrency()->getCode();
     }
@@ -844,7 +835,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Directory_Model_Currency
      */
-    public function getCurrentCurrency()
+    public function getCurrentCurrency(): ?Mage_Directory_Model_Currency
     {
         $currency = $this->getData('current_currency');
 
@@ -907,7 +898,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param   bool $includeContainer   Enclose into <span class="price"><span>
      * @return  float|string The formatted string when $format is true
      */
-    public function convertPrice($price, $format = false, $includeContainer = true)
+    public function convertPrice(?float $price, bool $format = false, bool $includeContainer = true): float|string
     {
         if ($this->getCurrentCurrency() && $this->getBaseCurrency()) {
             $value = (float) $price * $this->getCurrentCurrencyRate();
@@ -923,10 +914,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Round price
-     *
-     * @param mixed $price
      */
-    public function roundPrice($price): float
+    public function roundPrice(mixed $price): float
     {
         return round((float) $price, 2);
     }
@@ -935,10 +924,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Format price with currency filter (taking rate into consideration)
      *
      * @param   float $price
-     * @param   bool $includeContainer
-     * @return  string|float
      */
-    public function formatPrice($price, $includeContainer = true)
+    public function formatPrice(float|int|string|null $price, bool $includeContainer = true): float|string
     {
         if ($this->getCurrentCurrency()) {
             return $this->getCurrentCurrency()->format($price, [], $includeContainer);
@@ -948,10 +935,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get store price filter
-     *
-     * @return Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf
      */
-    public function getPriceFilter()
+    public function getPriceFilter(): Mage_Directory_Model_Currency_Filter|Maho\Filter\Sprintf
     {
         if (!$this->_priceFilter) {
             if ($this->getBaseCurrency() && $this->getCurrentCurrency()) {
@@ -982,7 +967,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @param Mage_Core_Model_Store_Group $group
      */
-    public function setGroup($group): void
+    public function setGroup(?Mage_Core_Model_Store_Group $group): void
     {
         $this->_group = $group;
     }
@@ -1016,10 +1001,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve default group identifier
-     *
-     * @return int|string|null
      */
-    public function getDefaultGroupId()
+    public function getDefaultGroupId(): int|string|null
     {
         return $this->_getData('default_group_id');
     }
@@ -1038,10 +1021,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve current url for store
-     *
-     * @param bool|string $fromStore
      */
-    public function getCurrentUrl($fromStore = true): string
+    public function getCurrentUrl(bool|string $fromStore = true): string
     {
         $requestString = Mage::getSingleton('core/url')->escape(
             ltrim(Mage::app()->getRequest()->getRequestString(), '/'),
@@ -1077,10 +1058,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Check if store is active
-     *
-     * @return bool|null
      */
-    public function getIsActive()
+    public function getIsActive(): ?bool
     {
         return $this->_getData('is_active');
     }
@@ -1090,7 +1069,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return string|null
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_getData('name');
     }
@@ -1100,7 +1079,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Register indexing event before delete store
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         Mage::getSingleton('index/indexer')->logEvent($this, self::ENTITY, Mage_Index_Model_Event::TYPE_DELETE);
@@ -1154,7 +1133,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @param bool $value
      */
-    public function isReadOnly($value = null): bool
+    public function isReadOnly(?bool $value = null): bool
     {
         if ($value !== null) {
             $this->_isReadOnly = (bool) $value;
@@ -1167,7 +1146,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getFrontendName()
+    public function getFrontendName(): ?string
     {
         if (is_null($this->_frontendName)) {
             $storeGroupName = (string) Mage::getStoreConfig(self::XML_PATH_STORE_STORE_NAME, $this);

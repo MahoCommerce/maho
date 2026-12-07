@@ -11,24 +11,20 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
 {
     /**
      * Prepared href attribute
-     *
-     * @var string|null
      */
-    protected $_href;
+    protected ?string $_href = null;
 
     /**
      * Prepared title attribute
-     *
-     * @var string
      */
-    protected $_title;
+    protected ?string $_title = null;
 
     /**
      * Prepared anchor text
      *
-     * @var string
+     * @var string|array<mixed>
      */
-    protected $_anchorText;
+    protected array|false|float|int|string|null $_anchorText = null;
 
     /**
      * Prepare page url. Use passed identifier
@@ -36,7 +32,7 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
      *
      * @return string
      */
-    public function getHref()
+    public function getHref(): ?string
     {
         if (!$this->_href) {
             $this->_href = '';
@@ -56,7 +52,7 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
      *
      * @return string
      */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         if (!$this->_title) {
             $this->_title = '';
@@ -81,7 +77,7 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
      *
      * @return string
      */
-    public function getAnchorText()
+    public function getAnchorText(): ?string
     {
         if ($this->getData('anchor_text')) {
             $this->_anchorText = $this->getData('anchor_text');

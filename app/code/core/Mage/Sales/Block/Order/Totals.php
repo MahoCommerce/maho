@@ -23,7 +23,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Initialize self totals and children blocks totals before html building
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $this->_initTotals();
         foreach ($this->getChild() as $child) {
@@ -54,10 +54,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
     }
 
     /**
-     * @param Mage_Sales_Model_Order $order
      * @return $this
      */
-    public function setOrder($order): static
+    public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         return $this;
@@ -68,7 +67,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      *
      * @return Mage_Sales_Model_Abstract|null
      */
-    public function getSource()
+    public function getSource(): mixed
     {
         return $this->getOrder();
     }
@@ -145,7 +144,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      *
      * @param   null|string $after accepted values: 'first', 'last'
      */
-    public function addTotal(\Maho\DataObject $total, $after = null): static
+    public function addTotal(\Maho\DataObject $total, ?string $after = null): static
     {
         if ($after !== null && $after != 'last' && $after != 'first') {
             $totals = [];
@@ -215,10 +214,9 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
     /**
      * Get Total object by code
      *
-     * @param string $code
      * @return \Maho\DataObject|false
      */
-    public function getTotal($code)
+    public function getTotal(string $code): Maho\DataObject|false
     {
         return $this->_totals[$code] ?? false;
     }
@@ -270,7 +268,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      *
      * @return  string
      */
-    public function formatValue(Maho\DataObject $total)
+    public function formatValue(Maho\DataObject $total): ?string
     {
         if (!$total->getIsFormated()) {
             return $this->getOrder()->formatPrice($total->getValue());

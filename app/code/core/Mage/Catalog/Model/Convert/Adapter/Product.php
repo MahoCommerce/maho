@@ -77,10 +77,8 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     /**
      * Gallery backend model
-     *
-     * @var Mage_Catalog_Model_Product_Attribute_Backend_Media
      */
-    protected $_galleryBackendModel;
+    protected ?Mage_Catalog_Model_Product_Attribute_Backend_Media $_galleryBackendModel = null;
 
     /**
      * Retrieve event prefix for adapter
@@ -196,7 +194,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
      * @param string $code
      * @return Mage_Eav_Model_Entity_Attribute|false
      */
-    public function getAttribute($code): false|\Mage_Eav_Model_Entity_Attribute_Abstract
+    public function getAttribute(mixed $code): false|\Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $this->_attributes[$code] ??= $this->getProductModel()->getResource()->getAttribute($code);
         if ($this->_attributes[$code] instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
@@ -282,7 +280,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
      * @param string $store
      * @return Mage_Core_Model_Store|false
      */
-    public function getStoreByCode($store)
+    public function getStoreByCode(mixed $store): false|Mage_Core_Model_Store|null
     {
         $this->_initStores();
         /**
@@ -301,7 +299,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
      * @param string $id
      * @return Mage_Core_Model_Store|false
      */
-    public function getStoreById($id)
+    public function getStoreById(mixed $id): false|Mage_Core_Model_Store|null
     {
         $this->_initStores();
         /**
@@ -384,7 +382,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Retrieve not loaded collection
      *
-     * @param string $entityType
+     * @param string|null $entityType
      * @throws \RuntimeException
      */
     #[\Override]
@@ -412,7 +410,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * @return object
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::objects()->load(Mage::registry('Object_Cache_Product'));
     }
@@ -430,7 +428,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * @return object
      */
-    public function getStockItem()
+    public function getStockItem(): ?object
     {
         return Mage::objects()->load(Mage::registry('Object_Cache_StockItem'));
     }

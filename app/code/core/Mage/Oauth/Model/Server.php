@@ -151,7 +151,7 @@ class Mage_Oauth_Model_Server
      * @param Mage_Core_Controller_Request_Http $request OPTIONAL Request object (If not specified - use singleton)
      * @throws Exception
      */
-    public function __construct($request = null)
+    public function __construct(mixed $request = null)
     {
         if (is_object($request)) {
             if (!$request instanceof Mage_Core_Controller_Request_Http) {
@@ -250,7 +250,7 @@ class Mage_Oauth_Model_Server
     /**
      * Initialize consumer
      */
-    protected function _initConsumer()
+    protected function _initConsumer(): void
     {
         $this->_consumer = Mage::getModel('oauth/consumer');
 
@@ -361,7 +361,7 @@ class Mage_Oauth_Model_Server
     /**
      * Save token
      */
-    protected function _saveToken()
+    protected function _saveToken(): void
     {
         if (self::REQUEST_INITIATE == $this->_requestType) {
             if (self::CALLBACK_ESTABLISHED == $this->_protocolParams['oauth_callback']
@@ -391,7 +391,7 @@ class Mage_Oauth_Model_Server
     /**
      * Check for 'oauth_callback' parameter
      */
-    protected function _validateCallbackUrlParam()
+    protected function _validateCallbackUrlParam(): void
     {
         if (!isset($this->_protocolParams['oauth_callback'])) {
             $this->_throwException('oauth_callback', self::ERR_PARAMETER_ABSENT);
@@ -417,7 +417,7 @@ class Mage_Oauth_Model_Server
      * @param string $nonce Nonce string
      * @param string|int $timestamp UNIX Timestamp
      */
-    protected function _validateNonce(string $nonce, string|int $timestamp)
+    protected function _validateNonce(string $nonce, string|int $timestamp): void
     {
         $timestamp = (int) $timestamp;
 
@@ -440,7 +440,7 @@ class Mage_Oauth_Model_Server
     /**
      * Validate protocol parameters
      */
-    protected function _validateProtocolParams()
+    protected function _validateProtocolParams(): void
     {
         // validate version if specified
         if (isset($this->_protocolParams['oauth_version']) && $this->_protocolParams['oauth_version'] != '1.0') {
@@ -481,7 +481,7 @@ class Mage_Oauth_Model_Server
     /**
      * Validate signature
      */
-    protected function _validateSignature()
+    protected function _validateSignature(): void
     {
         $calculatedSign = $this->_sign(
             array_merge($this->_params, $this->_protocolParams),
@@ -727,7 +727,7 @@ class Mage_Oauth_Model_Server
     /**
      * Check for 'oauth_token' parameter
      */
-    protected function _validateTokenParam()
+    protected function _validateTokenParam(): void
     {
         if (empty($this->_protocolParams['oauth_token'])) {
             $this->_throwException('oauth_token', self::ERR_PARAMETER_ABSENT);
@@ -743,7 +743,7 @@ class Mage_Oauth_Model_Server
     /**
      * Check for 'oauth_verifier' parameter
      */
-    protected function _validateVerifierParam()
+    protected function _validateVerifierParam(): void
     {
         if (empty($this->_protocolParams['oauth_verifier'])) {
             $this->_throwException('oauth_verifier', self::ERR_PARAMETER_ABSENT);

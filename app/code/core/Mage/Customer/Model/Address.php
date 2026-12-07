@@ -47,7 +47,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
      * @param int $id
      * @return $this
      */
-    public function setCustomerId($id): static
+    public function setCustomerId(int|string|null $id): static
     {
         $this->setParentId($id);
         $this->setData('customer_id', $id);
@@ -122,10 +122,8 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Return Entity Type instance
-     *
-     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType()
+    public function getEntityType(): Mage_Eav_Model_Entity_Type
     {
         return $this->_getResource()->getEntityType();
     }
@@ -135,7 +133,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
      *
      * @return int
      */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): ?int
     {
         $entityTypeId = $this->getData('entity_type_id');
         if (!$entityTypeId) {

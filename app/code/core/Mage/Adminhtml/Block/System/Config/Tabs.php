@@ -25,11 +25,7 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
         $this->setTemplate('system/config/tabs.phtml');
     }
 
-    /**
-     * @param Mage_Core_Model_Config_Element $a
-     * @param Mage_Core_Model_Config_Element $b
-     */
-    protected function _sort($a, $b): int
+    protected function _sort(Mage_Core_Model_Config_Element $a, Mage_Core_Model_Config_Element $b): int
     {
         return (int) $a->sort_order <=> (int) $b->sort_order;
     }
@@ -277,7 +273,7 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     /**
      * @param string $code
      */
-    public function checkSectionPermissions($code = null): bool
+    public function checkSectionPermissions(?string $code = null): bool
     {
         static $permissions;
 

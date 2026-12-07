@@ -109,7 +109,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @return Mage_Sales_Model_Quote
      */
     #[\Override]
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         $this->_quote ??= Mage::getModel('sales/quote')->load($this->getQuoteId());
         return $this->_quote;
@@ -139,7 +139,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param float $qty
      * @return $this
      */
-    public function addQty($qty): static
+    public function addQty(?float $qty): static
     {
         $oldQty = $this->getQty();
         $qty = $this->_prepareQty($qty);
@@ -270,7 +270,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if ($this->_getData('product') === null && $this->isCustomItem()) {
             $this->setProduct($this->_createCustomItemProduct());
@@ -360,10 +360,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Compare item
-     *
-     * @param   Mage_Sales_Model_Quote_Item $item
      */
-    public function compare($item): bool
+    public function compare(Mage_Sales_Model_Quote_Item $item): bool
     {
         if ($this->getProductId() != $item->getProductId()) {
             return false;
@@ -435,7 +433,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      *
      * @return string
      */
-    public function getRealProductType()
+    public function getRealProductType(): ?string
     {
         return $this->_getData('product_type');
     }
@@ -571,10 +569,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Get item option by code
      *
      * @param   string $code
-     * @return  Mage_Sales_Model_Quote_Item_Option|null
      */
     #[\Override]
-    public function getOptionByCode($code)
+    public function getOptionByCode($code): ?Mage_Sales_Model_Quote_Item_Option
     {
         if (isset($this->_optionsByCode[$code]) && !$this->_optionsByCode[$code]->isDeleted()) {
             return $this->_optionsByCode[$code];
@@ -585,11 +582,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Checks that item model has data changes.
      * Call save item options if model isn't need to save in DB
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _hasModelChanged()
+    protected function _hasModelChanged(): bool
     {
         if (!$this->hasDataChanges()) {
             return false;
@@ -643,7 +638,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * Save item options after item saved
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $this->_saveItemOptions();
         return parent::_afterSave();
@@ -735,7 +730,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
      * @return $this
      */
-    public function addErrorInfo(?string $origin = null, ?int $code = null, $message = null, ?\Maho\DataObject $additionalData = null): static
+    public function addErrorInfo(?string $origin = null, ?int $code = null, ?string $message = null, ?\Maho\DataObject $additionalData = null): static
     {
         $this->_errorInfos->addItem($origin, $code, $message, $additionalData);
         if ($message !== null) {

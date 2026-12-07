@@ -129,10 +129,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Get value by given id
      *
-     * @param int|string $valueId
      * @return Mage_Catalog_Model_Product_Option_Value
      */
-    public function getValueById($valueId)
+    public function getValueById(int|string $valueId): ?Mage_Catalog_Model_Product_Option_Value
     {
         return $this->_values[$valueId] ?? null;
     }
@@ -206,7 +205,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return $this->_product;
     }
@@ -227,7 +226,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      *
      * @param string $type
      */
-    public function getGroupByType($type = null): string
+    public function getGroupByType(?string $type = null): string
     {
         $type ??= $this->getType();
         $optionGroupsToTypes = [
@@ -249,9 +248,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Group model factory
      *
-     * @param string $type Option type
+     * @param string|array<mixed> $type Option type
      */
-    public function groupFactory($type): Mage_Catalog_Model_Product_Option_Type_Default
+    public function groupFactory(array|bool|int|string|null $type): Mage_Catalog_Model_Product_Option_Type_Default
     {
         $group = $this->getGroupByType($type);
         if (!empty($group)) {
@@ -350,7 +349,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $this->validateData();
@@ -441,10 +440,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * Return price. If $flag is true and price is percent
      *  return converted percent to price
      *
-     * @param bool $flag
      * @return float
      */
-    public function getPrice($flag = false)
+    public function getPrice(bool $flag = false): ?float
     {
         $price = Mage::helper('catalog')->deriveOptionPrice($this, $this->getPriceStoreId() ?? $this->getStoreId());
         if ($flag && $this->getPriceType() == 'percent') {
@@ -480,10 +478,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * get Product Option Collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Option_Collection
      */
-    public function getProductOptionCollection(Mage_Catalog_Model_Product $product)
+    public function getProductOptionCollection(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Resource_Product_Option_Collection
     {
         $storeId = $product->getPriceStoreId();
         $collection = $this->getCollection()

@@ -75,10 +75,8 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Store current date at "Y-m-d H:i:s" format
-     *
-     * @var string
      */
-    protected $_now;
+    protected ?string $_now = null;
 
     /**
      * Cached data of prices calculated by price rules
@@ -89,24 +87,18 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory = null;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Configuration object
-     *
-     * @var Mage_Core_Model_Config
      */
-    protected $_config = null;
+    protected ?Mage_Core_Model_Config $_config = null;
 
     /**
      * Configuration object
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app = null;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, config?: Mage_Core_Model_Config, app?: Mage_Core_Model_App} $args
@@ -135,7 +127,7 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @throws Mage_Core_Exception_Input with one error for each problem of the rule
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->validateRecord()->throwIfErrors();
         return parent::_beforeSave();
@@ -222,10 +214,8 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Set current date for current rule
-     *
-     * @param string $now
      */
-    public function setNow($now): void
+    public function setNow(string $now): void
     {
         $this->_now = $now;
     }
@@ -420,10 +410,8 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Calculate price using catalog price rule of product
-     *
-     * @return float|null
      */
-    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, float $price)
+    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, float $price): ?float
     {
         $productId  = $product->getId();
         $storeId    = $product->getStoreId();

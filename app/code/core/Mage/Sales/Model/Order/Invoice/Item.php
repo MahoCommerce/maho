@@ -59,7 +59,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      *
      * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getInvoice()
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return $this->_invoice;
     }
@@ -84,7 +84,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
      * @return Mage_Sales_Model_Order_Item
      */
     #[\Override]
-    public function getOrderItem()
+    public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         if (is_null($this->_orderItem)) {
             if ($this->getInvoice()) {
@@ -100,10 +100,9 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
     /**
      * Declare qty
      *
-     * @param   float $qty
      * @return  $this
      */
-    public function setQty($qty): static
+    public function setQty(float $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;

@@ -48,10 +48,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Currently selected store ID if applicable
-     *
-     * @var int
      */
-    protected $_storeId = null;
+    protected ?int $_storeId = null;
 
     /**
      * Set a specified store ID value
@@ -59,7 +57,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * @param int $store
      * @return $this
      */
-    public function setStoreId($store): static
+    public function setStoreId(?int $store): static
     {
         $this->_storeId = $store;
         return $this;
@@ -114,10 +112,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return current category object
-     *
-     * @return Mage_Catalog_Model_Category|null
      */
-    public function getCategory()
+    public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('current_category');
     }
@@ -127,7 +123,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Catalog_Model_Product|null
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('current_product');
     }
@@ -197,9 +193,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve Catalog Price Scope
      *
-     * @return int
+     * @return int|array<mixed>
      */
-    public function getPriceScope()
+    public function getPriceScope(): array|int|string|null
     {
         return Mage::getStoreConfig(self::XML_PATH_PRICE_SCOPE);
     }
@@ -386,7 +382,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
      */
-    public function shouldSaveUrlRewritesHistory($storeId = null): bool
+    public function shouldSaveUrlRewritesHistory(bool|int|Mage_Core_Model_Store|string|null $storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_SEO_SAVE_HISTORY, $storeId);
     }
@@ -445,10 +441,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return MAP display actual type
-     *
-     * @return null|string
      */
-    public function getMsrpDisplayActualPriceType()
+    public function getMsrpDisplayActualPriceType(): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_MSRP_DISPLAY_ACTUAL_PRICE_TYPE, $this->_storeId);
     }
@@ -464,9 +458,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return MAP explanation message
      *
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getMsrpExplanationMessage()
+    public function getMsrpExplanationMessage(): array|string|null
     {
         return $this->escapeHtml(
             Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE, $this->_storeId),
@@ -477,9 +471,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return MAP explanation message for "What's This" window
      *
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getMsrpExplanationMessageWhatsThis()
+    public function getMsrpExplanationMessageWhatsThis(): array|string|null
     {
         return $this->escapeHtml(
             Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE_WHATS_THIS, $this->_storeId),
@@ -491,12 +485,10 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Check if can apply Minimum Advertise price to product
      * in specific visibility
      *
-     * @param int|Mage_Catalog_Model_Product $product
      * @param int|string|null $visibility Check displaying price in concrete place (by default generally)
-     * @param bool $checkAssociatedItems
      * @return bool
      */
-    public function canApplyMsrp($product, $visibility = null, $checkAssociatedItems = true)
+    public function canApplyMsrp(Mage_Catalog_Model_Product|int $product, int|string|null $visibility = null, bool $checkAssociatedItems = true): bool|int|null
     {
         if (!$this->isMsrpEnabled()) {
             return false;
@@ -572,10 +564,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check is product need gesture to show price
-     *
-     * @return bool
      */
-    public function isShowPriceOnGesture(Mage_Catalog_Model_Product $product)
+    public function isShowPriceOnGesture(Mage_Catalog_Model_Product $product): bool
     {
         return $this->canApplyMsrp(
             $product,

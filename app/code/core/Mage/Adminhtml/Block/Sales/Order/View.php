@@ -186,7 +186,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('sales_order');
     }
@@ -196,7 +196,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
      *
      * @return int
      */
-    public function getOrderId()
+    public function getOrderId(): int|string|null
     {
         return $this->getOrder()->getId();
     }
@@ -222,7 +222,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
     }
 
     /**
-     * @param string $params
+     * @param string|null $params
      * @param array<mixed> $params2
      */
     #[\Override]
@@ -305,10 +305,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
         return $this->getUrl('*/*/');
     }
 
-    /**
-     * @param string $action
-     */
-    public function getReviewPaymentUrl($action): string
+    public function getReviewPaymentUrl(string $action): string
     {
         return $this->getUrl('*/*/reviewPayment', ['action' => $action]);
     }

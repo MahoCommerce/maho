@@ -44,7 +44,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
     abstract protected function _getTimeout(): int;
 
     #[\Override]
-    protected function _convert($currencyFrom, $currencyTo)
+    protected function _convert(string $currencyFrom, string $currencyTo): float
     {
         return 1;
     }

@@ -18,7 +18,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'firstname' => Mage::helper('customersegmentation')->__('First Name'),

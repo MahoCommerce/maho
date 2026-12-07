@@ -50,9 +50,8 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
      * Get option text from frontend model by option id
      *
      * @param   int|string $optionId
-     * @return  string|bool
      */
-    protected function _getOptionText($optionId)
+    protected function _getOptionText(int|string|null $optionId): bool|string
     {
         return $this->getAttributeModel()->getFrontend()->getOption($optionId);
     }

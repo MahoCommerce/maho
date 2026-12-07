@@ -37,7 +37,7 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
      * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): mixed
     {
         return $this->getData('handler');
     }
@@ -60,7 +60,7 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
      * @return Mage_Api_Controller_Action|\Maho\DataObject
      */
     #[\Override]
-    public function getController()
+    public function getController(): mixed
     {
         $controller = $this->getData('controller');
 

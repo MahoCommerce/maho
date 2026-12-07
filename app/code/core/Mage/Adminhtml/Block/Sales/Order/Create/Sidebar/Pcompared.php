@@ -28,11 +28,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
 
     /**
      * Retrieve item collection
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getItemCollection()
+    public function getItemCollection(): mixed
     {
         $productCollection = $this->getData('item_collection');
         if (is_null($productCollection)) {
@@ -97,7 +95,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
      * @return  int
      */
     #[\Override]
-    public function getProductId($item)
+    public function getProductId($item): ?int
     {
         return $item->getId();
     }

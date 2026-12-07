@@ -22,13 +22,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('current_product');
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if (!$this->getRequest()->getParam('popup')) {
             $this->setChild(
@@ -196,7 +196,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
     /**
      * @return string
      */
-    public function getHeader()
+    public function getHeader(): ?string
     {
         if ($this->getProduct()->getId()) {
             $header = $this->escapeHtml($this->getProduct()->getName());
@@ -212,7 +212,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
     /**
      * @return string
      */
-    public function getAttributeSetName()
+    public function getAttributeSetName(): ?string
     {
         if ($setId = $this->getProduct()->getAttributeSetId()) {
             $set = Mage::getModel('eav/entity_attribute_set')

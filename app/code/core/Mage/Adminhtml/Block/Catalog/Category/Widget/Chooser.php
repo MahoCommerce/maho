@@ -88,7 +88,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * @param string $entityId Form Entity ID
      * @return string
      */
-    protected function _getModelAttributeByEntityId(string $modelType, string $attributeName, string $entityId)
+    protected function _getModelAttributeByEntityId(string $modelType, string $attributeName, string $entityId): ?string
     {
         $result = '';
         $model = Mage::getModel($modelType);
@@ -99,10 +99,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
             ->addAttributeToSelect($attributeName)
             ->addAttributeToFilter('entity_id', $entityId)
             ->getFirstItem();
-        if ($model) {
-            $result = $model->getData($attributeName);
-        }
-        return $result;
+        return $model->getData($attributeName);
     }
 
     /**
@@ -110,7 +107,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      *
      * @return string
      */
-    public function getNodeClickListener()
+    public function getNodeClickListener(): ?string
     {
         if ($this->getData('node_click_listener')) {
             return $this->getData('node_click_listener');
@@ -135,8 +132,12 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
             JS;
     }
 
+    /**
+     * @param int|Mage_Catalog_Model_Category|string|null $parentNodeCategory
+     * @param int|null $recursionLevel
+     */
     #[\Override]
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null)
+    public function getRoot($parentNodeCategory = null, $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if ($parentNodeCategory === null && $this->getSelectedCategories()) {
             return $this->getRootByIds($this->getSelectedCategories(), $recursionLevel);

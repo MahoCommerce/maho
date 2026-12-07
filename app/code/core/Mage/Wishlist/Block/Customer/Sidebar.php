@@ -37,11 +37,9 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Prepare before to html
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getItemCount()) {
             return parent::_toHtml();
@@ -56,7 +54,7 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
      * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
     #[\Override]
-    public function getWishlistItems()
+    public function getWishlistItems(): ?Mage_Wishlist_Model_Resource_Item_Collection
     {
         if (is_null($this->_collection)) {
             $this->_collection = clone $this->_createWishlistItemCollection();

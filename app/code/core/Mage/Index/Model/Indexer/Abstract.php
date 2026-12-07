@@ -36,7 +36,7 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
      *
      * @return string
      */
-    abstract public function getName();
+    abstract public function getName(): false|string|null;
 
     /**
      * Get Indexer description
@@ -81,9 +81,9 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
     /**
      * Check if event can be matched by process
      *
-     * @return bool
+     * @return bool|array<mixed>
      */
-    public function matchEvent(Mage_Index_Model_Event $event)
+    public function matchEvent(Mage_Index_Model_Event $event): array|bool|int|string|null
     {
         $entity = $event->getEntity();
         $type   = $event->getType();

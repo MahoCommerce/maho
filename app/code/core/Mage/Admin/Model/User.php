@@ -65,10 +65,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Available resources flag
-     *
-     * @var bool
      */
-    protected $_hasAvailableResources = true;
+    protected bool $_hasAvailableResources = true;
 
     /**
      * The reset password link token that this instance issued. The store keeps only its hash in rp_token, so this
@@ -86,7 +84,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $data = [
             'firstname' => $this->getFirstname(),
@@ -141,7 +139,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         if (!$this->getPasswordEnabled() && !($this->getPasskeyPublicKey() || $this->getPasskeyCredentialIdHash())) {
             // Forcing password-enabled if there's no passkey
@@ -280,10 +278,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve user name
-     *
-     * @param string $separator
      */
-    public function getName($separator = ' '): string
+    public function getName(string $separator = ' '): string
     {
         return $this->getFirstname() . $separator . $this->getLastname();
     }
@@ -623,10 +619,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if user has available resources
-     *
-     * @return bool
      */
-    public function hasAvailableResources()
+    public function hasAvailableResources(): bool
     {
         return $this->_hasAvailableResources;
     }

@@ -40,7 +40,7 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $str
      * @return string
      */
-    public function getHyphenatedString($str): ?string
+    public function getHyphenatedString(?string $str): ?string
     {
         $result = @iconv('UTF-8', 'ASCII//TRANSLIT', $str); // will issue a notice on failure, we handle failure
 
@@ -57,7 +57,7 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $key
      */
-    public static function normalizeKey($key): string
+    public static function normalizeKey(?string $key): string
     {
         if ($key === null || $key === '') {
             return '';

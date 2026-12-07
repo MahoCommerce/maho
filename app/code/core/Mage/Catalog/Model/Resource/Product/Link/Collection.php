@@ -50,7 +50,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
      *
      * @return Mage_Catalog_Model_Product_Link
      */
-    public function getLinkModel()
+    public function getLinkModel(): ?Mage_Catalog_Model_Product_Link
     {
         return $this->_linkModel;
     }
@@ -71,7 +71,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return $this->_product;
     }

@@ -568,7 +568,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
         );
 
         if (is_array($value)) {
-            $value = implode(',', array_filter($value, fn($v) => $v !== null && $v !== ''));
+            $value = implode(',', array_filter($value, fn(mixed $v) => $v !== null && $v !== ''));
         }
 
         return (string) ($value ?? '');

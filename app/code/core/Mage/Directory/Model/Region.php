@@ -33,7 +33,7 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         $name = $this->getData('name');
         $name ??= $this->getData('default_name');

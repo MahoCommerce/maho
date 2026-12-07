@@ -26,10 +26,8 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
 
     /**
      * Customer group cache
-     *
-     * @var Mage_Customer_Model_Resource_Group_Collection|null
      */
-    protected $_customerGroups;
+    protected ?Mage_Customer_Model_Resource_Group_Collection $_customerGroups = null;
 
     /**
      * Retriever model names cache
@@ -57,11 +55,10 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
     /**
      * Returns data retriever model by specified product type
      *
-     * @param string $type
      * @return Mage_CatalogIndex_Model_Data_Abstract|false
      * @throws Mage_Core_Exception
      */
-    public function getRetreiver($type)
+    public function getRetreiver(string $type): false|object
     {
         if (isset($this->_retreivers[$type])) {
             return Mage::getSingleton($this->_retreivers[$type]);
@@ -71,10 +68,8 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
 
     /**
      * Return customer group collection
-     *
-     * @return Mage_Customer_Model_Resource_Group_Collection
      */
-    public function getCustomerGroups()
+    public function getCustomerGroups(): Mage_Customer_Model_Resource_Group_Collection
     {
         $this->_customerGroups ??= Mage::getModel('customer/group')->getCollection();
         return $this->_customerGroups;

@@ -71,7 +71,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @param string|int|array<int|string> $value
      * @return array<string>
      */
-    public function bindArrayOfIds($value): array
+    public function bindArrayOfIds(array|bool|float|int|string|null $value): array
     {
         if (!is_array($value)) {
             $value = explode(',', $value);
@@ -152,7 +152,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @return $this
      */
     #[\Override]
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         $productAttributes = Mage::getResourceSingleton('catalog/product')
             ->loadAllAttributes()
@@ -185,7 +185,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      *
      * @return $this
      */
-    protected function _prepareValueOptions()
+    protected function _prepareValueOptions(): static
     {
         // Check that both keys exist. Maybe somehow only one was set not in this routine, but externally.
         $selectReady = $this->getData('value_select_options');
@@ -260,7 +260,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @return list<ValueSelectOption>
      */
     #[\Override]
-    public function getValueSelectOptions()
+    public function getValueSelectOptions(): ?array
     {
         $this->_prepareValueOptions();
         return $this->getData('value_select_options') ?? [];
@@ -304,7 +304,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @return $this
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection)
+    public function collectValidatedAttributes($productCollection): static
     {
         $attribute = $this->getAttribute();
         if ($attribute != 'category_ids') {
@@ -415,7 +415,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @param array<string, mixed> $arr
      */
     #[\Override]
-    public function loadArray($arr)
+    public function loadArray($arr): static
     {
         $this->setAttribute($arr['attribute'] ?? false);
         $attribute = $this->getAttributeObject();
@@ -447,11 +447,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Validate product attribute value for condition
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         $attrCode = $this->getAttribute();
         if (!($object instanceof Mage_Catalog_Model_Product)) {
@@ -507,11 +505,9 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Get correct operator for validation
-     *
-     * @return string
      */
     #[\Override]
-    public function getOperatorForValidate()
+    public function getOperatorForValidate(): string
     {
         return $this->correctOperator($this->getOperator(), $this->getInputType());
     }
@@ -521,10 +517,8 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * Categories can't be equal because product is included categories selected by administrator and in their parents
      *
      * @param string $operator
-     * @param string $inputType
-     * @return string
      */
-    public function correctOperator($operator, $inputType)
+    public function correctOperator(false|string|null $operator, string $inputType): string
     {
         if ($inputType == 'category') {
             if ($operator == '==') {

@@ -51,7 +51,7 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
      *
      * @return string
      */
-    public function getAttributeCode()
+    public function getAttributeCode(): ?string
     {
         return $this->_attributeCode;
     }
@@ -61,7 +61,7 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
      *
      * @return string
      */
-    public function getPart()
+    public function getPart(): ?string
     {
         return $this->_part;
     }

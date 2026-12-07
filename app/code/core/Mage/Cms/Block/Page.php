@@ -18,7 +18,7 @@ class Mage_Cms_Block_Page extends Mage_Core_Block_Abstract
      * @return Mage_Cms_Model_Page
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getPage()
+    public function getPage(): ?Mage_Cms_Model_Page
     {
         if (!$this->hasData('page')) {
             if ($this->getPageId()) {
@@ -38,7 +38,7 @@ class Mage_Cms_Block_Page extends Mage_Core_Block_Abstract
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $page = $this->getPage();
         $breadcrumbsArray = [];

@@ -17,10 +17,8 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Factory instance
-     *
-     * @var Mage_Catalog_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Catalog_Model_Factory $_factory = null;
 
     /**
      * Url rewrite instance
@@ -42,7 +40,7 @@ class Mage_Catalog_Model_Category_Url
      *
      * @return string
      */
-    public function getCategoryUrl(Mage_Catalog_Model_Category $category)
+    public function getCategoryUrl(Mage_Catalog_Model_Category $category): ?string
     {
         $url = $category->getData('url');
         if ($url !== null) {
@@ -84,7 +82,7 @@ class Mage_Catalog_Model_Category_Url
      *
      * @return bool|string
      */
-    protected function _getRequestPath(Mage_Catalog_Model_Category $category)
+    protected function _getRequestPath(Mage_Catalog_Model_Category $category): bool|string|null
     {
         $rewrite = $this->getUrlRewrite();
         $storeId = $category->getStoreId();

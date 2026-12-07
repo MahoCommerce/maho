@@ -130,7 +130,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Resource_Website_Collection
      */
-    protected function _getWebsites()
+    protected function _getWebsites(): ?Mage_Core_Model_Resource_Website_Collection
     {
         $websites = $this->getData('_websites');
         if (is_null($websites)) {
@@ -155,12 +155,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Reindex catalog product data which used in layered navigation and in product list
-     *
-     * @param   mixed $products
-     * @param   mixed $attributes
-     * @param   mixed $stores
      */
-    public function plainReindex($products = null, $attributes = null, $stores = null): static
+    public function plainReindex(mixed $products = null, mixed $attributes = null, mixed $stores = null): static
     {
         /**
          * Check indexer flag
@@ -318,10 +314,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
      * Return collection with product and store filters
      *
      * @param Mage_Core_Model_Store $store
-     * @param mixed $products
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    protected function _getProductCollection($store, $products)
+    protected function _getProductCollection(?Mage_Core_Model_Store $store, mixed $products): Mage_Catalog_Model_Resource_Product_Collection
     {
         $collection = Mage::getModel('catalog/product')
             ->getCollection()
@@ -448,10 +442,9 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Retrieve Data retriever
      *
-     * @param string $type
      * @return Mage_CatalogIndex_Model_Data_Abstract
      */
-    public function getRetreiver($type)
+    public function getRetreiver(string $type): false|Mage_CatalogIndex_Model_Data_Abstract
     {
         return Mage::getSingleton('catalogindex/retreiver')->getRetreiver($type);
     }
@@ -497,10 +490,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Base to Specified Currency Rate
-     *
-     * @param string $code
      */
-    protected function _getBaseToSpecifiedCurrencyRate($code): ?float
+    protected function _getBaseToSpecifiedCurrencyRate(string $code): ?float
     {
         return Mage::helper('directory')->getRateOrWarn(
             Mage::app()->getStore()->getBaseCurrencyCode(),

@@ -43,10 +43,9 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
     /**
      * Retrieve Entered Data by key
      *
-     * @param string $key
-     * @return mixed
+     * @return array<mixed>|string|null
      */
-    public function getEnteredData($key)
+    public function getEnteredData(string $key): array|string|null
     {
         $this->_enteredData ??= Mage::getSingleton('wishlist/session')
             ->getData('sharing_form', true);

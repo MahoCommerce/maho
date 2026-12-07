@@ -125,7 +125,7 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
      *
      * @return float
      */
-    public function getMaxValue()
+    public function getMaxValue(): ?float
     {
         $max = $this->getData('max_value');
         if (is_null($max)) {
@@ -141,7 +141,7 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
      *
      * @return float
      */
-    public function getMinValue()
+    public function getMinValue(): ?float
     {
         $min = $this->getData('min_value');
         if (is_null($min)) {
@@ -157,7 +157,7 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
      *
      * @return int
      */
-    public function getRange()
+    public function getRange(): ?int
     {
         $range = $this->getData('range');
         if (!$range) {

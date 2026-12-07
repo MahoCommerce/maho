@@ -52,7 +52,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
      * @param int $storeId
      * @return $this
      */
-    public function setStoreFilter($storeId): static
+    public function setStoreFilter(?int $storeId): static
     {
         $this->getSelect()
             ->join(

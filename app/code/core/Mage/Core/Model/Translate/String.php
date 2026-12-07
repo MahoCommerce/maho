@@ -24,10 +24,9 @@ class Mage_Core_Model_Translate_String extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string $string
      * @return $this
      */
-    public function setString($string): static
+    public function setString(string $string): static
     {
         $this->setData('string', $string);
         //$this->setData('string', strtolower($string));
@@ -39,7 +38,7 @@ class Mage_Core_Model_Translate_String extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getString()
+    public function getString(): ?string
     {
         //return strtolower($this->getData('string'));
         return $this->getData('string');

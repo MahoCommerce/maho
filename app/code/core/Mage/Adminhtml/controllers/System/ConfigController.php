@@ -241,7 +241,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
      *
      * @param string $section
      */
-    protected function _isSectionAllowed($section): bool
+    protected function _isSectionAllowed(?string $section): bool
     {
         $session = Mage::getSingleton('admin/session');
         $acl = $session->getData('acl');

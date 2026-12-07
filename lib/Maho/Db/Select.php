@@ -248,7 +248,7 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name A qualified identifier.
      * @return string A unique correlation name.
      */
-    protected function _uniqueCorrelation($name)
+    protected function _uniqueCorrelation(Expr|Select|array|string $name): ?string
     {
         if (is_array($name)) {
             $name = array_last($name);

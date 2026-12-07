@@ -19,24 +19,20 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 {
     /**
      * Cached resources singleton
-     *
-     * @var Mage_Core_Model_Resource
      */
-    protected $_resources;
+    protected ?Mage_Core_Model_Resource $_resources = null;
 
     /**
      * Prefix for resources that will be used in this resource model
-     *
-     * @var string
      */
-    protected $_resourcePrefix;
+    protected ?string $_resourcePrefix = null;
 
     /**
      * Connections cache for this resource model
      *
      * @var array<string, Maho\Db\Adapter\AdapterInterface|false>
      */
-    protected $_connections = [];
+    protected array $_connections = [];
 
     /**
      * Resource model name that contains entities (names of tables)
@@ -48,14 +44,12 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @var array<string, string> the name of each table, by entity name
      */
-    protected $_tables = [];
+    protected array $_tables = [];
 
     /**
      * Main table name
-     *
-     * @var string
      */
-    protected $_mainTable;
+    protected ?string $_mainTable = null;
 
     /**
      * Main table primary key field name
@@ -147,10 +141,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Get primary key field name
-     *
-     * @return string
      */
-    public function getIdFieldName()
+    public function getIdFieldName(): string
     {
         if (empty($this->_idFieldName)) {
             Mage::throwException(Mage::helper('core')->__('Empty identifier field name'));
@@ -161,10 +153,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Returns main table name - extracted from "module/table" style and
      * validated by db adapter
-     *
-     * @return string
      */
-    public function getMainTable()
+    public function getMainTable(): string
     {
         if (empty($this->_mainTable)) {
             Mage::throwException(Mage::helper('core')->__('Empty main table name'));
@@ -176,9 +166,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Get table name for the entity, validated by db adapter
      *
      * @param string|array{string, string} $entityName the entity name, or the entity name and the suffix of the table
-     * @return string
      */
-    public function getTable($entityName)
+    public function getTable(array|string|null $entityName): string
     {
         if (is_array($entityName)) {
             $cacheName = implode('@', $entityName);
@@ -218,10 +207,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Retrieve table name for the entity separated value
-     *
-     * @return string
      */
-    public function getValueTable(string $entityName, string $valueType)
+    public function getValueTable(string $entityName, string $valueType): string
     {
         return $this->getTable([$entityName, $valueType]);
     }
@@ -231,7 +218,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    protected function _getConnection(string $connectionName)
+    protected function _getConnection(string $connectionName): Maho\Db\Adapter\AdapterInterface|false
     {
         if (isset($this->_connections[$connectionName])) {
             return $this->_connections[$connectionName];
@@ -258,7 +245,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
     #[\Override]
-    protected function _getReadAdapter()
+    protected function _getReadAdapter(): Maho\Db\Adapter\AdapterInterface|false
     {
         if ($this->hasConnection('write')) {
             $writeAdapter = $this->_getWriteAdapter();
@@ -277,7 +264,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
     #[\Override]
-    protected function _getWriteAdapter()
+    protected function _getWriteAdapter(): Maho\Db\Adapter\AdapterInterface|false
     {
         return $this->_getConnection('write');
     }
@@ -287,7 +274,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @return Maho\Db\Adapter\AdapterInterface
      */
-    public function getReadConnection()
+    public function getReadConnection(): false|Maho\Db\Adapter\AdapterInterface
     {
         return $this->_getReadAdapter();
     }
@@ -299,7 +286,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param string|null $field field to load by (defaults to model id)
      * @return $this
      */
-    public function load(Mage_Core_Model_Abstract $object, int|string|null $value, ?string $field = null)
+    public function load(Mage_Core_Model_Abstract $object, int|string|null $value, ?string $field = null): mixed
     {
         $field ??= $this->getIdFieldName();
 
@@ -433,7 +420,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param UniqueField $field
      * @return $this
      */
-    public function addUniqueField($field): static
+    public function addUniqueField(array $field): static
     {
         if (is_null($this->_uniqueFields)) {
             $this->_initUniqueFields();
@@ -498,7 +485,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param TModel $object
      * @return array<string, mixed>
      */
-    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object)
+    protected function _prepareDataForSave(Mage_Core_Model_Abstract $object): array
     {
         return $this->_prepareDataForTable($object, $this->getMainTable());
     }
@@ -509,7 +496,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @param TModel $object
      */
-    public function hasDataChanged($object): bool
+    public function hasDataChanged(Mage_Core_Model_Abstract $object): bool
     {
         if (!$object->getOrigData()) {
             return true;
@@ -521,11 +508,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Prepare value for save
-     *
-     * @param mixed $value
-     * @return mixed
      */
-    protected function _prepareValueForSave($value, string $type)
+    protected function _prepareValueForSave(mixed $value, string $type): mixed
     {
         return $this->_prepareTableValueForSave($value, $type);
     }
@@ -614,7 +598,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param TModel $object
      * @return $this
      */
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         return $this;
     }
@@ -625,7 +609,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param TModel $object
      * @return $this
      */
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         return $this;
     }
@@ -636,7 +620,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param TModel $object
      * @return $this
      */
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         return $this;
     }
@@ -647,7 +631,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param TModel $object
      * @return $this
      */
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         return $this;
     }
@@ -658,7 +642,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param TModel $object
      * @return $this
      */
-    protected function _afterDelete(Mage_Core_Model_Abstract $object)
+    protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {
         return $this;
     }
@@ -682,7 +666,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param string|list<string> $table
      * @return array<string, int|string|null>|int|string|null|false
      */
-    public function getChecksum(string|array $table)
+    public function getChecksum(string|array $table): array|false|int|string|null
     {
         if (!$this->_getReadAdapter()) {
             return false;

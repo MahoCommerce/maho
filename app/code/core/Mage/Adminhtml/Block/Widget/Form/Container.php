@@ -174,7 +174,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($this->_blockGroup && $this->_controller && $this->_mode) {
             $this->setChild('form', $this->getLayout()->createBlock($this->_blockGroup
@@ -209,10 +209,9 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
      * Get form save URL
      *
      * @see getFormActionUrl()
-     * @return string
      */
     #[\Deprecated]
-    public function getSaveUrl()
+    public function getSaveUrl(): string
     {
         return $this->getFormActionUrl();
     }
@@ -222,7 +221,7 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
      *
      * @return string
      */
-    public function getFormActionUrl()
+    public function getFormActionUrl(): ?string
     {
         if ($this->hasFormActionUrl()) {
             return $this->getData('form_action_url');
@@ -260,10 +259,9 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
     /**
      * Set data object and pass it to form
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
-    public function setDataObject($object): static
+    public function setDataObject(Maho\DataObject $object): static
     {
         $this->getChild('form')->setDataObject($object);
         return $this->setData('data_object', $object);

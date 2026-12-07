@@ -17,14 +17,14 @@ class Mage_Adminhtml_Block_Customer_Online extends Mage_Adminhtml_Block_Template
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $this->setChild('grid', $this->getLayout()->createBlock('adminhtml/customer_online_grid', 'customer.grid'));
         return parent::_beforeToHtml();
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild('filterForm', $this->getLayout()->createBlock('adminhtml/customer_online_filter'));
         return parent::_prepareLayout();

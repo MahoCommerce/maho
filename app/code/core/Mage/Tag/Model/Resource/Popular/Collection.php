@@ -70,10 +70,9 @@ class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resourc
     /**
      * Sets limit
      *
-     * @param int $limit
      * @return $this
      */
-    public function limit($limit): static
+    public function limit(int $limit): static
     {
         $this->getSelect()->limit($limit);
         return $this;

@@ -13,17 +13,13 @@ class File extends \Maho\Io
 {
     /**
      * Save initial working directory
-     *
-     * @var string
      */
-    protected $_iwd;
+    protected false|string|null $_iwd = null;
 
     /**
      * Use virtual current working directory for application integrity
-     *
-     * @var string
      */
-    protected $_cwd;
+    protected false|string|null $_cwd = null;
 
     /**
      * Used to grep ls() output
@@ -250,7 +246,7 @@ class File extends \Maho\Io
      *
      * @return \Exception
      */
-    public function getStreamException()
+    public function getStreamException(): ?\Exception
     {
         return $this->_streamException;
     }
@@ -455,7 +451,7 @@ class File extends \Maho\Io
      *
      * @param string|resource $src
      */
-    protected function _isValidSource($src): bool
+    protected function _isValidSource(mixed $src): bool
     {
         // In case of a string
         if (is_string($src)) {
@@ -507,7 +503,7 @@ class File extends \Maho\Io
      *
      * @param string $src
      */
-    protected function _checkSrcIsFile($src): bool
+    protected function _checkSrcIsFile(?string $src): bool
     {
         $result = false;
         if (is_string($src) && @is_readable($src) && is_file($src)) {
@@ -524,7 +520,7 @@ class File extends \Maho\Io
      *
      * @return int
      */
-    public function filePutContent(string $filename, $src): int|false
+    public function filePutContent(string $filename, mixed $src): int|false
     {
         if ($this->_cwd) {
             @chdir($this->_cwd);

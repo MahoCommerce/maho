@@ -57,11 +57,9 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * @param int $entityPkValue
-     * @param bool $approvedOnly
      * @param int $storeId
-     * @return string
      */
-    public function getTotalReviews($entityPkValue, $approvedOnly = false, $storeId = 0)
+    public function getTotalReviews(int|string|null $entityPkValue, bool $approvedOnly = false, ?int $storeId = 0): string
     {
         return $this->getResource()->getTotalReviews($entityPkValue, $approvedOnly, $storeId);
     }
@@ -76,10 +74,9 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param Mage_Catalog_Model_Product $product
      * @param int $storeId
      */
-    public function getEntitySummary($product, $storeId = 0): void
+    public function getEntitySummary(Mage_Catalog_Model_Product $product, ?int $storeId = 0): void
     {
         $product->setRatingSummary($product->getReviewSummary($storeId));
     }
@@ -95,7 +92,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getId() || array_any(['title', 'detail', 'nickname'], $this->dataHasChangedFor(...))) {
             Mage_Core_Exception_Input::assertValid($this->validate(), 'review');
@@ -147,10 +144,9 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     /**
      * Append review summary to product collection
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function appendSummary($collection): static
+    public function appendSummary(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $entityIds = [];
         foreach ($collection->getItems() as $item) {
@@ -216,10 +212,8 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * Get review entity type id by code
-     *
-     * @param string $entityCode
      */
-    public function getEntityIdByCode($entityCode): int|false
+    public function getEntityIdByCode(string $entityCode): int|false
     {
         return $this->getResource()->getEntityIdByCode($entityCode);
     }

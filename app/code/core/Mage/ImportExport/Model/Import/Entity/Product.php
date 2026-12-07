@@ -333,10 +333,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * url_key attribute id
-     *
-     * @var string|false|null
      */
-    protected $_urlKeyAttributeId;
+    protected false|string|null $_urlKeyAttributeId = null;
 
     public function __construct()
     {
@@ -1401,10 +1399,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Retrieve attribute by specified code
      *
-     * @param string $code
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected function _getAttribute($code)
+    protected function _getAttribute(string $code): false|Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $attribute = Mage::getSingleton('importexport/import_proxy_product_resource')->getAttribute($code);
         $backendModelName = (string) Mage::getConfig()->getNode(
@@ -1587,7 +1584,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * @param string $fileName
      * @return string
      */
-    protected function _uploadMediaFiles($fileName)
+    protected function _uploadMediaFiles(float|int|string|true $fileName): int|string
     {
         try {
             $res = $this->_getUploader()->move($fileName);
@@ -1840,7 +1837,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return Maho\Db\Adapter\Pdo\Mysql
      */
-    public function getConnection()
+    public function getConnection(): ?Maho\Db\Adapter\Pdo\Mysql
     {
         return $this->_connection;
     }
@@ -2100,7 +2097,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                         $productIds[] = $productId;
                     }
                 }
-                if ($withImagesOnly && $productId !== null && array_any([...$this->_imagesArrayKeys, ...self::DEPRECATED_IMAGE_COLUMNS], fn($col) => !empty($rowData[$col]))) {
+                if ($withImagesOnly && $productId !== null && array_any([...$this->_imagesArrayKeys, ...self::DEPRECATED_IMAGE_COLUMNS], fn(?string $col) => !empty($rowData[$col]))) {
                     $productIds[$productId] = $productId;
                 }
             }
@@ -2113,7 +2110,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      *
      * @return string|false|null
      */
-    protected function _getUrlKeyAttributeId()
+    protected function _getUrlKeyAttributeId(): false|string|null
     {
         if ($this->_urlKeyAttributeId === null) {
             $adapter  = $this->getConnection();

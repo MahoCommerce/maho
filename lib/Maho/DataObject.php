@@ -23,7 +23,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * @var array<array-key, mixed>|null
      */
-    protected $_data = [];
+    protected ?array $_data = [];
 
     /**
      * Data changes flag (true after setData|unsetData call)
@@ -32,10 +32,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Name of object id field
-     *
-     * @var string
      */
-    protected $_idFieldName = null;
+    protected ?string $_idFieldName = null;
 
     /**
      * Setter/Getter underscore transformation cache
@@ -125,10 +123,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Internal constructor not depended on params. Can be used for object initialization
-     *
-     * @return void
      */
-    protected function _construct() {}
+    protected function _construct(): void {}
 
     /**
      * Set _isDeleted flag value (if $isDeleted param is defined) and return current flag value
@@ -156,7 +152,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param   string $name
      * @return  $this
      */
-    public function setIdFieldName($name): static
+    public function setIdFieldName(?string $name): static
     {
         $this->_idFieldName = $name;
         return $this;
@@ -167,7 +163,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * @return string
      */
-    public function getIdFieldName()
+    public function getIdFieldName(): ?string
     {
         return $this->_idFieldName;
     }
@@ -177,7 +173,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * @return int|string|null
      */
-    public function getId()
+    public function getId(): mixed
     {
         if ($this->getIdFieldName()) {
             return $this->_getData($this->getIdFieldName());
@@ -188,10 +184,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Set object id field value
      *
-     * @param   mixed $value
      * @return  $this
      */
-    public function setId($value): static
+    public function setId(mixed $value): static
     {
         if ($this->getIdFieldName()) {
             $this->setData($this->getIdFieldName(), $value);
@@ -226,10 +221,9 @@ class DataObject implements ArrayAccess, JsonSerializable
      * If $key is an array, it will overwrite all the data in the object.
      *
      * @param array-key|array<array-key, mixed> $key
-     * @param mixed $value
      * @return $this
      */
-    public function setData($key, $value = null)
+    public function setData(array|false|int|string|null $key, mixed $value = null): static
     {
         if (is_array($key)) {
             $this->_hasDataChanges = true;
@@ -254,7 +248,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param string $key
      * @return $this
      */
-    public function unsetData($key = null)
+    public function unsetData(false|string|null $key = null): static
     {
         $this->_hasDataChanges = true;
         if (is_null($key)) {
@@ -299,11 +293,10 @@ class DataObject implements ArrayAccess, JsonSerializable
      * and retrieve corresponding member. If data is the string - it will be explode
      * by new line character and converted to array.
      *
-     * @param string $key
+     * @param string|array<mixed> $key
      * @param string|int $index
-     * @return mixed
      */
-    public function getData($key = '', $index = null)
+    public function getData(array|false|int|string|null $key = '', int|string|null $index = null): mixed
     {
         if ('' === $key) {
             return $this->_data;
@@ -334,11 +327,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Get object data by path
      *
      * Method consider the path as chain of keys: a/b/c => ['a']['b']['c']
-     *
-     * @param string $path
-     * @return mixed
      */
-    public function getDataByPath($path)
+    public function getDataByPath(string $path): mixed
     {
         $keys = explode('/', (string) $path);
 
@@ -357,10 +347,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Get object data by particular key
-     *
-     * @return mixed
      */
-    public function getDataByKey(string $key)
+    public function getDataByKey(string $key): mixed
     {
         return $this->_getData($key);
     }
@@ -369,9 +357,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Get value from _data array without parse key
      *
      * @param   string $key
-     * @return  mixed
      */
-    protected function _getData($key)
+    protected function _getData(?string $key): mixed
     {
         return $this->_data[$key] ?? null;
     }
@@ -380,10 +367,9 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Set object data with calling setter method
      *
      * @param string $key
-     * @param mixed $args
      * @return $this
      */
-    public function setDataUsingMethod($key, $args = []): static
+    public function setDataUsingMethod(?string $key, mixed $args = []): static
     {
         $method = 'set' . $this->_camelize($key);
         if (!method_exists($this, $method)) {
@@ -398,10 +384,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Get object data by key with calling getter method
      *
      * @param string $key
-     * @param mixed $args
-     * @return mixed
      */
-    public function getDataUsingMethod($key, $args = null)
+    public function getDataUsingMethod(?string $key, mixed $args = null): mixed
     {
         $method = 'get' . $this->_camelize($key);
         if (!method_exists($this, $method)) {
@@ -412,12 +396,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Fast get data or set default if value is not available
-     *
-     * @param string $key
-     * @param mixed $default
-     * @return mixed
      */
-    public function getDataSetDefault($key, $default)
+    public function getDataSetDefault(string $key, mixed $default): mixed
     {
         $this->_data[$key] ??= $default;
         return $this->_data[$key];
@@ -429,7 +409,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * @param string $key
      */
-    public function hasData($key = ''): bool
+    public function hasData(false|int|string|null $key = ''): bool
     {
         if (empty($key) || !is_string($key)) {
             return !empty($this->_data);
@@ -443,7 +423,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param  list<string> $arrAttributes array of required attributes
      * @return array<array-key, mixed>
      */
-    public function __toArray(array $arrAttributes = [])
+    public function __toArray(array $arrAttributes = []): array
     {
         if (empty($arrAttributes)) {
             return $this->_data;
@@ -466,7 +446,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param list<string> $arrAttributes
      * @return array<array-key, mixed>
      */
-    public function toArray(array $arrAttributes = [])
+    public function toArray(array $arrAttributes = []): array
     {
         return $this->__toArray($arrAttributes);
     }
@@ -478,7 +458,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param   list<string> $elements
      * @return  array<string, mixed>
      */
-    protected function _prepareArray(&$arr, array $elements = []): array
+    protected function _prepareArray(array &$arr, array $elements = []): array
     {
         foreach ($elements as $element) {
             $arr[$element] ??= null;
@@ -668,9 +648,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Attribute setter (deprecated)
-     * @param mixed $value
      */
-    public function __set(string $var, $value)
+    public function __set(string $var, mixed $value)
     {
         $var = $this->_underscore($var);
         $this->setData($var, $value);
@@ -716,9 +695,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Each value is HTML-escaped, quotes included. Existing entities are not encoded again.
      *
      * @param   list<string> $attributes
-     * @return  string
      */
-    public function serialize($attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"')
+    public function serialize(array $attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"'): string
     {
         $data = [];
         if (empty($attributes)) {
@@ -748,11 +726,11 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Present object data as string in debug mode
      *
-     * @param mixed $data
+     * @param array<mixed>|null $data
      * @param array<int, true> $objects
      * @return string|array<array-key, mixed>
      */
-    public function debug($data = null, &$objects = []): string|array
+    public function debug(?array $data = null, array &$objects = []): string|array
     {
         if (is_null($data)) {
             $hash = spl_object_id($this);
@@ -840,7 +818,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param string $field
      * @return $this
      */
-    public function flagDirty($field, bool $flag = true): static
+    public function flagDirty(?string $field, bool $flag = true): static
     {
         if (is_null($field)) {
             foreach ($this->getData() as $field => $value) {

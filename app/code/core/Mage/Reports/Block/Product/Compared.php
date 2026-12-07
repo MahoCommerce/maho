@@ -23,10 +23,10 @@ class Mage_Reports_Block_Product_Compared extends Mage_Reports_Block_Product_Abs
     /**
      * Retrieve page size (count)
      *
-     * @return int
+     * @return int|array<mixed>
      */
     #[\Override]
-    public function getPageSize()
+    public function getPageSize(): array|int|string|null
     {
         if ($this->hasData('page_size')) {
             return $this->getData('page_size');
@@ -37,11 +37,9 @@ class Mage_Reports_Block_Product_Compared extends Mage_Reports_Block_Product_Abs
     /**
      * Prepare to html
      * Check has compared products
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!Mage::helper('reports')->isProductCompareEnabled()) {
             return '';

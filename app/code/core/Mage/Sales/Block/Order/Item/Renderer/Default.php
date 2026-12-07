@@ -22,10 +22,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getItem()
+    public function getItem(): mixed
     {
         return $this->_getData('item');
     }
@@ -35,15 +32,12 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->getOrderItem()->getOrder();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getOrderItem()
+    public function getOrderItem(): mixed
     {
         if ($this->getItem() instanceof Mage_Sales_Model_Order_Item) {
             return $this->getItem();
@@ -75,7 +69,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
      * @param string|list<string>|ItemOption $optionValue a value, a list of values, or an option with its value
      * @return array{value: string|list<string>, full_view?: string}
      */
-    public function getFormatedOptionValue($optionValue): array
+    public function getFormatedOptionValue(array|string $optionValue): array
     {
         $optionInfo = [];
 
@@ -130,7 +124,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
      *
      * @return string
      */
-    public function getSku()
+    public function getSku(): ?string
     {
         /*if ($this->getOrderItem()->getProductType() == Mage_Catalog_Model_Product_Type::TYPE_CONFIGURABLE) {
             return $this->getOrderItem()->getProductOptionByCode('simple_sku');

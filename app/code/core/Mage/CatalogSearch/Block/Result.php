@@ -34,7 +34,7 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_CatalogSearch_Helper_Data $helper */
         $helper = $this->helper('catalogsearch');
@@ -73,9 +73,9 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
     /**
      * Retrieve search list toolbar block
      *
-     * @return Mage_Catalog_Block_Product_List
+     * @return Mage_Catalog_Block_Product_List|array<mixed>
      */
-    public function getListBlock()
+    public function getListBlock(): array|false|Mage_Core_Block_Abstract|null
     {
         return $this->getChild('search_result_list');
     }
@@ -151,7 +151,7 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getResultCount()
+    public function getResultCount(): ?string
     {
         if (!$this->getData('result_count')) {
             $size = $this->_getProductCollection()->getSize();
@@ -166,7 +166,7 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getNoResultText()
+    public function getNoResultText(): ?string
     {
         if (Mage::helper('catalogsearch')->isMinQueryLength()) {
             return Mage::helper('catalogsearch')->__(

@@ -67,10 +67,8 @@ class Mage_Core_Model_Message_Collection
 
     /**
      * Get first even message by identifier
-     *
-     * @return Mage_Core_Model_Message_Abstract|void
      */
-    public function getMessageByIdentifier(string $identifier)
+    public function getMessageByIdentifier(string $identifier): ?Mage_Core_Model_Message_Abstract
     {
         foreach ($this->_messages as $messages) {
             foreach ($messages as $message) {
@@ -79,6 +77,7 @@ class Mage_Core_Model_Message_Collection
                 }
             }
         }
+        return null;
     }
 
     /**
@@ -165,10 +164,8 @@ class Mage_Core_Model_Message_Collection
 
     /**
      * Retrieve messages count
-     *
-     * @param string|null $type
      */
-    public function count($type = null): int
+    public function count(?string $type = null): int
     {
         if ($type) {
             if (isset($this->_messages[$type])) {

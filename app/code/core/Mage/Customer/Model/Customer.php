@@ -243,7 +243,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadByEmail($customerEmail): static
+    public function loadByEmail(int|string|null $customerEmail): static
     {
         $this->_getResource()->loadByEmail($this, $customerEmail);
         return $this;
@@ -284,10 +284,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Set time when password was changed to invalidate other sessions
      *
-     * @param int $time
      * @return $this
      */
-    public function setPasswordCreatedAt($time): static
+    public function setPasswordCreatedAt(int $time): static
     {
         $this->setData('password_created_at', $time);
         if (session_status() === PHP_SESSION_ACTIVE) {
@@ -333,10 +332,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve customer address by address id
-     *
-     * @param   int|null $addressId
      */
-    public function getAddressById($addressId): Mage_Customer_Model_Address
+    public function getAddressById(?int $addressId): Mage_Customer_Model_Address
     {
         $address = Mage::getModel('customer/address')->load($addressId);
         if ($this->getId() == $address->getParentId()) {
@@ -352,7 +349,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getAddressItemById($addressId): ?\Maho\DataObject
+    public function getAddressItemById(int|string|null $addressId): ?\Maho\DataObject
     {
         return $this->getAddressesCollection()->getItemById($addressId);
     }
@@ -369,9 +366,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Customer addresses collection
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Customer_Model_Resource_Address_Collection
      */
-    public function getAddressesCollection()
+    public function getAddressesCollection(): Mage_Customer_Model_Resource_Address_Collection
     {
         if ($this->_addressesCollection === null) {
             $this->_addressesCollection = $this->getAddressCollection()
@@ -416,11 +412,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Get customer attribute model object
      *
-     * @param string $attributeCode
      * @throws Mage_Core_Exception
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|null
      */
-    public function getAttribute($attributeCode)
+    public function getAttribute(string $attributeCode): mixed
     {
         $this->getAttributes();
         return $this->_attributes[$attributeCode] ?? null;
@@ -437,7 +432,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param string $password
      * @return $this
      */
-    public function setPassword(#[\SensitiveParameter] $password): static
+    public function setPassword(#[\SensitiveParameter] int|string|null $password): static
     {
         $this->setData('password', $password);
         $this->setPasswordHash($this->hashPassword($password));
@@ -506,7 +501,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address|false
      * @throws Mage_Core_Exception
      */
-    public function getPrimaryAddress($attributeCode)
+    public function getPrimaryAddress(string $attributeCode): Mage_Customer_Model_Address|false
     {
         $primaryAddress = $this->getAddressesCollection()->getItemById($this->getData($attributeCode));
 
@@ -519,7 +514,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getPrimaryBillingAddress()
+    public function getPrimaryBillingAddress(): false|Mage_Customer_Model_Address|null
     {
         return $this->getPrimaryAddress('default_billing');
     }
@@ -530,7 +525,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getDefaultBillingAddress()
+    public function getDefaultBillingAddress(): ?Mage_Customer_Model_Address
     {
         return $this->getPrimaryBillingAddress();
     }
@@ -541,7 +536,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getPrimaryShippingAddress()
+    public function getPrimaryShippingAddress(): false|Mage_Customer_Model_Address|null
     {
         return $this->getPrimaryAddress('default_shipping');
     }
@@ -552,7 +547,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getDefaultShippingAddress()
+    public function getDefaultShippingAddress(): ?Mage_Customer_Model_Address
     {
         return $this->getPrimaryShippingAddress();
     }
@@ -973,7 +968,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getGroupId()
+    public function getGroupId(): ?int
     {
         if (!$this->hasData('group_id')) {
             $storeId = $this->getStoreId() ?: Mage::app()->getStore()->getId();
@@ -989,7 +984,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTaxClassId()
+    public function getTaxClassId(): ?int
     {
         if (!$this->getData('tax_class_id')) {
             $this->setTaxClassId(Mage::getModel('customer/group')->getTaxClassId($this->getGroupId()));
@@ -1003,7 +998,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param Mage_Core_Model_Store|int $store
      * @throws Mage_Core_Exception
      */
-    public function isInStore($store): bool
+    public function isInStore(int|Mage_Core_Model_Store|null $store): bool
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $storeId = $store->getId();
@@ -1021,7 +1016,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Core_Model_Store
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore($this->getStoreId());
     }
@@ -1493,9 +1488,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Print error
      *
-     * @return false|void
+     * @return false|null
      */
-    public function printError(?string $error, ?int $line = null)
+    public function printError(?string $error, ?int $line = null): ?false
     {
         if ($error == null) {
             return false;
@@ -1509,6 +1504,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             echo '<small>, Line: <b>' . Mage::helper('core')->escapeHtml((string) $line) . '</b></small>';
         }
         echo '</li>';
+        return null;
     }
 
     /**
@@ -1553,7 +1549,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Prepare customer for delete
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
@@ -1598,10 +1594,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Set is deleteable flag
      *
-     * @param bool $value
      * @return $this
      */
-    public function setIsDeleteable($value): static
+    public function setIsDeleteable(bool $value): static
     {
         $this->_isDeleteable = (bool) $value;
         return $this;
@@ -1618,10 +1613,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Set is readonly flag
      *
-     * @param bool $value
      * @return $this
      */
-    public function setIsReadonly($value): static
+    public function setIsReadonly(bool $value): static
     {
         $this->_isReadonly = (bool) $value;
         return $this;
@@ -1654,9 +1648,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Return Entity Type instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType()
+    public function getEntityType(): Mage_Eav_Model_Entity_Type
     {
         return $this->_getResource()->getEntityType();
     }
@@ -1667,7 +1660,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return int
      * @throws Mage_Core_Exception
      */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): ?int
     {
         $entityTypeId = $this->getData('entity_type_id');
         if (!$entityTypeId) {
@@ -1683,7 +1676,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return int
      * @throws Mage_Core_Exception
      */
-    protected function _getWebsiteStoreId(int|string|null $defaultStoreId = null)
+    protected function _getWebsiteStoreId(int|string|null $defaultStoreId = null): false|int|string|null
     {
         if ($this->getWebsiteId() != 0 && empty($defaultStoreId)) {
             $storeIds = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();

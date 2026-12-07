@@ -42,7 +42,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_disabledAttrs = ['default_billing', 'default_shipping'];
+    protected array $_disabledAttrs = ['default_billing', 'default_shipping'];
 
     /**
      * Attributes with index (not label) value.
@@ -50,7 +50,7 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_indexValueAttributes = ['group_id', 'website_id', 'store_id'];
+    protected array $_indexValueAttributes = ['group_id', 'website_id', 'store_id'];
 
     /**
      * Permanent entity columns.

@@ -110,7 +110,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
@@ -198,7 +198,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
      *
      * @return string
      */
-    public function getGridJsObject()
+    public function getGridJsObject(): ?string
     {
         return $this->getChild('grid')->getJsObjectName();
     }

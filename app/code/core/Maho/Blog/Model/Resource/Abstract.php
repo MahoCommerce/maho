@@ -18,7 +18,7 @@ abstract class Maho_Blog_Model_Resource_Abstract extends Mage_Eav_Model_Entity_A
      * @param Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute
      */
     #[\Override]
-    protected function _saveAttribute($object, $attribute, $value)
+    protected function _saveAttribute(\Maho\DataObject $object, $attribute, mixed $value): static
     {
         parent::_saveAttribute($object, $attribute, $value);
 

@@ -42,7 +42,7 @@ class Mage_Payment_Model_Method_Checkmo extends Mage_Payment_Model_Method_Abstra
     /**
      * @return string
      */
-    public function getPayableTo()
+    public function getPayableTo(): ?string
     {
         return $this->getConfigData('payable_to');
     }
@@ -50,7 +50,7 @@ class Mage_Payment_Model_Method_Checkmo extends Mage_Payment_Model_Method_Abstra
     /**
      * @return string
      */
-    public function getMailingAddress()
+    public function getMailingAddress(): ?string
     {
         return $this->getConfigData('mailing_address');
     }

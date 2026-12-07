@@ -192,7 +192,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      *
      * @param string $value
      */
-    protected function _checkFlag($value): bool
+    protected function _checkFlag(string|true|null $value): bool
     {
         return ($value == 1)
             || preg_match('/^(yes|y|true)$/i', $value);
@@ -200,10 +200,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Get data model (used to store data between installation steps
-     *
-     * @return Mage_Install_Model_Installer_Data
      */
-    protected function _getDataModel()
+    protected function _getDataModel(): Mage_Install_Model_Installer_Data
     {
         $this->_dataModel ??= Mage::getModel('install/installer_data');
         return $this->_dataModel;

@@ -54,7 +54,7 @@ class Maho_Giftcard_Block_Adminhtml_Catalog_Product_Edit_Tab_Giftcard extends Ma
      * Get tab label
      */
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return $this->__('Gift Card');
     }
@@ -63,7 +63,7 @@ class Maho_Giftcard_Block_Adminhtml_Catalog_Product_Edit_Tab_Giftcard extends Ma
      * Get tab title
      */
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->__('Gift Card Options');
     }

@@ -304,7 +304,7 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
      *
      * @return array|mixed
      */
-    protected function _getUsers(int $id)
+    protected function _getUsers(int $id): mixed
     {
         if ($this->getRequest()->getParam('in_role_users') != '') {
             return $this->getRequest()->getParam('in_role_users');

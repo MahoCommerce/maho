@@ -44,18 +44,16 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('product');
     }
 
     /**
      * Render HTML
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         return $this->toHtml();
@@ -77,7 +75,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
      *
      * @return \Maho\Data\Form\Element\AbstractElement
      */
-    public function getElement()
+    public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
         return $this->_element;
     }
@@ -247,10 +245,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve customized price column header
      *
-     * @param string $default
      * @return string
      */
-    public function getPriceColumnHeader($default)
+    public function getPriceColumnHeader(string $default): ?string
     {
         if ($this->hasData('price_column_header')) {
             return $this->getData('price_column_header');
@@ -261,10 +258,9 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     /**
      * Retrieve customized price column header
      *
-     * @param string $default
      * @return string
      */
-    public function getPriceValidation($default)
+    public function getPriceValidation(string $default): ?string
     {
         if ($this->hasData('price_validation')) {
             return $this->getData('price_validation');
@@ -277,7 +273,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
      *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): mixed
     {
         return $this->getElement()->getEntityAttribute();
     }

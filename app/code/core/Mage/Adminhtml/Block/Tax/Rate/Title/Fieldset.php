@@ -14,7 +14,7 @@
 class Mage_Adminhtml_Block_Tax_Rate_Title_Fieldset extends \Maho\Data\Form\Element\Fieldset
 {
     #[\Override]
-    public function getChildrenHtml()
+    public function getChildrenHtml(): string
     {
         return Mage::getBlockSingleton('adminhtml/tax_rate_title')->toHtml();
     }

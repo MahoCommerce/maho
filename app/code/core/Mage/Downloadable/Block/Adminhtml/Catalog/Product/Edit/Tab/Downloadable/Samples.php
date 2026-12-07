@@ -24,7 +24,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('current_product');
     }
@@ -41,10 +41,8 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
 
     /**
      * Retrieve Add Button HTML
-     *
-     * @return string
      */
-    public function getAddButtonHtml()
+    public function getAddButtonHtml(): string
     {
         $addButton = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([
@@ -116,7 +114,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
      *
      * @return string
      */
-    public function getSamplesTitle()
+    public function getSamplesTitle(): ?string
     {
         return Mage::getStoreConfig(Mage_Downloadable_Model_Sample::XML_PATH_SAMPLES_TITLE);
     }

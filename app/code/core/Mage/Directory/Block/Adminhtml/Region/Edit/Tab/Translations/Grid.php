@@ -19,7 +19,7 @@ class Mage_Directory_Block_Adminhtml_Region_Edit_Tab_Translations_Grid extends M
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $region = Mage::registry('current_region');
         $collection = $region->getTranslationCollection();
@@ -28,7 +28,7 @@ class Mage_Directory_Block_Adminhtml_Region_Edit_Tab_Translations_Grid extends M
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('locale', [
             'header' => Mage::helper('directory')->__('Locale'),
@@ -47,7 +47,7 @@ class Mage_Directory_Block_Adminhtml_Region_Edit_Tab_Translations_Grid extends M
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('id');
         $this->getMassactionBlock()->setFormFieldName('locale_id');

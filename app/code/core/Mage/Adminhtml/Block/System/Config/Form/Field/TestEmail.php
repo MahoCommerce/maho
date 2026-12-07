@@ -27,11 +27,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_TestEmail extends Mage_Admin
 
     /**
      * Unset some non-related element parameters
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $element->unsScope()->unsCanUseWebsiteValue()->unsCanUseDefaultValue();
         return parent::render($element);
@@ -39,11 +37,9 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_TestEmail extends Mage_Admin
 
     /**
      * Get the button and scripts contents
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $originalData = $element->getOriginalData();
         $this->addData([

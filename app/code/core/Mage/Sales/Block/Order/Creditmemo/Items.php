@@ -15,23 +15,17 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
-     */
-    public function getPrintCreditmemoUrl($creditmemo): string
+    public function getPrintCreditmemoUrl(Mage_Sales_Model_Order_Creditmemo $creditmemo): string
     {
         return Mage::getUrl('*/*/printCreditmemo', ['creditmemo_id' => $creditmemo->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getPrintAllCreditmemosUrl($order): string
+    public function getPrintAllCreditmemosUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/printCreditmemo', ['order_id' => $order->getId()]);
     }
@@ -39,10 +33,9 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
     /**
      * Get creditmemo totals block html
      *
-     * @param   Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return  string
      */
-    public function getTotalsHtml($creditmemo)
+    public function getTotalsHtml(Mage_Sales_Model_Order_Creditmemo $creditmemo): ?string
     {
         $totals = $this->getChild('creditmemo_totals');
         $html = '';
@@ -56,10 +49,9 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
     /**
      * Get html of creditmemo comments block
      *
-     * @param   Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return  string
      */
-    public function getCommentsHtml($creditmemo)
+    public function getCommentsHtml(Mage_Sales_Model_Order_Creditmemo $creditmemo): ?string
     {
         $html = '';
         $comments = $this->getChild('creditmemo_comments');

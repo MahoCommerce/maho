@@ -14,10 +14,8 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
 {
     /**
      * Store Id
-     *
-     * @var int
      */
-    protected $_storeId    = 0;
+    protected int $_storeId    = 0;
 
     /**
      *  Define resource model
@@ -35,7 +33,7 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -46,7 +44,7 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string
     {
         return $this->_storeId;
     }

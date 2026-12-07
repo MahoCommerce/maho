@@ -108,7 +108,7 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
      *
      * @throws Mage_Api2_Exception
      */
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $address = $this->_loadCustomerAddressById($this->getRequest()->getParam('id'));
         $validator = $this->_getValidator();
@@ -144,7 +144,7 @@ abstract class Mage_Customer_Model_Api2_Customer_Address_Rest extends Mage_Custo
     /**
      * Delete customer
      */
-    protected function _delete()
+    protected function _delete(): void
     {
         $address = $this->_loadCustomerAddressById($this->getRequest()->getParam('id'));
 

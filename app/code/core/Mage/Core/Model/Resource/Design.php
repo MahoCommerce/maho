@@ -29,7 +29,7 @@ class Mage_Core_Model_Resource_Design extends Mage_Core_Model_Resource_Db_Abstra
      * @throws Mage_Core_Exception_Conflict when the dates overlap another change of the same store view
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $this->addDateErrors($object, new Mage_Core_Exception_Input())->throwIfErrors();
 

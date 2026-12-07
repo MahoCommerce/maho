@@ -103,7 +103,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
      * @param \Maho\DataObject $parameter
      * @return \Maho\Data\Form\Element\AbstractElement|false
      */
-    protected function _addField($parameter): \Maho\Data\Form\Element\AbstractElement|false
+    protected function _addField(mixed $parameter): \Maho\Data\Form\Element\AbstractElement|false
     {
         $form = $this->getForm();
         $fieldset = $this->getMainFieldset(); //$form->getElement('options_fieldset');

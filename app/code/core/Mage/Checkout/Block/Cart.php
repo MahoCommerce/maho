@@ -38,7 +38,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
     /**
      * @return float|int|mixed
      */
-    public function getItemsSummaryQty()
+    public function getItemsSummaryQty(): mixed
     {
         return $this->getQuote()->getItemsSummaryQty();
     }
@@ -46,7 +46,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
     /**
      * @return bool|mixed
      */
-    public function isWishlistActive()
+    public function isWishlistActive(): mixed
     {
         $isActive = $this->_getData('is_wishlist_active');
         if ($isActive === null) {
@@ -73,7 +73,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
     /**
      * @return mixed|string
      */
-    public function getContinueShoppingUrl()
+    public function getContinueShoppingUrl(): mixed
     {
         $url = $this->getData('continue_shopping_url');
         if (is_null($url)) {
@@ -111,10 +111,9 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
      * Return HTML of checkout method (link, button etc.)
      *
      * @param string $name Block name in layout
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getMethodHtml($name)
+    public function getMethodHtml(string $name): string
     {
         $block = $this->getLayout()->getBlock($name);
         if (!$block) {

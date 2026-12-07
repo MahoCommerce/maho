@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Catalog_Helper_Form_Wysiwyg extends \Maho\Data\Form\E
      * The buttons are a toolbar on top of the textarea, in one container with it.
      */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $buttons = $this->_getButtonsHtml();
         if ($buttons === '') {
@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Catalog_Helper_Form_Wysiwyg extends \Maho\Data\Form\E
     }
 
     #[\Override]
-    public function getAfterElementHtml()
+    public function getAfterElementHtml(): string
     {
         $html = parent::getAfterElementHtml();
         if ($this->getEntityAttribute()->getIsWysiwygEnabled()) {

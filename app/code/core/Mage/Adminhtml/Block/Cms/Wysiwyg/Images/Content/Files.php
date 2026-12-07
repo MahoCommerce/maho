@@ -40,7 +40,7 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      *
      * @return string
      */
-    public function getFileId(\Maho\DataObject $file)
+    public function getFileId(\Maho\DataObject $file): int|string|null
     {
         return $file->getId();
     }
@@ -50,7 +50,7 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      *
      * @return string
      */
-    public function getFileThumbUrl(\Maho\DataObject $file)
+    public function getFileThumbUrl(\Maho\DataObject $file): ?string
     {
         return $file->getThumbUrl();
     }
@@ -60,7 +60,7 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      *
      * @return string
      */
-    public function getFileName(\Maho\DataObject $file)
+    public function getFileName(\Maho\DataObject $file): ?string
     {
         return $file->getName();
     }
@@ -70,7 +70,7 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      *
      * @return string
      */
-    public function getFileWidth(\Maho\DataObject $file)
+    public function getFileWidth(\Maho\DataObject $file): ?string
     {
         return $file->getWidth();
     }
@@ -80,7 +80,7 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      *
      * @return string
      */
-    public function getFileHeight(\Maho\DataObject $file)
+    public function getFileHeight(\Maho\DataObject $file): ?string
     {
         return $file->getHeight();
     }
@@ -90,7 +90,7 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      *
      * @return string
      */
-    public function getFileShortName(\Maho\DataObject $file)
+    public function getFileShortName(\Maho\DataObject $file): ?string
     {
         return $file->getShortName();
     }
@@ -109,7 +109,7 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      * Return current media type based on request or data
      * @return string
      */
-    protected function _getMediaType()
+    protected function _getMediaType(): ?string
     {
         if ($this->hasData('media_type')) {
             return $this->_getData('media_type');

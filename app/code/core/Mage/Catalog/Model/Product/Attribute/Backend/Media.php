@@ -64,7 +64,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @param array<string, DbValue> $image
      * @return DbValue
      */
-    protected function _getDefaultValue(string $key, array &$image)
+    protected function _getDefaultValue(string $key, array &$image): mixed
     {
         return $image[$key . '_default'] ?? '';
     }
@@ -197,10 +197,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Retrieve renamed image name
-     *
-     * @return string
      */
-    public function getRenamedImage(string $file)
+    public function getRenamedImage(string $file): string
     {
         return $this->_renamedImages[$file] ?? $file;
     }
@@ -559,7 +557,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      *
      * @param string $file
      */
-    protected function _moveImageFromTmp($file): string
+    protected function _moveImageFromTmp(?string $file): string
     {
         if (strrpos($file, '.tmp') == strlen($file) - 4) {
             $file = substr($file, 0, -4);
@@ -603,7 +601,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @param string $file
      * @throws Mage_Core_Exception
      */
-    protected function _copyImage($file): string
+    protected function _copyImage(?string $file): string
     {
         $mount = $this->_getMount();
         if (!is_string($file)

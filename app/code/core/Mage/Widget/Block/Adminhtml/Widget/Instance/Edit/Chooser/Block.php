@@ -20,12 +20,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     /**
      * @var \Maho\Simplexml\Element[]
      */
-    protected $_layoutHandleUpdates = [];
+    protected array $_layoutHandleUpdates = [];
 
-    /**
-     * @var SimpleXMLElement
-     */
-    protected $_layoutHandleUpdatesXml = null;
+    protected false|SimpleXMLElement|null $_layoutHandleUpdatesXml = null;
 
     /** @var list<string> */
     protected array $_layoutHandle = [];
@@ -99,7 +96,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      * @return string
      */
     #[\Override]
-    public function getArea()
+    public function getArea(): ?string
     {
         if (!$this->_getData('area')) {
             return Mage_Core_Model_Design_Package::DEFAULT_AREA;
@@ -112,7 +109,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      *
      * @return string
      */
-    public function getPackage()
+    public function getPackage(): ?string
     {
         if (!$this->_getData('package')) {
             return Mage_Core_Model_Design_Package::DEFAULT_PACKAGE;
@@ -125,7 +122,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
      *
      * @return string
      */
-    public function getTheme()
+    public function getTheme(): ?string
     {
         if (!$this->_getData('theme')) {
             return Mage_Core_Model_Design_Package::DEFAULT_THEME;

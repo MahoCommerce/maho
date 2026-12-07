@@ -93,10 +93,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get Weee Tax Configuration Type
      *
-     * @param   bool|int|Mage_Core_Model_Store|null|string $store
-     * @return  int
+     * @return  int|array<mixed>
      */
-    public function getTaxType($store = null)
+    public function getTaxType(Mage_Core_Model_Store|bool|int|string|null $store = null): array|int|string|null
     {
         return Mage::getStoreConfig('tax/weee/apply_vat', $store);
     }
@@ -467,7 +466,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function getOriginalAmount($product): float|int
+    public function getOriginalAmount(?Mage_Catalog_Model_Product $product): float|int
     {
         if ($this->isEnabled()) {
             return Mage::getModel('weee/tax')->getWeeeAmount($product, null, null, null, false, true);
@@ -535,10 +534,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check if fixed taxes are used in system
      *
-     * @param bool|int|Mage_Core_Model_Store|null|string $store
      * @return bool
      */
-    public function isEnabled($store = null)
+    public function isEnabled(Mage_Core_Model_Store|bool|int|string|null $store = null): mixed
     {
         if ($store == null && $this->_store) {
             //This is needed when order is created from backend
@@ -611,7 +609,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract $item
      * @return float
      */
-    public function getWeeeTaxInclTax($item): int|float
+    public function getWeeeTaxInclTax(?Mage_Core_Model_Abstract $item): int|float
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
         $totalWeeeTaxIncTaxApplied = 0;
@@ -643,7 +641,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Core_Model_Abstract $item
      * @return float
      */
-    public function getRowWeeeTaxInclTax($item): int|float
+    public function getRowWeeeTaxInclTax(?Mage_Core_Model_Abstract $item): int|float
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
         $totalWeeeTaxIncTaxApplied = 0;
@@ -738,10 +736,8 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate row weee amount for an order, invoice or credit memo item
      * The returned value may contain discount if the discount is not included in
      * the discount for subtotal
-     *
-     * @param mixed $item
      */
-    public function getRowWeeeAmountAfterDiscount($item): float
+    public function getRowWeeeAmountAfterDiscount(Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Shipment_Item|null $item): float
     {
         return $this->getDiscountedRowAmount($item, 'row_amount', 'weee_discount');
     }
@@ -750,10 +746,8 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate base row weee amount for an order, invoice or credit memo item
      * The returned value may contain discount if the discount is not included in
      * the discount for subtotal
-     *
-     * @param mixed $item
      */
-    public function getBaseRowWeeeAmountAfterDiscount($item): float
+    public function getBaseRowWeeeAmountAfterDiscount(Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Shipment_Item|null $item): float
     {
         return $this->getDiscountedRowAmount($item, 'base_row_amount', 'base_weee_discount');
     }

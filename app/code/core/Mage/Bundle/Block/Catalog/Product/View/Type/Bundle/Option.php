@@ -137,7 +137,7 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!$this->hasData('product')) {
             $this->setData('product', Mage::registry('current_product'));
@@ -196,11 +196,8 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
 
     /**
      * Set JS validation container for element
-     *
-     * @param string $elementId
-     * @param string $containerId
      */
-    public function setValidationContainer($elementId, $containerId): string
+    public function setValidationContainer(string $elementId, string $containerId): string
     {
         return '<script>
             document.getElementById(\'' . $elementId . '\').advaiceContainer = \'' . $containerId . '\';
@@ -214,7 +211,7 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
      * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function formatPriceString(float $price, bool $includeContainer = true)
+    public function formatPriceString(float $price, bool $includeContainer = true): ?string
     {
         $taxHelper  = Mage::helper('tax');
         /** @var Mage_Core_Helper_Data $coreHelper */

@@ -47,7 +47,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
@@ -74,7 +74,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $allowProductTypes = [];
         $allowProductTypeNodes = Mage::getConfig()
@@ -98,7 +98,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('in_products', [
             'header_css_class' => 'a-center',
@@ -178,7 +178,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
      * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): ?string
     {
         return $this->_getData('grid_url') ?: $this->getUrl('*/*/superGroupGridOnly', ['_current' => true]);
     }
@@ -217,12 +217,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('catalog')->__('Associated Products');
     }
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('catalog')->__('Associated Products');
     }

@@ -44,7 +44,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
     /**
      * @param int|int[]|Mage_Core_Model_Store $store
      */
-    public function addStoreFilter($store, bool $withAdmin = true): self
+    public function addStoreFilter(array|int|Mage_Core_Model_Store|null $store, bool $withAdmin = true): self
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $store = [$store->getId()];
@@ -85,7 +85,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
     }
 
     #[\Override]
-    protected function _afterLoad(): self
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 
@@ -109,7 +109,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
 
     /**
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
-     * @param int|string|SqlCondition|null $condition
+     * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
      * @param string $joinType
      * @return $this
      */
@@ -127,7 +127,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
     }
 
     /**
-     * @param array<string>|string|int $attribute
+     * @param array<string>|int|string|false|null $attribute
      * @param bool|string $joinType
      * @return $this
      */
@@ -157,7 +157,7 @@ class Maho_Blog_Model_Resource_Category_Collection extends Mage_Eav_Model_Entity
     }
 
     #[\Override]
-    protected function _initSelect(): self
+    protected function _initSelect(): static
     {
         parent::_initSelect();
 

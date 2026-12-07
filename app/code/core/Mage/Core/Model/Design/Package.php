@@ -20,7 +20,7 @@
  *     _type?: string,
  *     _area?: string,
  *     _package?: string,
- *     _theme?: string,
+ *     _theme?: string|null,
  *     _store?: Mage_Core_Model_Store|int|string|null,
  *     _default?: bool|string,
  *     _relative?: bool|string,
@@ -60,10 +60,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Package name
-     *
-     * @var string
      */
-    protected $_name;
+    protected ?string $_name = null;
 
     /**
      * Package theme of each type: layout, template, skin, locale and default
@@ -120,7 +118,7 @@ class Mage_Core_Model_Design_Package
      *
      * @return string|integer|Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): int|Mage_Core_Model_Store|string|null
     {
         return $this->_store ?? Mage::app()->getStore();
     }
@@ -152,7 +150,7 @@ class Mage_Core_Model_Design_Package
      * @param  string $name
      * @return $this
      */
-    public function setPackageName($name = ''): static
+    public function setPackageName(?string $name = ''): static
     {
         if (empty($name)) {
             // see, if exceptions for user-agents defined in config
@@ -243,10 +241,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Retrieve package name
-     *
-     * @return string
      */
-    public function getPackageName()
+    public function getPackageName(): string
     {
         if ($this->_name === null) {
             $this->setPackageName();
@@ -256,9 +252,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * @param string $packageName
-     * @param string $area
      */
-    public function designPackageExists($packageName, $area = self::DEFAULT_AREA): bool
+    public function designPackageExists(?string $packageName, string $area = self::DEFAULT_AREA): bool
     {
         return true;
     }
@@ -291,10 +286,9 @@ class Mage_Core_Model_Design_Package
     }
 
     /**
-     * @param string $type
      * @return string
      */
-    public function getTheme($type)
+    public function getTheme(string $type): ?string
     {
         if (empty($this->_theme[$type])) {
             $this->_theme[$type] = Mage::getStoreConfig('design/theme/' . $type, $this->getStore());

@@ -268,7 +268,7 @@ class Attributes extends AbstractImporter
         $sets = $row['sets'];
         if (in_array('*', $sets, true)) {
             $sets = array_map(
-                static fn($set) => $set->getAttributeSetName(),
+                static fn(\Mage_Core_Model_Abstract $set) => $set->getAttributeSetName(),
                 iterator_to_array(Mage::getResourceModel('eav/entity_attribute_set_collection')->setEntityTypeFilter($entityTypeId)),
             );
         }

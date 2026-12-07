@@ -59,7 +59,7 @@ final class CustomAttributes
         switch ($attribute->getFrontendInput()) {
             case 'multiselect':
                 $items = is_array($value) ? $value : explode(',', (string) $value);
-                return array_values(array_map($optionId, array_filter($items, fn($item): bool => $item !== null && $item !== '')));
+                return array_values(array_map($optionId, array_filter($items, fn(mixed $item): bool => $item !== null && $item !== '')));
             case 'multiline':
                 return is_array($value) ? array_values(array_map(strval(...), $value)) : explode("\n", (string) $value);
             case 'boolean':

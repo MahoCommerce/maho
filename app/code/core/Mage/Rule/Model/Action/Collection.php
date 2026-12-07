@@ -35,7 +35,7 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
      * @return ActionArray
      */
     #[\Override]
-    public function asArray(array $arrAttributes = [])
+    public function asArray(array $arrAttributes = []): ?array
     {
         $out = parent::asArray();
 

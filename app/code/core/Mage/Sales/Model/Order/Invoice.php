@@ -58,12 +58,12 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     /**
      * @var Mage_Sales_Model_Resource_Order_Invoice_Item_Collection|Mage_Sales_Model_Order_Invoice_Item[]|null
      */
-    protected $_items;
+    protected ?Mage_Sales_Model_Resource_Order_Invoice_Item_Collection $_items = null;
 
     /**
      * @var Mage_Sales_Model_Resource_Order_Invoice_Comment_Collection|Mage_Sales_Model_Order_Invoice_Comment[]|null
      */
-    protected $_comments;
+    protected ?Mage_Sales_Model_Resource_Order_Invoice_Comment_Collection $_comments = null;
 
     protected ?Mage_Sales_Model_Order $_order = null;
 
@@ -167,10 +167,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the increment_id of the order
-     *
-     * @return string
      */
-    public function getOrderIncrementId()
+    public function getOrderIncrementId(): string
     {
         return Mage::getModel('sales/order')->getResource()->getIncrementId((int) $this->getOrderId());
     }
@@ -390,9 +388,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * Round price considering delta
      *
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
-     * @return float
      */
-    public function roundPrice(float $price, string $type = 'regular', bool $negative = false)
+    public function roundPrice(float $price, string $type = 'regular', bool $negative = false): float
     {
         if ($price) {
             $this->_rounders[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -408,10 +405,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Get invoice items collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Invoice_Item_Collection
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Sales_Model_Resource_Order_Invoice_Item_Collection
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_invoice_item_collection')
@@ -485,9 +480,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * Retrieve invoice state name by state identifier
      *
      * @param   int $stateId
-     * @return  string
      */
-    public function getStateName($stateId = null)
+    public function getStateName(?int $stateId = null): string
     {
         $stateId ??= $this->getState();
 
@@ -616,11 +610,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @param bool $reload
-     * @return Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
-     */
-    public function getCommentsCollection($reload = false)
+    public function getCommentsCollection(bool $reload = false): Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_invoice_comment_collection')
@@ -860,7 +850,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->_items !== null) {
             /**

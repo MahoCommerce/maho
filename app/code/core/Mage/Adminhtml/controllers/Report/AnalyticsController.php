@@ -21,7 +21,7 @@ class Mage_Adminhtml_Report_AnalyticsController extends Mage_Adminhtml_Controlle
      * download checks that the file belongs to the administrator.
      */
     #[\Override]
-    protected $_publicActions = ['index', 'download'];
+    protected mixed $_publicActions = ['index', 'download'];
 
     #[Maho\Config\Route('/admin/report_analytics/index')]
     public function indexAction(): void

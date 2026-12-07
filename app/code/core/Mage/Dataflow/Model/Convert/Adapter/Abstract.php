@@ -12,17 +12,15 @@ abstract class Mage_Dataflow_Model_Convert_Adapter_Abstract extends Mage_Dataflo
 {
     /**
      * Adapter resource instance
-     *
-     * @var object
      */
-    protected $_resource;
+    protected ?object $_resource = null;
 
     /**
      * Retrieve resource generic method
      *
      * @return object
      */
-    public function getResource()
+    public function getResource(): ?object
     {
         return $this->_resource;
     }
@@ -32,7 +30,7 @@ abstract class Mage_Dataflow_Model_Convert_Adapter_Abstract extends Mage_Dataflo
      *
      * @param object $resource
      */
-    public function setResource($resource): Mage_Dataflow_Model_Convert_Adapter_Abstract
+    public function setResource(mixed $resource): Mage_Dataflow_Model_Convert_Adapter_Abstract
     {
         $this->_resource = $resource;
         return $this;

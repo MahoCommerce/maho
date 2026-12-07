@@ -18,7 +18,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Attributes extends 
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'items_count' => Mage::helper('customersegmentation')->__('Items Count'),

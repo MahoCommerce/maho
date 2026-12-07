@@ -41,10 +41,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Entity adapter.
-     *
-     * @var Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    protected $_entityAdapter;
+    protected ?Mage_ImportExport_Model_Import_Entity_Abstract $_entityAdapter = null;
 
     /**
      * Entity invalidated indexes.
@@ -63,9 +61,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * Create instance of entity adapter and returns it.
      *
      * @throws Mage_Core_Exception
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    protected function _getEntityAdapter()
+    protected function _getEntityAdapter(): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         if (!$this->_entityAdapter) {
             $validTypes = Mage_ImportExport_Model_Config::getModels(self::CONFIG_KEY_ENTITIES);
@@ -169,7 +166,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      *
      * @return string
      */
-    public static function getAttributeType(Mage_Eav_Model_Entity_Attribute $attribute)
+    public static function getAttributeType(Mage_Eav_Model_Entity_Attribute $attribute): ?string
     {
         if ($attribute->usesSource()) {
             return $attribute->getFrontendInput() == 'multiselect'
@@ -207,7 +204,7 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * @throw Mage_Core_Exception
      * @return string
      */
-    public function getEntity()
+    public function getEntity(): ?string
     {
         if (empty($this->_data['entity'])) {
             Mage::throwException(Mage::helper('importexport')->__('Entity is unknown'));

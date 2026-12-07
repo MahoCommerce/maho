@@ -27,10 +27,8 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
 
     /**
      * Config object
-     *
-     * @var Mage_Core_Model_Config_Element
      */
-    protected $_config;
+    protected false|Mage_Core_Model_Config_Element|null $_config = null;
 
     /**
      * Config object as array
@@ -351,7 +349,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      * @return string | false
      */
-    public function getThumbnailPath($filePath, $checkFile = false): string|false
+    public function getThumbnailPath(string $filePath, bool $checkFile = false): string|false
     {
         $root = $this->getHelper()->getStorageRootPath();
         $filePath = trim(str_replace('\\', '/', (string) $filePath), '/');
@@ -374,7 +372,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      * @return string|false
      */
-    public function getThumbnailUrl($filePath, $checkFile = false): false|string
+    public function getThumbnailUrl(string $filePath, bool $checkFile = false): false|string
     {
         $thumbPath = $this->getThumbnailPath($filePath, $checkFile);
         if ($thumbPath === false) {
@@ -442,7 +440,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @param false|string $filePath Path of the file on the media mount
      */
-    public function getThumbsPath($filePath = false): string
+    public function getThumbsPath(bool|string $filePath = false): string
     {
         if (!$filePath) {
             return $this->getThumbnailRoot();
@@ -472,7 +470,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @return Mage_Core_Model_Config_Element
      */
-    public function getConfig()
+    public function getConfig(): false|Mage_Core_Model_Config_Element|null
     {
         if (!$this->_config) {
             $this->_config = Mage::getConfig()->getNode('cms/browser', 'adminhtml');
@@ -498,12 +496,8 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
 
     /**
      * Wysiwyg Config reader
-     *
-     * @param string $key
-     * @param mixed $default
-     * @return mixed
      */
-    public function getConfigData($key, $default = false)
+    public function getConfigData(string $key, mixed $default = false): mixed
     {
         $configArray = $this->getConfigAsArray();
         $key = (string) $key;
@@ -538,10 +532,8 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
 
     /**
      * Simple way to check whether file is image or not based on extension
-     *
-     * @param string $filename
      */
-    public function isImage($filename): bool
+    public function isImage(string $filename): bool
     {
         if (!$this->hasData('_image_extensions')) {
             $this->setData('_image_extensions', $this->getAllowedExtensions('image'));

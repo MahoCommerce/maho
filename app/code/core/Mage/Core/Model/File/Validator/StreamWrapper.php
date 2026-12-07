@@ -32,7 +32,7 @@ class Mage_Core_Model_File_Validator_StreamWrapper
      *
      * @param  string $filePath Path to file
      */
-    public function validate($filePath): bool
+    public function validate(?string $filePath): bool
     {
         if (($pos = strpos($filePath, '://')) > 0) {
             $wrapper = substr($filePath, 0, $pos);

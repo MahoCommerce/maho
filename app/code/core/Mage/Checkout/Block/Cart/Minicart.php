@@ -14,7 +14,7 @@ class Mage_Checkout_Block_Cart_Minicart extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @return int | float
      */
-    public function getSummaryCount()
+    public function getSummaryCount(): float|int|null
     {
         if ($this->getData('summary_qty')) {
             return $this->getData('summary_qty');

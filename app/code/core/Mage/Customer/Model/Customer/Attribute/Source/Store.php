@@ -32,7 +32,7 @@ class Mage_Customer_Model_Customer_Attribute_Source_Store extends Mage_Eav_Model
     }
 
     #[\Override]
-    public function getOptionText($value)
+    public function getOptionText($value): mixed
     {
         if (!$value) {
             $value = '0';

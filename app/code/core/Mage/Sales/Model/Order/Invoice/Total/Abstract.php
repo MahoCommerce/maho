@@ -17,7 +17,7 @@ abstract class Mage_Sales_Model_Order_Invoice_Total_Abstract extends Mage_Sales_
      *
      * @return Mage_Sales_Model_Order_Invoice_Total_Abstract
      */
-    public function collect(Mage_Sales_Model_Order_Invoice $invoice)
+    public function collect(Mage_Sales_Model_Order_Invoice $invoice): Mage_Sales_Model_Order_Invoice_Total_Abstract|static
     {
         return $this;
     }

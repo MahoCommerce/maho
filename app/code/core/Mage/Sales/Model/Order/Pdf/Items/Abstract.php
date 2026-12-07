@@ -46,10 +46,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get order model
-     *
-     * @return Mage_Sales_Model_Order|null
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
@@ -113,10 +111,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get order item
-     *
-     * @return Mage_Sales_Model_Order_Item|null
      */
-    public function getOrderItem()
+    public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         $item = $this->getItem();
         if ($item && method_exists($item, 'getOrderItem')) {
@@ -132,7 +128,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return Mage_Catalog_Model_Product|null
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         $orderItem = $this->getOrderItem();
         return $orderItem ? $orderItem->getProduct() : null;
@@ -143,7 +139,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return string
      */
-    public function getItemName()
+    public function getItemName(): ?string
     {
         $item = $this->getItem();
         return $item ? $item->getName() : '';
@@ -154,7 +150,7 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
      *
      * @return string
      */
-    public function getItemSku()
+    public function getItemSku(): ?string
     {
         $item = $this->getItem();
         return $item ? $item->getSku() : '';
@@ -211,10 +207,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Format price
-     *
-     * @return string
      */
-    public function formatPrice(float $price)
+    public function formatPrice(float $price): string
     {
         if ($this->getOrder()) {
             return $this->getOrder()->formatPriceTxt($price);
@@ -287,11 +281,9 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Render item as HTML
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->getItem()) {
             return '';

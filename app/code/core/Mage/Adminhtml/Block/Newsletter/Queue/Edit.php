@@ -28,13 +28,13 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
      *
      * @return Mage_Newsletter_Model_Queue
      */
-    public function getQueue()
+    public function getQueue(): ?Mage_Newsletter_Model_Queue
     {
         return Mage::registry('current_queue');
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $this->setTemplate('newsletter/queue/edit.phtml');
 
@@ -60,7 +60,7 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         // Load Wysiwyg on demand and Prepare layout
         if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled()) {
@@ -184,10 +184,8 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Getter for single store mode check
-     *
-     * @return bool
      */
-    protected function isSingleStoreMode()
+    protected function isSingleStoreMode(): bool
     {
         return Mage::app()->isSingleStoreMode();
     }
@@ -197,7 +195,7 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
      *
      * @return int
      */
-    protected function getStoreId()
+    protected function getStoreId(): int|string|null
     {
         return Mage::app()->getStore(true)->getId();
     }

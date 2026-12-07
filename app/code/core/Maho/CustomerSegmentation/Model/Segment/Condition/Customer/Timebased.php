@@ -22,7 +22,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Timebased exten
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'days_since_last_login' => Mage::helper('customersegmentation')->__('Days Since Last Login'),

@@ -34,7 +34,7 @@ class Mage_Core_Model_Resource
      *
      * @var array<Maho\Db\Adapter\AdapterInterface>|false
      */
-    protected $_connections        = [];
+    protected array|false|null $_connections        = [];
 
     /**
      * Names of actual connections that wait to set cache
@@ -55,7 +55,7 @@ class Mage_Core_Model_Resource
      *
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    public function getConnection(string $name)
+    public function getConnection(string $name): false|Maho\Db\Adapter\AdapterInterface|null
     {
         if (isset($this->_connections[$name])) {
             $connection = $this->_connections[$name];
@@ -105,7 +105,7 @@ class Mage_Core_Model_Resource
      *
      * @return Maho\Db\Adapter\AdapterInterface[]|false
      */
-    public function getConnections()
+    public function getConnections(): array|false
     {
         return $this->_connections;
     }
@@ -125,7 +125,7 @@ class Mage_Core_Model_Resource
      * @param callable(Maho\Db\Adapter\AdapterInterface): T $callback
      * @return T
      */
-    public function runOutsideTransaction(callable $callback, string $name = self::DEFAULT_WRITE_RESOURCE)
+    public function runOutsideTransaction(callable $callback, string $name = self::DEFAULT_WRITE_RESOURCE): mixed
     {
         $shared = $this->getConnection($name);
         if (!$shared instanceof Maho\Db\Adapter\AdapterInterface || $shared->getTransactionLevel() === 0) {
@@ -314,7 +314,7 @@ class Mage_Core_Model_Resource
      *
      * @return Mage_Core_Model_Resource_Type_Db
      */
-    public function getConnectionTypeInstance(string $type)
+    public function getConnectionTypeInstance(string $type): ?Mage_Core_Model_Resource_Type_Db
     {
         if (!isset($this->_connectionTypes[$type])) {
             $config = Mage::getConfig()->getResourceTypeConfig($type);
@@ -329,7 +329,7 @@ class Mage_Core_Model_Resource
      *
      * @return SimpleXMLElement|\Maho\Simplexml\Config
      */
-    public function getEntity(string $model, string $entity)
+    public function getEntity(string $model, string $entity): Maho\Simplexml\Config|SimpleXMLElement|null
     {
         return Mage::getConfig()->getNode()->global->models->$model->entities->{$entity};
     }
@@ -399,10 +399,8 @@ class Mage_Core_Model_Resource
 
     /**
      * Get mapped table name
-     *
-     * @return bool|string
      */
-    public function getMappedTableName(string $tableName)
+    public function getMappedTableName(string $tableName): bool|string
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }
@@ -437,10 +435,9 @@ class Mage_Core_Model_Resource
     }
 
     /**
-     * @param mixed $value
      * @return $this
      */
-    public function setAutoUpdate($value): static
+    public function setAutoUpdate(mixed $value): static
     {
         #Mage::app()->saveCache($value, self::AUTO_UPDATE_CACHE_KEY);
         return $this;

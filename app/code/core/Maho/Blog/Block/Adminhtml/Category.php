@@ -17,7 +17,7 @@ class Maho_Blog_Block_Adminhtml_Category extends Mage_Adminhtml_Block_Widget_Con
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_addButton('add_new', [
             'label'   => Mage::helper('blog')->__('Add'),

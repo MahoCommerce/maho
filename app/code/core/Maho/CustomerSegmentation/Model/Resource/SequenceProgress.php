@@ -295,7 +295,7 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress extends Mage_Cor
      * Check for duplicate progress records before save
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object): self
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         parent::_beforeSave($object);
 

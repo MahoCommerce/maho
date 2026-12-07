@@ -16,7 +16,7 @@ class Mage_Newsletter_SubscriberController extends Mage_Core_Controller_Front_Ac
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['unsubscribe'];
+    protected ?array $_publicActions = ['unsubscribe'];
 
     /**
      * New subscription action

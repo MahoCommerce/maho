@@ -49,7 +49,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('product');
     }
@@ -59,7 +59,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
      *
      * @return Mage_CatalogInventory_Model_Stock_Item
      */
-    public function getStockItem()
+    public function getStockItem(): ?Mage_CatalogInventory_Model_Stock_Item
     {
         return $this->getProduct()->getStockItem();
     }
@@ -134,10 +134,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
 
     /**
      * Check if product type is virtual
-     *
-     * @return bool
      */
-    public function isVirtual()
+    public function isVirtual(): bool
     {
         return $this->getProduct()->getTypeInstance()->isVirtual();
     }

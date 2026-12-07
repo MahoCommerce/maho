@@ -13,7 +13,7 @@
  */
 class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
 {
-    protected static $_namespacesPrefix = null;
+    protected static mixed $_namespacesPrefix = null;
 
     public function __construct($sourceData = null)
     {
@@ -55,7 +55,7 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
      * @return bool|mixed
      */
     #[\Override]
-    protected function _loadCache($id)
+    protected function _loadCache($id): mixed
     {
         return Mage::app()->loadCache($id);
     }
@@ -136,11 +136,9 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
 
     /**
      * Return Xml of node as string
-     *
-     * @return string|bool
      */
     #[\Override]
-    public function getXmlString()
+    public function getXmlString(): bool|string
     {
         return $this->getNode()->asXML();
     }

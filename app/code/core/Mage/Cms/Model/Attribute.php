@@ -127,7 +127,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      * @throws Mage_Core_Exception when the code of a new attribute is a column of cms_page, or a reserved code
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $code = (string) $this->getAttributeCode();
         $resource = Mage::getSingleton('core/resource');

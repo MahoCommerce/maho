@@ -22,11 +22,9 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Column extends Mage_Wishlist_Bl
 
     /**
      * Retrieve block html
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->isEnabled()) {
             return parent::_toHtml();
@@ -38,7 +36,7 @@ class Mage_Wishlist_Block_Customer_Wishlist_Item_Column extends Mage_Wishlist_Bl
      * Retrieve child blocks html
      *
      * @param string $name
-     * @param Mage_Core_Block_Abstract $child
+     * @param Mage_Core_Block_Abstract|null $child
      */
     #[\Override]
     protected function _beforeChildToHtml($name, $child): void

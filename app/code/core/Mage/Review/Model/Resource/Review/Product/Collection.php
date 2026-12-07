@@ -296,7 +296,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Set order to attribute
      *
-     * @param string $attribute
+     * @param array<mixed>|string|null $attribute
      * @param string $dir
      * @return $this
      */
@@ -328,7 +328,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      * Add attribute to filter
      *
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
-     * @param int|string|SqlCondition|null $condition
+     * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
      * @param string $joinType
      * @return $this
      */

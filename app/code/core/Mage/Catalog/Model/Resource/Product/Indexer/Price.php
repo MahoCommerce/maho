@@ -12,10 +12,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 {
     /**
      * Default Product Type Price indexer resource model
-     *
-     * @var string
      */
-    protected $_defaultPriceIndexer    = 'catalog/product_indexer_price_default';
+    protected string $_defaultPriceIndexer    = 'catalog/product_indexer_price_default';
 
     /**
      * Product Type Price indexer resource models
@@ -369,20 +367,16 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Retrieve table name for product tier price index
-     *
-     * @return string
      */
-    protected function _getTierPriceIndexTable()
+    protected function _getTierPriceIndexTable(): string
     {
         return $this->getTable('catalog/product_index_tier_price');
     }
 
     /**
      * Retrieve table name for product group price index
-     *
-     * @return string
      */
-    protected function _getGroupPriceIndexTable()
+    protected function _getGroupPriceIndexTable(): string
     {
         return $this->getTable('catalog/product_index_group_price');
     }
@@ -506,10 +500,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Retrieve website current dates table name
-     *
-     * @return string
      */
-    protected function _getWebsiteDateTable()
+    protected function _getWebsiteDateTable(): string
     {
         return $this->getTable('catalog/product_index_website');
     }
@@ -576,11 +568,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Retrieve temporary index table name
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_idx');

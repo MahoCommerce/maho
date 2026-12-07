@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('product');
     }
@@ -44,7 +44,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      *
      * @return int
      */
-    public function getProductId()
+    public function getProductId(): int|string|null
     {
         return $this->getProduct()->getId();
     }
@@ -64,7 +64,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
      *
      * @param int $websiteId
      */
-    public function hasWebsite($websiteId): bool
+    public function hasWebsite(int|string|null $websiteId): bool
     {
         return in_array($websiteId, $this->getProduct()->getWebsiteIds());
     }
@@ -81,21 +81,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Retrieve store name by its ID
-     *
-     * @param int $storeId
-     * @return null|string
      */
-    public function getStoreName($storeId)
+    public function getStoreName(int $storeId): ?string
     {
         return Mage::app()->getStore($storeId)->getName();
     }
 
     /**
      * Get HTML of store chooser
-     *
-     * @param Mage_Core_Model_Store $storeTo
      */
-    public function getChooseFromStoreHtml($storeTo): string
+    public function getChooseFromStoreHtml(Mage_Core_Model_Store $storeTo): string
     {
         if (!$this->_storeFromHtml) {
             $this->_storeFromHtml = '<select name="copy_to_stores[__store_identifier__]" disabled="disabled">';

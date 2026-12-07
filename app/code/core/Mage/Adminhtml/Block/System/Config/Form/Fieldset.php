@@ -64,10 +64,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Get group xml data of the element
-     *
-     * @param null|\Maho\Data\Form\Element\AbstractElement $element
      */
-    public function getGroup($element = null): Mage_Core_Model_Config_Element
+    public function getGroup(?Maho\Data\Form\Element\AbstractElement $element = null): Mage_Core_Model_Config_Element
     {
         $element ??= $this->getElement();
         if ($element && $element->getGroup() instanceof Mage_Core_Model_Config_Element) {
@@ -152,7 +150,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
      *
      * @return int|false
      */
-    protected function _getCollapseState(Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getCollapseState(Maho\Data\Form\Element\AbstractElement $element): false|int|string
     {
         if ($element->getExpanded() !== null) {
             return 1;

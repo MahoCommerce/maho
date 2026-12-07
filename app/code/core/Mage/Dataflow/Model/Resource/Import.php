@@ -24,7 +24,7 @@ class Mage_Dataflow_Model_Resource_Import extends Mage_Core_Model_Resource_Db_Ab
      *
      * @param int $sessionId
      */
-    public function select($sessionId): \Maho\Db\Select
+    public function select(mixed $sessionId): \Maho\Db\Select
     {
         return $this->_getReadAdapter()->select()
             ->from($this->getMainTable())

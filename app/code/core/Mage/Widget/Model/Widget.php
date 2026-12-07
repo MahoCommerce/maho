@@ -56,7 +56,7 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * @param string $type Widget type
      */
-    public function getXmlElementByType($type): ?\Maho\Simplexml\Element
+    public function getXmlElementByType(?string $type): ?\Maho\Simplexml\Element
     {
         if (!is_string($type) || $type === '') {
             return null;
@@ -104,7 +104,7 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * @param string $type Widget type
      */
-    public function getConfigAsXml($type): ?\Maho\Simplexml\Element
+    public function getConfigAsXml(string $type): ?\Maho\Simplexml\Element
     {
         return $this->getXmlElementByType($type);
     }
@@ -114,7 +114,7 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * @param string $type Widget type
      */
-    public function getConfigAsObject($type): \Maho\DataObject
+    public function getConfigAsObject(string $type): \Maho\DataObject
     {
         $xml = $this->getConfigAsXml($type);
 

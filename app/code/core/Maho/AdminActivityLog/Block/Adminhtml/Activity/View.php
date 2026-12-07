@@ -26,7 +26,7 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_View extends Mage_Adminhtml
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         $activity = Mage::registry('current_activity');
         if ($activity && $activity->getId()) {

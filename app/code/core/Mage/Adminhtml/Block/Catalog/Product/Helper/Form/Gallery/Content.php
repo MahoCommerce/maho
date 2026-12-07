@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'uploader',
@@ -57,9 +57,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
     /**
      * Retrieve uploader block
      *
-     * @return Mage_Adminhtml_Block_Uploader_Multiple
+     * @return Mage_Adminhtml_Block_Uploader_Multiple|array<mixed>
      */
-    public function getUploader()
+    public function getUploader(): array|false|Mage_Core_Block_Abstract|null
     {
         return $this->getChild('uploader');
     }

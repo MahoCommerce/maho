@@ -17,7 +17,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Image extends \Maho\Data\
     }
 
     #[\Override]
-    protected function _getUrl()
+    protected function _getUrl(): false|string
     {
         $url = false;
         if ($this->getValue()) {

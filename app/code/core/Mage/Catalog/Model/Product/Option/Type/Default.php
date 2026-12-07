@@ -42,10 +42,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      */
     protected array $_productOptions = [];
 
-    /**
-     * @var string|null
-     */
-    protected $_formattedOptionValue = null;
+    protected ?string $_formattedOptionValue = null;
 
     /**
      * Option Instance setter
@@ -53,7 +50,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param Mage_Catalog_Model_Product_Option $option
      * @return $this
      */
-    public function setOption($option): static
+    public function setOption(?Mage_Catalog_Model_Product_Option $option): static
     {
         $this->_option = $option;
         return $this;
@@ -75,10 +72,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Product Instance setter
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product): static
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         return $this;
@@ -148,7 +144,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param string $key Config value key
      * @return string
      */
-    public function getConfigData($key)
+    public function getConfigData(string $key): ?string
     {
         return Mage::getStoreConfig('catalog/custom_options/' . $key);
     }
@@ -188,9 +184,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Prepare option value for cart
      *
      * @throws Mage_Core_Exception
-     * @return mixed Prepared option value
+     * @return array<mixed>|int|string|null Prepared option value
      */
-    public function prepareForCart()
+    public function prepareForCart(): array|int|string|null
     {
         if ($this->getIsValid()) {
             return $this->getUserValue();
@@ -212,7 +208,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param string $optionValue Prepared for cart option value
      * @return string
      */
-    public function getFormattedOptionValue($optionValue)
+    public function getFormattedOptionValue(?string $optionValue): ?string
     {
         return $optionValue;
     }
@@ -232,9 +228,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Return printable option value
      *
      * @param string $optionValue Prepared for cart option value
-     * @return string
      */
-    public function getPrintableOptionValue($optionValue)
+    public function getPrintableOptionValue(?string $optionValue): string
     {
         return $optionValue;
     }
@@ -246,7 +241,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param string $optionValue Prepared for cart option value
      * @return string
      */
-    public function getEditableOptionValue($optionValue)
+    public function getEditableOptionValue(?string $optionValue): ?string
     {
         return $optionValue;
     }
@@ -265,9 +260,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Prepare option value for info buy request
      *
      * @param string $optionValue
-     * @return mixed
      */
-    public function prepareOptionValueForRequest($optionValue)
+    public function prepareOptionValueForRequest(?string $optionValue): mixed
     {
         return $optionValue;
     }
@@ -278,7 +272,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param string $optionValue Prepared for cart option value
      * @param float $basePrice For percent price type
      */
-    public function getOptionPrice($optionValue, $basePrice): float
+    public function getOptionPrice(?string $optionValue, float $basePrice): float
     {
         $option = $this->getOption();
 
@@ -296,7 +290,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param string $skuDelimiter Delimiter for Sku parts
      * @return string
      */
-    public function getOptionSku($optionValue, $skuDelimiter)
+    public function getOptionSku(?string $optionValue, string $skuDelimiter): ?string
     {
         return $this->getOption()->getSku();
     }

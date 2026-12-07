@@ -149,12 +149,9 @@ final class Mage
     /**
      * Register a new variable
      *
-     * @param string $key
-     * @param mixed $value
-     * @param bool $graceful
      * @throws Mage_Core_Exception
      */
-    public static function register($key, $value, $graceful = false): void
+    public static function register(string $key, mixed $value, bool $graceful = false): void
     {
         if (isset(self::$_registry[$key])) {
             if ($graceful) {
@@ -167,10 +164,8 @@ final class Mage
 
     /**
      * Unregister a variable from register by key
-     *
-     * @param string $key
      */
-    public static function unregister($key): void
+    public static function unregister(string $key): void
     {
         if (isset(self::$_registry[$key])) {
             if (is_object(self::$_registry[$key]) && (method_exists(self::$_registry[$key], '__destruct'))) {
@@ -182,10 +177,8 @@ final class Mage
 
     /**
      * Retrieve a value from registry by a key
-     *
-     * @return mixed
      */
-    public static function registry(string $key)
+    public static function registry(string $key): mixed
     {
         return self::$_registry[$key] ?? null;
     }
@@ -242,7 +235,7 @@ final class Mage
      * @param string $key optional, if specified will load this key
      * @return \Maho\DataObject\Cache
      */
-    public static function objects(?string $key = null)
+    public static function objects(?string $key = null): object
     {
         if (!self::$_objects) {
             self::$_objects = new \Maho\DataObject\Cache();
@@ -258,7 +251,7 @@ final class Mage
      *
      * @return string
      */
-    public static function getBaseDir(string $type = 'base')
+    public static function getBaseDir(string $type = 'base'): ?string
     {
         return self::getConfig()->getOptions()->getDir($type);
     }
@@ -296,9 +289,8 @@ final class Mage
      *
      * @param string $path
      * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return mixed
      */
-    public static function getStoreConfig($path, $store = null)
+    public static function getStoreConfig(?string $path, bool|int|object|string|null $store = null): mixed
     {
         return self::app()->getStore($store)->getConfig($path);
     }
@@ -315,11 +307,8 @@ final class Mage
 
     /**
      * Retrieve config flag for store by path
-     *
-     * @param string $path
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public static function getStoreConfigFlag($path, $store = null): bool
+    public static function getStoreConfigFlag(string $path, bool|int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         $flag = self::getStoreConfig($path, $store);
         $flag = is_string($flag) ? strtolower($flag) : $flag;
@@ -334,7 +323,7 @@ final class Mage
      *
      * @param Mage_Core_Model_Store::URL_TYPE_* $type
      */
-    public static function getBaseUrl($type = Mage_Core_Model_Store::URL_TYPE_LINK, ?bool $secure = null): string
+    public static function getBaseUrl(string $type = Mage_Core_Model_Store::URL_TYPE_LINK, ?bool $secure = null): string
     {
         return self::app()->getStore()->getBaseUrl($type, $secure);
     }
@@ -342,10 +331,9 @@ final class Mage
     /**
      * Generate url by route and parameters
      *
-     * @param   null|string $route
      * @param   array<string, mixed> $params
      */
-    public static function getUrl($route = '', $params = []): string
+    public static function getUrl(?string $route = '', array $params = []): string
     {
         return self::getModel('core/url')->getUrl($route, $params);
     }
@@ -369,14 +357,12 @@ final class Mage
     /**
      * Add observer to events object
      *
-     * @param string $eventName
      * @param callable $callback
      * @param array<string, mixed> $data
-     * @param string $observerName
      * @param class-string|'' $observerClass
      * @throws Mage_Core_Exception
      */
-    public static function addObserver($eventName, $callback, $data = [], $observerName = '', $observerClass = ''): \Maho\Event\Collection
+    public static function addObserver(string $eventName, array|callable $callback, array $data = [], string $observerName = '', string $observerClass = ''): \Maho\Event\Collection
     {
         if ($observerClass == '') {
             $observerClass = \Maho\Event\Observer::class;
@@ -513,7 +499,7 @@ final class Mage
      *
      * @return Mage_Core_Block_Abstract|stdClass|false
      */
-    public static function getBlockSingleton(string $type)
+    public static function getBlockSingleton(string $type): Mage_Core_Block_Abstract|stdClass|false
     {
         $action = self::app()->getFrontController()->getAction();
         return $action ? $action->getLayout()->getBlockSingleton($type) : false;
@@ -530,7 +516,7 @@ final class Mage
      * @param string $helperAlias
      * @return Mage_Core_Helper_Abstract|false
      */
-    public static function helper($helperAlias)
+    public static function helper(?string $helperAlias): false|Mage_Core_Helper_Abstract|null
     {
         $registryKey = "_helper/$helperAlias";
         if (!isset(self::$_registry[$registryKey])) {
@@ -575,7 +561,7 @@ final class Mage
      *
      * @return Mage_Core_Model_Resource_Helper_Abstract|false
      */
-    public static function getResourceHelper(string $moduleAlias)
+    public static function getResourceHelper(string $moduleAlias): false|Mage_Core_Model_Resource_Helper_Abstract|null
     {
         $registryKey = "_resource_helper/$moduleAlias";
         if (!isset(self::$_registry[$registryKey])) {
@@ -587,12 +573,9 @@ final class Mage
     /**
      * Return new exception by module to be thrown
      *
-     * @param string $moduleName
-     * @param string $message
-     * @param integer $code
      * @return Mage_Core_Exception
      */
-    public static function exception($moduleName = 'Mage_Core', $message = '', $code = 0)
+    public static function exception(string $moduleName = 'Mage_Core', string $message = '', int $code = 0): object
     {
         $className = "{$moduleName}_Exception";
         if (!class_exists($className)) {
@@ -609,7 +592,7 @@ final class Mage
      * @return never
      * @throws Mage_Core_Exception
      */
-    public static function throwException($message, ?string $messageStorage = null): void
+    public static function throwException(?string $message, ?string $messageStorage = null): void
     {
         if ($messageStorage && ($storage = self::getSingleton($messageStorage)) instanceof Mage_Core_Model_Session_Abstract) {
             $storage->addError($message);
@@ -626,11 +609,9 @@ final class Mage
     /**
      * Get initialized application object.
      *
-     * @param string $code
-     * @param string $type
      * @param string|array<string, mixed> $options
      */
-    public static function app($code = '', $type = 'store', $options = []): Mage_Core_Model_App
+    public static function app(string $code = '', string $type = 'store', array|string $options = []): Mage_Core_Model_App
     {
         if (self::$_app === null) {
             self::$_app = new Mage_Core_Model_App();
@@ -654,7 +635,7 @@ final class Mage
      * @param array<string, mixed> $options
      * @param string|list<string> $modules
      */
-    public static function init($code = '', $type = 'store', $options = [], $modules = []): void
+    public static function init(?string $code = '', ?string $type = 'store', array $options = [], array|string $modules = []): void
     {
         try {
             self::setRoot();
@@ -684,7 +665,7 @@ final class Mage
      * @param string $type
      * @param string|array<string, mixed> $options
      */
-    public static function run($code = '', $type = 'store', $options = []): void
+    public static function run(?string $code = '', ?string $type = 'store', array|string $options = []): void
     {
         try {
             \Maho\Profiler::start('mage');
@@ -735,7 +716,7 @@ final class Mage
      *
      * @param array<string, mixed> $options
      */
-    protected static function _setIsInstalled($options = []): void
+    protected static function _setIsInstalled(array|string $options = []): void
     {
         if (isset($options['is_installed'])) {
             self::$_isInstalled = (bool) $options['is_installed'];
@@ -747,7 +728,7 @@ final class Mage
      *
      * @param array<string, mixed> $options
      */
-    protected static function _setConfigModel($options = []): void
+    protected static function _setConfigModel(array|string $options = []): void
     {
         if (isset($options['config_model']) && class_exists($options['config_model'])) {
             $alternativeConfigModelName = $options['config_model'];
@@ -811,7 +792,7 @@ final class Mage
      *
      * @param array<mixed>|object|string $message
      */
-    public static function log($message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
+    public static function log(array|object|string|null $message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
     {
         if (!self::getConfig()) {
             return;

@@ -87,7 +87,7 @@ class Cache
      *
      * @var array<string, list<array{file: string|null, line: int|null, function: string}>>
      */
-    protected $_debug = [];
+    protected array $_debug = [];
 
     /**
      * Singleton factory
@@ -107,7 +107,7 @@ class Cache
      * @param object $default
      * @return object
      */
-    public function load($idx, $default = null)
+    public function load(object|string|null $idx, ?object $default = null): mixed
     {
         if (isset($this->_references[$idx])) {
             $idx = $this->_references[$idx];
@@ -123,7 +123,7 @@ class Cache
      * @param array<string>|string $tags
      * @return string|false
      */
-    public function save($object, $idx = null, $tags = null)
+    public function save(?object $object, ?string $idx = null, array|string|null $tags = null): false|string
     {
         //Maho\Profiler::start('OBJECT_SAVE');
         if (!is_object($object)) {
@@ -191,10 +191,8 @@ class Cache
 
     /**
      * Delete an object from registry
-     *
-     * @param string|object $idx
      */
-    public function delete($idx): bool
+    public function delete(object|string $idx): bool
     {
         //Maho\Profiler::start("OBJECT_DELETE");
         if (is_object($idx)) {

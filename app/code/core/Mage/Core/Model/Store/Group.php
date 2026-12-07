@@ -60,10 +60,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Group default store
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_defaultStore;
+    protected ?Mage_Core_Model_Store $_defaultStore = null;
 
     /**
      * Website model
@@ -124,10 +122,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with group filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -186,7 +182,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Store|false
      */
-    public function getDefaultStore()
+    public function getDefaultStore(): false|Mage_Core_Model_Store|null
     {
         if (!$this->hasDefaultStoreId()) {
             return false;
@@ -203,9 +199,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      * If group has no stores - null is returned
      *
      * @param string $locale
-     * @return Mage_Core_Model_Store|null
      */
-    public function getDefaultStoreByLocale($locale)
+    public function getDefaultStoreByLocale(?string $locale): ?Mage_Core_Model_Store
     {
         if ($this->getDefaultStore() && $this->getDefaultStore()->getLocaleCode() == $locale) {
             return $this->getDefaultStore();
@@ -246,7 +241,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite()
+    public function getWebsite(): Mage_Core_Model_Website|false
     {
         if (is_null($this->getWebsiteId())) {
             return false;
@@ -270,7 +265,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
     /**
      * @return int
      */
-    public function getDefaultStoreId()
+    public function getDefaultStoreId(): ?int
     {
         return $this->_getData('default_store_id');
     }
@@ -280,16 +275,13 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
         return (int) $this->_getData('root_category_id');
     }
 
-    /**
-     * @return int|null
-     */
-    public function getWebsiteId()
+    public function getWebsiteId(): ?int
     {
         return $this->_getData('website_id');
     }
 
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
@@ -300,7 +292,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      *
      * @param bool $value
      */
-    public function isReadOnly($value = null): bool
+    public function isReadOnly(?bool $value = null): bool
     {
         if ($value !== null) {
             $this->_isReadOnly = (bool) $value;

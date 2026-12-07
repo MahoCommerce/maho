@@ -71,17 +71,15 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
      *
      * @return Maho\Db\Adapter\AdapterInterface
      */
-    protected function _getIndexAdapter()
+    protected function _getIndexAdapter(): false|Maho\Db\Adapter\AdapterInterface
     {
         return $this->_getWriteAdapter();
     }
 
     /**
      * Get index table name with additional suffix
-     *
-     * @return string
      */
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         $suffix = self::TMP_SUFFIX;
         if ($this->_isNeedUseIdxTable) {

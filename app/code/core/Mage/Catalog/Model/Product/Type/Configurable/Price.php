@@ -18,10 +18,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
      *
      * @param float|null $qty
      * @param Mage_Catalog_Model_Product $product
-     * @return  double
      */
     #[\Override]
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice($qty, $product): float
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -46,7 +45,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
      *
      * @param float $finalPrice
      */
-    public function getTotalConfigurableItemsPrice(Mage_Catalog_Model_Product $product, $finalPrice): float
+    public function getTotalConfigurableItemsPrice(Mage_Catalog_Model_Product $product, ?float $finalPrice): float
     {
         $price = 0.0;
 
@@ -146,7 +145,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
      * @param float|int|string|null $finalPrice
      */
     #[\Override]
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, $qty, $finalPrice)
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, $qty, $finalPrice): float|string|null
     {
         if (is_null($qty)) {
             return $finalPrice;

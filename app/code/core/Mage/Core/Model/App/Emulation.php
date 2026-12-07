@@ -10,10 +10,7 @@
 
 class Mage_Core_Model_App_Emulation
 {
-    /**
-     * @var Mage_Core_Model_App
-     */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{app?: Mage_Core_Model_App} $args
@@ -143,10 +140,8 @@ class Mage_Core_Model_App_Emulation
 
     /**
      * Retrieve config value for store by path
-     *
-     * @return mixed
      */
-    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null)
+    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null): mixed
     {
         return Mage::getStoreConfig($path, $store);
     }

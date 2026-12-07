@@ -67,22 +67,20 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
     }
 
     /**
-     * @param mixed $page
      * @return $this
      */
     #[\Deprecated(message: 'No longer used with HTML/CSS approach')]
-    protected function _drawHeaderBlock($page = null): self
+    protected function _drawHeaderBlock(mixed $page = null): self
     {
         // Legacy method - no longer used with HTML/CSS approach
         return $this;
     }
 
     /**
-     * @param mixed $page
      * @return $this
      */
     #[\Deprecated(message: 'No longer used with HTML/CSS approach')]
-    protected function _drawPackageBlock($page = null): self
+    protected function _drawPackageBlock(mixed $page = null): self
     {
         // Legacy method - no longer used with HTML/CSS approach
         return $this;

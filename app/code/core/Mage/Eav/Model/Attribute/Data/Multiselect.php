@@ -20,7 +20,7 @@ class Mage_Eav_Model_Attribute_Data_Multiselect extends Mage_Eav_Model_Attribute
      * @return InputValue
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request)
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
     {
         $values = $this->_getRequestValue($request);
         if ($values !== false && !is_array($values)) {
@@ -33,7 +33,7 @@ class Mage_Eav_Model_Attribute_Data_Multiselect extends Mage_Eav_Model_Attribute
      * Export attribute value to entity model
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue($value): static
     {
         if (is_array($value)) {
             $value = implode(',', $value);
@@ -49,7 +49,7 @@ class Mage_Eav_Model_Attribute_Data_Multiselect extends Mage_Eav_Model_Attribute
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT)
+    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $values = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         if (!is_array($values)) {

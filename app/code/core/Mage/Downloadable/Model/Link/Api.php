@@ -58,13 +58,9 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Add downloadable content to product
      *
-     * @param int|string $productId
-     * @param array $resource
-     * @param string $resourceType
-     * @param string|int|null $store
      * @param string|null $identifierType ('sku'|'id')
      */
-    public function add($productId, $resource, $resourceType, $store = null, $identifierType = null): bool
+    public function add(int|string $productId, array $resource, string $resourceType, int|string|null $store = null, ?string $identifierType = null): bool
     {
         try {
             $this->_getValidator()->validateType($resourceType);
@@ -117,7 +113,7 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * @param string|int $store
      * @param string $identifierType ('sku'|'id')
      */
-    public function items($productId, $store = null, $identifierType = null): array
+    public function items(mixed $productId, mixed $store = null, mixed $identifierType = null): array
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -191,7 +187,7 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * @param string $linkId
      * @param string $resourceType
      */
-    public function remove($linkId, $resourceType): bool
+    public function remove(mixed $linkId, mixed $resourceType): bool
     {
         try {
             $this->_getValidator()->validateType($resourceType);

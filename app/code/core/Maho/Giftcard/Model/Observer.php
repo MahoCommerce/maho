@@ -522,7 +522,7 @@ class Maho_Giftcard_Model_Observer
 
         // The invoiced part stays spent: a credit memo gives it back
         $baseRestoreAmount = $baseGiftcardAmount - Mage::helper('giftcard')->getInvoicedAmounts($order)['base'];
-        $applied = array_filter($codes, fn($amount) => $amount > 0);
+        $applied = array_filter($codes, fn(mixed $amount) => $amount > 0);
         if ($baseRestoreAmount <= 0 || $applied === []) {
             return;
         }

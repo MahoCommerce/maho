@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
      *
      * @return string
      */
-    protected function _getDisableAutoGroupChangeElementHtmlId()
+    protected function _getDisableAutoGroupChangeElementHtmlId(): ?string
     {
         return $this->getDisableAutoGroupChangeAttribute()->getAttributeCode();
     }
@@ -66,10 +66,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
 
     /**
      * Retrieve disable auto group change checkbox element HTML ID
-     *
-     * @return string
      */
-    public function getDisableAutoGroupChangeCheckboxElementId()
+    public function getDisableAutoGroupChangeCheckboxElementId(): string
     {
         return $this->_getDisableAutoGroupChangeElementHtmlId();
     }

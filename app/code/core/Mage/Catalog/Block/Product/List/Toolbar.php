@@ -70,10 +70,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Default Order field
-     *
-     * @var string
      */
-    protected $_orderField          = null;
+    protected ?string $_orderField          = null;
 
     /**
      * Default direction
@@ -158,7 +156,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * @param mixed $value parameter value
      * @return $this
      */
-    protected function _memorizeParam(string $param, $value): static
+    protected function _memorizeParam(string $param, mixed $value): static
     {
         $session = Mage::getSingleton('catalog/session');
         if ($this->_paramsMemorizeAllowed && !$session->getParamsMemorizeDisabled()) {
@@ -245,7 +243,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getCurrentOrder()
+    public function getCurrentOrder(): ?string
     {
         $order = $this->_getData('_current_grid_order');
         if ($order) {
@@ -278,7 +276,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getCurrentDirection()
+    public function getCurrentDirection(): ?string
     {
         $dir = $this->_getData('_current_grid_direction');
         if ($dir) {
@@ -329,10 +327,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Set default Order field
      *
-     * @param string $field
      * @return $this
      */
-    public function setDefaultOrder($field): static
+    public function setDefaultOrder(string $field): static
     {
         if (isset($this->_availableOrder[$field])) {
             $this->_orderField = $field;
@@ -343,10 +340,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Set default sort direction
      *
-     * @param string $dir
      * @return $this
      */
-    public function setDefaultDirection($dir): static
+    public function setDefaultDirection(string $dir): static
     {
         if (in_array(strtolower($dir), ['asc', 'desc'])) {
             $this->_direction = strtolower($dir);
@@ -408,11 +404,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve Pager URL
-     *
-     * @param string|null $order
-     * @param string $direction
      */
-    public function getOrderUrl($order, $direction): string
+    public function getOrderUrl(?string $order, string $direction): string
     {
         $order ??= $this->getCurrentOrder() ?: array_key_first($this->_availableOrder);
         return $this->getPagerUrl([
@@ -442,7 +435,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getCurrentMode()
+    public function getCurrentMode(): ?string
     {
         $mode = $this->_getData('_current_grid_mode');
         if ($mode) {
@@ -502,10 +495,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve URL for view mode
-     *
-     * @param string $mode
      */
-    public function getModeUrl($mode): string
+    public function getModeUrl(string $mode): string
     {
         return $this->getPagerUrl([$this->getModeVarName() => $mode, $this->getPageVarName() => null]);
     }
@@ -575,7 +566,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return string (comma separated)
      */
-    public function getDefaultPerPageValue()
+    public function getDefaultPerPageValue(): ?string
     {
         if ($this->getCurrentMode() == 'list') {
             if ($default = $this->getDefaultListPerPage()) {
@@ -643,7 +634,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getLimit()
+    public function getLimit(): ?string
     {
         $limit = $this->_getData('_current_limit');
         if ($limit) {
@@ -680,7 +671,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      *
      * @param int $limit
      */
-    public function getLimitUrl($limit): string
+    public function getLimitUrl(int|string $limit): string
     {
         return $this->getPagerUrl([
             $this->getLimitVarName() => $limit,
@@ -691,7 +682,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * @param int $limit
      */
-    public function isLimitCurrent($limit): bool
+    public function isLimitCurrent(int|string $limit): bool
     {
         return $limit == $this->getLimit();
     }
@@ -731,10 +722,8 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Render pagination HTML
-     *
-     * @return string
      */
-    public function getPagerHtml()
+    public function getPagerHtml(): string
     {
         $pagerBlock = $this->getChild('product_list_toolbar_pager');
 

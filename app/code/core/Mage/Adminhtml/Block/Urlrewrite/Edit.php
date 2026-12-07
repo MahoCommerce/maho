@@ -18,13 +18,11 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Generated buttons html cache
-     *
-     * @var string
      */
-    protected $_buttonsHtml;
+    protected ?string $_buttonsHtml = null;
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setTemplate('urlrewrite/edit.phtml');
         $this->_addButton('back', [
@@ -173,10 +171,10 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
      * Since buttons are set as children, we remove them as children after generating them
      * not to duplicate them in future
      *
-     * @return string
+     * @param string|null $area
      */
     #[\Override]
-    public function getButtonsHtml($area = null)
+    public function getButtonsHtml($area = null): string
     {
         if ($this->_buttonsHtml === null) {
             $this->_buttonsHtml = parent::getButtonsHtml();
@@ -194,7 +192,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
      *
      * @return int
      */
-    public function getUrlrewriteId()
+    public function getUrlrewriteId(): ?int
     {
         return Mage::registry('current_urlrewrite')->getId();
     }
@@ -204,7 +202,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
      *
      * @return int
      */
-    public function getProductId()
+    public function getProductId(): ?int
     {
         return Mage::registry('current_product')->getId();
     }
@@ -214,7 +212,7 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
      *
      * @return int
      */
-    public function getCategoryId()
+    public function getCategoryId(): ?int
     {
         return Mage::registry('current_category')->getId();
     }

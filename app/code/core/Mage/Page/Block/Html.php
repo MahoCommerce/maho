@@ -33,19 +33,13 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         }
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getBaseUrl()
+    public function getBaseUrl(): string
     {
         return $this->_urls['base'];
     }
 
-    /**
-     * @return string
-     */
-    public function getBaseSecureUrl()
+    public function getBaseSecureUrl(): string
     {
         return $this->_urls['baseSecure'];
     }
@@ -92,7 +86,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getPrintLogoText()
+    public function getPrintLogoText(): ?string
     {
         return Mage::getStoreConfig('sales/identity/address');
     }
@@ -101,7 +95,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
      * @param string $title
      * @return $this
      */
-    public function setHeaderTitle($title): static
+    public function setHeaderTitle(?string $title): static
     {
         $this->_title = (string) $title;
         return $this;
@@ -128,7 +122,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getLang()
+    public function getLang(): ?string
     {
         if (!$this->hasData('lang')) {
             $this->setData('lang', substr(Mage::app()->getLocale()->getLocaleCode(), 0, 2));
@@ -149,11 +143,10 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
     }
 
     /**
-     * @param string $theme
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setTheme($theme): static
+    public function setTheme(string $theme): static
     {
         $arr = explode('/', $theme);
         if (isset($arr[1])) {
@@ -167,7 +160,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getBodyClass()
+    public function getBodyClass(): ?string
     {
         return $this->_getData('body_class');
     }
@@ -175,7 +168,7 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getAbsoluteFooter()
+    public function getAbsoluteFooter(): ?string
     {
         return Mage::getStoreConfig('design/footer/absolute_footer');
     }

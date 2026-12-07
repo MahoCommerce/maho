@@ -25,10 +25,9 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     /**
      * Add customer filter
      *
-     * @param mixed $customer
      * @return $this
      */
-    public function addCustomerFilter($customer): static
+    public function addCustomerFilter(mixed $customer): static
     {
         $adapter = $this->getConnection();
         if (is_array($customer)) {
@@ -45,10 +44,10 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     /**
      * Add website filter
      *
-     * @param mixed $website
+     * @param array<mixed>|int|Mage_Core_Model_Website|string|null $website
      * @return $this
      */
-    public function addWebsiteFilter($website): static
+    public function addWebsiteFilter(array|int|Mage_Core_Model_Website|string|null $website): static
     {
         $adapter = $this->getConnection();
         if (is_null($website) || $website == 0) {

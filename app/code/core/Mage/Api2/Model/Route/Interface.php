@@ -19,9 +19,8 @@ interface Mage_Api2_Model_Route_Interface
      * Matches a Request with parts defined by a map. Assigns and
      * returns an array of variables on a successful match.
      *
-     * @param Mage_Api2_Model_Request $request
      * @param bool $partial Partial path matching
      * @return array<string, mixed>|false An array of assigned values or false on a mismatch
      */
-    public function match($request, bool $partial = false): array|false;
+    public function match(Mage_Api2_Model_Request $request, bool $partial = false): array|false;
 }

@@ -17,7 +17,7 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
      *
      * @return Mage_Checkout_Model_Session
      */
-    public function getCheckoutSession()
+    public function getCheckoutSession(): ?Mage_Checkout_Model_Session
     {
         $checkout = $this->getData('checkout_session');
         if (is_null($checkout)) {
@@ -32,7 +32,7 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->getCheckoutSession()->getQuote();
     }
@@ -52,7 +52,7 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
      *
      * @return Mage_Customer_Model_Session
      */
-    public function getCustomerSession()
+    public function getCustomerSession(): ?Mage_Customer_Model_Session
     {
         $customer = $this->getData('customer_session');
         if (is_null($customer)) {
@@ -75,7 +75,7 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
      *
      * @return Mage_Customer_Model_Address | false
      */
-    public function getCustomerDefaultShippingAddress()
+    public function getCustomerDefaultShippingAddress(): false|Mage_Customer_Model_Address|null
     {
         $address = $this->getData('customer_default_shipping_address');
         if (is_null($address)) {
@@ -98,7 +98,7 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
      *
      * @return Mage_Customer_Model_Address|false
      */
-    public function getCustomerDefaultBillingAddress()
+    public function getCustomerDefaultBillingAddress(): false|Mage_Customer_Model_Address|null
     {
         $address = $this->getData('customer_default_billing_address');
         if (is_null($address)) {

@@ -77,7 +77,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * @return int
      */
     #[\Override]
-    public function getLimit()
+    public function getLimit(): ?int
     {
         if ($this->_limit > 0) {
             return $this->_limit;
@@ -94,7 +94,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
     /**
      * Connect collection to paging
      *
-     * @param \Maho\Data\Collection\Db $collection
+     * @param Maho\Data\Collection\Db|null $collection
      * @return $this
      */
     #[\Override]

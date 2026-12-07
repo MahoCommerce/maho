@@ -65,7 +65,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return Mage_Core_Model_Store|Mage_Core_Model_Store[]
      */
-    public function getStores($storeId = null): \Mage_Core_Model_Store|array
+    public function getStores(?int $storeId = null): \Mage_Core_Model_Store|array
     {
         $this->_stores ??= $this->_prepareStoreRootCategories(Mage::app()->getStores());
         if ($storeId && isset($this->_stores[$storeId])) {
@@ -122,7 +122,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getRewriteByRequestPath($requestPath, $storeId): false|\Maho\DataObject
+    public function getRewriteByRequestPath(?string $requestPath, ?int $storeId): false|\Maho\DataObject
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -705,7 +705,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getCategory($categoryId, $storeId): \Maho\DataObject|false
+    public function getCategory(?int $categoryId, ?int $storeId): \Maho\DataObject|false
     {
         if (!$categoryId || !$storeId) {
             return false;
@@ -877,7 +877,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * @param int $storeId
      * @return \Maho\DataObject|false
      */
-    public function getProduct($productId, $storeId): \Maho\DataObject|false
+    public function getProduct(?int $productId, ?int $storeId): \Maho\DataObject|false
     {
         $entityId = 0;
         $products = $this->_getProducts([$productId], $storeId, 0, $entityId);

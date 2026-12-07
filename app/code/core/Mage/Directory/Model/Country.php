@@ -62,7 +62,7 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
     /**
      * @return string
      */
-    public function formatAddress(\Maho\DataObject $address, bool $html = false)
+    public function formatAddress(\Maho\DataObject $address, bool $html = false): ?string
     {
         // getRegion() of a customer address writes the region name that the template reads
         $address->getRegion();
@@ -99,10 +99,8 @@ T: {{telephone}}';
 
     /**
      * Retrieve formats for
-     *
-     * @return Mage_Directory_Model_Resource_Country_Format_Collection|null
      */
-    public function getFormats()
+    public function getFormats(): ?Mage_Directory_Model_Resource_Country_Format_Collection
     {
         $countryId = (string) $this->getId();
         if ($countryId === '') {
@@ -120,9 +118,8 @@ T: {{telephone}}';
      * Retrieve format
      *
      * @param string $type
-     * @return Mage_Directory_Model_Country_Format|null
      */
-    public function getFormat($type)
+    public function getFormat(?string $type): ?Mage_Directory_Model_Country_Format
     {
         if ($this->getFormats()) {
             foreach ($this->getFormats() as $format) {
@@ -137,7 +134,7 @@ T: {{telephone}}';
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         // Always use ICU data for country names to ensure proper localization
         $countryId = $this->getData('country_id');

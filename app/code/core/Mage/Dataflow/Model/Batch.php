@@ -187,10 +187,9 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
      * Set additional params
      * automatic convert to serialize data
      *
-     * @param mixed $data
      * @return $this
      */
-    public function setParams($data): static
+    public function setParams(mixed $data): static
     {
         $this->setData('params', serialize($data));
         return $this;
@@ -199,10 +198,8 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
     /**
      * Retrieve additional params
      * return unserialize data
-     *
-     * @return mixed
      */
-    public function getParams()
+    public function getParams(): mixed
     {
         $data = $this->_data['params'];
         $data = unserialize($data, ['allowed_classes' => false]);

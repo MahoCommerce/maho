@@ -15,7 +15,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
      *
      * @return Mage_Sales_Model_Quote_Item
      */
-    public function getItem()
+    public function getItem(): ?Mage_Sales_Model_Quote_Item
     {
         return $this->getParentBlock()->getItem();
     }
@@ -41,10 +41,8 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
 
     /**
      * Return form html
-     *
-     * @return string
      */
-    public function getFormHtml()
+    public function getFormHtml(): string
     {
         return $this->getLayout()->createBlock('adminhtml/sales_order_create_giftmessage_form')
             ->setEntity($this->getItem())
@@ -57,7 +55,7 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
      *
      * @return string
      */
-    public function getMessageText()
+    public function getMessageText(): ?string
     {
         if ($this->getItem()->getGiftMessageId()) {
             /** @var Mage_GiftMessage_Helper_Message $helper */

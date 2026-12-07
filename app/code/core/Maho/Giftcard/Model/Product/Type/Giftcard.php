@@ -53,7 +53,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * @return array<int, int|string> the value of each custom option by option ID
      */
     #[\Override]
-    protected function _prepareOptions(Maho\DataObject $buyRequest, $product, $processMode)
+    protected function _prepareOptions(Maho\DataObject $buyRequest, \Mage_Catalog_Model_Product $product, string $processMode): array|string
     {
         // Transfer gift card fields from request to buyRequest
         $request = Mage::app()->getRequest();
@@ -177,7 +177,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
                 if ($allowedAmounts) {
                     $amounts = array_map(trim(...), explode(',', $allowedAmounts));
                     $amounts = array_map(floatval(...), $amounts);
-                    $isValid = array_any($amounts, fn($allowedAmount) => abs($amount - $allowedAmount) < 0.01);
+                    $isValid = array_any($amounts, fn(?float $allowedAmount) => abs($amount - $allowedAmount) < 0.01);
 
                     if (!$isValid) {
                         return Mage::helper('giftcard')->__('Please select a valid gift card amount');
@@ -251,7 +251,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
         $amounts = $product->getData('giftcard_amounts');
         if ($amounts) {
             $amountsArray = array_map(trim(...), explode(',', $amounts));
-            $amountsArray = array_filter($amountsArray, fn($a) => is_numeric($a) && $a > 0);
+            $amountsArray = array_filter($amountsArray, fn(?string $a) => is_numeric($a) && $a > 0);
             if ($amountsArray !== []) {
                 return (float) min($amountsArray);
             }

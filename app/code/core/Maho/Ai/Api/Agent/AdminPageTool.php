@@ -51,7 +51,7 @@ final class AdminPageTool
      */
     public static function clicks(array $arguments): bool
     {
-        return array_any((array) ($arguments['steps'] ?? []), fn($step) => is_array($step) && ($step['action'] ?? null) === 'click');
+        return array_any((array) ($arguments['steps'] ?? []), fn(mixed $step) => is_array($step) && ($step['action'] ?? null) === 'click');
     }
 
     public static function title(string $name): string

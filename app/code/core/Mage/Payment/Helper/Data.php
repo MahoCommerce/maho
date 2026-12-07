@@ -45,7 +45,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string $code
      * @return  Mage_Payment_Model_Method_Abstract|false
      */
-    public function getMethodInstance($code)
+    public function getMethodInstance(?string $code): false|object
     {
         $class = $this->getMethodModelClassName($code);
         if (is_null($class)) {
@@ -91,9 +91,8 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * @param object $a
-     * @param object $b
      */
-    protected function _sortMethods($a, $b): int
+    protected function _sortMethods(?object $a, object $b): int
     {
         if (is_object($a)) {
             return (int) $a->sort_order <=> (int) $b->sort_order;
@@ -106,7 +105,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return  Mage_Payment_Block_Form|Mage_Core_Block_Abstract
      */
-    public function getMethodFormBlock(Mage_Payment_Model_Method_Abstract $method)
+    public function getMethodFormBlock(Mage_Payment_Model_Method_Abstract $method): false|Mage_Core_Block_Abstract
     {
         $block = false;
         $blockType = $method->getFormBlockType();
@@ -281,10 +280,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns value of Zero Subtotal Checkout / Enabled
      *
-     * @param mixed $store
-     * @return bool
+     * @return bool|array<mixed>
      */
-    public function isZeroSubTotal($store = null)
+    public function isZeroSubTotal(mixed $store = null): array|bool|string|null
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ACTIVE, $store);
     }
@@ -292,10 +290,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns value of Zero Subtotal Checkout / New Order Status
      *
-     * @param mixed $store
      * @return string
      */
-    public function getZeroSubTotalOrderStatus($store = null)
+    public function getZeroSubTotalOrderStatus(mixed $store = null): ?string
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ORDER_STATUS, $store);
     }
@@ -303,10 +300,9 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Returns value of Zero Subtotal Checkout / Automatically Invoice All Items
      *
-     * @param mixed $store
      * @return string
      */
-    public function getZeroSubTotalPaymentAutomaticInvoice($store = null)
+    public function getZeroSubTotalPaymentAutomaticInvoice(mixed $store = null): ?string
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_PAYMENT_ACTION, $store);
     }

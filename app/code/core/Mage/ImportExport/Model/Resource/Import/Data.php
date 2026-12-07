@@ -17,7 +17,7 @@ class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resou
     /**
      * @var Iterator<int, array{string}>|null
      */
-    protected $_iterator = null;
+    protected ?Iterator $_iterator = null;
 
     #[\Override]
     protected function _construct(): void
@@ -70,7 +70,7 @@ class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resou
      * @throws Exception
      * @return string
      */
-    public function getBehavior()
+    public function getBehavior(): ?string
     {
         $adapter = $this->_getReadAdapter();
         $behaviors = array_unique($adapter->fetchCol(
@@ -89,7 +89,7 @@ class Mage_ImportExport_Model_Resource_Import_Data extends Mage_Core_Model_Resou
      * @throws Exception
      * @return string
      */
-    public function getEntityTypeCode()
+    public function getEntityTypeCode(): ?string
     {
         $adapter = $this->_getReadAdapter();
         $entityCodes = array_unique($adapter->fetchCol(

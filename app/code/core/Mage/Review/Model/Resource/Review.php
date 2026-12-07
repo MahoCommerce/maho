@@ -12,45 +12,33 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 {
     /**
      * Review table
-     *
-     * @var string
      */
-    protected $_reviewTable;
+    protected ?string $_reviewTable = null;
 
     /**
      * Review Detail table
-     *
-     * @var string
      */
-    protected $_reviewDetailTable;
+    protected ?string $_reviewDetailTable = null;
 
     /**
      * Review status table
-     *
-     * @var string
      */
-    protected $_reviewStatusTable;
+    protected ?string $_reviewStatusTable = null;
 
     /**
      * Review entity table
-     *
-     * @var string
      */
-    protected $_reviewEntityTable;
+    protected ?string $_reviewEntityTable = null;
 
     /**
      * Review store table
-     *
-     * @var string
      */
-    protected $_reviewStoreTable;
+    protected ?string $_reviewStoreTable = null;
 
     /**
      * Review aggregate table
-     *
-     * @var string
      */
-    protected $_aggregateTable;
+    protected ?string $_aggregateTable = null;
 
     /**
      * Cache of deleted rating data
@@ -246,11 +234,10 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
      * Retrieves total reviews
      *
      * @param int $entityPkValue
-     * @param bool $approvedOnly
      * @param int $storeId
      * @return string
      */
-    public function getTotalReviews($entityPkValue, $approvedOnly = false, $storeId = 0)
+    public function getTotalReviews(?int $entityPkValue, bool $approvedOnly = false, ?int $storeId = 0): ?string
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -279,10 +266,8 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Aggregate
-     *
-     * @param Mage_Core_Model_Abstract|Mage_Review_Model_Review $object
      */
-    public function aggregate($object): void
+    public function aggregate(Mage_Core_Model_Abstract $object): void
     {
         $readAdapter  = $this->_getReadAdapter();
         $writeAdapter = $this->_getWriteAdapter();

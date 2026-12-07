@@ -78,7 +78,7 @@ final class PoolRegistry
             return [self::FALLBACK_POOL => new Pool(self::FALLBACK_POOL)];
         }
 
-        uasort($definitions, fn($a, $b) => (int) $a->sort_order <=> (int) $b->sort_order);
+        uasort($definitions, fn(\Mage_Core_Model_Config_Element $a, \Mage_Core_Model_Config_Element $b) => (int) $a->sort_order <=> (int) $b->sort_order);
 
         $catchAll = null;
         foreach ($definitions as $name => $child) {

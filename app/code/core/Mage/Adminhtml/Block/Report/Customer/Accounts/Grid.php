@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_Report_Customer_Accounts_Grid extends Mage_Adminhtml_
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('accounts', [
             'header'    => Mage::helper('reports')->__('Number of New Accounts'),

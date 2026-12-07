@@ -122,10 +122,8 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
 
     /**
      * Get role system belonging
-     *
-     * @param Mage_Api2_Model_Acl_Global_Role $role
      */
-    public static function isSystemRole($role): bool
+    public static function isSystemRole(Mage_Api2_Model_Acl_Global_Role $role): bool
     {
         return in_array($role->getId(), self::getSystemRoles());
     }

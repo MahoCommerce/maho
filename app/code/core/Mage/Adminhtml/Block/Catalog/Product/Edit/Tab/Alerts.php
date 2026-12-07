@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Adminhtml_Block_Widget_Accordion $accordion */
         $accordion = $this->getLayout()->createBlock('adminhtml/widget_accordion');

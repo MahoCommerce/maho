@@ -68,7 +68,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      *
      * @return int
      */
-    public function getPriceRange()
+    public function getPriceRange(): ?int
     {
         $range = $this->getData('price_range');
         if (!$range) {
@@ -105,7 +105,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      *
      * @return float
      */
-    public function getMaxPriceInt()
+    public function getMaxPriceInt(): ?float
     {
         $maxPrice = $this->getData('max_price_int');
         if (is_null($maxPrice)) {
@@ -153,7 +153,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      *
      * @return string
      */
-    protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice)
+    protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice): float|string
     {
         $store      = Mage::app()->getStore();
         $formattedFromPrice  = $store->formatPrice($fromPrice);
@@ -379,7 +379,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      *
      * @return int
      */
-    public function getCustomerGroupId()
+    public function getCustomerGroupId(): int|string|null
     {
         $customerGroupId = $this->_getData('customer_group_id');
         $customerGroupId ??= Mage::helper('customer')->getCurrentGroupId();
@@ -389,10 +389,9 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Set active customer group id for filter
      *
-     * @param int $customerGroupId
      * @return $this
      */
-    public function setCustomerGroupId($customerGroupId): static
+    public function setCustomerGroupId(int $customerGroupId): static
     {
         return $this->setData('customer_group_id', $customerGroupId);
     }
@@ -402,7 +401,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
      *
      * @return float
      */
-    public function getCurrencyRate()
+    public function getCurrencyRate(): ?float
     {
         $rate = $this->_getData('currency_rate');
         $rate ??= Mage::app()->getStore($this->getStoreId())->getCurrentCurrencyRate();
@@ -412,10 +411,9 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Set active currency rate for filter
      *
-     * @param float $rate
      * @return $this
      */
-    public function setCurrencyRate($rate): static
+    public function setCurrencyRate(float $rate): static
     {
         return $this->setData('currency_rate', $rate);
     }
@@ -438,11 +436,9 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get filter value for reset current filter state
-     *
-     * @return null|string
      */
     #[\Override]
-    public function getResetValue()
+    public function getResetValue(): ?string
     {
         $priorIntervals = $this->getPriorIntervals();
         $value = [];

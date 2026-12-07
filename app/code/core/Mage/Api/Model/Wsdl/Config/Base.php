@@ -13,11 +13,11 @@
  */
 class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 {
-    protected $_handler = '';
+    protected string $_handler = '';
 
     protected ?\Maho\DataObject $_wsdlVariables = null;
 
-    protected $_loadedFiles = [];
+    protected mixed $_loadedFiles = [];
 
     public function __construct($sourceData = null)
     {
@@ -40,10 +40,9 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
     /**
      * Set handler
      *
-     * @param string $handler
      * @return $this
      */
-    public function setHandler($handler): static
+    public function setHandler(string $handler): static
     {
         $this->_handler = $handler;
         return $this;
@@ -60,7 +59,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
     /**
      * Processing file data
      *
-     * @param string $text
+     * @param string|false $text
      */
     #[\Override]
     public function processFileData($text): string
@@ -79,7 +78,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * @param string $file
      * @return $this
      */
-    public function addLoadedFile($file): static
+    public function addLoadedFile(mixed $file): static
     {
         if (!in_array($file, $this->_loadedFiles)) {
             $this->_loadedFiles[] = $file;
@@ -111,7 +110,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * @param string $value Variable value
      * @return $this
      */
-    public function setWsdlVariable($key, $value): static
+    public function setWsdlVariable(string $key, string $value): static
     {
         $this->_wsdlVariables->setData($key, $value);
 

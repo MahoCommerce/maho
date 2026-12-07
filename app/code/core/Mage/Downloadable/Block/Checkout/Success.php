@@ -15,7 +15,7 @@ class Mage_Downloadable_Block_Checkout_Success extends Mage_Checkout_Block_Onepa
      *
      * @return bool
      */
-    public function getOrderHasDownloadable()
+    public function getOrderHasDownloadable(): ?bool
     {
         $hasDownloadableFlag = Mage::getSingleton('checkout/session')
             ->getHasDownloadableProducts(true);

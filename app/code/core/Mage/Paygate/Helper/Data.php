@@ -52,9 +52,9 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     public function getTransactionMessage(
         Mage_Payment_Model_Info $payment,
         string $requestType,
-        $lastTransactionId,
+        ?string $lastTransactionId,
         \Maho\DataObject $card,
-        $amount = false,
+        bool|float|null $amount = false,
         string|false $exception = false,
     ): ?string {
         return $this->getExtendedTransactionMessage(
@@ -70,22 +70,18 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return message for gateway transaction request
      *
-     * @param Mage_Payment_Model_Info $payment
-     * @param string $requestType
-     * @param string|null $lastTransactionId
-     * @param \Maho\DataObject $card
      * @param float|false $amount
      * @param string|false $exception
      * @param string|false $additionalMessage Custom message, which will be added to the end of generated message
      */
     public function getExtendedTransactionMessage(
-        $payment,
-        $requestType,
-        $lastTransactionId,
-        $card,
-        $amount = false,
-        $exception = false,
-        $additionalMessage = false,
+        Mage_Payment_Model_Info $payment,
+        string $requestType,
+        ?string $lastTransactionId,
+        Maho\DataObject $card,
+        bool|float $amount = false,
+        bool|string $exception = false,
+        bool|string $additionalMessage = false,
     ): ?string {
         $operation = $this->_getOperation($requestType);
 
@@ -141,9 +137,8 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Format price with currency sign
      * @param float $amount
-     * @return string
      */
-    protected function _formatPrice(Mage_Payment_Model_Info $payment, ?float $amount)
+    protected function _formatPrice(Mage_Payment_Model_Info $payment, ?float $amount): string
     {
         return $payment->getOrder()->getBaseCurrency()->formatTxt($amount);
     }

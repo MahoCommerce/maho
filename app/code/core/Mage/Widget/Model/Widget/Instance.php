@@ -108,7 +108,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->isTypeDeclared()) {
             Mage::log(
@@ -202,7 +202,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * @param string $type
      * @return $this
      */
-    public function setType($type): static
+    public function setType(?string $type): static
     {
         $this->setData('type', $type);
         $this->_prepareType();
@@ -215,7 +215,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getType()
+    public function getType(): ?string
     {
         $this->_prepareType();
         return $this->_getData('type');
@@ -241,7 +241,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * @param string $packageTheme
      * @return $this
      */
-    public function setPackageTheme($packageTheme): static
+    public function setPackageTheme(?string $packageTheme): static
     {
         $this->setData('package_theme', $packageTheme);
         return $this;
@@ -253,7 +253,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getPackageTheme()
+    public function getPackageTheme(): ?string
     {
         return $this->_getData('package_theme');
     }
@@ -264,7 +264,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getArea()
+    public function getArea(): ?string
     {
         if (!$this->_getData('area')) {
             return Mage_Core_Model_Design_Package::DEFAULT_AREA;
@@ -277,7 +277,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getPackage()
+    public function getPackage(): ?string
     {
         if (!$this->_getData('package')) {
             $this->_parsePackageTheme();
@@ -290,7 +290,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return string
      */
-    public function getTheme()
+    public function getTheme(): ?string
     {
         if (!$this->_getData('theme')) {
             $this->_parsePackageTheme();
@@ -475,7 +475,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * @param string $blockReference
      * @param string $templatePath
      */
-    public function generateLayoutUpdateXml($blockReference, $templatePath = ''): string
+    public function generateLayoutUpdateXml(?string $blockReference, ?string $templatePath = ''): string
     {
         $templatePath = (string) $templatePath;
         if (!$this->isValidTemplatePath($templatePath) || !$this->isValidBlockReference($blockReference)) {
@@ -831,7 +831,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * Clean related cache if instance contain layout updates
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->dataHasChangedFor('page_groups') || $this->dataHasChangedFor('widget_parameters')) {
             $this->_cleanCache();
@@ -843,7 +843,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * Clean related cache if instance contain layout updates
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         if ($this->getPageGroups()) {
             $this->_cleanCache();

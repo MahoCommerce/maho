@@ -12,10 +12,8 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
 {
     /**
      * Checkout progress information block flag
-     *
-     * @var bool
      */
-    protected $_isCheckoutProgressBlockFlag = true;
+    protected bool $_isCheckoutProgressBlockFlag = true;
     /**
      * Set block template
      */
@@ -28,11 +26,9 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
 
     /**
      * Render as PDF
-     *
-     * @return string
      */
     #[\Override]
-    public function toPdf()
+    public function toPdf(): string
     {
         $this->setTemplate('paygate/info/pdf.phtml');
         return $this->toHtml();
@@ -44,7 +40,7 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
      * @return Mage_Payment_Model_Info
      */
     #[\Override]
-    public function getInfo()
+    public function getInfo(): ?Mage_Payment_Model_Info
     {
         $cardInfo = $this->getCardInfoObject();
         if (!$cardInfo instanceof \Maho\DataObject) {
@@ -61,7 +57,7 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
      * A card info object has no payment method, so it always renders in secure mode.
      */
     #[\Override]
-    public function getIsSecureMode()
+    public function getIsSecureMode(): bool
     {
         if (!$this->hasIsSecureMode() && $this->getCardInfoObject() instanceof \Maho\DataObject) {
             return true;
@@ -74,10 +70,9 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
      * to avoid showing credit card information from payment quote
      * in Previously used card information block
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setCheckoutProgressBlock($flag): static
+    public function setCheckoutProgressBlock(bool $flag): static
     {
         $this->_isCheckoutProgressBlockFlag = $flag;
         return $this;

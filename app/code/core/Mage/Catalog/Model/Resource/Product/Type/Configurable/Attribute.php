@@ -12,17 +12,13 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 {
     /**
      * Label table name cache
-     *
-     * @var string
      */
-    protected $_labelTable;
+    protected ?string $_labelTable = null;
 
     /**
      * Price table name cache
-     *
-     * @var string
      */
-    protected $_priceTable;
+    protected ?string $_priceTable = null;
 
     #[\Override]
     protected function _construct(): void

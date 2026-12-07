@@ -88,7 +88,7 @@ abstract class AbstractForm extends \Maho\DataObject
      * @param string|false $after
      * @return $this
      */
-    public function addElement(AbstractElement $element, $after = null): static
+    public function addElement(AbstractElement $element, bool|string|null $after = null): static
     {
         $element->setForm($this);
         $this->getElements()->add($element, $after);
@@ -103,12 +103,11 @@ abstract class AbstractForm extends \Maho\DataObject
      * if $after parameter is string - then element adds after of the element with some id
      *
      * @param   string $elementId
-     * @param   string $type
      * @param   ElementConfig  $config
      * @param   string|false $after
      * @return AbstractElement
      */
-    public function addField($elementId, $type, $config, $after = false)
+    public function addField(?string $elementId, string $type, array $config, bool|string $after = false): mixed
     {
         if (isset($this->_types[$type])) {
             $className = $this->_types[$type];
@@ -141,7 +140,7 @@ abstract class AbstractForm extends \Maho\DataObject
     /**
      * @param ElementConfig $config
      */
-    public function addFieldset(string $elementId, $config, bool|string|null $after = false): Element\Fieldset
+    public function addFieldset(string $elementId, array $config, bool|string|null $after = false): Element\Fieldset
     {
         $element = new Element\Fieldset($config);
         $element->setId($elementId);
@@ -152,7 +151,7 @@ abstract class AbstractForm extends \Maho\DataObject
     /**
      * @param ElementConfig $config
      */
-    public function addColumn(string $elementId, $config): Element\Column
+    public function addColumn(string $elementId, array $config): Element\Column
     {
         $element = new Element\Column($config);
         $element->setForm($this)

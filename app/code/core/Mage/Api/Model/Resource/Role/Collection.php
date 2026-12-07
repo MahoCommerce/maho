@@ -8,6 +8,8 @@
  * @package Mage_Api
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -25,10 +27,9 @@ class Mage_Api_Model_Resource_Role_Collection extends Mage_Core_Model_Resource_D
     /**
      * Aet user filter
      *
-     * @param int|string $userId
      * @return $this
      */
-    public function setUserFilter($userId): static
+    public function setUserFilter(int|string $userId): static
     {
         $this->addFieldToFilter('user_id', $userId);
         $this->addFieldToFilter('role_type', Mage_Api_Model_Acl::ROLE_TYPE_GROUP);

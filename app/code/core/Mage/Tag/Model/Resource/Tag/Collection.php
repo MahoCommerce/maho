@@ -62,10 +62,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Sett
      *
-     * @param int $limit
      * @return $this
      */
-    public function limit($limit): static
+    public function limit(int $limit): static
     {
         $this->getSelect()->limit($limit);
         return $this;
@@ -112,7 +111,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $storeId
      * @return $this
      */
-    public function addSummary($storeId): static
+    public function addSummary(?int $storeId): static
     {
         if (!$this->getFlag('summary')) {
             $tableAlias = 'summary';
@@ -220,7 +219,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Add select order
      *
-     * @param string $field
+     * @param array<mixed>|string|null $field
      * @param string $direction
      * @return $this
      */
@@ -246,10 +245,8 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Ordering by summary columns must use the aggregate expression because
      * addSummary() groups the select by main_table.tag_id
-     *
-     * @return string
      */
-    protected function _getSummaryOrderExpression(string $field)
+    protected function _getSummaryOrderExpression(string $field): string
     {
         if ($this->getFlag('summary')
             && in_array($field, ['store_id', 'popularity', 'customers', 'products'])
@@ -342,7 +339,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int $productId
      * @return $this
      */
-    public function addProductFilter($productId): static
+    public function addProductFilter(?int $productId): static
     {
         $this->addFieldToFilter('relation.product_id', ['eq' => $productId]);
         if ($this->getFlag('prelation')) {

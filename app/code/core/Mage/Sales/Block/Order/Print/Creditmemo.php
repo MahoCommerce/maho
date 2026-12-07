@@ -11,7 +11,7 @@
 class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abstract
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -46,7 +46,7 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
     /**
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -54,7 +54,7 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
     /**
      * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getCreditmemo()
+    public function getCreditmemo(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_creditmemo');
     }
@@ -72,10 +72,9 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
     /**
      * Get Creditmemo totals block html gor specific creditmemo
      *
-     * @param   Mage_Sales_Model_Order_Creditmemo $creditmemo
      * @return  string
      */
-    public function getTotalsHtml($creditmemo)
+    public function getTotalsHtml(Mage_Sales_Model_Order_Creditmemo $creditmemo): ?string
     {
         $totals = $this->getChild('creditmemo_totals');
         $html = '';

@@ -14,7 +14,7 @@ class Mage_Rule_Model_Renderer_Conditions implements \Maho\Data\Form\Element\Ren
      * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): ?string
     {
         if ($element->getRule() && $element->getRule()->getConditions()) {
             return $element->getRule()->getConditions()->asHtmlRecursive();

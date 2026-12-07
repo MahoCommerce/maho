@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Maho_AccessibilityScan_Model_System_Config_Backend_ScheduledUrls extends Mage_Core_Model_Config_Data
 {
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         $helper = Mage::helper('accessibilityscan');
 

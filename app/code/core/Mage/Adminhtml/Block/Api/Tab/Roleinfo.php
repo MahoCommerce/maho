@@ -14,14 +14,14 @@
 class Mage_Adminhtml_Block_Api_Tab_Roleinfo extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $this->_initForm();
 
         return parent::_beforeToHtml();
     }
 
-    protected function _initForm()
+    protected function _initForm(): void
     {
         $roleId = $this->getRequest()->getParam('rid');
 

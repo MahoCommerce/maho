@@ -29,7 +29,7 @@ class Mage_Widget_Model_Widget_Config extends \Maho\DataObject
      *
      * @param \Maho\DataObject $config Editor element config
      */
-    public function getWidgetWindowUrl($config): string
+    public function getWidgetWindowUrl(Maho\DataObject $config): string
     {
         $params = [];
 

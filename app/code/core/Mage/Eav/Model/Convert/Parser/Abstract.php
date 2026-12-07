@@ -44,10 +44,9 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStoreCode(int $storeId)
+    public function getStoreCode(int $storeId): string
     {
         return Mage::app()->getStore($storeId ?: 0)->getCode();
     }
@@ -79,7 +78,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
      * @param int $id
      * @return bool
      */
-    public function getAttributeSetName($entityTypeId, $id)
+    public function getAttributeSetName(mixed $entityTypeId, mixed $id): bool|string
     {
         if (!$this->_attributeSetsById) {
             $this->loadAttributeSets((int) $entityTypeId);
@@ -92,7 +91,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
      * @param string $name
      * @return bool
      */
-    public function getAttributeSetId($entityTypeId, $name)
+    public function getAttributeSetId(mixed $entityTypeId, mixed $name): bool|int|null
     {
         if (!$this->_attributeSetsByName) {
             $this->loadAttributeSets((int) $entityTypeId);
@@ -102,9 +101,9 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
 
     /**
      * @param string $value
-     * @return string|null
+     * @return string|null|array<mixed>
      */
-    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, $value)
+    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, mixed $value): array|int|string|null
     {
         foreach ($source->getAllOptions() as $option) {
             if (strcasecmp($option['label'], $value) == 0) {

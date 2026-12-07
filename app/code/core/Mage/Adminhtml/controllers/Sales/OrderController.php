@@ -16,7 +16,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['view', 'index'];
+    protected mixed $_publicActions = ['view', 'index'];
 
     /**
      * Additional initialization
@@ -383,10 +383,10 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
     /**
      * Print invoices for selected orders
      *
-     * @return Mage_Adminhtml_Sales_OrderController|void
+     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfinvoices')]
-    public function pdfinvoicesAction()
+    public function pdfinvoicesAction(): Mage_Adminhtml_Sales_OrderController|static|null
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {
@@ -414,15 +414,16 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
             $this->_redirect('*/*/');
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
     /**
      * Print shipments for selected orders
      *
-     * @return Mage_Adminhtml_Sales_OrderController|void
+     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfshipments')]
-    public function pdfshipmentsAction()
+    public function pdfshipmentsAction(): Mage_Adminhtml_Sales_OrderController|static|null
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {
@@ -450,15 +451,16 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
             $this->_redirect('*/*/');
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
     /**
      * Print creditmemos for selected orders
      *
-     * @return Mage_Adminhtml_Sales_OrderController|void
+     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfcreditmemos')]
-    public function pdfcreditmemosAction()
+    public function pdfcreditmemosAction(): Mage_Adminhtml_Sales_OrderController|static|null
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {
@@ -486,15 +488,16 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
             $this->_redirect('*/*/');
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
     /**
      * Print all documents for selected orders
      *
-     * @return Mage_Adminhtml_Sales_OrderController|void
+     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfdocs')]
-    public function pdfdocsAction()
+    public function pdfdocsAction(): Mage_Adminhtml_Sales_OrderController|static|null
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {
@@ -530,6 +533,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
             $this->_redirect('*/*/');
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
     /**

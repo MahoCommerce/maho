@@ -27,10 +27,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 {
     /**
      * Customer object
-     *
-     * @var Mage_Customer_Model_Customer
      */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     /**
      * Flag with customer id validations result
@@ -91,7 +89,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if ($this->_customer instanceof Mage_Customer_Model_Customer) {
             return $this->_customer;
@@ -113,7 +111,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param int|null $id
      * @return $this
      */
-    public function setCustomerId($id): static
+    public function setCustomerId(int|string|null $id): static
     {
         $this->setData('customer_id', $id);
         return $this;
@@ -135,10 +133,9 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Set customer group id
      *
-     * @param int|null $id
      * @return $this
      */
-    public function setCustomerGroupId($id): static
+    public function setCustomerGroupId(?int $id): static
     {
         $this->setData('customer_group_id', $id);
         return $this;
@@ -150,7 +147,7 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return int
      */
-    public function getCustomerGroupId()
+    public function getCustomerGroupId(): int|string|null
     {
         if ($this->getData('customer_group_id')) {
             return $this->getData('customer_group_id');
@@ -205,11 +202,8 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Customer authorization
-     *
-     * @param   string $username
-     * @param   string $password
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
+    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
     {
         /** @var Mage_Customer_Model_Customer $customer */
         $customer = Mage::getModel('customer/customer')
@@ -223,10 +217,9 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     /**
-     * @param Mage_Customer_Model_Customer $customer
      * @return $this
      */
-    public function setCustomerAsLoggedIn($customer): static
+    public function setCustomerAsLoggedIn(Mage_Customer_Model_Customer $customer): static
     {
         $this->setCustomer($customer);
         $this->renewSession();
@@ -374,10 +367,9 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Set Before auth url
      *
-     * @param string $url
      * @return $this
      */
-    public function setBeforeAuthUrl($url): static
+    public function setBeforeAuthUrl(string $url): static
     {
         return $this->_setAuthUrl('before_auth_url', $url);
     }
@@ -396,10 +388,9 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Set After auth url
      *
-     * @param string $url
      * @return $this
      */
-    public function setAfterAuthUrl($url): static
+    public function setAfterAuthUrl(string $url): static
     {
         return $this->_setAuthUrl('after_auth_url', $url);
     }

@@ -23,7 +23,7 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!is_null($this->_product)) {
             return $this->_product;
@@ -51,7 +51,7 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
      * @return Mage_Core_Model_Store
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore();
     }

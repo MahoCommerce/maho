@@ -29,10 +29,8 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
 
     /**
      * Application instance
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{connection: Maho\Db\Adapter\AdapterInterface, factory: Mage_Core_Model_Factory, resource: Mage_Core_Model_Resource_Db_Abstract, app?: Mage_Core_Model_App, value?: int|null} $args
@@ -90,10 +88,8 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
 
     /**
      * Return temporary table name
-     *
-     * @return string
      */
-    protected function _getTemporaryTable()
+    protected function _getTemporaryTable(): string
     {
         return $this->_resource->getTable('catalogrule/rule_product_price_tmp');
     }

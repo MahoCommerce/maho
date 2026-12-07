@@ -64,7 +64,7 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
     /**
      * Add sorting
      *
-     * @param string $attribute
+     * @param array<mixed>|string|null $attribute
      * @param string $dir
      * @return $this
      */

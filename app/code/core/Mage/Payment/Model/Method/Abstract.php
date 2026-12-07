@@ -291,7 +291,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      *
      * @return string
      */
-    public function getCode()
+    public function getCode(): ?string
     {
         if (empty($this->_code)) {
             Mage::throwException(Mage::helper('payment')->__('Cannot retrieve the payment method code.'));
@@ -333,7 +333,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      *
      * @return $this
      */
-    public function validate()
+    public function validate(): static
     {
         // Validate that payment method is allowed for billing country
         $paymentInfo = $this->getInfoInstance();
@@ -354,7 +354,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * @param float $amount
      * @return $this
      */
-    public function order(\Maho\DataObject $payment, $amount): static
+    public function order(\Maho\DataObject $payment, float|string $amount): static
     {
         if (!$this->canOrder()) {
             Mage::throwException(Mage::helper('payment')->__('Order action is not available.'));
@@ -369,7 +369,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * @param float $amount
      * @return $this
      */
-    public function authorize(\Maho\DataObject $payment, $amount)
+    public function authorize(\Maho\DataObject $payment, float|string $amount): static
     {
         if (!$this->canAuthorize()) {
             Mage::throwException(Mage::helper('payment')->__('Authorize action is not available.'));
@@ -384,7 +384,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * @param float $amount
      * @return $this
      */
-    public function capture(\Maho\DataObject $payment, $amount)
+    public function capture(\Maho\DataObject $payment, float|string $amount): static
     {
         if (!$this->canCapture()) {
             Mage::throwException(Mage::helper('payment')->__('Capture action is not available.'));
@@ -420,7 +420,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * @param float $amount
      * @return $this
      */
-    public function refund(\Maho\DataObject $payment, $amount)
+    public function refund(\Maho\DataObject $payment, float|string $amount): static
     {
         if (!$this->canRefund()) {
             Mage::throwException(Mage::helper('payment')->__('Refund action is not available.'));
@@ -444,7 +444,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * @param Mage_Sales_Model_Order_Payment $payment
      * @return $this
      */
-    public function cancel(\Maho\DataObject $payment)
+    public function cancel(\Maho\DataObject $payment): static
     {
         return $this;
     }
@@ -455,7 +455,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * @param Mage_Sales_Model_Order_Payment $payment
      * @return $this
      */
-    public function void(\Maho\DataObject $payment)
+    public function void(\Maho\DataObject $payment): static
     {
         if (!$this->canVoid($payment)) {
             Mage::throwException(Mage::helper('payment')->__('Void action is not available.'));
@@ -502,20 +502,15 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      *
      * @return string
      */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         return $this->getConfigData('title');
     }
 
     /**
      * Retrieve information from payment configuration
-     *
-     * @param string $field
-     * @param int|string|null|Mage_Core_Model_Store $storeId
-     *
-     * @return mixed
      */
-    public function getConfigData($field, $storeId = null)
+    public function getConfigData(string $field, Mage_Core_Model_Store|int|string|null $storeId = null): mixed
     {
         $storeId ??= $this->getStore();
         $path = 'payment/' . $this->getCode() . '/' . $field;
@@ -525,10 +520,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Assign data to info model instance
      *
-     * @param   mixed $data
      * @return  $this
      */
-    public function assignData($data)
+    public function assignData(mixed $data): static
     {
         if (is_array($data)) {
             $this->getInfoInstance()->addData($data);
@@ -550,10 +544,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Check whether payment method can be used
-     *
-     * @param Mage_Sales_Model_Quote|null $quote
      */
-    public function isAvailable($quote = null): bool
+    public function isAvailable(?Mage_Sales_Model_Quote $quote = null): bool
     {
         $checkResult = new stdClass();
         $isActive = (bool) (int) $this->getConfigData('active', $quote ? $quote->getStoreId() : null);
@@ -596,10 +588,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Purposed to allow use in controllers some logic that was implemented in blocks only before
      *
      * @param Mage_Sales_Model_Quote $quote
-     * @param int|null $checksBitMask
-     * @return bool
      */
-    public function isApplicableToQuote($quote, $checksBitMask)
+    public function isApplicableToQuote(?Mage_Sales_Model_Quote $quote, ?int $checksBitMask): bool
     {
         if ($checksBitMask & self::CHECK_USE_FOR_COUNTRY) {
             if (!$this->canUseForCountry($quote->getBillingAddress()->getCountry())) {
@@ -643,11 +633,10 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * if flag isInitializeNeeded set to true
      *
      * @param string $paymentAction
-     * @param object $stateObject
      *
      * @return $this
      */
-    public function initialize($paymentAction, $stateObject)
+    public function initialize(?string $paymentAction, object $stateObject): static
     {
         return $this;
     }
@@ -655,10 +644,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Get config payment action url
      * Used to universalize payment actions when processing payment place
-     *
-     * @return string|null
      */
-    public function getConfigPaymentAction()
+    public function getConfigPaymentAction(): ?string
     {
         return $this->getConfigData('payment_action');
     }
@@ -680,17 +667,15 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      *
      * @return bool
      */
-    public function getDebugFlag()
+    public function getDebugFlag(): ?bool
     {
         return $this->getConfigData('debug');
     }
 
     /**
      * Used to call debug method from not Payment Method context
-     *
-     * @param mixed $debugData
      */
-    public function debugData($debugData): void
+    public function debugData(mixed $debugData): void
     {
         $this->_debug($debugData);
     }

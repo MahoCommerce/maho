@@ -55,7 +55,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @return string
      */
     #[\Override]
-    public function getCarrierCode()
+    public function getCarrierCode(): ?string
     {
         return $this->_code;
     }
@@ -170,7 +170,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): false|Mage_Shipping_Model_Rate_Result_Error|static
     {
         //Skip by item validation if there is no items in request
         if (!count($this->getAllItems($request))) {
@@ -338,7 +338,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @param $request
      */
     #[\Override]
-    public function returnOfShipment($request): \Maho\DataObject
+    public function returnOfShipment(mixed $request): \Maho\DataObject
     {
         $request->setIsReturn(true);
         $packages = $request->getPackages();
@@ -398,14 +398,14 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      *
      * @return \Maho\DataObject
      */
-    abstract protected function _doShipmentRequest(\Maho\DataObject $request);
+    abstract protected function _doShipmentRequest(\Maho\DataObject $request): ?Maho\DataObject;
 
     /**
      * Check is Country U.S. Possessions and Trust Territories
      *
      * @param string $countyId
      */
-    protected function _isUSCountry($countyId): bool
+    protected function _isUSCountry(?string $countyId): bool
     {
         return match ($countyId) {
             // Samoa American, Guam, Northern Mariana Islands, Palau, Puerto Rico, Virgin Islands US, United States
@@ -424,10 +424,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Check whether girth is allowed for the carrier
-     *
-     * @param null|string $countyDest
      */
-    public function isGirthAllowed($countyDest = null): bool
+    public function isGirthAllowed(?string $countyDest = null): bool
     {
         return false;
     }

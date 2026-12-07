@@ -303,10 +303,9 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param int $trackId
      * @return Mage_Sales_Model_Order_Shipment_Track|false
      */
-    public function getTrackById($trackId)
+    public function getTrackById(int $trackId): Mage_Sales_Model_Order_Shipment_Track|false
     {
         foreach ($this->getTracksCollection() as $track) {
             if ($track->getId() == $trackId) {
@@ -364,10 +363,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @param bool $reload
-     */
-    public function getCommentsCollection($reload = false): Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection
+    public function getCommentsCollection(bool $reload = false): Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_shipment_comment_collection')
@@ -557,7 +553,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ((!$this->getId() || $this->_items !== null) && !count($this->getAllItems())) {
             Mage::throwException(
@@ -577,14 +573,14 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->_items !== null) {
             foreach ($this->_items as $item) {
@@ -622,7 +618,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param string $label   label representation (image or pdf file)
      * @return $this
      */
-    public function setShippingLabel($label): static
+    public function setShippingLabel(?string $label): static
     {
         $this->setData('shipping_label', $label);
         return $this;
@@ -633,7 +629,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      *
      * @return string
      */
-    public function getShippingLabel()
+    public function getShippingLabel(): ?string
     {
         $label = $this->getData('shipping_label');
         if ($label) {

@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tab_Attributes extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         /** @var Mage_Cms_Model_Page $page */
         $page = Mage::registry('cms_page');

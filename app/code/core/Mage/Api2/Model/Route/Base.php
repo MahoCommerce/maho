@@ -266,7 +266,7 @@ class Mage_Api2_Model_Route_Base
      * @param Mage_Api2_Model_Route_Base|string $route Route object or route pattern string
      * @param string $separator Separator between routes
      */
-    public function chain($route, string $separator = '/'): Mage_Api2_Model_Route_Chain
+    public function chain(mixed $route, string $separator = '/'): Mage_Api2_Model_Route_Chain
     {
         // If route is a string pattern, convert it to a route object
         if (is_string($route)) {

@@ -25,11 +25,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pviewed extends Mage_Admin
 
     /**
      * Retrieve item collection
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getItemCollection()
+    public function getItemCollection(): mixed
     {
         $productCollection = $this->getData('item_collection');
         if (is_null($productCollection)) {

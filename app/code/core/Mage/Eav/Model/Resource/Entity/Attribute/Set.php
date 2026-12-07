@@ -30,7 +30,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $name = trim(strip_tags((string) $object->getAttributeSetName()));
         $object->setAttributeSetName($name);
@@ -49,7 +49,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getReadAdapter();
         $isDefault = $adapter->fetchOne(
@@ -64,7 +64,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
     }
 
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->getGroups()) {
             foreach ($object->getGroups() as $group) {
@@ -92,11 +92,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
 
     /**
      * Validate attribute set name
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Set $object
-     * @param string $attributeSetName
      */
-    public function validate($object, $attributeSetName): bool
+    public function validate(Mage_Eav_Model_Entity_Attribute_Set $object, string $attributeSetName): bool
     {
         $adapter = $this->_getReadAdapter();
         $bind = [
@@ -173,7 +170,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
      *
      * @return string
      */
-    public function getDefaultGroupId(int $setId)
+    public function getDefaultGroupId(int $setId): ?string
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [

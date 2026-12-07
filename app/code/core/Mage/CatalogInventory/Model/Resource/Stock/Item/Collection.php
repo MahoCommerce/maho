@@ -22,10 +22,9 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item_Collection extends Mage_Co
     /**
      * Add stock filter to collection
      *
-     * @param mixed $stock
      * @return $this
      */
-    public function addStockFilter($stock): static
+    public function addStockFilter(int|Mage_CatalogInventory_Model_Stock $stock): static
     {
         if ($stock instanceof Mage_CatalogInventory_Model_Stock) {
             $this->addFieldToFilter('main_table.stock_id', $stock->getId());

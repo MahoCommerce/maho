@@ -53,7 +53,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return Mage_Checkout_Model_Session
      */
-    public function getCheckout()
+    public function getCheckout(): ?Mage_Checkout_Model_Session
     {
         return $this->_checkoutSession;
     }
@@ -63,7 +63,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->_quote ?? $this->_checkoutSession->getQuote();
     }
@@ -84,7 +84,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return Mage_Customer_Model_Session
      */
-    public function getCustomerSession()
+    public function getCustomerSession(): ?Mage_Customer_Model_Session
     {
         return $this->_customerSession;
     }
@@ -137,7 +137,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @param string $method
      * @return StepResult
      */
-    public function saveCheckoutMethod($method): array
+    public function saveCheckoutMethod(?string $method): array
     {
         if (empty($method)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -166,11 +166,10 @@ class Mage_Checkout_Model_Type_Onepage
      * This method is called by One Page Checkout JS (AJAX) while saving the billing information.
      *
      * @param StepPost $data
-     * @param int|string|false|null $customerAddressId
      * @return StepResult
      * @throws Mage_Core_Exception
      */
-    public function saveBilling($data, $customerAddressId): array
+    public function saveBilling(?array $data, false|int|string|null $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -337,10 +336,9 @@ class Mage_Checkout_Model_Type_Onepage
      * Save checkout shipping address
      *
      * @param StepPost $data
-     * @param int|string|false|null $customerAddressId
      * @return StepResult
      */
-    public function saveShipping($data, $customerAddressId): array
+    public function saveShipping(?array $data, false|int|string|null $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -381,7 +379,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @param string $shippingMethod
      * @return StepResult
      */
-    public function saveShippingMethod($shippingMethod): array
+    public function saveShippingMethod(?string $shippingMethod): array
     {
         if (empty($shippingMethod)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid shipping method.')];
@@ -406,7 +404,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @return StepResult
      * @throws Mage_Core_Exception when the method is not available for the cart, or refuses the data
      */
-    public function savePayment($data): array
+    public function savePayment(?array $data): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -603,7 +601,7 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @return string
      */
-    public function getLastOrderId()
+    public function getLastOrderId(): false|string|null
     {
         $lastId  = $this->getCheckout()->getLastOrderId();
         $orderId = false;

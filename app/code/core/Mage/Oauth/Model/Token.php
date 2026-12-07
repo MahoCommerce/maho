@@ -73,7 +73,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      * @param string $userType Authorization user type
      * @return $this
      */
-    public function authorize($userId, $userType): static
+    public function authorize(int $userId, string $userType): static
     {
         if (!$this->getId() || !$this->getConsumerId()) {
             Mage::throwException('Token is not ready to be authorized');

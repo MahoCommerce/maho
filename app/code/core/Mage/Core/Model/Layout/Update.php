@@ -25,10 +25,7 @@ class Mage_Core_Model_Layout_Update
      */
     protected ?string $_elementClass = null;
 
-    /**
-     * @var SimpleXMLElement
-     */
-    protected $_packageLayout;
+    protected false|SimpleXMLElement|null $_packageLayout = null;
 
     /**
      * Cache key
@@ -91,7 +88,7 @@ class Mage_Core_Model_Layout_Update
      * @param string $update
      * @return $this
      */
-    public function addUpdate($update): static
+    public function addUpdate(?string $update): static
     {
         $this->_updates[] = $update;
         return $this;
@@ -343,10 +340,8 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Get update string
-     *
-     * @return mixed
      */
-    protected function _getUpdateString(string $handle)
+    protected function _getUpdateString(string $handle): string
     {
         return Mage::getResourceModel('core/layout')->fetchUpdatesByHandle($handle);
     }

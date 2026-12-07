@@ -543,7 +543,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * @param int|string $attribute
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected function _getSearchableAttribute($attribute)
+    protected function _getSearchableAttribute(int|string|null $attribute): false|Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $attributes = $this->_getSearchableAttributes();
         if (is_numeric($attribute)) {
@@ -640,10 +640,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve Product Type Instance
-     *
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    protected function _getProductTypeInstance(string $typeId)
+    protected function _getProductTypeInstance(string $typeId): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (!isset($this->_productTypes[$typeId])) {
             $productEmulator = $this->_getProductEmulator();
@@ -844,10 +842,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Retrieve attribute source value for search
      *
      * @param int $attributeId
-     * @param mixed $value
-     * @return mixed
      */
-    protected function _getAttributeValue(int|string|null $attributeId, $value, int $storeId)
+    protected function _getAttributeValue(int|string|null $attributeId, mixed $value, int $storeId): mixed
     {
         $attribute = $this->_getSearchableAttribute($attributeId);
         if (!$attribute->getIsSearchable()) {
@@ -928,9 +924,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Retrieve Date value for store
      *
      * @param string $date
-     * @return string|null
      */
-    protected function _getStoreDate(int $storeId, $date = null)
+    protected function _getStoreDate(int $storeId, ?string $date = null): ?string
     {
         if (is_empty_date($date)) {
             return null;

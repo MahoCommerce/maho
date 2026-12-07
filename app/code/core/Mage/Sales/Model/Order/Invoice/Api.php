@@ -26,10 +26,8 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Retrieve invoices list. Filtration could be applied
-     *
-     * @param null|object|array $filters
      */
-    public function items($filters = null): array
+    public function items(array|object|null $filters = null): array
     {
         $invoices = [];
         /** @var Mage_Sales_Model_Resource_Order_Invoice_Collection $invoiceCollection */
@@ -64,7 +62,7 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
      * @param string $invoiceIncrementId
      * @throws Mage_Api_Exception
      */
-    public function info($invoiceIncrementId): array
+    public function info(mixed $invoiceIncrementId): array
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 
@@ -104,7 +102,7 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
      * @param bool $includeComment
      * @return string
      */
-    public function create($orderIncrementId, $itemsQty = [], $comment = null, $notifyCustomer = false, $includeComment = false): ?string
+    public function create(mixed $orderIncrementId, mixed $itemsQty = [], mixed $comment = null, mixed $notifyCustomer = false, mixed $includeComment = false): ?string
     {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
 
@@ -159,8 +157,8 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
      * @param bool $email
      * @param bool $includeComment
      */
-    public function addComment($invoiceIncrementId, $comment, #[\SensitiveParameter]
-        $email = false, $includeComment = false): bool
+    public function addComment(mixed $invoiceIncrementId, mixed $comment, #[\SensitiveParameter]
+        mixed $email = false, mixed $includeComment = false): bool
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 
@@ -183,10 +181,8 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Capture invoice
-     *
-     * @param string $invoiceIncrementId
      */
-    public function capture($invoiceIncrementId): bool
+    public function capture(string $invoiceIncrementId): bool
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 
@@ -219,10 +215,9 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
     /**
      * Void invoice
      *
-     * @param int $invoiceIncrementId
      * @throws Mage_Api_Exception
      */
-    public function void($invoiceIncrementId): bool
+    public function void(int $invoiceIncrementId): bool
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 
@@ -257,7 +252,7 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
      *
      * @param string $invoiceIncrementId
      */
-    public function cancel($invoiceIncrementId): bool
+    public function cancel(mixed $invoiceIncrementId): bool
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 

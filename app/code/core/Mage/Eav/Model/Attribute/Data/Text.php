@@ -20,7 +20,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * @return InputValue
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request)
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
     {
         $value = $this->_getRequestValue($request);
         return $this->_applyInputFilter($value);
@@ -88,7 +88,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * @return $this
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue($value): static
     {
         if ($value !== false) {
             // An empty form field of a numeric attribute holds no value, and a typed setter rejects ''
@@ -119,7 +119,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * @return OutputValue
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT)
+    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $value = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         $value = $this->_applyOutputFilter($value);

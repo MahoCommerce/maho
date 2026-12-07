@@ -18,7 +18,7 @@ class Mage_Downloadable_Model_Product_Price extends Mage_Catalog_Model_Product_T
      * @return float
      */
     #[\Override]
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice($qty, $product): ?float
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();

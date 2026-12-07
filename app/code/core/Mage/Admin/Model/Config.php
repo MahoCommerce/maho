@@ -88,7 +88,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
      * @param string $name
      * @return false|SimpleXMLElement|\Maho\Simplexml\Element|Mage_Core_Model_Config_Element
      */
-    public function getAclAssert($name = '')
+    public function getAclAssert(?string $name = ''): false|SimpleXMLElement|null
     {
         $asserts = $this->getNode('admin/acl/asserts');
         if ($name === '') {
@@ -103,7 +103,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
      *
      * @return false|SimpleXMLElement|\Maho\Simplexml\Element
      */
-    public function getAclPrivilegeSet(string $name = '')
+    public function getAclPrivilegeSet(string $name = ''): false|SimpleXMLElement|null
     {
         $sets = $this->getNode('admin/acl/privilegeSets');
         if ($name === '') {
@@ -118,7 +118,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
      *
      * @return \Maho\Simplexml\Config
      */
-    public function getAdminhtmlConfig()
+    public function getAdminhtmlConfig(): ?Maho\Simplexml\Config
     {
         return $this->_adminhtmlConfig;
     }

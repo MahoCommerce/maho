@@ -217,10 +217,8 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
 
     /**
      * Get the default store rate
-     *
-     * @return mixed
      */
-    protected function _customerRatePercent(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item)
+    protected function _customerRatePercent(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item): float
     {
         $taxCalculationModel = Mage::getSingleton('tax/calculation');
 

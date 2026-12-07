@@ -27,7 +27,7 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
      *
      * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (empty($this->_customer)) {
             $this->_customer = Mage::getSingleton('customer/session')->getCustomer();
@@ -37,10 +37,8 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * Retrieve checkout session model
-     *
-     * @return Mage_Checkout_Model_Session
      */
-    public function getCheckout()
+    public function getCheckout(): Mage_Checkout_Model_Session
     {
         if (empty($this->_checkout)) {
             $this->_checkout = Mage::getSingleton('checkout/session');
@@ -53,7 +51,7 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         if (empty($this->_quote)) {
             $this->_quote = $this->getCheckout()->getQuote();
@@ -67,9 +65,8 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
     }
 
     /**
-     * @return mixed
      */
-    public function getCountryCollection()
+    public function getCountryCollection(): Mage_Directory_Model_Resource_Country_Collection
     {
         if (!$this->_countryCollection) {
             $this->_countryCollection = Mage::getSingleton('directory/country')->getResourceCollection()
@@ -79,9 +76,8 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
     }
 
     /**
-     * @return mixed
      */
-    public function getRegionCollection()
+    public function getRegionCollection(): Mage_Directory_Model_Resource_Region_Collection
     {
         if (!$this->_regionCollection) {
             $this->_regionCollection = Mage::getModel('directory/region')->getResourceCollection()
@@ -97,10 +93,7 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
     }
 
     /* */
-    /**
-     * @param string $type
-     */
-    public function getAddressesHtmlSelect($type): string
+    public function getAddressesHtmlSelect(string $type): string
     {
         if ($this->isCustomerLoggedIn()) {
             $options = [];
@@ -142,7 +135,7 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
      * @param string $type Address type ('billing' or 'shipping')
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCountryHtmlSelect($type): string
+    public function getCountryHtmlSelect(string $type): string
     {
         return Mage::getBlockSingleton('directory/data')->getCountryHtmlSelect(
             $this->getAddress()->getCountryId(),
@@ -153,10 +146,7 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
         );
     }
 
-    /**
-     * @param string $type
-     */
-    public function getRegionHtmlSelect($type): string
+    public function getRegionHtmlSelect(string $type): string
     {
         $select = $this->getLayout()->createBlock('core/html_select')
             ->setName($type . '[region]')

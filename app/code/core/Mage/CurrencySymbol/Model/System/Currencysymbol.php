@@ -22,10 +22,8 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
 
     /**
      * Store id
-     *
-     * @var int|null
      */
-    protected $_storeId;
+    protected ?int $_storeId = null;
 
     /**
      * Website id
@@ -61,7 +59,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      * @param  int $storeId
      * @return $this
      */
-    public function setStoreId($storeId = null): static
+    public function setStoreId(?int $storeId = null): static
     {
         $this->_storeId = $storeId;
         $this->_symbolsData = [];
@@ -275,6 +273,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
         if (!is_array($result)) {
             return [];
         }
-        return array_filter($result, fn($value, int|string $key) => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
+        return array_filter($result, fn(mixed $value, int|string $key) => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
     }
 }

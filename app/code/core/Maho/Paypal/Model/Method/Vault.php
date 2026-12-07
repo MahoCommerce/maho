@@ -20,7 +20,7 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
     protected bool $_canUseInternal = true;
 
     #[\Override]
-    public function isAvailable($quote = null): bool
+    public function isAvailable(?\Mage_Sales_Model_Quote $quote = null): bool
     {
         if (!parent::isAvailable($quote)) {
             return false;
@@ -42,7 +42,7 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
     }
 
     #[\Override]
-    public function initialize($paymentAction, $stateObject): self
+    public function initialize($paymentAction, object $stateObject): static
     {
         $payment = $this->getInfoInstance();
         $vaultTokenId = $payment->getAdditionalInformation('vault_token_id');
@@ -134,7 +134,7 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
     }
 
     #[\Override]
-    public function assignData($data): self
+    public function assignData(mixed $data): static
     {
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);

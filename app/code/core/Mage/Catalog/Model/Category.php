@@ -375,7 +375,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * @param string|int|Mage_Core_Model_Store $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
         if (!is_numeric($storeId)) {
             $storeId = Mage::app()->getStore($storeId)->getId();
@@ -387,10 +387,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get category url
-     *
-     * @return string
      */
-    public function getUrl()
+    public function getUrl(): string
     {
         return $this->getUrlModel()->getCategoryUrl($this);
     }
@@ -424,9 +422,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Format Key for URL
      *
      * @param string $str
-     * @param null|string $locale
      */
-    public function formatUrlKey($str, $locale = null): string
+    public function formatUrlKey(?string $str, ?string $locale = null): string
     {
         $urlKey = preg_replace('#[^0-9a-z]+#i', '-', Mage::helper('catalog/product_url')->format($str, $locale));
         return trim($urlKey, '-');
@@ -590,7 +587,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return string
      */
-    public function getUrlPath()
+    public function getUrlPath(): ?string
     {
         $path = $this->getData('url_path');
         if ($path) {
@@ -621,7 +618,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return $this
      */
-    public function getParentCategory()
+    public function getParentCategory(): ?static
     {
         if (!$this->hasData('parent_category')) {
             $this->setData('parent_category', Mage::getModel('catalog/category')->load($this->getParentId()));
@@ -783,7 +780,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return string
      */
-    public function getRequestPath()
+    public function getRequestPath(): ?string
     {
         if (!$this->_getData('request_path')) {
             $this->getUrl();
@@ -796,13 +793,13 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_getData('name');
     }
 
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         if ((int) $this->getId() === self::TREE_ROOT_ID || $this->getResource()->isForbiddenToDelete((int) $this->getId())) {
@@ -841,7 +838,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return int
      */
-    public function getProductCount()
+    public function getProductCount(): ?int
     {
         if (!$this->hasProductCount()) {
             $count = $this->_getResource()->getProductCount($this); // load product count
@@ -853,14 +850,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve categories by parent
      *
-     * @param int $parent
-     * @param int $recursionLevel
      * @param bool $sorted
-     * @param bool $asCollection
-     * @param bool $toLoad
      * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
-    public function getCategories($parent, $recursionLevel = 0, $sorted = false, $asCollection = false, $toLoad = true)
+    public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): Mage_Catalog_Model_Resource_Category_Collection|Maho\Data\Tree\Node\Collection
     {
         return $this->getResource()
             ->getCategories($parent, $recursionLevel, $sorted, $asCollection, $toLoad);
@@ -871,27 +864,23 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return Mage_Catalog_Model_Category[]
      */
-    public function getParentCategories()
+    public function getParentCategories(): array
     {
         return $this->getResource()->getParentCategories($this);
     }
 
     /**
      * Return children categories of current category
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategories()
+    public function getChildrenCategories(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return $this->getResource()->getChildrenCategories($this);
     }
 
     /**
      * Return children categories of current category
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategoriesWithInactive()
+    public function getChildrenCategoriesWithInactive(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return $this->getResource()->getChildrenCategoriesWithInactive($this);
     }
@@ -962,7 +951,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return string
      */
-    public function getDefaultSortBy()
+    public function getDefaultSortBy(): ?string
     {
         $sortBy = $this->getData('default_sort_by');
         $available = $this->getAvailableSortByOptions();

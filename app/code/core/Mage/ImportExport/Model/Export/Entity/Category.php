@@ -39,7 +39,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_indexValueAttributes = ['display_mode'];
+    protected array $_indexValueAttributes = ['display_mode'];
 
     /**
      * Attribute code to ID mapping for faster lookups.
@@ -63,7 +63,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_disabledAttrs = [
+    protected array $_disabledAttrs = [
         'all_children',
         'children',
         'children_count',

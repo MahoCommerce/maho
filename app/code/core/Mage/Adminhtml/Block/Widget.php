@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
      * @return string
      */
     #[\Override]
-    public function getId()
+    public function getId(): mixed
     {
         if ($this->getData('id') === null) {
             $this->setData('id', Mage::helper('core')->uniqHash('id_'));
@@ -27,10 +27,7 @@ class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
         return $this->getData('id');
     }
 
-    /**
-     * @return string
-     */
-    public function getHtmlId()
+    public function getHtmlId(): string
     {
         return $this->getId();
     }
@@ -56,13 +53,9 @@ class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
     /**
      * Create button and return its html
      *
-     * @param string $label
-     * @param string $onclick
-     * @param string $class
      * @param string $id
-     * @return string
      */
-    public function getButtonHtml($label, $onclick, $class = '', $id = null)
+    public function getButtonHtml(string $label, string $onclick, string $class = '', ?string $id = null): string
     {
         return $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([

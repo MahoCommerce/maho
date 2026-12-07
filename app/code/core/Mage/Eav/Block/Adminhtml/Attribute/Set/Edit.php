@@ -18,7 +18,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
     use Mage_Eav_Block_Adminhtml_EntityTypeUrlTrait;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         Mage::helper('core/js')->addTranslateData([
             'Cannot unassign system attribute',
@@ -30,7 +30,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'edit_set_form',
@@ -129,10 +129,8 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Block Header Text
-     *
-     * @return string
      */
-    protected function _getHeader()
+    protected function _getHeader(): string
     {
         return Mage::helper('eav')->__("Edit Attribute Set '%s'", $this->_getAttributeSet()->getAttributeSetName());
     }
@@ -359,7 +357,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
      *
      * @return Mage_Eav_Model_Entity_Attribute_Set
      */
-    protected function _getAttributeSet()
+    protected function _getAttributeSet(): ?Mage_Eav_Model_Entity_Attribute_Set
     {
         return Mage::registry('current_attribute_set');
     }
@@ -369,7 +367,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
      *
      * @return int
      */
-    protected function _getSetId()
+    protected function _getSetId(): int|string|null
     {
         return $this->_getAttributeSet()->getId();
     }
@@ -379,7 +377,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
      *
      * @return bool
      */
-    public function getIsCurrentSetDefault()
+    public function getIsCurrentSetDefault(): ?bool
     {
         $isDefault = $this->getData('is_current_set_default');
         if (is_null($isDefault)) {

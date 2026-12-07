@@ -17,7 +17,7 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      *
      * @var string|list<string>|null
      */
-    protected $_orderStatus = null;
+    protected array|string|null $_orderStatus = null;
 
     /**
      * Set status filter
@@ -25,7 +25,7 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      * @param string|list<string>|null $orderStatus
      * @return $this
      */
-    public function addOrderStatusFilter($orderStatus): static
+    public function addOrderStatusFilter(array|string|null $orderStatus): static
     {
         $this->_orderStatus = $orderStatus;
         return $this;

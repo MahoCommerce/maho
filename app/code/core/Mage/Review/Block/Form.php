@@ -54,7 +54,7 @@ class Mage_Review_Block_Form extends Mage_Core_Block_Template
      * @return false|Mage_Catalog_Model_Product|Mage_Core_Model_Abstract
      * @throws Exception
      */
-    public function getProductInfo()
+    public function getProductInfo(): false|object
     {
         $product = Mage::registry('current_product');
         if (is_object($product) && ($product->getId() == $this->getRequest()->getParam('id'))) {
@@ -75,7 +75,7 @@ class Mage_Review_Block_Form extends Mage_Core_Block_Template
      * @return Mage_Rating_Model_Resource_Rating_Collection|null null when Mage_Rating is disabled
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRatings()
+    public function getRatings(): ?Mage_Rating_Model_Resource_Rating_Collection
     {
         if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             return null;

@@ -159,7 +159,7 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
         parse_str($callback['query'] ?? '', $callbackParams);
         return array_all(
             $requiredParams,
-            fn(array|string $value, $name) => array_key_exists($name, $callbackParams) && $callbackParams[$name] === $value,
+            fn(array|string $value, int|string|null $name) => array_key_exists($name, $callbackParams) && $callbackParams[$name] === $value,
         );
     }
 

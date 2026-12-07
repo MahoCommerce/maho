@@ -75,7 +75,7 @@ class Mage_Api2_Model_Router
      * @return $this
      * @throws Mage_Api2_Exception
      */
-    public function routeApiType(Mage_Api2_Model_Request $request, $trimApiTypePath = true): static
+    public function routeApiType(Mage_Api2_Model_Request $request, bool $trimApiTypePath = true): static
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

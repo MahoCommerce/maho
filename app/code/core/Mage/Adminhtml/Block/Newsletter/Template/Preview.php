@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Newsletter_Template_Preview extends Mage_Adminhtml_Block_Widget
 {
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         /** @var Mage_Newsletter_Model_Template $template */
         $template = Mage::getModel('newsletter/template');

@@ -24,7 +24,7 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
      * Initialize default item renderer
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->addItemRender('default', 'checkout/cart_item_renderer', 'checkout/cart/item/default.phtml');
@@ -48,11 +48,8 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
 
     /**
      * Retrieve item renderer block
-     *
-     * @param string $type
-     * @return Mage_Core_Block_Abstract
      */
-    public function getItemRenderer($type)
+    public function getItemRenderer(string $type): Mage_Core_Block_Abstract
     {
         if (!isset($this->_itemRenders[$type])) {
             $type = 'default';
@@ -70,7 +67,7 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
      *
      * @return $this
      */
-    protected function _prepareItem(Mage_Core_Block_Abstract $renderer)
+    protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
     {
         return $this;
     }
@@ -80,7 +77,7 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
      *
      * @return string
      */
-    protected function _getItemType(\Maho\DataObject $item)
+    protected function _getItemType(\Maho\DataObject $item): ?string
     {
         if ($item->getOrderItem()) {
             $type = $item->getOrderItem()->getProductType();
@@ -92,10 +89,8 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
 
     /**
      * Get item row html
-     *
-     * @return  string
      */
-    public function getItemHtml(\Maho\DataObject $item)
+    public function getItemHtml(\Maho\DataObject $item): string
     {
         $type = $this->_getItemType($item);
 

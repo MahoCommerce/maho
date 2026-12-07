@@ -26,17 +26,13 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Id of 'is_active' category attribute
-     *
-     * @var int
      */
-    protected $_isActiveAttributeId      = null;
+    protected ?int $_isActiveAttributeId      = null;
 
     /**
      * Store id
-     *
-     * @var int|null
      */
-    protected $_storeId                  = null;
+    protected ?int $_storeId                  = null;
 
     /**
      * Class constructor
@@ -66,7 +62,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(int|string|null $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -77,7 +73,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         return $this->_storeId ?? Mage::app()->getStore()->getId();
     }
@@ -199,7 +195,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param Mage_Catalog_Model_Category $object
      */
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $object)
+    protected function _afterSave(\Maho\DataObject $object): static
     {
         /**
          * Add identifier for new category
@@ -242,7 +238,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param string $path
      * @return int
      */
-    protected function _getMaxPosition($path)
+    protected function _getMaxPosition(?string $path): ?int
     {
         $adapter = $this->getReadConnection();
         $positionField = $adapter->quoteIdentifier('position');
@@ -494,7 +490,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return string
      */
-    public function getChildrenCount(int $categoryId)
+    public function getChildrenCount(int $categoryId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'children_count')
@@ -509,7 +505,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return string
      */
-    public function checkId(int $entityId)
+    public function checkId(int $entityId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'entity_id')
@@ -543,7 +539,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return string
      */
-    public function getChildrenAmount(Mage_Catalog_Model_Category $category, bool $isActiveFlag = true)
+    public function getChildrenAmount(Mage_Catalog_Model_Category $category, bool $isActiveFlag = true): ?string
     {
         $storeId = Mage::app()->getStore()->getId();
         $attributeId = $this->_getIsActiveAttributeId();
@@ -576,10 +572,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get "is_active" attribute identifier
-     *
-     * @return int
      */
-    protected function _getIsActiveAttributeId()
+    protected function _getIsActiveAttributeId(): int
     {
         if ($this->_isActiveAttributeId === null) {
             $attributeId = Mage::getSingleton('eav/config')
@@ -602,7 +596,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param BindValue $expectedValue
      * @return list<int> the IDs of $entityIdsFilter whose attribute has the value $expectedValue
      */
-    public function findWhereAttributeIs(array $entityIdsFilter, $attribute, $expectedValue): array
+    public function findWhereAttributeIs(array $entityIdsFilter, ?Mage_Eav_Model_Entity_Attribute $attribute, DateTime|Maho\Db\Expr|bool|float|int|string|null $expectedValue): array
     {
         $bind = [
             'attribute_id' => $attribute->getId(),
@@ -639,7 +633,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
-    public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true)
+    public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): Mage_Catalog_Model_Resource_Category_Collection|Maho\Data\Tree\Node\Collection
     {
         $tree = Mage::getResourceModel('catalog/category_tree');
         /** @var Mage_Catalog_Model_Resource_Category_Tree $tree */
@@ -699,10 +693,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Prepare base collection setup for get categories list
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category)
+    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $category->getCollection();
         $collection->addAttributeToSelect('url_key')
@@ -741,10 +733,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Returns select for category's children.
-     *
-     * @return Maho\Db\Select
      */
-    protected function _getChildrenIdSelect(Mage_Catalog_Model_Category $category, bool $recursive = true)
+    protected function _getChildrenIdSelect(Mage_Catalog_Model_Category $category, bool $recursive = true): Maho\Db\Select
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -946,7 +936,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      *
      * @return string
      */
-    public function getCategoryPathById(int $categoryId)
+    public function getCategoryPathById(int $categoryId): ?string
     {
         $select = $this->getReadConnection()->select()
             ->from($this->getEntityTable(), ['path'])

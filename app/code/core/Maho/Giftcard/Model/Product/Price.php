@@ -64,7 +64,7 @@ class Maho_Giftcard_Model_Product_Price extends Mage_Catalog_Model_Product_Type_
         $amounts = $product->getData('giftcard_amounts');
         if ($amounts) {
             $amountsArray = array_map(trim(...), explode(',', $amounts));
-            $amountsArray = array_filter($amountsArray, fn($a) => is_numeric($a) && $a > 0);
+            $amountsArray = array_filter($amountsArray, fn(?string $a) => is_numeric($a) && $a > 0);
             if ($amountsArray !== []) {
                 $minPrice = (float) min($amountsArray);
             }
@@ -86,7 +86,7 @@ class Maho_Giftcard_Model_Product_Price extends Mage_Catalog_Model_Product_Type_
      * Get final price
      */
     #[\Override]
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice(?float $qty, \Mage_Catalog_Model_Product $product): ?float
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();

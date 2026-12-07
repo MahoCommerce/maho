@@ -59,10 +59,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
-    /**
-     * @var Mage_Core_Model_Encryption
-     */
-    protected $_encryptor = null;
+    protected ?object $_encryptor = null;
 
     /** @var list<string> */
     protected array $_allowedFormats = [
@@ -75,7 +72,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @return Mage_Core_Model_Encryption
      */
-    public function getEncryptor()
+    public function getEncryptor(): object
     {
         if ($this->_encryptor === null) {
             $encryptionModel = (string) Mage::getConfig()->getNode(self::XML_PATH_ENCRYPTION_MODEL);
@@ -93,12 +90,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert and format price value for current application store
      *
-     * @param   float $value
-     * @param   bool $format
-     * @param   bool $includeContainer
-     * @return  mixed
+     * @param   float|array<mixed> $value
      */
-    public static function currency($value, $format = true, $includeContainer = true)
+    public static function currency(array|float|int|string|null $value, bool $format = true, bool $includeContainer = true): mixed
     {
         return self::currencyByStore($value, null, $format, $includeContainer);
     }
@@ -106,11 +100,10 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert and format price value for specified store
      *
-     * @param   float $value
+     * @param   float|array<mixed> $value
      * @param   int|Mage_Core_Model_Store $store
-     * @return  mixed
      */
-    public static function currencyByStore($value, int|Mage_Core_Model_Store|null $store = null, bool $format = true, bool $includeContainer = true)
+    public static function currencyByStore(array|float|int|null $value, int|Mage_Core_Model_Store|null $store = null, bool $format = true, bool $includeContainer = true): float|string
     {
         try {
             if (!($store instanceof Mage_Core_Model_Store)) {
@@ -130,7 +123,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return  string
      */
-    public function formatCurrency(float $value, bool $includeContainer = true)
+    public function formatCurrency(float $value, bool $includeContainer = true): ?string
     {
         return self::currency($value, true, $includeContainer);
     }
@@ -138,11 +131,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Formats price
      *
-     * @param float $price
-     * @param bool $includeContainer
      * @return string
      */
-    public function formatPrice($price, $includeContainer = true)
+    public function formatPrice(float $price, bool $includeContainer = true): float|string
     {
         return Mage::app()->getStore()->formatPrice($price, $includeContainer);
     }
@@ -173,7 +164,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string                      $format   See Mage_Core_Model_Locale::FORMAT_TYPE_* constants
      * @param   bool                        $withTime Whether to include time
      */
-    public function formatDate($date = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
+    public function formatDate(DateTime|DateTimeImmutable|DateTimeInterface|int|string|null $date = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
     {
         return $this->formatTimezoneDate($date, $format, $withTime);
     }
@@ -253,12 +244,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Format time using current locale options
      *
-     * @param   string|DateTimeInterface|null $time
-     * @param   string                        $format
-     * @param   bool                          $showDate
      * @return  string
      */
-    public function formatTime($time = null, $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, $showDate = false)
+    public function formatTime(DateTimeImmutable|DateTimeInterface|string|null $time = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false): DateTimeInterface|false|string|null
     {
         if (!in_array($format, $this->_allowedFormats, true)) {
             return $time;
@@ -455,7 +443,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return  int
      */
-    public function getStoreId(Mage_Core_Model_Store|bool|int|string|null $store = null)
+    public function getStoreId(Mage_Core_Model_Store|bool|int|string|null $store = null): int|string|null
     {
         return Mage::app()->getStore($store)->getId();
     }
@@ -695,10 +683,9 @@ XML;
     /**
      * Encode the mixed $valueToEncode into the JSON format
      *
-     * @param mixed $valueToEncode
      * @throws JsonException
      */
-    public function jsonEncode($valueToEncode): string
+    public function jsonEncode(mixed $valueToEncode): string
     {
         return json_encode($valueToEncode, JSON_THROW_ON_ERROR);
     }
@@ -711,10 +698,9 @@ XML;
      *
      * @param string $encodedValue
      * @param bool $associative When true, JSON objects will be returned as associative arrays
-     * @return mixed
      * @throws JsonException
      */
-    public function jsonDecode($encodedValue, bool $associative = true)
+    public function jsonDecode(bool|string|null $encodedValue, bool $associative = true): mixed
     {
         $encodedValue = match ($encodedValue) {
             null => 'null',
@@ -729,9 +715,8 @@ XML;
 
     /**
      * Generate a hash from unique ID
-     * @param string $prefix
      */
-    public function uniqHash($prefix = ''): string
+    public function uniqHash(string $prefix = ''): string
     {
         return $prefix . bin2hex(random_bytes(16));
     }
@@ -742,7 +727,7 @@ XML;
      * @param Mage_Core_Model_Store|string|int $store
      * @return string
      */
-    public function getDefaultCountry($store = null)
+    public function getDefaultCountry(int|Mage_Core_Model_Store|string|null $store = null): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_DEFAULT_COUNTRY, $store);
     }
@@ -838,10 +823,10 @@ XML;
     /**
      * UnEscapes CSV data
      *
-     * @param mixed $data
+     * @param array<mixed>|null $data
      * @return mixed array
      */
-    public function unEscapeCSVData($data)
+    public function unEscapeCSVData(?array $data): mixed
     {
         if (is_array($data) && Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
             foreach ($data as $key => $value) {

@@ -54,7 +54,7 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * @return object|array
      */
     #[\Override]
-    public function info($tagId, $store)
+    public function info($tagId, $store): mixed
     {
         $result = parent::info($tagId, $store);
         $result = Mage::helper('api')->wsiArrayPacker($result);

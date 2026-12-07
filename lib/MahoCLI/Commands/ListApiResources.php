@@ -169,7 +169,7 @@ class ListApiResources extends BaseMahoCommand
             $pos = array_search($m, $order, true);
             return $pos === false ? count($order) : $pos;
         };
-        usort($methods, fn($a, $b) => $rank($a) <=> $rank($b));
+        usort($methods, fn(?string $a, ?string $b) => $rank($a) <=> $rank($b));
 
         $graphql = !empty($attr->getGraphQlOperations());
 

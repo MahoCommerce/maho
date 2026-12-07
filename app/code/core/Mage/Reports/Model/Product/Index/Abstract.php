@@ -100,7 +100,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         if ($this->hasData('store_id')) {
             return (int) $this->getData('store_id');
@@ -164,7 +164,7 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
      *
      * @return int
      */
-    public function getCount()
+    public function getCount(): ?int
     {
         if (!$this->_countCacheKey) {
             return 0;

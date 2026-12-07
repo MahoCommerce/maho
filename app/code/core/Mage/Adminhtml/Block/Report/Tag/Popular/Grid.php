@@ -17,7 +17,7 @@ class Mage_Adminhtml_Block_Report_Tag_Popular_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         if ($this->getRequest()->getParam('website')) {
             $storeId = Mage::app()->getWebsite($this->getRequest()->getParam('website'))->getStoreIds();
@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Report_Tag_Popular_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('name', [
             'header'    => Mage::helper('reports')->__('Tag Name'),

@@ -50,7 +50,7 @@ class Mage_Sales_Model_Service_Quote
     /**
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->_quote;
     }
@@ -101,10 +101,7 @@ class Mage_Sales_Model_Service_Quote
         $this->submitOrder();
     }
 
-    /**
-     * @return Mage_Sales_Model_Order|null
-     */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }

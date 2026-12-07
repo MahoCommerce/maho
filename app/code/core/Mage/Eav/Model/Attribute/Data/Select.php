@@ -20,7 +20,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return InputValue
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request)
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
     {
         return $this->_getRequestValue($request);
     }
@@ -66,7 +66,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return $this
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue($value): static
     {
         if ($value !== false) {
             $this->getEntity()->setData($this->getAttribute()->getAttributeCode(), $value);
@@ -92,7 +92,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @param int|string $value
      * @return string|list<string>|false
      */
-    protected function _getOptionText($value)
+    protected function _getOptionText(int|string|null $value): array|false|string
     {
         return $this->getAttribute()->getSource()->getOptionText($value);
     }
@@ -105,7 +105,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT)
+    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $value = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         switch ($format) {

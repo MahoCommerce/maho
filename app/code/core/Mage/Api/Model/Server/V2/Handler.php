@@ -14,16 +14,14 @@
 class Mage_Api_Model_Server_V2_Handler extends Mage_Api_Model_Server_Handler_Abstract
 {
     #[\Override]
-    protected $_resourceSuffix = '_v2';
+    protected ?string $_resourceSuffix = '_v2';
 
     /**
      * Interceptor for all interfaces
      *
-     * @param string $function
-     * @param array $args
      * @return mixed
      */
-    public function __call($function, $args)
+    public function __call(string $function, array $args)
     {
         $sessionId = array_shift($args);
         $apiKey = '';

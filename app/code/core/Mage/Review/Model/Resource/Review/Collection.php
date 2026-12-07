@@ -47,7 +47,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * Define module
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('review/review');
         $this->_reviewTable         = $this->getTable('review/review');
@@ -122,7 +122,7 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
      * @param int $pkValue
      * @return $this
      */
-    public function addEntityFilter(int|string $entity, $pkValue): static
+    public function addEntityFilter(int|string $entity, int|string|null $pkValue): static
     {
         if (is_numeric($entity)) {
             $this->addFilter(

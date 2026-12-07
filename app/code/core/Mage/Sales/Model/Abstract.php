@@ -23,7 +23,7 @@ abstract class Mage_Sales_Model_Abstract extends Mage_Core_Model_Abstract
      *
      * @return int|string|Mage_Core_Model_Store
      */
-    abstract public function getStore();
+    abstract public function getStore(): int|Mage_Core_Model_Store|string|null;
 
     /**
      * Descriptor for attaching this document as a PDF to an email, or null when the

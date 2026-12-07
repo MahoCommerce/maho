@@ -25,10 +25,8 @@ class Mage_Api2_Model_Acl_Filter
 
     /**
      * Associated resource model
-     *
-     * @var Mage_Api2_Model_Resource
      */
-    protected $_resource;
+    protected ?Mage_Api2_Model_Resource $_resource = null;
 
     /**
      * Object constructor
@@ -56,10 +54,8 @@ class Mage_Api2_Model_Acl_Filter
 
     /**
      * Strip attributes in of collection items
-     *
-     * @param array $items
      */
-    public function collectionIn($items): array
+    public function collectionIn(array $items): array
     {
         foreach ($items as &$data) {
             $data = is_array($data) ? $this->in($data) : [];
@@ -69,10 +65,8 @@ class Mage_Api2_Model_Acl_Filter
 
     /**
      * Strip attributes out of collection items
-     *
-     * @param array $items
      */
-    public function collectionOut($items): array
+    public function collectionOut(array $items): array
     {
         foreach ($items as &$data) {
             $data = $this->out($data);
@@ -84,9 +78,8 @@ class Mage_Api2_Model_Acl_Filter
      * Fetch array of allowed attributes for given resource type, operation and user type.
      *
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operationType OPTIONAL
-     * @return array
      */
-    public function getAllowedAttributes($operationType = null)
+    public function getAllowedAttributes(mixed $operationType = null): array
     {
         if ($this->_allowedAttributes === null) {
             /** @var Mage_Api2_Helper_Data $helper */

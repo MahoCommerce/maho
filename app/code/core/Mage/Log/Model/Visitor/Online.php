@@ -42,7 +42,7 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
      *
      * @return string|false
      */
-    public function getPrepareAt()
+    public function getPrepareAt(): mixed
     {
         return Mage::app()->loadCache('log_visitor_online_prepare_at');
     }
@@ -53,7 +53,7 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
      * @param int $time
      * @return $this
      */
-    public function setPrepareAt($time = null): static
+    public function setPrepareAt(?int $time = null): static
     {
         $time ??= time();
         Mage::app()->saveCache($time, 'log_visitor_online_prepare_at');
@@ -65,7 +65,7 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getUpdateFrequency()
+    public function getUpdateFrequency(): mixed
     {
         return Mage::getStoreConfig(self::XML_PATH_UPDATE_FREQUENCY);
     }

@@ -57,7 +57,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
      * @return int|string|null Prepared option value
      */
     #[\Override]
-    public function prepareForCart()
+    public function prepareForCart(): int|string|null
     {
         if ($this->getIsValid() && $this->getUserValue()) {
             return is_array($this->getUserValue()) ? implode(',', $this->getUserValue()) : $this->getUserValue();
@@ -68,11 +68,11 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return formatted option value for quote option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      * @return string
      */
     #[\Override]
-    public function getFormattedOptionValue($optionValue)
+    public function getFormattedOptionValue($optionValue): ?string
     {
         $this->_formattedOptionValue ??= Mage::helper('core')->escapeHtml(
             $this->getEditableOptionValue($optionValue),
@@ -83,11 +83,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return printable option value
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getPrintableOptionValue($optionValue)
+    public function getPrintableOptionValue($optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }
@@ -103,11 +102,11 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return formatted option value ready to edit, ready to parse
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      * @return string
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue)
+    public function getEditableOptionValue($optionValue): ?string
     {
         $option = $this->getOption();
         $result = '';
@@ -172,11 +171,11 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Prepare option value for info buy request
      *
-     * @param string $optionValue
-     * @return mixed
+     * @param string|null $optionValue
+     * @return array<mixed>|string
      */
     #[\Override]
-    public function prepareOptionValueForRequest($optionValue)
+    public function prepareOptionValueForRequest($optionValue): array|string
     {
         if (!$this->_isSingleSelection()) {
             return explode(',', $optionValue);
@@ -187,7 +186,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return Price for selected option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      * @param float $basePrice
      */
     #[\Override]
@@ -239,12 +238,12 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return SKU for selected option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      * @param string $skuDelimiter Delimiter for Sku parts
      * @return string
      */
     #[\Override]
-    public function getOptionSku($optionValue, $skuDelimiter)
+    public function getOptionSku($optionValue, $skuDelimiter): ?string
     {
         $option = $this->getOption();
 

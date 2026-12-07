@@ -26,7 +26,7 @@ class Mage_Tag_CustomerController extends Mage_Core_Controller_Front_Action
      * @return int|false
      * @throws Mage_Core_Exception
      */
-    protected function _getTagId()
+    protected function _getTagId(): false|int|null
     {
         $tagId = (int) $this->getRequest()->getParam('tagId');
         if ($tagId) {

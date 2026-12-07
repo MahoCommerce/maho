@@ -93,9 +93,8 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
      *
      * @param string $identifier
      * @param int $storeId
-     * @return string
      */
-    public function checkIdentifier($identifier, ?int $storeId)
+    public function checkIdentifier(?string $identifier, ?int $storeId): string
     {
         return $this->_getResource()->checkIdentifier($identifier, $storeId);
     }

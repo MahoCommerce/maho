@@ -18,10 +18,9 @@ declare(strict_types=1);
 class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
 {
     /**
-     * @param string $key
      * @return string|null
      */
-    public function getConfig($key)
+    public function getConfig(string $key): false|string|null
     {
         /** @var Mage_Customer_Helper_Address $helper */
         $helper = $this->helper('customer/address');
@@ -31,7 +30,7 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getFieldIdFormat()
+    public function getFieldIdFormat(): ?string
     {
         if (!$this->hasData('field_id_format')) {
             $this->setData('field_id_format', '%s');
@@ -42,7 +41,7 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getFieldNameFormat()
+    public function getFieldNameFormat(): ?string
     {
         if (!$this->hasData('field_name_format')) {
             $this->setData('field_name_format', '%s');
@@ -50,18 +49,12 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
         return $this->getData('field_name_format');
     }
 
-    /**
-     * @param string $field
-     */
-    public function getFieldId($field): string
+    public function getFieldId(string $field): string
     {
         return sprintf($this->getFieldIdFormat(), $field);
     }
 
-    /**
-     * @param string $field
-     */
-    public function getFieldName($field): string
+    public function getFieldName(string $field): string
     {
         return sprintf($this->getFieldNameFormat(), $field);
     }
@@ -69,10 +62,9 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
     /**
      * Retrieve customer attribute instance
      *
-     * @param string $attributeCode
      * @return Mage_Customer_Model_Attribute|false
      */
-    protected function _getAttribute($attributeCode)
+    protected function _getAttribute(string $attributeCode): false|Mage_Customer_Model_Attribute
     {
         return Mage::getSingleton('eav/config')->getAttribute('customer', $attributeCode);
     }

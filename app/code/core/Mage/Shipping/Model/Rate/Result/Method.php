@@ -26,10 +26,9 @@ class Mage_Shipping_Model_Rate_Result_Method extends Mage_Shipping_Model_Rate_Re
     /**
      * Round shipping carrier's method price
      *
-     * @param string|float|int $price
      * @return $this
      */
-    public function setPrice($price): static
+    public function setPrice(float|int|string $price): static
     {
         $this->setData('price', Mage::app()->getStore()->roundPrice($price));
         return $this;

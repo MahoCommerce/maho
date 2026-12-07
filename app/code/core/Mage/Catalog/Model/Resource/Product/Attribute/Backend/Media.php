@@ -153,11 +153,9 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     /**
      * Delete gallery value for store in db
      *
-     * @param int $valueId
-     * @param int $storeId
      * @return $this
      */
-    public function deleteGalleryValueInStore($valueId, $storeId): static
+    public function deleteGalleryValueInStore(int $valueId, int $storeId): static
     {
         $adapter = $this->_getWriteAdapter();
 

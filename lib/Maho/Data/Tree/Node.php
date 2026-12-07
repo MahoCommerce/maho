@@ -33,10 +33,8 @@ class Node extends \Maho\DataObject
 
     /**
      * Node ID field name
-     *
-     * @var string
      */
-    protected $_idField;
+    protected ?string $_idField = null;
 
     /**
      * Data tree node constructor
@@ -62,7 +60,7 @@ class Node extends \Maho\DataObject
      * @return int|string|null
      */
     #[\Override]
-    public function getId()
+    public function getId(): mixed
     {
         return $this->getData($this->getIdField());
     }
@@ -70,10 +68,9 @@ class Node extends \Maho\DataObject
     /**
      * Set node id field name
      *
-     * @param   string $idField
      * @return  $this
      */
-    public function setIdField($idField): static
+    public function setIdField(string $idField): static
     {
         $this->_idField = $idField;
         return $this;
@@ -81,10 +78,8 @@ class Node extends \Maho\DataObject
 
     /**
      * Retrieve node id field name
-     *
-     * @return string
      */
-    public function getIdField()
+    public function getIdField(): string
     {
         return $this->_idField;
     }
@@ -105,7 +100,7 @@ class Node extends \Maho\DataObject
      *
      * @return Tree
      */
-    public function getTree()
+    public function getTree(): ?Tree
     {
         return $this->_tree;
     }
@@ -115,7 +110,7 @@ class Node extends \Maho\DataObject
      *
      * @param   Node $parent
      */
-    public function setParent($parent): static
+    public function setParent(?Node $parent): static
     {
         $this->_parent = $parent;
         return $this;
@@ -126,7 +121,7 @@ class Node extends \Maho\DataObject
      *
      * @return Node
      */
-    public function getParent()
+    public function getParent(): ?Node
     {
         return $this->_parent;
     }
@@ -143,7 +138,7 @@ class Node extends \Maho\DataObject
      * @param int $level
      * @return $this
      */
-    public function setLevel($level): static
+    public function setLevel(?int $level): static
     {
         $this->setData('level', $level);
         return $this;
@@ -153,7 +148,7 @@ class Node extends \Maho\DataObject
      * @param int $path
      * @return $this
      */
-    public function setPathId($path): static
+    public function setPathId(?int $path): static
     {
         $this->setData('path_id', $path);
         return $this;
@@ -173,7 +168,7 @@ class Node extends \Maho\DataObject
      *
      * @return NodeCollection
      */
-    public function getChildren()
+    public function getChildren(): ?NodeCollection
     {
         return $this->_childNodes;
     }
@@ -182,7 +177,7 @@ class Node extends \Maho\DataObject
      * @param array<array-key, Node> $nodes
      * @return array<array-key, Node>
      */
-    public function getAllChildNodes(&$nodes = []): array
+    public function getAllChildNodes(array &$nodes = []): array
     {
         foreach ($this->_childNodes as $node) {
             $nodes[$node->getId()] = $node;
@@ -194,7 +189,7 @@ class Node extends \Maho\DataObject
     /**
      * @return Node
      */
-    public function getLastChild()
+    public function getLastChild(): ?Node
     {
         return $this->_childNodes->lastNode();
     }
@@ -249,7 +244,7 @@ class Node extends \Maho\DataObject
      * @param list<Node> $prevNodes
      * @return list<Node>
      */
-    public function getPath(&$prevNodes = [])
+    public function getPath(array &$prevNodes = []): array
     {
         if ($this->_parent) {
             $prevNodes[] = $this;
@@ -261,7 +256,7 @@ class Node extends \Maho\DataObject
     /**
      * @return bool
      */
-    public function getIsActive()
+    public function getIsActive(): ?bool
     {
         return $this->_getData('is_active');
     }
@@ -269,7 +264,7 @@ class Node extends \Maho\DataObject
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_getData('name');
     }

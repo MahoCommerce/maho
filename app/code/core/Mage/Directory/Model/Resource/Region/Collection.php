@@ -63,7 +63,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string>|null $countryId
      * @return $this
      */
-    public function addCountryFilter($countryId): static
+    public function addCountryFilter(array|int|string|null $countryId): static
     {
         if (!empty($countryId)) {
             if (is_array($countryId)) {
@@ -116,7 +116,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * @param string|array<string> $regionName
      * @return $this
      */
-    public function addRegionNameFilter($regionName): static
+    public function addRegionNameFilter(array|int|string|null $regionName): static
     {
         if (!empty($regionName)) {
             if (is_array($regionName)) {

@@ -74,17 +74,13 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Customer group id
-     *
-     * @var int|null
      */
-    protected $_customerGroupId;
+    protected ?int $_customerGroupId = null;
 
     /**
      * Whether index events should be processed immediately
-     *
-     * @var bool
      */
-    protected $_processIndexEvents = true;
+    protected bool $_processIndexEvents = true;
 
     #[\Override]
     protected function _construct(): void
@@ -119,7 +115,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getProductId()
+    public function getProductId(): ?int
     {
         return $this->_getData('product_id');
     }
@@ -141,7 +137,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param   float $qty
      * @return  $this
      */
-    public function subtractQty($qty): static
+    public function subtractQty(float|int|null $qty): static
     {
         if ($this->canSubtractQty()) {
             $this->setQty($this->getQty() - $qty);
@@ -181,7 +177,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         $storeId = $this->getData('store_id');
         if (is_null($storeId)) {
@@ -223,7 +219,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getCustomerGroupId()
+    public function getCustomerGroupId(): int|string|null
     {
         return $this->_customerGroupId;
     }
@@ -234,7 +230,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param int $value Value of customer group id
      * @return $this
      */
-    public function setCustomerGroupId($value): static
+    public function setCustomerGroupId(int $value): static
     {
         $this->_customerGroupId = $value;
         return $this;
@@ -322,7 +318,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getBackorders()
+    public function getBackorders(): ?int
     {
         if ($this->getUseConfigBackorders()) {
             return Mage::getStoreConfigAsInt(self::XML_PATH_BACKORDERS);
@@ -335,7 +331,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return int
      */
-    public function getManageStock()
+    public function getManageStock(): ?int
     {
         if ($this->getUseConfigManageStock()) {
             return (int) Mage::getStoreConfigFlag(self::XML_PATH_MANAGE_STOCK);
@@ -357,7 +353,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param   float $qty
      * @throws  Mage_Core_Exception
      */
-    public function checkQty($qty): bool
+    public function checkQty(float|int|string|null $qty): bool
     {
         if (!$this->getManageStock() || Mage::app()->getStore()->isAdmin()) {
             return true;
@@ -420,7 +416,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * @param float $summaryQty quantity of this product
      * @param mixed $origQty original qty of item (not multiplied on parent item qty)
      */
-    public function checkQuoteItemQty(float|int|string|null $qty, float $summaryQty, $origQty = 0): \Maho\DataObject
+    public function checkQuoteItemQty(float|int|string|null $qty, float $summaryQty, mixed $origQty = 0): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         $result->setHasError(false);
@@ -712,10 +708,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Add product data to stock item
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return $this
      */
-    public function setProduct($product): static
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->setProductId($product->getId())
             ->setProductName($product->getName())
@@ -734,7 +729,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return Mage_Catalog_Model_Product|null
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return $this->_productInstance ?: $this->_getData('product');
     }
@@ -744,7 +739,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @return float
      */
-    public function getStockQty()
+    public function getStockQty(): ?float
     {
         if (!$this->hasStockQty()) {
             $this->setStockQty(0);  // prevent possible recursive loop
@@ -793,10 +788,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Set whether index events should be processed immediately
      *
-     * @param bool $process
      * @return $this
      */
-    public function setProcessIndexEvents($process = true): static
+    public function setProcessIndexEvents(bool $process = true): static
     {
         $this->_processIndexEvents = $process;
         return $this;

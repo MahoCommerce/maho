@@ -52,9 +52,8 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Datetime extends Mage_Eav_Model_En
      * int value can be declared in code (this means we use valid date)
      *
      * @param   string|int $date
-     * @return  string|null
      */
-    public function formatDate($date)
+    public function formatDate(DateTimeInterface|int|string|null $date): ?string
     {
         if (empty($date)) {
             return null;

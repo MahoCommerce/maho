@@ -23,16 +23,4 @@ class Mage_Adminhtml_Block_Store_Switcher_Form_Renderer_Fieldset_Element extends
     {
         $this->setTemplate('store/switcher/form/renderer/fieldset/element.phtml');
     }
-
-    /**
-     * Render element
-     *
-     * @return string
-     */
-    #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
-    {
-        $this->_element = $element;
-        return $this->toHtml();
-    }
 }

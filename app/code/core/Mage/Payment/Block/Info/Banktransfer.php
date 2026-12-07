@@ -14,10 +14,8 @@ class Mage_Payment_Block_Info_Banktransfer extends Mage_Payment_Block_Info
 {
     /**
      * Instructions text
-     *
-     * @var string|null
      */
-    protected $_instructions;
+    protected ?string $_instructions = null;
 
     #[\Override]
     protected function _construct(): void
@@ -32,7 +30,7 @@ class Mage_Payment_Block_Info_Banktransfer extends Mage_Payment_Block_Info
      *
      * @return string
      */
-    public function getInstructions()
+    public function getInstructions(): ?string
     {
         if (is_null($this->_instructions)) {
             $this->_instructions = $this->getInfo()->getAdditionalInformation('instructions');

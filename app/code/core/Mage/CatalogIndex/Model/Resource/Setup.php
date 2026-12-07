@@ -13,7 +13,7 @@ class Mage_CatalogIndex_Model_Resource_Setup extends Mage_Core_Model_Resource_Se
     /**
      * @var array<int, array<int, int>>|null
      */
-    protected $_storeToWebsite   = null;
+    protected ?array $_storeToWebsite   = null;
 
     public function convertStoreToWebsite(string $table): static
     {

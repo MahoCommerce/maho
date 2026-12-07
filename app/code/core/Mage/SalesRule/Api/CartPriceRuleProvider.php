@@ -65,7 +65,7 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
         ['page' => $page, 'pageSize' => $pageSize] = $this->extractPagination($context, $this->defaultPageSize, $this->maxPageSize);
         $collection->setPageSize($pageSize)->setCurPage($page);
 
-        $rules = array_values(array_filter($collection->getItems(), fn($rule) => $rule instanceof \Mage_SalesRule_Model_Rule));
+        $rules = array_values(array_filter($collection->getItems(), fn(mixed $rule) => $rule instanceof \Mage_SalesRule_Model_Rule));
         $couponCounts = $this->countCoupons(array_map(fn(\Mage_SalesRule_Model_Rule $rule) => (int) $rule->getId(), $rules));
 
         $items = [];

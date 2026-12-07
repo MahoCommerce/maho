@@ -59,7 +59,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
      *
      * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest()
+    public function getRequest(): mixed
     {
         return Mage::app()->getRequest();
     }
@@ -85,10 +85,9 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
     /**
      * Retrieve router by name
      *
-     * @param   string $name
      * @return  Mage_Core_Controller_Varien_Router_Abstract|false
      */
-    public function getRouter($name)
+    public function getRouter(string $name): Mage_Core_Controller_Varien_Router_Abstract|false
     {
         return $this->_routers[$name] ?? false;
     }

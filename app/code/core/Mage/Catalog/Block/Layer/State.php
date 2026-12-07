@@ -59,7 +59,7 @@ class Mage_Catalog_Block_Layer_State extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Layer
      */
-    public function getLayer()
+    public function getLayer(): ?Mage_Catalog_Model_Layer
     {
         if (!$this->hasData('layer')) {
             $this->setLayer(Mage::getSingleton('catalog/layer'));

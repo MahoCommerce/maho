@@ -48,7 +48,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
      *
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote')->getQuote();
     }
@@ -77,7 +77,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $attributes = Mage::getSingleton('catalog/config')->getProductAttributes();
         /** @var Mage_Catalog_Model_Resource_Product_Collection $collection */
@@ -100,7 +100,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('entity_id', [
             'header'    => Mage::helper('sales')->__('ID'),
@@ -173,7 +173,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
      * Add custom options to product collection
      */
     #[\Override]
-    protected function _afterLoadCollection()
+    protected function _afterLoadCollection(): static
     {
         $this->getCollection()->addOptionsToResult();
         return parent::_afterLoadCollection();

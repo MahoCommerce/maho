@@ -82,14 +82,14 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * @return Mage_Core_Controller_Varien_Action|void
+     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/customer/address/formPost', name: 'customer.address.formPost', methods: ['POST'])]
-    public function formPostAction()
+    public function formPostAction(): Mage_Core_Controller_Varien_Action|static|null
     {
         if (!$this->getRequest()->isPost()) {
             $this->_redirectReferer();
-            return;
+            return null;
         }
 
         $session = $this->_getSession();
@@ -121,7 +121,7 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
             $service->save($address);
             $session->addSuccess($this->__('The address has been saved.'));
             $this->_redirectSuccess(Mage::getUrl('*/*/index', ['_secure' => true]));
-            return;
+            return null;
         } catch (Mage_Core_Exception_Input $e) {
             foreach ($e->getErrors() as $error) {
                 $session->addError($error['message']);

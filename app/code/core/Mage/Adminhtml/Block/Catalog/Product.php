@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Catalog_Product extends Mage_Adminhtml_Block_Widget_C
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->_addButton('add_new', [
             'label'   => Mage::helper('catalog')->__('Add'),

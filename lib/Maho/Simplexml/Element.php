@@ -22,10 +22,8 @@ class Element extends SimpleXMLElement
      * Would keep reference to parent node
      *
      * If SimpleXMLElement would support complicated attributes
-     *
-     * @var Element
      */
-    protected $_parent = null;
+    protected ?Element $_parent = null;
 
     /**
      * For future use
@@ -74,7 +72,7 @@ class Element extends SimpleXMLElement
      * @param   array<string>|string $path Example: "child/grand@attrName=attrValue/subGrand" (to make it faster without regex)
      * @return  Element|false
      */
-    public function descend($path)
+    public function descend(array|string $path): false|Element|null
     {
         # $node = $this->xpath($path);
         # return $node[0];
@@ -132,7 +130,7 @@ class Element extends SimpleXMLElement
      *
      * @return array<int|string, array<mixed>|string>
      */
-    public function asArray()
+    public function asArray(): array|string|null
     {
         return $this->_asArray();
     }
@@ -240,7 +238,7 @@ class Element extends SimpleXMLElement
      *
      * @param  string $value
      */
-    public function xmlentities($value = null): string
+    public function xmlentities(Element|string|null $value = null): string
     {
         $value ??= $this;
         $value = (string) $value;

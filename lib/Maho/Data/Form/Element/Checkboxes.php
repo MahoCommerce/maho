@@ -96,16 +96,12 @@ class Checkboxes extends AbstractElement
         return $html;
     }
 
-    /**
-     * @param string $value
-     * @return string|void
-     */
-    public function getChecked($value)
+    public function getChecked(string $value): ?string
     {
         if ($checked = $this->getValue()) {
         } elseif ($checked = $this->getData('checked')) {
         } else {
-            return;
+            return null;
         }
         if (!is_array($checked)) {
             $checked = [(string) $checked];
@@ -117,14 +113,10 @@ class Checkboxes extends AbstractElement
         if (in_array((string) $value, $checked)) {
             return 'checked';
         }
-        return ;
+        return null;
     }
 
-    /**
-     * @param string $value
-     * @return string|void
-     */
-    public function getDisabled($value)
+    public function getDisabled(string $value): ?string
     {
         if ($disabled = $this->getData('disabled')) {
             if (!is_array($disabled)) {
@@ -138,31 +130,23 @@ class Checkboxes extends AbstractElement
                 return 'disabled';
             }
         }
-        return;
+        return null;
     }
 
-    /**
-     * @param string $value
-     * @return string|void
-     */
-    public function getOnclick($value)
+    public function getOnclick(string $value): ?string
     {
         if ($onclick = $this->getData('onclick')) {
             return str_replace('$value', (string) $value, $onclick);
         }
-        return;
+        return null;
     }
 
-    /**
-     * @param string $value
-     * @return string|void
-     */
-    public function getOnchange($value)
+    public function getOnchange(string $value): ?string
     {
         if ($onchange = $this->getData('onchange')) {
             return str_replace('$value', (string) $value, $onchange);
         }
-        return;
+        return null;
     }
 
     //    public function getName($value)

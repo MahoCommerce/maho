@@ -16,7 +16,7 @@ class Mage_Eav_Model_Attribute_Data_Datetime extends Mage_Eav_Model_Attribute_Da
      * @return \Maho\Data\Form\Filter\FilterInterface|false
      */
     #[\Override]
-    protected function _getFormFilter()
+    protected function _getFormFilter(): false|object
     {
         $filterCode = $this->getAttribute()->getInputFilter();
         if ($filterCode) {

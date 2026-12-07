@@ -33,7 +33,7 @@ class Hidden extends AbstractElement
      * @return string
      */
     #[\Override]
-    public function getDefaultHtml()
+    public function getDefaultHtml(): ?string
     {
         $html = $this->getData('default_html');
         $html ??= $this->getElementHtml();

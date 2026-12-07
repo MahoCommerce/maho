@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_System_Design_Edit_Tabs extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->addTab('general', [
             'label'     => Mage::helper('core')->__('General'),

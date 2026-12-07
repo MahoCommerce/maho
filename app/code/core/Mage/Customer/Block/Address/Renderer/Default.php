@@ -21,7 +21,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
      * @return \Maho\DataObject
      */
     #[\Override]
-    public function getType()
+    public function getType(): ?Maho\DataObject
     {
         return $this->_type;
     }
@@ -36,7 +36,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
     /**
      * @return string
      */
-    public function getFormat(?Mage_Customer_Model_Address_Abstract $address = null)
+    public function getFormat(?Mage_Customer_Model_Address_Abstract $address = null): ?string
     {
         $countryFormat = is_null($address)
             ? false
@@ -141,7 +141,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
                 || !isset($data[$code])
                 || $data[$code] === ''
                 || preg_match('/\{\{(?:var|depend|if)\s+' . preg_quote($code, '/') . '\b/', $format)
-                || !array_filter($attribute->getUsedInForms(), fn($form) => !str_starts_with($form, 'adminhtml_'))
+                || !array_filter($attribute->getUsedInForms(), fn(mixed $form) => !str_starts_with($form, 'adminhtml_'))
             ) {
                 continue;
             }
@@ -160,7 +160,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
      * @param string $data
      * @return string
      */
-    protected function _prepareAddressTemplateData($data)
+    protected function _prepareAddressTemplateData(?string $data): ?string
     {
         $result = '';
         if (is_string($data)) {

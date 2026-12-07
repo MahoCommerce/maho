@@ -61,10 +61,8 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
 
     /**
      * Import Table Rate condition name
-     *
-     * @var string
      */
-    protected $_importConditionName;
+    protected ?string $_importConditionName = null;
 
     /**
      * The full names of the conditions, keyed by the condition name

@@ -16,7 +16,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
     /**
      * Product website retrieve is not available
      */
-    protected function _retrieve()
+    protected function _retrieve(): void
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
     }
@@ -83,7 +83,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
     /**
      * Product website assign
      */
-    protected function _multiCreate(array $data)
+    protected function _multiCreate(array $data): void
     {
         $product = $this->_loadProductById($this->getRequest()->getParam('product_id'));
         $websiteIds = $product->getWebsiteIds();
@@ -161,7 +161,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
     /**
      * Product websites update is not available
      */
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED);
     }
@@ -169,7 +169,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
     /**
      * Product website unassign
      */
-    protected function _delete()
+    protected function _delete(): void
     {
         $product = $this->_loadProductById($this->getRequest()->getParam('product_id'));
 

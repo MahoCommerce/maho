@@ -71,7 +71,7 @@ class Mage_Core_Model_Resource_Email_Template extends Mage_Core_Model_Resource_D
      * @param Mage_Core_Model_Email_Template $object
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->isObjectNew()) {
             $object->setAddedAt(Mage::app()->getLocale()->formatDateForDb('now'));

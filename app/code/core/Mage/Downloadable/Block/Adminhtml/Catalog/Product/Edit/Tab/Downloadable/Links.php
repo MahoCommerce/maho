@@ -19,10 +19,8 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 {
     /**
      * Purchased Separately Attribute cache
-     *
-     * @var Mage_Catalog_Model_Resource_Eav_Attribute|null
      */
-    protected $_purchasedSeparatelyAttribute = null;
+    protected ?Mage_Catalog_Model_Resource_Eav_Attribute $_purchasedSeparatelyAttribute = null;
 
     /**
      * Class constructor
@@ -40,17 +38,15 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('product');
     }
 
     /**
      * Retrieve Purchased Separately Attribute object
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getPurchasedSeparatelyAttribute()
+    public function getPurchasedSeparatelyAttribute(): Mage_Catalog_Model_Resource_Eav_Attribute
     {
         if ($this->_purchasedSeparatelyAttribute === null) {
             $attributeCode = 'links_purchased_separately';
@@ -82,10 +78,8 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Retrieve Add button HTML
-     *
-     * @return string
      */
-    public function getAddButtonHtml()
+    public function getAddButtonHtml(): string
     {
         $addButton = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([
@@ -102,7 +96,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
      *
      * @return string
      */
-    public function getLinksTitle()
+    public function getLinksTitle(): ?string
     {
         return Mage::getStoreConfig(Mage_Downloadable_Model_Link::XML_PATH_LINKS_TITLE);
     }
@@ -203,7 +197,7 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
      *
      * @param float $value
      */
-    public function getPriceValue($value): string
+    public function getPriceValue(?float $value): string
     {
         return number_format($value ?? 0, 2, null, '');
     }

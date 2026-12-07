@@ -105,11 +105,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Return product sku based on sku_type attribute
-     *
-     * @return string
      */
     #[\Override]
-    public function getSku(?Mage_Catalog_Model_Product $product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null): string
     {
         $sku = parent::getSku($product);
 
@@ -136,7 +134,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * @return float
      */
     #[\Override]
-    public function getWeight(?Mage_Catalog_Model_Product $product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
     {
         if ($this->getProduct($product)->getData('weight_type')) {
             return $this->getProduct($product)->getData('weight');
@@ -162,7 +160,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Check is virtual product
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
     public function isVirtual($product = null): bool
@@ -235,7 +233,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Before save type related data
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
@@ -289,7 +287,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Save type related data
      *
-     * @param Mage_Catalog_Model_Product $product
+     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
@@ -460,7 +458,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Bundle_Model_Resource_Option_Collection
      */
-    public function getOptionsCollection($product = null)
+    public function getOptionsCollection(?Mage_Catalog_Model_Product $product = null): ?Mage_Bundle_Model_Resource_Option_Collection
     {
         if (!$this->getProduct($product)->hasData($this->_keyOptionsCollection)) {
             $optionsCollection = Mage::getModel('bundle/option')->getResourceCollection()
@@ -942,11 +940,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Sort selections method for usort function
      * Sort selections by option position, selection position and selection id
-     *
-     * @param  Mage_Catalog_Model_Product $a
-     * @param  Mage_Catalog_Model_Product $b
      */
-    public function shakeSelections($a, $b): int
+    public function shakeSelections(Mage_Catalog_Model_Product $a, Mage_Catalog_Model_Product $b): int
     {
         $aPosition = [
             $a->getOption()->getPosition(),

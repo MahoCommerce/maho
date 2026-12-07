@@ -29,10 +29,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 {
     /**
      * Rule source collection
-     *
-     * @var Mage_SalesRule_Model_Resource_Rule_Collection
      */
-    protected $_rules;
+    protected ?Mage_SalesRule_Model_Resource_Rule_Collection $_rules = null;
 
     /**
      * Rounding deltas, by discount percent
@@ -117,7 +115,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @return Mage_SalesRule_Model_Resource_Rule_Collection
      */
-    protected function _getRules()
+    protected function _getRules(): ?Mage_SalesRule_Model_Resource_Rule_Collection
     {
         $key = $this->getWebsiteId() . '_' . $this->getCustomerGroupId() . '_' . $this->getCouponCode();
         return $this->_rules[$key] ?? null;
@@ -1187,22 +1185,16 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Set information about usage cart fixed rule by quote address
-     *
-     * @param int $ruleId
-     * @param int $itemId
      */
-    public function setCartFixedRuleUsedForAddress($ruleId, $itemId): void
+    public function setCartFixedRuleUsedForAddress(int $ruleId, int $itemId): void
     {
         $this->_cartFixedRuleUsedForAddress[$ruleId] = $itemId;
     }
 
     /**
      * Retrieve information about usage cart fixed rule by quote address
-     *
-     * @param int $ruleId
-     * @return int|null
      */
-    public function getCartFixedRuleUsedForAddress($ruleId)
+    public function getCartFixedRuleUsedForAddress(int $ruleId): ?int
     {
         return $this->_cartFixedRuleUsedForAddress[$ruleId] ?? null;
     }
@@ -1210,10 +1202,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Calculate quote totals for each rule and save results
      *
-     * @param mixed $items
      * @return $this
      */
-    public function initTotals($items, Mage_Sales_Model_Quote_Address $address): static
+    public function initTotals(mixed $items, Mage_Sales_Model_Quote_Address $address): static
     {
         $address->setCartFixedRules([]);
         $address->setData('cart_fixed_display_rules', []);
@@ -1313,10 +1304,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Return item price
-     *
-     * @return float
      */
-    protected function _getItemPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _getItemPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
     {
         $price = $item->getDiscountCalculationPrice();
         $calcPrice = $item->getCalculationPrice();
@@ -1327,9 +1316,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item original price
      *
      * @throws Mage_Core_Model_Store_Exception
-     * @return float
      */
-    protected function _getItemOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _getItemOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
     {
         return Mage::helper('tax')->getPrice($item, $item->getOriginalPrice(), true);
     }
@@ -1339,7 +1327,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      *
      * @return float
      */
-    protected function _getItemBasePrice(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _getItemBasePrice(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
     {
         $price = $item->getDiscountCalculationPrice();
         return ($price !== null) ? $item->getBaseDiscountCalculationPrice() : $item->getBaseCalculationPrice();
@@ -1349,19 +1337,16 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item base original price
      *
      * @throws Mage_Core_Model_Store_Exception
-     * @return float
      */
-    protected function _getItemBaseOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _getItemBaseOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
     {
         return Mage::helper('tax')->getPrice($item, $item->getBaseOriginalPrice(), true);
     }
 
     /**
      * Return discount item qty
-     *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      */
-    protected function _getItemQty($item, Mage_SalesRule_Model_Rule $rule): float
+    protected function _getItemQty(Mage_Sales_Model_Quote_Item_Abstract $item, Mage_SalesRule_Model_Rule $rule): float
     {
         return $this->getRuleQty((float) $item->getTotalQty(), $rule);
     }
@@ -1384,7 +1369,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
             $descriptionArray = $address->getQuote()->getBillingAddress()->getDiscountDescriptionArray();
         }
 
-        $description = $descriptionArray && is_array($descriptionArray)
+        $description = $descriptionArray
             ? implode($separator, array_unique($descriptionArray))
             : '';
 
@@ -1398,7 +1383,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * @return Mage_Core_Model_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::getSingleton()')]
-    protected function _getSingleton(string $name)
+    protected function _getSingleton(string $name): false|object
     {
         return Mage::getSingleton($name);
     }

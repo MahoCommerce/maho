@@ -42,7 +42,7 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * shows the rating summaries of store 0.
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $stores = $this->getStores();
         if ($stores !== null && !in_array(Mage_Core_Model_App::ADMIN_STORE_ID, array_map(intval(...), $stores), true)) {
@@ -104,11 +104,9 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
      * Get rating collection object
      *
      * @param string $entityPkValue
-     * @param bool $onlyForCurrentStore
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-
-    public function getEntitySummary($entityPkValue, $onlyForCurrentStore = true): \Mage_Rating_Model_Rating|array
+    public function getEntitySummary(int|string|null $entityPkValue, bool $onlyForCurrentStore = true): \Mage_Rating_Model_Rating|array
     {
         $this->setEntityPkValue($entityPkValue);
         return $this->_getResource()->getEntitySummary($this, $onlyForCurrentStore);
@@ -125,11 +123,8 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
 
     /**
      * Get rating entity type id by code
-     *
-     * @param string $entityCode
-     * @return string
      */
-    public function getEntityIdByCode($entityCode)
+    public function getEntityIdByCode(string $entityCode): string
     {
         return $this->getResource()->getEntityIdByCode($entityCode);
     }

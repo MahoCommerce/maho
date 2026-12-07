@@ -45,7 +45,7 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
     /**
      * Set order
      *
-     * @param string $attribute
+     * @param array<mixed>|string|null $attribute
      * @param string $dir
      * @return $this
      */

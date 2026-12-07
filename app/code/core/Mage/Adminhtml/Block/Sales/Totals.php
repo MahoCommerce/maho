@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Sales_Totals extends Mage_Sales_Block_Order_Totals
      * @return  string
      */
     #[\Override]
-    public function formatValue(Maho\DataObject $total)
+    public function formatValue(Maho\DataObject $total): ?string
     {
         if (!$total->getIsFormated()) {
             /** @var Mage_Adminhtml_Helper_Sales $helper */

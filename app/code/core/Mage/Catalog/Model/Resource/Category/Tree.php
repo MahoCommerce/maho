@@ -20,17 +20,13 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Categories resource collection
-     *
-     * @var Mage_Catalog_Model_Resource_Category_Collection|null
      */
-    protected $_collection;
+    protected ?Mage_Catalog_Model_Resource_Category_Collection $_collection = null;
 
     /**
      * Id of 'is_active' category attribute
-     *
-     * @var string|null
      */
-    protected $_isActiveAttributeId              = null;
+    protected ?string $_isActiveAttributeId              = null;
 
     /**
      * Join URL rewrites data to collection flag
@@ -46,10 +42,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * store id
-     *
-     * @var int
      */
-    protected $_storeId                          = null;
+    protected ?int $_storeId                          = null;
 
     /**
      * @var list<int>
@@ -81,7 +75,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -92,11 +86,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
-        if ($this->_storeId === null) {
-            $this->_storeId = Mage::app()->getStore()->getId();
-        }
+        $this->_storeId ??= Mage::app()->getStore()->getId();
         return $this->_storeId;
     }
 
@@ -233,7 +225,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      *
      * @return string
      */
-    protected function _getIsActiveAttributeId()
+    protected function _getIsActiveAttributeId(): ?string
     {
         $resource = Mage::getSingleton('core/resource');
         if (is_null($this->_isActiveAttributeId)) {

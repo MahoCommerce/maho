@@ -52,10 +52,8 @@ class Mage_Catalog_Model_Url
 
     /**
      * Current url rewrite rule
-     *
-     * @var \Maho\DataObject|null
      */
-    protected $_rewrite;
+    protected ?Maho\DataObject $_rewrite = null;
 
     /**
      * Flag to overwrite config settings for Catalog URL rewrites history maintenance
@@ -122,10 +120,9 @@ class Mage_Catalog_Model_Url
     /**
      * Retrieve stores array or store model
      *
-     * @param int|null $storeId
      * @return Mage_Core_Model_Store|Mage_Core_Model_Store[]
      */
-    public function getStores($storeId = null): \Mage_Core_Model_Store|array
+    public function getStores(?int $storeId = null): \Mage_Core_Model_Store|array
     {
         return $this->getResource()->getStores($storeId);
     }
@@ -135,7 +132,7 @@ class Mage_Catalog_Model_Url
      *
      * @return Mage_Catalog_Model_Resource_Url
      */
-    public function getResource()
+    public function getResource(): ?Mage_Catalog_Model_Resource_Url
     {
         $this->_resourceModel ??= Mage::getResourceModel('catalog/url');
         return $this->_resourceModel;
@@ -163,7 +160,7 @@ class Mage_Catalog_Model_Url
      * @param int $storeId
      * @return \Maho\DataObject
      */
-    public function getStoreRootCategory($storeId)
+    public function getStoreRootCategory(?int $storeId): false|Maho\DataObject|null
     {
         if (!array_key_exists($storeId, $this->_rootCategories)) {
             $category = null;
@@ -184,7 +181,7 @@ class Mage_Catalog_Model_Url
      * @param bool $flag
      * @return $this
      */
-    public function setShouldSaveRewritesHistory($flag): static
+    public function setShouldSaveRewritesHistory(?bool $flag): static
     {
         $this->_saveRewritesHistory = (bool) $flag;
         return $this;
@@ -195,7 +192,7 @@ class Mage_Catalog_Model_Url
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
      */
-    public function getShouldSaveRewritesHistory($storeId = null): bool
+    public function getShouldSaveRewritesHistory(bool|int|Mage_Core_Model_Store|string|null $storeId = null): bool
     {
         return $this->_saveRewritesHistory ?? Mage::helper('catalog')->shouldSaveUrlRewritesHistory($storeId);
     }
@@ -450,7 +447,7 @@ class Mage_Catalog_Model_Url
      * @param int $categoryId
      * @return $this
      */
-    public function refreshCategoryRewrite($categoryId, ?int $storeId = null, bool $refreshProducts = true): static
+    public function refreshCategoryRewrite(?int $categoryId, ?int $storeId = null, bool $refreshProducts = true): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {
@@ -649,7 +646,7 @@ class Mage_Catalog_Model_Url
      *
      * @param int $storeId
      */
-    public function getUnusedPathByUrlKey($storeId, string $requestPath, string $idPath, string $urlKey): string
+    public function getUnusedPathByUrlKey(?int $storeId, string $requestPath, string $idPath, string $urlKey): string
     {
         if (str_contains($idPath, 'product')) {
             $suffix = $this->getProductUrlSuffix($storeId);
@@ -716,7 +713,7 @@ class Mage_Catalog_Model_Url
      *
      * @param int $storeId
      */
-    public function getProductUrlSuffix($storeId): string
+    public function getProductUrlSuffix(?int $storeId): string
     {
         return Mage::helper('catalog/product')->getProductUrlSuffix($storeId);
     }
@@ -726,7 +723,7 @@ class Mage_Catalog_Model_Url
      *
      * @param int $storeId
      */
-    public function getCategoryUrlSuffix($storeId): string
+    public function getCategoryUrlSuffix(?int $storeId): string
     {
         return Mage::helper('catalog/category')->getCategoryUrlSuffix($storeId);
     }
@@ -734,11 +731,10 @@ class Mage_Catalog_Model_Url
     /**
      * Get unique category request path
      *
-     * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
      * @param string $parentPath
      * @return string
      */
-    public function getCategoryRequestPath($category, $parentPath)
+    public function getCategoryRequestPath(Maho\DataObject $category, ?string $parentPath): ?string
     {
         $storeId = $category->getStoreId();
         $idPath  = $this->generatePath('id', null, $category);
@@ -783,7 +779,7 @@ class Mage_Catalog_Model_Url
      *
      * @param int $storeId
      */
-    protected function _deleteOldTargetPath(string $requestPath, string $idPath, $storeId): bool
+    protected function _deleteOldTargetPath(string $requestPath, string $idPath, ?int $storeId): bool
     {
         $finalOldTargetPath = $this->getResource()->findFinalTargetPath($requestPath, $storeId);
         if ($finalOldTargetPath && $finalOldTargetPath == $idPath) {
@@ -799,7 +795,7 @@ class Mage_Catalog_Model_Url
      *
      * @return string
      */
-    public function getProductRequestPath(Maho\DataObject $product, Maho\DataObject $category)
+    public function getProductRequestPath(Maho\DataObject $product, Maho\DataObject $category): ?string
     {
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
         if ($product->getUrlKey() == '' || in_array($product->getId(), self::$_mustCreateProductUrlkey)) {
@@ -898,7 +894,7 @@ class Mage_Catalog_Model_Url
      * @param string $parentPath
      * @throws Mage_Core_Exception
      */
-    public function generatePath(string $type = 'target', $product = null, $category = null, ?string $parentPath = null): string
+    public function generatePath(string $type = 'target', ?Maho\DataObject $product = null, ?Maho\DataObject $category = null, ?string $parentPath = null): string
     {
         if (!$product && !$category) {
             Mage::throwException(Mage::helper('core')->__('Please specify either a category or a product, or both.'));

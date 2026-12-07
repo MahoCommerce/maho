@@ -22,10 +22,8 @@ class Mage_ConfigurableSwatches_Helper_Productlist extends Mage_Core_Helper_Abst
 
     /**
      * Attribute model to be used for swatches on product listing
-     *
-     * @var Mage_Catalog_Model_Product_Type_Configurable_Attribute|false|null
      */
-    protected $_swatchAttribute = null;
+    protected false|Mage_Catalog_Model_Product_Type_Configurable_Attribute|null $_swatchAttribute = null;
 
     /**
      * The values of the listing swatch attributes that the product list is filtered by

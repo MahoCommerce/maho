@@ -42,10 +42,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Date 'from-to' filter HTML with values
-     *
-     * @param mixed $value
      */
-    protected function _getDateFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getDateFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         $dateBlock = new Mage_Core_Block_Html_Date([
             'name'         => $this->getFilterElementName($attribute->getAttributeCode()) . '[]',
@@ -68,10 +66,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Input text filter HTML with value
-     *
-     * @param mixed $value
      */
-    protected function _getInputHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getInputHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         $html = '<input type="text" name="' . $this->getFilterElementName($attribute->getAttributeCode())
              . '" class="input-text input-text-export-filter"';
@@ -84,10 +80,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Multiselect field filter HTML with selected values
-     *
-     * @param mixed $value
      */
-    protected function _getMultiSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getMultiSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         if ($attribute->getFilterOptions()) {
             $options = $attribute->getFilterOptions();
@@ -117,10 +111,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Number 'from-to' field filter HTML with selected value.
-     *
-     * @param mixed $value
      */
-    protected function _getNumberFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getNumberFromToHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         $fromValue = null;
         $toValue = null;
@@ -140,10 +132,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Select field filter HTML with selected value.
-     *
-     * @param mixed $value
      */
-    protected function _getSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, $value): string
+    protected function _getSelectHtmlWithValue(Mage_Eav_Model_Entity_Attribute $attribute, mixed $value): string
     {
         if ($attribute->getFilterOptions()) {
             $options = [];
@@ -229,11 +219,8 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Create filter fields for 'Filter' column.
-     *
-     * @param mixed $value
-     * @param bool $isExport
      */
-    public function decorateFilter($value, Mage_Eav_Model_Entity_Attribute $row, \Maho\DataObject $column, $isExport): string
+    public function decorateFilter(mixed $value, Mage_Eav_Model_Entity_Attribute $row, \Maho\DataObject $column, bool $isExport): string
     {
         $value  = null;
         $values = $column->getValues();
@@ -255,7 +242,7 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      *
      * @param string $attributeCode
      */
-    public function getFilterElementId($attributeCode): string
+    public function getFilterElementId(?string $attributeCode): string
     {
         return Mage_ImportExport_Model_Export::FILTER_ELEMENT_GROUP . "_{$attributeCode}";
     }
@@ -265,7 +252,7 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
      *
      * @param string $attributeCode
      */
-    public function getFilterElementName($attributeCode): string
+    public function getFilterElementName(?string $attributeCode): string
     {
         return Mage_ImportExport_Model_Export::FILTER_ELEMENT_GROUP . "[{$attributeCode}]";
     }

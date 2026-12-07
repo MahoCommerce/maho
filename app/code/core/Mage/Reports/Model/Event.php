@@ -34,7 +34,7 @@ class Mage_Reports_Model_Event extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->setLoggedAt(Mage::app()->getLocale()->formatDateForDb('now'));
         return parent::_beforeSave();

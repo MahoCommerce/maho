@@ -47,7 +47,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
      *
      * @return \Maho\DataObject
      */
-    public function getSource()
+    public function getSource(): mixed
     {
         return $this->_source;
     }
@@ -101,7 +101,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
      *
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return $this->_order->getStore();
     }
@@ -287,23 +287,17 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
     /**
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getLabelProperties()
+    public function getLabelProperties(): mixed
     {
         return $this->getParentBlock()->getLabelProperties();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getValueProperties()
+    public function getValueProperties(): mixed
     {
         return $this->getParentBlock()->getValueProperties();
     }

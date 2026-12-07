@@ -17,7 +17,7 @@ class Maho_Giftcard_Model_Resource_History extends Mage_Core_Model_Resource_Db_A
     }
 
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getId()) {
             $object->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));

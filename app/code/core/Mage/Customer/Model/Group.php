@@ -61,10 +61,8 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Alias for setCustomerGroupCode
-     *
-     * @param string $value
      */
-    public function setCode($value): static
+    public function setCode(string $value): static
     {
         return $this->setCustomerGroupCode($value);
     }
@@ -80,10 +78,9 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int|null $groupId
      * @return int
      */
-    public function getTaxClassId($groupId = null)
+    public function getTaxClassId(?int $groupId = null): ?int
     {
         if (!is_null($groupId)) {
             if (empty(self::$_taxClassIds[$groupId])) {
@@ -128,7 +125,7 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Conflict when the change renames NOT LOGGED IN
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $helper = Mage::helper('customer');
         $errors = new Mage_Core_Exception_Input();

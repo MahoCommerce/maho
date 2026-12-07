@@ -24,7 +24,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit extends Mage_Adminhtml_Bl
      *
      * @return Mage_Widget_Model_Widget_Instance
      */
-    public function getWidgetInstance()
+    public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {
         return Mage::registry('current_widget_instance');
     }
@@ -33,7 +33,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit extends Mage_Adminhtml_Bl
      * Adding save_and_continue button
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($this->getWidgetInstance()->isCompleteToCreate()) {
             $this->_addButton(

@@ -40,7 +40,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setCronExpr($expr): static
+    public function setCronExpr(?string $expr): static
     {
         $e = preg_split('#\s+#', $expr, -1, PREG_SPLIT_NO_EMPTY);
         if ($e === false || count($e) < 5 || count($e) > 6) {
@@ -143,7 +143,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * @param int|string $value
      * @return int|string|false
      */
-    public function getNumeric($value)
+    public function getNumeric(int|string|null $value): false|int|string
     {
         static $data = [
             'jan' => 1,
@@ -188,10 +188,8 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      *
      * @param string $oldStatus
      * This is used to implement locking for cron jobs.
-     *
-     * @return bool
      */
-    public function tryLockJob(string $oldStatus = self::STATUS_PENDING)
+    public function tryLockJob(string $oldStatus = self::STATUS_PENDING): bool
     {
         $result = $this->_getResource()->trySetJobStatusAtomic($this->getId(), self::STATUS_RUNNING, $oldStatus);
         if ($result) {

@@ -38,7 +38,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'grid',
@@ -63,7 +63,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Wi
     /**
      * @return string
      */
-    protected function getAddButtonLabel()
+    protected function getAddButtonLabel(): ?string
     {
         return $this->_addButtonLabel;
     }
@@ -71,7 +71,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Wi
     /**
      * @return string
      */
-    protected function getBackButtonLabel()
+    protected function getBackButtonLabel(): ?string
     {
         return $this->_backButtonLabel;
     }

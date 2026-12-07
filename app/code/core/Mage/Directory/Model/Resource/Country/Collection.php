@@ -52,11 +52,10 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
     /**
      * Get Store Config
      *
-     * @param string $path
      * @param mixed|null $store
      * @return string
      */
-    protected function _getStoreConfig($path, $store = null)
+    protected function _getStoreConfig(string $path, mixed $store = null): ?string
     {
         return Mage::getStoreConfig($path, $store);
     }

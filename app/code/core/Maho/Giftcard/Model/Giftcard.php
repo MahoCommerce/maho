@@ -42,7 +42,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         // Mage_Core_Model_Abstract sets _isObjectNew=true on first save and never
         // resets it, so isObjectNew() keeps returning true on subsequent saves. Use
@@ -346,7 +346,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * resource) so a second save of this instance does not re-run the junction sync.
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->isCreation) {
             $this->isCreation = false;

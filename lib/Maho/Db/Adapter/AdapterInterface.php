@@ -366,6 +366,7 @@ interface AdapterInterface
      * @param  InsertRow        $bind  Column-value pairs.
      * @param  string|array<int|string, QuoteValue> $where UPDATE WHERE clause(s).
      * @return int          The number of affected rows.
+     * @phpstan-impure
      */
     public function update(string|array|\Maho\Db\Select $table, array $bind, string|array $where = ''): int;
 

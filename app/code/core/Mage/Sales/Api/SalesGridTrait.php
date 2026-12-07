@@ -74,7 +74,7 @@ trait SalesGridTrait
         $collection->setPageSize($pageSize)->setCurPage($page);
 
         return [
-            'models' => array_values(array_filter($collection->getItems(), fn($model) => $model instanceof $modelClass)),
+            'models' => array_values(array_filter($collection->getItems(), fn(mixed $model) => $model instanceof $modelClass)),
             'total' => (int) $collection->getSize(),
             'page' => $page,
             'pageSize' => $pageSize,

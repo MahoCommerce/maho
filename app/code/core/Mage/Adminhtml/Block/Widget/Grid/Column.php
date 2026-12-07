@@ -99,10 +99,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     protected ?string $_cssClass = null;
 
     /**
-     * @param Mage_Adminhtml_Block_Widget_Grid $grid
      * @return $this
      */
-    public function setGrid($grid): static
+    public function setGrid(Mage_Adminhtml_Block_Widget_Grid $grid): static
     {
         $this->_grid = $grid;
         $this->getFilter();
@@ -127,10 +126,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->getRenderer()->renderProperty();
     }
 
-    /**
-     * @return string
-     */
-    public function getHeaderHtml()
+    public function getHeaderHtml(): string
     {
         return $this->getRenderer()->renderHeader();
     }
@@ -162,10 +158,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->getRenderer()->renderCss();
     }
 
-    /**
-     * @return string|null
-     */
-    public function getHeaderCssClass()
+    public function getHeaderCssClass(): ?string
     {
         $class = $this->getData('header_css_class');
         if (($this->getSortable() === false) || ($this->getGrid()->getSortable() === false)) {
@@ -195,7 +188,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
      *
      * @return  string
      */
-    public function getRowField(\Maho\DataObject $row)
+    public function getRowField(\Maho\DataObject $row): ?string
     {
         $renderedValue = $this->getRenderer()->render($row);
         if ($this->getHtmlDecorators()) {
@@ -226,7 +219,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
      *
      * @return  string
      */
-    public function getRowFieldExport(\Maho\DataObject $row)
+    public function getRowFieldExport(\Maho\DataObject $row): ?string
     {
         $renderedValue = $this->getRenderer()->renderExport($row);
 
@@ -290,7 +283,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    protected function _getRendererByType()
+    protected function _getRendererByType(): ?string
     {
         $type = strtolower($this->getType());
         $renderers = $this->getGrid()->getColumnRenderers();
@@ -343,7 +336,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     /**
      * @param string $filterClass
      */
-    public function setFilter($filterClass): void
+    public function setFilter(?string $filterClass): void
     {
         /** @var Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract|false $filter */
         $filter = $this->getLayout()->createBlock($filterClass);
@@ -356,7 +349,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    protected function _getFilterByType()
+    protected function _getFilterByType(): false|string|null
     {
         $type = strtolower($this->getType());
         $filters = $this->getGrid()->getColumnFilters();
@@ -417,7 +410,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
      *
      * @return string
      */
-    public function getExportHeader()
+    public function getExportHeader(): ?string
     {
         if ($this->getHeaderExport()) {
             return $this->getHeaderExport();

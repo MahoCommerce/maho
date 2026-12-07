@@ -53,7 +53,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Theme extends Mage_Adminh
      * @param list<FilterOption> $options
      * @param string $value
      */
-    protected function _getValueLabel(array $options, $value): string|false
+    protected function _getValueLabel(array $options, ?string $value): string|false
     {
         if (empty($options)) {
             return false;

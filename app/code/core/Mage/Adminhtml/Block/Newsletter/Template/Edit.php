@@ -20,13 +20,13 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
      *
      * @return Mage_Newsletter_Model_Template
      */
-    public function getModel()
+    public function getModel(): mixed
     {
         return Mage::registry('_current_template');
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         // Load Wysiwyg on demand and Prepare layout
         if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled() && ($block = $this->getLayout()->getBlock('head'))) {
@@ -185,10 +185,9 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
     /**
      * Set edit flag for block
      *
-     * @param bool $value
      * @return $this
      */
-    public function setEditMode($value = true): static
+    public function setEditMode(bool $value = true): static
     {
         $this->_editMode = (bool) $value;
         return $this;
@@ -215,10 +214,8 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return form block HTML
-     *
-     * @return string
      */
-    public function getForm()
+    public function getForm(): string
     {
         return $this->getLayout()
             ->createBlock('adminhtml/newsletter_template_edit_form')
@@ -276,10 +273,8 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Getter for single store mode check
-     *
-     * @return bool
      */
-    protected function isSingleStoreMode()
+    protected function isSingleStoreMode(): bool
     {
         return Mage::app()->isSingleStoreMode();
     }
@@ -289,7 +284,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
      *
      * @return int
      */
-    protected function getStoreId()
+    protected function getStoreId(): int|string|null
     {
         return Mage::app()->getStore(true)->getId();
     }

@@ -153,7 +153,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return \Maho\Data\Form
      */
-    public function getForm()
+    public function getForm(): ?Maho\Data\Form
     {
         return $this->getRule()->getForm();
     }
@@ -162,7 +162,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * @param list<string> $arrAttributes
      * @return ConditionArray
      */
-    public function asArray(array $arrAttributes = [])
+    public function asArray(array $arrAttributes = []): ?array
     {
         return [
             'type'               => $this->getType(),
@@ -185,7 +185,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * @param array<string, mixed> $arr
      * @return $this
      */
-    public function loadArray($arr)
+    public function loadArray(array $arr): static
     {
         $this->setType($arr['type']);
         $this->setAttribute($arr['attribute'] ?? false);
@@ -212,7 +212,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return $this
      */
-    public function loadAttributeOptions()
+    public function loadAttributeOptions(): static
     {
         return $this;
     }
@@ -303,7 +303,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return $this
      */
-    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection)
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         return $this;
     }
@@ -344,7 +344,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return list<ValueSelectOption>
      */
-    public function getValueSelectOptions()
+    public function getValueSelectOptions(): ?array
     {
         $valueOption = $opt = [];
         if ($this->hasValueOption()) {
@@ -361,7 +361,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return array<int|string>|string|int|float|bool|null
      */
-    public function getValueParsed()
+    public function getValueParsed(): array|bool|float|int|string|null
     {
         if (!$this->hasValueParsed()) {
             $value = $this->getData('value');
@@ -387,7 +387,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     /**
      * @return array<int|string>|string|int|float|bool|null
      */
-    public function getValue()
+    public function getValue(): array|bool|float|int|string|null
     {
         if (!$this->getIsValueParsed()) {
             // Use PHP format for consistency with HTML5 inputs
@@ -455,7 +455,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return list<ChildSelectOption>
      */
-    public function getNewChildSelectOptions()
+    public function getNewChildSelectOptions(): array
     {
         return [
             ['value' => '', 'label' => Mage::helper('rule')->__('Please choose a condition to add...')],
@@ -467,10 +467,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $this->getAddLinkHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function asHtml()
+    public function asHtml(): string
     {
         return $this->getTypeElementHtml()
            . $this->getAttributeElementHtml()
@@ -480,10 +477,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
            . $this->getChooserContainerHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function asHtmlRecursive()
+    public function asHtmlRecursive(): string
     {
         return $this->asHtml();
     }
@@ -498,10 +492,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         ]);
     }
 
-    /**
-     * @return string
-     */
-    public function getTypeElementHtml()
+    public function getTypeElementHtml(): string
     {
         return $this->getTypeElement()->getHtml();
     }
@@ -530,10 +521,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $element;
     }
 
-    /**
-     * @return string
-     */
-    public function getAttributeElementHtml()
+    public function getAttributeElementHtml(): string
     {
         return $this->getAttributeElement()->getHtml();
     }
@@ -569,10 +557,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $element;
     }
 
-    /**
-     * @return string
-     */
-    public function getOperatorElementHtml()
+    public function getOperatorElementHtml(): string
     {
         return $this->getOperatorElement()->getHtml();
     }
@@ -629,10 +614,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         )->setRenderer($this->getValueElementRenderer());
     }
 
-    /**
-     * @return string
-     */
-    public function getValueElementHtml()
+    public function getValueElementHtml(): string
     {
         return $this->getValueElement()->getHtml();
     }
@@ -675,9 +657,8 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * Validate product attribute value for condition
      *
      * @param   mixed $validatedValue product attribute value
-     * @return  bool
      */
-    public function validateAttribute($validatedValue)
+    public function validateAttribute(mixed $validatedValue): bool
     {
         if (is_object($validatedValue)) {
             return false;
@@ -798,7 +779,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * @param string|int|float $validatedValue
      * @param string|int|float $value
      */
-    protected function _compareValues($validatedValue, $value, bool $strict = true): bool
+    protected function _compareValues(bool|float|int|string|null $validatedValue, bool|float|int|string|null $value, bool $strict = true): bool
     {
         if ($strict && is_numeric($validatedValue) && is_numeric($value)) {
             return $validatedValue == $value;
@@ -811,10 +792,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return (bool) preg_match('~' . $validatePattern . '~iu', (string) $value);
     }
 
-    /**
-     * @return bool
-     */
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         return $this->validateAttribute($object->getData((string) $this->getAttribute()));
     }
@@ -824,7 +802,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return string|false|null
      */
-    public function getOperatorForValidate()
+    public function getOperatorForValidate(): false|string|null
     {
         return $this->getOperator();
     }

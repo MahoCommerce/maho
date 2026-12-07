@@ -16,7 +16,7 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->getProduct()->setShortDescription(null);
 

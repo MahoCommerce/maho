@@ -21,10 +21,10 @@ class Mage_Oauth_InitiateController extends Mage_Core_Controller_Front_Action
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected ?array $_publicActions = ['index'];
 
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->setFlag('', self::FLAG_NO_START_SESSION, true);
         $this->setFlag('', self::FLAG_NO_CHECK_INSTALLATION, true);

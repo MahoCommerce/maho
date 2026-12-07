@@ -101,10 +101,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Check if event can be matched by process
-     *
-     * @return bool
      */
-    public function matchEvent(Mage_Index_Model_Event $event)
+    public function matchEvent(Mage_Index_Model_Event $event): bool
     {
         return $this->getIndexer()->matchEvent($event);
     }
@@ -257,7 +255,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      * @return Mage_Index_Model_Indexer_Abstract
      */
-    public function getIndexer()
+    public function getIndexer(): ?Mage_Index_Model_Indexer_Abstract
     {
         if ($this->_indexer === null) {
             $code = $this->_getData('indexer_code');

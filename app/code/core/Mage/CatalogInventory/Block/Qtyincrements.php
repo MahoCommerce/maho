@@ -22,7 +22,7 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
@@ -32,7 +32,7 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getProductName()
+    public function getProductName(): ?string
     {
         return $this->_getProduct()->getName();
     }
@@ -42,7 +42,7 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
      *
      * @return float|false
      */
-    public function getProductQtyIncrements()
+    public function getProductQtyIncrements(): false|float
     {
         if ($this->_qtyIncrements === null) {
             $this->_qtyIncrements = $this->_getProduct()->getStockItem()->getQtyIncrements();

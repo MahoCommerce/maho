@@ -32,7 +32,7 @@ function showRegionImportDialog() {
                     }
 
                     // Sort countries alphabetically by name
-                    usort($countriesArray, function ($a, $b) {
+                    usort($countriesArray, function (array $a, array $b) {
                         return strcasecmp($a['name'], $b['name']);
                     });
 
@@ -81,7 +81,7 @@ function showRegionImportDialog() {
                     }
 
                     // Sort by display name, then by code
-                    usort($localeOptions, function ($a, $b) {
+                    usort($localeOptions, function (array $a, array $b) {
                         $nameCompare = strcasecmp($a['name'], $b['name']);
                         return $nameCompare !== 0 ? $nameCompare : strcmp($a['code'], $b['code']);
                     });

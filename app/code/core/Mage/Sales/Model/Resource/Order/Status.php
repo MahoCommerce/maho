@@ -15,17 +15,13 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
 {
     /**
      * Status labels table
-     *
-     * @var string
      */
-    protected $_labelsTable;
+    protected ?string $_labelsTable = null;
 
     /**
      * Status state table
-     *
-     * @var string
      */
-    protected $_stateTable;
+    protected ?string $_stateTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -75,7 +71,7 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
      * @param Mage_Sales_Model_Order_Status $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->hasStoreLabels()) {
             $labels = $object->getStoreLabels();

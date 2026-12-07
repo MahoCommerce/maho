@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_Page extends Mage_Adminhtml_Block_Template
      *
      * @return string
      */
-    public function getLang()
+    public function getLang(): ?string
     {
         if (!$this->hasData('lang')) {
             $this->setData('lang', substr(Mage::app()->getLocale()->getLocaleCode(), 0, 2));

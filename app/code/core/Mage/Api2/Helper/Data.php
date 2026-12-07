@@ -37,17 +37,15 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * @param array $a
      * @param array $b
      */
-    protected static function _compareOrder($a, $b): int
+    protected static function _compareOrder(mixed $a, mixed $b): int
     {
         return ($a['order'] ?? 0) <=> ($b['order'] ?? 0);
     }
 
     /**
      * Retrieve Auth adapters info from configuration file as array
-     *
-     * @param bool $enabledOnly
      */
-    public function getAuthAdapters($enabledOnly = false): array
+    public function getAuthAdapters(bool $enabledOnly = false): array
     {
         $adapters = Mage::getConfig()->getNode(self::XML_PATH_AUTH_ADAPTERS);
 
@@ -104,10 +102,8 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check API type support
-     *
-     * @param string $type
      */
-    public function isApiTypeSupported($type): bool
+    public function isApiTypeSupported(string $type): bool
     {
         return in_array($type, Mage_Api2_Model_Server::getApiTypes());
     }
@@ -115,11 +111,10 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get allowed attributes of a rule
      *
-     * @param string $userType
      * @param string $resourceId
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operation
      */
-    public function getAllowedAttributes($userType, $resourceId, $operation): array
+    public function getAllowedAttributes(string $userType, mixed $resourceId, string $operation): array
     {
         /** @var Mage_Api2_Model_Resource_Acl_Filter_Attribute $resource */
         $resource = Mage::getResourceModel('api2/acl_filter_attribute');
@@ -131,10 +126,8 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if ALL attributes are allowed
-     *
-     * @param string $userType
      */
-    public function isAllAttributesAllowed($userType): bool
+    public function isAllAttributesAllowed(string $userType): bool
     {
         /** @var Mage_Api2_Model_Resource_Acl_Filter_Attribute $resource */
         $resource = Mage::getResourceModel('api2/acl_filter_attribute');
@@ -149,7 +142,7 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
      * @return Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_*
      * @throws Exception
      */
-    public function getTypeOfOperation($operation): string
+    public function getTypeOfOperation(string $operation): string
     {
         if (Mage_Api2_Model_Resource::OPERATION_RETRIEVE === $operation) {
             return Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_READ;

@@ -146,7 +146,7 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
      * Load attribute options with additional feed-specific attributes
      */
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $productAttributes = Mage::getResourceModel('catalog/product_attribute_collection')
             ->addVisibleFilter()
@@ -227,7 +227,7 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
      * with `equals 0` rather than `is empty`.
      */
     #[\Override]
-    public function validateAttribute($validatedValue)
+    public function validateAttribute($validatedValue): bool
     {
         $operator = $this->getOperatorForValidate();
 

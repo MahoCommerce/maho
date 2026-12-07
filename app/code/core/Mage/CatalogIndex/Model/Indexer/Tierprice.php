@@ -24,10 +24,7 @@ class Mage_CatalogIndex_Model_Indexer_Tierprice extends Mage_CatalogIndex_Model_
 {
     protected ?Mage_Directory_Model_Currency $_currencyModel = null;
 
-    /**
-     * @var Mage_Customer_Model_Resource_Group_Collection
-     */
-    protected $_customerGroups;
+    protected ?Mage_Customer_Model_Resource_Group_Collection $_customerGroups = null;
 
     #[\Override]
     protected bool $_processChildren = false;

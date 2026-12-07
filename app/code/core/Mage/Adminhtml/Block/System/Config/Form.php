@@ -182,9 +182,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Return dependency block object
      *
-     * @return Mage_Adminhtml_Block_Widget_Form_Element_Dependence
+     * @return Mage_Adminhtml_Block_Widget_Form_Element_Dependence|array<mixed>
      */
-    protected function _getDependence()
+    protected function _getDependence(): array|false|Mage_Core_Block_Abstract|null
     {
         if (!$this->getChild('element_dependense')) {
             $this->setChild(
@@ -457,10 +457,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Return config root node for current scope
-     *
-     * @return \Maho\Simplexml\Element
      */
-    public function getConfigRoot()
+    public function getConfigRoot(): Maho\Simplexml\Element
     {
         if (empty($this->_configRoot)) {
             $this->_configRoot = Mage::getSingleton('adminhtml/config_data')->getConfigRoot();
@@ -473,7 +471,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      *
      * @param \Maho\Simplexml\Element $xmlElement
      */
-    protected function _prepareFieldOriginalData(\Maho\Data\Form\Element\AbstractElement $field, $xmlElement): void
+    protected function _prepareFieldOriginalData(\Maho\Data\Form\Element\AbstractElement $field, ?Maho\Simplexml\Element $xmlElement): void
     {
         $originalData = [];
         foreach ($xmlElement as $key => $value) {
@@ -518,9 +516,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Prepare additional comment for field like tooltip
      *
      * @param Mage_Core_Model_Config_Element $element
-     * @return string
      */
-    protected function _prepareFieldTooltip($element, string $helper)
+    protected function _prepareFieldTooltip(?Mage_Core_Model_Config_Element $element, string $helper): string
     {
         if ($element->tooltip) {
             return Mage::helper($helper)->__((string) $element->tooltip);
@@ -535,7 +532,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Append dependence block at then end of form block
      */
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml(string $html): string
     {
         if ($this->_getDependence()) {
             $html .= $this->_getDependence()->toHtml();
@@ -544,11 +541,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         return $html;
     }
 
-    /**
-     * @param \Maho\Simplexml\Element $a
-     * @param \Maho\Simplexml\Element $b
-     */
-    protected function _sortForm($a, $b): int
+    protected function _sortForm(Maho\Simplexml\Element $a, Maho\Simplexml\Element $b): int
     {
         return (int) $a->sort_order <=> (int) $b->sort_order;
     }
@@ -599,7 +592,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      *
      * @param \Maho\Simplexml\Element $field
      */
-    protected function _canShowField($field): bool
+    protected function _canShowField(?Maho\Simplexml\Element $field): bool
     {
         $ifModuleEnabled = trim((string) $field->if_module_enabled);
         if ($ifModuleEnabled && !$this->isModuleEnabled($ifModuleEnabled)) {
@@ -618,7 +611,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      *
      * @return string
      */
-    public function getScope()
+    public function getScope(): ?string
     {
         $scope = $this->getData('scope');
         if (is_null($scope)) {
@@ -639,9 +632,8 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Retrieve label for scope
      *
      * @param Mage_Core_Model_Config_Element $element
-     * @return string
      */
-    public function getScopeLabel($element)
+    public function getScopeLabel(?Mage_Core_Model_Config_Element $element): string
     {
         if ((int) $element->show_in_store === 1) {
             return $this->_scopeLabels[self::SCOPE_STORES];
@@ -657,7 +649,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      *
      * @return string
      */
-    public function getScopeCode()
+    public function getScopeCode(): ?string
     {
         $scopeCode = $this->getData('scope_code');
         if (is_null($scopeCode)) {
@@ -679,7 +671,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      *
      * @return int|string
      */
-    public function getScopeId()
+    public function getScopeId(): int|string|null
     {
         $scopeId = $this->getData('scope_id');
         if (is_null($scopeId)) {
@@ -711,7 +703,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    public function getSectionCode()
+    public function getSectionCode(): ?string
     {
         return $this->getRequest()->getParam('section', '');
     }
@@ -719,7 +711,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    public function getWebsiteCode()
+    public function getWebsiteCode(): ?string
     {
         return $this->getRequest()->getParam('website', '');
     }
@@ -727,7 +719,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     /**
      * @return string
      */
-    public function getStoreCode()
+    public function getStoreCode(): ?string
     {
         return $this->getRequest()->getParam('store', '');
     }

@@ -71,7 +71,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): mixed
     {
         return $this->getData('handler');
     }
@@ -94,7 +94,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @return \Maho\DataObject
      */
     #[\Override]
-    public function getController()
+    public function getController(): mixed
     {
         $controller = $this->getData('controller');
 
@@ -196,9 +196,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * Transform wsdl url if $_SERVER["PHP_AUTH_USER"] is set
      *
      * @param array $params
-     * @param bool $withAuth
      */
-    protected function getWsdlUrl($params = null, $withAuth = true): string
+    protected function getWsdlUrl(mixed $params = null, bool $withAuth = true): string
     {
         $urlModel = Mage::getModel('core/url')
             ->setUseSession(false);
@@ -232,7 +231,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      *
      * @throws SoapFault
      */
-    protected function _instantiateServer()
+    protected function _instantiateServer(): void
     {
         $apiConfigCharset = Mage::getStoreConfig('api/config/charset');
         $wsdlCacheEnabled = Mage::getStoreConfigFlag('api/config/wsdl_cache_enabled');

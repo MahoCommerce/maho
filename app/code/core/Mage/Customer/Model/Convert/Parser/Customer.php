@@ -57,7 +57,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     /**
      * @return Mage_Core_Model_Config_Element[]|SimpleXMLElement|null
      */
-    public function getFields()
+    public function getFields(): ?SimpleXMLElement
     {
         if (!$this->_fields) {
             $this->_fields = Mage::getConfig()->getFieldset('customer_dataflow', 'admin');
@@ -85,7 +85,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
      *
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         if (is_null($this->_store)) {
             try {
@@ -104,7 +104,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         $this->_storeId ??= $this->getStore()->getId();
         return $this->_storeId;
@@ -112,9 +112,8 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * @param int $storeId
-     * @return Mage_Core_Model_Store|bool
      */
-    public function getStoreById($storeId)
+    public function getStoreById(mixed $storeId): Mage_Core_Model_Store|bool
     {
         $this->_stores ??= Mage::app()->getStores(true);
         return $this->_stores[$storeId] ?? false;
@@ -126,7 +125,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
      * @param int $websiteId
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsiteById($websiteId)
+    public function getWebsiteById(mixed $websiteId): Mage_Core_Model_Website|false
     {
         $this->_websites ??= Mage::app()->getWebsites(true);
         return $this->_websites[$websiteId] ?? false;
@@ -138,7 +137,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
      * @param string $code
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    public function getAttribute($code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
+    public function getAttribute(mixed $code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getCustomerModel()->getResource()->getAttribute($code);
         return $this->_attributes[$code];
@@ -146,9 +145,8 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * @param int $storeId
-     * @return Mage_Customer_Model_Resource_Customer_Collection
      */
-    public function getCollection($storeId)
+    public function getCollection(mixed $storeId): Mage_Customer_Model_Resource_Customer_Collection
     {
         $this->_collections[$storeId] ??= Mage::getResourceModel('customer/customer_collection');
         return $this->_collections[$storeId];
@@ -170,7 +168,6 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
         $entityIds = $this->getData();
 
         foreach ($entityIds as $i => $entityId) {
-            /** @var Mage_Customer_Model_Customer $customer */
             $customer = $this->getCustomerModel()
                 ->setData([])
                 ->load($entityId);
@@ -364,10 +361,8 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * Gets group code by customer's groupId
-     *
-     * @return string|null
      */
-    protected function _getCustomerGroupCode(Mage_Customer_Model_Customer $customer)
+    protected function _getCustomerGroupCode(Mage_Customer_Model_Customer $customer): ?string
     {
         if (is_null($this->_customerGroups)) {
             $groups = Mage::getResourceModel('customer/group_collection')

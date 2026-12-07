@@ -78,18 +78,15 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
-    protected $_result;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * Retrieve information from carrier configuration
      *
-     * @param   string $field
      * @return  string|false
      */
-    public function getConfigData($field)
+    public function getConfigData(string $field): false|string|null
     {
         if (empty($this->_code)) {
             return false;
@@ -100,11 +97,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve config flag for store by field
-     *
-     * @param string $field
-     * @return bool
      */
-    public function getConfigFlag($field)
+    public function getConfigFlag(string $field): bool
     {
         if (empty($this->_code)) {
             return false;
@@ -119,7 +113,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * @abstract
      * @return Mage_Shipping_Model_Rate_Result|bool|null
      */
-    abstract public function collectRates(Mage_Shipping_Model_Rate_Request $request);
+    abstract public function collectRates(Mage_Shipping_Model_Rate_Request $request): bool|Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Error|null;
 
     /**
      * Do request to shipment
@@ -133,10 +127,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Do return of shipment
      * Implementation must be in overridden method
-     *
-     * @param mixed $request
      */
-    public function returnOfShipment($request): \Maho\DataObject
+    public function returnOfShipment(mixed $request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -226,7 +218,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * @return $this|false|Mage_Shipping_Model_Rate_Result_Error
      */
-    public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request)
+    public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result_Error|false|static
     {
         $speCountriesAllow = $this->getConfigData('sallowspecific');
         /*
@@ -262,7 +254,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): false|Mage_Shipping_Model_Rate_Result_Error|static
     {
         return $this;
     }
@@ -313,10 +305,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      *  Retrieve sort order of current carrier
-     *
-     * @return mixed
      */
-    public function getSortOrder()
+    public function getSortOrder(): false|string
     {
         return $this->getConfigData('sort_order');
     }
@@ -389,20 +379,16 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Request the rates from the carrier. The default returns null, so _updateFreeMethodQuote() keeps the old price.
-     *
-     * @return Mage_Shipping_Model_Rate_Result|null
      */
-    protected function _getQuotes()
+    protected function _getQuotes(): ?Mage_Shipping_Model_Rate_Result
     {
         return null;
     }
 
     /**
      * Calculate price considering free shipping and handling fee
-     *
-     * @param string $method
      */
-    public function getMethodPrice(float $cost, $method = ''): float|string
+    public function getMethodPrice(float $cost, string $method = ''): float|string
     {
         return $method == $this->getConfigData($this->_freeMethod)
             && $this->getConfigFlag('free_shipping_enable')
@@ -463,7 +449,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *  @param float|null $weight Weight in someone measure
      *  @return float Weight in pounds
      */
-    public function convertWeightToLbs($weight)
+    public function convertWeightToLbs(?float $weight): ?float
     {
         return $weight;
     }
@@ -595,17 +581,15 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @return bool
      */
-    public function getDebugFlag()
+    public function getDebugFlag(): bool|string
     {
         return $this->getConfigData('debug');
     }
 
     /**
      * Used to call debug method from not Payment Method context
-     *
-     * @param mixed $debugData
      */
-    public function debugData($debugData): void
+    public function debugData(mixed $debugData): void
     {
         $this->_debug($debugData);
     }
@@ -615,7 +599,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *
      * @return string
      */
-    public function getCarrierCode()
+    public function getCarrierCode(): ?string
     {
         return $this->_code;
     }

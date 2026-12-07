@@ -70,10 +70,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
 
     /**
      * Check allow to send shipment comment email
-     *
-     * @param mixed $store
      */
-    public function canSendShipmentCommentEmail($store = null): bool
+    public function canSendShipmentCommentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Shipment::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
@@ -88,10 +86,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
 
     /**
      * Check allow to send invoice comment email
-     *
-     * @param mixed $store
      */
-    public function canSendInvoiceCommentEmail($store = null): bool
+    public function canSendInvoiceCommentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Invoice::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }
@@ -106,10 +102,8 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
 
     /**
      * Check allow to send creditmemo comment email
-     *
-     * @param mixed $store
      */
-    public function canSendCreditmemoCommentEmail($store = null): bool
+    public function canSendCreditmemoCommentEmail(mixed $store = null): bool
     {
         return Mage::getStoreConfigFlag(Mage_Sales_Model_Order_Creditmemo::XML_PATH_UPDATE_EMAIL_ENABLED, $store);
     }

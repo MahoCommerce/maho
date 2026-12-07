@@ -29,7 +29,7 @@ class Maho_Paypal_Model_Method_AdvancedCheckout extends Maho_Paypal_Model_Method
      * Card data never touches the server — skip CC validation
      */
     #[\Override]
-    public function validate(): self
+    public function validate(): static
     {
         return $this;
     }
@@ -38,7 +38,7 @@ class Maho_Paypal_Model_Method_AdvancedCheckout extends Maho_Paypal_Model_Method
      * Card data never touches the server — skip CC assignment
      */
     #[\Override]
-    public function assignData($data): self
+    public function assignData(mixed $data): static
     {
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);

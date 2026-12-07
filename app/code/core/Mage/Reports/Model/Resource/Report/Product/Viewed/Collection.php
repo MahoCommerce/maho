@@ -68,10 +68,8 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
 
     /**
      * Make select object for date boundary
-     *
-     * @return Maho\Db\Select
      */
-    protected function _makeBoundarySelect(string $from, string $to)
+    protected function _makeBoundarySelect(string $from, string $to): Maho\Db\Select
     {
         $adapter = $this->getConnection();
         $cols    = $this->_getSelectedColumns();

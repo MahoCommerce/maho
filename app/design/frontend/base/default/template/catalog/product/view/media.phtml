@@ -52,7 +52,7 @@ foreach ($this->getGalleryImages() as $_image) {
         </div>
     </div>
 
-<?php $_visibleImages = array_filter(iterator_to_array($this->getGalleryImages() ?? []), fn($_image) => $this->isGalleryImageVisible($_image)); ?>
+<?php $_visibleImages = array_filter(iterator_to_array($this->getGalleryImages() ?? []), fn(Maho\DataObject $_image) => $this->isGalleryImageVisible($_image)); ?>
 <?php if (count($_visibleImages) > 1): ?>
     <div class="more-views" role="region" aria-label="<?= $this->__('Additional Views') ?>">
         <ul class="product-image-thumbs">

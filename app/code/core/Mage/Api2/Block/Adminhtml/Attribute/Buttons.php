@@ -23,7 +23,7 @@ class Mage_Api2_Block_Adminhtml_Attribute_Buttons extends Mage_Adminhtml_Block_T
      * Prepare global layout
      */
     #[\Override]
-    protected function _prepareLayout(): Mage_Core_Block_Abstract
+    protected function _prepareLayout(): static
     {
         $buttons = [
             'backButton'    => [

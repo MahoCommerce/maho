@@ -61,7 +61,7 @@ class Maho_CatalogLinkRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         // A deactivated rule should no longer contribute links: drop the ones it generated so
         // they don't linger (the processor only refreshes active rules). Manual links untouched.
@@ -77,7 +77,7 @@ class Maho_CatalogLinkRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         $this->deleteGeneratedLinks();
         return parent::_afterDelete();
@@ -149,7 +149,7 @@ class Maho_CatalogLinkRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    public function getActionsInstance()
+    public function getActionsInstance(): Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
     {
         return Mage::getModel('cataloglinkrule/rule_target_combine');
     }

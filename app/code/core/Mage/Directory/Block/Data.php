@@ -30,7 +30,7 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
      * @param string|null $type Address type ('shipping' or 'billing') to filter the country list
      * @return Mage_Directory_Model_Resource_Country_Collection
      */
-    public function getCountryCollection(?string $type = null)
+    public function getCountryCollection(?string $type = null): ?Mage_Directory_Model_Resource_Country_Collection
     {
         $dataKey = 'country_collection' . ($type ? '_' . $type : '');
         $collection = $this->getData($dataKey);
@@ -44,14 +44,10 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
     }
 
     /**
-     * @param string|null $defValue
-     * @param string $name
-     * @param string $id
-     * @param string $title
      * @param string|null $type Address type ('shipping' or 'billing') to filter the country list
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCountryHtmlSelect($defValue = null, $name = 'country_id', $id = 'country', $title = 'Country', ?string $type = null): string
+    public function getCountryHtmlSelect(?string $defValue = null, string $name = 'country_id', string $id = 'country', string $title = 'Country', ?string $type = null): string
     {
         $defValue ??= $this->getCountryId();
         $cacheKey = 'DIRECTORY_COUNTRY_SELECT_STORE_' . Mage::app()->getStore()->getCode()
@@ -79,7 +75,7 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
     /**
      * @return Mage_Directory_Model_Resource_Region_Collection
      */
-    public function getRegionCollection()
+    public function getRegionCollection(): ?Mage_Directory_Model_Resource_Region_Collection
     {
         $collection = $this->getData('region_collection');
         if (is_null($collection)) {
@@ -120,7 +116,7 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getCountryId()
+    public function getCountryId(): ?string
     {
         $countryId = $this->getData('country_id');
         $countryId ??= Mage::helper('core')->getDefaultCountry();
@@ -130,7 +126,7 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getRegionsJs()
+    public function getRegionsJs(): ?string
     {
         $regionsJs = $this->getData('regions_js');
         if (!$regionsJs) {

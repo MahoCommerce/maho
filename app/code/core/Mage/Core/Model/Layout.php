@@ -31,10 +31,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Layout area (f.e. admin, frontend)
-     *
-     * @var string
      */
-    protected $_area;
+    protected ?string $_area = null;
 
     /**
      * Helper blocks cache for this layout
@@ -73,7 +71,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      *
      * @return Mage_Core_Model_Layout_Update
      */
-    public function getUpdate()
+    public function getUpdate(): ?Mage_Core_Model_Layout_Update
     {
         return $this->_update;
     }
@@ -83,7 +81,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      *
      * @param   string $area
      */
-    public function setArea($area): static
+    public function setArea(?string $area): static
     {
         $this->_area = $area;
         return $this;
@@ -91,10 +89,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Retrieve layout area
-     *
-     * @return string
      */
-    public function getArea()
+    public function getArea(): string
     {
         return $this->_area;
     }
@@ -476,7 +472,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      *
      * @return Mage_Core_Block_Abstract|false
      */
-    public function getBlock(string $name)
+    public function getBlock(string $name): false|Mage_Core_Block_Abstract|null
     {
         return $this->_blocks[$name] ?? false;
     }
@@ -536,7 +532,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      * @return Mage_Core_Block_Abstract|stdClass
      * @throws Mage_Core_Exception
      */
-    public function getBlockSingleton($type)
+    public function getBlockSingleton(false|string $type): object
     {
         if (!isset($this->_helpers[$type])) {
             $className = Mage::getConfig()->getBlockClassName($type);
@@ -555,10 +551,9 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Retrieve helper object
      *
-     * @param   string $name
      * @return  Mage_Core_Helper_Abstract|false
      */
-    public function helper($name): Mage_Core_Helper_Abstract|false
+    public function helper(string $name): Mage_Core_Helper_Abstract|false
     {
         $helper = Mage::helper($name);
         if ($helper === false) {

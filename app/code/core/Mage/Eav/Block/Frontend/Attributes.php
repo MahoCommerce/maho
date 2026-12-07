@@ -109,7 +109,7 @@ class Mage_Eav_Block_Frontend_Attributes extends Mage_Core_Block_Template
         $setId = method_exists($entity, 'getAttributeSetId') ? (int) $entity->getAttributeSetId() : 0;
         $tables = [];
         foreach (Mage::helper('eav')->groupAttributesBySet($list, $setId ?: null) as $group) {
-            $values = array_map(fn($attribute) => $rowOf[$attribute->getAttributeCode()], $group['attributes']);
+            $values = array_map(fn(Mage_Eav_Model_Entity_Attribute_Abstract $attribute) => $rowOf[$attribute->getAttributeCode()], $group['attributes']);
             $tables[] = [
                 'title' => $group['label'] ?? (string) ($this->getTitle() ?: $this->__('Additional Information')),
                 'named' => isset($group['label']),

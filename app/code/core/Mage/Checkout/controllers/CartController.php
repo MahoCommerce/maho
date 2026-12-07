@@ -94,8 +94,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $cart = $this->_getCart();
         if ($cart->getQuote()->getItemsCount()) {
             $cart->init();
-            if ($cart->getQuote()->getShippingAddress()
-                && $this->_getSession()->getEstimatedShippingAddressData()
+            if ($this->_getSession()->getEstimatedShippingAddressData()
                 && $couponCode = $this->_getSession()->getCartCouponCode()
             ) {
                 $estimatedSessionAddressData = $this->_getSession()->getEstimatedShippingAddressData();

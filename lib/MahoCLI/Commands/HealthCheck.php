@@ -626,7 +626,7 @@ class HealthCheck extends BaseMahoCommand
 
         foreach ($modules->children() as $moduleName => $moduleNode) {
             // Same predicate the config loader merges config.xml with.
-            if (!$moduleNode instanceof \Mage_Core_Model_Config_Element || $moduleNode->is('active')) {
+            if ($moduleNode->is('active')) {
                 continue;
             }
 

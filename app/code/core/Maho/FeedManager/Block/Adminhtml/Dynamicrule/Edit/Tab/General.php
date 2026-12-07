@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_General extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $rule = $this->_getRule();
 

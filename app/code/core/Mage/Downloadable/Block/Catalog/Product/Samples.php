@@ -29,10 +29,7 @@ class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block
         return $productType->getSamples($this->getProduct());
     }
 
-    /**
-     * @param Mage_Downloadable_Model_Sample $sample
-     */
-    public function getSampleUrl($sample): string
+    public function getSampleUrl(Mage_Downloadable_Model_Sample $sample): string
     {
         return $this->getUrl('downloadable/download/sample', ['sample_id' => $sample->getId()]);
     }
@@ -42,7 +39,7 @@ class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block
      *
      * @return string
      */
-    public function getSamplesTitle()
+    public function getSamplesTitle(): ?string
     {
         if ($this->getProduct()->getSamplesTitle()) {
             return $this->getProduct()->getSamplesTitle();

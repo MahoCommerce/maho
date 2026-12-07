@@ -18,7 +18,7 @@ class Mage_Adminhtml_Block_Sitemap_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Sitemap_Model_Resource_Sitemap_Collection $collection */
         $collection = Mage::getModel('sitemap/sitemap')->getCollection();
@@ -27,7 +27,7 @@ class Mage_Adminhtml_Block_Sitemap_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('sitemap_id', [
             'header'    => Mage::helper('sitemap')->__('ID'),

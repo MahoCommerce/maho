@@ -120,10 +120,8 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * load by session id
-     *
-     * @param string $sessId
      */
-    public function loadBySessId($sessId): array
+    public function loadBySessId(string $sessId): array
     {
         $result = [];
         $adapter = $this->_getReadAdapter();
@@ -144,10 +142,9 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Clear by session
      *
-     * @param string $sessid
      * @return $this
      */
-    public function clearBySessId($sessid): static
+    public function clearBySessId(string $sessid): static
     {
         $this->_getWriteAdapter()->delete(
             $this->getTable('api/session'),
@@ -170,10 +167,8 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieve api user role data if it was assigned to role
-     *
-     * @param int | Mage_Api_Model_User $user
      */
-    public function hasAssigned2Role($user): ?array
+    public function hasAssigned2Role(Mage_Api_Model_User|int $user): ?array
     {
         $userId = null;
         $result = null;

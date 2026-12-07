@@ -23,7 +23,7 @@ class Mage_ProductAlert_Model_Resource_Stock extends Mage_ProductAlert_Model_Res
      * @param Mage_ProductAlert_Model_Stock $object
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (is_null($object->getId()) && $object->getCustomerId()
                 && $object->getProductId() && $object->getWebsiteId()

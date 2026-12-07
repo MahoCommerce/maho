@@ -13,10 +13,7 @@
  */
 class Mage_Core_Model_Design_Fallback
 {
-    /**
-     * @var Mage_Core_Model_Design_Config
-     */
-    protected $_config = null;
+    protected ?Mage_Core_Model_Design_Config $_config = null;
 
     protected ?Mage_Core_Model_Store $_store = null;
 
@@ -47,7 +44,7 @@ class Mage_Core_Model_Design_Fallback
      *
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return $this->_store ?? Mage::app()->getStore();
     }
@@ -155,7 +152,7 @@ class Mage_Core_Model_Design_Fallback
      * Default theme getter
      * @return string
      */
-    protected function _getFallbackTheme()
+    protected function _getFallbackTheme(): ?string
     {
         return $this->getStore()->getConfig('design/theme/default');
     }

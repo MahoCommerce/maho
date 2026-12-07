@@ -22,7 +22,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Address extends Mage_Rule_Mo
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'base_subtotal' => Mage::helper('payment')->__('Subtotal'),
@@ -92,7 +92,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Address extends Mage_Rule_Mo
      * Override getForm to provide fallback when rule is not available
      */
     #[\Override]
-    public function getForm()
+    public function getForm(): ?Maho\Data\Form
     {
         if ($this->getRule()) {
             return $this->getRule()->getForm();

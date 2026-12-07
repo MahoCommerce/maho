@@ -96,7 +96,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * @return ?string Prepared option value
      */
     #[\Override]
-    public function prepareForCart()
+    public function prepareForCart(): ?string
     {
         $value = $this->getUserValue();
 
@@ -152,11 +152,11 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Return formatted option value for quote option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      * @return string
      */
     #[\Override]
-    public function getFormattedOptionValue($optionValue)
+    public function getFormattedOptionValue($optionValue): ?string
     {
         if ($this->_formattedOptionValue === null) {
             // The customer enters a store-local date, so do not convert the time zone
@@ -187,11 +187,10 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Return printable option value
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getPrintableOptionValue($optionValue)
+    public function getPrintableOptionValue($optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }
@@ -199,11 +198,10 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Return formatted option value ready to edit, ready to parse
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue)
+    public function getEditableOptionValue($optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }
@@ -228,7 +226,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Prepare option value for info buy request
      *
-     * @param string $optionValue
+     * @param string|null $optionValue
      * @return array<string, mixed>
      */
     #[\Override]
@@ -295,7 +293,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * @param string $internalValue Datetime value in internal format
      * @throws Mage_Core_Exception
      */
-    protected function _setInternalInRequest($internalValue): void
+    protected function _setInternalInRequest(?string $internalValue): void
     {
         $requestOptions = $this->getRequest()->getOptions();
         $requestOptions[$this->getOption()->getId()] ??= [];

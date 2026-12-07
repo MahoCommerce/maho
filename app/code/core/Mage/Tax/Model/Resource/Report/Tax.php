@@ -19,11 +19,9 @@ class Mage_Tax_Model_Resource_Report_Tax extends Mage_Reports_Model_Resource_Rep
     /**
      * Aggregate Tax data
      *
-     * @param mixed $from
-     * @param mixed $to
      * @return $this
      */
-    public function aggregate($from = null, $to = null): static
+    public function aggregate(?DateTimeImmutable $from = null, mixed $to = null): static
     {
         Mage::getResourceModel('tax/report_tax_createdat')->aggregate($from, $to);
         Mage::getResourceModel('tax/report_tax_updatedat')->aggregate($from, $to);

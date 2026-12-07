@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View_Comments extends Mage_Adminh
      *
      * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getInvoice()
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_invoice');
     }

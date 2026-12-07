@@ -28,7 +28,7 @@ class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abst
      * @return Mage_Shipping_Model_Rate_Result|false
      */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): false|Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Error
     {
         if (!$this->getConfigFlag('active')) {
             return false;

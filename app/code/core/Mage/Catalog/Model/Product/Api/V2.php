@@ -177,13 +177,11 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Update multiple products information at once
      *
-     * @param array      $productIds
-     * @param array      $productData
      * @param string|int $store
      * @param string     $identifierType
      * @return true|void
      */
-    public function multiUpdate($productIds, $productData, $store = null, $identifierType = null): bool
+    public function multiUpdate(array $productIds, array $productData, mixed $store = null, mixed $identifierType = null): bool
     {
         if (count($productIds) != count($productData)) {
             $this->_fault('multi_update_not_match');
@@ -216,7 +214,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareDataForSave($product, $productData)
+    protected function _prepareDataForSave($product, $productData): void
     {
         if (!is_object($productData)) {
             $this->_fault('data_invalid');

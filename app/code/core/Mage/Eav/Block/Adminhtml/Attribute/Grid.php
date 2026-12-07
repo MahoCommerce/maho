@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Mage_Eav_Block_Adminhtml_Attribute_Grid extends Mage_Eav_Block_Adminhtml_Attribute_Grid_Abstract
 {
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Eav_Model_Entity_Type $entityType */
         $entityType = Mage::registry('current_entity_type');

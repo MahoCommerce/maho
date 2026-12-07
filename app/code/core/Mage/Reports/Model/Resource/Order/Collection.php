@@ -174,9 +174,8 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * Get range expression
      *
      * @param string $range
-     * @return Maho\Db\Expr
      */
-    protected function _getRangeExpression(?string $range)
+    protected function _getRangeExpression(?string $range): Maho\Db\Expr
     {
         $expression = match ($range) {
             // The minutes are part of the format: SQLite quotes the string '00' as the number 0.

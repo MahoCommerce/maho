@@ -40,7 +40,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * @param int $tagId
      * @return $this
      */
-    public function addTagFilter($tagId): static
+    public function addTagFilter(?int $tagId): static
     {
         $this->getSelect()
             ->where('tr.tag_id = ?', $tagId);
@@ -344,7 +344,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     }
 
     #[\Override]
-    public function addFieldToFilter($attribute, $condition = null)
+    public function addFieldToFilter($attribute, $condition = null): static
     {
         if ($attribute == 'name') {
             $where = $this->_getConditionSql('t.name', $condition);

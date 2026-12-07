@@ -39,17 +39,15 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * DB connection.
-     *
-     * @var Maho\Db\Adapter\Pdo\Mysql
      */
-    protected $_connection;
+    protected ?Maho\Db\Adapter\Pdo\Mysql $_connection = null;
 
     /**
      * Array of attributes codes which are disabled for export.
      *
      * @var list<string>
      */
-    protected $_disabledAttrs = [];
+    protected array $_disabledAttrs = [];
 
     /**
      * Entity type id.
@@ -83,7 +81,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @var list<string>
      */
-    protected $_indexValueAttributes = [];
+    protected array $_indexValueAttributes = [];
 
     /**
      * Validation failure message template definitions.
@@ -463,9 +461,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * Inner writer object getter.
      *
      * @throws Exception
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    public function getWriter()
+    public function getWriter(): Mage_ImportExport_Model_Export_Adapter_Abstract
     {
         if (!$this->_writer) {
             Mage::throwException(Mage::helper('importexport')->__('No writer specified'));

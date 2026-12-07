@@ -39,7 +39,7 @@ class Mage_Customer_Model_Api2_Customer_Rest_Admin_V1 extends Mage_Customer_Mode
     /**
      * Delete customer
      */
-    protected function _delete()
+    protected function _delete(): void
     {
         $customer = parent::_loadCustomerById($this->getRequest()->getParam('id'));
 

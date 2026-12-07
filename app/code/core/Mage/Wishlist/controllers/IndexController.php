@@ -66,7 +66,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
      * @return Mage_Wishlist_Model_Wishlist|false
      */
     #[\Override]
-    protected function _getWishlist($wishlistId = null)
+    protected function _getWishlist($wishlistId = null): false|Mage_Wishlist_Model_Wishlist|null
     {
         $wishlist = Mage::registry('wishlist');
         if ($wishlist) {
@@ -98,14 +98,14 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
     /**
      * Display customer wishlist
      *
-     * @return Mage_Core_Controller_Varien_Action|void
+     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/wishlist', name: 'wishlist.index.index', methods: ['GET'])]
-    public function indexAction()
+    public function indexAction(): Mage_Core_Controller_Varien_Action|static|null
     {
         if (!$this->_getWishlist()) {
             $this->norouteAction();
-            return;
+            return null;
         }
         $this->loadLayout();
 
@@ -132,6 +132,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
         $this->_initLayoutMessages('wishlist/session');
 
         $this->renderLayout();
+        return null;
     }
 
     /**
@@ -452,15 +453,15 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
     /**
      * Add cart item to wishlist and remove from cart
      *
-     * @return Mage_Core_Controller_Varien_Action|void
+     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/wishlist/index/fromcart', name: 'wishlist.index.fromcart', methods: ['POST'])]
-    public function fromcartAction()
+    public function fromcartAction(): Mage_Core_Controller_Varien_Action|static|null
     {
         $wishlist = $this->_getWishlist();
         if (!$wishlist) {
             $this->norouteAction();
-            return;
+            return null;
         }
         $itemId = (int) $this->getRequest()->getParam('item');
 

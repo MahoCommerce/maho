@@ -41,7 +41,7 @@ class Mage_Core_Model_Cookie
      *
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();
         return $this->_store;
@@ -68,7 +68,7 @@ class Mage_Core_Model_Cookie
      *
      * @return string
      */
-    public function getDomain()
+    public function getDomain(): false|string
     {
         $domain = $this->getConfigDomain();
         if (empty($domain)) {
@@ -90,7 +90,7 @@ class Mage_Core_Model_Cookie
      *
      * @return string
      */
-    public function getPath()
+    public function getPath(): ?string
     {
         $path = Mage::getStoreConfig(self::XML_PATH_COOKIE_PATH, $this->getStore());
         if (empty($path)) {
@@ -171,7 +171,7 @@ class Mage_Core_Model_Cookie
      * @param string $sameSite
      * @return $this
      */
-    public function set($name, $value, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
+    public function set(string $name, false|string|null $value, bool|int|null $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static
     {
         /**
          * Check headers sent
@@ -226,9 +226,8 @@ class Mage_Core_Model_Cookie
      * Retrieve cookie or false if not exists
      *
      * @param string $name The cookie name
-     * @return mixed
      */
-    public function get($name = null)
+    public function get(?string $name = null): mixed
     {
         return $this->_getRequest()->getCookie($name, false);
     }
@@ -236,7 +235,6 @@ class Mage_Core_Model_Cookie
     /**
      * Delete cookie
      *
-     * @param string $name
      * @param string $path
      * @param string $domain
      * @param int|bool $secure
@@ -244,7 +242,7 @@ class Mage_Core_Model_Cookie
      * @param string $sameSite
      * @return $this
      */
-    public function delete($name, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
+    public function delete(string $name, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static
     {
         return $this->set($name, '', null, $path, $domain, $secure, $httponly, $sameSite);
     }

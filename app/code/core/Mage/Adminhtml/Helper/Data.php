@@ -49,7 +49,7 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @return false|int
      */
-    public function getCurrentUserId()
+    public function getCurrentUserId(): false|int|null
     {
         if (Mage::getSingleton('admin/session')->getUser()) {
             return Mage::getSingleton('admin/session')->getUser()->getId();
@@ -77,10 +77,8 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Decode URL encoded filter value recursive callback method
-     *
-     * @param string $value
      */
-    public function decodeFilter(&$value): void
+    public function decodeFilter(string &$value): void
     {
         $value = trim(rawurldecode($value));
     }

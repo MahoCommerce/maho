@@ -176,7 +176,7 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      *         when the select has no FROM part
      * @throws Mage_Core_Exception
      */
-    public function prepareColumnsList(\Maho\Db\Select $select, ?string $groupByCondition = null)
+    public function prepareColumnsList(\Maho\Db\Select $select, ?string $groupByCondition = null): array
     {
         if (!count($select->getPart(Maho\Db\Select::FROM))) {
             return $select->getPart(Maho\Db\Select::COLUMNS);
@@ -221,9 +221,9 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      * SQLite uses GROUP_CONCAT like MySQL.
      *
      * @param string $fieldAlias Field alias which will be added with column group_concat expression
-     * @param string $fields
+     * @param string|array<mixed> $fields
      */
-    public function addGroupConcatColumn(Maho\Db\Select $select, string $fieldAlias, $fields, string $groupConcatDelimiter = ',', string $fieldsDelimiter = '', string $additionalWhere = ''): Maho\Db\Select
+    public function addGroupConcatColumn(Maho\Db\Select $select, string $fieldAlias, array|string $fields, string $groupConcatDelimiter = ',', string $fieldsDelimiter = '', string $additionalWhere = ''): Maho\Db\Select
     {
         if (is_array($fields)) {
             $fieldExpr = $this->_getReadAdapter()->getConcatSql($fields, $fieldsDelimiter);

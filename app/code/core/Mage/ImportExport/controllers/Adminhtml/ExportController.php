@@ -17,7 +17,7 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
      * a file with a random name. The ACL check above still applies.
      */
     #[\Override]
-    protected $_publicActions = ['download', 'index'];
+    protected mixed $_publicActions = ['download', 'index'];
 
     /**
      * Custom constructor.

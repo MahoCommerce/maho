@@ -75,10 +75,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
     /**
      * Target element ID setter
      *
-     * @param string $value
      * @return $this
      */
-    public function setTargetElementId($value): static
+    public function setTargetElementId(string $value): static
     {
         $this->_targetElementId = trim($value);
         return $this;
@@ -87,11 +86,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
     /**
      * Range values setter
      *
-     * @param string $from
-     * @param string $to
      * @return $this
      */
-    public function setRangeValues($from, $to): static
+    public function setRangeValues(string $from, string $to): static
     {
         $this->_rangeValues = ['from' => $from, 'to' => $to];
         return $this;
@@ -101,10 +98,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
      * Range values setter, string implementation.
      * Automatically attempts to split the string by delimiter
      *
-     * @param string $delimitedString
      * @return $this
      */
-    public function setRangeValue($delimitedString): static
+    public function setRangeValue(string $delimitedString): static
     {
         $split = explode($this->_rangeDelimiter, $delimitedString, 2);
         $from = $split[0];
@@ -115,10 +111,9 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
     /**
      * Range delimiter setter
      *
-     * @param string $value
      * @return $this
      */
-    public function setRangeDelimiter($value): static
+    public function setRangeDelimiter(string $value): static
     {
         $this->_rangeDelimiter = (string) $value;
         return $this;

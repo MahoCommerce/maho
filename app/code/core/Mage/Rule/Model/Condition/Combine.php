@@ -22,7 +22,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      *
      * @var array<string, Mage_Rule_Model_Condition_Abstract|false>
      */
-    protected static $_conditionModels = [];
+    protected static array $_conditionModels = [];
 
     /**
      * Prepare sql where by condition
@@ -52,7 +52,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @param  string $modelClass
      * @return Mage_Rule_Model_Condition_Abstract|bool
      */
-    protected function _getNewConditionModelInstance($modelClass)
+    protected function _getNewConditionModelInstance(?string $modelClass): bool|object
     {
         if (!is_string($modelClass) || $modelClass === ''
             || !is_a(Mage::getConfig()->getModelClassName($modelClass), Mage_Rule_Model_Condition_Abstract::class, true)
@@ -205,7 +205,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @return ConditionArray
      */
     #[\Override]
-    public function asArray(array $arrAttributes = [])
+    public function asArray(array $arrAttributes = []): ?array
     {
         $out = parent::asArray();
         $out['aggregator'] = $this->getAggregator();
@@ -265,11 +265,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml()
                . Mage::helper('rule')->__('If %s of these conditions are %s:', $this->getAggregatorElement()->getHtml(), $this->getValueElement()->getHtml());
@@ -322,11 +319,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $str;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         if (!$this->getConditions()) {
             return true;
@@ -363,7 +357,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      *
      * @return array<int, Mage_Rule_Model_Condition_Abstract>
      */
-    public function getConditions()
+    public function getConditions(): ?array
     {
         $key = $this->getPrefix() ?: 'conditions';
         return $this->getData($key) ?? [];
@@ -375,7 +369,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @param array<int, Mage_Rule_Model_Condition_Abstract> $conditions
      * @return $this
      */
-    public function setConditions($conditions): static
+    public function setConditions(?array $conditions): static
     {
         $key = $this->getPrefix() ?: 'conditions';
         return $this->setData($key, $conditions);

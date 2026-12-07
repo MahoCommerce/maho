@@ -27,7 +27,7 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
      *
      * @return $this
      */
-    public function addRuleToFilter($rule): static
+    public function addRuleToFilter(int|Mage_SalesRule_Model_Rule|null $rule): static
     {
         if ($rule instanceof Mage_SalesRule_Model_Rule) {
             $ruleId = $rule->getId();
@@ -68,7 +68,7 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
      * @param Mage_Core_Model_Resource_Db_Collection_Abstract $collection
      * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      */
-    public function addIsUsedFilterCallback($collection, $column): void
+    public function addIsUsedFilterCallback(?Mage_Core_Model_Resource_Db_Collection_Abstract $collection, ?Mage_Adminhtml_Block_Widget_Grid_Column $column): void
     {
         $filterValue = $column->getFilter()->getCondition();
 

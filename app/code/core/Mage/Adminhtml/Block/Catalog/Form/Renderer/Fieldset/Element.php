@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
      *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): mixed
     {
         return $this->getElement()->getEntityAttribute();
     }
@@ -40,7 +40,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
      *
      * @return string
      */
-    public function getAttributeCode()
+    public function getAttributeCode(): ?string
     {
         return $this->getAttribute()->getAttributeCode();
     }
@@ -168,10 +168,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Retrieve element html
-     *
-     * @return string
      */
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         return $this->getElement()->getElementHtml();
     }

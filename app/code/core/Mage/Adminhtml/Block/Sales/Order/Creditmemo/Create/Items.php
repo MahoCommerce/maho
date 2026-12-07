@@ -77,7 +77,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
      * @return Mage_Sales_Model_Order_Creditmemo
      */
     #[\Override]
-    public function getSource()
+    public function getSource(): mixed
     {
         return $this->getCreditmemo();
     }
@@ -111,7 +111,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     }
 
     #[\Override]
-    public function canEditQty()
+    public function canEditQty(): bool
     {
         if ($this->getCreditmemo()->getOrder()->getPayment()->canRefund()) {
             return $this->getCreditmemo()->getOrder()->getPayment()->canRefundPartialPerInvoice();

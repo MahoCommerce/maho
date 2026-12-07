@@ -25,7 +25,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
      * @param int $storeId
      * @return $this
      */
-    public function getValues($storeId): static
+    public function getValues(?int $storeId): static
     {
         $this->addPriceToResult($storeId)
              ->addTitleToResult($storeId);

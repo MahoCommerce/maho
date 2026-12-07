@@ -18,10 +18,8 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Load object by product
-     *
-     * @param mixed $product
      */
-    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, $product): bool
+    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, mixed $product): bool
     {
         $read = $this->_getReadAdapter();
         if ($product instanceof Mage_Catalog_Model_Product) {
@@ -56,7 +54,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
      *
      * @return false|string|null
      */
-    public function getCount(int $customerId, int $visitorId)
+    public function getCount(int $customerId, int $visitorId): false|string|null
     {
         $bind = ['visitore_id' => (int) $visitorId];
         $select = $this->_getReadAdapter()->select()->from($this->getMainTable(), 'COUNT(*)')

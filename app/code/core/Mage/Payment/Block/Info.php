@@ -23,7 +23,7 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
     protected ?\Maho\DataObject $_paymentSpecificInformation = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('payment/info/default.phtml');
@@ -34,7 +34,7 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
      *
      * @return Mage_Payment_Model_Info
      */
-    public function getInfo()
+    public function getInfo(): ?Mage_Payment_Model_Info
     {
         $info = $this->getData('info');
         if (!($info instanceof Mage_Payment_Model_Info)) {
@@ -53,9 +53,8 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 
     /**
      * Render as PDF
-     * @return string
      */
-    public function toPdf()
+    public function toPdf(): string
     {
         $this->setTemplate('payment/info/pdf/default.phtml');
         return $this->toHtml();
@@ -115,10 +114,8 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
      * Check whether payment information should show up in secure mode
      * true => only "public" payment information may be shown
      * false => full information may be shown
-     *
-     * @return bool
      */
-    public function getIsSecureMode()
+    public function getIsSecureMode(): bool
     {
         if ($this->hasIsSecureMode()) {
             return (bool) (int) $this->_getData('is_secure_mode');

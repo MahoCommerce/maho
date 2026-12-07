@@ -45,10 +45,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * This flag means should we or not add base popularity on tag load
-     *
-     * @var bool
      */
-    protected $_addBasePopularity = false;
+    protected bool $_addBasePopularity = false;
 
     #[\Override]
     protected function _construct(): void
@@ -76,10 +74,9 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * Setter for addBasePopularity flag
      *
-     * @param bool $flag
      * @return $this
      */
-    public function setAddBasePopularity($flag = true): static
+    public function setAddBasePopularity(bool $flag = true): static
     {
         $this->_addBasePopularity = $flag;
         return $this;
@@ -108,7 +105,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * @return int
      */
-    public function getPopularity()
+    public function getPopularity(): ?int
     {
         return $this->_getData('popularity');
     }
@@ -116,7 +113,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_getData('name');
     }
@@ -124,7 +121,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * @return int
      */
-    public function getTagId()
+    public function getTagId(): ?int
     {
         return $this->_getData('tag_id');
     }
@@ -132,7 +129,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * @return int
      */
-    public function getRatio()
+    public function getRatio(): ?int
     {
         return $this->_getData('ratio');
     }
@@ -141,7 +138,7 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      * @param int $ratio
      * @return $this
      */
-    public function setRatio($ratio): static
+    public function setRatio(float|int $ratio): static
     {
         $this->setData('ratio', $ratio);
         return $this;

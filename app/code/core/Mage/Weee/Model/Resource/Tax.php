@@ -24,7 +24,7 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return string
      */
-    public function fetchOne(Maho\Db\Select|string $select)
+    public function fetchOne(Maho\Db\Select|string $select): ?string
     {
         return $this->_getReadAdapter()->fetchOne($select);
     }
@@ -52,10 +52,9 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Update products discount persent
      *
-     * @param mixed $condition
      * @return $this
      */
-    public function updateProductsDiscountPercent($condition): static
+    public function updateProductsDiscountPercent(mixed $condition): static
     {
         return $this->_updateDiscountPercents($condition);
     }
@@ -63,10 +62,9 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Update tax percents for WEEE based on products condition
      *
-     * @param mixed $productCondition
      * @return $this
      */
-    protected function _updateDiscountPercents($productCondition = null): static
+    protected function _updateDiscountPercents(mixed $productCondition = null): static
     {
         $now     = strtotime(Mage::app()->getLocale()->nowUtc());
         $adapter = $this->_getWriteAdapter();
@@ -148,7 +146,7 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
      *
      * @return string
      */
-    public function getProductDiscountPercent(int $productId, int $websiteId, int $customerGroupId)
+    public function getProductDiscountPercent(int $productId, int $websiteId, int $customerGroupId): ?string
     {
         $select = $this->_getReadAdapter()->select();
         $select->from($this->getTable('weee/discount'), 'value')

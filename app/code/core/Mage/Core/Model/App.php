@@ -132,14 +132,14 @@ class Mage_Core_Model_App
      *
      * @var Mage_Core_Model_Website[]
      */
-    protected $_websites = [];
+    protected ?array $_websites = [];
 
     /**
      * Groups cache
      *
      * @var Mage_Core_Model_Store_Group[]
      */
-    protected $_groups = [];
+    protected ?array $_groups = [];
 
     /**
      * Stores cache
@@ -157,10 +157,8 @@ class Mage_Core_Model_App
 
     /**
      * Default store code
-     *
-     * @var string
      */
-    protected $_currentStore;
+    protected bool|int|Mage_Core_Model_Store|string|null $_currentStore = null;
 
     /**
      * Request object
@@ -741,7 +739,7 @@ class Mage_Core_Model_App
      *
      * @return bool
      */
-    public function isSingleStoreMode()
+    public function isSingleStoreMode(): ?bool
     {
         $this->_isInstalled ??= Mage::isInstalled();
 
@@ -753,10 +751,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve store code or null by store group
-     *
-     * @return string|null
      */
-    protected function _getStoreByGroup(int $group)
+    protected function _getStoreByGroup(int $group): ?string
     {
         if (!isset($this->_groups[$group])) {
             return null;
@@ -771,9 +767,8 @@ class Mage_Core_Model_App
      * Retrieve store code or null by website
      *
      * @param int|string $website
-     * @return string|null
      */
-    protected function _getStoreByWebsite(int|string|null $website)
+    protected function _getStoreByWebsite(int|string|null $website): ?string
     {
         if (!isset($this->_websites[$website])) {
             return null;
@@ -882,10 +877,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application area
-     *
-     * @return  Mage_Core_Model_App_Area
      */
-    public function getArea(string $code)
+    public function getArea(string $code): Mage_Core_Model_App_Area
     {
         $this->_areas[$code] ??= new Mage_Core_Model_App_Area($code, $this);
         return $this->_areas[$code];
@@ -894,11 +887,9 @@ class Mage_Core_Model_App
     /**
      * Retrieve application store object
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $id
      * @throws Mage_Core_Model_Store_Exception
-     * @return Mage_Core_Model_Store|null
      */
-    public function getStore($id = null)
+    public function getStore(bool|int|Mage_Core_Model_Store|string|null $id = null): ?Mage_Core_Model_Store
     {
         $this->_isInstalled ??= Mage::isInstalled();
 
@@ -994,10 +985,10 @@ class Mage_Core_Model_App
     /**
      * Retrieve application website object
      *
-     * @param null|Mage_Core_Model_Website|true|int|string $id
+     * @param null|Mage_Core_Model_Website|true|int|string|array<mixed> $id
      * @return Mage_Core_Model_Website
      */
-    public function getWebsite($id = null)
+    public function getWebsite(array|bool|int|Mage_Core_Model_Website|string|null $id = null): ?Mage_Core_Model_Website
     {
         if (is_null($id)) {
             $id = $this->getStore()->getWebsiteId();
@@ -1028,11 +1019,9 @@ class Mage_Core_Model_App
     }
 
     /**
-     * @param bool $withDefault
-     * @param bool $codeKey
      * @return Mage_Core_Model_Website[]
      */
-    public function getWebsites($withDefault = false, $codeKey = false): array
+    public function getWebsites(bool $withDefault = false, bool $codeKey = false): array
     {
         $websites = [];
         if (is_array($this->_websites)) {
@@ -1055,10 +1044,9 @@ class Mage_Core_Model_App
     /**
      * Retrieve application store group object
      *
-     * @param null|Mage_Core_Model_Store_Group|int|string $id
      * @return Mage_Core_Model_Store_Group
      */
-    public function getGroup($id = null)
+    public function getGroup(int|Mage_Core_Model_Store_Group|string|null $id = null): ?Mage_Core_Model_Store_Group
     {
         if (is_null($id)) {
             $id = $this->getStore()->getGroup()->getId();
@@ -1094,7 +1082,7 @@ class Mage_Core_Model_App
      *
      * @return Mage_Core_Model_Layout
      */
-    public function getLayout()
+    public function getLayout(): ?Mage_Core_Model_Layout
     {
         if (!$this->_layout) {
             if ($this->getFrontController()->getAction()) {
@@ -1122,7 +1110,7 @@ class Mage_Core_Model_App
      *
      * @return Mage_Core_Helper_Abstract
      */
-    public function getHelper(string $name)
+    public function getHelper(string $name): false|Mage_Core_Helper_Abstract|null
     {
         return Mage::helper($name);
     }
@@ -1142,7 +1130,7 @@ class Mage_Core_Model_App
      *
      * @return Mage_Core_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): ?Mage_Core_Model_Config
     {
         return $this->_config;
     }
@@ -1152,7 +1140,7 @@ class Mage_Core_Model_App
      *
      * @return Mage_Core_Controller_Varien_Front
      */
-    public function getFrontController()
+    public function getFrontController(): ?Mage_Core_Controller_Varien_Front
     {
         if (!$this->_frontController) {
             $this->_initFrontController();
@@ -1261,7 +1249,7 @@ class Mage_Core_Model_App
      *
      * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest()
+    public function getRequest(): mixed
     {
         if (empty($this->_request)) {
             $this->_request = new Mage_Core_Controller_Request_Http();
@@ -1525,10 +1513,8 @@ class Mage_Core_Model_App
 
     /**
      * Get either default or any store view
-     *
-     * @return Mage_Core_Model_Store|void
      */
-    public function getAnyStoreView()
+    public function getAnyStoreView(): ?Mage_Core_Model_Store
     {
         $store = $this->getDefaultStoreView();
         if ($store) {
@@ -1537,6 +1523,7 @@ class Mage_Core_Model_App
         foreach ($this->getStores() as $store) {
             return $store;
         }
+        return null;
     }
 
     /**

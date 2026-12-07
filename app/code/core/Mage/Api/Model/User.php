@@ -163,7 +163,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @param string $separator
      */
-    public function getName($separator = ' '): string
+    public function getName(mixed $separator = ' '): string
     {
         return $this->getFirstname() . $separator . $this->getLastname();
     }
@@ -190,11 +190,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Authenticate user name and api key and save loaded record
      *
-     * @param string $username
-     * @param string $apiKey
      * @throws Exception
      */
-    public function authenticate(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey): bool
+    public function authenticate(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $apiKey): bool
     {
         $this->loadByUsername($username);
         if (!$this->getId()) {
@@ -212,11 +210,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Login user
      *
-     * @param string $username
-     * @param string $apiKey
      * @throws Exception
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey): static
+    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $apiKey): static
     {
         $sessId = $this->getSessid();
         if ($this->authenticate($username, $apiKey)) {
@@ -257,10 +253,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Load user by session id
      *
-     * @param string $sessId
      * @return $this
      */
-    public function loadBySessId($sessId): static
+    public function loadBySessId(string $sessId): static
     {
         $session = $this->getResource()->loadBySessId($sessId);
         if ($session) {
@@ -272,10 +267,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Logout user by session id
      *
-     * @param string $sessid
      * @return $this
      */
-    public function logoutBySessId($sessid): static
+    public function logoutBySessId(string $sessid): static
     {
         $this->getResource()->clearBySessId($sessid);
         return $this;
@@ -286,7 +280,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @param int|Mage_Core_Model_Abstract $user
      */
-    public function hasAssigned2Role($user): ?array
+    public function hasAssigned2Role(mixed $user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }

@@ -123,7 +123,7 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      *
      * @return Mage_Sales_Model_Resource_Order_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Sales_Model_Resource_Collection_Abstract
     {
         /** @var Mage_Sales_Model_Resource_Order_Collection $collection */
         $collection = Mage::getResourceModel('sales/order_collection');
@@ -139,7 +139,7 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
      * @param int $orderId Order identifier
      * @return Mage_Sales_Model_Resource_Order_Collection
      */
-    protected function _getCollectionForSingleRetrieve(int $orderId)
+    protected function _getCollectionForSingleRetrieve(int $orderId): Mage_Sales_Model_Resource_Collection_Abstract
     {
         /** @var Mage_Sales_Model_Resource_Order_Collection $collection */
         $collection = Mage::getResourceModel('sales/order_collection');

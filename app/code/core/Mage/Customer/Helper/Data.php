@@ -169,7 +169,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (empty($this->_customer)) {
             $this->_customer = Mage::getSingleton('customer/session')->getCustomer();
@@ -487,7 +487,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return bool
      */
-    public function isRegistrationAllowed()
+    public function isRegistrationAllowed(): ?bool
     {
         $result = new \Maho\DataObject(['is_allowed' => true]);
         Mage::dispatchEvent('customer_registration_is_allowed', ['result' => $result]);
@@ -709,7 +709,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $customerCountryCode
      * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): ?int
+    public function getCustomerGroupIdBasedOnVatNumber(?string $customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): ?int
     {
         $groupId = null;
 
@@ -1010,7 +1010,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * @param int $customerId
      * @return int
      */
-    public function getPasswordTimestamp($customerId)
+    public function getPasswordTimestamp(?int $customerId): false|int
     {
         return Mage::getResourceModel('customer/customer')->getPasswordTimestamp((int) $customerId);
     }

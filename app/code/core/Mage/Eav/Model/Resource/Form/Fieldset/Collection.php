@@ -12,10 +12,8 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
 {
     /**
      * Store scope ID
-     *
-     * @var int|null
      */
-    protected $_storeId;
+    protected ?int $_storeId = null;
 
     /**
      * Initialize collection model
@@ -56,7 +54,7 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
      *
      * @return int|null
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         if (is_null($this->_storeId)) {
             return Mage::app()->getStore()->getId();
@@ -70,7 +68,7 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;

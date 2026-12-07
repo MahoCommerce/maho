@@ -64,7 +64,7 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
      *
      * @return Mage_Review_Model_Resource_Review_Product_Collection
      */
-    protected function _getCollection()
+    protected function _getCollection(): ?Mage_Review_Model_Resource_Review_Product_Collection
     {
         return $this->_collection;
     }
@@ -95,10 +95,8 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Format date in short format
-     *
-     * @param string|DateTime|null $date
      */
-    public function dateFormat($date): string
+    public function dateFormat(DateTime|string|null $date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }

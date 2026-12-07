@@ -88,7 +88,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return string
      */
-    public function getProductEntityTableName()
+    public function getProductEntityTableName(): ?string
     {
         return $this->_productEntityTableName;
     }
@@ -109,7 +109,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @return int
      */
-    public function getProductEntityTypeId()
+    public function getProductEntityTypeId(): ?int
     {
         return  $this->_productEntityTypeId;
     }
@@ -292,7 +292,7 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Set order
      *
-     * @param string $attribute
+     * @param array<mixed>|string|null $attribute
      * @param string $dir
      * @return $this
      */

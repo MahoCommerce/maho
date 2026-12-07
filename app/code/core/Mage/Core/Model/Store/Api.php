@@ -43,7 +43,7 @@ class Mage_Core_Model_Store_Api extends Mage_Api_Model_Resource_Abstract
      *
      * @param string|int $storeId
      */
-    public function info($storeId): array
+    public function info(mixed $storeId): array
     {
         // Retrieve store info
         try {

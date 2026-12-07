@@ -49,10 +49,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Whether GTM is ready to use
-     *
-     * @param mixed $store
      */
-    public function isGoogleTagManagerAvailable($store = null): bool
+    public function isGoogleTagManagerAvailable(mixed $store = null): bool
     {
         $containerId = Mage::getStoreConfig(self::XML_PATH_GTM_CONTAINER_ID, $store);
         return $containerId && Mage::getStoreConfigFlag(self::XML_PATH_GTM_ACTIVE, $store);
@@ -60,10 +58,8 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Whether GA is ready to use
-     *
-     * @param mixed $store
      */
-    public function isGoogleAnalyticsAvailable($store = null): bool
+    public function isGoogleAnalyticsAvailable(mixed $store = null): bool
     {
         $accountId = Mage::getStoreConfig(self::XML_PATH_ACCOUNT, $store);
         return $accountId && Mage::getStoreConfigFlag(self::XML_PATH_ACTIVE, $store);
@@ -74,7 +70,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getAccountId(?string $store = null)
+    public function getAccountId(?string $store = null): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_ACCOUNT, $store);
     }
@@ -84,7 +80,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getGoogleTagManagerContainerId(?string $store = null)
+    public function getGoogleTagManagerContainerId(?string $store = null): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_GTM_CONTAINER_ID, $store);
     }
@@ -118,7 +114,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param string $message
      */
-    public function log($message = null): void
+    public function log(?string $message = null): void
     {
         $filename = sprintf('google%s.log', Mage::getStoreConfig(self::XML_PATH_TYPE));
         Mage::log($message, Mage::LOG_DEBUG, $filename, true);
@@ -165,10 +161,7 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
         return $product->getData('sku');
     }
 
-    /**
-     * @param int|float|string|null $price
-     */
-    public function formatPrice($price): string
+    public function formatPrice(float|int|string|null $price): string
     {
         return number_format((float) $price, 2, '.', '');
     }

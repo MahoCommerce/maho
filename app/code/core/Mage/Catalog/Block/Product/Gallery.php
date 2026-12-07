@@ -25,7 +25,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     /**
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('product');
     }
@@ -55,7 +55,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getImageUrl()
+    public function getImageUrl(): ?string
     {
         return $this->getCurrentImage()->getUrl();
     }
@@ -63,7 +63,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     /**
      * @return string
      */
-    public function getImageFile()
+    public function getImageFile(): ?string
     {
         return $this->getCurrentImage()->getFile();
     }
@@ -73,7 +73,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
      *
      * @return false|int
      */
-    public function getImageWidth()
+    public function getImageWidth(): false|int|null
     {
         $file = $this->getCurrentImage()->getPath();
         if (file_exists($file)) {
@@ -93,7 +93,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
      * @return false|\Maho\DataObject
      * @throws Exception
      */
-    public function getPreviusImage()
+    public function getPreviusImage(): Maho\DataObject|false
     {
         $current = $this->getCurrentImage();
         if (!$current) {
@@ -113,7 +113,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
      * @return false|\Maho\DataObject
      * @throws Exception
      */
-    public function getNextImage()
+    public function getNextImage(): Maho\DataObject|false
     {
         $current = $this->getCurrentImage();
         if (!$current) {

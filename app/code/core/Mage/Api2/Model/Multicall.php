@@ -20,10 +20,9 @@ class Mage_Api2_Model_Multicall
     /**
      * Multicall to subresources of specified resource
      *
-     * @param string $parentResourceId
      * @param string $parentResourceName
      */
-    public function call($parentResourceId, $parentResourceName, Mage_Api2_Model_Request $parentCallRequest): Mage_Api2_Model_Response
+    public function call(string $parentResourceId, mixed $parentResourceName, Mage_Api2_Model_Request $parentCallRequest): Mage_Api2_Model_Response
     {
         $this->_parentResourceId = $parentResourceId;
         $this->_parentCallRequest = $parentCallRequest;
@@ -195,7 +194,7 @@ class Mage_Api2_Model_Multicall
     /**
      * Add internal call response to global response
      */
-    protected function _aggregateResponse(Mage_Api2_Model_Response $response)
+    protected function _aggregateResponse(Mage_Api2_Model_Response $response): void
     {
         if ($response->isException()) {
             $errors = $response->getException();

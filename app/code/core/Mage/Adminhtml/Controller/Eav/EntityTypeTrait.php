@@ -56,7 +56,7 @@ trait Mage_Adminhtml_Controller_Eav_EntityTypeTrait
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return $this->isEntityTypeAllowed();
     }

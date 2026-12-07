@@ -55,7 +55,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      *
      * @return Mage_Catalog_Model_Category
      */
-    public function getCategory()
+    public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('category');
     }
@@ -75,10 +75,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve current category's name
-     *
-     * @return ?string
      */
-    public function getCategoryName()
+    public function getCategoryName(): ?string
     {
         return $this->getCategory()->getName();
     }
@@ -108,7 +106,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      * @return Mage_Core_Model_Store
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         $storeId = (int) $this->getRequest()->getParam('store', $this->_getDefaultStoreId());
         return Mage::app()->getStore($storeId);
@@ -131,7 +129,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      *
      * @return list<int>
      */
-    public function getRootIds()
+    public function getRootIds(): ?array
     {
         if (!$this->hasData('root_ids')) {
             $this->setData('root_ids', Mage::getResourceModel('catalog/category')->getRootIds());
@@ -147,9 +145,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      *
      * @param Mage_Catalog_Model_Category|int|string $parentNodeCategory
      * @param int $recursionLevel how many levels to load
-     * @return \Maho\Data\Tree\Node|null
      */
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null)
+    public function getRoot(int|Mage_Catalog_Model_Category|string|null $parentNodeCategory = null, ?int $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if (!is_null($recursionLevel)) {
             $this->setRecursionLevel($recursionLevel);
@@ -249,10 +246,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get category tree with specified category as the root
      *
-     * @param Mage_Catalog_Model_Category $parentNodeCategory
      * @param int $recursionLevel how many levels to load
      */
-    public function getNode($parentNodeCategory, $recursionLevel = null): ?\Maho\Data\Tree\Node
+    public function getNode(Mage_Catalog_Model_Category $parentNodeCategory, ?int $recursionLevel = null): ?\Maho\Data\Tree\Node
     {
         if (!is_null($recursionLevel)) {
             $this->setRecursionLevel($recursionLevel);
@@ -282,7 +278,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      *
      * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCategoryCollection()
+    public function getCategoryCollection(): ?Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $this->getData('category_collection');
         if (is_null($collection)) {
@@ -316,7 +312,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      *
      * @param Mage_Catalog_Model_Category|int|string $parentNodeCategory
      */
-    public function getTreeJson($parentNodeCategory = null): string
+    public function getTreeJson(int|Mage_Catalog_Model_Category|string|null $parentNodeCategory = null): string
     {
         $rootArray = $this->_getNodeJson($this->getRoot($parentNodeCategory));
         return Mage::helper('core')->jsonEncode($rootArray['children'] ?? []);
@@ -381,10 +377,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get category name
      *
-     * @param \Maho\DataObject $node
-     * @return string
+     * @return string|array<mixed>
      */
-    public function buildNodeName($node)
+    public function buildNodeName(Maho\DataObject $node): array|string|null
     {
         return $this->escapeHtml($node->getName());
     }
@@ -433,10 +428,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Returns URL for loading tree
-     *
-     * @param ?bool $expanded
      */
-    public function getLoadTreeUrl($expanded = null): string
+    public function getLoadTreeUrl(?bool $expanded = null): string
     {
         return $this->getUrl('*/*/categoriesJson', [
             'expand_all' => $expanded,

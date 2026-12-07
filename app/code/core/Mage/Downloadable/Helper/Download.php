@@ -27,10 +27,8 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
     /**
      * Type of link
-     *
-     * @var string
      */
-    protected $_linkType        = self::LINK_TYPE_FILE;
+    protected string $_linkType        = self::LINK_TYPE_FILE;
 
     /**
      * Resource file: a URL, or for a file link its path on the downloadable mount
@@ -68,7 +66,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      *
      * @return resource
      */
-    protected function _getHandle()
+    protected function _getHandle(): mixed
     {
         if (!$this->_resourceFile) {
             Mage::throwException(Mage::helper('downloadable')->__('Please set resource file and link type.'));
@@ -203,7 +201,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      * @return bool|mixed|string
      * @throws Exception
      */
-    public function getFilename()
+    public function getFilename(): mixed
     {
         $this->_prepareResource();
         if ($this->_linkType == self::LINK_TYPE_FILE) {
@@ -230,11 +228,10 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      * An absolute path inside the local media/downloadable directory, as earlier releases passed, still works.
      *
      * @param string $resourceFile
-     * @param string $linkType
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setResource(?string $resourceFile, $linkType = self::LINK_TYPE_FILE): static
+    public function setResource(?string $resourceFile, string $linkType = self::LINK_TYPE_FILE): static
     {
         if (self::LINK_TYPE_FILE == $linkType) {
             $legacyDir = Mage::getBaseDir('media') . DS . 'downloadable';
@@ -355,10 +352,9 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     /**
      * Use Content-Disposition: attachment
      *
-     * @param mixed $store
-     * @return bool
+     * @return bool|array<mixed>
      */
-    public function getContentDisposition($store = null)
+    public function getContentDisposition(mixed $store = null): array|bool|string|null
     {
         return Mage::getStoreConfig(self::XML_PATH_CONTENT_DISPOSITION, $store);
     }

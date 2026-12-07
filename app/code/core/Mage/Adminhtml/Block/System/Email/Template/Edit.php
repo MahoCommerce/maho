@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'back_button',
@@ -236,7 +236,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
      *
      * @return Mage_Core_Model_Email_Template
      */
-    public function getEmailTemplate()
+    public function getEmailTemplate(): ?Mage_Core_Model_Email_Template
     {
         return Mage::registry('current_email_template');
     }

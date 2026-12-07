@@ -49,7 +49,7 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
      * @param Mage_Core_Model_Translate_String $object
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -64,7 +64,7 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
      * @param Mage_Core_Model_Translate_String $object
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -85,7 +85,7 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
      * @param Mage_Core_Model_Translate_String $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -132,7 +132,7 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
      * @param int|null $storeId
      * @return $this
      */
-    public function deleteTranslate(string $string, ?string $locale = null, $storeId = null): static
+    public function deleteTranslate(string $string, ?string $locale = null, false|int|null $storeId = null): static
     {
         $locale ??= Mage::app()->getLocale()->getLocaleCode();
 

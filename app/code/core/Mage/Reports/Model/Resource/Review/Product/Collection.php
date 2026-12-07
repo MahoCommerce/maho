@@ -65,7 +65,7 @@ class Mage_Reports_Model_Resource_Review_Product_Collection extends Mage_Catalog
     }
 
     #[\Override]
-    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC)
+    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC): static
     {
         if (in_array($attribute, ['review_cnt', 'last_created', 'avg_rating', 'avg_rating_approved'])) {
             $this->getSelect()->order($attribute . ' ' . $dir);

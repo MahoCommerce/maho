@@ -51,9 +51,8 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
      * Retrieve downloadable links price temporary index table name
      *
      * @see _prepareDefaultFinalPriceTable()
-     * @return string
      */
-    protected function _getDownloadableLinkPriceTable()
+    protected function _getDownloadableLinkPriceTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('downloadable/product_price_indexer_idx');

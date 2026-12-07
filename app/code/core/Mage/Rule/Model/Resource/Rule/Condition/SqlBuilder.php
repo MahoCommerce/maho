@@ -12,9 +12,8 @@ class Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
 {
     /**
      * Database adapter
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_adapter;
+    protected false|Maho\Db\Adapter\AdapterInterface|null $_adapter = null;
 
     /**
      * @param array{adapter?: Maho\Db\Adapter\AdapterInterface} $config

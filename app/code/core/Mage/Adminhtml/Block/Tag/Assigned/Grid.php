@@ -39,7 +39,7 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
      *
      * @return int
      */
-    protected function _getTagId()
+    protected function _getTagId(): int|string|null
     {
         return $this->_currentTagModel->getId();
     }
@@ -49,7 +49,7 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
      *
      * @return Mage_Core_Model_Store
      */
-    protected function _getStore()
+    protected function _getStore(): ?Mage_Core_Model_Store
     {
         $storeId = (int) $this->getRequest()->getParam('store', 0);
         return Mage::app()->getStore($storeId);
@@ -122,7 +122,7 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('in_products', [
             'header_css_class'  => 'a-center',

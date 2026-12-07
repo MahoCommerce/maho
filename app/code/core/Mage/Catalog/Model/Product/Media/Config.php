@@ -94,7 +94,7 @@ class Mage_Catalog_Model_Product_Media_Config
     /**
      * @param string $file
      */
-    public function getMediaUrl($file): string
+    public function getMediaUrl(?string $file): string
     {
         $file = $this->_prepareFileForUrl($file);
 

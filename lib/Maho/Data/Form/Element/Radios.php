@@ -31,7 +31,7 @@ class Radios extends AbstractElement
     /**
      * @return string
      */
-    public function getSeparator()
+    public function getSeparator(): ?string
     {
         $separator = $this->getData('separator');
         $separator ??= '&nbsp;';

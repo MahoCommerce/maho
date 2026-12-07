@@ -13,7 +13,7 @@
  */
 class Mage_Api_Exception extends Mage_Core_Exception
 {
-    protected $_customMessage = null;
+    protected ?string $_customMessage = null;
 
     /**
      * Mage_Api_Exception constructor.

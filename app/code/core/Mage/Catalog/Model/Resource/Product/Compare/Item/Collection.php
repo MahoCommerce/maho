@@ -25,7 +25,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @var Mage_Eav_Model_Entity_Attribute_Abstract[]|null
      */
-    protected $_comparableAttributes;
+    protected ?array $_comparableAttributes = null;
 
     #[\Override]
     protected function _construct(): void
@@ -63,7 +63,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @return int
      */
-    public function getCustomerId()
+    public function getCustomerId(): ?int
     {
         return $this->_customerId;
     }
@@ -73,7 +73,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @return int
      */
-    public function getVisitorId()
+    public function getVisitorId(): ?int
     {
         return $this->_visitorId;
     }
@@ -187,7 +187,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @return Mage_Eav_Model_Entity_Attribute_Abstract[]
      */
-    public function getComparableAttributes()
+    public function getComparableAttributes(): array
     {
         if (is_null($this->_comparableAttributes)) {
             $this->_comparableAttributes = [];
@@ -205,7 +205,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
                     }
                 }
 
-                uasort($this->_comparableAttributes, function ($a, $b) use ($attributeSortInfo) {
+                uasort($this->_comparableAttributes, function (Mage_Eav_Model_Entity_Attribute_Abstract|false $a, Mage_Eav_Model_Entity_Attribute_Abstract|false $b) use ($attributeSortInfo) {
                     /** @var Mage_Eav_Model_Entity_Attribute_Abstract $a */
                     /** @var Mage_Eav_Model_Entity_Attribute_Abstract $b */
 

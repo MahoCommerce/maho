@@ -39,10 +39,8 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
 
     /**
      * Return link files path
-     *
-     * @return string
      */
-    public static function getLinkDir()
+    public static function getLinkDir(): string
     {
         return Mage::getBaseDir();
     }
@@ -85,7 +83,7 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $this->getResource()->saveItemTitleAndPrice($this);
         return parent::_afterSave();

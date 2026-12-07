@@ -823,7 +823,7 @@ final class Applier
         }
 
         return array_map(
-            static fn($name): string => strtolower($name->getIdentifier()->getValue()),
+            static fn(\Doctrine\DBAL\Schema\Name\UnqualifiedName $name): string => strtolower($name->getIdentifier()->getValue()),
             $primaryKey->getColumnNames(),
         );
     }

@@ -47,7 +47,7 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
      * @param string $type
      * @return Mage_Core_Model_Abstract
      */
-    public function getEntityModelByType($type)
+    public function getEntityModelByType(?string $type): false|object
     {
         $types = self::getAllowedEntityTypes();
         if (!isset($types[$type])) {

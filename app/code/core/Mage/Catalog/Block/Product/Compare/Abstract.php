@@ -20,10 +20,8 @@ abstract class Mage_Catalog_Block_Product_Compare_Abstract extends Mage_Catalog_
 
     /**
      * Retrieve Remove Item from Compare List URL
-     *
-     * @param Mage_Catalog_Model_Product $item
      */
-    public function getRemoveUrl($item): string
+    public function getRemoveUrl(Mage_Catalog_Model_Product $item): string
     {
         return $this->_getHelper()->getRemoveUrl($item);
     }

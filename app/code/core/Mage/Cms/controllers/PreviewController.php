@@ -24,7 +24,7 @@ class Mage_Cms_PreviewController extends Mage_Core_Controller_Front_Action
      * the browser drops the session cookie, so each refresh would store one more session.
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->setFlag('', self::FLAG_NO_START_SESSION, true);
         $draft = Mage::getSingleton('cms/preview')->loadDraft((string) $this->getRequest()->getParam('draft'));

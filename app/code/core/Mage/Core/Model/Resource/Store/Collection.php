@@ -36,7 +36,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
      *
      * @return bool
      */
-    public function getLoadDefault()
+    public function getLoadDefault(): ?bool
     {
         return $this->getFlag('load_default_store');
     }
@@ -114,7 +114,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): mixed
     {
         if (!$this->getLoadDefault()) {
             $this->setWithoutDefaultFilter();

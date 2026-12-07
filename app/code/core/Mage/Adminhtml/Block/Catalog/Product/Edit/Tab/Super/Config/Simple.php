@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Simple extends 
 {
     /**
      * Link to currently editing product
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product = null;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * @return $this
@@ -170,7 +168,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Simple extends 
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->_product) {
             $this->_product = Mage::registry('current_product');

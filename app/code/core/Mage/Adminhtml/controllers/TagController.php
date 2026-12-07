@@ -316,7 +316,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         $session = Mage::getSingleton('admin/session');
         $action = strtolower($this->getRequest()->getActionName());
@@ -360,7 +360,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
         if (count($statuses) !== count($tagIds)) {
             return false;
         }
-        return array_all($statuses, fn($status) => $status === Mage_Tag_Model_Tag::STATUS_PENDING);
+        return array_all($statuses, fn(?int $status) => $status === Mage_Tag_Model_Tag::STATUS_PENDING);
     }
 
     /**

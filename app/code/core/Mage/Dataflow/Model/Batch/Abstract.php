@@ -26,10 +26,8 @@ abstract class Mage_Dataflow_Model_Batch_Abstract extends Mage_Core_Model_Abstra
     /**
      * Set batch data
      * automatic convert to serialize data
-     *
-     * @param mixed $data
      */
-    public function setBatchData($data): Mage_Dataflow_Model_Batch_Abstract
+    public function setBatchData(mixed $data): Mage_Dataflow_Model_Batch_Abstract
     {
         if ('"libiconv"' == ICONV_IMPL) {
             foreach ($data as &$value) {
@@ -45,10 +43,8 @@ abstract class Mage_Dataflow_Model_Batch_Abstract extends Mage_Core_Model_Abstra
     /**
      * Retrieve batch data
      * return unserialize data
-     *
-     * @return mixed
      */
-    public function getBatchData()
+    public function getBatchData(): mixed
     {
         $data = $this->_data['batch_data'];
         $data = unserialize($data, ['allowed_classes' => false]);

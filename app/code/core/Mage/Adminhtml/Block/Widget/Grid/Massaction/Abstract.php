@@ -104,11 +104,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve massaction item with id $itemId
-     *
-     * @param string $itemId
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Item|null
      */
-    public function getItem($itemId)
+    public function getItem(string $itemId): ?Mage_Adminhtml_Block_Widget_Grid_Massaction_Item
     {
         return $this->_items[$itemId] ?? null;
     }
@@ -157,7 +154,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      *
      * @return string
      */
-    public function getFormFieldName()
+    public function getFormFieldName(): ?string
     {
         return ($this->getData('form_field_name') ?: 'massaction');
     }
@@ -183,7 +180,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      *
      * @return string
      */
-    public function getGridJsObjectName()
+    public function getGridJsObjectName(): ?string
     {
         return $this->getParentBlock()->getJsObjectName();
     }
@@ -259,7 +256,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
      *
      * @param string $itemId
      */
-    public function removeItem($itemId): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
+    public function removeItem(?string $itemId): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
         if (isset($this->_items[$itemId])) {
             unset($this->_items[$itemId]);
@@ -278,10 +275,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve select all functionality flag check
-     *
-     * @param bool $flag
      */
-    public function setUseSelectAll($flag): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
+    public function setUseSelectAll(bool $flag): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
         $this->setData('use_select_all', (bool) $flag);
         return $this;

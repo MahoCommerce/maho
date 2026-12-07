@@ -116,7 +116,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param bool $before
      * @return $this
      */
-    public function addCss(string $name, string $params = '', string $referenceName = '*', $before = null): static
+    public function addCss(string $name, string $params = '', string $referenceName = '*', ?bool $before = null): static
     {
         $this->addItem('skin_css', $name, $params, null, $referenceName, $before);
         return $this;
@@ -128,7 +128,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param bool $before
      * @return $this
      */
-    public function addJs(string $name, string $params = '', string $referenceName = '*', $before = null): static
+    public function addJs(string $name, string $params = '', string $referenceName = '*', ?bool $before = null): static
     {
         $this->addItem('js', $name, $params, null, $referenceName, $before);
         return $this;
@@ -164,7 +164,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string|bool|null $before If true insert before the $referenceName instead of after. Layout XML passes the string "true" or "false"
      * @return $this
      */
-    public function addItem(string $type, $name, ?string $params = null, ?string $cond = null, string $referenceName = '*', $before = false): static
+    public function addItem(string $type, ?string $name, ?string $params = null, ?string $cond = null, string $referenceName = '*', bool|string|null $before = false): static
     {
         // An empty element in layout XML skips a parameter. It arrives as an object, not as ''
         $params = (string) $params ?: null;
@@ -204,7 +204,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $name
      * @return $this
      */
-    public function removeItem($type, $name): static
+    public function removeItem(?string $type, ?string $name): static
     {
         unset($this->_data['items'][$type . '/' . $name]);
         return $this;
@@ -445,7 +445,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getContentType()
+    public function getContentType(): ?string
     {
         if (empty($this->_data['content_type'])) {
             $this->_data['content_type'] = $this->getMediaType() . '; charset=' . $this->getCharset();
@@ -458,7 +458,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getMediaType()
+    public function getMediaType(): ?string
     {
         if (empty($this->_data['media_type'])) {
             $this->_data['media_type'] = Mage::getStoreConfig('design/head/default_media_type');
@@ -471,7 +471,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getCharset()
+    public function getCharset(): ?string
     {
         if (empty($this->_data['charset'])) {
             $this->_data['charset'] = Mage::getStoreConfig('design/head/default_charset');
@@ -485,7 +485,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $title
      * @return $this
      */
-    public function setTitle($title): static
+    public function setTitle(?string $title): static
     {
         $this->_data['title'] = Mage::getStoreConfig('design/head/title_prefix') . ' ' . $title
             . ' ' . Mage::getStoreConfig('design/head/title_suffix');
@@ -508,7 +508,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getDefaultTitle()
+    public function getDefaultTitle(): ?string
     {
         return Mage::getStoreConfig('design/head/default_title');
     }
@@ -518,7 +518,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getDescription()
+    public function getDescription(): ?string
     {
         if (empty($this->_data['description'])) {
             $this->_data['description'] = Mage::getStoreConfig('design/head/default_description');
@@ -531,7 +531,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getKeywords()
+    public function getKeywords(): ?string
     {
         if (empty($this->_data['keywords'])) {
             $this->_data['keywords'] = Mage::getStoreConfig('design/head/default_keywords');
@@ -544,7 +544,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getRobots()
+    public function getRobots(): ?string
     {
         if (empty($this->_data['robots'])) {
             // Check for product page
@@ -585,7 +585,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         if (empty($this->_data['hreflang'])) {
             $this->_data['hreflang'] = [];
             $currentStoreId = Mage::app()->getStore()->getId();
-            /** @var Mage_Core_Model_Resource_Store_Collection $activeStores */
             $activeStores = Mage::app()->getWebsite()->getStoreCollection()->addFieldToFilter('is_active', 1);
             if (count($activeStores) > 1) {
                 $currentUrl = Mage::app()->getRequest()->getQuery('resource') ?? '';
@@ -627,7 +626,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @return string
      */
-    public function getIncludes()
+    public function getIncludes(): ?string
     {
         if (empty($this->_data['includes'])) {
             $this->_data['includes'] = Mage::getStoreConfig('design/head/includes');

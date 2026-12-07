@@ -40,7 +40,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Set created_at parameter
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $date = Mage::app()->getLocale()->formatDateForDb('now');
         if ($this->isObjectNew() && !$this->getCreatedAt()) {
@@ -219,7 +219,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      *
      * @param int $customerId
      */
-    public function getAvailableCustomerBillingAgreements($customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
+    public function getAvailableCustomerBillingAgreements(int|string|null $customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $collection = Mage::getResourceModel('sales/billing_agreement_collection');
         $collection->addFieldToFilter('customer_id', $customerId)

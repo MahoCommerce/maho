@@ -14,7 +14,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
 
     /** Render-only form target of the keyless (_nosecret) links in failure emails and inbox notifications */
     #[\Override]
-    protected $_publicActions = ['edit'];
+    protected mixed $_publicActions = ['edit'];
 
     protected function _initAction(): self
     {
@@ -566,7 +566,7 @@ class Maho_FeedManager_Adminhtml_Feedmanager_FeedController extends Mage_Adminht
         $csv = '';
         foreach ($rows as $row) {
             if ($enclosure) {
-                $csv .= $enclosure . implode($enclosure . $delimiter . $enclosure, array_map(fn($v) => str_replace($enclosure, $enclosure . $enclosure, (string) $v), $row)) . $enclosure . "\n";
+                $csv .= $enclosure . implode($enclosure . $delimiter . $enclosure, array_map(fn(mixed $v) => str_replace($enclosure, $enclosure . $enclosure, (string) $v), $row)) . $enclosure . "\n";
             } else {
                 $csv .= implode($delimiter, $row) . "\n";
             }

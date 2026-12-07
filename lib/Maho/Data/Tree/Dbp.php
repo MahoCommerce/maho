@@ -30,17 +30,13 @@ class Dbp extends Tree
 
     /**
      * DB connection
-     *
-     * @var AdapterInterface
      */
-    protected $_conn;
+    protected ?AdapterInterface $_conn = null;
 
     /**
      * Data table name
-     *
-     * @var string
      */
-    protected $_table;
+    protected ?string $_table = null;
 
     protected bool $_loaded = false;
 
@@ -51,10 +47,8 @@ class Dbp extends Tree
 
     /**
      * Tree ctructure field names
-     *
-     * @var string
      */
-    protected $_idField;
+    protected ?string $_idField = null;
     protected ?string $_pathField = null;
     protected ?string $_orderField = null;
     protected ?string $_levelField = null;
@@ -108,7 +102,7 @@ class Dbp extends Tree
      *
      * @return Select
      */
-    public function getDbSelect()
+    public function getDbSelect(): ?Select
     {
         return $this->_select;
     }
@@ -124,8 +118,8 @@ class Dbp extends Tree
     /**
      * Load tree
      *
-     * @param int|Node $parentNode
-     * @param int $recursionLevel
+     * @param \Maho\Data\Tree\Node|null $parentNode
+     * @param int|null $recursionLevel
      */
     #[\Override]
     public function load($parentNode = null, $recursionLevel = 0): static
@@ -187,7 +181,7 @@ class Dbp extends Tree
      * @param Node|array<array-key, list<array<string, mixed>>> $children
      * @param string $path
      */
-    public function addChildNodes(Node|array $children, $path, ?Node $parentNode, int $level = 0): void
+    public function addChildNodes(Node|array $children, ?string $path, ?Node $parentNode, int $level = 0): void
     {
         if (isset($children[$path])) {
             foreach ($children[$path] as $child) {
@@ -354,7 +348,7 @@ class Dbp extends Tree
      * @param Node|array<array-key, list<array<string, mixed>>> $children
      * @param string $path
      */
-    protected function _addChildNodes(Node|array $children, $path, Node $parentNode, bool $withChildren = false, int $level = 0): void
+    protected function _addChildNodes(Node|array $children, ?string $path, Node $parentNode, bool $withChildren = false, int $level = 0): void
     {
         if (isset($children[$path])) {
             foreach ($children[$path] as $child) {

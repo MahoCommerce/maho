@@ -125,7 +125,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
      *
      * @var array<string, int>
      */
-    protected $_storeCodeToId = [];
+    protected array $_storeCodeToId = [];
 
     protected Mage_ImportExport_Model_Category_KeyMap $_keyMap;
 
@@ -206,7 +206,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
      * A file needs category_id or parent_id for the ID columns, or _root for the key columns.
      */
     #[\Override]
-    public function validateData()
+    public function validateData(): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $columns = $this->_getSource()->getColNames();
         if (!array_intersect([self::COL_CATEGORY_ID, self::COL_PARENT_ID, self::COL_ROOT], $columns)) {

@@ -41,10 +41,8 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Current store
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Mage_Core_Model_Domainpolicy constructor.

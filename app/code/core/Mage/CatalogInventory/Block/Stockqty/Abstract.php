@@ -19,7 +19,7 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
@@ -29,7 +29,7 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
      *
      * @return float
      */
-    public function getStockQty()
+    public function getStockQty(): ?float
     {
         if (!$this->hasData('product_stock_qty')) {
             $qty = 0;
@@ -46,7 +46,7 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
      *
      * @return string
      */
-    public function getThresholdQty()
+    public function getThresholdQty(): ?string
     {
         if (!$this->hasData('threshold_qty')) {
             $qty = Mage::getStoreConfigAsFloat(self::XML_PATH_STOCK_THRESHOLD_QTY);

@@ -32,7 +32,7 @@ class Mage_Adminhtml_Block_Cache_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * Prepare grid collection
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = new \Maho\Data\Collection();
         foreach (Mage::app()->getCache()->getTypes() as $type) {
@@ -52,7 +52,7 @@ class Mage_Adminhtml_Block_Cache_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('cache_type', [
             'header'    => $this->__('Cache Type'),

@@ -33,7 +33,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
      * @return Mage_Adminhtml_Block_Widget_Grid_Column
      */
     #[\Override]
-    public function getColumn()
+    public function getColumn(): ?Mage_Adminhtml_Block_Widget_Grid_Column
     {
         return $this->_column;
     }
@@ -53,9 +53,9 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
     /**
      * Render column for export
      *
-     * @return string
+     * @return string|array<mixed>
      */
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): array|string|null
     {
         if ($this->getColumn()->getEditable()) {
             return (string) $this->_getValue($row);
@@ -63,10 +63,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $this->render($row);
     }
 
-    /**
-     * @return mixed
-     */
-    protected function _getValue(\Maho\DataObject $row)
+    protected function _getValue(\Maho\DataObject $row): mixed
     {
         if ($getter = $this->getColumn()->getGetter()) {
             if (is_string($getter)) {
@@ -91,18 +88,15 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
                 . '" value="' . $this->_getInputValue($row) . '">';
     }
 
-    /**
-     * @return string|null
-     */
-    protected function _getInputValue(\Maho\DataObject $row)
+    protected function _getInputValue(\Maho\DataObject $row): ?string
     {
         return $this->_getValue($row);
     }
 
     /**
-     * @return string
+     * @return string|array<mixed>
      */
-    public function renderHeader()
+    public function renderHeader(): array|string|null
     {
         if ($this->getColumn()->getGrid()->getSortable() !== false && $this->getColumn()->getSortable() !== false) {
             $className = 'not-sort';
@@ -145,10 +139,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $this->getColumn()->getCssClass();
     }
 
-    /**
-     * @return string|null
-     */
-    public function getCopyableText(\Maho\DataObject $row)
+    public function getCopyableText(\Maho\DataObject $row): ?string
     {
         return $this->_getValue($row);
     }

@@ -34,7 +34,7 @@ class Mage_Eav_Model_Form_Element extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getTypeId()) {
             Mage::throwException(Mage::helper('eav')->__('Invalid form type.'));
@@ -51,7 +51,7 @@ class Mage_Eav_Model_Form_Element extends Mage_Core_Model_Abstract
      *
      * @return Mage_Eav_Model_Entity_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): mixed
     {
         if (!$this->hasData('attribute')) {
             $attribute = Mage::getSingleton('eav/config')

@@ -12,10 +12,8 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
 {
     /**
      * Store for filter
-     *
-     * @var int
      */
-    protected $_storeId;
+    protected ?int $_storeId = null;
 
     /**
      * Init model for collection
@@ -29,10 +27,9 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
     /**
      * Set Store ID for filter
      *
-     * @param mixed $store
      * @return $this
      */
-    public function setStoreId($store): static
+    public function setStoreId(int|Mage_Core_Model_Store $store): static
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $store = $store->getId();
@@ -46,7 +43,7 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      *
      * @return int|null
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         return $this->_storeId;
     }

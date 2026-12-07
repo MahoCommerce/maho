@@ -80,10 +80,10 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
     /**
      * Wizard start action
      *
-     * @return $this|void
+     * @return $this|null
      */
     #[Maho\Config\Route('/sales/billing_agreement/startWizard', name: 'sales.billing_agreement.startWizard', methods: ['POST'])]
-    public function startWizardAction()
+    public function startWizardAction(): ?static
     {
         $agreement = Mage::getModel('sales/billing_agreement');
         $paymentCode = $this->getRequest()->getParam('payment_method');
@@ -104,6 +104,7 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
             }
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
     /**

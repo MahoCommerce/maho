@@ -13,7 +13,7 @@
  */
 class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements Mage_Api_Model_Server_Adapter_Interface
 {
-    protected $_jsonRpc = null;
+    protected ?Laminas\Json\Server\Server $_jsonRpc = null;
 
     /**
      * Set handler class name for webservice
@@ -34,7 +34,7 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): mixed
     {
         return $this->getData('handler');
     }
@@ -57,7 +57,7 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @return Mage_Api_Controller_Action|\Maho\DataObject
      */
     #[\Override]
-    public function getController()
+    public function getController(): mixed
     {
         $controller = $this->getData('controller');
 

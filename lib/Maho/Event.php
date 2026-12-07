@@ -37,7 +37,7 @@ class Event extends DataObject
      *
      * @return ObserverCollection
      */
-    public function getObservers()
+    public function getObservers(): ?ObserverCollection
     {
         return $this->_observers;
     }
@@ -74,7 +74,7 @@ class Event extends DataObject
      *
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_data['name'] ?? null;
     }

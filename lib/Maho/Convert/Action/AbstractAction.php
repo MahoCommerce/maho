@@ -22,7 +22,7 @@ abstract class AbstractAction implements ActionInterface
      *
      * @var array<string, string>
      */
-    protected $_params;
+    protected ?array $_params = null;
 
     /**
      * Reference to profile this action belongs to
@@ -67,7 +67,7 @@ abstract class AbstractAction implements ActionInterface
      *
      * @return array<string, string>
      */
-    public function getParams()
+    public function getParams(): array
     {
         return $this->_params;
     }

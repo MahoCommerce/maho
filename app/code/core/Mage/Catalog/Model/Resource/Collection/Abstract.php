@@ -42,7 +42,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param int|string|Mage_Core_Model_Store $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
         if ($storeId instanceof Mage_Core_Model_Store) {
             $storeId = $storeId->getId();
@@ -56,7 +56,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         if (is_null($this->_storeId)) {
             $this->setStoreId(Mage::app()->getStore()->getId());
@@ -143,7 +143,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     /**
      * @param Maho\Db\Select $select
      * @param string $table
-     * @param string $type
+     * @param string|null $type
      */
     #[\Override]
     protected function _addLoadAttributesSelectValues($select, $table, $type): Maho\Db\Select
@@ -208,7 +208,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @param string $tableAlias
      * @param list<string> $condition the SQL conditions of the join
      * @param int|string|null $fieldCode
-     * @param string $fieldAlias
+     * @param Maho\Db\Expr|string $fieldAlias
      * @return $this
      */
     #[\Override]

@@ -54,7 +54,7 @@ abstract class Mage_Customer_Model_Api2_Customer_Rest extends Mage_Customer_Mode
      * @throws Mage_Api2_Exception
      * @return array
      */
-    protected function _retrieve()
+    protected function _retrieve(): ?array
     {
         $customer = $this->_loadCustomerById($this->getRequest()->getParam('id'));
         return $this->_prepareCustomerDataForResponse($customer->getData());
@@ -130,7 +130,7 @@ abstract class Mage_Customer_Model_Api2_Customer_Rest extends Mage_Customer_Mode
      *
      * @throws Mage_Api2_Exception
      */
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $customer = $this->_loadCustomerById($this->getRequest()->getParam('id'));
         /** @var Mage_Api2_Model_Resource_Validator_Eav $validator */
@@ -180,10 +180,8 @@ abstract class Mage_Customer_Model_Api2_Customer_Rest extends Mage_Customer_Mode
 
     /**
      * Retrieve collection instances
-     *
-     * @return Mage_Customer_Model_Resource_Customer_Collection
      */
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Customer_Model_Resource_Customer_Collection
     {
         /** @var Mage_Customer_Model_Resource_Customer_Collection $collection */
         $collection = Mage::getResourceModel('customer/customer_collection');

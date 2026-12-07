@@ -88,7 +88,7 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
      *
      * @return integer
      */
-    public function getIsGlobal()
+    public function getIsGlobal(): ?int
     {
         return $this->_getData('is_global');
     }

@@ -112,7 +112,7 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->getQuote()) {
             $this->setQuoteId($this->getQuote()->getId());

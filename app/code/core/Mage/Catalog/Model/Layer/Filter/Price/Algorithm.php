@@ -47,7 +47,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      *
      * @var null|int
      */
-    protected $_intervalsNumber = null;
+    protected float|int|null $_intervalsNumber = null;
 
     /**
      * Upper limits of skipped quantiles
@@ -185,10 +185,8 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Get amount of segmentation intervals
-     *
-     * @return int
      */
-    public function getIntervalsNumber()
+    public function getIntervalsNumber(): int
     {
         if (!is_null($this->_intervalsNumber)) {
             return $this->_intervalsNumber;

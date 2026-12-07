@@ -104,10 +104,8 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Return collection of categories
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getTreeCollection()
+    public function getTreeCollection(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return Mage::getModel('catalog/category')->getCollection()
             ->addNameToResult()
@@ -145,10 +143,9 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
      * Return level of indent
      *
      * @param Mage_Catalog_Model_Category $item
-     * @param int $delta
      * @return int
      */
-    public function getLevel($item, $delta = 1): int|float
+    public function getLevel(?Mage_Catalog_Model_Category $item, int $delta = 1): int|float
     {
         return (int) ($item->getLevel() - $this->_storeRootCategoryLevel - 1) * $delta;
     }

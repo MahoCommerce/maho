@@ -11,7 +11,7 @@
 class Mage_Sales_Block_Order_Print_Invoice extends Mage_Sales_Block_Items_Abstract
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -46,7 +46,7 @@ class Mage_Sales_Block_Order_Print_Invoice extends Mage_Sales_Block_Items_Abstra
     /**
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -54,7 +54,7 @@ class Mage_Sales_Block_Order_Print_Invoice extends Mage_Sales_Block_Items_Abstra
     /**
      * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getInvoice()
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_invoice');
     }
@@ -72,10 +72,9 @@ class Mage_Sales_Block_Order_Print_Invoice extends Mage_Sales_Block_Items_Abstra
     /**
      * Get html of invoice totlas block
      *
-     * @param   Mage_Sales_Model_Order_Invoice $invoice
      * @return  string
      */
-    public function getInvoiceTotalsHtml($invoice)
+    public function getInvoiceTotalsHtml(Mage_Sales_Model_Order_Invoice $invoice): ?string
     {
         $html = '';
         $totals = $this->getChild('invoice_totals');

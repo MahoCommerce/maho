@@ -59,7 +59,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
      *
      * @return string
      */
-    public function getLabel()
+    public function getLabel(): ?string
     {
         if ($this->getData('use_default') && $this->getProductAttribute()) {
             return $this->getProductAttribute()->getStoreLabel();

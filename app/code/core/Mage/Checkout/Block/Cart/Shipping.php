@@ -48,7 +48,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @return Mage_Sales_Model_Quote_Address
      */
-    public function getAddress()
+    public function getAddress(): ?Mage_Sales_Model_Quote_Address
     {
         $this->_address ??= $this->getQuote()->getShippingAddress();
         return $this->_address;
@@ -56,11 +56,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Carrier Name
-     *
-     * @param string $carrierCode
-     * @return mixed
      */
-    public function getCarrierName($carrierCode)
+    public function getCarrierName(string $carrierCode): mixed
     {
         if ($name = Mage::getStoreConfig('carriers/' . $carrierCode . '/title')) {
             return $name;
@@ -118,10 +115,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Estimate Region
-     *
-     * @return string
      */
-    public function getEstimateRegion()
+    public function getEstimateRegion(): string
     {
         return $this->getAddress()->getRegion();
     }
@@ -148,10 +143,9 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
     /**
      * Convert price from default currency to current currency
      *
-     * @param float $price
      * @return float
      */
-    public function formatPrice($price)
+    public function formatPrice(float $price): float|string
     {
         return $this->getQuote()->getStore()->convertPrice($price, true);
     }
@@ -160,10 +154,8 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      * Get Shipping Price
      *
      * @param float $price
-     * @param bool $flag
-     * @return float
      */
-    public function getShippingPrice($price, $flag)
+    public function getShippingPrice(?float $price, bool $flag): float
     {
         /** @var Mage_Tax_Helper_Data $helper */
         $helper = $this->helper('tax');

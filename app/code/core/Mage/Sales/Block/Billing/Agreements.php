@@ -46,10 +46,8 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Retrieve billing agreements collection
-     *
-     * @return Mage_Sales_Model_Resource_Billing_Agreement_Collection
      */
-    public function getBillingAgreements()
+    public function getBillingAgreements(): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $this->_billingAgreements ??= Mage::getResourceModel('sales/billing_agreement_collection')
             ->addFieldToFilter('customer_id', Mage::getSingleton('customer/session')->getCustomerId())
@@ -60,10 +58,9 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
     /**
      * Retrieve item value by key
      *
-     * @param string $key
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getItemValue(Mage_Sales_Model_Billing_Agreement $item, $key)
+    public function getItemValue(Mage_Sales_Model_Billing_Agreement $item, string $key): array|string|null
     {
         switch ($key) {
             case 'created_at':
@@ -122,11 +119,9 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Set data to block
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->setCreateUrl($this->getUrl('*/billing_agreement/startWizard', ['_secure' => $this->_isSecure()]));
         return parent::_toHtml();

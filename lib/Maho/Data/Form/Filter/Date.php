@@ -18,17 +18,13 @@ class Date implements FilterInterface
 {
     /**
      * Date format
-     *
-     * @var string
      */
-    protected $_dateFormat;
+    protected ?string $_dateFormat = null;
 
     /**
      * Local
-     *
-     * @var string
      */
-    protected $_locale;
+    protected ?string $_locale = null;
 
     /**
      * Initialize filter
@@ -36,7 +32,7 @@ class Date implements FilterInterface
      * @param string $format    DateTime input/output format (now defaults to PHP format)
      * @param string $locale
      */
-    public function __construct($format = null, $locale = null)
+    public function __construct(?string $format = null, ?string $locale = null)
     {
         $format ??= \Mage_Core_Model_Locale::DATE_FORMAT;
         $this->_dateFormat  = $format;
@@ -47,10 +43,9 @@ class Date implements FilterInterface
      * Returns the result of filtering $value
      *
      * @param string|null $value
-     * @return string|null
      */
     #[\Override]
-    public function inputFilter($value)
+    public function inputFilter($value): ?string
     {
         if ($value === null || $value === '') {
             return $value;
@@ -78,7 +73,7 @@ class Date implements FilterInterface
      * @return string
      */
     #[\Override]
-    public function outputFilter($value)
+    public function outputFilter($value): ?string
     {
         if ($value === null || $value === '') {
             return $value;

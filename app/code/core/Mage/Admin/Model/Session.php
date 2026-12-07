@@ -19,25 +19,14 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 {
     /**
      * Whether it is the first page after successful login
-     *
-     * @var bool|null
      */
-    protected $_isFirstPageAfterLogin;
+    protected ?bool $_isFirstPageAfterLogin = null;
 
-    /**
-     * @var Mage_Admin_Model_Redirectpolicy
-     */
-    protected $_urlPolicy;
+    protected ?Mage_Admin_Model_Redirectpolicy $_urlPolicy = null;
 
-    /**
-     * @var Mage_Core_Controller_Response_Http
-     */
-    protected $_response;
+    protected ?Mage_Core_Controller_Response_Http $_response = null;
 
-    /**
-     * @var Mage_Core_Model_Factory
-     */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Class constructor
@@ -254,7 +243,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param   string $resource
      * @param   string $privilege
      */
-    public function isAllowed($resource, $privilege = null): bool
+    public function isAllowed(?string $resource, ?string $privilege = null): bool
     {
         $user = $this->getUser();
         $acl = $this->getAcl();
@@ -291,7 +280,7 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return bool
      */
-    public function isFirstPageAfterLogin()
+    public function isFirstPageAfterLogin(): ?bool
     {
         $this->_isFirstPageAfterLogin ??= $this->getData('is_first_visit', true);
         return $this->_isFirstPageAfterLogin;
@@ -299,10 +288,8 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Setter whether the current/next page should be treated as first page after login
-     *
-     * @param bool $value
      */
-    public function setIsFirstPageAfterLogin($value): static
+    public function setIsFirstPageAfterLogin(bool $value): static
     {
         $this->_isFirstPageAfterLogin = (bool) $value;
         return $this->setIsFirstVisit($this->_isFirstPageAfterLogin);

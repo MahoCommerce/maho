@@ -333,21 +333,21 @@ class Filesystem extends Collection
      *
      * @param FileRow $a
      * @param FileRow $b
-     * @return int|void
      */
-    protected function _usort($a, $b)
+    protected function _usort(array $a, array $b): ?int
     {
         foreach ($this->_orders as $key => $direction) {
             $result = $a[$key] > $b[$key] ? 1 : ($a[$key] < $b[$key] ? -1 : 0);
             return (self::SORT_ORDER_ASC === strtoupper($direction) ? $result : -$result);
         }
+        return null;
     }
 
     /**
      * Set select order
      * Currently supports only sorting by one column
      *
-     * @param   string $field
+     * @param   array<mixed>|string|null $field
      * @param   string $direction
      * @return  $this
      */
@@ -364,7 +364,7 @@ class Filesystem extends Collection
      * @param string $filename
      * @return FileRow
      */
-    protected function _generateRow($filename): array
+    protected function _generateRow(?string $filename): array
     {
         $row = [
             'filename' => $filename,
@@ -389,14 +389,10 @@ class Filesystem extends Collection
      *     mixed  $filterValue - value to filter by,
      *     array  $row         - a generated row (before generaring varien objects)
      *
-     * @param string $field
-     * @param mixed $value
      * @param string $type 'and'|'or'
-     * @param callable $callback
-     * @param bool $isInverted
      * @return $this
      */
-    public function addCallbackFilter($field, $value, $type, $callback, $isInverted = false): static
+    public function addCallbackFilter(string $field, mixed $value, string $type, callable $callback, bool $isInverted = false): static
     {
         $this->_filters[$this->_filterIncrement] = [
             'field'       => $field,
@@ -415,7 +411,7 @@ class Filesystem extends Collection
      *
      * @param FileRow $row
      */
-    protected function _filterRow($row): bool
+    protected function _filterRow(?array $row): bool
     {
         // render filters once
         if (!$this->_isFiltersRendered) {
@@ -448,7 +444,7 @@ class Filesystem extends Collection
      * @param array{0: string, 1: mixed, 2: FileRow} $callbackParams
      * @return bool
      */
-    protected function _invokeFilter(callable $callback, array $callbackParams)
+    protected function _invokeFilter(callable $callback, array $callbackParams): ?bool
     {
         [$field, , $row] = $callbackParams;
         if (!array_key_exists((string) $field, $row)) {
@@ -460,12 +456,11 @@ class Filesystem extends Collection
     /**
      * Fancy field filter
      *
-     * @param mixed $cond
      * @param string $type 'and' | 'or'
      * @see \Maho\Data\Collection\Db::addFieldToFilter()
      * @return $this
      */
-    public function addFieldToFilter(string $field, $cond, string $type = 'and'): static
+    public function addFieldToFilter(string $field, mixed $cond, string $type = 'and'): static
     {
         $inverted = true;
 
@@ -558,7 +553,7 @@ class Filesystem extends Collection
      *
      * @param bool $isAnd
      */
-    protected function _renderConditionBeforeFilterElement(int $increment, $isAnd): string
+    protected function _renderConditionBeforeFilterElement(int $increment, ?bool $isAnd): string
     {
         if (isset($this->_filterBrackets[$increment]) && ')' === $this->_filterBrackets[$increment]['value']) {
             return '';
@@ -599,13 +594,11 @@ class Filesystem extends Collection
     /**
      * Callback method for 'like' fancy filter
      *
-     * @param string $field
-     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackLike($field, $filterValue, $row): bool
+    public function filterCallbackLike(string $field, mixed $filterValue, array $row): bool
     {
         $filterValueRegex = str_replace('%', '(.*?)', preg_quote($filterValue, '/'));
         return (bool) preg_match("/^{$filterValueRegex}$/i", $row[$field]);
@@ -614,13 +607,11 @@ class Filesystem extends Collection
     /**
      * Callback method for 'eq' fancy filter
      *
-     * @param string $field
-     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackEq($field, $filterValue, $row): bool
+    public function filterCallbackEq(string $field, mixed $filterValue, array $row): bool
     {
         return $filterValue == $row[$field];
     }
@@ -628,13 +619,11 @@ class Filesystem extends Collection
     /**
      * Callback method for 'in' fancy filter
      *
-     * @param string $field
-     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackInArray($field, $filterValue, $row): bool
+    public function filterCallbackInArray(string $field, mixed $filterValue, array $row): bool
     {
         return in_array($row[$field], $filterValue);
     }
@@ -642,13 +631,11 @@ class Filesystem extends Collection
     /**
      * Callback method for 'isnull' fancy filter
      *
-     * @param string $field
-     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsNull($field, $filterValue, $row): bool
+    public function filterCallbackIsNull(string $field, mixed $filterValue, array $row): bool
     {
         return null === $row[$field];
     }
@@ -656,13 +643,11 @@ class Filesystem extends Collection
     /**
      * Callback method for 'moreq' fancy filter
      *
-     * @param string $field
-     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsMoreThan($field, $filterValue, $row): bool
+    public function filterCallbackIsMoreThan(string $field, mixed $filterValue, array $row): bool
     {
         return $row[$field] > $filterValue;
     }
@@ -670,13 +655,11 @@ class Filesystem extends Collection
     /**
      * Callback method for 'lteq' fancy filter
      *
-     * @param string $field
-     * @param mixed $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackIsLessThan($field, $filterValue, $row): bool
+    public function filterCallbackIsLessThan(string $field, mixed $filterValue, array $row): bool
     {
         return $row[$field] < $filterValue;
     }

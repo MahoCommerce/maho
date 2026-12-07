@@ -19,9 +19,8 @@ interface Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Interface
      * Set column for renderer
      *
      * @abstract
-     * @return void
      */
-    public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column);
+    public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column): mixed;
 
     /**
      * Returns row associated with the renderer
@@ -29,7 +28,7 @@ interface Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Interface
      * @abstract
      * @return Mage_Adminhtml_Block_Widget_Grid_Column
      */
-    public function getColumn();
+    public function getColumn(): ?Mage_Adminhtml_Block_Widget_Grid_Column;
 
     /**
      * @param TRow $row

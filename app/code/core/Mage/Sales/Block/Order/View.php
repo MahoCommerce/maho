@@ -18,7 +18,7 @@ class Mage_Sales_Block_Order_View extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -45,7 +45,7 @@ class Mage_Sales_Block_Order_View extends Mage_Core_Block_Template
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -72,26 +72,17 @@ class Mage_Sales_Block_Order_View extends Mage_Core_Block_Template
         return Mage::helper('sales')->__('View Another Order');
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getInvoiceUrl($order): string
+    public function getInvoiceUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/invoice', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getShipmentUrl($order): string
+    public function getShipmentUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/shipment', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getCreditmemoUrl($order): string
+    public function getCreditmemoUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/creditmemo', ['order_id' => $order->getId()]);
     }

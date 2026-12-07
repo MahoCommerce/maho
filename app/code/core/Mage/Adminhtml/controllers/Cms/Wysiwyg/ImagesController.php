@@ -359,7 +359,7 @@ class Mage_Adminhtml_Cms_Wysiwyg_ImagesController extends Mage_Adminhtml_Control
      *
      * @return Mage_Cms_Model_Wysiwyg_Images_Storage
      */
-    public function getStorage()
+    public function getStorage(): ?Mage_Cms_Model_Wysiwyg_Images_Storage
     {
         if (!Mage::registry('storage')) {
             $storage = Mage::getModel('cms/wysiwyg_images_storage');

@@ -152,7 +152,7 @@ class Sqlite extends AbstractPdoAdapter
 
         // REGEXP function - uses PHP's preg_match for regex matching
         // Usage in SQL: column REGEXP 'pattern'
-        $this->_createSqliteFunction($pdo, 'REGEXP', function ($pattern, $value) {
+        $this->_createSqliteFunction($pdo, 'REGEXP', function (mixed $pattern, mixed $value) {
             if ($pattern === null || $value === null) {
                 return null;
             }
@@ -164,7 +164,7 @@ class Sqlite extends AbstractPdoAdapter
         // GREATEST function - returns the largest value from a list of arguments
         // SQLite doesn't have GREATEST(), so we implement it using MAX() scalar behavior
         $this->_createSqliteFunction($pdo, 'GREATEST', function (...$args) {
-            $args = array_filter($args, fn($v) => $v !== null);
+            $args = array_filter($args, fn(mixed $v) => $v !== null);
             if (empty($args)) {
                 return null;
             }
@@ -174,7 +174,7 @@ class Sqlite extends AbstractPdoAdapter
         // LEAST function - returns the smallest value from a list of arguments
         // SQLite's built-in MIN() is aggregate, so we need scalar version
         $this->_createSqliteFunction($pdo, 'LEAST', function (...$args) {
-            $args = array_filter($args, fn($v) => $v !== null);
+            $args = array_filter($args, fn(mixed $v) => $v !== null);
             if (empty($args)) {
                 return null;
             }
@@ -377,11 +377,11 @@ class Sqlite extends AbstractPdoAdapter
      * Prepares SQL query by normalizing bind parameters
      *
      * @param \Maho\Db\Select|string $sql
-     * @param mixed $bind
+     * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
      * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string|null &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -432,11 +432,10 @@ class Sqlite extends AbstractPdoAdapter
     /**
      * Normalizes mixed positional-named bind to positional bind
      *
-     * @param string $sql
      * @param array<int|string, BindValue> $bind
      * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind): static
+    protected function _convertMixedBind(string &$sql, array &$bind): static
     {
         $positions = [];
         $offset = 0;

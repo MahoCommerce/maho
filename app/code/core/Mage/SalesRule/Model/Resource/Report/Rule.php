@@ -19,11 +19,9 @@ class Mage_SalesRule_Model_Resource_Report_Rule extends Mage_Reports_Model_Resou
     /**
      * Aggregate Coupons data
      *
-     * @param mixed $from
-     * @param mixed $to
      * @return $this
      */
-    public function aggregate($from = null, $to = null): static
+    public function aggregate(?DateTimeImmutable $from = null, mixed $to = null): static
     {
         Mage::getResourceModel('salesrule/report_rule_createdat')->aggregate($from, $to);
         Mage::getResourceModel('salesrule/report_rule_updatedat')->aggregate($from, $to);

@@ -26,18 +26,18 @@ class Mage_Adminhtml_Block_Api_Tab_Rolesusers extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild('userGrid', $this->getLayout()->createBlock('adminhtml/api_role_grid_user', 'roleUsersGrid'));
         return parent::_prepareLayout();
     }
 
-    protected function _getGridHtml()
+    protected function _getGridHtml(): string
     {
         return $this->getChildHtml('userGrid');
     }
 
-    protected function _getJsObjectName()
+    protected function _getJsObjectName(): mixed
     {
         return $this->getChild('userGrid')->getJsObjectName();
     }

@@ -31,10 +31,8 @@ class Mage_Catalog_Block_Widget_Link extends Mage_Core_Block_Html_Link implement
 
     /**
      * Prepared anchor text
-     *
-     * @var string
      */
-    protected $_anchorText;
+    protected ?string $_anchorText = null;
 
     public function getHref(): string
     {
@@ -110,11 +108,9 @@ class Mage_Catalog_Block_Widget_Link extends Mage_Core_Block_Html_Link implement
     /**
      * Render block HTML
      * or return empty string if url can't be prepared
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getHref()) {
             return parent::_toHtml();

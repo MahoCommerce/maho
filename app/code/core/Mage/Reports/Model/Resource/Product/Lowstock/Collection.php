@@ -44,10 +44,8 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Retrieve CatalogInventory Stock Item Table Id field name
-     *
-     * @return string
      */
-    protected function _getInventoryItemIdField()
+    protected function _getInventoryItemIdField(): string
     {
         return $this->_getInventoryItemResource()->getIdFieldName();
     }

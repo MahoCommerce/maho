@@ -17,9 +17,9 @@ class Sftp extends \Maho\Io
     public const int SSH2_PORT = 22;
 
     /**
-     * @var PhpSecLibSftp $_connection
+     * @var PhpSecLibSftp|null $_connection
      */
-    protected $_connection = null; // @phpstan-ignore class.notFound
+    protected mixed $_connection = null; // @phpstan-ignore class.notFound
 
     /**
      * Open a SFTP connection to a remote site. $args takes the keys host, username, password and timeout.
@@ -214,7 +214,7 @@ class Sftp extends \Maho\Io
      * @param  string $src local filename
      * @return boolean
      */
-    public function writeFile(string $filename, string $src)
+    public function writeFile(string $filename, string $src): ?bool
     {
         return $this->_connection->put($filename, $src, PhpSecLibSftp::SOURCE_LOCAL_FILE); // @phpstan-ignore class.notFound,class.notFound
     }

@@ -167,15 +167,12 @@ EndSCRIPT;
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->getData('name');
     }
 
-    /**
-     * @return string
-     */
-    public function getParentName()
+    public function getParentName(): string
     {
         return parent::getName();
     }

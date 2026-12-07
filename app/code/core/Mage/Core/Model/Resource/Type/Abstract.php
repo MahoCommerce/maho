@@ -43,7 +43,7 @@ abstract class Mage_Core_Model_Resource_Type_Abstract
      *
      * @return String
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_name;
     }

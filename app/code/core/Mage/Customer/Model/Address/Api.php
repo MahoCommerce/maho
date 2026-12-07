@@ -13,7 +13,10 @@
  */
 class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
 {
-    protected $_mapAttributes = [
+    /**
+     * @var array<mixed>
+     */
+    protected array $_mapAttributes = [
         'customer_address_id' => 'entity_id',
     ];
 
@@ -27,7 +30,7 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $customerId
      */
-    public function items($customerId): array
+    public function items(mixed $customerId): array
     {
         $customer = Mage::getModel('customer/customer')
             ->load($customerId);
@@ -67,7 +70,7 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      * @param int $customerId
      * @param array $addressData
      */
-    public function create($customerId, $addressData): int
+    public function create(mixed $customerId, mixed $addressData): int
     {
         $customer = Mage::getModel('customer/customer')
             ->load($customerId);
@@ -115,7 +118,7 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $addressId
      */
-    public function info($addressId): array
+    public function info(mixed $addressId): array
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);
@@ -148,7 +151,7 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      * @param int $addressId
      * @param array $addressData
      */
-    public function update($addressId, $addressData): bool
+    public function update(mixed $addressId, mixed $addressData): bool
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);
@@ -190,7 +193,7 @@ class Mage_Customer_Model_Address_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $addressId
      */
-    public function delete($addressId): bool
+    public function delete(mixed $addressId): bool
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);

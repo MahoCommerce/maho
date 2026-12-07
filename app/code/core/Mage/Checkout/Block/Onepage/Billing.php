@@ -60,7 +60,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
      *
      * @return string
      */
-    public function getMethod()
+    public function getMethod(): ?string
     {
         return $this->getQuote()->getCheckoutMethod();
     }
@@ -97,10 +97,10 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
      *
      * @return string
      */
-    public function getFirstname()
+    public function getFirstname(): ?string
     {
         $firstname = $this->getAddress()->getFirstname();
-        if (empty($firstname) && $this->getQuote()->getCustomer()) {
+        if (empty($firstname)) {
             return $this->getQuote()->getCustomer()->getFirstname();
         }
         return $firstname;
@@ -112,10 +112,10 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
      *
      * @return string
      */
-    public function getLastname()
+    public function getLastname(): ?string
     {
         $lastname = $this->getAddress()->getLastname();
-        if (empty($lastname) && $this->getQuote()->getCustomer()) {
+        if (empty($lastname)) {
             return $this->getQuote()->getCustomer()->getLastname();
         }
         return $lastname;
@@ -128,7 +128,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     public function getMiddlename(): ?string
     {
         $middlename = $this->getAddress()->getMiddlename();
-        if (empty($middlename) && $this->getQuote()->getCustomer()) {
+        if (empty($middlename)) {
             return $this->getQuote()->getCustomer()->getMiddlename();
         }
         return $middlename;
@@ -146,10 +146,8 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Get Customer Taxvat Widget block
-     *
-     * @return Mage_Customer_Block_Widget_Taxvat
      */
-    protected function _getTaxvat()
+    protected function _getTaxvat(): Mage_Customer_Block_Widget_Taxvat
     {
         if (!$this->_taxvat) {
             /** @var Mage_Customer_Block_Widget_Taxvat $block */
@@ -168,10 +166,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
         return $this->_getTaxvat()->isEnabled();
     }
 
-    /**
-     * @return string
-     */
-    public function getTaxvatHtml()
+    public function getTaxvatHtml(): string
     {
         return $this->_getTaxvat()
             ->setTaxvat($this->getQuote()->getCustomerTaxvat())

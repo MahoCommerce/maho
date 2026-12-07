@@ -101,7 +101,7 @@ class Image extends AbstractElement
      *
      * @return string
      */
-    protected function _getUrl()
+    protected function _getUrl(): false|string|null
     {
         $value = $this->getValue();
         if ($baseUrl = $this->getData('base_url')) {
@@ -131,7 +131,7 @@ class Image extends AbstractElement
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         return  $this->getData('name');
     }

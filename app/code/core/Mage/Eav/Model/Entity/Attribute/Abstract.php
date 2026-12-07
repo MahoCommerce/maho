@@ -57,10 +57,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Attribute data table name
-     *
-     * @var string
      */
-    protected $_dataTable                   = null;
+    protected ?string $_dataTable                   = null;
 
     /**
      * Attribute validation flag
@@ -68,7 +66,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     protected bool $_attributeValidationPassed   = false;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/entity_attribute');
     }
@@ -126,7 +124,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      *
      * @return string
      */
-    public function getName()
+    public function getName(): false|string|null
     {
         return $this->_getData('attribute_code');
     }
@@ -134,10 +132,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     /**
      * Specify attribute identifier
      *
-     * @param   int $data
      * @return  $this
      */
-    public function setAttributeId($data): static
+    public function setAttributeId(int $data): static
     {
         $this->_data['attribute_id'] = $data;
         return $this;
@@ -145,149 +142,115 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Get attribute identifier
-     *
-     * @return int|null
      */
-    public function getAttributeId()
+    public function getAttributeId(): ?int
     {
         return $this->_getData('attribute_id');
     }
 
     /**
-     * @param mixed $data
      * @return $this
      */
-    public function setAttributeCode($data): static
+    public function setAttributeCode(string $data): static
     {
         return $this->setData('attribute_code', $data);
     }
 
-    /**
-     * @return string|null
-     */
     #[\Override]
-    public function getAttributeCode()
+    public function getAttributeCode(): ?string
     {
         return $this->_getData('attribute_code');
     }
 
     /**
-     * @param mixed $data
      * @return $this
      */
-    public function setAttributeModel($data): static
+    public function setAttributeModel(string $data): static
     {
         return $this->setData('attribute_model', $data);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getAttributeModel()
+    public function getAttributeModel(): mixed
     {
         return $this->_getData('attribute_model');
     }
 
     /**
-     * @param mixed $data
      * @return $this
      */
-    public function setBackendType($data): static
+    public function setBackendType(?string $data): static
     {
         return $this->setData('backend_type', $data);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getBackendType()
+    public function getBackendType(): mixed
     {
         return $this->_getData('backend_type');
     }
 
     /**
-     * @param mixed $data
      * @return $this
      */
-    public function setBackendModel($data): static
+    public function setBackendModel(mixed $data): static
     {
         return $this->setData('backend_model', $data);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getBackendModel()
+    public function getBackendModel(): mixed
     {
         return $this->_getData('backend_model');
     }
 
     /**
-     * @param mixed $data
      * @return $this
      */
-    public function setBackendTable($data): static
+    public function setBackendTable(mixed $data): static
     {
         return $this->setData('backend_table', $data);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getIsVisibleOnFront()
+    public function getIsVisibleOnFront(): mixed
     {
         return $this->_getData('is_visible_on_front');
     }
 
-    /**
-     * @return mixed
-     */
-    public function getDefaultValue()
+    public function getDefaultValue(): mixed
     {
         return $this->_getData('default_value');
     }
 
-    /**
-     * @return mixed
-     */
-    public function getAttributeSetId()
+    public function getAttributeSetId(): mixed
     {
         return $this->_getData('attribute_set_id');
     }
 
     /**
-     * @param mixed $id
      * @return $this
      */
-    public function setAttributeSetId($id): static
+    public function setAttributeSetId(int|string|null $id): static
     {
         $this->_data['attribute_set_id'] = $id;
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): mixed
     {
         return $this->_getData('entity_type_id');
     }
 
     /**
-     * @param mixed $id
      * @return $this
      */
-    public function setEntityTypeId($id): static
+    public function setEntityTypeId(int|string|null $id): static
     {
         $this->_data['entity_type_id'] = $id;
         return $this;
     }
 
     /**
-     * @param mixed $type
      * @return $this
      */
-    public function setEntityType($type): static
+    public function setEntityType(Mage_Eav_Model_Entity_Type $type): static
     {
         $this->setData('entity_type', $type);
         return $this;
@@ -298,7 +261,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      *
      * @param Mage_Eav_Model_Entity_Abstract $entity exclude this entity
      */
-    public function getAlias($entity = null): string
+    public function getAlias(?Mage_Eav_Model_Entity_Abstract $entity = null): string
     {
         $alias = '';
         if (($entity === null) || ($entity->getType() !== $this->getEntity()->getType())) {
@@ -312,10 +275,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     /**
      * Set attribute name
      *
-     * @param   string $name
      * @return  $this
      */
-    public function setName($name): static
+    public function setName(string $name): static
     {
         return $this->setData('attribute_code', $name);
     }
@@ -331,10 +293,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     /**
      * Set attribute entity instance
      *
-     * @param Mage_Eav_Model_Entity_Abstract $entity
      * @return $this
      */
-    public function setEntity($entity): static
+    public function setEntity(Mage_Eav_Model_Entity_Abstract $entity): static
     {
         $this->_entity = $entity;
         return $this;
@@ -458,10 +419,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     }
 
     /**
-     * @param mixed $value
      * @throws Mage_Core_Exception
      */
-    public function isValueEmpty($value): bool
+    public function isValueEmpty(mixed $value): bool
     {
         $attrType = $this->getBackend()->getType();
         return is_array($value)
@@ -483,7 +443,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      *
      * @param int|string|array<int|string> $setId
      */
-    public function isInSet($setId): bool
+    public function isInSet(array|int|string|null $setId): bool
     {
         if (!$this->hasAttributeSetInfo()) {
             return true;
@@ -520,11 +480,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     /**
      * Return attribute id
      *
-     * @param string $entityType
-     * @param string $code
      * @return int
      */
-    public function getIdByCode($entityType, $code)
+    public function getIdByCode(string $entityType, string $code): false|int|string
     {
         $k = "{$entityType}|{$code}";
         $this->_attributeIdCache[$k] ??= $this->_getResource()->getIdByCode($entityType, $code);
@@ -544,7 +502,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      *
      * @return string
      */
-    public function getBackendTable()
+    public function getBackendTable(): ?string
     {
         if ($this->_dataTable === null) {
             if ($this->isStatic()) {

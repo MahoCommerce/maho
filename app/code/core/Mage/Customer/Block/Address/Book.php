@@ -18,7 +18,7 @@ declare(strict_types=1);
 class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->getLayout()->getBlock('head')
             ->setTitle(Mage::helper('customer')->__('Address Book'));
@@ -47,10 +47,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         );
     }
 
-    /**
-     * @param Mage_Customer_Model_Address $address
-     */
-    public function getAddressEditUrl($address): string
+    public function getAddressEditUrl(Mage_Customer_Model_Address $address): string
     {
         return $this->getUrl('customer/address/edit', ['_secure' => true, 'id' => $address->getId()]);
     }
@@ -58,7 +55,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
     /**
      * @return Mage_Customer_Model_Address
      */
-    public function getPrimaryBillingAddress()
+    public function getPrimaryBillingAddress(): ?Mage_Customer_Model_Address
     {
         return $this->getCustomer()->getPrimaryBillingAddress();
     }
@@ -66,7 +63,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
     /**
      * @return Mage_Customer_Model_Address
      */
-    public function getPrimaryShippingAddress()
+    public function getPrimaryShippingAddress(): ?Mage_Customer_Model_Address
     {
         return $this->getCustomer()->getPrimaryShippingAddress();
     }
@@ -85,11 +82,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         return empty($addresses) ? false : $addresses;
     }
 
-    /**
-     * @param Mage_Customer_Model_Address $address
-     * @return string|null
-     */
-    public function getAddressHtml($address)
+    public function getAddressHtml(Mage_Customer_Model_Address $address): ?string
     {
         return $address->format('html');
         //return $address->toString($address->getHtmlFormat());
@@ -98,7 +91,7 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
     /**
      * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         $customer = $this->getData('customer');
         if (is_null($customer)) {

@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_FeedManager_Block_Adminhtml_Destination_Edit_Tab_General extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $destination = $this->_getDestination();
 
@@ -88,7 +88,7 @@ class Maho_FeedManager_Block_Adminhtml_Destination_Edit_Tab_General extends Mage
      * Append type toggle script after HTML output
      */
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml(string $html): string
     {
         $destination = $this->_getDestination();
         $html .= $this->_getTypeToggleScript($destination->getType());

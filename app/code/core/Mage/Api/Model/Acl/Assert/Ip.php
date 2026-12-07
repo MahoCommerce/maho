@@ -28,11 +28,9 @@ class Mage_Api_Model_Acl_Assert_Ip implements Mage_Api_Model_Acl_Assert_Interfac
         return $this->_isCleanIP(Mage::helper('core/http')->getRemoteAddr());
     }
 
-    /**
-     * @return bool|null
-     */
-    protected function _isCleanIP(string|false $ip)
+    protected function _isCleanIP(string|false $ip): ?bool
     {
         // ...
+        return null;
     }
 }

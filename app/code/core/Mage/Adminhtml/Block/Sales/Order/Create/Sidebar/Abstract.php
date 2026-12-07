@@ -60,7 +60,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
      * @param   TItem $item
      * @return  int
      */
-    public function getItemId($item)
+    public function getItemId(Maho\DataObject $item): int|string|null
     {
         return $item->getId();
     }
@@ -71,7 +71,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
      * @param   TItem $item
      * @return  int
      */
-    public function getProductId($item)
+    public function getProductId(Maho\DataObject $item): int|string|null
     {
         return $item->getId();
     }
@@ -81,7 +81,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
      *
      * @return int
      */
-    public function getItemCount()
+    public function getItemCount(): ?int
     {
         $count = $this->getData('item_count');
         if (is_null($count)) {
@@ -139,10 +139,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
 
     /**
      * Retrieve item collection
-     *
-     * @return mixed
      */
-    public function getItemCollection()
+    public function getItemCollection(): mixed
     {
         return false;
     }

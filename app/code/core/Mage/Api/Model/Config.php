@@ -135,7 +135,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * @param string $parentName
      * @return $this
      */
-    public function loadAclResources(Mage_Api_Model_Acl $acl, $resource = null, $parentName = null): static
+    public function loadAclResources(Mage_Api_Model_Acl $acl, mixed $resource = null, mixed $parentName = null): static
     {
         $resourceName = null;
         if (is_null($resource)) {
@@ -164,7 +164,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      *
      * @param string $name
      */
-    public function getAclAssert($name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
+    public function getAclAssert(mixed $name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
     {
         $asserts = $this->getNode('acl/asserts');
         if ($name === '') {
@@ -176,10 +176,8 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve privilege set by name
-     *
-     * @param string $name
      */
-    public function getAclPrivilegeSet($name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
+    public function getAclPrivilegeSet(string $name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
     {
         $sets = $this->getNode('acl/privilegeSets');
         if ($name === '') {
@@ -189,10 +187,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $sets->$name ?? false;
     }
 
-    /**
-     * @param string|null $resourceName
-     */
-    public function getFaults($resourceName = null): array
+    public function getFaults(?string $resourceName = null): array
     {
         if (is_null($resourceName)
             || !isset($this->getResources()->$resourceName)
@@ -233,7 +228,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * @return bool|mixed
      */
     #[\Override]
-    protected function _loadCache($id)
+    protected function _loadCache($id): mixed
     {
         return Mage::app()->loadCache($id);
     }

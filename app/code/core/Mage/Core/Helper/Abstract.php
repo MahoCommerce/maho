@@ -30,10 +30,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Retrieve request object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
-    protected function _getRequest()
+    protected function _getRequest(): Mage_Core_Controller_Request_Http
     {
         if (!$this->_request) {
             $this->_request = Mage::app()->getRequest();
@@ -43,10 +41,8 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Loading cache data
-     *
-     * @return  mixed
      */
-    protected function _loadCache(string $id)
+    protected function _loadCache(string $id): mixed
     {
         return Mage::app()->loadCache($id);
     }
@@ -54,10 +50,9 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Saving cache
      *
-     * @param mixed $data
      * @param list<string> $tags
      */
-    protected function _saveCache($data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
+    protected function _saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
     {
         Mage::app()->saveCache($data, $id, $tags, $lifeTime);
         return $this;
@@ -115,9 +110,8 @@ abstract class Mage_Core_Helper_Abstract
      * Check is module exists and enabled in global config.
      *
      * @param string $moduleName the full module name, example Mage_Core
-     * @return bool
      */
-    public function isModuleEnabled($moduleName = null)
+    public function isModuleEnabled(?string $moduleName = null): bool
     {
         $moduleName ??= $this->_getModuleName();
 
@@ -154,7 +148,7 @@ abstract class Mage_Core_Helper_Abstract
      * @param null|string[] $allowedTags
      * @return ($data is array ? array<?string> : ?string)
      */
-    public function escapeHtml($data, $allowedTags = null)
+    public function escapeHtml(array|string|null $data, array|false|string|null $allowedTags = null): array|string|null
     {
         if (is_array($data)) {
             $result = [];
@@ -187,7 +181,7 @@ abstract class Mage_Core_Helper_Abstract
      *
      * @param   string $html
      */
-    public function removeTags($html): string
+    public function removeTags(int|string|null $html): string
     {
         $html = (string) $html;
         do {
@@ -208,10 +202,9 @@ abstract class Mage_Core_Helper_Abstract
      *
      * @param string $data
      * @param null|string|string[] $allowableTags
-     * @param bool $escape
      * @return string
      */
-    public function stripTags($data, $allowableTags = null, $escape = false)
+    public function stripTags(bool|float|int|string|null $data, array|string|null $allowableTags = null, bool $escape = false): ?string
     {
         if ($data === null) {
             return '';
@@ -308,9 +301,8 @@ abstract class Mage_Core_Helper_Abstract
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
      *
      * @param string $data
-     * @return string
      */
-    public function quoteEscape($data, bool $addSlashes = false)
+    public function quoteEscape(?string $data, bool $addSlashes = false): string
     {
         if (!$data) {
             return $data;
@@ -345,7 +337,7 @@ abstract class Mage_Core_Helper_Abstract
      *
      * @return Mage_Core_Model_Layout
      */
-    public function getLayout()
+    public function getLayout(): ?Mage_Core_Model_Layout
     {
         return $this->_layout;
     }
@@ -355,7 +347,7 @@ abstract class Mage_Core_Helper_Abstract
      *
      *  @param    string $url
      */
-    public function urlEncode($url): string
+    public function urlEncode(?string $url): string
     {
         return strtr(base64_encode($url), '+/=', '-_,');
     }
@@ -365,7 +357,7 @@ abstract class Mage_Core_Helper_Abstract
      *
      *  @param    string $url
      */
-    public function urlDecode($url): string
+    public function urlDecode(?string $url): string
     {
         return base64_decode(strtr($url, '-_,', '+/='));
     }
@@ -375,7 +367,7 @@ abstract class Mage_Core_Helper_Abstract
      *
      *  @param    string $url
      */
-    public function urlDecodeAndEscape($url): string
+    public function urlDecodeAndEscape(?string $url): string
     {
         $url = $this->urlDecode($url);
         $quote = ['\'', '"'];
@@ -410,7 +402,7 @@ abstract class Mage_Core_Helper_Abstract
      * @param list<string> $arrayKeys keys of the array being checked that are excluded and included in the check
      * @param bool $skipTags skip transferred array keys, if false then check only them
      */
-    public function hasTags($data, array $arrayKeys = [], bool $skipTags = true): bool
+    public function hasTags(array|string|null $data, array $arrayKeys = [], bool $skipTags = true): bool
     {
         if (is_array($data)) {
             foreach ($data as $key => $item) {

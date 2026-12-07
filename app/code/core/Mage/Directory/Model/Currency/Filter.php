@@ -12,10 +12,8 @@ class Mage_Directory_Model_Currency_Filter
 {
     /**
      * Rate value
-     *
-     * @var float
      */
-    protected $_rate;
+    protected ?float $_rate = null;
 
     /**
      * Currency NumberFormatter object
@@ -24,10 +22,10 @@ class Mage_Directory_Model_Currency_Filter
 
     /**
      * Mage_Directory_Model_Currency_Filter constructor.
-     * @param string $code
+     * @param string|array<mixed> $code
      * @param int $rate
      */
-    public function __construct($code, $rate = 1)
+    public function __construct(array|string $code, ?int $rate = 1)
     {
         $this->_currency = Mage::app()->getLocale()->currency($code);
         $this->_rate = $rate;
@@ -47,7 +45,7 @@ class Mage_Directory_Model_Currency_Filter
      * @param   double $value
      * @return  string
      */
-    public function filter($value): string|false
+    public function filter(?float $value): string|false
     {
         $value = Mage::app()->getLocale()->getNumber($value);
         $value = Mage::app()->getStore()->roundPrice($this->_rate * $value);

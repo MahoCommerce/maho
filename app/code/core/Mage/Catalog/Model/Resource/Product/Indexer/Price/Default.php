@@ -50,7 +50,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * @return string
      */
     #[\Override]
-    public function getTypeId()
+    public function getTypeId(): mixed
     {
         if (is_null($this->_typeId)) {
             Mage::throwException(Mage::helper('catalog')->__('A product type is not defined for the indexer.'));
@@ -118,9 +118,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * Retrieve final price temporary index table name
      *
      * @see _prepareDefaultFinalPriceTable()
-     * @return string
      */
-    protected function _getDefaultFinalPriceTable()
+    protected function _getDefaultFinalPriceTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_final_idx');
@@ -141,10 +140,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Retrieve website current dates table name
-     *
-     * @return string
      */
-    protected function _getWebsiteDateTable()
+    protected function _getWebsiteDateTable(): string
     {
         return $this->getTable('catalog/product_index_website');
     }
@@ -155,7 +152,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * @param array<int>|null $entityIds the product IDs to index, or null for all products
      * @return $this
      */
-    protected function _prepareFinalPriceData($entityIds = null): static
+    protected function _prepareFinalPriceData(array|int|null $entityIds = null): static
     {
         $this->_prepareDefaultFinalPriceTable();
 
@@ -302,10 +299,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Retrieve table name for custom option temporary aggregation data
-     *
-     * @return string
      */
-    protected function _getCustomOptionAggregateTable()
+    protected function _getCustomOptionAggregateTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_option_aggregate_idx');
@@ -315,10 +310,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Retrieve table name for custom option prices data
-     *
-     * @return string
      */
-    protected function _getCustomOptionPriceTable()
+    protected function _getCustomOptionPriceTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_option_idx');
@@ -604,20 +597,16 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Retrieve table name for product tier price index
-     *
-     * @return string
      */
-    protected function _getTierPriceIndexTable()
+    protected function _getTierPriceIndexTable(): string
     {
         return $this->getTable('catalog/product_index_tier_price');
     }
 
     /**
      * Retrieve table name for product group price index
-     *
-     * @return string
      */
-    protected function _getGroupPriceIndexTable()
+    protected function _getGroupPriceIndexTable(): string
     {
         return $this->getTable('catalog/product_index_group_price');
     }
@@ -630,11 +619,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Retrieve temporary index table name
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_idx');

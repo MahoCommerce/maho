@@ -43,7 +43,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
     protected ?Maho_Paypal_Model_Config $_config = null;
 
     #[\Override]
-    public function isAvailable($quote = null): bool
+    public function isAvailable(?\Mage_Sales_Model_Quote $quote = null): bool
     {
         $config = $this->_getConfig();
         if (!$config->hasCredentials($quote?->getStoreId())) {
@@ -52,8 +52,11 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
         return parent::isAvailable($quote);
     }
 
+    /**
+     * @param string|null $paymentAction
+     */
     #[\Override]
-    public function initialize($paymentAction, $stateObject): self
+    public function initialize($paymentAction, object $stateObject): static
     {
         $payment = $this->getInfoInstance();
         $captureId = $payment->getAdditionalInformation('paypal_capture_id');
@@ -132,9 +135,10 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
     /**
      * @param Mage_Sales_Model_Order_Payment $payment
+     * @param float|string $amount
      */
     #[\Override]
-    public function authorize(\Maho\DataObject $payment, $amount): self
+    public function authorize(\Maho\DataObject $payment, $amount): static
     {
         $paypalOrderId = $payment->getAdditionalInformation('paypal_order_id');
         if (!$paypalOrderId) {
@@ -157,9 +161,10 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
     /**
      * @param Mage_Sales_Model_Order_Payment $payment
+     * @param float|string $amount
      */
     #[\Override]
-    public function capture(\Maho\DataObject $payment, $amount): self
+    public function capture(\Maho\DataObject $payment, $amount): static
     {
         $authId = $payment->getAdditionalInformation('paypal_authorization_id')
             ?: $payment->getParentTransactionId();
@@ -213,9 +218,10 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
     /**
      * @param Mage_Sales_Model_Order_Payment $payment
+     * @param float|string $amount
      */
     #[\Override]
-    public function refund(\Maho\DataObject $payment, $amount): self
+    public function refund(\Maho\DataObject $payment, $amount): static
     {
         $captureId = $payment->getAdditionalInformation('paypal_capture_id')
             ?: $payment->getParentTransactionId();
@@ -245,7 +251,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
      * @param Mage_Sales_Model_Order_Payment $payment
      */
     #[\Override]
-    public function void(\Maho\DataObject $payment): self
+    public function void(\Maho\DataObject $payment): static
     {
         $authId = $payment->getAdditionalInformation('paypal_authorization_id')
             ?: $payment->getParentTransactionId();
@@ -264,7 +270,7 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
      * @param Mage_Sales_Model_Order_Payment $payment
      */
     #[\Override]
-    public function cancel(\Maho\DataObject $payment): self
+    public function cancel(\Maho\DataObject $payment): static
     {
         return $this->void($payment);
     }

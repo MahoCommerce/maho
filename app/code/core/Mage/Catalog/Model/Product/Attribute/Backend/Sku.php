@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Sku extends Mage_Eav_Model_En
      * @return bool
      */
     #[\Override]
-    public function validate($object)
+    public function validate($object): mixed
     {
         $helper = Mage::helper('core/string');
         $sku = (string) $object->getSku();

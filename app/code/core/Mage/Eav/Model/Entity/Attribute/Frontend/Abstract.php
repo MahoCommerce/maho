@@ -32,7 +32,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      *
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttribute()
+    public function getAttribute(): mixed
     {
         return $this->_attribute;
     }
@@ -42,7 +42,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      *
      * @return string
      */
-    public function getInputType()
+    public function getInputType(): ?string
     {
         return $this->getAttribute()->getFrontendInput();
     }
@@ -50,9 +50,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
     /**
      * Retrieve label
      *
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getLabel()
+    public function getLabel(): array|string|null
     {
         $label = $this->getAttribute()->getFrontendLabel();
         if (($label === null) || $label == '') {
@@ -64,10 +64,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Retrieve attribute value
-     *
-     * @return mixed
      */
-    public function getValue(\Maho\DataObject $object)
+    public function getValue(\Maho\DataObject $object): mixed
     {
         $value = $object->getData($this->getAttribute()->getAttributeCode());
         if (in_array($this->getConfigField('input'), ['select','boolean'])) {
@@ -100,7 +98,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      *
      * @return bool
      */
-    public function isVisible()
+    public function isVisible(): ?bool
     {
         return $this->getConfigField('frontend_visible');
     }
@@ -169,10 +167,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Reireive config field
-     *
-     * @return mixed
      */
-    public function getConfigField(string $fieldName)
+    public function getConfigField(string $fieldName): mixed
     {
         return $this->getAttribute()->getData('frontend_' . $fieldName);
     }
@@ -191,9 +187,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      * Retrieve option by option id
      *
      * @param int $optionId
-     * @return string|bool
+     * @return string|bool|array<mixed>
      */
-    public function getOption($optionId)
+    public function getOption(mixed $optionId): array|bool|string
     {
         $source = $this->getAttribute()->getSource();
         if ($source) {
@@ -204,10 +200,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Retrieve Input Renderer Class
-     *
-     * @return string|null
      */
-    public function getInputRendererClass()
+    public function getInputRendererClass(): ?string
     {
         $className = $this->getAttribute()->getData('frontend_input_renderer');
         if ($className) {

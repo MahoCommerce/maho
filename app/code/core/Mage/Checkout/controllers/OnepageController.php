@@ -122,10 +122,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get order review step html
-     *
-     * @return string
      */
-    protected function _getReviewHtml()
+    protected function _getReviewHtml(): string
     {
         return $this->getLayout()->getBlock('root')->toHtml();
     }

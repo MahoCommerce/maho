@@ -16,7 +16,7 @@ class Mage_Core_Helper_UnserializeArray extends Mage_Core_Helper_Abstract
      * @throws Exception  When string input cannot be decoded
      * @SuppressWarnings("PHPMD.ErrorControlOperator")
      */
-    public function unserialize($str)
+    public function unserialize(mixed $str): mixed
     {
         if ($str === null || $str === '') {
             return [];

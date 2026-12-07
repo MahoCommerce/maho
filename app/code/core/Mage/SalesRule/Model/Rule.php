@@ -132,7 +132,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @throws Mage_Core_Exception_Input with one error for each problem of the rule
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->validateRecord()->throwIfErrors();
         return parent::_beforeSave();
@@ -195,7 +195,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Set coupon code and uses per coupon
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $this->setCouponCode($this->getPrimaryCoupon()->getCode());
         if ($this->getUsesPerCoupon() !== null && !$this->getUseAutoGeneration()) {
@@ -310,10 +310,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Get Rule label by specified store
-     *
-     * @param Mage_Core_Model_Store|int|bool|null $store
      */
-    public function getStoreLabel($store = null): string|false
+    public function getStoreLabel(Mage_Core_Model_Store|bool|int|null $store = null): string|false
     {
         $storeId = Mage::app()->getStore($store)->getId();
         $labels = $this->getStoreLabels();
@@ -450,11 +448,9 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Set validation result for specific address to results cache
      *
-     * @param   Mage_Sales_Model_Quote_Address $address
-     * @param   bool $validationResult
      * @return  $this
      */
-    public function setIsValidForAddress($address, $validationResult): static
+    public function setIsValidForAddress(Mage_Sales_Model_Quote_Address $address, bool $validationResult): static
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {
@@ -466,11 +462,8 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Get cached validation result for specific address
-     *
-     * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  bool
      */
-    public function getIsValidForAddress($address)
+    public function getIsValidForAddress(Mage_Sales_Model_Quote_Address $address): bool
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {
@@ -485,7 +478,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * @param   Mage_Sales_Model_Quote_Address $address
      * @return  string
      */
-    private function _getAddressId($address)
+    private function _getAddressId(mixed $address): int|string|null
     {
         if ($address instanceof Mage_Sales_Model_Quote_Address) {
             return $address->getId();

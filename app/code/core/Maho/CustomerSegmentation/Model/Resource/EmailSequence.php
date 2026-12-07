@@ -23,7 +23,7 @@ class Maho_CustomerSegmentation_Model_Resource_EmailSequence extends Mage_Core_M
      * Check for duplicate step numbers in same segment before save
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object): self
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         parent::_beforeSave($object);
 
@@ -137,7 +137,7 @@ class Maho_CustomerSegmentation_Model_Resource_EmailSequence extends Mage_Core_M
      * Delete sequence and handle cleanup
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object): self
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         parent::_beforeDelete($object);
 
@@ -151,7 +151,7 @@ class Maho_CustomerSegmentation_Model_Resource_EmailSequence extends Mage_Core_M
      * Clean up step numbering after deletion
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $object): self
+    protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {
         parent::_afterDelete($object);
 

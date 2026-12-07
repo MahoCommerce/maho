@@ -96,10 +96,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         reset($this->_items);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getIterableItem()
+    public function getIterableItem(): mixed
     {
         $item = current($this->_items);
         next($this->_items);
@@ -112,7 +109,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!$this->_product) {
             $this->_product = Mage::registry('product');

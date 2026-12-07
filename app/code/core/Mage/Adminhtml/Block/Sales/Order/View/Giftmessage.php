@@ -12,17 +12,15 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
 {
     /**
      * Entity for editing of gift message
-     *
-     * @var Mage_Sales_Model_Order|null
      */
-    protected $_entity;
+    protected ?Mage_Sales_Model_Order $_entity = null;
 
     /**
      * Retrieve order model instance
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -33,7 +31,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     protected ?Mage_GiftMessage_Model_Message $_giftMessage = null;
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         if ($this->isModuleOutputEnabled('Mage_GiftMessage')) {
             if ($this->getParentBlock() && ($order = $this->getOrder())) {
@@ -93,7 +91,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * @return Mage_Sales_Model_Order
      * @throws Exception
      */
-    public function getEntity()
+    public function getEntity(): ?Mage_Sales_Model_Order
     {
         if (is_null($this->_entity)) {
             $this->setEntity(Mage::getModel('sales/order'));
@@ -108,7 +106,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * @return string
      * @throws Exception
      */
-    public function getDefaultSender()
+    public function getDefaultSender(): ?string
     {
         if (!$this->getEntity()) {
             return '';
@@ -127,7 +125,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * @return string
      * @throws Exception
      */
-    public function getDefaultRecipient()
+    public function getDefaultRecipient(): ?string
     {
         if (!$this->getEntity()) {
             return '';
@@ -157,10 +155,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve real name for field
      *
-     * @param string $name
      * @throws Exception
      */
-    public function getFieldName($name): string
+    public function getFieldName(string $name): string
     {
         return 'giftmessage[' . $this->getEntity()->getId() . '][' . $name . ']';
     }
@@ -168,10 +165,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve real html id for field
      *
-     * @param string $id
      * @throws Exception
      */
-    public function getFieldId($id): string
+    public function getFieldId(string $id): string
     {
         return $this->getFieldIdPrefix() . $id;
     }
@@ -215,7 +211,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * @return Mage_GiftMessage_Model_Message
      * @throws Exception
      */
-    public function getMessage()
+    public function getMessage(): ?Mage_GiftMessage_Model_Message
     {
         if (is_null($this->_giftMessage)) {
             $this->_initMessage();

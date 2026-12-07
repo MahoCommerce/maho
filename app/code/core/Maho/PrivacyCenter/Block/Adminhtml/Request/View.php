@@ -19,7 +19,7 @@ class Maho_PrivacyCenter_Block_Adminhtml_Request_View extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $helper = Mage::helper('privacycenter');
         $js = Mage::helper('core/js');

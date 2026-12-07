@@ -49,7 +49,7 @@ class Mage_Adminhtml_Helper_Catalog extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getCategoryAttributeTabBlock()
+    public function getCategoryAttributeTabBlock(): ?string
     {
         return $this->_categoryAttributeTabBlock;
     }

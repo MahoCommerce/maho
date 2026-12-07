@@ -32,11 +32,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Product Attribute by code
-     *
-     * @param string $attributeCode
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getProductAttribute($attributeCode)
+    public function getProductAttribute(string $attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_getResource()->getProductAttribute($attributeCode);
     }
@@ -120,10 +117,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     /**
      * Retrieve option text by option value
      *
-     * @param string $optionId
      * @return string
      */
-    public static function getOptionText($optionId)
+    public static function getOptionText(string $optionId): mixed
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;
@@ -174,10 +170,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Set attribute instance
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      */
-    public function setAttribute($attribute): static
+    public function setAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -188,7 +182,7 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): mixed
     {
         return $this->_attribute;
     }

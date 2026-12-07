@@ -77,7 +77,7 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->validate();
         return parent::_beforeSave();
@@ -108,7 +108,7 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
      * @return int|string
      */
     #[\Override]
-    public function getType()
+    public function getType(): int|string|null
     {
         return $this->getTemplateType();
     }
@@ -181,10 +181,9 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
      * Makes additional text preparations for HTML templates
      *
      * @param bool $usePreprocess Use Preprocessed text or original text
-     * @param string|null $html
      * @return string
      */
-    public function getPreparedTemplateText($usePreprocess = false, $html = null)
+    public function getPreparedTemplateText(bool $usePreprocess = false, ?string $html = null): ?string
     {
         if ($usePreprocess) {
             $text = $this->getTemplateTextPreprocessed();

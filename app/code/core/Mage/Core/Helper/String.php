@@ -23,21 +23,16 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
-    /**
-     * @var Mage_Core_Helper_Array
-     */
-    protected $_arrayHelper;
+    protected ?Mage_Core_Helper_Array $_arrayHelper = null;
 
     /**
      * Truncate a string to a certain length if necessary, appending the $etc string.
      * $remainder will contain the string that has been replaced with $etc.
      *
-     * @param string|null $string
      * @param int $length
      * @param string &$remainder
-     * @return string
      */
-    public function truncate($string, $length = 80, string $etc = '...', &$remainder = '', bool $breakWords = true)
+    public function truncate(?string $string, ?int $length = 80, string $etc = '...', false|string|null &$remainder = '', bool $breakWords = true): string
     {
         $remainder = '';
         if (is_null($string) || $length == 0) {
@@ -69,7 +64,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param string $string
      * @return int
      */
-    public function strlen($string)
+    public function strlen(bool|float|int|string|null $string): false|int
     {
         return is_null($string) ? 0 : iconv_strlen($string, self::ICONV_CHARSET);
     }
@@ -82,7 +77,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param int $length
      * @return string
      */
-    public function substr($string, $offset, $length = null)
+    public function substr(?string $string, false|float|int $offset, false|int|string|null $length = null): false|string
     {
         if (is_null($string)) {
             return '';
@@ -97,7 +92,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @param string $str
      */
-    public function splitInjection($str, int $length = 50, string $needle = '-', string $insert = ' '): string
+    public function splitInjection(?string $str, int $length = 50, string $needle = '-', string $insert = ' '): string
     {
         $str = $this->str_split($str, $length);
         $newStr = '';
@@ -266,7 +261,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param string $string
      * @return string
      */
-    public function cleanString($string)
+    public function cleanString(bool|float|int|string|null $string): false|string
     {
         if (is_null($string)) {
             return '';
@@ -532,10 +527,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * UnSerialize string
-     * @param string|null $str
-     * @return mixed
      */
-    public function unserialize($str)
+    public function unserialize(?string $str): mixed
     {
         if (is_null($str)) {
             return null;
@@ -557,10 +550,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Detect serialization of data Array or Object
-     *
-     * @param mixed $data
      */
-    public function isSerializedArrayOrObject($data): bool
+    public function isSerializedArrayOrObject(mixed $data): bool
     {
         if (is_string($data) && json_validate($data)) {
             return $data[0] === '{' || $data[0] === '[';
@@ -575,7 +566,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @param string $str
      */
-    public function validateSerializedObject($str): bool
+    public function validateSerializedObject(?string $str): bool
     {
         if (!$this->isSerializedArrayOrObject($str)) {
             return true;

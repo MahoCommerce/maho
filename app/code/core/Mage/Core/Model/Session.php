@@ -34,7 +34,7 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * @return string
      */
-    public function getFormKey()
+    public function getFormKey(): ?string
     {
         if (!$this->getData('_form_key')) {
             $sessionId = $this->getSessionId();
@@ -63,10 +63,8 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Validates Form key
-     *
-     * @param string|null $formKey
      */
-    public function validateFormKey($formKey): bool
+    public function validateFormKey(?string $formKey): bool
     {
         return is_string($formKey) && hash_equals($this->getFormKey(), $formKey);
     }

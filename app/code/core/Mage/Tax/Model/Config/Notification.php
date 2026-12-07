@@ -17,10 +17,8 @@ class Mage_Tax_Model_Config_Notification extends Mage_Core_Model_Config_Data
 {
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Initialize class instance
@@ -47,7 +45,7 @@ class Mage_Tax_Model_Config_Notification extends Mage_Core_Model_Config_Data
      * Prepare and store cron settings after save
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->isValueChanged()) {
             $this->_resetNotificationFlag(Mage_Tax_Model_Config::XML_PATH_TAX_NOTIFICATION_DISCOUNT);

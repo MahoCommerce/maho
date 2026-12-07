@@ -12,10 +12,8 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail extends Mage_Adminhtml_Bloc
 {
     /**
      * Transaction model
-     *
-     * @var Mage_Sales_Model_Order_Payment_Transaction
      */
-    protected $_txn;
+    protected ?Mage_Sales_Model_Order_Payment_Transaction $_txn = null;
 
     /**
      * Add control buttons

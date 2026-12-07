@@ -37,7 +37,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
      *
      * @return Maho\Db\Select $select
      */
-    protected function _getLinkSelect()
+    protected function _getLinkSelect(): ?Maho\Db\Select
     {
         return $this->_linkSelect;
     }
@@ -83,9 +83,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
                 );
             $part = $this->_getReadAdapter()->fetchAll($select);
 
-            if (is_array($part)) {
-                $result = array_merge($result, $part);
-            }
+            $result = array_merge($result, $part);
         }
 
         return $result;

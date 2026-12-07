@@ -12,19 +12,15 @@ class Mage_Tax_Block_Checkout_Subtotal extends Mage_Checkout_Block_Total_Default
 {
     /**
      *  Template for the block
-     *
-     * @var string
      */
     #[\Override]
-    protected $_template = 'tax/checkout/subtotal.phtml';
+    protected ?string $_template = 'tax/checkout/subtotal.phtml';
 
     /**
      * The factory instance to get helper
-     *
-     * @var Mage_Core_Model_Factory|null
      */
     #[\Override]
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Initialize factory instance

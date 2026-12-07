@@ -35,35 +35,17 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      */
     protected ?int $_customerId = null;
 
-    /**
-     * @var Mage_Log_Helper_Data
-     */
-    protected $_logCondition;
+    protected ?Mage_Log_Helper_Data $_logCondition = null;
 
-    /**
-     * @var Mage_Catalog_Model_Session
-     */
-    protected $_catalogSession;
+    protected ?Mage_Catalog_Model_Session $_catalogSession = null;
 
-    /**
-     * @var Mage_Customer_Model_Session
-     */
-    protected $_customerSession;
+    protected ?Mage_Customer_Model_Session $_customerSession = null;
 
-    /**
-     * @var Mage_Core_Model_Session
-     */
-    protected $_coreSession;
+    protected ?Mage_Core_Model_Session $_coreSession = null;
 
-    /**
-     * @var Mage_Log_Model_Visitor
-     */
-    protected $_logVisitor;
+    protected ?Mage_Log_Model_Visitor $_logVisitor = null;
 
-    /**
-     * @var Mage_Catalog_Model_Product_Visibility
-     */
-    protected $_productVisibility;
+    protected ?Mage_Catalog_Model_Product_Visibility $_productVisibility = null;
 
     /**
      * @param array{log_condition?: Mage_Log_Helper_Data, catalog_session?: Mage_Catalog_Model_Session, customer_session?: Mage_Customer_Model_Session, core_session?: Mage_Core_Model_Session, product_visibility?: Mage_Catalog_Model_Product_Visibility, log_visitor?: Mage_Log_Model_Visitor} $data
@@ -80,10 +62,8 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve Catalog Session instance
-     *
-     * @return Mage_Catalog_Model_Session
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Catalog_Model_Session
     {
         return $this->_catalogSession;
     }
@@ -236,7 +216,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      *
      * @return int
      */
-    public function getItemCount()
+    public function getItemCount(): ?int
     {
         if (!$this->_catalogSession->hasCatalogCompareItemsCount()) {
             $this->calculate();
@@ -277,7 +257,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
      *
      * @param Mage_Catalog_Model_Product $product
      */
-    public function getAddUrlCustom($product, bool $addFormKey = true): string
+    public function getAddUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
         if (!$this->isEnabled()) {
             return '';

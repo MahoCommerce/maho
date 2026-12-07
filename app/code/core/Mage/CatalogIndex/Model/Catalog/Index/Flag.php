@@ -11,7 +11,7 @@
 class Mage_CatalogIndex_Model_Catalog_Index_Flag extends Mage_Core_Model_Flag
 {
     #[\Override]
-    protected $_flagCode = 'catalogindex';
+    protected ?string $_flagCode = 'catalogindex';
 
     public const int STATE_QUEUED = 1;
     public const int STATE_RUNNING = 2;

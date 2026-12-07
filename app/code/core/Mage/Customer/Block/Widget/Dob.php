@@ -43,7 +43,7 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
      * @param string $date
      * @return $this
      */
-    public function setDate($date): static
+    public function setDate(?string $date): static
     {
         if ($date) {
             try {
@@ -89,11 +89,8 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
 
     /**
      * Add date input html
-     *
-     * @param string $code
-     * @param string $html
      */
-    public function setDateInput($code, $html): void
+    public function setDateInput(string $code, string $html): void
     {
         $this->_dateInputs[$code] = $html;
     }

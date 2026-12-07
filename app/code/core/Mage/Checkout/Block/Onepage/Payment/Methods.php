@@ -54,7 +54,7 @@ class Mage_Checkout_Block_Onepage_Payment_Methods extends Mage_Payment_Block_For
      *
      * @return string
      */
-    public function getMethodTitle(Mage_Payment_Model_Method_Abstract $method)
+    public function getMethodTitle(Mage_Payment_Model_Method_Abstract $method): ?string
     {
         $form = $this->getChild('payment.method.' . $method->getCode());
         if ($form && $form->hasMethodTitle()) {
@@ -67,7 +67,7 @@ class Mage_Checkout_Block_Onepage_Payment_Methods extends Mage_Payment_Block_For
      * Payment method additional label part getter
      * @return string
      */
-    public function getMethodLabelAfterHtml(Mage_Payment_Model_Method_Abstract $method)
+    public function getMethodLabelAfterHtml(Mage_Payment_Model_Method_Abstract $method): ?string
     {
         if ($form = $this->getChild('payment.method.' . $method->getCode())) {
             return $form->getMethodLabelAfterHtml();

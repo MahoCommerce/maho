@@ -22,7 +22,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @var array<int|string, array<string, array<string, DbValue>>>
      */
-    protected static $_entityAttributes     = [];
+    protected static array $_entityAttributes = [];
 
     #[\Override]
     protected function _construct(): void
@@ -136,7 +136,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         $isUserDefined = $this->_getReadAdapter()->fetchOne(
             $this->_getReadAdapter()->select()
@@ -154,7 +154,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param TModel $object
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $frontendLabel = $object->getFrontendLabel();
         if (is_array($frontendLabel)) {
@@ -180,7 +180,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param TModel $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $this->_saveStoreLabels($object)
              ->_saveAdditionalAttributeData($object)
@@ -404,10 +404,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Retrieve attribute id by entity type code and attribute code
      *
      * @param string $entityType
-     * @param string $code
      * @return string
      */
-    public function getIdByCode($entityType, $code)
+    public function getIdByCode(?string $entityType, string $code): ?string
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [
@@ -430,10 +429,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Retrieve attribute codes by front-end type
      *
-     * @param string $frontendType
      * @return list<string>
      */
-    public function getAttributeCodesByFrontendType($frontendType)
+    public function getAttributeCodesByFrontendType(string $frontendType): array
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':frontend_input' => $frontendType];
@@ -456,10 +454,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Retrieve additional attribute table name for specified entity type
-     *
-     * @return string
      */
-    public function getAdditionalAttributeTable(int $entityTypeId)
+    public function getAdditionalAttributeTable(int $entityTypeId): string
     {
         return Mage::getResourceSingleton('eav/entity_type')->getAdditionalAttributeTable($entityTypeId);
     }
@@ -503,7 +499,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @return array<int|string, ?string> The labels by store ID
      */
-    public function getStoreLabelsByAttributeId(int $attributeId)
+    public function getStoreLabelsByAttributeId(int $attributeId): array
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [':attribute_id' => $attributeId];

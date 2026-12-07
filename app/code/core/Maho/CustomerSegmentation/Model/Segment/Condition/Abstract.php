@@ -372,7 +372,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
      * @param array<string, mixed> $arr
      */
     #[\Override]
-    public function loadArray($arr, string $key = 'conditions'): self
+    public function loadArray($arr, string $key = 'conditions'): static
     {
         $this->setData($key, $arr);
 

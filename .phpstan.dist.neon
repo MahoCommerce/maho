@@ -21,11 +21,11 @@ parameters:
         switchConditionsMatchingType: true
 
     level: 6
-    # The minimum share of typed declarations. Raise each value when a change adds types.
+    # Every declaration has a native type. A declaration without one fails the check.
     type_coverage:
-        return: 90.1
-        param: 90.1
-        property: 93.3
+        return: 100
+        param: 100
+        property: 100
         constant: 100
     tmpDir: .phpstan.cache
     reportUnmatchedIgnoredErrors: true

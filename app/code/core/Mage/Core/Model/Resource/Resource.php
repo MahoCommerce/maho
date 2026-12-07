@@ -70,7 +70,7 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return string|false
      */
-    public function getDbVersion(string $resName)
+    public function getDbVersion(string $resName): false|string
     {
         if (!$this->_getReadAdapter()) {
             return false;
@@ -106,7 +106,7 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      *
      * @return string|false
      */
-    public function getDataVersion(string $resName)
+    public function getDataVersion(string $resName): false|string
     {
         if (!$this->_getReadAdapter()) {
             return false;

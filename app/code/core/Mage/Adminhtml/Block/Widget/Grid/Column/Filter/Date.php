@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
     protected ?Mage_Core_Model_Locale $_locale = null;
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($head = $this->getLayout()->getBlock('head')) {
             $head->setCanLoadCalendarJs(true);
@@ -71,8 +71,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
         return $html;
     }
 
+    /**
+     * @return array<mixed>|string|null
+     */
     #[\Override]
-    public function getEscapedValue($index = null)
+    public function getEscapedValue(?string $index = null): array|string|null
     {
         return $this->getValue($index);
     }

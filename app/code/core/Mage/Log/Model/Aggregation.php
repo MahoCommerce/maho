@@ -21,7 +21,7 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
      *
      * @var false|int|string
      */
-    protected $_lastRecord;
+    protected false|int|string|null $_lastRecord = null;
 
     /**
      * Init model
@@ -47,9 +47,8 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
      * Process
      *
      * @param  int $store
-     * @return mixed
      */
-    private function _process(?int $store)
+    private function _process(?int $store): mixed
     {
         $lastDateRecord = null;
         $start          = $this->_lastRecord;
@@ -117,7 +116,7 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * @return false|string
      */
-    public function getLastRecordDate()
+    public function getLastRecordDate(): false|string
     {
         $result = $this->_getResource()->getLastRecordDate();
         if (!$result) {
@@ -130,7 +129,7 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
     /**
      * @param string|int|false $in
      */
-    private function _date($in): string|false
+    private function _date(false|float|int|string|null $in): string|false
     {
         $out = $in;
         if (is_numeric($in)) {
@@ -143,7 +142,7 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
      * @param string|int $in
      * @return false|int
      */
-    private function _timestamp($in)
+    private function _timestamp(false|int|string $in): false|int|string
     {
         $out = $in;
         if (!is_numeric($in)) {

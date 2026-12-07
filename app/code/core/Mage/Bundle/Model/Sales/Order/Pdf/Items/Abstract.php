@@ -174,7 +174,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      * @param \Maho\DataObject $item
      * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
-    public function getOrderOptions($item = null): array
+    public function getOrderOptions(?Maho\DataObject $item = null): array
     {
         $result = [];
 
@@ -198,7 +198,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getOrderItem()
+    public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         return $this->getItem()->getOrderItem();
     }
@@ -227,10 +227,8 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
 
     /**
      * Can show price info for item
-     *
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
      */
-    public function canShowPriceInfo($item): bool
+    public function canShowPriceInfo(Mage_Sales_Model_Order_Invoice_Item $item): bool
     {
         if (($item->getOrderItem()->getParentItem() && $this->isChildCalculated())
             || (!$item->getOrderItem()->getParentItem() && !$this->isChildCalculated())

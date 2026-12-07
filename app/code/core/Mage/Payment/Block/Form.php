@@ -25,10 +25,8 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve payment method code
-     *
-     * @return string
      */
-    public function getMethodCode()
+    public function getMethodCode(): string
     {
         return $this->getMethod()->getCode();
     }
@@ -37,9 +35,9 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
      * Retrieve field value data from payment info object
      *
      * @param   string $field
-     * @return  string
+     * @return  string|array<mixed>
      */
-    public function getInfoData($field)
+    public function getInfoData(?string $field): array|string|null
     {
         return $this->escapeHtml($this->getMethod()->getInfoInstance()->getData($field));
     }

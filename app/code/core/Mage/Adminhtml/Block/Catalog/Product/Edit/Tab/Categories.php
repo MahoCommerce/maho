@@ -28,7 +28,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         return Mage::registry('current_product');
     }
@@ -66,7 +66,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
      *
      * @return \Maho\Data\Tree\Node
      */
-    public function getRootNode()
+    public function getRootNode(): ?Maho\Data\Tree\Node
     {
         $root = $this->getRoot();
         if ($root && in_array($root->getId(), $this->getCategoryIds())) {
@@ -75,8 +75,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
         return $root;
     }
 
+    /**
+     * @param int|Mage_Catalog_Model_Category|string|null $parentNodeCategory
+     * @param int|null $recursionLevel
+     */
     #[\Override]
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null)
+    public function getRoot($parentNodeCategory = null, $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if ($parentNodeCategory === null && $this->getCategoryIds()) {
             return $this->getRootByIds($this->getCategoryIds(), $recursionLevel);

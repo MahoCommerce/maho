@@ -131,7 +131,7 @@ class Shell extends BaseMahoCommand
                 return $conn;
             },
             // Add some helpful shortcuts
-            'getModel' => fn($modelClass) => Mage::getModel($modelClass),
+            'getModel' => fn(mixed $modelClass) => Mage::getModel($modelClass),
             'getCollection' => function (string $modelClass): \Maho\Data\Collection {
                 /** @var \Mage_Core_Model_Abstract $model */
                 $model = Mage::getModel($modelClass);

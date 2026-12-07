@@ -63,7 +63,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      *
      * @param int $setId
      */
-    public function items($setId): array
+    public function items(mixed $setId): array
     {
         $attributes = Mage::getModel('catalog/product')->getResource()
                 ->loadAllAttributes()
@@ -102,7 +102,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * @param int $attributeId
      * @param string|int $store
      */
-    public function options($attributeId, $store = null): array
+    public function options(mixed $attributeId, mixed $store = null): array
     {
         $storeId = $this->_getStoreId($store);
         $attribute = Mage::getModel('catalog/product')
@@ -145,7 +145,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      *
      * @param array $data input data
      */
-    public function create($data): int
+    public function create(mixed $data): int
     {
         if (!is_array($data) || empty($data['attribute_code']) || (isset($data['frontend_label']) && !is_array($data['frontend_label']))) {
             $this->_fault('invalid_parameters');
@@ -178,7 +178,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * @param string|int $attribute attribute code or ID
      * @param array $data
      */
-    public function update($attribute, $data): bool
+    public function update(int|string $attribute, mixed $data): bool
     {
         $model = $this->_getAttribute($attribute);
 
@@ -198,7 +198,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * @param int|string $attribute attribute ID or code
      * @return true|void
      */
-    public function remove($attribute): bool
+    public function remove(mixed $attribute): bool
     {
         $model = $this->_getAttribute($attribute);
 
@@ -219,7 +219,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      *
      * @param int|string $attribute attribute ID or code
      */
-    public function info($attribute): array
+    public function info(int|string $attribute): array
     {
         $model = $this->_getAttribute($attribute);
 
@@ -311,9 +311,8 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * Add option to select or multiselect attribute
      *
      * @param  int|string $attribute attribute ID or code
-     * @param  array $data
      */
-    public function addOption($attribute, $data): bool
+    public function addOption(int|string $attribute, array $data): bool
     {
         $model = $this->_getAttribute($attribute);
 
@@ -369,7 +368,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * @param  int|string $attribute attribute ID or code
      * @param  int $optionId option to remove ID
      */
-    public function removeOption($attribute, $optionId): bool
+    public function removeOption(int|string $attribute, int $optionId): bool
     {
         $model = $this->_getAttribute($attribute);
 
@@ -406,7 +405,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      *
      * @param array $data input data
      */
-    protected function _prepareDataForSave(&$data)
+    protected function _prepareDataForSave(array &$data): void
     {
         /** @var Mage_Catalog_Helper_Data $helperCatalog */
         $helperCatalog = Mage::helper('catalog');

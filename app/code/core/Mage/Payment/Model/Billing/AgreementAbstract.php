@@ -17,7 +17,7 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
      *
      * @var Mage_Payment_Model_Method_Abstract|null
      */
-    protected $_paymentMethodInstance = null;
+    protected false|Mage_Payment_Model_Method_Abstract|null $_paymentMethodInstance = null;
 
     /**
      * Billing Agreement Errors
@@ -51,7 +51,7 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
      *
      * @return Mage_Payment_Model_Method_Abstract|null
      */
-    public function getPaymentMethodInstance()
+    public function getPaymentMethodInstance(): false|Mage_Payment_Model_Method_Abstract|null
     {
         $this->_paymentMethodInstance ??= Mage::helper('payment')->getMethodInstance($this->getMethodCode());
         if ($this->_paymentMethodInstance) {
@@ -82,7 +82,7 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
      * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->isValid()) {
             return parent::_beforeSave();

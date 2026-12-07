@@ -44,30 +44,24 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * Active tab key
-     *
-     * @var string
      */
-    protected $_activeTab = null;
+    protected int|string|null $_activeTab = null;
 
     /**
      * Destination HTML element id
-     *
-     * @var string
      */
-    protected $_destElementId = 'content';
+    protected ?string $_destElementId = 'content';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('widget/tabs.phtml');
     }
 
     /**
      * retrieve destination html element id
-     *
-     * @return string
      */
-    public function getDestElementId()
+    public function getDestElementId(): string
     {
         return $this->_destElementId;
     }
@@ -151,10 +145,10 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * Set Active Tab
      * Tab has to be not hidden and can show
      *
-     * @param string $tabId
+     * @param string|array<mixed> $tabId
      * @return $this
      */
-    public function setActiveTab($tabId): static
+    public function setActiveTab(array|string|null $tabId): static
     {
         if (isset($this->_tabs[$tabId]) && $this->canShowTab($this->_tabs[$tabId])
             && !$this->getTabIsHidden($this->_tabs[$tabId])
@@ -182,7 +176,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         Mage::dispatchEvent('adminhtml_block_widget_tabs_html_before', ['block' => $this]);
         if ($activeTab = $this->getRequest()->getParam('active_tab')) {
@@ -209,7 +203,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param int $degree Degrees of separation between child and root parent.
      * @return string The parent tab ID.
      */
-    protected function _getRootParentTabId(string $currentAfterTabId, &$degree): string
+    protected function _getRootParentTabId(string $currentAfterTabId, int &$degree): string
     {
         if (array_key_exists($currentAfterTabId, $this->_afterTabIds)) {
             $degree++;
@@ -264,9 +258,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * @param \Maho\DataObject|(Mage_Core_Block_Abstract&Mage_Adminhtml_Block_Widget_Tab_Interface) $tab
-     * @param bool $withPrefix
      */
-    public function getTabId($tab, $withPrefix = true): string
+    public function getTabId(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab, bool $withPrefix = true): string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return ($withPrefix ? $this->getId() . '_' : '') . $tab->getTabId();
@@ -276,9 +269,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return bool
      */
-    public function canShowTab($tab)
+    public function canShowTab(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): bool
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->canShowTab();
@@ -290,7 +282,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
      * @return bool
      */
-    public function getTabIsHidden($tab)
+    public function getTabIsHidden(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): ?bool
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->isHidden();
@@ -302,7 +294,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
      * @return string
      */
-    public function getTabUrl($tab)
+    public function getTabUrl(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): ?string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             if (method_exists($tab, 'getTabUrl')) {
@@ -321,7 +313,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      *
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
      */
-    public function getTabTitle($tab): string
+    public function getTabTitle(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): string
     {
         $title = $tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface ? $tab->getTabTitle() : $tab->getTitle();
         return (string) $this->quoteEscape((string) $title);
@@ -331,7 +323,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
      * @return string
      */
-    public function getTabClass($tab)
+    public function getTabClass(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): ?string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             if (method_exists($tab, 'getTabClass')) {
@@ -344,9 +336,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getTabLabel($tab)
+    public function getTabLabel(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): array|string|null
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $this->escapeHtml($tab->getTabLabel());
@@ -358,7 +350,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * @param \Maho\DataObject|(Mage_Core_Block_Abstract&Mage_Adminhtml_Block_Widget_Tab_Interface) $tab
      * @return string
      */
-    public function getTabContent($tab)
+    public function getTabContent(?Maho\DataObject $tab): ?string
     {
         if ($tab instanceof Mage_Core_Block_Abstract && $tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             if ($tab->getSkipGenerateContent()) {
@@ -430,12 +422,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Set tab property by tab's identifier
      *
-     * @param string $tab
-     * @param string $key
-     * @param mixed $value
      * @return $this
      */
-    public function setTabData($tab, $key, $value): static
+    public function setTabData(string $tab, string $key, mixed $value): static
     {
         if (isset($this->_tabs[$tab]) && $this->_tabs[$tab] instanceof \Maho\DataObject) {
             if ($key == 'url') {

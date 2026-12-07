@@ -25,8 +25,12 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      */
     protected ?array $_additionalInformation = null;
 
+    /**
+     * @param array<mixed>|int|string|false|null $key
+     * @param int|string|null $index
+     */
     #[\Override]
-    public function getData($key = '', $index = null)
+    public function getData($key = '', $index = null): mixed
     {
         // An earlier read keeps the decrypted value in _data, so the guard in decrypt() does not run again
         if (($key === 'cc_number' || $key === 'cc_cid') && \Maho\Filter\Template::isProcessingVariable()) {
@@ -50,7 +54,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      *
      * @return Mage_Payment_Model_Method_Abstract
      */
-    public function getMethodInstance()
+    public function getMethodInstance(): ?Mage_Payment_Model_Method_Abstract
     {
         if (!$this->hasMethodInstance()) {
             if ($this->getMethod()) {
@@ -74,9 +78,8 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * Encrypt data
      *
      * @param   string $data
-     * @return  string
      */
-    public function encrypt($data)
+    public function encrypt(?string $data): string
     {
         if ($data) {
             return Mage::helper('core')->encrypt($data);
@@ -88,9 +91,8 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * Decrypt data
      *
      * @param   string $data
-     * @return  string
      */
-    public function decrypt($data)
+    public function decrypt(?string $data): string
     {
         if ($data) {
             return Mage::helper('core')->decrypt($data);
@@ -126,7 +128,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      * @param string $key
      * @return array|null|mixed
      */
-    public function getAdditionalInformation($key = null)
+    public function getAdditionalInformation(?string $key = null): mixed
     {
         $this->_initAdditionalInformation();
         if ($key === null) {

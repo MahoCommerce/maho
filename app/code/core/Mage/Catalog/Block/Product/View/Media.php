@@ -62,10 +62,8 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
 
     /**
      * Retrieve gallery url
-     *
-     * @param null|\Maho\DataObject $image
      */
-    public function getGalleryUrl($image = null): string
+    public function getGalleryUrl(?Maho\DataObject $image = null): string
     {
         $params = ['id' => $this->getProduct()->getId()];
         if ($image) {
@@ -76,10 +74,8 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
 
     /**
      * The URL of the largest file of a gallery image.
-     *
-     * @param null|\Maho\DataObject $image
      */
-    public function getGalleryImageUrl($image): ?string
+    public function getGalleryImageUrl(?Maho\DataObject $image): ?string
     {
         if ($image) {
             /** @var Mage_Catalog_Helper_Image $helper */
@@ -94,7 +90,7 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
      *
      * @return bool
      */
-    public function isGalleryImageVisible(?Maho\DataObject $image)
+    public function isGalleryImageVisible(?Maho\DataObject $image): ?bool
     {
         if (($filterClass = $this->getGalleryFilterHelper()) && ($filterMethod = $this->getGalleryFilterMethod())) {
             return Mage::helper($filterClass)->$filterMethod($this->getProduct(), $image);

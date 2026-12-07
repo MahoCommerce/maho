@@ -273,7 +273,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -292,7 +292,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeDelete(): self
+    protected function _beforeDelete(): static
     {
         parent::_beforeDelete();
 

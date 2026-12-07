@@ -15,7 +15,7 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
      *
      * @param string $qty
      */
-    protected function _processLocalizedQty($qty): float|int|null
+    protected function _processLocalizedQty(?string $qty): float|int|null
     {
         $qty = (float) $qty;
         if ($qty < 0) {
@@ -29,7 +29,7 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
      *
      * @return Mage_Wishlist_Model_Wishlist|false
      */
-    abstract protected function _getWishlist();
+    abstract protected function _getWishlist(): false|Mage_Wishlist_Model_Wishlist|null;
 
     /**
      * Add all items from wishlist to shopping cart

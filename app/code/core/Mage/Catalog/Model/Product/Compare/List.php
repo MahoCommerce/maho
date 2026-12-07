@@ -91,7 +91,7 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
      *
      * @return bool
      */
-    public function hasItems(int $customerId, int $visitorId)
+    public function hasItems(int $customerId, int $visitorId): bool|string|null
     {
         return Mage::getResourceSingleton('catalog/product_compare_item')
             ->getCount($customerId, $visitorId);

@@ -81,7 +81,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * @param int $storeId
      * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -92,7 +92,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         return $this->_storeId ?? Mage::app()->getStore()->getId();
     }
@@ -125,7 +125,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * @param int $id
      * @return bool
      */
-    public function getAttributeSetName($entityTypeId, $id)
+    public function getAttributeSetName(?int $entityTypeId, ?int $id): bool|string|null
     {
         if (!is_numeric($id)) {
             return $id;
@@ -139,11 +139,10 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * @param int|string $entityTypeId
      * @param string $name
      * @return bool|string
      */
-    public function getAttributeSetId($entityTypeId, $name)
+    public function getAttributeSetId(int|string $entityTypeId, ?string $name): bool|int|string|null
     {
         if (is_numeric($name)) {
             return $name;
@@ -185,7 +184,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
      * @param int $id
      * @return bool
      */
-    public function getAttributeGroupName($attributeSetId, $id)
+    public function getAttributeGroupName(?int $attributeSetId, ?int $id): bool|string|null
     {
         if (!is_numeric($id)) {
             return $id;
@@ -201,10 +200,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     /**
      * @param int $attributeSetId
-     * @param string $name
      * @return bool|string
      */
-    public function getAttributeGroupId($attributeSetId, $name)
+    public function getAttributeGroupId(?int $attributeSetId, string $name): bool|int|string
     {
         if (is_numeric($name)) {
             return $name;
@@ -246,10 +244,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this;
     }
 
-    /**
-     * @return bool|string
-     */
-    public function getProductTypeId(string $name)
+    public function getProductTypeId(string $name): bool|string
     {
         if (is_numeric($name)) {
             return $name;
@@ -264,7 +259,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * @return string|false
      */
-    public function getProductTypeName(int|string $id)
+    public function getProductTypeName(int|string $id): false|string
     {
         if (!is_numeric($id)) {
             return $id;
@@ -276,9 +271,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * @return string|null
+     * @return string|null|array<mixed>
      */
-    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, string $value)
+    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, string $value): array|int|string|null
     {
         foreach ($source->getAllOptions() as $option) {
             if (strcasecmp($option['label'], $value) == 0 || $option['value'] == $value) {
@@ -418,10 +413,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     /**
      * Retrieve Product List Default Sort By
      *
-     * @param mixed $store
      * @return string
      */
-    public function getProductListDefaultSortBy($store = null)
+    public function getProductListDefaultSortBy(?int $store = null): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_LIST_DEFAULT_SORT_BY, $store);
     }

@@ -148,17 +148,15 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
      *
      * @return float
      */
-    public function getAmount()
+    public function getAmount(): ?float
     {
         return $this->getSource()->getDataUsingMethod($this->getSourceField());
     }
 
     /**
      * Get title description from source
-     *
-     * @return mixed
      */
-    public function getTitleDescription()
+    public function getTitleDescription(): mixed
     {
         return $this->getSource()->getDataUsingMethod($this->getTitleSourceField());
     }

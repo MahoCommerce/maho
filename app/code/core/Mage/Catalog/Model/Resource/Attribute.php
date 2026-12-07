@@ -14,7 +14,7 @@
 class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Entity_Attribute
 {
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $applyTo = $object->getApplyTo();
         if (is_array($applyTo)) {
@@ -109,7 +109,7 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
      * @param int $attributeSet
      * @return false|string|null
      */
-    public function isUsedBySuperProducts(Mage_Core_Model_Abstract $object, $attributeSet = null)
+    public function isUsedBySuperProducts(Mage_Core_Model_Abstract $object, ?int $attributeSet = null): false|string|null
     {
         $adapter      = $this->_getReadAdapter();
         $attrTable    = $this->getTable('catalog/product_super_attribute');

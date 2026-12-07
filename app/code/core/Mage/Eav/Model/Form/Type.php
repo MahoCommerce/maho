@@ -37,7 +37,7 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
      *
      * @return list<int|string> The entity type IDs
      */
-    public function getEntityTypes()
+    public function getEntityTypes(): ?array
     {
         if (!$this->hasData('entity_types')) {
             $this->setData('entity_types', $this->_getResource()->getEntityTypes($this));

@@ -23,14 +23,14 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @var string|Maho\Db\Adapter\AdapterInterface
      */
-    protected $_read;
+    protected false|Maho\Db\Adapter\AdapterInterface|string|null $_read = null;
 
     /**
      * Write connection
      *
      * @var string|Maho\Db\Adapter\AdapterInterface
      */
-    protected $_write;
+    protected false|Maho\Db\Adapter\AdapterInterface|string|null $_write = null;
 
     /**
      * Entity type configuration
@@ -86,10 +86,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Entity table identification field name
-     *
-     * @var string
      */
-    protected $_entityIdField;
+    protected ?string $_entityIdField = null;
 
     /**
      * Entity values table identification field name
@@ -134,7 +132,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @var array<string, list<InsertRow>>
      */
-    protected $_attributeValuesToSave   = [];
+    protected array $_attributeValuesToSave   = [];
 
     /**
      * Array of describe attribute backend tables
@@ -168,7 +166,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
     #[\Override]
-    protected function _getReadAdapter()
+    protected function _getReadAdapter(): Maho\Db\Adapter\AdapterInterface|false
     {
         if (is_string($this->_read)) {
             $this->_read = Mage::getSingleton('core/resource')->getConnection($this->_read);
@@ -182,7 +180,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
     #[\Override]
-    protected function _getWriteAdapter()
+    protected function _getWriteAdapter(): Maho\Db\Adapter\AdapterInterface|false
     {
         if (is_string($this->_write)) {
             $this->_write = Mage::getSingleton('core/resource')->getConnection($this->_write);
@@ -205,7 +203,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return Maho\Db\Adapter\AdapterInterface
      */
-    public function getWriteConnection()
+    public function getWriteConnection(): false|Maho\Db\Adapter\AdapterInterface
     {
         return $this->_getWriteAdapter();
     }
@@ -223,7 +221,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param string|array{string, string} $alias
      */
-    public function getTable($alias): string
+    public function getTable(array|string $alias): string
     {
         return Mage::getSingleton('core/resource')->getTableName($alias);
     }
@@ -257,7 +255,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return string
      */
-    public function getType()
+    public function getType(): ?string
     {
         return $this->getEntityType()->getEntityTypeCode();
     }
@@ -279,7 +277,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param list<string>|string|null $attributes
      * @return $this
      */
-    public function unsetAttributes($attributes = null): static
+    public function unsetAttributes(array|string|null $attributes = null): static
     {
         if ($attributes === null) {
             $this->_attributesByCode    = [];
@@ -290,10 +288,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
         if (is_string($attributes)) {
             $attributes = [$attributes];
-        }
-
-        if (!is_array($attributes)) {
-            throw Mage::exception('Mage_Eav', Mage::helper('eav')->__('Unknown parameter'));
         }
 
         foreach ($attributes as $attrCode) {
@@ -449,7 +443,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadAllAttributes($object = null): static
+    public function loadAllAttributes(int|object|string|null $object = null): static
     {
         $attributeCodes = Mage::getSingleton('eav/config')
             ->getEntityAttributeCodes($this->getEntityType(), $object);
@@ -504,11 +498,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Compare attributes
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute1
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute2
      */
-    public function attributesCompare($attribute1, $attribute2): int
+    public function attributesCompare(Mage_Eav_Model_Entity_Attribute_Abstract $attribute1, Mage_Eav_Model_Entity_Attribute_Abstract $attribute2): int
     {
         $sortPath      = sprintf('attribute_set_info/%s/sort', $this->_sortingSetId);
         $groupSortPath = sprintf('attribute_set_info/%s/group_sort', $this->_sortingSetId);
@@ -531,7 +522,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param TModel $object
      */
-    protected function _isApplicableAttribute($object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
+    protected function _isApplicableAttribute(Maho\DataObject $object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool
     {
         return true;
     }
@@ -548,7 +539,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @return ($partMethod is 'backend/validate' ? array<string, Mage_Eav_Model_Entity_Attribute_Backend_Abstract|bool|string> : array<string, mixed>) The result of the method of each attribute, by attribute code
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
-    public function walkAttributes(string $partMethod, array $args = [])
+    public function walkAttributes(string $partMethod, array $args = []): array
     {
         $methodArr = explode('/', $partMethod);
         $part = '';
@@ -730,7 +721,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @see Mage_Eav_Model_Entity_Abstract::getAttribute for $attribute format
      * @param int|string|Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      */
-    public function isAttributeStatic($attribute): bool
+    public function isAttributeStatic(int|Mage_Eav_Model_Entity_Attribute_Abstract|string|null $attribute): bool
     {
         $attrInstance = $this->getAttribute($attribute);
         return $attrInstance && $attrInstance->getBackend()->isStatic();
@@ -743,7 +734,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      * @return true|array<string, true|string>
      */
-    public function validate($object): true|array
+    public function validate(Maho\DataObject $object): true|array
     {
         $this->loadAllAttributes($object);
         $result = $this->walkAttributes('backend/validate', [$object]);
@@ -840,12 +831,11 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Load entity's attributes into the object
      *
-     * @param   Mage_Core_Model_Abstract $object
      * @param   int $entityId
      * @param   array<int|string>|null $attributes
      * @return  $this
      */
-    public function load($object, $entityId, $attributes = [])
+    public function load(Mage_Core_Model_Abstract $object, ?int $entityId, ?array $attributes = []): mixed
     {
         \Maho\Profiler::start('__EAV_LOAD_MODEL__');
         /**
@@ -949,11 +939,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Retrieve select object for loading base entity row
-     *
-     * @param   mixed $rowId
-     * @return  Maho\Db\Select
      */
-    protected function _getLoadRowSelect(\Mage_Core_Model_Abstract $object, $rowId)
+    protected function _getLoadRowSelect(\Mage_Core_Model_Abstract $object, mixed $rowId): Maho\Db\Select
     {
         return $this->_getReadAdapter()->select()
             ->from($this->getEntityTable())
@@ -975,7 +962,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @param string $type
      */
-    protected function _addLoadAttributesSelectFields(Maho\Db\Select $select, string $table, $type): Maho\Db\Select
+    protected function _addLoadAttributesSelectFields(Maho\Db\Select $select, string $table, ?string $type): Maho\Db\Select
     {
         $helper = Mage::getResourceHelper('eav');
         $select->columns($helper->attributeSelectFields($table, $type));
@@ -989,7 +976,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   array<string, DbValue> $valueRow
      * @return  $this
      */
-    protected function _setAttributeValue($object, array $valueRow): static
+    protected function _setAttributeValue(Maho\DataObject $object, array $valueRow): static
     {
         $attribute = $this->getAttribute($valueRow['attribute_id']);
         if ($attribute) {
@@ -1152,7 +1139,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param mixed $v  New value of the attribute. Can be used in subclasses.
      * @param array<string, mixed> $origData
      */
-    protected function _canUpdateAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $v, array &$origData): bool
+    protected function _canUpdateAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $v, array &$origData): bool
     {
         return array_key_exists((string) $attribute->getAttributeCode(), $origData);
     }
@@ -1162,7 +1149,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return ColumnDescription|false
      */
-    protected function _getStaticFieldProperties(string $field)
+    protected function _getStaticFieldProperties(string $field): array|false
     {
         if (empty($this->_describeTable[$this->getEntityTable()])) {
             $this->_describeTable[$this->getEntityTable()] = $this->_getWriteAdapter()
@@ -1176,10 +1163,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Prepare static value for save
      *
      * @param string $key
-     * @param mixed $value
-     * @return mixed
      */
-    protected function _prepareStaticValue($key, $value)
+    protected function _prepareStaticValue(?string $key, mixed $value): mixed
     {
         $fieldProp = $this->_getStaticFieldProperties($key);
 
@@ -1200,7 +1185,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   SaveData $saveData
      * @return  $this
      */
-    protected function _processSaveData($saveData): static
+    protected function _processSaveData(array $saveData): static
     {
         $this->_attributeValuesToSave   = [];
         $this->_attributeValuesToDelete = [];
@@ -1290,10 +1275,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Insert entity attribute value
      *
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param   mixed $value
      * @return  $this
      */
-    protected function _insertAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, $value)
+    protected function _insertAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $value): static
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1302,11 +1286,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Update entity attribute value
      *
      * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param   mixed $valueId
-     * @param   mixed $value
      * @return  $this
      */
-    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, $valueId, $value)
+    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $valueId, mixed $value): static
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1316,12 +1298,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * Collect for mass save
      *
-     * @param Mage_Core_Model_Abstract|\Maho\DataObject $object
      * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param mixed $value
      * @return $this
      */
-    protected function _saveAttribute($object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, $value)
+    protected function _saveAttribute(Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $value): static
     {
         $table = $attribute->getBackend()->getTable();
         $this->_attributeValuesToSave[$table] ??= [];
@@ -1371,11 +1351,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Prepare value for save
-     *
-     * @param mixed $value
-     * @return mixed
      */
-    protected function _prepareValueForSave($value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute)
+    protected function _prepareValueForSave(mixed $value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): mixed
     {
         if ($attribute->getBackendType() === 'decimal') {
             return Mage::app()->getLocale()->getNumber($value);
@@ -1496,11 +1473,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Delete entity using current object's data
      *
-     * @param int|string|\Maho\DataObject $object
      * @return $this
      * @throws Exception
      */
-    public function delete($object): static
+    public function delete(Maho\DataObject|int|string $object): static
     {
         if (is_numeric($object)) {
             $id = (int) $object;
@@ -1535,7 +1511,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param TModel $object
      * @return $this
      */
-    protected function _afterLoad(\Maho\DataObject $object)
+    protected function _afterLoad(\Maho\DataObject $object): static
     {
         $this->walkAttributes('backend/afterLoad', [$object]);
         return $this;
@@ -1547,7 +1523,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param TModel $object
      * @return $this
      */
-    protected function _beforeSave(\Maho\DataObject $object)
+    protected function _beforeSave(\Maho\DataObject $object): static
     {
         $this->walkAttributes('backend/beforeSave', [$object]);
         return $this;
@@ -1559,7 +1535,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param TModel $object
      * @return $this
      */
-    protected function _afterSave(\Maho\DataObject $object)
+    protected function _afterSave(\Maho\DataObject $object): static
     {
         $this->walkAttributes('backend/afterSave', [$object]);
         return $this;
@@ -1570,7 +1546,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return $this
      */
-    protected function _beforeDelete(\Maho\DataObject $object)
+    protected function _beforeDelete(\Maho\DataObject $object): static
     {
         $this->walkAttributes('backend/beforeDelete', [$object]);
         return $this;
@@ -1617,10 +1593,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Check is attribute value empty
-     *
-     * @param mixed $value
      */
-    protected function _isAttributeValueEmpty(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $value): bool
+    protected function _isAttributeValueEmpty(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): bool
     {
         return $attribute->isValueEmpty($value);
     }

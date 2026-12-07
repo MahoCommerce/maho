@@ -31,7 +31,7 @@ class Mage_Eav_Model_Resource_Entity_Type extends Mage_Core_Model_Resource_Db_Ab
      *
      * @return string
      */
-    public function getAdditionalAttributeTable(int $entityTypeId)
+    public function getAdditionalAttributeTable(int $entityTypeId): ?string
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['entity_type_id' => $entityTypeId];

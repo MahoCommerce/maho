@@ -100,10 +100,10 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
     /**
      * Save action
      *
-     * @return $this|void
+     * @return $this|null
      */
     #[Maho\Config\Route('/admin/permissions_block/save')]
-    public function saveAction()
+    public function saveAction(): ?static
     {
         if ($data = $this->getRequest()->getPost()) {
             $id = (int) $this->getRequest()->getParam('block_id');
@@ -111,7 +111,7 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
             if (!$model->getId() && $id) {
                 Mage::getSingleton('adminhtml/session')->addError($this->__('This block no longer exists.'));
                 $this->_redirect('*/*/');
-                return;
+                return null;
             }
 
             $model->setData($data);
@@ -135,7 +135,7 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
                 Mage::getSingleton('adminhtml/session')->setFormData(false);
 
                 $this->_redirect('*/*/');
-                return;
+                return null;
             } catch (Exception $e) {
                 // display error message
                 Mage::getSingleton('adminhtml/session')->addError($e->getMessage());
@@ -143,10 +143,11 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
                 Mage::getSingleton('adminhtml/session')->setFormData($data);
                 // redirect to edit form
                 $this->_redirect('*/*/edit', ['block_id' => $id]);
-                return;
+                return null;
             }
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
     /**

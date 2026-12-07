@@ -41,10 +41,8 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
 
     /**
      * Returns 'Save Currency Symbol' button's HTML code
-     *
-     * @return string
      */
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         $block = $this->getLayout()->createBlock('adminhtml/widget_button');
         $block->setData([
@@ -69,7 +67,7 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      *
      * @return int
      */
-    public function getWebsiteId()
+    public function getWebsiteId(): ?int
     {
         return $this->getRequest()->getParam('website');
     }
@@ -79,7 +77,7 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      *
      * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int|string|null
     {
         return $this->getRequest()->getParam('store');
     }

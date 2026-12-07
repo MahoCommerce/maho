@@ -38,7 +38,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
      *
      * @return bool
      */
-    public function getLoadDefault()
+    public function getLoadDefault(): ?bool
     {
         return $this->getFlag('load_default_store_group');
     }
@@ -64,7 +64,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
     }
 
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         if (!$this->getLoadDefault()) {
             $this->setWithoutDefaultFilter();

@@ -22,12 +22,10 @@ interface Mage_Customer_Block_Address_Renderer_Interface
      *
      * @return \Maho\DataObject
      */
-    public function getType();
+    public function getType(): ?Maho\DataObject;
 
     /**
      * Render address
-     *
-     * @return mixed
      */
-    public function render(Mage_Customer_Model_Address_Abstract $address);
+    public function render(Mage_Customer_Model_Address_Abstract $address): string;
 }

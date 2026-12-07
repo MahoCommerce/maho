@@ -144,7 +144,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param int|string|array<int|string> $childIds the product ID of a child, or the IDs of the children
      * @return list<int>
      */
-    public function getRelationsByChild($childIds): array
+    public function getRelationsByChild(array|int|string|true|null $childIds): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()

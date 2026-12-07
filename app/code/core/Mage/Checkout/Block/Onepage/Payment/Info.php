@@ -29,7 +29,7 @@ class Mage_Checkout_Block_Onepage_Payment_Info extends Mage_Payment_Block_Info_C
      * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): ?string
     {
         $html = '';
         if ($block = $this->getChild($this->_getInfoBlockName())) {

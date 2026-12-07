@@ -19,7 +19,7 @@ class Mage_Downloadable_Model_Link_Api_V2 extends Mage_Downloadable_Model_Link_A
      * @param object $var
      * @param-out array $var
      */
-    protected function _prepareData(&$var)
+    protected function _prepareData(mixed &$var): void
     {
         if (is_object($var)) {
             $var = get_object_vars($var);

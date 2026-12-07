@@ -39,7 +39,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      * @param string $attributeSetName
      * @param string $skeletonSetId
      */
-    public function create($attributeSetName, $skeletonSetId): int
+    public function create(mixed $attributeSetName, mixed $skeletonSetId): int
     {
         $this->_initProductAttributeSet($skeletonSetId, 'invalid_skeleton_set_id');
         $entityTypeId = $this->_getProductEntityTypeId();
@@ -67,7 +67,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
      * @param string $attributeSetId
      * @param bool $forceProductsRemove
      */
-    public function remove($attributeSetId, $forceProductsRemove = false): bool
+    public function remove(mixed $attributeSetId, mixed $forceProductsRemove = false): bool
     {
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
         // if attribute set has related goods and $forceProductsRemove is not set throw exception
@@ -89,13 +89,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
 
     /**
      * Add attribute to attribute set
-     *
-     * @param string $attributeId
-     * @param string $attributeSetId
-     * @param string|null $attributeGroupId
-     * @param string $sortOrder
      */
-    public function attributeAdd($attributeId, $attributeSetId, $attributeGroupId = null, $sortOrder = '0'): bool
+    public function attributeAdd(string $attributeId, string $attributeSetId, ?string $attributeGroupId = null, string $sortOrder = '0'): bool
     {
         $attribute = $this->_initProductAttribute($attributeId);
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
@@ -123,11 +118,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
 
     /**
      * Remove attribute from attribute set
-     *
-     * @param string $attributeId
-     * @param string $attributeSetId
      */
-    public function attributeRemove($attributeId, $attributeSetId): bool
+    public function attributeRemove(string $attributeId, string $attributeSetId): bool
     {
         $attribute = $this->_initProductAttribute($attributeId);
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
@@ -149,11 +141,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
 
     /**
      * Create group within existing attribute set
-     *
-     * @param  string|int $attributeSetId
-     * @param  string $groupName
      */
-    public function groupAdd($attributeSetId, $groupName): int
+    public function groupAdd(int|string $attributeSetId, string $groupName): int
     {
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
 
@@ -174,11 +163,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
 
     /**
      * Rename existing group
-     *
-     * @param string|int $groupId
-     * @param string $groupName
      */
-    public function groupRename($groupId, $groupName): bool
+    public function groupRename(int|string $groupId, string $groupName): bool
     {
         $model = $this->_initProductAttributeGroup($groupId);
         $model->setAttributeGroupName($this->_prepareGroupName($groupName));
@@ -192,10 +178,8 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
 
     /**
      * Remove group from existing attribute set
-     *
-     * @param  string|int $attributeGroupId
      */
-    public function groupRemove($attributeGroupId): bool
+    public function groupRemove(int|string $attributeGroupId): bool
     {
         $group = $this->_initProductAttributeGroup($attributeGroupId);
         if ($group->hasConfigurableAttributes()) {

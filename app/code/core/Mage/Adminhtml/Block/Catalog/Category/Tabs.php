@@ -32,7 +32,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
      *
      * @return Mage_Catalog_Model_Category
      */
-    public function getCategory()
+    public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('current_category');
     }
@@ -47,10 +47,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
 
     /**
      * Getting attribute block name for tabs
-     *
-     * @return string
      */
-    public function getAttributeTabBlock()
+    public function getAttributeTabBlock(): string
     {
         if ($block = $this->getCatalogHelper()->getCategoryAttributeTabBlock()) {
             return $block;

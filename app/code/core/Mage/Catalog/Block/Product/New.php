@@ -15,16 +15,13 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
      */
     public const int DEFAULT_PRODUCTS_COUNT = 10;
 
-    /**
-     * @var int
-     */
-    protected $_productsCount;
+    protected ?int $_productsCount = null;
 
     /**
      * Initialize block's cache
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
 
@@ -114,10 +111,9 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
     /**
      * Set how much product should be displayed at once.
      *
-     * @param int $count
      * @return $this
      */
-    public function setProductsCount($count): static
+    public function setProductsCount(int $count): static
     {
         $this->_productsCount = $count;
         return $this;
@@ -128,11 +124,9 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
      *
      * @return int
      */
-    public function getProductsCount()
+    public function getProductsCount(): ?int
     {
-        if ($this->_productsCount === null) {
-            $this->_productsCount = self::DEFAULT_PRODUCTS_COUNT;
-        }
+        $this->_productsCount ??= self::DEFAULT_PRODUCTS_COUNT;
         return $this->_productsCount;
     }
 }

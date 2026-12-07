@@ -50,9 +50,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Url for custom option download controller
-     * @var string
      */
-    protected $_customOptionDownloadUrl = 'sales/download/downloadCustomOption';
+    protected string $_customOptionDownloadUrl = 'sales/download/downloadCustomOption';
 
     #[\Override]
     public function isCustomizedView(): bool
@@ -350,7 +349,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
         if (isset($optionValue['order_path']) && !$this->getUseQuotePath()) {
             $checkPaths[] = $this->resolveStoragePath($optionValue, 'order_path');
         }
-        $fileFullPath = array_find($checkPaths, fn($path) => $path !== null && $mount->fileExists($path));
+        $fileFullPath = array_find($checkPaths, fn(?string $path) => $path !== null && $mount->fileExists($path));
 
         if ($fileFullPath === null) {
             return false;
@@ -417,11 +416,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Prepare option value for cart
      *
-     * @return mixed Prepared option value
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function prepareForCart()
+    public function prepareForCart(): ?string
     {
         $option = $this->getOption();
         $optionId = $option->getId();
@@ -463,11 +461,11 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Return formatted option value for quote option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      * @return string
      */
     #[\Override]
-    public function getFormattedOptionValue($optionValue)
+    public function getFormattedOptionValue($optionValue): ?string
     {
         if ($this->_formattedOptionValue === null) {
             try {
@@ -544,7 +542,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Return printable option value
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
     public function getPrintableOptionValue($optionValue): string
@@ -556,11 +554,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Return formatted option value ready to edit, ready to parse
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue)
+    public function getEditableOptionValue($optionValue): string
     {
         try {
             $value = Mage::helper('core/unserializeArray')->unserialize($optionValue);
@@ -599,11 +596,10 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Prepare option value for info buy request
      *
-     * @param string $optionValue
-     * @return mixed
+     * @param string|null $optionValue
      */
     #[\Override]
-    public function prepareOptionValueForRequest($optionValue)
+    public function prepareOptionValueForRequest($optionValue): mixed
     {
         try {
             return Mage::helper('core/unserializeArray')->unserialize($optionValue);
@@ -743,7 +739,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      *
      * @param bool $relative If true - returns relative path to the webroot
      */
-    public function getTargetDir($relative = false): string
+    public function getTargetDir(bool $relative = false): string
     {
         $fullPath = Mage::getBaseDir('media') . DS . 'custom_options';
         return $relative ? str_replace(Mage::getBaseDir(), '', $fullPath) : $fullPath;
@@ -766,7 +762,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      *
      * @param bool $relative If true - returns relative path to the webroot
      */
-    public function getQuoteTargetDir($relative = false): string
+    public function getQuoteTargetDir(bool $relative = false): string
     {
         return $this->getTargetDir($relative) . DS . 'quote';
     }
@@ -776,7 +772,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      *
      * @param bool $relative If true - returns relative path to the webroot
      */
-    public function getOrderTargetDir($relative = false): string
+    public function getOrderTargetDir(bool $relative = false): string
     {
         return $this->getTargetDir($relative) . DS . 'order';
     }
@@ -784,10 +780,9 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Set url to custom option download controller
      *
-     * @param string $url
      * @return $this
      */
-    public function setCustomOptionDownloadUrl($url): static
+    public function setCustomOptionDownloadUrl(string $url): static
     {
         $this->_customOptionDownloadUrl = $url;
         return $this;
@@ -832,7 +827,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * @param string|null $extensions String to parse
      * @return list<string>|null
      */
-    protected function _parseExtensionsString($extensions): ?array
+    protected function _parseExtensionsString(?string $extensions): ?array
     {
         preg_match_all('/[a-z0-9]+/si', strtolower((string) $extensions), $matches);
         if (count($matches[0]) > 0) {

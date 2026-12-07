@@ -13,10 +13,7 @@
  */
 class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 {
-    /**
-     * @var Mage_Catalog_Model_Product
-     */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /** @var array<string, OptionRender> */
     protected array $_optionRenders = [];
@@ -36,7 +33,7 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): mixed
     {
         if (!$this->_product) {
             if (Mage::registry('current_product')) {
@@ -84,7 +81,7 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
     /**
      * @param string $type
      */
-    public function getGroupOfOption($type): string
+    public function getGroupOfOption(?string $type): string
     {
         $group = Mage::getSingleton('catalog/product_option')->getGroupByType($type);
 
@@ -153,10 +150,8 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 
     /**
      * Get option html block
-     *
-     * @return string
      */
-    public function getOptionHtml(Mage_Catalog_Model_Product_Option $option)
+    public function getOptionHtml(Mage_Catalog_Model_Product_Option $option): string
     {
         $renderer = $this->getOptionRender(
             $this->getGroupOfOption($option->getType()),

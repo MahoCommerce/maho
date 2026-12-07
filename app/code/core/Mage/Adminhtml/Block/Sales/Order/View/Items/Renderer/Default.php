@@ -17,10 +17,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
 
     /**
      * Retrieve real html id for field
-     *
-     * @param string $id
      */
-    public function getFieldId($id): string
+    public function getFieldId(string $id): string
     {
         return $this->getFieldIdPrefix() . $id;
     }

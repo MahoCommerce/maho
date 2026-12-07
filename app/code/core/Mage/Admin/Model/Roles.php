@@ -84,7 +84,7 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
         ?bool $represent2Darray = null,
         bool $rawNodes = false,
         string $module = 'adminhtml',
-    ) {
+    ): Maho\Simplexml\Element|array|false|null {
         static $result;
         if (is_null($resource)) {
             // The recursive calls share $result, so each call from outside starts with an empty list

@@ -21,25 +21,13 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     protected bool $_skipRequestLogging = false;
 
-    /**
-     * @var Mage_Log_Helper_Data
-     */
-    protected $_logCondition;
+    protected ?Mage_Log_Helper_Data $_logCondition = null;
 
-    /**
-     * @var Mage_Core_Helper_Http
-     */
-    protected $_httpHelper;
+    protected ?Mage_Core_Helper_Http $_httpHelper = null;
 
-    /**
-     * @var Mage_Core_Model_Config
-     */
-    protected $_config;
+    protected ?Mage_Core_Model_Config $_config = null;
 
-    /**
-     * @var Mage_Core_Model_Session
-     */
-    protected $_session;
+    protected ?Mage_Core_Model_Session $_session = null;
 
     /**
      * @param array{http_helper?: Mage_Core_Helper_Http, config?: Mage_Core_Model_Config, log_condition?: Mage_Log_Helper_Data, session?: Mage_Core_Model_Session, ...<string, mixed>} $data
@@ -81,10 +69,8 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve session object
-     *
-     * @return Mage_Core_Model_Session_Abstract
      */
-    protected function _getSession()
+    protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         return $this->_session;
     }
@@ -148,10 +134,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $url;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getFirstVisitAt()
+    public function getFirstVisitAt(): mixed
     {
         if (!$this->hasData('first_visit_at')) {
             $this->setData('first_visit_at', Mage::app()->getLocale()->formatDateForDb('now'));
@@ -159,10 +142,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this->getData('first_visit_at');
     }
 
-    /**
-     * @return mixed
-     */
-    public function getLastVisitAt()
+    public function getLastVisitAt(): mixed
     {
         if (!$this->hasData('last_visit_at')) {
             $this->setData('last_visit_at', Mage::app()->getLocale()->formatDateForDb('now'));
@@ -361,7 +341,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     /**
      * @param \Maho\Event\Observer $observer
      */
-    public function isModuleIgnored($observer): bool
+    public function isModuleIgnored(?Maho\Event\Observer $observer): bool
     {
         $ignores = $this->_config->getNode('global/ignoredModules/entities')->asArray();
 

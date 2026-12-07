@@ -18,7 +18,7 @@ declare(strict_types=1);
 class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
 {
     #[\Override]
-    protected $_template = 'checkout/total/default.phtml';
+    protected ?string $_template = 'checkout/total/default.phtml';
 
     protected ?Mage_Core_Model_Store $_store = null;
 
@@ -34,16 +34,15 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
      *
      * @return string
      */
-    public function getStyle()
+    public function getStyle(): ?string
     {
         return $this->getTotal()->getStyle();
     }
 
     /**
-     * @param Mage_Sales_Model_Quote_Address_Total $total
      * @return $this
      */
-    public function setTotal($total): static
+    public function setTotal(Mage_Sales_Model_Quote_Address_Total $total): static
     {
         $this->setData('total', $total);
         if ($total->getAddress()) {
@@ -55,7 +54,7 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
     /**
      * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return $this->_store;
     }

@@ -35,11 +35,8 @@ class Editor extends Textarea
         }
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $this->addClass('textarea');
         if ($this->isEnabled()) {
@@ -76,7 +73,7 @@ class Editor extends Textarea
     /**
      * @return string
      */
-    public function getTheme()
+    public function getTheme(): ?string
     {
         if (!$this->hasData('theme')) {
             return 'simple';
@@ -164,7 +161,7 @@ class Editor extends Textarea
      * @param array<string, string|array{search: list<string>, subject: string}> $options
      * @return array<string, string|array{search: list<string>, subject: string}>
      */
-    protected function _prepareButtonOptions($options): array
+    protected function _prepareButtonOptions(?array $options): array
     {
         return $this->_prepareOptions(['class' => 'plugin', ...$options]);
     }
@@ -174,7 +171,7 @@ class Editor extends Textarea
      *
      * @param array<string, string|array{search: list<string>, subject: string}> $pluginOptions
      */
-    protected function _checkPluginButtonOptions($pluginOptions): bool
+    protected function _checkPluginButtonOptions(?array $pluginOptions): bool
     {
         if (!isset($pluginOptions['title'])) {
             return false;
@@ -263,9 +260,8 @@ class Editor extends Textarea
      * Editor config retriever
      *
      * @param string $key Config var key
-     * @return mixed
      */
-    public function getConfig($key = null)
+    public function getConfig(?string $key = null): mixed
     {
         if (!($this->_getData('config') instanceof \Maho\DataObject)) {
             $config = new \Maho\DataObject();
@@ -281,9 +277,8 @@ class Editor extends Textarea
      * Translate string using defined helper
      *
      * @param string $string String to be translated
-     * @return string
      */
-    public function translate($string)
+    public function translate(string $string): string
     {
         $translator = $this->getConfig('translator');
         if ($translator && method_exists($translator, '__')) {
@@ -301,7 +296,7 @@ class Editor extends Textarea
      *
      * @return bool
      */
-    public function isEnabled()
+    public function isEnabled(): mixed
     {
         if ($this->hasData('wysiwyg')) {
             return $this->getWysiwyg();
@@ -314,7 +309,7 @@ class Editor extends Textarea
      *
      * @return bool
      */
-    public function isHidden()
+    public function isHidden(): ?bool
     {
         return $this->getConfig('hidden');
     }

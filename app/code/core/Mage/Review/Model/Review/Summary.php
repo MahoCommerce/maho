@@ -21,7 +21,7 @@ class Mage_Review_Model_Review_Summary extends Mage_Core_Model_Abstract
     /**
      * @return string
      */
-    public function getEntityPkValue()
+    public function getEntityPkValue(): ?string
     {
         return $this->_getData('entity_pk_value');
     }
@@ -35,7 +35,7 @@ class Mage_Review_Model_Review_Summary extends Mage_Core_Model_Abstract
     /**
      * @return int
      */
-    public function getReviewsCount()
+    public function getReviewsCount(): ?int
     {
         return $this->_getData('reviews_count');
     }

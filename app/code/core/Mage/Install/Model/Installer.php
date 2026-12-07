@@ -75,7 +75,7 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      *
      * @return bool
      */
-    public function getServerCheckStatus()
+    public function getServerCheckStatus(): ?bool
     {
         $status = $this->getData('server_check_status');
         $status ??= $this->checkServer();

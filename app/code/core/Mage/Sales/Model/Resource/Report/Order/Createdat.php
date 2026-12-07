@@ -19,11 +19,9 @@ class Mage_Sales_Model_Resource_Report_Order_Createdat extends Mage_Sales_Model_
     /**
      * Aggregate Orders data by order created at
      *
-     * @param mixed $from
-     * @param mixed $to
      * @return $this
      */
-    public function aggregate($from = null, $to = null): static
+    public function aggregate(mixed $from = null, mixed $to = null): static
     {
         return $this->_aggregateByField('created_at', $from, $to);
     }
@@ -32,11 +30,9 @@ class Mage_Sales_Model_Resource_Report_Order_Createdat extends Mage_Sales_Model_
      * Aggregate Orders data by custom field
      *
      * @throws Exception
-     * @param mixed $from
-     * @param mixed $to
      * @return $this
      */
-    protected function _aggregateByField(string $aggregationField, $from, $to): static
+    protected function _aggregateByField(string $aggregationField, mixed $from, mixed $to): static
     {
         // convert input dates to UTC to be comparable with DATETIME fields in DB
         $from = $this->_dateToUtc($from);

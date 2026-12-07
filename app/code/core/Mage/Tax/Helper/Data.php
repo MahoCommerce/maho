@@ -45,10 +45,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Tax data
-     *
-     * @var mixed
      */
-    protected $_taxData;
+    protected null $_taxData = null;
 
     /**
      * Price includes tax
@@ -82,10 +80,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Application instance
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * Initialize helper instance
@@ -117,7 +113,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Tax_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): ?Mage_Tax_Model_Config
     {
         return $this->_config;
     }
@@ -165,10 +161,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Output
-     *
-     * @param mixed $store
      */
-    public function getIncExcText(bool $flag, $store = null): string
+    public function getIncExcText(bool $flag, mixed $store = null): string
     {
         if ($flag) {
             $s = $this->__('Incl. Tax');
@@ -260,10 +254,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if we need display order prices included tax
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesPriceInclTax($store = null): bool
+    public function displaySalesPriceInclTax(bool|int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         return $this->_config->displaySalesPricesInclTax($store);
     }
@@ -278,10 +270,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if we need display order prices excluding and including tax
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function displaySalesBothPrices($store = null): bool
+    public function displaySalesBothPrices(bool|int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         return $this->_config->displaySalesPricesBoth($store);
     }
@@ -368,26 +358,22 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Catalog_Model_Product|\Maho\DataObject $product
      * @param float $price inputted product price
      * @param bool $includingTax return price include tax flag
-     * @param null|Mage_Customer_Model_Address|Mage_Sales_Model_Quote_Address $shippingAddress
-     * @param null|Mage_Customer_Model_Address|Mage_Sales_Model_Quote_Address $billingAddress
      * @param null|int $ctc customer tax class
      * @param null|Mage_Core_Model_Store $store
      * @param bool $priceIncludesTax flag what price parameter contain tax
-     * @param bool $roundPrice
      * @throws Mage_Core_Model_Store_Exception
-     * @return  float
      */
     public function getPrice(
-        $product,
-        $price,
-        $includingTax = null,
-        $shippingAddress = null,
-        $billingAddress = null,
-        $ctc = null,
-        $store = null,
-        $priceIncludesTax = null,
-        $roundPrice = true,
-    ) {
+        ?Maho\DataObject $product,
+        bool|float|int|string|null $price,
+        ?bool $includingTax = null,
+        Mage_Customer_Model_Address|Mage_Sales_Model_Quote_Address|null $shippingAddress = null,
+        Mage_Customer_Model_Address|Mage_Sales_Model_Quote_Address|null $billingAddress = null,
+        ?int $ctc = null,
+        bool|int|Mage_Core_Model_Store|string|null $store = null,
+        ?bool $priceIncludesTax = null,
+        bool $roundPrice = true,
+    ): float {
         if (!$price) {
             return $price;
         }
@@ -513,7 +499,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param float $customerPercent
      * @param Mage_Core_Model_Store $store
      */
-    protected function _calculatePriceInclTax(float $storePriceInclTax, $storePercent, $customerPercent, ?\Mage_Core_Model_Store $store): float
+    protected function _calculatePriceInclTax(float $storePriceInclTax, ?float $storePercent, ?float $customerPercent, ?\Mage_Core_Model_Store $store): float
     {
         $priceExclTax         = $this->_calculatePrice($storePriceInclTax, $storePercent, false, false);
         $customerTax          = $this->getCalculator()->calcTaxAmount($priceExclTax, $customerPercent, false, false);
@@ -550,7 +536,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   float $percent
      * @param   bool $type true - to calculate the price including tax and false if calculating price to exclude tax
      */
-    protected function _calculatePrice(float $price, $percent, bool $type, bool $roundTaxFirst = false): float
+    protected function _calculatePrice(float $price, ?float $percent, bool $type, bool $roundTaxFirst = false): float
     {
         $calculator = $this->getCalculator();
         if ($type) {
@@ -638,11 +624,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get Shipping Price
-     *
-     * @param mixed $ctc
-     * @return float
      */
-    public function getShippingPrice(float $price, ?bool $includingTax = null, ?\Mage_Sales_Model_Quote_Address $shippingAddress = null, $ctc = null, string|bool|int|Mage_Core_Model_Store|null $store = null)
+    public function getShippingPrice(float $price, ?bool $includingTax = null, ?\Mage_Sales_Model_Quote_Address $shippingAddress = null, mixed $ctc = null, string|bool|int|Mage_Core_Model_Store|null $store = null): float
     {
         $pseudoProduct = new \Maho\DataObject();
         $pseudoProduct->setTaxClassId($this->getShippingTaxClass($store));
@@ -769,7 +752,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return string
      */
-    public function getTaxBasedOn(Mage_Core_Model_Store|bool|int|string|null $store = null)
+    public function getTaxBasedOn(Mage_Core_Model_Store|bool|int|string|null $store = null): ?string
     {
         return Mage::getStoreConfig(Mage_Tax_Model_Config::CONFIG_XML_PATH_BASED_ON, $store);
     }
@@ -802,10 +785,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get tax calculation algorithm code
-     *
-     * @return  string
      */
-    public function getCalculationAgorithm(?int $store = null)
+    public function getCalculationAgorithm(?int $store = null): string
     {
         return $this->_config->getAlgorithm($store);
     }
@@ -827,7 +808,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Sales_Model_Order $source
      * @return list<CalculatedTax>
      */
-    public function getCalculatedTaxes($source): array
+    public function getCalculatedTaxes(?Mage_Sales_Model_Order $source): array
     {
         if (Mage::registry('current_invoice')) {
             $current = Mage::registry('current_invoice');
@@ -929,7 +910,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @param Mage_Sales_Model_Order $source
      * @return list<array{tax_amount: float, base_tax_amount: float, hidden_tax_amount?: float, title: string, percent: null}>
      */
-    public function getShippingTax($source): array
+    public function getShippingTax(?Mage_Sales_Model_Order $source): array
     {
         if (Mage::registry('current_invoice')) {
             $current = Mage::registry('current_invoice');
@@ -962,7 +943,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * @return array<array-key, float>
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getAllWeee($source = null): array
+    public function getAllWeee(mixed $source = null): array
     {
         if (Mage::registry('current_invoice')) {
             $source = Mage::registry('current_invoice');

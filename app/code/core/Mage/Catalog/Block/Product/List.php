@@ -24,17 +24,15 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Product Collection
-     *
-     * @var Mage_Catalog_Model_Resource_Product_Collection|null
      */
-    protected $_productCollection;
+    protected ?Mage_Catalog_Model_Resource_Product_Collection $_productCollection = null;
 
     /**
      * Retrieve loaded category collection
      *
      * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    protected function _getProductCollection()
+    protected function _getProductCollection(): ?Mage_Catalog_Model_Resource_Product_Collection
     {
         if (is_null($this->_productCollection)) {
             $layer = $this->getLayer();
@@ -82,7 +80,7 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
      *
      * @return Mage_Catalog_Model_Layer
      */
-    public function getLayer()
+    public function getLayer(): ?Mage_Catalog_Model_Layer
     {
         $layer = Mage::registry('current_layer');
         if ($layer) {
@@ -104,7 +102,7 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
      *
      * @return string
      */
-    public function getMode()
+    public function getMode(): ?string
     {
         return $this->getChild('toolbar')->getCurrentMode();
     }
@@ -114,7 +112,7 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
      * another block (was problem with search result)
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $toolbar = $this->getToolbarBlock();
 
@@ -153,7 +151,7 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
      *
      * @return Mage_Catalog_Block_Product_List_Toolbar|Mage_Core_Block_Abstract
      */
-    public function getToolbarBlock()
+    public function getToolbarBlock(): false|Mage_Core_Block_Abstract
     {
         if ($blockName = $this->getToolbarBlockName()) {
             if ($block = $this->getLayout()->getBlock($blockName)) {
@@ -181,10 +179,9 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function setCollection($collection): static
+    public function setCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $this->_productCollection = $collection;
         return $this;
@@ -200,10 +197,7 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
         return $this;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getPriceBlockTemplate()
+    public function getPriceBlockTemplate(): mixed
     {
         return $this->_getData('price_block_template');
     }

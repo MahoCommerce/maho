@@ -107,7 +107,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
      *
      * @return string
      */
-    public function getOrderWebsiteId(int $orderId)
+    public function getOrderWebsiteId(int $orderId): ?string
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':entity_id' => $orderId];
@@ -125,7 +125,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $transaction)
+    protected function _beforeSave(Mage_Core_Model_Abstract $transaction): static
     {
         $parentTxnId = $transaction->getData('parent_txn_id');
         $txnId       = $transaction->getData('txn_id');

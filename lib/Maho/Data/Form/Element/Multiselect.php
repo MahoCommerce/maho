@@ -34,7 +34,7 @@ class Multiselect extends AbstractElement
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         $name = parent::getName();
         if (!str_contains((string) $name, '[]')) {
@@ -137,7 +137,7 @@ class Multiselect extends AbstractElement
      * @param array<string, mixed> $option
      * @param array<mixed> $selected
      */
-    protected function _optionToHtml($option, array $selected): string
+    protected function _optionToHtml(array|\Maho\DataObject|null $option, array $selected): string
     {
         $html = '<option value="' . $this->_escape($option['value']) . '"';
         $html .= isset($option['title']) ? 'title="' . $this->_escape($option['title']) . '"' : '';

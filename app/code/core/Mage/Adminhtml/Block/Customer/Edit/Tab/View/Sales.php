@@ -96,9 +96,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Sales extends Mage_Adminhtml_B
      * Format price by specified website
      *
      * @param float $price
-     * @param null|int $websiteId
      */
-    public function formatCurrency($price, $websiteId = null): string
+    public function formatCurrency(?float $price, ?int $websiteId = null): string
     {
         return Mage::app()->getWebsite($websiteId)->getBaseCurrency()->format($price);
     }

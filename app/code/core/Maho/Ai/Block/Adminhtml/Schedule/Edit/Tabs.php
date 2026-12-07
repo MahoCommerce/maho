@@ -19,7 +19,7 @@ class Maho_Ai_Block_Adminhtml_Schedule_Edit_Tabs extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): ?static
     {
         $this->addTab('main', 'ai/adminhtml_schedule_edit_tab_main');
         $this->addTab('runs', 'ai/adminhtml_schedule_edit_tab_runs');

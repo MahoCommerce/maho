@@ -19,10 +19,8 @@ class Config
 {
     /**
      * Configuration xml
-     *
-     * @var Element|null
      */
-    protected $_xml = null;
+    protected ?Element $_xml = null;
 
     protected ?string $_cacheId = null;
 
@@ -39,10 +37,8 @@ class Config
 
     /**
      * Cache resource object
-     *
-     * @var Mage_Core_Model_Cache
      */
-    protected $_cache = null;
+    protected ?Mage_Core_Model_Cache $_cache = null;
 
     /**
      * Class name of simplexml elements for this configuration
@@ -62,9 +58,9 @@ class Config
      * Initializes XML for this configuration
      *
      * @see self::setXml
-     * @param string|Element $sourceData
+     * @param string|Element|array<mixed> $sourceData
      */
-    public function __construct($sourceData = null)
+    public function __construct(array|Element|string|null $sourceData = null)
     {
         if (is_null($sourceData)) {
             return;
@@ -95,10 +91,10 @@ class Config
      * Returns node found by the $path
      *
      * @see     Element::descend
-     * @param   string $path
+     * @param   string|array<mixed> $path
      * @return  Element|false
      */
-    public function getNode($path = null)
+    public function getNode(array|string|null $path = null): false|Element|null
     {
         if (!$this->_xml instanceof Element) {
             return false;
@@ -164,7 +160,7 @@ class Config
     /**
      * @return string
      */
-    public function getCacheId()
+    public function getCacheId(): ?string
     {
         return $this->_cacheId;
     }
@@ -205,7 +201,7 @@ class Config
      * @param string|null $data
      * @return $this
      */
-    public function setCacheChecksum($data): static
+    public function setCacheChecksum(false|int|string|null $data): static
     {
         if (is_null($data)) {
             $this->_cacheChecksum = null;
@@ -221,7 +217,7 @@ class Config
      * @param string|false $data
      * @return $this
      */
-    public function updateCacheChecksum($data): static
+    public function updateCacheChecksum(false|int|string $data): static
     {
         if (false === $this->getCacheChecksum()) {
             return $this;
@@ -317,7 +313,7 @@ class Config
      *
      * @return string
      */
-    public function getXmlString()
+    public function getXmlString(): bool|string
     {
         return $this->getNode()->asNiceXml('', false);
     }
@@ -325,7 +321,7 @@ class Config
     /**
      * @return $this
      */
-    public function removeCache()
+    public function removeCache(): static
     {
         $this->_removeCache($this->getCacheId());
         $this->_removeCache($this->getCacheChecksumId());
@@ -333,10 +329,9 @@ class Config
     }
 
     /**
-     * @param string $id
      * @return string|false
      */
-    protected function _loadCache($id)
+    protected function _loadCache(string $id): mixed
     {
         return $this->getCache()->load($id);
     }
@@ -360,7 +355,7 @@ class Config
      * @param string $filePath
      * @return bool
      */
-    public function loadFile(string|false $filePath)
+    public function loadFile(string|false $filePath): bool|static
     {
         if (!strlen($filePath)) {
             return false;
@@ -397,7 +392,7 @@ class Config
      *
      * @param  string $string
      */
-    public function loadString($string): bool
+    public function loadString(?string $string): bool
     {
         if (is_string($string)) {
             $xml = simplexml_load_string($string, $this->_elementClass);
@@ -466,9 +461,8 @@ class Config
      * Stub method for processing file data right after loading the file text
      *
      * @param string $text
-     * @return string
      */
-    public function processFileData($text)
+    public function processFileData(false|string $text): string
     {
         return $text;
     }

@@ -10,17 +10,14 @@
 
 class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_Template implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * @var Mage_Customer_Model_Customer
-     */
-    protected $_customer;
+    protected ?Mage_Customer_Model_Customer $_customer = null;
 
     protected ?Mage_Log_Model_Customer $_customerLog = null;
 
     /**
      * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (!$this->_customer) {
             $this->_customer = Mage::registry('current_customer');
@@ -28,16 +25,14 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return $this->_customer;
     }
 
-    /**
-     * @return string|void
-     */
-    public function getGroupName()
+    public function getGroupName(): ?string
     {
         if ($groupId = $this->getCustomer()->getGroupId()) {
             return Mage::getModel('customer/group')
                 ->load($groupId)
                 ->getCustomerGroupCode();
         }
+        return null;
     }
 
     /**
@@ -149,7 +144,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
     /**
      * @return string
      */
-    public function getBillingAddressHtml()
+    public function getBillingAddressHtml(): ?string
     {
         if ($address = $this->getCustomer()->getPrimaryBillingAddress()) {
             $html = $address->format('html');

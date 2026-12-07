@@ -33,7 +33,7 @@ class Tree
      * @param Node $parentNode
      * @param int $recursionLevel
      */
-    public function load($parentNode = null, $recursionLevel = 0): static
+    public function load(?Node $parentNode = null, ?int $recursionLevel = 0): static
     {
         return $this;
     }
@@ -60,9 +60,8 @@ class Tree
 
     /**
      * @param Node $parent
-     * @return Node
      */
-    public function addNode(Node $node, ?Node $parent = null)
+    public function addNode(Node $node, ?Node $parent = null): Node
     {
         $this->_nodes->add($node);
         $node->setParent($parent);
@@ -101,7 +100,7 @@ class Tree
     /**
      * @return NodeCollection
      */
-    public function getNodes()
+    public function getNodes(): ?NodeCollection
     {
         return $this->_nodes;
     }
@@ -123,7 +122,7 @@ class Tree
     /**
      * @param int $nodeId
      */
-    public function getNodeById($nodeId): ?Node
+    public function getNodeById(int|string|null $nodeId): ?Node
     {
         return $this->_nodes->searchById($nodeId);
     }
@@ -132,7 +131,7 @@ class Tree
      * @param Node $node
      * @return list<Node>
      */
-    public function getPath($node): array
+    public function getPath(float|int|Node|string|null $node): array
     {
         if ($node instanceof Node) {
         } elseif (is_numeric($node)) {

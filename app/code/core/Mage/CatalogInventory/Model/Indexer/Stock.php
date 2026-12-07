@@ -74,7 +74,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
      * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): false|string|null
     {
         return Mage::helper('cataloginventory')->__('Stock Status');
     }
@@ -92,10 +92,10 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
      * Check if event can be matched by process.
      * Overwrote for specific config save, store and store groups save matching
      *
-     * @return bool
+     * @return bool|array<mixed>
      */
     #[\Override]
-    public function matchEvent(Mage_Index_Model_Event $event)
+    public function matchEvent(Mage_Index_Model_Event $event): array|bool|int|string
     {
         $data = $event->getNewData();
         if (isset($data[self::EVENT_MATCH_RESULT_KEY])) {

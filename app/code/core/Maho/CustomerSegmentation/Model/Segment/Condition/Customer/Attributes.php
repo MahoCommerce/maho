@@ -21,7 +21,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Attributes exte
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'email' => Mage::helper('customersegmentation')->__('Email'),

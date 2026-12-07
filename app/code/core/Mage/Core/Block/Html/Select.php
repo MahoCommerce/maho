@@ -60,7 +60,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      * @return $this
      */
     #[\Override]
-    public function setId($id): static
+    public function setId(mixed $id): static
     {
         $this->setData('id', $id);
         return $this;
@@ -72,7 +72,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      * @param string $title Title
      * @return $this
      */
-    public function setTitle($title): static
+    public function setTitle(string $title): static
     {
         $this->setData('title', $title);
         return $this;
@@ -84,7 +84,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      * @return string
      */
     #[\Override]
-    public function getId()
+    public function getId(): mixed
     {
         return $this->getData('id');
     }
@@ -94,7 +94,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      *
      * @return string
      */
-    public function getClass()
+    public function getClass(): ?string
     {
         return $this->getData('class');
     }
@@ -104,7 +104,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      *
      * @return string
      */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         return $this->getData('title');
     }
@@ -211,10 +211,8 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Alias for toHtml()
-     *
-     * @return string
      */
-    public function getHtml()
+    public function getHtml(): string
     {
         return $this->toHtml();
     }
@@ -224,7 +222,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      *
      * @param string $optionValue Value of the option
      */
-    public function calcOptionHash($optionValue): string
+    public function calcOptionHash(int|string|null $optionValue): string
     {
         return sprintf('%u', crc32($this->getName() . $this->getId() . $optionValue));
     }

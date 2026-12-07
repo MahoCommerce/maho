@@ -106,11 +106,8 @@ class Mage_Tax_Model_Config
 
     /**
      * Retrieve config value for store by path
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     * @return mixed
      */
-    protected function _getStoreConfig(string $path, $store)
+    protected function _getStoreConfig(string $path, bool|int|Mage_Core_Model_Store|string|null $store): mixed
     {
         return Mage::getStoreConfig($path, $store);
     }
@@ -218,10 +215,9 @@ class Mage_Tax_Model_Config
     /**
      * Get defined tax calculation algorithm
      *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      * @return  string
      */
-    public function getAlgorithm($store = null)
+    public function getAlgorithm(Mage_Core_Model_Store|bool|int|string|null $store = null): ?string
     {
         return $this->_getStoreConfig(self::XML_PATH_ALGORITHM, $store);
     }
@@ -387,10 +383,8 @@ class Mage_Tax_Model_Config
 
     /**
      * Get display cart zero tax
-     *
-     * @param mixed $store
      */
-    public function displayCartZeroTax($store = null): bool
+    public function displayCartZeroTax(mixed $store = null): bool
     {
         return (bool) $this->_getStoreConfig(self::XML_PATH_DISPLAY_CART_ZERO_TAX, $store);
     }
@@ -558,10 +552,9 @@ class Mage_Tax_Model_Config
     /**
      * Return the config value for self::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      * @return int
      */
-    public function crossBorderTradeEnabled($store = null)
+    public function crossBorderTradeEnabled(Mage_Core_Model_Store|bool|int|string|null $store = null): ?int
     {
         return $this->_getStoreConfig(self::CONFIG_XML_PATH_CROSS_BORDER_TRADE_ENABLED, $store);
     }

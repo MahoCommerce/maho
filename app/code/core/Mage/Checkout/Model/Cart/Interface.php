@@ -38,5 +38,5 @@ interface Mage_Checkout_Model_Cart_Interface
      * @abstract
      * @return Mage_Sales_Model_Quote
      */
-    public function getQuote();
+    public function getQuote(): ?Mage_Sales_Model_Quote;
 }

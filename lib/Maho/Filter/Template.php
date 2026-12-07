@@ -127,7 +127,7 @@ class Template
      *
      * @param string $value
      */
-    public function filter($value): string
+    public function filter(?string $value): string
     {
         if ($value === null) {
             return '';
@@ -213,7 +213,7 @@ class Template
      * @param array<int, string> $construction
      * @return mixed|string
      */
-    public function templateDirective(array $construction)
+    public function templateDirective(array $construction): mixed
     {
         // Processing of {template config_path=... [...]} statement
         $templateParameters = $this->_getIncludeParameters($construction[2]);
@@ -289,7 +289,7 @@ class Template
      * @param string|null $default default value
      * @return string
      */
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable(string $value, ?string $default = '{no_value_defined}'): \DateTimeInterface|string|null
     {
         \Maho\Profiler::start('email_template_proccessing_variables');
         $result = $default;

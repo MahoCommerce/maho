@@ -129,10 +129,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         reset($this->_items);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getIterableItem()
+    public function getIterableItem(): mixed
     {
         $item = current($this->_items);
         next($this->_items);
@@ -147,7 +144,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
      * @param int $limit
      * @return $this
      */
-    public function setItemLimit($type, $limit): static
+    public function setItemLimit(?string $type, ?int $limit): static
     {
         if ((int) $limit > 0) {
             $this->_itemLimits[$type] = (int) $limit;

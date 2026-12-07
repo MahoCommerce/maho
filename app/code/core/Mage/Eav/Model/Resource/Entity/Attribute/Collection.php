@@ -25,13 +25,13 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @var bool|int
      */
-    protected $_addedStoreLabelsFlag = false;
+    protected bool|int|null $_addedStoreLabelsFlag = false;
 
     /**
      * Resource model initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/entity_attribute');
     }
@@ -97,10 +97,10 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Specify attribute set filter
      *
-     * @param int $setId
+     * @param int|array<mixed> $setId
      * @return $this
      */
-    public function setAttributeSetFilter($setId): static
+    public function setAttributeSetFilter(array|int|string|null $setId): static
     {
         if (is_array($setId)) {
             if (!empty($setId)) {
@@ -196,7 +196,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * @param array<int|string> $attributes The attribute IDs
      * @return $this
      */
-    public function setAttributesExcludeFilter($attributes): static
+    public function setAttributesExcludeFilter(array $attributes): static
     {
         return $this->addFieldToFilter('main_table.attribute_id', ['nin' => $attributes]);
     }

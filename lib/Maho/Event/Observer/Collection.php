@@ -36,17 +36,15 @@ class Collection
      *
      * @return array<string, Observer>
      */
-    public function getAllObservers()
+    public function getAllObservers(): ?array
     {
         return $this->_observers;
     }
 
     /**
      * Returns observer by its name
-     *
-     * @return Observer
      */
-    public function getObserverByName(string $observerName)
+    public function getObserverByName(string $observerName): Observer
     {
         return $this->_observers[$observerName];
     }

@@ -18,25 +18,18 @@ class Simple extends DataObject
 {
     /**
      * Start tag for variable in template
-     *
-     * @var string
      */
-    protected $_startTag = '{{';
+    protected string $_startTag = '{{';
 
     /**
      * End tag for variable in template
-     *
-     * @var string
      */
-    protected $_endTag = '}}';
+    protected string $_endTag = '}}';
 
     /**
      * Define start tag and end tag
-     *
-     * @param string $start
-     * @param string $end
      */
-    public function setTags($start, $end): static
+    public function setTags(string $start, string $end): static
     {
         $this->_startTag = $start;
         $this->_endTag = $end;
@@ -47,9 +40,8 @@ class Simple extends DataObject
      * Return result of getData method for matched variables
      *
      * @param array<int, string> $matches
-     * @return mixed
      */
-    protected function _filterDataItem($matches)
+    protected function _filterDataItem(array $matches): mixed
     {
         return $this->getData($matches[1]);
     }
@@ -60,7 +52,7 @@ class Simple extends DataObject
      * @param string $value
      * @return string
      */
-    public function filter($value): ?string
+    public function filter(?string $value): ?string
     {
         return preg_replace_callback(
             '#' . $this->_startTag . '(.*?)' . $this->_endTag . '#',

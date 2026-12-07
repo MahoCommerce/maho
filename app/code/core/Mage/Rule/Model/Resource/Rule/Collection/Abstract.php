@@ -73,7 +73,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @return $this
      */
-    public function addWebsiteFilter($websiteId): static
+    public function addWebsiteFilter(Mage_Core_Model_Website|array|int|string|null $websiteId): static
     {
         $entityInfo = $this->_getAssociatedEntityInfo('website');
         if (!$this->getFlag('is_website_table_joined')) {
@@ -130,7 +130,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @return AssociatedEntityInfo
      */
-    protected function _getAssociatedEntityInfo(string $entityType)
+    protected function _getAssociatedEntityInfo(string $entityType): array
     {
         if (isset($this->_associatedEntitiesMap[$entityType])) {
             return $this->_associatedEntitiesMap[$entityType];

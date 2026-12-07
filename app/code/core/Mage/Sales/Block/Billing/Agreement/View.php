@@ -21,10 +21,8 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Billing Agreement instance
-     *
-     * @var Mage_Sales_Model_Billing_Agreement|null
      */
-    protected $_billingAgreementInstance = null;
+    protected ?Mage_Sales_Model_Billing_Agreement $_billingAgreementInstance = null;
 
     /**
      * Related orders collection
@@ -33,10 +31,8 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve related orders collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Collection
      */
-    public function getRelatedOrders()
+    public function getRelatedOrders(): Mage_Sales_Model_Resource_Order_Collection
     {
         $this->_relatedOrders ??= Mage::getService('sales/order')->addVisibleToCustomerFilter(
             Mage::getResourceModel('sales/order_collection')->addFieldToSelect('*'),
@@ -50,10 +46,9 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
     /**
      * Retrieve order item value by key
      *
-     * @param string $key
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getOrderItemValue(Mage_Sales_Model_Order $order, $key)
+    public function getOrderItemValue(Mage_Sales_Model_Order $order, string $key): array|string|null
     {
         $escape = true;
         switch ($key) {
@@ -120,11 +115,9 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Set data to block
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->_loadPaymentMethods();
         $this->setBackUrl($this->getUrl('*/billing_agreement/'));

@@ -35,7 +35,7 @@ class Mage_Adminhtml_Block_Report_Sales_Coupons_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('period', [
             'header'            => Mage::helper('salesrule')->__('Period'),
@@ -145,7 +145,7 @@ class Mage_Adminhtml_Block_Report_Sales_Coupons_Grid extends Mage_Adminhtml_Bloc
      * Add price rule filter
      *
      * @param Mage_SalesRule_Model_Resource_Report_Collection $collection
-     * @param \Maho\DataObject $filterData
+     * @param Maho\DataObject|null $filterData
      * @return $this
      */
     #[\Override]

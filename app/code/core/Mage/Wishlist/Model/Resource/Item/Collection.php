@@ -61,7 +61,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * @var int|null
      */
-    protected $_itemsQty;
+    protected float|int|null $_itemsQty = null;
 
     /**
      * Whether product name attribute value table is joined in select
@@ -401,7 +401,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      * @param string $productName
      * @return $this
      */
-    public function addProductNameFilter($productName): static
+    public function addProductNameFilter(?string $productName): static
     {
         $this->_joinProductNameTable();
         $this->getSelect()

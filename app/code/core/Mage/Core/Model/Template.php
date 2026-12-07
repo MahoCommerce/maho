@@ -135,5 +135,5 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
      *
      * @return int|string
      */
-    abstract public function getType();
+    abstract public function getType(): int|string|null;
 }

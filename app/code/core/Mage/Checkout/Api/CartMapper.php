@@ -326,7 +326,7 @@ class CartMapper
 
         return [
             'subtotal' => (float) $quote->getSubtotal(),
-            'subtotalInclTax' => (float) array_reduce($quote->getAllVisibleItems(), fn(float $sum, $item) => $sum + (float) $item->getRowTotalInclTax(), 0.0),
+            'subtotalInclTax' => (float) array_reduce($quote->getAllVisibleItems(), fn(float $sum, \Mage_Sales_Model_Quote_Item $item) => $sum + (float) $item->getRowTotalInclTax(), 0.0),
             'subtotalWithDiscount' => (float) $quote->getSubtotalWithDiscount(),
             'discountAmount' => $totalsAddress->getDiscountAmount()
                 ? (float) abs($totalsAddress->getDiscountAmount())

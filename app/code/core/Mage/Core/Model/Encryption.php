@@ -47,10 +47,8 @@ class Mage_Core_Model_Encryption
      * false - a random will be generated
      * integer - a random with specified length will be generated
      * string
-     *
-     * @param mixed $salt
      */
-    public function getHash(#[\SensitiveParameter] string $password, $salt = false): string
+    public function getHash(#[\SensitiveParameter] string $password, bool|int|string $salt = false): string
     {
         if (is_int($salt)) {
             $salt = $this->_helper->getRandomString($salt);
@@ -72,9 +70,8 @@ class Mage_Core_Model_Encryption
      * Hash a string
      *
      * @param string $data
-     * @param int $version
      */
-    public function hash(#[\SensitiveParameter] $data, $version = self::HASH_VERSION_MD5): string
+    public function hash(#[\SensitiveParameter] ?string $data, int $version = self::HASH_VERSION_MD5): string
     {
         if (self::HASH_VERSION_LATEST === $version) {
             return password_hash($data, PASSWORD_DEFAULT);
@@ -112,9 +109,8 @@ class Mage_Core_Model_Encryption
      *
      * @param string $password
      * @param string $hash
-     * @param int $version
      */
-    public function validateHashByVersion(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash, $version = self::HASH_VERSION_MD5): bool
+    public function validateHashByVersion(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash, int $version = self::HASH_VERSION_MD5): bool
     {
         if ($version == self::HASH_VERSION_LATEST) {
             return password_verify($password, $hash);

@@ -55,7 +55,7 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('filter_in_role_users', [
             'header_css_class' => 'a-center',
@@ -172,10 +172,8 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
 
     /**
      * Get users
-     *
-     * @param bool $json
      */
-    public function getUsers($json = false): array|string
+    public function getUsers(bool $json = false): array|string
     {
         $users = $this->getData('users');
 

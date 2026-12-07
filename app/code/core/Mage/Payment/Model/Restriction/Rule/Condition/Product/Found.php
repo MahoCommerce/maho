@@ -41,7 +41,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
      * @return ConditionArray
      */
     #[\Override]
-    public function asArray(array $arrAttributes = [])
+    public function asArray(array $arrAttributes = []): ?array
     {
         $out = parent::asArray();
         $out['attribute'] = $this->getAttribute();

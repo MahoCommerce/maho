@@ -40,7 +40,7 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
      *
      * @return string
      */
-    public function getWishlistTable()
+    public function getWishlistTable(): ?string
     {
         return $this->_wishlistTable;
     }
@@ -74,7 +74,7 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
      *
      * @return false|string|null
      */
-    public function getSharedCount()
+    public function getSharedCount(): false|string|null
     {
         /** @var Mage_Customer_Model_Resource_Customer_Collection $collection */
         $collection = Mage::getResourceModel('customer/customer_collection');

@@ -38,7 +38,7 @@ class Mage_Sales_Model_Service_Order
     /**
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
@@ -53,10 +53,7 @@ class Mage_Sales_Model_Service_Order
         return $this;
     }
 
-    /**
-     * @param mixed $value
-     */
-    protected function _getLocaleNumber($value): ?float
+    protected function _getLocaleNumber(mixed $value): ?float
     {
         return Mage::app()->getLocale()->getNumber($value);
     }

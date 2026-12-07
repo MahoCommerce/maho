@@ -15,23 +15,17 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
      *
      * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Invoice $invoice
-     */
-    public function getPrintInvoiceUrl($invoice): string
+    public function getPrintInvoiceUrl(Mage_Sales_Model_Order_Invoice $invoice): string
     {
         return Mage::getUrl('*/*/printInvoice', ['invoice_id' => $invoice->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getPrintAllInvoicesUrl($order): string
+    public function getPrintAllInvoicesUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/printInvoice', ['order_id' => $order->getId()]);
     }
@@ -39,10 +33,9 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
     /**
      * Get html of invoice totals block
      *
-     * @param   Mage_Sales_Model_Order_Invoice $invoice
      * @return  string
      */
-    public function getInvoiceTotalsHtml($invoice)
+    public function getInvoiceTotalsHtml(Mage_Sales_Model_Order_Invoice $invoice): ?string
     {
         $html = '';
         $totals = $this->getChild('invoice_totals');
@@ -56,10 +49,9 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
     /**
      * Get html of invoice comments block
      *
-     * @param   Mage_Sales_Model_Order_Invoice $invoice
      * @return  string
      */
-    public function getInvoiceCommentsHtml($invoice)
+    public function getInvoiceCommentsHtml(Mage_Sales_Model_Order_Invoice $invoice): ?string
     {
         $html = '';
         $comments = $this->getChild('invoice_comments');

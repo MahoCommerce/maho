@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Grandtotal extends Mage_Adminhtml_Block_Sales_Order_Create_Totals_Default
 {
     #[\Override]
-    protected $_template = 'sales/order/create/totals/grandtotal.phtml';
+    protected ?string $_template = 'sales/order/create/totals/grandtotal.phtml';
 
     public function includeTax(): bool
     {
