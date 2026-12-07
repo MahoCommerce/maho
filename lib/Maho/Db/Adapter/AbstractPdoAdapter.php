@@ -358,7 +358,21 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
                 throw new \RuntimeException('The database rolled back the transaction before commit', 0, $cause);
             }
             $this->_debugTimer();
-            $this->_connection->commit();
+            try {
+                $this->_connection->commit();
+            } catch (\Throwable $e) {
+                // DBAL forgets the transaction when the COMMIT fails, but the database can still hold it open.
+                try {
+                    $native = $this->_connection->getNativeConnection();
+                    if ($native instanceof \PDO && $native->inTransaction()) {
+                        $native->rollBack();
+                    }
+                } catch (\Throwable) {
+                    $this->_disconnect();
+                }
+                $this->_finishImplicitRollback();
+                throw $e;
+            }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'COMMIT');
             $this->_committedCallbacks = array_merge($this->_committedCallbacks, $this->_transactionCallbacks);
             $this->_transactionCallbacks = [];

@@ -205,3 +205,29 @@ it('never runs the commit callbacks of a transaction that a deadlock rolled back
 
     expect($callbacks)->toBe(['next']);
 });
+
+it('ends the transaction when the COMMIT fails', function (): void {
+    $connection = $this->createMock(Connection::class);
+    $connection->expects($this->exactly(2))->method('beginTransaction');
+    $connection->method('commit')->willThrowException(
+        new DeadlockException(new class ('Deadlock at commit') extends AbstractException {}, null),
+    );
+    $pdo = $this->createMock(PDO::class);
+    $pdo->method('inTransaction')->willReturn(true);
+    $pdo->expects($this->once())->method('rollBack');
+    $connection->method('getNativeConnection')->willReturn($pdo);
+    $adapter = new TransactionStateAdapter($connection);
+    $resource = transactionStateResource($adapter);
+    $callbacks = [];
+
+    $resource->beginTransaction()->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'lost';
+    });
+    expect(fn() => $resource->commit())->toThrow(DeadlockException::class)
+        ->and($adapter->getTransactionLevel())->toBe(0);
+
+    $adapter->beginTransaction();
+    expect($adapter->getTransactionLevel())->toBe(1)
+        ->and($callbacks)->toBe([]);
+    $adapter->rollBack();
+});
