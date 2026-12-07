@@ -247,3 +247,14 @@ it('runs the commit callbacks when the outer transaction commits through the ada
     $adapter->commit();
     expect($callbacks)->toBe(['saved']);
 });
+
+it('runs a commit callback at once when no transaction is open', function (): void {
+    $adapter = new TransactionStateAdapter($this->createMock(Connection::class));
+    $callbacks = [];
+
+    transactionStateResource($adapter)->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'now';
+    });
+
+    expect($callbacks)->toBe(['now']);
+});

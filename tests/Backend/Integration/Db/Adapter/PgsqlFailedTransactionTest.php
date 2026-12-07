@@ -26,6 +26,7 @@ afterEach(function () {
         while ($this->adapter->getTransactionLevel() > 0) {
             $this->adapter->rollBack();
         }
+        $this->adapter->releaseLock('test_failed_transaction');
         $this->adapter->query('DROP TABLE IF EXISTS test_failed_transaction');
     }
 });
@@ -59,4 +60,16 @@ it('keeps the caller levels and works again after the caller rolls back', functi
 
     $this->adapter->query('INSERT INTO test_failed_transaction (id) VALUES (2)');
     expect((int) $this->adapter->fetchOne('SELECT COUNT(*) FROM test_failed_transaction'))->toBe(1);
+});
+
+it('releases a named lock after an error ends the transaction', function () {
+    expect($this->adapter->getLock('test_failed_transaction'))->toBeTrue();
+    $this->adapter->beginTransaction();
+
+    expect(fn() => $this->adapter->query('SELECT 1 FROM test_table_that_does_not_exist'))
+        ->toThrow(DriverException::class);
+    expect($this->adapter->releaseLock('test_failed_transaction'))->toBeTrue();
+
+    $this->adapter->rollBack();
+    expect($this->adapter->isLocked('test_failed_transaction'))->toBeFalse();
 });

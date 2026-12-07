@@ -116,9 +116,9 @@ it('refuses a received message on the worker bus while a transaction is open', f
     $connection = queueAdapter();
     $connection->beginTransaction();
     try {
-        // stdClass has no handler, so a bus without the cleanup step fails with another exception and sends nothing.
+        // stdClass has no handler. Without the cleanup step, the bus throws another LogicException, so the test checks the message.
         expect(fn() => QueueManager::bus()->dispatch(new Envelope(new stdClass(), [new ReceivedStamp('db')])))
-            ->toThrow(LogicException::class);
+            ->toThrow(LogicException::class, 'A database transaction is still open');
     } finally {
         $connection->rollBack();
     }
