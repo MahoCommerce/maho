@@ -168,7 +168,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
          * Try to detect product id by sku if id is not declared
          */
         if (!$object->getId() && $object->getSku()) {
-            $object->setId($this->getIdBySku($object->getSku()));
+            $object->setId($this->getIdBySku($object->getSku()) ?: null);
         }
 
         /**

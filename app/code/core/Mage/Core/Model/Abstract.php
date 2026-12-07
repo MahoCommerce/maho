@@ -165,10 +165,10 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Retrieve model object identifier
+     * Retrieve the raw value of the identifier field
      */
     #[\Override]
-    public function getId(): int|string|null
+    public function getId(): mixed
     {
         $fieldName = $this->getIdFieldName();
         if ($fieldName) {
