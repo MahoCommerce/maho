@@ -5,7 +5,7 @@
     xmlns="https://www.phpdoc.org"
     xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/phpDocumentor/phpDocumentor/master/data/xsd/phpdoc.xsd"
 >
-    <title>Maho API Reference</title>
+    <title>Maho</title>
     <paths>
         <output>phpdoc</output>
     </paths>
