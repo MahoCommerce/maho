@@ -29,15 +29,17 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Resource instance
+     *
+     * @var Mage_Core_Model_Resource_Db_Abstract|null
      */
-    protected ?Mage_Core_Model_Resource_Db_Abstract $_resource = null;
+    protected $_resource;
 
     /**
      * Fields to select in query
      *
      * @var array<int|string, string>|null the fields of the main table, by alias, or by position for a field without alias
      */
-    protected ?array $_fieldsToSelect         = null;
+    protected $_fieldsToSelect         = null;
 
     /**
      * Fields initial fields to select like id_field
@@ -429,8 +431,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Retrieve table name
      *
      * @param string $table
+     * @return string
      */
-    public function getTable($table): string
+    public function getTable($table)
     {
         return $this->getResource()->getTable($table);
     }

@@ -34,8 +34,9 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      * Retrieve Product Attribute by code
      *
      * @param string $attributeCode
+     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getProductAttribute($attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
+    public function getProductAttribute($attributeCode)
     {
         return $this->_getResource()->getProductAttribute($attributeCode);
     }

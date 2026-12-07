@@ -69,8 +69,10 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Check block is readonly.
+     *
+     * @return bool
      */
-    public function isReadonly(): bool
+    public function isReadonly()
     {
         $customer = Mage::registry('current_customer');
         return $customer->isReadonly();

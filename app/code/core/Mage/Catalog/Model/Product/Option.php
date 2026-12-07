@@ -249,9 +249,9 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Group model factory
      *
-     * @param string|bool|int|list<string>|null $type Option type
+     * @param string $type Option type
      */
-    public function groupFactory(string|bool|int|array|null $type): Mage_Catalog_Model_Product_Option_Type_Default
+    public function groupFactory($type): Mage_Catalog_Model_Product_Option_Type_Default
     {
         $group = $this->getGroupByType($type);
         if (!empty($group)) {
@@ -480,8 +480,10 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * get Product Option Collection
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Option_Collection
      */
-    public function getProductOptionCollection(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Resource_Product_Option_Collection
+    public function getProductOptionCollection(Mage_Catalog_Model_Product $product)
     {
         $storeId = $product->getPriceStoreId();
         $collection = $this->getCollection()

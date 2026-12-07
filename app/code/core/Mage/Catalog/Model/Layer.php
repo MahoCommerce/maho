@@ -66,8 +66,10 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve current layer product collection
+     *
+     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProductCollection(): Mage_Catalog_Model_Resource_Product_Collection
+    public function getProductCollection()
     {
         $categoryId = (int) $this->getCurrentCategory()->getId();
         if (isset($this->_productCollections[$categoryId])) {

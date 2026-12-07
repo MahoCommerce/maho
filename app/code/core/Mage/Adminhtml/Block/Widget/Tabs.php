@@ -64,8 +64,10 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * retrieve destination html element id
+     *
+     * @return string
      */
-    public function getDestElementId(): string
+    public function getDestElementId()
     {
         return $this->_destElementId;
     }
@@ -272,7 +274,11 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
         return ($withPrefix ? $this->getId() . '_' : '') . $tab->getId();
     }
 
-    public function canShowTab(\Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab): bool
+    /**
+     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
+     * @return bool
+     */
+    public function canShowTab($tab)
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->canShowTab();
@@ -323,8 +329,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
+     * @return string
      */
-    public function getTabClass($tab): string
+    public function getTabClass($tab)
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             if (method_exists($tab, 'getTabClass')) {
@@ -365,11 +372,8 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Mark tabs as dependent of each other
      * Arbitrary number of tabs can be specified, but at least two
-     *
-     * @param string $tabOneId
-     * @param string $tabTwoId
      */
-    public function bindShadowTabs($tabOneId, $tabTwoId): void
+    public function bindShadowTabs(string $tabOneId, string $tabTwoId): void
     {
         $tabs = [];
         $args = func_get_args();

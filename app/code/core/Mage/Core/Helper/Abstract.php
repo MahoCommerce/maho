@@ -30,8 +30,10 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Retrieve request object
+     *
+     * @return Mage_Core_Controller_Request_Http
      */
-    protected function _getRequest(): Mage_Core_Controller_Request_Http
+    protected function _getRequest()
     {
         if (!$this->_request) {
             $this->_request = Mage::app()->getRequest();
@@ -113,8 +115,9 @@ abstract class Mage_Core_Helper_Abstract
      * Check is module exists and enabled in global config.
      *
      * @param string $moduleName the full module name, example Mage_Core
+     * @return bool
      */
-    public function isModuleEnabled($moduleName = null): bool
+    public function isModuleEnabled($moduleName = null)
     {
         $moduleName ??= $this->_getModuleName();
 
@@ -305,8 +308,9 @@ abstract class Mage_Core_Helper_Abstract
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
      *
      * @param string $data
+     * @return string
      */
-    public function quoteEscape($data, bool $addSlashes = false): string
+    public function quoteEscape($data, bool $addSlashes = false)
     {
         if (!$data) {
             return $data;
@@ -406,7 +410,7 @@ abstract class Mage_Core_Helper_Abstract
      * @param list<string> $arrayKeys keys of the array being checked that are excluded and included in the check
      * @param bool $skipTags skip transferred array keys, if false then check only them
      */
-    public function hasTags(string|array $data, array $arrayKeys = [], bool $skipTags = true): bool
+    public function hasTags($data, array $arrayKeys = [], bool $skipTags = true): bool
     {
         if (is_array($data)) {
             foreach ($data as $key => $item) {

@@ -107,6 +107,14 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
         return Mage::registry('current_convert_profile');
     }
     /**
+     * Generating form key
+     */
+    #[\Override]
+    public function getFormKey(): string
+    {
+        return Mage::getSingleton('core/session')->getFormKey();
+    }
+    /**
      * Return batch model and initialize it if need
      */
     public function getBatchModel(): Mage_Dataflow_Model_Batch

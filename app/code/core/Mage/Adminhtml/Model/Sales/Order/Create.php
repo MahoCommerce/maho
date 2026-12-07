@@ -77,8 +77,10 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Re-collect quote flag
+     *
+     * @var bool
      */
-    protected ?bool $_needCollect = null;
+    protected $_needCollect;
 
     /**
      * Re-collect cart flag

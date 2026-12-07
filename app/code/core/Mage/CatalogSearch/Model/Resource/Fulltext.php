@@ -640,8 +640,10 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve Product Type Instance
+     *
+     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    protected function _getProductTypeInstance(string $typeId): Mage_Catalog_Model_Product_Type_Abstract
+    protected function _getProductTypeInstance(string $typeId)
     {
         if (!isset($this->_productTypes[$typeId])) {
             $productEmulator = $this->_getProductEmulator();
@@ -926,8 +928,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * Retrieve Date value for store
      *
      * @param string $date
+     * @return string|null
      */
-    protected function _getStoreDate(int $storeId, $date = null): ?string
+    protected function _getStoreDate(int $storeId, $date = null)
     {
         if (is_empty_date($date)) {
             return null;

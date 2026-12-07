@@ -18,8 +18,10 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Generated buttons html cache
+     *
+     * @var string
      */
-    protected ?string $_buttonsHtml = null;
+    protected $_buttonsHtml;
 
     #[\Override]
     protected function _prepareLayout()
@@ -189,24 +191,30 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Get current urlrewrite instance id
+     *
+     * @return int
      */
-    public function getUrlrewriteId(): int
+    public function getUrlrewriteId()
     {
         return Mage::registry('current_urlrewrite')->getId();
     }
 
     /**
      * Get current product instance id
+     *
+     * @return int
      */
-    public function getProductId(): int
+    public function getProductId()
     {
         return Mage::registry('current_product')->getId();
     }
 
     /**
      * Return current category instance id
+     *
+     * @return int
      */
-    public function getCategoryId(): int
+    public function getCategoryId()
     {
         return Mage::registry('current_category')->getId();
     }

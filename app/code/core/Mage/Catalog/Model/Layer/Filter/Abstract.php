@@ -21,8 +21,10 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 {
     /**
      * Request variable name with filter value
+     *
+     * @var string
      */
-    protected ?string $_requestVar = null;
+    protected $_requestVar;
 
     /**
      * Array of filter items

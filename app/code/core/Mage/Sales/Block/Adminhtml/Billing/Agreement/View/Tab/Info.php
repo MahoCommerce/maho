@@ -74,9 +74,11 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Info extends Mage_Ad
 
     /**
      * Set data to block
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         $agreement = $this->_getBillingAgreement();
         $this->setReferenceId($agreement->getReferenceId());

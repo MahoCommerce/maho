@@ -93,7 +93,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
      * @return false|\Maho\DataObject
      * @throws Exception
      */
-    public function getPreviusImage(): false|\Maho\DataObject
+    public function getPreviusImage()
     {
         $current = $this->getCurrentImage();
         if (!$current) {
@@ -113,7 +113,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
      * @return false|\Maho\DataObject
      * @throws Exception
      */
-    public function getNextImage(): false|\Maho\DataObject
+    public function getNextImage()
     {
         $current = $this->getCurrentImage();
         if (!$current) {

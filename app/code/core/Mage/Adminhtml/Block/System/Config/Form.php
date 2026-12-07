@@ -457,8 +457,10 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Return config root node for current scope
+     *
+     * @return \Maho\Simplexml\Element
      */
-    public function getConfigRoot(): \Maho\Simplexml\Element
+    public function getConfigRoot()
     {
         if (empty($this->_configRoot)) {
             $this->_configRoot = Mage::getSingleton('adminhtml/config_data')->getConfigRoot();
@@ -468,8 +470,10 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Set "original_data" array to the element, composed from nodes with scalar values
+     *
+     * @param \Maho\Simplexml\Element $xmlElement
      */
-    protected function _prepareFieldOriginalData(\Maho\Data\Form\Element\AbstractElement $field, \Maho\Simplexml\Element $xmlElement): void
+    protected function _prepareFieldOriginalData(\Maho\Data\Form\Element\AbstractElement $field, $xmlElement): void
     {
         $originalData = [];
         foreach ($xmlElement as $key => $value) {
@@ -512,8 +516,11 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare additional comment for field like tooltip
+     *
+     * @param Mage_Core_Model_Config_Element $element
+     * @return string
      */
-    protected function _prepareFieldTooltip(Mage_Core_Model_Config_Element $element, string $helper): string
+    protected function _prepareFieldTooltip($element, string $helper)
     {
         if ($element->tooltip) {
             return Mage::helper($helper)->__((string) $element->tooltip);
@@ -589,8 +596,10 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Checking field visibility
+     *
+     * @param \Maho\Simplexml\Element $field
      */
-    protected function _canShowField(\Maho\Simplexml\Element $field): bool
+    protected function _canShowField($field): bool
     {
         $ifModuleEnabled = trim((string) $field->if_module_enabled);
         if ($ifModuleEnabled && !$this->isModuleEnabled($ifModuleEnabled)) {
@@ -630,8 +639,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      * Retrieve label for scope
      *
      * @param Mage_Core_Model_Config_Element $element
+     * @return string
      */
-    public function getScopeLabel($element): string
+    public function getScopeLabel($element)
     {
         if ((int) $element->show_in_store === 1) {
             return $this->_scopeLabels[self::SCOPE_STORES];

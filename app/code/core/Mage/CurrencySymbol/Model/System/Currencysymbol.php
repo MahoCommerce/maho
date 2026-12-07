@@ -22,8 +22,10 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
 
     /**
      * Store id
+     *
+     * @var int|null
      */
-    protected ?int $_storeId = null;
+    protected $_storeId;
 
     /**
      * Website id

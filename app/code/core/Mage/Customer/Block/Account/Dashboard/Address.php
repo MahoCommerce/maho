@@ -15,7 +15,10 @@ class Mage_Customer_Block_Account_Dashboard_Address extends Mage_Core_Block_Temp
         return Mage::getSingleton('customer/session')->getCustomer();
     }
 
-    public function getPrimaryShippingAddressHtml(): ?string
+    /**
+     * @return string|null
+     */
+    public function getPrimaryShippingAddressHtml()
     {
         $address = $this->getCustomer()->getPrimaryShippingAddress();
 
@@ -25,7 +28,10 @@ class Mage_Customer_Block_Account_Dashboard_Address extends Mage_Core_Block_Temp
         return Mage::helper('customer')->__('You have not set a default shipping address.');
     }
 
-    public function getPrimaryBillingAddressHtml(): ?string
+    /**
+     * @return string|null
+     */
+    public function getPrimaryBillingAddressHtml()
     {
         $address = $this->getCustomer()->getPrimaryBillingAddress();
 

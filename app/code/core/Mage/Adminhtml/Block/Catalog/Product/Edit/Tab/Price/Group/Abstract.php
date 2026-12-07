@@ -49,9 +49,11 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Render HTML
+     *
+     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
+    public function render(\Maho\Data\Form\Element\AbstractElement $element)
     {
         $this->setElement($element);
         return $this->toHtml();

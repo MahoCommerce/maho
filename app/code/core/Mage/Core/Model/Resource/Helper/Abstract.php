@@ -44,8 +44,10 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Retrieve connection for read data
+     *
+     * @return Maho\Db\Adapter\AdapterInterface
      */
-    protected function _getReadAdapter(): Maho\Db\Adapter\AdapterInterface
+    protected function _getReadAdapter()
     {
         $this->_readAdapter ??= $this->_getConnection('read');
 
@@ -54,8 +56,10 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Retrieve connection for write data
+     *
+     * @return Maho\Db\Adapter\AdapterInterface
      */
-    protected function _getWriteAdapter(): Maho\Db\Adapter\AdapterInterface
+    protected function _getWriteAdapter()
     {
         $this->_writeAdapter ??= $this->_getConnection('write');
 

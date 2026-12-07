@@ -965,8 +965,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
      * @param string $countryCode
      * @param string $regionCode
      * @param string $postCode
+     * @return string
      */
-    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode): string
+    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode)
     {
         //for UPS, puerto rico state for US will assume as puerto rico country
         if ($countryCode == self::USA_COUNTRY_ID && ($postCode == '00912' || $regionCode == self::PUERTORICO_COUNTRY_ID)) {

@@ -133,8 +133,10 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
 
     /**
      * Render array cell for JavaScript template
+     *
+     * @return string
      */
-    protected function _renderCellTemplate(string $columnName): string
+    protected function _renderCellTemplate(string $columnName)
     {
         if (empty($this->_columns[$columnName])) {
             throw new Exception('Wrong column name specified.');
@@ -181,9 +183,11 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
 
     /**
      * Render block HTML
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!$this->_isPreparedToRender) {
             $this->_prepareToRender();

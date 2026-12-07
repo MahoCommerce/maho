@@ -63,7 +63,10 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
         return $block;
     }
 
-    public function renderTotal(Mage_Sales_Model_Quote_Address_Total $total, ?string $area = null, int $colspan = 1): string
+    /**
+     * @return string
+     */
+    public function renderTotal(Mage_Sales_Model_Quote_Address_Total $total, ?string $area = null, int $colspan = 1)
     {
         $code = $total->getCode();
         if ($total->getAs()) {

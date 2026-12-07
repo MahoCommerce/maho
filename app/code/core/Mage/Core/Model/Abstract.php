@@ -32,7 +32,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      *
      * @var array<string, mixed>|null
      */
-    protected ?array $_origData = null;
+    protected $_origData;
 
     /**
      * Name of the resource model
@@ -159,9 +159,11 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve identifier field name for model
+     *
+     * @return string
      */
     #[\Override]
-    public function getIdFieldName(): string
+    public function getIdFieldName()
     {
         if (!($fieldName = parent::getIdFieldName())) {
             $fieldName = $this->_getResource()->getIdFieldName();
@@ -204,8 +206,10 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve model resource name
+     *
+     * @return string
      */
-    public function getResourceName(): string
+    public function getResourceName()
     {
         return $this->_resourceName;
     }
@@ -304,8 +308,10 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Check whether model has changed data.
      * Can be overloaded in child classes to perform advanced check whether model needs to be saved
      * e.g. using resourceModel->hasDataChanged() or any other technique
+     *
+     * @return bool
      */
-    protected function _hasModelChanged(): bool
+    protected function _hasModelChanged()
     {
         return $this->hasDataChanges();
     }

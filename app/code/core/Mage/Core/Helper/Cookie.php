@@ -29,18 +29,24 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
 
     /**
      * Store instance
+     *
+     * @var Mage_Core_Model_Store
      */
-    protected ?Mage_Core_Model_Store $_currentStore = null;
+    protected $_currentStore;
 
     /**
      * Cookie instance
+     *
+     * @var Mage_Core_Model_Cookie
      */
-    protected ?Mage_Core_Model_Cookie $_cookieModel = null;
+    protected $_cookieModel;
 
     /**
      * Website instance
+     *
+     * @var Mage_Core_Model_Website
      */
-    protected ?Mage_Core_Model_Website $_website = null;
+    protected $_website;
 
     /**
      * Initializes store, cookie and website objects.

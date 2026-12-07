@@ -19,8 +19,10 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 {
     /**
      * Purchased Separately Attribute cache
+     *
+     * @var Mage_Catalog_Model_Resource_Eav_Attribute|null
      */
-    protected ?Mage_Catalog_Model_Resource_Eav_Attribute $_purchasedSeparatelyAttribute = null;
+    protected $_purchasedSeparatelyAttribute = null;
 
     /**
      * Class constructor
@@ -45,8 +47,10 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Retrieve Purchased Separately Attribute object
+     *
+     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getPurchasedSeparatelyAttribute(): Mage_Catalog_Model_Resource_Eav_Attribute
+    public function getPurchasedSeparatelyAttribute()
     {
         if ($this->_purchasedSeparatelyAttribute === null) {
             $attributeCode = 'links_purchased_separately';
@@ -78,8 +82,10 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Retrieve Add button HTML
+     *
+     * @return string
      */
-    public function getAddButtonHtml(): string
+    public function getAddButtonHtml()
     {
         $addButton = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([

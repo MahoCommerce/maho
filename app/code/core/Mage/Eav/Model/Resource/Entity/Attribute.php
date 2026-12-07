@@ -22,7 +22,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @var array<int|string, array<string, array<string, DbValue>>>
      */
-    protected static array $_entityAttributes     = [];
+    protected static $_entityAttributes     = [];
 
     #[\Override]
     protected function _construct(): void
@@ -456,8 +456,10 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Retrieve additional attribute table name for specified entity type
+     *
+     * @return string
      */
-    public function getAdditionalAttributeTable(int $entityTypeId): string
+    public function getAdditionalAttributeTable(int $entityTypeId)
     {
         return Mage::getResourceSingleton('eav/entity_type')->getAdditionalAttributeTable($entityTypeId);
     }

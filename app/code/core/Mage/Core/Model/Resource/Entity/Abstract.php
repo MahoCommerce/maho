@@ -18,7 +18,7 @@ abstract class Mage_Core_Model_Resource_Entity_Abstract
      *
      * @var \Maho\Simplexml\Config|array{}
      */
-    protected \Maho\Simplexml\Config|array $_config = [];
+    protected $_config = [];
 
     /**
      * Set config

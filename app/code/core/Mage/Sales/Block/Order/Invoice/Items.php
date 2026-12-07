@@ -40,8 +40,9 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
      * Get html of invoice totals block
      *
      * @param   Mage_Sales_Model_Order_Invoice $invoice
+     * @return  string
      */
-    public function getInvoiceTotalsHtml($invoice): string
+    public function getInvoiceTotalsHtml($invoice)
     {
         $html = '';
         $totals = $this->getChild('invoice_totals');
@@ -56,8 +57,9 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
      * Get html of invoice comments block
      *
      * @param   Mage_Sales_Model_Order_Invoice $invoice
+     * @return  string
      */
-    public function getInvoiceCommentsHtml($invoice): string
+    public function getInvoiceCommentsHtml($invoice)
     {
         $html = '';
         $comments = $this->getChild('invoice_comments');

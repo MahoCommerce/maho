@@ -12,13 +12,17 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 {
     /**
      * Users table
+     *
+     * @var string
      */
-    protected ?string $_usersTable = null;
+    protected $_usersTable;
 
     /**
      * Rule table
+     *
+     * @var string
      */
-    protected ?string $_ruleTable = null;
+    protected $_ruleTable;
 
     #[\Override]
     protected function _construct(): void

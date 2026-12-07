@@ -89,13 +89,17 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Website default group
+     *
+     * @var Mage_Core_Model_Store_Group
      */
-    protected ?Mage_Core_Model_Store_Group $_defaultGroup = null;
+    protected $_defaultGroup;
 
     /**
      * Website default store
+     *
+     * @var Mage_Core_Model_Store
      */
-    protected ?Mage_Core_Model_Store $_defaultStore = null;
+    protected $_defaultStore;
 
     /**
      * is can delete website
@@ -217,8 +221,10 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Group collection object with website filter
+     *
+     * @return Mage_Core_Model_Resource_Store_Group_Collection
      */
-    public function getGroupCollection(): Mage_Core_Model_Resource_Store_Group_Collection
+    public function getGroupCollection()
     {
         return Mage::getModel('core/store_group')
             ->getCollection()
@@ -322,8 +328,10 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with website filter
+     *
+     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
+    public function getStoreCollection()
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -488,8 +496,9 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * Select fields website_id, store_id
      *
      * @param bool $withDefault include/exclude default admin website
+     * @return Maho\Db\Select
      */
-    public function getDefaultStoresSelect($withDefault = false): Maho\Db\Select
+    public function getDefaultStoresSelect($withDefault = false)
     {
         return $this->getResource()->getDefaultStoresSelect($withDefault);
     }

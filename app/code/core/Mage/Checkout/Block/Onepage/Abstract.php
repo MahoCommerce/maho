@@ -24,8 +24,10 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * Get logged in customer
+     *
+     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer(): Mage_Customer_Model_Customer
+    public function getCustomer()
     {
         if (empty($this->_customer)) {
             $this->_customer = Mage::getSingleton('customer/session')->getCustomer();

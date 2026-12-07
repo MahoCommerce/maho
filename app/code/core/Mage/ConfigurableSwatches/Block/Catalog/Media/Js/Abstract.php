@@ -109,9 +109,11 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
     /**
      * Prevent actual block render if we are disabled, and i.e. via the module
      * config as opposed to the advanced module settings page
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!Mage::helper('configurableswatches')->isEnabled()) { // functionality disabled
             return ''; // do not render block

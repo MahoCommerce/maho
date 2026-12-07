@@ -75,7 +75,7 @@ class Mage_Review_Block_Form extends Mage_Core_Block_Template
      * @return Mage_Rating_Model_Resource_Rating_Collection|null null when Mage_Rating is disabled
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRatings(): ?Mage_Rating_Model_Resource_Rating_Collection
+    public function getRatings()
     {
         if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
             return null;

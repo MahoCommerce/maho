@@ -184,8 +184,10 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Getter for single store mode check
+     *
+     * @return bool
      */
-    protected function isSingleStoreMode(): bool
+    protected function isSingleStoreMode()
     {
         return Mage::app()->isSingleStoreMode();
     }

@@ -10,7 +10,10 @@
 
 class Mage_Core_Model_App_Emulation
 {
-    protected ?Mage_Core_Model_App $_app = null;
+    /**
+     * @var Mage_Core_Model_App
+     */
+    protected $_app;
 
     /**
      * @param array{app?: Mage_Core_Model_App} $args

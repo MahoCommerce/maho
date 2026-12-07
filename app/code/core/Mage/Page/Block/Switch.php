@@ -140,9 +140,10 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     }
 
     /**
+     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreCode(): string
+    public function getCurrentStoreCode()
     {
         return Mage::app()->getStore()->getCode();
     }

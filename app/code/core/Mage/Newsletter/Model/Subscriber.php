@@ -212,7 +212,7 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
      * @param string $subscriberEmail
      * @return $this
      */
-    public function loadByEmail(?string $subscriberEmail): static
+    public function loadByEmail($subscriberEmail): static
     {
         $this->addData($this->getResource()->loadByEmail($subscriberEmail));
         return $this;

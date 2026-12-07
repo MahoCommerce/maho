@@ -74,13 +74,17 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Customer group id
+     *
+     * @var int|null
      */
-    protected ?int $_customerGroupId = null;
+    protected $_customerGroupId;
 
     /**
      * Whether index events should be processed immediately
+     *
+     * @var bool
      */
-    protected bool $_processIndexEvents = true;
+    protected $_processIndexEvents = true;
 
     #[\Override]
     protected function _construct(): void

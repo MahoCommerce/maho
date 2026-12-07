@@ -27,8 +27,10 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
     /**
      * Type of link
+     *
+     * @var string
      */
-    protected string $_linkType        = self::LINK_TYPE_FILE;
+    protected $_linkType        = self::LINK_TYPE_FILE;
 
     /**
      * Resource file: a URL, or for a file link its path on the downloadable mount

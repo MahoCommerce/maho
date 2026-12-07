@@ -277,7 +277,7 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     /**
      * @param string $code
      */
-    public function checkSectionPermissions(?string $code = null): bool
+    public function checkSectionPermissions($code = null): bool
     {
         static $permissions;
 

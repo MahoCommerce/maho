@@ -1130,8 +1130,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Public access to _addTransaction method
+     *
+     * @return null|Mage_Sales_Model_Order_Payment_Transaction
      */
-    public function addTransaction(string $type, ?Mage_Sales_Model_Abstract $salesDocument = null, bool $failsafe = false, ?string $message = null): ?Mage_Sales_Model_Order_Payment_Transaction
+    public function addTransaction(string $type, ?Mage_Sales_Model_Abstract $salesDocument = null, bool $failsafe = false, ?string $message = null)
     {
         $transaction = $this->_addTransaction($type, $salesDocument, $failsafe);
 
@@ -1251,7 +1253,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string|false|null $txnId
      * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    protected function _lookupTransaction($txnId, string|false $txnType = false): Mage_Sales_Model_Order_Payment_Transaction|false
+    protected function _lookupTransaction($txnId, string|false $txnType = false)
     {
         if (!$txnId) {
             if ($txnType && $this->getId()) {
@@ -1444,7 +1446,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * @param string $transactionId
      * @return Mage_Sales_Model_Order_Invoice|false
      */
-    protected function _getInvoiceForTransactionId($transactionId): Mage_Sales_Model_Order_Invoice|false
+    protected function _getInvoiceForTransactionId($transactionId)
     {
         foreach ($this->getOrder()->getInvoiceCollection() as $invoice) {
             if ($invoice->getTransactionId() == $transactionId) {

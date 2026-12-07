@@ -50,9 +50,11 @@ class Mage_Reports_Block_Product_Viewed extends Mage_Reports_Block_Product_Abstr
     /**
      * Prepare to html
      * check has viewed products
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!Mage::helper('reports')->isRecentlyViewedEnabled()) {
             return '';

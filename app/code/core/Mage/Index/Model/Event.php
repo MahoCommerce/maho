@@ -49,8 +49,10 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * New and old data namespace. Used for separate processes data
+     *
+     * @var string
      */
-    protected ?string $_dataNamespace = null;
+    protected $_dataNamespace = null;
 
     /**
      * Process object which currently working with event

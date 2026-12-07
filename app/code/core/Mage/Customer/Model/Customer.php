@@ -369,8 +369,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Customer addresses collection
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Customer_Model_Resource_Address_Collection
      */
-    public function getAddressesCollection(): Mage_Customer_Model_Resource_Address_Collection
+    public function getAddressesCollection()
     {
         if ($this->_addressesCollection === null) {
             $this->_addressesCollection = $this->getAddressCollection()
@@ -417,8 +418,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @param string $attributeCode
      * @throws Mage_Core_Exception
+     * @return Mage_Eav_Model_Entity_Attribute_Abstract|null
      */
-    public function getAttribute($attributeCode): ?Mage_Eav_Model_Entity_Attribute_Abstract
+    public function getAttribute($attributeCode)
     {
         $this->getAttributes();
         return $this->_attributes[$attributeCode] ?? null;
@@ -504,7 +506,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address|false
      * @throws Mage_Core_Exception
      */
-    public function getPrimaryAddress($attributeCode): Mage_Customer_Model_Address|false
+    public function getPrimaryAddress($attributeCode)
     {
         $primaryAddress = $this->getAddressesCollection()->getItemById($this->getData($attributeCode));
 
@@ -1652,8 +1654,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Return Entity Type instance
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType(): Mage_Eav_Model_Entity_Type
+    public function getEntityType()
     {
         return $this->_getResource()->getEntityType();
     }

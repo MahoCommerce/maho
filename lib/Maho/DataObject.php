@@ -32,8 +32,10 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Name of object id field
+     *
+     * @var string
      */
-    protected ?string $_idFieldName = null;
+    protected $_idFieldName = null;
 
     /**
      * Setter/Getter underscore transformation cache
@@ -464,7 +466,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param list<string> $arrAttributes
      * @return array<array-key, mixed>
      */
-    public function toArray(array $arrAttributes = []): array
+    public function toArray(array $arrAttributes = [])
     {
         return $this->__toArray($arrAttributes);
     }

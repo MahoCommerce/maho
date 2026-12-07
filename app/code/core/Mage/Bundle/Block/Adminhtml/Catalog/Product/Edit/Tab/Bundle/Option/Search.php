@@ -51,7 +51,10 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search 
         return parent::_beforeToHtml();
     }
 
-    public function getButtonsHtml(): string
+    /**
+     * @return string
+     */
+    public function getButtonsHtml()
     {
         $addButtonData = [
             'id'    => 'add_button_' . $this->getIndex(),

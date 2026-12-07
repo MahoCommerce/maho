@@ -197,8 +197,10 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Retrieve renamed image name
+     *
+     * @return string
      */
-    public function getRenamedImage(string $file): string
+    public function getRenamedImage(string $file)
     {
         return $this->_renamedImages[$file] ?? $file;
     }

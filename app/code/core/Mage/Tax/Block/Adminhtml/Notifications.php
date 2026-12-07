@@ -12,15 +12,19 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
 {
     /**
      * Factory instance
+     *
+     * @var Mage_Core_Model_Factory|null
      */
     #[\Override]
-    protected ?Mage_Core_Model_Factory $_factory = null;
+    protected $_factory;
 
     /**
      * Application instance
+     *
+     * @var Mage_Core_Model_App|null
      */
     #[\Override]
-    protected ?Mage_Core_Model_App $_app = null;
+    protected $_app;
 
     /**
      * Initialize block instance
@@ -100,8 +104,10 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
 
     /**
      * Check if tax calculation type and price display settings are compatible
+     *
+     * @param mixed $store
      */
-    public function checkDisplaySettings(?\Mage_Core_Model_Store $store = null): bool
+    public function checkDisplaySettings($store = null): bool
     {
         $model = $this->_factory->getSingleton('tax/config');
         if (!$model instanceof Mage_Tax_Model_Config) {
@@ -170,9 +176,11 @@ class Mage_Tax_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Templa
 
     /**
      * ACL validation before html generation
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         $model = $this->_factory->getSingleton('admin/session');
         if ($model instanceof Mage_Admin_Model_Session && $model->isAllowed('system/config/tax')) {

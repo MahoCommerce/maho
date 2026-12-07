@@ -17,8 +17,10 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Factory instance
+     *
+     * @var Mage_Catalog_Model_Factory
      */
-    protected ?Mage_Catalog_Model_Factory $_factory = null;
+    protected $_factory;
 
     /**
      * Url rewrite instance

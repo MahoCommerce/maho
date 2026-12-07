@@ -88,8 +88,10 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
 
     /**
      * Return collection of same attributes for selected products without unique
+     *
+     * @return Mage_Eav_Model_Resource_Entity_Attribute_Collection
      */
-    public function getAttributes(): Mage_Eav_Model_Resource_Entity_Attribute_Collection
+    public function getAttributes()
     {
         if (is_null($this->_attributes)) {
             $this->_attributes  = Mage::getSingleton('eav/config')

@@ -41,8 +41,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      * Retrieve inline giftmessage edit form for specified entity
      *
      * @param bool $dontDisplayContainer
+     * @return string
      */
-    public function getInline(string $type, \Maho\DataObject $entity, $dontDisplayContainer = false): string
+    public function getInline(string $type, \Maho\DataObject $entity, $dontDisplayContainer = false)
     {
         if ($type !== 'onepage_checkout'
             && !$this->isMessagesAvailable($type, $entity)
@@ -102,8 +103,9 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      * Check availability of gift messages from store config if flag eq 2.
      *
      * @param bool $productGiftMessageAllow
+     * @return bool
      */
-    protected function _getDependenceFromStoreConfig($productGiftMessageAllow, bool|int|Mage_Core_Model_Store|string|null $store = null): bool
+    protected function _getDependenceFromStoreConfig($productGiftMessageAllow, bool|int|Mage_Core_Model_Store|string|null $store = null)
     {
         $result = Mage::getStoreConfigFlag(self::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, $store);
         if ($productGiftMessageAllow === '' || is_null($productGiftMessageAllow)) {

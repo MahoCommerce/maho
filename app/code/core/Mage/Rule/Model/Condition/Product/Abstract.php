@@ -447,9 +447,11 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Validate product attribute value for condition
+     *
+     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object): bool
+    public function validate(\Maho\DataObject $object)
     {
         $attrCode = $this->getAttribute();
         if (!($object instanceof Mage_Catalog_Model_Product)) {
@@ -505,9 +507,11 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Get correct operator for validation
+     *
+     * @return string
      */
     #[\Override]
-    public function getOperatorForValidate(): string
+    public function getOperatorForValidate()
     {
         return $this->correctOperator($this->getOperator(), $this->getInputType());
     }

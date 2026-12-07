@@ -110,9 +110,11 @@ class Mage_Catalog_Block_Widget_Link extends Mage_Core_Block_Html_Link implement
     /**
      * Render block HTML
      * or return empty string if url can't be prepared
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if ($this->getHref()) {
             return parent::_toHtml();

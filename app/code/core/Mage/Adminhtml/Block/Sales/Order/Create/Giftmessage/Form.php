@@ -48,8 +48,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Retrieve default value for giftmessage sender
+     *
+     * @return string
      */
-    public function getDefaultSender(): string
+    public function getDefaultSender()
     {
         if (!$this->getEntity()) {
             return '';
@@ -70,8 +72,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Retrieve default value for giftmessage recipient
+     *
+     * @return string
      */
-    public function getDefaultRecipient(): string
+    public function getDefaultRecipient()
     {
         if (!$this->getEntity()) {
             return '';

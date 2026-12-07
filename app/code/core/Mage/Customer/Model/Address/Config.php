@@ -102,8 +102,10 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve default address format
+     *
+     * @return \Maho\DataObject
      */
-    protected function _getDefaultFormat(): \Maho\DataObject
+    protected function _getDefaultFormat()
     {
         $store = $this->getStore();
         $storeId = $store->getId();

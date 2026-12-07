@@ -75,8 +75,10 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Store current date at "Y-m-d H:i:s" format
+     *
+     * @var string
      */
-    protected ?string $_now = null;
+    protected $_now;
 
     /**
      * Cached data of prices calculated by price rules
@@ -87,18 +89,24 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Factory instance
+     *
+     * @var Mage_Core_Model_Factory
      */
-    protected ?Mage_Core_Model_Factory $_factory = null;
+    protected $_factory = null;
 
     /**
      * Configuration object
+     *
+     * @var Mage_Core_Model_Config
      */
-    protected ?Mage_Core_Model_Config $_config = null;
+    protected $_config = null;
 
     /**
      * Configuration object
+     *
+     * @var Mage_Core_Model_App
      */
-    protected ?Mage_Core_Model_App $_app = null;
+    protected $_app = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, config?: Mage_Core_Model_Config, app?: Mage_Core_Model_App} $args
@@ -412,8 +420,10 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Calculate price using catalog price rule of product
+     *
+     * @return float|null
      */
-    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, float $price): ?float
+    public function calcProductPriceRule(Mage_Catalog_Model_Product $product, float $price)
     {
         $productId  = $product->getId();
         $storeId    = $product->getStoreId();

@@ -75,8 +75,9 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
      * Retrieve status label
      *
      * @param   string $code
+     * @return  string
      */
-    public function getStatusLabel(?string $code): string
+    public function getStatusLabel(?string $code)
     {
         $key = $code . '/' . Mage::app()->getStore()->getStoreId();
         if (!isset($this->_statuses[$key])) {

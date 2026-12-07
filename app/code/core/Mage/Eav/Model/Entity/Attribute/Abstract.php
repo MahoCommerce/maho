@@ -57,8 +57,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Attribute data table name
+     *
+     * @var string
      */
-    protected ?string $_dataTable                   = null;
+    protected $_dataTable                   = null;
 
     /**
      * Attribute validation flag

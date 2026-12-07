@@ -29,8 +29,11 @@ class Submit extends AbstractElement
         $this->setType('submit');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHtml(): string
+    public function getHtml()
     {
         $this->addClass('submit');
         return parent::getHtml();

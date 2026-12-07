@@ -20,13 +20,17 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validator product
+     *
+     * @var Mage_Catalog_Model_Product
      */
-    protected ?Mage_Catalog_Model_Product $_product = null;
+    protected $_product = null;
 
     /**
      * Validation operation
+     *
+     * @var string
      */
-    protected ?string $_operation = null;
+    protected $_operation = null;
 
     /**
      * Mage_Catalog_Model_Api2_Product_Validator_Product constructor.

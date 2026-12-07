@@ -45,8 +45,10 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Address Model
+     *
+     * @return Mage_Sales_Model_Quote_Address
      */
-    public function getAddress(): Mage_Sales_Model_Quote_Address
+    public function getAddress()
     {
         $this->_address ??= $this->getQuote()->getShippingAddress();
         return $this->_address;
@@ -116,8 +118,10 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Estimate Region
+     *
+     * @return string
      */
-    public function getEstimateRegion(): string
+    public function getEstimateRegion()
     {
         return $this->getAddress()->getRegion();
     }
@@ -157,8 +161,9 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      *
      * @param float $price
      * @param bool $flag
+     * @return float
      */
-    public function getShippingPrice($price, $flag): float
+    public function getShippingPrice($price, $flag)
     {
         /** @var Mage_Tax_Helper_Data $helper */
         $helper = $this->helper('tax');

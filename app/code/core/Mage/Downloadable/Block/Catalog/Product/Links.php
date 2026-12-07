@@ -22,7 +22,10 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
         return $productType->getLinkSelectionRequired($this->getProduct());
     }
 
-    public function hasLinks(): bool
+    /**
+     * @return bool
+     */
+    public function hasLinks()
     {
         /** @var Mage_Downloadable_Model_Product_Type $productType */
         $productType = $this->getProduct()->getTypeInstance(true);

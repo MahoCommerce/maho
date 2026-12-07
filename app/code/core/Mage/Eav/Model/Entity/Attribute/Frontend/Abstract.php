@@ -204,8 +204,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Retrieve Input Renderer Class
+     *
+     * @return string|null
      */
-    public function getInputRendererClass(): ?string
+    public function getInputRendererClass()
     {
         $className = $this->getAttribute()->getData('frontend_input_renderer');
         if ($className) {

@@ -63,8 +63,10 @@ class Collection
      * Returns event by its name
      *
      * If event doesn't exist creates new one and returns it
+     *
+     * @return MahoEvent
      */
-    public function getEventByName(string $eventName): MahoEvent
+    public function getEventByName(string $eventName)
     {
         if (!isset($this->_events[$eventName])) {
             $this->addEvent(new MahoEvent(['name' => $eventName]));

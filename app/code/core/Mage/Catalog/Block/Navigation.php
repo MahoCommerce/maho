@@ -20,7 +20,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      *
      * @var int|string
      */
-    protected int|string|null $_currentCategoryKey = null;
+    protected $_currentCategoryKey;
 
     /**
      * Array of level position counters
@@ -107,8 +107,10 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Retrieve child categories of current category
+     *
+     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCurrentChildCategories(): Mage_Catalog_Model_Resource_Category_Collection
+    public function getCurrentChildCategories()
     {
         if ($this->_currentChildCategories === null) {
             $layer = Mage::getSingleton('catalog/layer');
@@ -186,6 +188,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     /**
      * Render category to html
      *
+     * @param \Maho\Data\Tree\Node $category
      * @param int $level Nesting level number
      * @param bool $isLast Whether ot not this item is last, affects list item class
      * @param bool $isFirst Whether ot not this item is first, affects list item class
@@ -195,7 +198,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param bool $noEventAttributes Whether ot not to add on* attributes to list item
      */
     protected function _renderCategoryMenuItemHtml(
-        \Maho\Data\Tree\Node $category,
+        $category,
         int $level = 0,
         bool $isLast = false,
         bool $isFirst = false,

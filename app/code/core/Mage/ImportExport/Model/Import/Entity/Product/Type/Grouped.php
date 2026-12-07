@@ -22,13 +22,17 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Grouped extends Mage_Im
 
     /**
      * Import model behavior
+     *
+     * @var string|null
      */
-    protected ?string $_behavior = null;
+    protected $_behavior;
 
     /**
      * Retrieve model behavior
+     *
+     * @return string
      */
-    public function getBehavior(): string
+    public function getBehavior()
     {
         $this->_behavior ??= Mage_ImportExport_Model_Import::getDataSourceModel()->getBehavior();
         return $this->_behavior;

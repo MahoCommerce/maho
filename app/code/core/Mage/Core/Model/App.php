@@ -753,8 +753,10 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve store code or null by store group
+     *
+     * @return string|null
      */
-    protected function _getStoreByGroup(int $group): ?string
+    protected function _getStoreByGroup(int $group)
     {
         if (!isset($this->_groups[$group])) {
             return null;
@@ -769,8 +771,9 @@ class Mage_Core_Model_App
      * Retrieve store code or null by website
      *
      * @param int|string $website
+     * @return string|null
      */
-    protected function _getStoreByWebsite(int|string|null $website): ?string
+    protected function _getStoreByWebsite(int|string|null $website)
     {
         if (!isset($this->_websites[$website])) {
             return null;
@@ -879,8 +882,10 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve application area
+     *
+     * @return  Mage_Core_Model_App_Area
      */
-    public function getArea(string $code): Mage_Core_Model_App_Area
+    public function getArea(string $code)
     {
         $this->_areas[$code] ??= new Mage_Core_Model_App_Area($code, $this);
         return $this->_areas[$code];
@@ -891,8 +896,9 @@ class Mage_Core_Model_App
      *
      * @param null|string|bool|int|Mage_Core_Model_Store $id
      * @throws Mage_Core_Model_Store_Exception
+     * @return Mage_Core_Model_Store|null
      */
-    public function getStore($id = null): ?Mage_Core_Model_Store
+    public function getStore($id = null)
     {
         $this->_isInstalled ??= Mage::isInstalled();
 
@@ -1085,8 +1091,10 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve layout object
+     *
+     * @return Mage_Core_Model_Layout
      */
-    public function getLayout(): Mage_Core_Model_Layout
+    public function getLayout()
     {
         if (!$this->_layout) {
             if ($this->getFrontController()->getAction()) {

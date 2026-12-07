@@ -468,8 +468,9 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
      * Get cached validation result for specific address
      *
      * @param   Mage_Sales_Model_Quote_Address $address
+     * @return  bool
      */
-    public function getIsValidForAddress($address): bool
+    public function getIsValidForAddress($address)
     {
         $addressId = $this->_getAddressId($address);
         if ($addressId === null) {

@@ -22,7 +22,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      *
      * @var list<int|string>|null
      */
-    protected ?array $_itemIds = null;
+    protected $_itemIds;
 
     /**
      * True when selections a

@@ -47,8 +47,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
 
     /**
      * Getting attribute block name for tabs
+     *
+     * @return string
      */
-    public function getAttributeTabBlock(): string
+    public function getAttributeTabBlock()
     {
         if ($block = $this->getCatalogHelper()->getCategoryAttributeTabBlock()) {
             return $block;

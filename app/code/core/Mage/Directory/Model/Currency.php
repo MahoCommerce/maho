@@ -250,10 +250,14 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Returns the formatted price
      *
+     * @param float|string $price
      * @param null|array{precision?: int, currency?: string} $options
      */
-    public function formatTxt(float $price, ?array $options = []): string
+    public function formatTxt($price, ?array $options = []): string
     {
+        if (!is_numeric($price)) {
+            $price = Mage::app()->getLocale()->getNumber($price);
+        }
 
         return Mage::app()->getLocale()->formatCurrency($price, $options['currency'] ?? $this->getCode());
     }
@@ -279,7 +283,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @return array<int, string>
      */
-    public function getConfigAllowCurrencies(): array
+    public function getConfigAllowCurrencies()
     {
         $allowedCurrencies = $this->_getResource()->getConfigCurrencies($this, self::XML_PATH_CURRENCY_ALLOW);
         $appBaseCurrencyCode = Mage::app()->getBaseCurrencyCode();

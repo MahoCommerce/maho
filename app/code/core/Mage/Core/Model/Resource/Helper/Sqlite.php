@@ -176,7 +176,7 @@ class Mage_Core_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_He
      *         when the select has no FROM part
      * @throws Mage_Core_Exception
      */
-    public function prepareColumnsList(\Maho\Db\Select $select, ?string $groupByCondition = null): array
+    public function prepareColumnsList(\Maho\Db\Select $select, ?string $groupByCondition = null)
     {
         if (!count($select->getPart(Maho\Db\Select::FROM))) {
             return $select->getPart(Maho\Db\Select::COLUMNS);

@@ -148,8 +148,10 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Render pagination HTML
+     *
+     * @return string
      */
-    public function getPagerHtml(): string
+    public function getPagerHtml()
     {
         if ($this->showPager()) {
             if (!$this->_pager) {

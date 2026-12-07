@@ -121,9 +121,11 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Render block HTML
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         Mage::dispatchEvent('payment_form_block_to_html_before', [
             'block'     => $this,

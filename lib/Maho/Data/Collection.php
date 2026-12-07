@@ -59,15 +59,19 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Current page number for items pager
+     *
+     * @var int|null
      */
-    protected ?int $_curPage = 1;
+    protected $_curPage = 1;
 
     /**
      * Pager page size
      *
      * if page size is false, then we works with all items
+     *
+     * @var int|false|null
      */
-    protected int|false|null $_pageSize = false;
+    protected $_pageSize = false;
 
     /**
      * Total items number

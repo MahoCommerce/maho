@@ -25,8 +25,10 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
 
     /**
      * Condition filter
+     *
+     * @var string
      */
-    protected ?string $_conditionName = null;
+    protected $_conditionName;
 
     /**
      * Define grid properties

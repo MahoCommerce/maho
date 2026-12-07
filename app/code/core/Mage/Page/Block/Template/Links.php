@@ -47,28 +47,24 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Add link to the list
      *
      * @param string $label
-     * @param string $url
-     * @param string $title
      * @param bool $prepare
      * @param array<string, mixed>|Mage_Core_Model_Layout_Element $urlParams the route parameters for getUrl(), an empty element in layout XML arrives as an object
      * @param int $position
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $liParams
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $aParams
-     * @param string $beforeText
-     * @param string $afterText
      * @return $this
      */
     public function addLink(
         $label,
-        $url = '',
-        $title = '',
+        string $url = '',
+        string $title = '',
         $prepare = false,
         $urlParams = [],
         $position = null,
         $liParams = null,
         $aParams = null,
-        $beforeText = '',
-        $afterText = '',
+        string $beforeText = '',
+        string $afterText = '',
     ): static {
         if (is_null($label) || $label === false) {
             return $this;
@@ -108,10 +104,9 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Add block to link list
      *
-     * @param string $blockName
      * @return $this
      */
-    public function addLinkBlock($blockName): static
+    public function addLinkBlock(string $blockName): static
     {
         $block = $this->getLayout()->getBlock($blockName);
         if ($block) {
@@ -139,10 +134,9 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Removes link by url
      *
-     * @param string $url
      * @return $this
      */
-    public function removeLinkByUrl($url): static
+    public function removeLinkByUrl(string $url): static
     {
         foreach ($this->_links as $k => $v) {
             if ($v->getUrl() == $url) {

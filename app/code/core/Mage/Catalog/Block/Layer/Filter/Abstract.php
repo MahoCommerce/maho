@@ -119,8 +119,10 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Retrieve block html
+     *
+     * @return string
      */
-    public function getHtml(): string
+    public function getHtml()
     {
         return parent::_toHtml();
     }

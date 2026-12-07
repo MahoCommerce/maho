@@ -41,8 +41,10 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Entity adapter.
+     *
+     * @var Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    protected ?Mage_ImportExport_Model_Import_Entity_Abstract $_entityAdapter = null;
+    protected $_entityAdapter;
 
     /**
      * Entity invalidated indexes.

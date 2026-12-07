@@ -195,8 +195,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Grid JavaScript object name
+     *
+     * @return string
      */
-    public function getGridJsObject(): string
+    public function getGridJsObject()
     {
         return $this->getChild('grid')->getJsObjectName();
     }

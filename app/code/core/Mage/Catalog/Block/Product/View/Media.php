@@ -91,8 +91,10 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
 
     /**
      * Retrieve visibility of gallery image based on gallery filter where present
+     *
+     * @return bool
      */
-    public function isGalleryImageVisible(?Maho\DataObject $image): bool
+    public function isGalleryImageVisible(?Maho\DataObject $image)
     {
         if (($filterClass = $this->getGalleryFilterHelper()) && ($filterMethod = $this->getGalleryFilterMethod())) {
             return Mage::helper($filterClass)->$filterMethod($this->getProduct(), $image);

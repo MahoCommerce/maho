@@ -145,9 +145,10 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Retrieve URL for adding Product to wishlist
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return string
      */
     #[\Override]
-    public function getAddToWishlistUrl($product): string
+    public function getAddToWishlistUrl($product)
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
@@ -287,9 +288,11 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * @param Mage_Catalog_Model_Product $product
      * @param bool $displayMinimalPrice
      * @param string $idSuffix
+     *
+     * @return string
      */
     #[\Override]
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = ''): string
+    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {

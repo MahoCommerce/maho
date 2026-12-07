@@ -26,10 +26,15 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Factory instance
+     *
+     * @var Mage_Catalog_Model_Factory
      */
-    protected ?Mage_Catalog_Model_Factory $_factory = null;
+    protected $_factory;
 
-    protected ?Mage_Core_Model_Store $_store = null;
+    /**
+     * @var Mage_Core_Model_Store
+     */
+    protected $_store;
 
     /**
      * @param array{factory?: Mage_Catalog_Model_Factory, store?: Mage_Core_Model_Store} $args

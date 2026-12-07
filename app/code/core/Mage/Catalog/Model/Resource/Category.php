@@ -26,13 +26,17 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Id of 'is_active' category attribute
+     *
+     * @var int
      */
-    protected ?int $_isActiveAttributeId      = null;
+    protected $_isActiveAttributeId      = null;
 
     /**
      * Store id
+     *
+     * @var int|null
      */
-    protected ?int $_storeId                  = null;
+    protected $_storeId                  = null;
 
     /**
      * Class constructor
@@ -572,8 +576,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get "is_active" attribute identifier
+     *
+     * @return int
      */
-    protected function _getIsActiveAttributeId(): int
+    protected function _getIsActiveAttributeId()
     {
         if ($this->_isActiveAttributeId === null) {
             $attributeId = Mage::getSingleton('eav/config')
@@ -693,8 +699,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Prepare base collection setup for get categories list
+     *
+     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category): Mage_Catalog_Model_Resource_Category_Collection
+    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category)
     {
         $collection = $category->getCollection();
         $collection->addAttributeToSelect('url_key')

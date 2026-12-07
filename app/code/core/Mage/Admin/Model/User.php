@@ -623,8 +623,10 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if user has available resources
+     *
+     * @return bool
      */
-    public function hasAvailableResources(): bool
+    public function hasAvailableResources()
     {
         return $this->_hasAvailableResources;
     }

@@ -42,7 +42,10 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      */
     protected array $_productOptions = [];
 
-    protected ?string $_formattedOptionValue = null;
+    /**
+     * @var string|null
+     */
+    protected $_formattedOptionValue = null;
 
     /**
      * Option Instance setter
@@ -229,8 +232,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Return printable option value
      *
      * @param string $optionValue Prepared for cart option value
+     * @return string
      */
-    public function getPrintableOptionValue($optionValue): string
+    public function getPrintableOptionValue($optionValue)
     {
         return $optionValue;
     }

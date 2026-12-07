@@ -100,8 +100,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
+     * @return string
      */
-    public function getAddToCartUrl($product, array $additional = []): string
+    public function getAddToCartUrl($product, array $additional = [])
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -135,8 +136,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Return link to Add to Wishlist
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return string
      */
-    public function getAddToWishlistUrl($product): string
+    public function getAddToWishlistUrl($product)
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
@@ -204,8 +206,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Prepares and returns block to render some product type
      *
      * @param string $productType
+     * @return Mage_Core_Block_Template
      */
-    public function _preparePriceRenderer(?string $productType): Mage_Core_Block_Template
+    public function _preparePriceRenderer($productType)
     {
         return $this->_getPriceBlock($productType)
             ->setTemplate($this->_getPriceBlockTemplate($productType))
@@ -218,8 +221,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param bool $displayMinimalPrice
      * @param string $idSuffix
+     * @return string
      */
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = ''): string
+    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {
@@ -242,12 +246,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Adding customized price template for product type
-     *
-     * @param string $type
-     * @param string $block
-     * @param string $template
      */
-    public function addPriceBlockType($type, $block = '', $template = ''): void
+    public function addPriceBlockType(string $type, string $block = '', string $template = ''): void
     {
         if ($type) {
             $this->_priceBlockTypes[$type] = [
@@ -278,11 +278,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Add/replace reviews summary template by type
-     *
-     * @param string $type
-     * @param string $template
      */
-    public function addReviewSummaryTemplate($type, $template): string
+    public function addReviewSummaryTemplate(string $type, string $template): string
     {
         if ($this->_initReviewsHelperBlock()) {
             $this->_reviewsHelperBlock->addTemplate($type, $template);
@@ -341,8 +338,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @param null|Mage_Catalog_Model_Product $product
      * @param null|Mage_Catalog_Model_Product $parent
+     * @return string
      */
-    public function getTierPriceHtml($product = null, $parent = null): string
+    public function getTierPriceHtml($product = null, $parent = null)
     {
         $product ??= $this->getProduct();
         return $this->_getPriceBlock($product->getTypeId())
@@ -358,8 +356,10 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * This method exists to make the code more testable.
      * By having a protected wrapper for the final method toHtml, we can 'mock' out this method
      * when unit testing
+     *
+     * @return string
      */
-    protected function callParentToHtml(): string
+    protected function callParentToHtml()
     {
         return $this->toHtml();
     }
@@ -510,11 +510,10 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Add row size depends on page layout
      *
-     * @param string $pageLayout
      * @param int|string $columnCount a string when a layout XML action sets it
      * @return $this
      */
-    public function addColumnCountLayoutDepend($pageLayout, $columnCount): static
+    public function addColumnCountLayoutDepend(string $pageLayout, $columnCount): static
     {
         $this->_columnCountLayoutDepend[$pageLayout] = (int) $columnCount;
         return $this;
@@ -538,8 +537,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve row size depends on page layout
      *
      * @param string $pageLayout
+     * @return int|null
      */
-    public function getColumnCountLayoutDepend($pageLayout): ?int
+    public function getColumnCountLayoutDepend($pageLayout)
     {
         return $this->_columnCountLayoutDepend[$pageLayout] ?? null;
     }
@@ -673,8 +673,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      * @param bool $addFormKey
+     * @return string
      */
-    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true): string
+    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true)
     {
         $submitRouteData = $this->getData('submit_route_data');
         if ($submitRouteData) {

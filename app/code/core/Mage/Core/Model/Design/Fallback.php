@@ -13,7 +13,10 @@
  */
 class Mage_Core_Model_Design_Fallback
 {
-    protected ?Mage_Core_Model_Design_Config $_config = null;
+    /**
+     * @var Mage_Core_Model_Design_Config
+     */
+    protected $_config = null;
 
     protected ?Mage_Core_Model_Store $_store = null;
 

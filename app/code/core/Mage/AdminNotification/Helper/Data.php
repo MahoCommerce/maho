@@ -46,8 +46,10 @@ class Mage_AdminNotification_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve count of unread notes by type
+     *
+     * @return int
      */
-    public function getUnreadNoticeCount(int $severity): int
+    public function getUnreadNoticeCount(int $severity)
     {
         $this->_unreadNoticeCounts ??= Mage::getModel('adminnotification/inbox')->getNoticeStatus();
         return $this->_unreadNoticeCounts[$severity] ?? 0;

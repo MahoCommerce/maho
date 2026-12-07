@@ -31,12 +31,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Add renderer for item product type
-     *
-     * @param   string $productType
-     * @param   string $blockType
-     * @param   string $template
      */
-    public function addItemRender($productType, $blockType, $template): Mage_Checkout_Block_Cart_Abstract
+    public function addItemRender(string $productType, string $blockType, string $template): Mage_Checkout_Block_Cart_Abstract
     {
         $this->_itemRenders[$productType] = [
             'block' => $blockType,
@@ -82,8 +78,10 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get logged in customer
+     *
+     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer(): Mage_Customer_Model_Customer
+    public function getCustomer()
     {
         $this->_customer ??= Mage::getSingleton('customer/session')->getCustomer();
         return $this->_customer;
@@ -121,8 +119,10 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get item row html
+     *
+     * @return  string
      */
-    public function getItemHtml(Mage_Sales_Model_Quote_Item $item): string
+    public function getItemHtml(Mage_Sales_Model_Quote_Item $item)
     {
         $renderer = $this->getItemRenderer($item->getProductType())->setItem($item);
         return $renderer->toHtml();

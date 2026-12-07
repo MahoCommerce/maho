@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     /**
      * @return list<int>
      */
-    public function getCategoryIds(): array
+    public function getCategoryIds()
     {
         return $this->_selectedIds;
     }

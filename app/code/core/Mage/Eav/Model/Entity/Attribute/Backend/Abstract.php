@@ -33,8 +33,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Table name for this attribute
+     *
+     * @var string
      */
-    protected ?string $_table = null;
+    protected $_table;
 
     /**
      * Name of the entity_id field for the value table of this attribute

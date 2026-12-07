@@ -45,8 +45,10 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * This flag means should we or not add base popularity on tag load
+     *
+     * @var bool
      */
-    protected bool $_addBasePopularity = false;
+    protected $_addBasePopularity = false;
 
     #[\Override]
     protected function _construct(): void

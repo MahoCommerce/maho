@@ -43,8 +43,10 @@ class Collection
 
     /**
      * Returns observer by its name
+     *
+     * @return Observer
      */
-    public function getObserverByName(string $observerName): Observer
+    public function getObserverByName(string $observerName)
     {
         return $this->_observers[$observerName];
     }

@@ -14,9 +14,11 @@ class Mage_Sales_Block_Order_Item_Renderer_Grouped extends Mage_Sales_Block_Orde
      * Prepare item html
      *
      * This method uses renderer for real product type
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if ($this->getItem()->getOrderItem()) {
             $item = $this->getItem()->getOrderItem();

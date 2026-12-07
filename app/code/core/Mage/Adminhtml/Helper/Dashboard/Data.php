@@ -18,8 +18,10 @@ class Mage_Adminhtml_Helper_Dashboard_Data extends Mage_Core_Helper_Data
 
     /**
      * Retrieve stores configured in system.
+     *
+     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStores(): Mage_Core_Model_Resource_Store_Collection
+    public function getStores()
     {
         if (!$this->_stores) {
             $this->_stores = Mage::app()->getStore()->getResourceCollection()->load();

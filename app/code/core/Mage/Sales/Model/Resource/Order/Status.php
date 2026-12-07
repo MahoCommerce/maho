@@ -15,13 +15,17 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
 {
     /**
      * Status labels table
+     *
+     * @var string
      */
-    protected ?string $_labelsTable = null;
+    protected $_labelsTable;
 
     /**
      * Status state table
+     *
+     * @var string
      */
-    protected ?string $_stateTable = null;
+    protected $_stateTable;
 
     #[\Override]
     protected function _construct(): void

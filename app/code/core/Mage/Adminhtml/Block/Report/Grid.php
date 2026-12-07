@@ -20,13 +20,25 @@ declare(strict_types=1);
  */
 class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
-    protected bool $_storeSwitcherVisibility = true;
+    /**
+     * @var bool
+     */
+    protected $_storeSwitcherVisibility = true;
 
-    protected bool $_dateFilterVisibility = true;
+    /**
+     * @var bool
+     */
+    protected $_dateFilterVisibility = true;
 
-    protected bool $_exportVisibility = true;
+    /**
+     * @var bool
+     */
+    protected $_exportVisibility = true;
 
-    protected bool $_subtotalVisibility = false;
+    /**
+     * @var bool
+     */
+    protected $_subtotalVisibility = false;
 
     /**
      * The raw request value of each report filter
@@ -617,8 +629,10 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Retrieve correct currency code for select website, store, group
+     *
+     * @return string
      */
-    public function getCurrentCurrencyCode(): string
+    public function getCurrentCurrencyCode()
     {
         if (is_null($this->_currentCurrencyCode)) {
             if ($this->getRequest()->getParam('store')) {

@@ -40,8 +40,9 @@ class Mage_Sales_Block_Order_Shipment_Items extends Mage_Sales_Block_Items_Abstr
      * Get html of shipment comments block
      *
      * @param   Mage_Sales_Model_Order_Shipment $shipment
+     * @return  string
      */
-    public function getCommentsHtml($shipment): string
+    public function getCommentsHtml($shipment)
     {
         $html = '';
         $comments = $this->getChild('shipment_comments');

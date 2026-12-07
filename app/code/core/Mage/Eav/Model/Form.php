@@ -165,8 +165,9 @@ abstract class Mage_Eav_Model_Form
      * Return current form code
      *
      * @throws Mage_Core_Exception
+     * @return string
      */
-    public function getFormCode(): string
+    public function getFormCode()
     {
         if (empty($this->_formCode)) {
             Mage::throwException(Mage::helper('eav')->__('Form code is not defined'));
@@ -192,8 +193,9 @@ abstract class Mage_Eav_Model_Form
      * Return current entity instance
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Core_Model_Abstract
      */
-    public function getEntity(): Mage_Core_Model_Abstract
+    public function getEntity()
     {
         if (is_null($this->_entity)) {
             Mage::throwException(Mage::helper('eav')->__('Entity instance is not defined'));

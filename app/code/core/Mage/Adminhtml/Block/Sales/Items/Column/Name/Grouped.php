@@ -14,9 +14,11 @@ class Mage_Adminhtml_Block_Sales_Items_Column_Name_Grouped extends Mage_Adminhtm
      * Prepare item html
      *
      * This method uses renderer for real product type
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if ($this->getItem()->getOrderItem()) {
             $item = $this->getItem()->getOrderItem();

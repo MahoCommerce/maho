@@ -57,8 +57,10 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Return checkout method
+     *
+     * @return string
      */
-    public function getMethod(): string
+    public function getMethod()
     {
         return $this->getQuote()->getCheckoutMethod();
     }
@@ -144,8 +146,10 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Get Customer Taxvat Widget block
+     *
+     * @return Mage_Customer_Block_Widget_Taxvat
      */
-    protected function _getTaxvat(): Mage_Customer_Block_Widget_Taxvat
+    protected function _getTaxvat()
     {
         if (!$this->_taxvat) {
             /** @var Mage_Customer_Block_Widget_Taxvat $block */
@@ -164,7 +168,10 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
         return $this->_getTaxvat()->isEnabled();
     }
 
-    public function getTaxvatHtml(): string
+    /**
+     * @return string
+     */
+    public function getTaxvatHtml()
     {
         return $this->_getTaxvat()
             ->setTaxvat($this->getQuote()->getCustomerTaxvat())

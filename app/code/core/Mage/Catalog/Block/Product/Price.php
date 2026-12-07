@@ -70,8 +70,10 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Returns the id suffix
+     *
+     * @return string
      */
-    public function getIdSuffix(): string
+    public function getIdSuffix()
     {
         return $this->_idSuffix;
     }
@@ -165,9 +167,11 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Prevent displaying if the price is not available
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!$this->getProduct() || $this->getProduct()->getCanShowPrice() === false) {
             return '';

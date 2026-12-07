@@ -34,9 +34,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
      * Retrieve curency name by code
      *
      * @param   string $code
+     * @return  string
      */
     #[\Deprecated(message: 'since 25.9.0')]
-    public function getCurrencyName($code): string
+    public function getCurrencyName($code)
     {
         return $code;
     }

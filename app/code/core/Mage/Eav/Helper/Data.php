@@ -104,7 +104,7 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $entityTypeCode
      * @return array<string, list<string>> The locked fields by attribute code
      */
-    public function getAttributeLockedFields(?string $entityTypeCode): array
+    public function getAttributeLockedFields(?string $entityTypeCode)
     {
         if (!$entityTypeCode) {
             return [];

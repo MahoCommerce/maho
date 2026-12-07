@@ -33,8 +33,10 @@ class Node extends \Maho\DataObject
 
     /**
      * Node ID field name
+     *
+     * @var string
      */
-    protected ?string $_idField = null;
+    protected $_idField;
 
     /**
      * Data tree node constructor
@@ -252,7 +254,7 @@ class Node extends \Maho\DataObject
      * @param list<Node> $prevNodes
      * @return list<Node>
      */
-    public function getPath(&$prevNodes = []): array
+    public function getPath(&$prevNodes = [])
     {
         if ($this->_parent) {
             $prevNodes[] = $this;

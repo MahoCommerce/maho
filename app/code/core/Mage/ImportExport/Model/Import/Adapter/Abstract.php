@@ -41,8 +41,10 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
 
     /**
      * Source file path.
+     *
+     * @var string
      */
-    protected ?string $_source = null;
+    protected $_source;
 
     /**
      * Adapter object constructor.

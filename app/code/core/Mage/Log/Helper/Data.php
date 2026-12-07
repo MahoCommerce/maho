@@ -17,7 +17,10 @@ class Mage_Log_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Log';
 
-    protected ?int $_logLevel = null;
+    /**
+     * @var int
+     */
+    protected $_logLevel;
 
     /**
      * @param array{log_level?: int} $data

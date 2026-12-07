@@ -23,10 +23,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Price extends \Maho\Data\
     }
 
     /**
+     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getAfterElementHtml(): string
+    public function getAfterElementHtml()
     {
         $html = parent::getAfterElementHtml();
         /**

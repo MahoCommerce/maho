@@ -10,7 +10,10 @@
 
 class Mage_Admin_Model_Redirectpolicy
 {
-    protected ?Mage_Adminhtml_Model_Url $_urlModel = null;
+    /**
+     * @var Mage_Adminhtml_Model_Url
+     */
+    protected $_urlModel;
 
     /**
      * @param array{urlModel?: Mage_Adminhtml_Model_Url} $parameters

@@ -12,9 +12,11 @@ class Mage_CatalogInventory_Block_Stockqty_Default extends Mage_CatalogInventory
 {
     /**
      * Render block HTML
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!$this->isMsgVisible()) {
             return '';

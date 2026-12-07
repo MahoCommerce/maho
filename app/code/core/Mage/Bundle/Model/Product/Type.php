@@ -105,9 +105,11 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Return product sku based on sku_type attribute
+     *
+     * @return string
      */
     #[\Override]
-    public function getSku(?Mage_Catalog_Model_Product $product = null): string
+    public function getSku(?Mage_Catalog_Model_Product $product = null)
     {
         $sku = parent::getSku($product);
 

@@ -29,9 +29,11 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Render given element (return html of element)
+     *
+     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
+    public function render(\Maho\Data\Form\Element\AbstractElement $element)
     {
         $this->setElement($element);
         return $this->toHtml();
@@ -92,8 +94,10 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Create and return html of select box Display On
+     *
+     * @return string
      */
-    public function getDisplayOnSelectHtml(): string
+    public function getDisplayOnSelectHtml()
     {
         $selectBlock = $this->getLayout()->createBlock('core/html_select')
             ->setName('widget_instance[{{id}}][page_group]')
@@ -210,8 +214,10 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Retrieve layout select chooser html
+     *
+     * @return string
      */
-    public function getLayoutsChooser(): string
+    public function getLayoutsChooser()
     {
         $layouts = $this->getLayout()
             ->createBlock('widget/adminhtml_widget_instance_edit_chooser_layout')
@@ -224,8 +230,10 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Retrieve add layout button html
+     *
+     * @return string
      */
-    public function getAddLayoutButtonHtml(): string
+    public function getAddLayoutButtonHtml()
     {
         $button = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([
@@ -238,8 +246,10 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Retrieve remove layout button html
+     *
+     * @return string
      */
-    public function getRemoveLayoutButtonHtml(): string
+    public function getRemoveLayoutButtonHtml()
     {
         $button = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([

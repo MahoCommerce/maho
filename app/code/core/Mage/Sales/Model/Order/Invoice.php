@@ -167,8 +167,10 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the increment_id of the order
+     *
+     * @return string
      */
-    public function getOrderIncrementId(): string
+    public function getOrderIncrementId()
     {
         return Mage::getModel('sales/order')->getResource()->getIncrementId((int) $this->getOrderId());
     }
@@ -388,8 +390,9 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * Round price considering delta
      *
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
+     * @return float
      */
-    public function roundPrice(float $price, string $type = 'regular', bool $negative = false): float
+    public function roundPrice(float $price, string $type = 'regular', bool $negative = false)
     {
         if ($price) {
             $this->_rounders[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -482,8 +485,9 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * Retrieve invoice state name by state identifier
      *
      * @param   int $stateId
+     * @return  string
      */
-    public function getStateName($stateId = null): string
+    public function getStateName($stateId = null)
     {
         $stateId ??= $this->getState();
 

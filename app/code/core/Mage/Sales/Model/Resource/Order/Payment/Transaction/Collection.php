@@ -41,8 +41,10 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Payment ID filter
+     *
+     * @var int
      */
-    protected ?int $_paymentId              = null;
+    protected $_paymentId              = null;
 
     /**
      * Parent ID filter

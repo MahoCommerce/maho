@@ -17,8 +17,10 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
 {
     /**
      * Check if $attribute is Mage_Eav_Model_Entity_Attribute and convert to string field name
+     *
+     * @return string
      */
-    protected function _attributeToField(string|Mage_Eav_Model_Entity_Attribute $attribute): string
+    protected function _attributeToField(string|Mage_Eav_Model_Entity_Attribute $attribute)
     {
         $field = false;
         if (is_string($attribute)) {
@@ -88,8 +90,9 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      *
      * @param int $limit
      * @param int $offset
+     * @return Maho\Db\Select
      */
-    protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null): Maho\Db\Select
+    protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null)
     {
         $idsSelect = clone $this->getSelect();
         $idsSelect->reset(Maho\Db\Select::ORDER);

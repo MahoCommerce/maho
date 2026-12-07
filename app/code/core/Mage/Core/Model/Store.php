@@ -345,7 +345,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite(): Mage_Core_Model_Website|false
+    public function getWebsite()
     {
         $this->_website ??= Mage::app()->getWebsite($this->getWebsiteId());
         return $this->_website;
@@ -481,8 +481,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @param self::URL_TYPE_* $type
      * @param bool|null $secure
+     * @return string
      */
-    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null): string
+    public function getBaseUrl($type = self::URL_TYPE_LINK, $secure = null)
     {
         $cacheKey = $type . '/' . (is_null($secure) ? 'null' : ($secure ? 'true' : 'false'));
         if (!isset($this->_baseUrlCache[$cacheKey])) {
@@ -725,8 +726,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * Resolved through getCurrentCurrency(), so the code and the currency
      * object can never name different currencies.
+     *
+     * @return string
      */
-    public function getCurrentCurrencyCode(): string
+    public function getCurrentCurrencyCode()
     {
         return $this->getCurrentCurrency()->getCode();
     }
@@ -945,8 +948,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get store price filter
+     *
+     * @return Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf
      */
-    public function getPriceFilter(): Mage_Directory_Model_Currency_Filter|\Maho\Filter\Sprintf
+    public function getPriceFilter()
     {
         if (!$this->_priceFilter) {
             if ($this->getBaseCurrency() && $this->getCurrentCurrency()) {

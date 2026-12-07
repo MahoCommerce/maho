@@ -31,9 +31,11 @@ class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Product extends Mage_Conf
 
     /**
      * Default to base image type
+     *
+     * @return string
      */
     #[\Override]
-    public function getImageType(): string
+    public function getImageType()
     {
         $type = parent::getImageType();
 

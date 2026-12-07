@@ -129,8 +129,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Return name of container type by its code
      *
      * @param string $code
+     * @return string
      */
-    public function getContainerTypeByCode($code): string
+    public function getContainerTypeByCode($code)
     {
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
         if ($carrier) {
@@ -144,8 +145,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      * Return name of delivery confirmation type by its code
      *
      * @param string $code
+     * @return string
      */
-    public function getDeliveryConfirmationTypeByCode($code): string
+    public function getDeliveryConfirmationTypeByCode($code)
     {
         $countryId = $this->getShipment()->getOrder()->getShippingAddress()->getCountryId();
         $carrier = $this->getShipment()->getOrder()->getShippingCarrier();
@@ -186,8 +188,9 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
      *
      * @param int $itemId
      * @param string $itemsOf
+     * @return \Maho\DataObject
      */
-    public function getShipmentItem($itemId, $itemsOf): \Maho\DataObject
+    public function getShipmentItem($itemId, $itemsOf)
     {
         $items = $this->getShipment()->getAllItems();
         foreach ($items as $item) {
@@ -238,8 +241,10 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Print button for creating pdf
+     *
+     * @return string
      */
-    public function getPrintButton(): string
+    public function getPrintButton()
     {
         $data = [];
         $data['shipment_id'] = $this->getShipment()->getId();
@@ -289,8 +294,10 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Get Currency Code for Custom Value
+     *
+     * @return string
      */
-    public function getCustomValueCurrencyCode(): string
+    public function getCustomValueCurrencyCode()
     {
         $orderInfo = $this->getShipment()->getOrder();
         return $orderInfo->getBaseCurrency()->getCurrencyCode();

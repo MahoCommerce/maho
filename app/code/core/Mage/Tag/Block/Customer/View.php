@@ -91,16 +91,20 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Retrieve Current Mode
+     *
+     * @return string
      */
-    public function getMode(): string
+    public function getMode()
     {
         return $this->getChild('toolbar')->getCurrentMode();
     }
 
     /**
      * Retrieve Tagged product(s) collection
+     *
+     * @return Mage_Tag_Model_Resource_Product_Collection
      */
-    protected function _getCollection(): Mage_Tag_Model_Resource_Product_Collection
+    protected function _getCollection()
     {
         $this->_collection ??= Mage::getModel('tag/tag')
             ->getEntityCollection()

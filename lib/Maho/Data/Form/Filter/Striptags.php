@@ -30,9 +30,10 @@ class Striptags implements FilterInterface
      * Returns the result of filtering $value
      *
      * @param string $value
+     * @return string
      */
     #[\Override]
-    public function outputFilter($value): string
+    public function outputFilter($value)
     {
         return $value;
     }

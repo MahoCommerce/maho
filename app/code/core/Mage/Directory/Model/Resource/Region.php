@@ -12,8 +12,10 @@ class Mage_Directory_Model_Resource_Region extends Mage_Core_Model_Resource_Db_A
 {
     /**
      * Table with localized region names
+     *
+     * @var string
      */
-    protected ?string $_regionNameTable = null;
+    protected $_regionNameTable;
 
     #[\Override]
     protected function _construct(): void

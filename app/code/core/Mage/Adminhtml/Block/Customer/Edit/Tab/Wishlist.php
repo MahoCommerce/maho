@@ -19,9 +19,11 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 {
     /**
      * Default sort field
+     *
+     * @var string|false
      */
     #[\Override]
-    protected string|false $_defaultSort = 'added_at';
+    protected $_defaultSort = 'added_at';
 
     /**
      * Parent template name
@@ -51,8 +53,10 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Create customer wishlist item collection
+     *
+     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    protected function _createCollection(): Mage_Wishlist_Model_Resource_Item_Collection
+    protected function _createCollection()
     {
         return Mage::getModel('wishlist/item')->getCollection()
             ->setWebsiteId($this->_getCustomer()->getWebsiteId())
@@ -244,12 +248,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
     /**
      * Adds product type helper depended on product type (used to show options in item cell)
      *
-     * @param string $productType
-     * @param string $helperName
-     *
      * @return $this
      */
-    public function addProductConfigurationHelper($productType, $helperName): static
+    public function addProductConfigurationHelper(string $productType, string $helperName): static
     {
         $this->_productHelpers[$productType] = $helperName;
         return $this;

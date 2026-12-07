@@ -71,8 +71,10 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
 
     /**
      * Retrieve currency model if not set then return currency model for current store
+     *
+     * @return Mage_Directory_Model_Currency
      */
-    public function getCurrency(): Mage_Directory_Model_Currency
+    public function getCurrency()
     {
         if (is_null($this->_currentCurrencyCode)) {
             if ($this->getRequest()->getParam('store')) {

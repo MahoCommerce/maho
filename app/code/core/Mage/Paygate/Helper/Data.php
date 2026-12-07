@@ -140,8 +140,9 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Format price with currency sign
+     * @return string
      */
-    protected function _formatPrice(Mage_Payment_Model_Info $payment, float $amount): string
+    protected function _formatPrice(Mage_Payment_Model_Info $payment, float $amount)
     {
         return $payment->getOrder()->getBaseCurrency()->formatTxt($amount);
     }

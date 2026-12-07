@@ -84,9 +84,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
      * Return printable option value
      *
      * @param string $optionValue Prepared for cart option value
+     * @return string
      */
     #[\Override]
-    public function getPrintableOptionValue($optionValue): string
+    public function getPrintableOptionValue($optionValue)
     {
         return $this->getFormattedOptionValue($optionValue);
     }

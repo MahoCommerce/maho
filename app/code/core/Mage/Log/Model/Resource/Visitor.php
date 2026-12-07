@@ -12,8 +12,10 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 {
     /**
      * Store condition object that know should we log something or not
+     *
+     * @var Mage_Log_Helper_Data
      */
-    protected ?Mage_Log_Helper_Data $_urlLoggingCondition = null;
+    protected $_urlLoggingCondition;
 
     /**
      * @param array{log_condition?: Mage_Log_Helper_Data} $data

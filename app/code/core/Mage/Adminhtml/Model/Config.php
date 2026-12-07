@@ -126,7 +126,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      * @param string $storeCode
      * @return \Maho\Simplexml\Element|void
      */
-    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null)
+    public function getSection($sectionCode = null, $websiteCode = null, $storeCode = null)
     {
         if ($sectionCode) {
             return  $this->getSections()->$sectionCode;
@@ -140,10 +140,11 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
+     * @param \Maho\Simplexml\Element $node
      * @param string $websiteCode
      * @param string $storeCode
      */
-    public function hasChildren(\Maho\Simplexml\Element $node, $websiteCode = null, $storeCode = null, bool $isField = false): bool
+    public function hasChildren($node, $websiteCode = null, $storeCode = null, bool $isField = false): bool
     {
         $showTab = false;
         if ($storeCode) {
@@ -186,11 +187,11 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
     /**
      * Get translate module name
      *
-     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $sectionNode
+     * @param \Maho\Simplexml\Element|false|null $sectionNode
      * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $groupNode
      * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $fieldNode
      */
-    public function getAttributeModule(\Maho\Simplexml\Element|false|array|null $sectionNode = null, \Maho\Simplexml\Element|false|array|null $groupNode = null, \Maho\Simplexml\Element|false|array|null $fieldNode = null): string
+    public function getAttributeModule($sectionNode = null, \Maho\Simplexml\Element|false|array|null $groupNode = null, \Maho\Simplexml\Element|false|array|null $fieldNode = null): string
     {
         $moduleName = 'adminhtml';
         if ($sectionNode instanceof \Maho\Simplexml\Element) {

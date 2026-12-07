@@ -32,8 +32,10 @@ class Mage_Core_Model_Translate
 
     /**
      * Locale name
+     *
+     * @var string|null
      */
-    protected ?string $_locale = null;
+    protected $_locale;
 
     /**
      * Translator configuration array
@@ -475,8 +477,10 @@ class Mage_Core_Model_Translate
      * Return translated string from text.
      *
      * @param string $text
+     * @param string $code
+     * @return string
      */
-    protected function _getTranslatedString($text, string $code): string
+    protected function _getTranslatedString($text, $code)
     {
         if (array_key_exists($code, $this->getData())) {
             $translated = $this->_data[$code];

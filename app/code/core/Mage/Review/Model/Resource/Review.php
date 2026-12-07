@@ -12,33 +12,45 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 {
     /**
      * Review table
+     *
+     * @var string
      */
-    protected ?string $_reviewTable = null;
+    protected $_reviewTable;
 
     /**
      * Review Detail table
+     *
+     * @var string
      */
-    protected ?string $_reviewDetailTable = null;
+    protected $_reviewDetailTable;
 
     /**
      * Review status table
+     *
+     * @var string
      */
-    protected ?string $_reviewStatusTable = null;
+    protected $_reviewStatusTable;
 
     /**
      * Review entity table
+     *
+     * @var string
      */
-    protected ?string $_reviewEntityTable = null;
+    protected $_reviewEntityTable;
 
     /**
      * Review store table
+     *
+     * @var string
      */
-    protected ?string $_reviewStoreTable = null;
+    protected $_reviewStoreTable;
 
     /**
      * Review aggregate table
+     *
+     * @var string
      */
-    protected ?string $_aggregateTable = null;
+    protected $_aggregateTable;
 
     /**
      * Cache of deleted rating data

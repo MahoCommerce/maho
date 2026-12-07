@@ -93,8 +93,10 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get default value for From field
+     *
+     * @return string
      */
-    public function getDefaultFrom(): string
+    public function getDefaultFrom()
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             return Mage::getSingleton('customer/session')->getCustomer()->getName();

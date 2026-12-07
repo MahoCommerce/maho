@@ -57,7 +57,7 @@ class Mage_Index_Model_Indexer
      *
      * @return Mage_Index_Model_Process | false
      */
-    public function getProcessById(int $processId): Mage_Index_Model_Process|false
+    public function getProcessById(int $processId)
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getId() == $processId) {
@@ -73,7 +73,7 @@ class Mage_Index_Model_Indexer
      * @param string $code
      * @return Mage_Index_Model_Process|false
      */
-    public function getProcessByCode(?string $code): Mage_Index_Model_Process|false
+    public function getProcessByCode(?string $code)
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getIndexerCode() == $code) {
@@ -349,11 +349,14 @@ class Mage_Index_Model_Indexer
 
     /**
      * Check if the event will be processed and disable/enable keys in index tables
+     *
+     * @param mixed|Mage_Index_Model_Process $process
      */
-    protected function _changeProcessKeyStatus(\Mage_Index_Model_Process $process, bool $enable = true): bool
+    protected function _changeProcessKeyStatus($process, bool $enable = true): bool
     {
         $event = $this->_currentEvent;
-        if ($process->getMode() !== Mage_Index_Model_Process::MODE_MANUAL
+        if ($process instanceof Mage_Index_Model_Process
+            && $process->getMode() !== Mage_Index_Model_Process::MODE_MANUAL
             && !$process->isLocked()
             && (
                 is_null($event)

@@ -165,8 +165,9 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP HOST
      *
      * @param bool $clean clean non UTF-8 characters
+     * @return string
      */
-    public function getHttpHost(bool $clean = true): string
+    public function getHttpHost(bool $clean = true)
     {
         return $this->_getHttpCleanValue('HTTP_HOST', $clean);
     }
@@ -175,8 +176,9 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP USER AGENT
      *
      * @param bool $clean clean non UTF-8 characters
+     * @return string
      */
-    public function getHttpUserAgent(bool $clean = true): string
+    public function getHttpUserAgent(bool $clean = true)
     {
         return $this->_getHttpCleanValue('HTTP_USER_AGENT', $clean);
     }
@@ -185,8 +187,9 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP ACCEPT LANGUAGE
      *
      * @param bool $clean clean non UTF-8 characters
+     * @return string
      */
-    public function getHttpAcceptLanguage(bool $clean = true): string
+    public function getHttpAcceptLanguage(bool $clean = true)
     {
         return $this->_getHttpCleanValue('HTTP_ACCEPT_LANGUAGE', $clean);
     }
@@ -195,8 +198,9 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP ACCEPT CHARSET
      *
      * @param bool $clean clean non UTF-8 characters
+     * @return string
      */
-    public function getHttpAcceptCharset(bool $clean = true): string
+    public function getHttpAcceptCharset(bool $clean = true)
     {
         return $this->_getHttpCleanValue('HTTP_ACCEPT_CHARSET', $clean);
     }
@@ -205,8 +209,9 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP REFERER
      *
      * @param bool $clean clean non UTF-8 characters
+     * @return string
      */
-    public function getHttpReferer(bool $clean = true): string
+    public function getHttpReferer(bool $clean = true)
     {
         return $this->_getHttpCleanValue('HTTP_REFERER', $clean);
     }

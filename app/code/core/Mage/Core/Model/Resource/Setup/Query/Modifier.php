@@ -19,8 +19,10 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
 {
     /**
      * MySQL adapter instance
+     *
+     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected ?Maho\Db\Adapter\AdapterInterface $_adapter = null;
+    protected $_adapter;
 
     /**
      * Types of column we process for foreign keys

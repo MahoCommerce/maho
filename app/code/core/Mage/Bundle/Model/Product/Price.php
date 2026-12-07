@@ -467,9 +467,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @param Mage_Catalog_Model_Product $product
      * @param float $finalPrice
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
     #[\Override]
-    protected function _applyGroupPrice($product, $finalPrice): float
+    protected function _applyGroupPrice($product, $finalPrice)
     {
         $result = $finalPrice;
         $groupPrice = $product->getGroupPrice();
@@ -527,9 +528,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @param float|null $qty
      * @param float $finalPrice
      * @throws Mage_Core_Model_Store_Exception
+     * @return  float
      */
     #[\Override]
-    protected function _applyTierPrice($product, $qty, $finalPrice): float
+    protected function _applyTierPrice($product, $qty, $finalPrice)
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -804,6 +806,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * @param string $specialPriceTo
      * @param mixed $store
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
     #[\Override]
     public static function calculateSpecialPrice(
@@ -812,7 +815,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         $specialPriceFrom,
         $specialPriceTo,
         $store = null,
-    ): float {
+    ) {
         if (!is_null($specialPrice) && $specialPrice != false) {
             if (Mage::app()->getLocale()->isStoreDateInInterval($store, $specialPriceFrom, $specialPriceTo)) {
                 $specialPrice = Mage::app()->getStore()->roundPrice($finalPrice * $specialPrice / 100);

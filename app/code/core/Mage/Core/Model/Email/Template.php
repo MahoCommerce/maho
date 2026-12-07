@@ -234,8 +234,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * Process email template code
      *
      * @param   array<string, mixed> $variables
+     * @return  string
      */
-    public function getProcessedTemplate(array $variables = []): string
+    public function getProcessedTemplate(array $variables = [])
     {
         $processor = $this->getTemplateFilter();
         $processor->setPlainTemplateMode($this->isPlain());
@@ -300,8 +301,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      *
      * @param   string $template
      * @param   array<string, mixed> $variables
+     * @return  string
      */
-    public function getInclude($template, array $variables): string
+    public function getInclude($template, array $variables)
     {
         $thisClass = self::class;
         $includeTemplate = new $thisClass();
@@ -316,8 +318,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   string|array<string>              $email        E-mail(s)
      * @param   string|array<string|null>|null    $name         receiver name(s)
      * @param   array<string, mixed>              $variables    template variables
+     * @return bool
      **/
-    public function send(#[\SensitiveParameter] string|array|null $email, string|array|null $name = null, array $variables = []): bool
+    public function send(#[\SensitiveParameter] string|array|null $email, string|array|null $name = null, array $variables = [])
     {
         if (!$this->isValidForSend()) {
             Mage::logException(new Exception('This letter cannot be sent.'));
@@ -483,8 +486,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * Process email subject
      *
      * @param   array<string, mixed> $variables
+     * @return  string
      */
-    public function getProcessedTemplateSubject(array $variables): string
+    public function getProcessedTemplateSubject(array $variables)
     {
         $processor = $this->getTemplateFilter();
 

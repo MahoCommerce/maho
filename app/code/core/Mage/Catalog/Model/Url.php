@@ -52,8 +52,10 @@ class Mage_Catalog_Model_Url
 
     /**
      * Current url rewrite rule
+     *
+     * @var \Maho\DataObject|null
      */
-    protected ?\Maho\DataObject $_rewrite = null;
+    protected $_rewrite;
 
     /**
      * Flag to overwrite config settings for Catalog URL rewrites history maintenance
@@ -448,7 +450,7 @@ class Mage_Catalog_Model_Url
      * @param int $categoryId
      * @return $this
      */
-    public function refreshCategoryRewrite(int|string|null $categoryId, ?int $storeId = null, bool $refreshProducts = true): static
+    public function refreshCategoryRewrite($categoryId, ?int $storeId = null, bool $refreshProducts = true): static
     {
         if (is_null($storeId)) {
             foreach ($this->getStores() as $store) {

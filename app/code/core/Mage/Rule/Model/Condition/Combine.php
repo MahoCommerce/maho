@@ -322,8 +322,11 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $str;
     }
 
+    /**
+     * @return bool
+     */
     #[\Override]
-    public function validate(\Maho\DataObject $object): bool
+    public function validate(\Maho\DataObject $object)
     {
         if (!$this->getConditions()) {
             return true;

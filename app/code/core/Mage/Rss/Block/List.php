@@ -81,7 +81,10 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
         return Mage::app()->getStore()->getId();
     }
 
-    public function getCurrentCustomerGroupId(): int
+    /**
+     * @return int
+     */
+    public function getCurrentCustomerGroupId()
     {
         return Mage::getSingleton('customer/session')->getCustomerGroupId();
     }

@@ -15,7 +15,10 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
      */
     public const int DEFAULT_PRODUCTS_COUNT = 10;
 
-    protected ?int $_productsCount = null;
+    /**
+     * @var int
+     */
+    protected $_productsCount;
 
     /**
      * Initialize block's cache
@@ -127,7 +130,9 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
      */
     public function getProductsCount()
     {
-        $this->_productsCount ??= self::DEFAULT_PRODUCTS_COUNT;
+        if ($this->_productsCount === null) {
+            $this->_productsCount = self::DEFAULT_PRODUCTS_COUNT;
+        }
         return $this->_productsCount;
     }
 }

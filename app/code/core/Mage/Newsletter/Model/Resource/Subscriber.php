@@ -30,8 +30,10 @@ class Mage_Newsletter_Model_Resource_Subscriber extends Mage_Core_Model_Resource
 
     /**
      * Name of subscriber link DB table
+     *
+     * @var string
      */
-    protected ?string $_subscriberLinkTable = null;
+    protected $_subscriberLinkTable;
 
     /**
      * Name of scope for error messages

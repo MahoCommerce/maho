@@ -17,8 +17,10 @@ class Mage_Core_Model_Calculator
 
     /**
      * Store instance
+     *
+     * @var Mage_Core_Model_Store|null
      */
-    protected ?Mage_Core_Model_Store $_store = null;
+    protected $_store = null;
 
     /**
      * Initialize calculator

@@ -28,8 +28,10 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     protected string $_eventPrefix = 'wishlist';
     /**
      * Wishlist item collection
+     *
+     * @var Mage_Wishlist_Model_Resource_Item_Collection|null
      */
-    protected ?Mage_Wishlist_Model_Resource_Item_Collection $_itemCollection = null;
+    protected $_itemCollection = null;
 
     /**
      * Store filter for wishlist

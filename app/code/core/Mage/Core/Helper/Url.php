@@ -319,8 +319,9 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      * Retrieve encoding domain name in punycode
      *
      * @param string $url encode url to Punycode
+     * @return string
      */
-    public function encodePunycode($url): string
+    public function encodePunycode($url)
     {
         $parsedUrl = parse_url($url);
         if (!$this->_isPunycode($parsedUrl['host'])) {
@@ -336,8 +337,9 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      *
      * @param string $url decode url from Punycode
      * @throws Exception
+     * @return string
      */
-    public function decodePunycode($url): string
+    public function decodePunycode($url)
     {
         $parsedUrl = parse_url($url);
         if ($this->_isPunycode($parsedUrl['host'])) {

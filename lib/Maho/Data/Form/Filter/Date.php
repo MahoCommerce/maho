@@ -18,13 +18,17 @@ class Date implements FilterInterface
 {
     /**
      * Date format
+     *
+     * @var string
      */
-    protected ?string $_dateFormat = null;
+    protected $_dateFormat;
 
     /**
      * Local
+     *
+     * @var string
      */
-    protected ?string $_locale = null;
+    protected $_locale;
 
     /**
      * Initialize filter
@@ -43,9 +47,10 @@ class Date implements FilterInterface
      * Returns the result of filtering $value
      *
      * @param string|null $value
+     * @return string|null
      */
     #[\Override]
-    public function inputFilter($value): ?string
+    public function inputFilter($value)
     {
         if ($value === null || $value === '') {
             return $value;

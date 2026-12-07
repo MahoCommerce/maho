@@ -90,8 +90,10 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Get shopping cart items summary (inchlude config settings)
+     *
+     * @return float
      */
-    public function getSummaryCount(): float
+    public function getSummaryCount()
     {
         return $this->getCart()->getSummaryQty();
     }

@@ -33,12 +33,9 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
     /**
      * Add renderer for item product type
      *
-     * @param   string $type
-     * @param   string $block
-     * @param   string $template
      * @return  $this
      */
-    public function addItemRender($type, $block, $template): static
+    public function addItemRender(string $type, string $block, string $template): static
     {
         $this->_itemRenders[$type] = [
             'block'     => $block,
@@ -53,8 +50,9 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
      * Retrieve item renderer block
      *
      * @param string $type
+     * @return Mage_Core_Block_Abstract
      */
-    public function getItemRenderer($type): Mage_Core_Block_Abstract
+    public function getItemRenderer($type)
     {
         if (!isset($this->_itemRenders[$type])) {
             $type = 'default';
@@ -94,8 +92,10 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
 
     /**
      * Get item row html
+     *
+     * @return  string
      */
-    public function getItemHtml(\Maho\DataObject $item): string
+    public function getItemHtml(\Maho\DataObject $item)
     {
         $type = $this->_getItemType($item);
 

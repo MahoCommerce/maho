@@ -234,8 +234,9 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * Return default Group Id for current or defined Attribute Set
      *
      * @param int $setId
+     * @return string|null
      */
-    public function getDefaultGroupId($setId = null): ?string
+    public function getDefaultGroupId($setId = null)
     {
         $setId ??= $this->getId();
         if ($setId) {

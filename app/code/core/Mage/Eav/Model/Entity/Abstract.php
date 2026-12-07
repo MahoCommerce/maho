@@ -86,8 +86,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
 
     /**
      * Entity table identification field name
+     *
+     * @var string
      */
-    protected ?string $_entityIdField = null;
+    protected $_entityIdField;
 
     /**
      * Entity values table identification field name
@@ -447,7 +449,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadAllAttributes(object|int|string|null $object = null): static
+    public function loadAllAttributes($object = null): static
     {
         $attributeCodes = Mage::getSingleton('eav/config')
             ->getEntityAttributeCodes($this->getEntityType(), $object);
@@ -949,8 +951,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Retrieve select object for loading base entity row
      *
      * @param   mixed $rowId
+     * @return  Maho\Db\Select
      */
-    protected function _getLoadRowSelect(\Mage_Core_Model_Abstract $object, $rowId): Maho\Db\Select
+    protected function _getLoadRowSelect(\Mage_Core_Model_Abstract $object, $rowId)
     {
         return $this->_getReadAdapter()->select()
             ->from($this->getEntityTable())
@@ -1290,7 +1293,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   mixed $value
      * @return  $this
      */
-    protected function _insertAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, $value): static
+    protected function _insertAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1303,7 +1306,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   mixed $value
      * @return  $this
      */
-    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, $valueId, $value): static
+    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, $valueId, $value)
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }

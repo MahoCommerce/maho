@@ -841,12 +841,12 @@ XML;
     /**
      * UnEscapes CSV data
      *
-     * @param list<string|null>|array<string, bool|float|int|string|null> $data
+     * @param mixed $data
      * @return mixed array
      */
-    public function unEscapeCSVData(array $data)
+    public function unEscapeCSVData($data)
     {
-        if (Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
+        if (is_array($data) && Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
             foreach ($data as $key => $value) {
                 $value = (string) $value;
 

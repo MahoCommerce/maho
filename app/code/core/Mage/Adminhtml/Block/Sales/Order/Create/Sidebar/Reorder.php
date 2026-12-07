@@ -34,7 +34,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Reorder extends Mage_Admin
      *
      * @return Mage_Sales_Model_Order|false
      */
-    public function getLastOrder(): Mage_Sales_Model_Order|false
+    public function getLastOrder()
     {
         $storeIds = $this->getQuote()->getStore()->getWebsite()->getStoreIds();
         $collection = Mage::getResourceModel('sales/order_collection')

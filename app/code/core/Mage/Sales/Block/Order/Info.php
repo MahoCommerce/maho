@@ -56,12 +56,9 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
     }
 
     /**
-     * @param string $name
-     * @param string $path
-     * @param string $label
      * @return $this
      */
-    public function addLink($name, $path, $label): static
+    public function addLink(string $name, string $path, string $label): static
     {
         $this->_links[$name] = new \Maho\DataObject([
             'name' => $name,

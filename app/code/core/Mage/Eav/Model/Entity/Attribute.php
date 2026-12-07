@@ -793,7 +793,7 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
      * @param string $type
      * @return list<string>
      */
-    public function getAttributeCodesByFrontendType($type): array
+    public function getAttributeCodesByFrontendType($type)
     {
         return $this->getResource()->getAttributeCodesByFrontendType($type);
     }

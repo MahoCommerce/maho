@@ -59,9 +59,10 @@ class Uploader
      * The name of uploaded file. By default it is original file name, but when
      * we will change file name, this variable will be changed too.
      *
+     * @var string
      * @access protected
      */
-    protected ?string $_uploadedFileName = null;
+    protected $_uploadedFileName;
 
     /**
      * The name of destination directory
@@ -140,7 +141,7 @@ class Uploader
      * @var array<string, string|int>|bool Array with file info keys: path, file. Result is
      *                      FALSE when file not uploaded
      */
-    protected array|bool|null $_result = null;
+    protected $_result;
 
     /**
      * Read the file $fileId from $_FILES. A subclass for a file that is already on the server passes null and sets the file.

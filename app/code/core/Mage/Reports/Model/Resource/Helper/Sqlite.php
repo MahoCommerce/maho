@@ -6,8 +6,6 @@
  * @package Mage_Reports
  */
 
-declare(strict_types=1);
-
 /**
  * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
  */

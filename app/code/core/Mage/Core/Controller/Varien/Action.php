@@ -521,9 +521,10 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @param string $action
      * @param string|null $controller
+     * @param string|null $module
      * @param array<string, string>|null $params
      */
-    protected function _forward(?string $action, $controller = null, ?string $module = null, ?array $params = null): void
+    protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
     {
         $request = $this->getRequest();
 
@@ -859,7 +860,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   list<string> $dateFields
      * @return  array<string, mixed>
      */
-    protected function _filterDates($array, $dateFields): array
+    protected function _filterDates($array, $dateFields)
     {
         if (empty($dateFields)) {
             return $array;

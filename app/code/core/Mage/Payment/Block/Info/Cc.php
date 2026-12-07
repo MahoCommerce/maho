@@ -12,8 +12,10 @@ class Mage_Payment_Block_Info_Cc extends Mage_Payment_Block_Info
 {
     /**
      * Retrieve credit card type name
+     *
+     * @return string
      */
-    public function getCcTypeName(): string
+    public function getCcTypeName()
     {
         $types = Mage::getSingleton('payment/config')->getCcTypes();
         $ccType = $this->getInfo()->getCcType();

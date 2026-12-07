@@ -48,8 +48,10 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Currently selected store ID if applicable
+     *
+     * @var int
      */
-    protected ?int $_storeId = null;
+    protected $_storeId = null;
 
     /**
      * Set a specified store ID value
@@ -570,8 +572,10 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check is product need gesture to show price
+     *
+     * @return bool
      */
-    public function isShowPriceOnGesture(Mage_Catalog_Model_Product $product): bool
+    public function isShowPriceOnGesture(Mage_Catalog_Model_Product $product)
     {
         return $this->canApplyMsrp(
             $product,

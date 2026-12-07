@@ -280,11 +280,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * @param string|null $action
      * @param array<string, string>|null $params
      */
     #[\Override]
-    protected function _forward($action, $controller = null, ?string $module = null, ?array $params = null): void
+    protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
     {
         $this->_getSession()->setIsUrlNotice($this->getFlag('', self::FLAG_IS_URLS_CHECKED));
         parent::_forward($action, $controller, $module, $params);

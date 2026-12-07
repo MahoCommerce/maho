@@ -31,8 +31,10 @@ class Mage_Checkout_Block_Onepage_Shipping extends Mage_Checkout_Block_Onepage_A
 
     /**
      * Return checkout method
+     *
+     * @return string
      */
-    public function getMethod(): string
+    public function getMethod()
     {
         return $this->getQuote()->getCheckoutMethod();
     }

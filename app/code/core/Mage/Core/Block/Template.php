@@ -20,8 +20,10 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * View scripts directory
+     *
+     * @var string
      */
-    protected string $_viewDir = '';
+    protected $_viewDir = '';
 
     /**
      * Assigned variables for view
@@ -69,8 +71,10 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Get relevant path to template
+     *
+     * @return string
      */
-    public function getTemplate(): string
+    public function getTemplate()
     {
         return $this->_template;
     }
@@ -350,8 +354,10 @@ HTML;
 
     /**
      * Get base url of the application
+     *
+     * @return string
      */
-    public function getBaseUrl(): string
+    public function getBaseUrl()
     {
         if (!$this->_baseUrl) {
             $this->_baseUrl = Mage::getBaseUrl();

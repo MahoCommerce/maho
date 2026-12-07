@@ -196,9 +196,10 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      *                              appropriate for article-style content, not for content whose
      *                              links are internal navigation
      * @param \Maho\Filter\Template|null $renderer the processor that will render this content
+     * @return string
      * @throws Mage_Core_Exception
      */
-    public function filterPreservingDirectives($content, $applyLinkFilter = false, $renderer = null): string
+    public function filterPreservingDirectives($content, $applyLinkFilter = false, $renderer = null)
     {
         $directives = [];
         $masked = (string) $content;

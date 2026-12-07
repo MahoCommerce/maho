@@ -112,8 +112,9 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * @param int $storeId
+     * @return Mage_Core_Model_Store|bool
      */
-    public function getStoreById($storeId): Mage_Core_Model_Store|bool
+    public function getStoreById($storeId)
     {
         $this->_stores ??= Mage::app()->getStores(true);
         return $this->_stores[$storeId] ?? false;
@@ -125,7 +126,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
      * @param int $websiteId
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsiteById($websiteId): Mage_Core_Model_Website|false
+    public function getWebsiteById($websiteId)
     {
         $this->_websites ??= Mage::app()->getWebsites(true);
         return $this->_websites[$websiteId] ?? false;
@@ -145,8 +146,9 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * @param int $storeId
+     * @return Mage_Customer_Model_Resource_Customer_Collection
      */
-    public function getCollection($storeId): Mage_Customer_Model_Resource_Customer_Collection
+    public function getCollection($storeId)
     {
         $this->_collections[$storeId] ??= Mage::getResourceModel('customer/customer_collection');
         return $this->_collections[$storeId];
@@ -362,8 +364,10 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * Gets group code by customer's groupId
+     *
+     * @return string|null
      */
-    protected function _getCustomerGroupCode(Mage_Customer_Model_Customer $customer): ?string
+    protected function _getCustomerGroupCode(Mage_Customer_Model_Customer $customer)
     {
         if (is_null($this->_customerGroups)) {
             $groups = Mage::getResourceModel('customer/group_collection')

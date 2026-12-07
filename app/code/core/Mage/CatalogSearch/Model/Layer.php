@@ -17,9 +17,11 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
 
     /**
      * Get current layer product collection
+     *
+     * @return Mage_CatalogSearch_Model_Resource_Fulltext_Collection
      */
     #[\Override]
-    public function getProductCollection(): Mage_CatalogSearch_Model_Resource_Fulltext_Collection
+    public function getProductCollection()
     {
         $categoryId = (int) $this->getCurrentCategory()->getId();
         if (isset($this->_productCollections[$categoryId])) {

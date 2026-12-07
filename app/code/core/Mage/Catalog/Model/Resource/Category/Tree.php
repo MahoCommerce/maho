@@ -46,8 +46,10 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * store id
+     *
+     * @var int
      */
-    protected ?int $_storeId                          = null;
+    protected $_storeId                          = null;
 
     /**
      * @var list<int>
@@ -92,7 +94,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
      */
     public function getStoreId()
     {
-        $this->_storeId ??= Mage::app()->getStore()->getId();
+        if ($this->_storeId === null) {
+            $this->_storeId = Mage::app()->getStore()->getId();
+        }
         return $this->_storeId;
     }
 

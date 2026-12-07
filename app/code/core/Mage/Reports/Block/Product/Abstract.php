@@ -24,8 +24,10 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Product Index Collection
+     *
+     * @var Mage_Reports_Model_Resource_Product_Index_Collection_Abstract|null
      */
-    protected ?Mage_Reports_Model_Resource_Product_Index_Collection_Abstract $_collection = null;
+    protected $_collection;
 
     /**
      * Defines whether specified products ids order should be used
@@ -95,8 +97,10 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Retrieve Index Product Collection
+     *
+     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function getItemsCollection(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
+    public function getItemsCollection()
     {
         if (is_null($this->_collection)) {
             $attributes = Mage::getSingleton('catalog/config')->getProductAttributes();

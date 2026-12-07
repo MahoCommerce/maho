@@ -54,8 +54,10 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
 
     /**
      * Retrieve clean select with joined price index table
+     *
+     * @return Maho\Db\Select
      */
-    protected function _getSelect(Mage_Catalog_Model_Layer_Filter_Price $filter): Maho\Db\Select
+    protected function _getSelect(Mage_Catalog_Model_Layer_Filter_Price $filter)
     {
         $collection = $filter->getLayer()->getProductCollection();
         $collection->addPriceData($filter->getCustomerGroupId(), $filter->getWebsiteId());

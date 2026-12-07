@@ -26,8 +26,10 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 {
     /**
      * Store rule combine conditions model
+     *
+     * @var Mage_Rule_Model_Condition_Combine|null
      */
-    protected ?Mage_Rule_Model_Condition_Combine $_conditions = null;
+    protected $_conditions;
 
     /**
      * Store rule actions model
@@ -289,7 +291,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    protected function _convertFlatToRecursive(array $data): array
+    protected function _convertFlatToRecursive(array $data)
     {
         $arr = [];
         foreach ($data as $key => $value) {

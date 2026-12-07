@@ -293,8 +293,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the item's subtotal that includes tax
+     *
+     * @return string
      */
-    public function displaySubtotalInclTax(Mage_Sales_Model_Quote_Item $item): string
+    public function displaySubtotalInclTax(Mage_Sales_Model_Quote_Item $item)
     {
         if ($item->getTaxBeforeDiscount()) {
             $tax = $item->getTaxBeforeDiscount();
@@ -320,8 +322,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the item's row total with any discount and also with any tax
+     *
+     * @return string
      */
-    public function displayRowTotalWithDiscountInclTax(Mage_Sales_Model_Quote_Item $item): string
+    public function displayRowTotalWithDiscountInclTax(Mage_Sales_Model_Quote_Item $item)
     {
         $tax = ($item->getTaxAmount() ?: 0);
         return $this->formatPrice($item->getRowTotal() - $item->getDiscountAmount() + $tax);
@@ -352,8 +356,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Return html button which calls configure window
      *
      * @param  Mage_Sales_Model_Quote_Item $item
+     * @return string
      */
-    public function getConfigureButtonHtml($item): string
+    public function getConfigureButtonHtml($item)
     {
         $product = $item->getProduct();
 
@@ -394,8 +399,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Retrieve collection of customer wishlists
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Wishlist_Model_Resource_Wishlist_Collection
      */
-    public function getCustomerWishlists(): Mage_Wishlist_Model_Resource_Wishlist_Collection
+    public function getCustomerWishlists()
     {
         return Mage::getModel('wishlist/wishlist')->getCollection()
             ->filterByCustomerId((int) $this->getCustomerId());

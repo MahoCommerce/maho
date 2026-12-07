@@ -144,10 +144,11 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Convert order item to quote item
      *
+     * @param Mage_Sales_Model_Order_Item $orderItem
      * @param int|null $qtyFlag if is null set product qty like in order
      * @return $this
      */
-    public function addOrderItem(Mage_Sales_Model_Order_Item $orderItem, ?int $qtyFlag = null): static
+    public function addOrderItem($orderItem, ?int $qtyFlag = null): static
     {
         if (is_null($orderItem->getParentItem())) {
             $product = Mage::getModel('catalog/product')

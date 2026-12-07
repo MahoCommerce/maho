@@ -27,9 +27,10 @@ class Mage_Rss_Block_Abstract extends Mage_Core_Block_Template
     }
 
     /**
+     * @return int
      * @throws Exception
      */
-    protected function _getCustomerGroupId(): int
+    protected function _getCustomerGroupId()
     {
         //customer group id
         $custGroupID =   (int) $this->getRequest()->getParam('cid');

@@ -15,33 +15,45 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 {
     /**
      * Review table
+     *
+     * @var string
      */
-    protected ?string $_reviewTable = null;
+    protected $_reviewTable;
 
     /**
      * Rating option table
+     *
+     * @var string
      */
-    protected ?string $_ratingOptionTable = null;
+    protected $_ratingOptionTable;
 
     /**
      * Rating vote table
+     *
+     * @var string
      */
-    protected ?string $_ratingVoteTable = null;
+    protected $_ratingVoteTable;
 
     /**
      * Aggregate table
+     *
+     * @var string
      */
-    protected ?string $_aggregateTable = null;
+    protected $_aggregateTable;
 
     /**
      * Review store table
+     *
+     * @var string
      */
-    protected ?string $_reviewStoreTable = null;
+    protected $_reviewStoreTable;
 
     /**
      * Rating store table
+     *
+     * @var string
      */
-    protected ?string $_ratingStoreTable = null;
+    protected $_ratingStoreTable;
 
     /**
      * Option data

@@ -480,7 +480,10 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
            . $this->getChooserContainerHtml();
     }
 
-    public function asHtmlRecursive(): string
+    /**
+     * @return string
+     */
+    public function asHtmlRecursive()
     {
         return $this->asHtml();
     }
@@ -495,7 +498,10 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         ]);
     }
 
-    public function getTypeElementHtml(): string
+    /**
+     * @return string
+     */
+    public function getTypeElementHtml()
     {
         return $this->getTypeElement()->getHtml();
     }
@@ -524,7 +530,10 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $element;
     }
 
-    public function getAttributeElementHtml(): string
+    /**
+     * @return string
+     */
+    public function getAttributeElementHtml()
     {
         return $this->getAttributeElement()->getHtml();
     }
@@ -560,7 +569,10 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $element;
     }
 
-    public function getOperatorElementHtml(): string
+    /**
+     * @return string
+     */
+    public function getOperatorElementHtml()
     {
         return $this->getOperatorElement()->getHtml();
     }
@@ -617,7 +629,10 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         )->setRenderer($this->getValueElementRenderer());
     }
 
-    public function getValueElementHtml(): string
+    /**
+     * @return string
+     */
+    public function getValueElementHtml()
     {
         return $this->getValueElement()->getHtml();
     }
@@ -809,7 +824,7 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      *
      * @return string|false|null
      */
-    public function getOperatorForValidate(): string|false|null
+    public function getOperatorForValidate()
     {
         return $this->getOperator();
     }

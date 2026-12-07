@@ -215,8 +215,10 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return form block HTML
+     *
+     * @return string
      */
-    public function getForm(): string
+    public function getForm()
     {
         return $this->getLayout()
             ->createBlock('adminhtml/newsletter_template_edit_form')
@@ -274,8 +276,10 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Getter for single store mode check
+     *
+     * @return bool
      */
-    protected function isSingleStoreMode(): bool
+    protected function isSingleStoreMode()
     {
         return Mage::app()->isSingleStoreMode();
     }

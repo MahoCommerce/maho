@@ -30,8 +30,10 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Customer id
+     *
+     * @var null|int
      */
-    protected ?int $_customerId = null;
+    protected $_customerId = null;
 
     /**
      * Default MAP renderer type
@@ -43,9 +45,10 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
      * Retrieve url for adding product to wishlist with params
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return string
      */
     #[\Override]
-    public function getAddToWishlistUrl($product): string
+    public function getAddToWishlistUrl($product)
     {
         return $this->getAddToWishlistUrlCustom($product);
     }

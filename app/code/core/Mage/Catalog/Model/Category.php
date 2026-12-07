@@ -387,8 +387,10 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get category url
+     *
+     * @return string
      */
-    public function getUrl(): string
+    public function getUrl()
     {
         return $this->getUrlModel()->getCategoryUrl($this);
     }
@@ -869,23 +871,27 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return Mage_Catalog_Model_Category[]
      */
-    public function getParentCategories(): array
+    public function getParentCategories()
     {
         return $this->getResource()->getParentCategories($this);
     }
 
     /**
      * Return children categories of current category
+     *
+     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategories(): Mage_Catalog_Model_Resource_Category_Collection
+    public function getChildrenCategories()
     {
         return $this->getResource()->getChildrenCategories($this);
     }
 
     /**
      * Return children categories of current category
+     *
+     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategoriesWithInactive(): Mage_Catalog_Model_Resource_Category_Collection
+    public function getChildrenCategoriesWithInactive()
     {
         return $this->getResource()->getChildrenCategoriesWithInactive($this);
     }

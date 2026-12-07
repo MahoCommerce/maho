@@ -60,8 +60,9 @@ class Tree
 
     /**
      * @param Node $parent
+     * @return Node
      */
-    public function addNode(Node $node, ?Node $parent = null): Node
+    public function addNode(Node $node, ?Node $parent = null)
     {
         $this->_nodes->add($node);
         $node->setParent($parent);
@@ -122,7 +123,7 @@ class Tree
     /**
      * @param int $nodeId
      */
-    public function getNodeById(int|string|null $nodeId): ?Node
+    public function getNodeById($nodeId): ?Node
     {
         return $this->_nodes->searchById($nodeId);
     }

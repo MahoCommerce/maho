@@ -40,13 +40,17 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Factory instance
+     *
+     * @var Mage_Core_Model_Factory
      */
-    protected ?Mage_Core_Model_Factory $_factory = null;
+    protected $_factory;
 
     /**
      * App instance
+     *
+     * @var Mage_Core_Model_App
      */
-    protected ?Mage_Core_Model_App $_app = null;
+    protected $_app;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App} $args

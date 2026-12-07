@@ -99,8 +99,10 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Tax helper
+     *
+     * @var Mage_Tax_Helper_Data
      */
-    protected ?Mage_Tax_Helper_Data $_taxHelper = null;
+    protected $_taxHelper;
 
     #[\Override]
     protected function _construct(): void
@@ -142,7 +144,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @return Mage_Customer_Model_Customer|false
      */
-    public function getCustomer(): Mage_Customer_Model_Customer|false
+    public function getCustomer()
     {
         if ($this->_customer === null) {
             $session = Mage::getSingleton('customer/session');
@@ -273,8 +275,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @param \Maho\DataObject $request
      * @param Mage_Core_Model_Store|null $store
+     * @return float
      */
-    public function getStoreRate($request, $store = null): float
+    public function getStoreRate($request, $store = null)
     {
         $storeRequest = $this->getRateOriginRequest($store)
             ->setProductClassId($request->getProductClassId());
@@ -288,8 +291,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param null|Mage_Core_Model_Store $store
+     * @return float
      */
-    public function getStoreRateForItem($item, $store = null): float
+    public function getStoreRateForItem($item, $store = null)
     {
         $storeRequest = $this->getRateOriginRequest($store)
             ->setProductClassId($item->getProduct()->getTaxClassId());

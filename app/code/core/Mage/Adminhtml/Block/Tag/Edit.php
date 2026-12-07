@@ -103,8 +103,10 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Check whether it is single store mode
+     *
+     * @return bool
      */
-    public function isSingleStoreMode(): bool
+    public function isSingleStoreMode()
     {
         return Mage::app()->isSingleStoreMode();
     }

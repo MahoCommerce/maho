@@ -53,7 +53,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * @return array<int, int|string> the value of each custom option by option ID
      */
     #[\Override]
-    protected function _prepareOptions(Maho\DataObject $buyRequest, $product, $processMode): array
+    protected function _prepareOptions(Maho\DataObject $buyRequest, $product, $processMode)
     {
         // Transfer gift card fields from request to buyRequest
         $request = Mage::app()->getRequest();

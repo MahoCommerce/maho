@@ -10,8 +10,11 @@
 
 class Mage_Rule_Block_Actions implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
+    /**
+     * @return string
+     */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
+    public function render(\Maho\Data\Form\Element\AbstractElement $element)
     {
         if ($element->getRule() && $element->getRule()->getActions()) {
             return $element->getRule()->getActions()->asHtmlRecursive();

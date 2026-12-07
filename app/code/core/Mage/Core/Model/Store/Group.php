@@ -60,8 +60,10 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Group default store
+     *
+     * @var Mage_Core_Model_Store
      */
-    protected ?Mage_Core_Model_Store $_defaultStore = null;
+    protected $_defaultStore;
 
     /**
      * Website model
@@ -122,8 +124,10 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with group filter
+     *
+     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
+    public function getStoreCollection()
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -199,8 +203,9 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      * If group has no stores - null is returned
      *
      * @param string $locale
+     * @return Mage_Core_Model_Store|null
      */
-    public function getDefaultStoreByLocale($locale): ?Mage_Core_Model_Store
+    public function getDefaultStoreByLocale($locale)
     {
         if ($this->getDefaultStore() && $this->getDefaultStore()->getLocaleCode() == $locale) {
             return $this->getDefaultStore();
@@ -241,7 +246,7 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      *
      * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite(): Mage_Core_Model_Website|false
+    public function getWebsite()
     {
         if (is_null($this->getWebsiteId())) {
             return false;

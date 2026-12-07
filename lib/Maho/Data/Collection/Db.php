@@ -63,7 +63,7 @@ class Db extends Collection
      *
      * @var list<array<string, DbValue>>|null
      */
-    protected ?array $_data = null;
+    protected $_data = null;
 
     /**
      * Fields map for correlation names & real selected fields
@@ -789,7 +789,7 @@ class Db extends Collection
      *
      * @return list<string>
      */
-    protected function _getCacheTags(): array
+    protected function _getCacheTags()
     {
         return $this->_cacheConf['tags'] ?? [];
     }
@@ -797,11 +797,12 @@ class Db extends Collection
     /**
      * Add filter to Map
      *
+     * @param string $filter
      * @param string $group default 'fields'
      *
      * @return $this
      */
-    public function addFilterToMap(string $filter, string $alias, string $group = 'fields'): static
+    public function addFilterToMap($filter, string $alias, string $group = 'fields'): static
     {
         if (is_null($this->_map)) {
             $this->_map = [$group => []];

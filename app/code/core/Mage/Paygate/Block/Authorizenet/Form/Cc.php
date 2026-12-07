@@ -72,9 +72,11 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Render block HTML
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         $this->setChild('cards', $this->getCardsBlock());
         $this->setChild('method_form_block', $this->getMethodFormBlock());
@@ -146,16 +148,20 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 
     /**
      * Return flag - is partial authorization process started
+     *
+     * @return bool
      */
-    public function isPartialAuthorization(): bool
+    public function isPartialAuthorization()
     {
         return $this->getMethod()->isPartialAuthorization();
     }
 
     /**
      * Return HTML content for creating admin panel`s button
+     *
+     * @return string
      */
-    public function getCancelButtonHtml(): string
+    public function getCancelButtonHtml()
     {
         $cancelButton = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([

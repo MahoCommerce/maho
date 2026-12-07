@@ -829,9 +829,10 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @param int $limit
      * @param int $offset
+     * @return Maho\Db\Select
      * @throws Mage_Core_Exception
      */
-    protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null): Maho\Db\Select
+    protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null)
     {
         $idsSelect = clone $this->getSelect();
         $idsSelect->reset(Maho\Db\Select::ORDER);
@@ -920,8 +921,10 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Retrieve row id field name
+     *
+     * @return string
      */
-    public function getRowIdFieldName(): string
+    public function getRowIdFieldName()
     {
         if ($this->_idFieldName === null) {
             $this->_setIdFieldName($this->getEntity()->getIdFieldName());
@@ -1118,8 +1121,9 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Retrieve attribute field name by attribute code
      *
      * @param string $attributeCode
+     * @return string|Maho\Db\Expr
      */
-    protected function _getAttributeFieldName($attributeCode): string|Maho\Db\Expr
+    protected function _getAttributeFieldName($attributeCode)
     {
         $attributeCode = trim($attributeCode);
         if (isset($this->_joinAttributes[$attributeCode]['condition_alias'])) {

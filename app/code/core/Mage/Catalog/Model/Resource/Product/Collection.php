@@ -84,8 +84,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Category product count select
+     *
+     * @var Maho\Db\Select|null
      */
-    protected ?Maho\Db\Select $_productCountSelect           = null;
+    protected $_productCountSelect           = null;
 
     protected bool $_isWebsiteFilter              = false;
 
@@ -677,8 +679,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Build clear select
      *
      * @param Maho\Db\Select $select
+     * @return Maho\Db\Select
      */
-    protected function _buildClearSelect(?Maho\Db\Select $select = null): Maho\Db\Select
+    protected function _buildClearSelect(?Maho\Db\Select $select = null)
     {
         $select ??= clone $this->getSelect();
         $select->reset(Maho\Db\Select::ORDER);
@@ -702,8 +705,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Retrieve product count select for categories
+     *
+     * @return Maho\Db\Select
      */
-    public function getProductCountSelect(): Maho\Db\Select
+    public function getProductCountSelect()
     {
         if ($this->_productCountSelect === null) {
             $this->_productCountSelect = clone $this->getSelect();
@@ -740,9 +745,10 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Adding product count to categories collection
      *
+     * @param Mage_Eav_Model_Entity_Collection_Abstract $categoryCollection
      * @return $this
      */
-    public function addCountToCategories(Mage_Eav_Model_Entity_Collection_Abstract $categoryCollection): static
+    public function addCountToCategories($categoryCollection): static
     {
         $isAnchor    = [];
         $isNotAnchor = [];

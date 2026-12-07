@@ -34,8 +34,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * DB connection.
+     *
+     * @var Maho\Db\Adapter\Pdo\Mysql
      */
-    protected ?Maho\Db\Adapter\Pdo\Mysql $_connection = null;
+    protected $_connection;
 
     /**
      * Has data process validation done?
@@ -178,8 +180,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Inner source object getter.
+     *
+     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    protected function _getSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
+    protected function _getSource()
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('No source specified'));
@@ -351,8 +355,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Import behavior getter.
+     *
+     * @return string
      */
-    public function getBehavior(): string
+    public function getBehavior()
     {
         if (!isset($this->_parameters['behavior'])
             || ($this->_parameters['behavior'] != Mage_ImportExport_Model_Import::BEHAVIOR_APPEND
@@ -455,8 +461,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Source object getter.
      *
      * @throws Exception
+     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public function getSource(): Mage_ImportExport_Model_Import_Adapter_Abstract
+    public function getSource()
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('Source is not set'));

@@ -17,8 +17,10 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * Name of store variable
+     *
+     * @var string
      */
-    protected string $_storeVarName = 'store';
+    protected $_storeVarName = 'store';
 
     protected bool $_hasDefaultOption = true;
 
@@ -33,8 +35,9 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * @throws Mage_Core_Exception
+     * @return Mage_Core_Model_Resource_Website_Collection
      */
-    public function getWebsiteCollection(): Mage_Core_Model_Resource_Website_Collection
+    public function getWebsiteCollection()
     {
         $collection = Mage::getModel('core/website')->getResourceCollection();
 
@@ -171,8 +174,11 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return !Mage::app()->isSingleStoreMode();
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!Mage::app()->isSingleStoreMode()) {
             return parent::_toHtml();

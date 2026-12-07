@@ -92,7 +92,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @param int|string $value
      * @return string|list<string>|false
      */
-    protected function _getOptionText($value): string|array|false
+    protected function _getOptionText($value)
     {
         return $this->getAttribute()->getSource()->getOptionText($value);
     }

@@ -77,8 +77,10 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     /**
      * Gallery backend model
+     *
+     * @var Mage_Catalog_Model_Product_Attribute_Backend_Media
      */
-    protected ?Mage_Catalog_Model_Product_Attribute_Backend_Media $_galleryBackendModel = null;
+    protected $_galleryBackendModel;
 
     /**
      * Retrieve event prefix for adapter

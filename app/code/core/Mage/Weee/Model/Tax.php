@@ -49,8 +49,10 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Tax helper
+     *
+     * @var Mage_Tax_Helper_Data
      */
-    protected ?Mage_Tax_Helper_Data $_taxHelper = null;
+    protected $_taxHelper;
 
     /**
      * Initialize resource

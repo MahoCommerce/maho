@@ -82,8 +82,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Application instance
+     *
+     * @var Mage_Core_Model_App
      */
-    protected ?Mage_Core_Model_App $_app = null;
+    protected $_app;
 
     /**
      * Initialize helper instance
@@ -639,8 +641,9 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param float $price
      * @param mixed $ctc
+     * @return float
      */
-    public function getShippingPrice(?float $price, ?bool $includingTax = null, ?\Mage_Sales_Model_Quote_Address $shippingAddress = null, $ctc = null, string|bool|int|Mage_Core_Model_Store|null $store = null): float
+    public function getShippingPrice(?float $price, ?bool $includingTax = null, ?\Mage_Sales_Model_Quote_Address $shippingAddress = null, $ctc = null, string|bool|int|Mage_Core_Model_Store|null $store = null)
     {
         $pseudoProduct = new \Maho\DataObject();
         $pseudoProduct->setTaxClassId($this->getShippingTaxClass($store));
@@ -800,8 +803,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get tax calculation algorithm code
+     *
+     * @return  string
      */
-    public function getCalculationAgorithm(?int $store = null): string
+    public function getCalculationAgorithm(?int $store = null)
     {
         return $this->_config->getAlgorithm($store);
     }

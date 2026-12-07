@@ -24,7 +24,7 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Flag price renderers as feed output so shared templates degrade to static markup
      *
-     * @param string|null $productType
+     * @param string $productType
      */
     #[\Override]
     public function _preparePriceRenderer($productType): Mage_Core_Block_Template

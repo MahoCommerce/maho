@@ -29,8 +29,10 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Period
+     *
+     * @var string
      */
-    protected ?string $_period             = null;
+    protected $_period             = null;
 
     /**
      * Store ids
@@ -85,9 +87,11 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set date range
      *
+     * @param mixed $from
+     * @param mixed $to
      * @return $this
      */
-    public function setDateRange(?string $from = null, ?string $to = null): static
+    public function setDateRange($from = null, $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -97,9 +101,10 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set period
      *
+     * @param string $period
      * @return $this
      */
-    public function setPeriod(string $period): static
+    public function setPeriod($period): static
     {
         $this->_period = $period;
         return $this;

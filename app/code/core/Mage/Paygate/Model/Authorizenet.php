@@ -1442,8 +1442,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Round up and cast specified amount to float or string
+     *
+     * @param string|float $amount
      */
-    protected function _formatAmount(string|float $amount, bool $asFloat = false): float|string
+    protected function _formatAmount($amount, bool $asFloat = false): float|string
     {
         $amount = sprintf('%.2F', $amount); // "f" depends on locale, "F" doesn't
         return $asFloat ? (float) $amount : $amount;
@@ -1505,8 +1507,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      *
      * @link http://www.authorize.net/support/ReportingGuide_XML.pdf
      * @link http://developer.authorize.net/api/transaction_details/
+     * @param string $transactionId
      */
-    protected function _getTransactionDetails(string $transactionId): \Maho\DataObject
+    protected function _getTransactionDetails($transactionId): \Maho\DataObject
     {
         $requestFormat = '<?xml version="1.0" encoding="utf-8"?>'
             . '<getTransactionDetailsRequest xmlns="AnetApi/xml/v1/schema/AnetApiSchema.xsd">'

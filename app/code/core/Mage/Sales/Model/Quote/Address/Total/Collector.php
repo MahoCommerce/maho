@@ -27,8 +27,10 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
 
     /**
      * Corresponding store object
+     *
+     * @var Mage_Core_Model_Store
      */
-    protected ?Mage_Core_Model_Store $_store = null;
+    protected $_store;
 
     /**
      * Configuration path where to collect registered totals

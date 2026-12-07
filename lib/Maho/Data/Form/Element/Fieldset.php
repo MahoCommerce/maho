@@ -21,13 +21,17 @@ class Fieldset extends AbstractElement
 {
     /**
      * Sort child elements by specified data key
+     *
+     * @var string
      */
-    protected string $_sortChildrenByKey = '';
+    protected $_sortChildrenByKey = '';
 
     /**
      * Children sort direction
+     *
+     * @var int
      */
-    protected int $_sortChildrenDirection = SORT_ASC;
+    protected $_sortChildrenDirection = SORT_ASC;
 
     /**
      * @param ElementConfig $attributes

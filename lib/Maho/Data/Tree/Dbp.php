@@ -30,13 +30,17 @@ class Dbp extends Tree
 
     /**
      * DB connection
+     *
+     * @var AdapterInterface
      */
-    protected ?AdapterInterface $_conn = null;
+    protected $_conn;
 
     /**
      * Data table name
+     *
+     * @var string
      */
-    protected ?string $_table = null;
+    protected $_table;
 
     protected bool $_loaded = false;
 
@@ -47,8 +51,10 @@ class Dbp extends Tree
 
     /**
      * Tree ctructure field names
+     *
+     * @var string
      */
-    protected ?string $_idField = null;
+    protected $_idField;
     protected ?string $_pathField = null;
     protected ?string $_orderField = null;
     protected ?string $_levelField = null;

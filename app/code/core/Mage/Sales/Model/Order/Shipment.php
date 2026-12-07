@@ -306,7 +306,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * @param int $trackId
      * @return Mage_Sales_Model_Order_Shipment_Track|false
      */
-    public function getTrackById($trackId): Mage_Sales_Model_Order_Shipment_Track|false
+    public function getTrackById($trackId)
     {
         foreach ($this->getTracksCollection() as $track) {
             if ($track->getId() == $trackId) {

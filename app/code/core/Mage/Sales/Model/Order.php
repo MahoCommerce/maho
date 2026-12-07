@@ -162,8 +162,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Identifier for history item
+     *
+     * @var string
      */
-    protected string $_historyEntityName = self::HISTORY_ENTITY_NAME;
+    protected $_historyEntityName = self::HISTORY_ENTITY_NAME;
 
     #[\Override]
     protected function _construct(): void
@@ -206,8 +208,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Retrieve can flag for action (edit, unhold, etc..)
      *
      * @param string $action
+     * @return bool|null
      */
-    public function getActionFlag($action): ?bool
+    public function getActionFlag($action)
     {
         return $this->_actionFlag[$action] ?? null;
     }
@@ -699,7 +702,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     protected function _setState(
         string $state,
         string|bool $status = false,
-        string $comment = '',
+        ?string $comment = '',
         ?bool $isCustomerNotified = null,
         bool $shouldProtectState = false,
     ): static {
@@ -1200,7 +1203,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param int|string $addressId
      * @return false|Mage_Sales_Model_Order_Address
      */
-    public function getAddressById($addressId): false|Mage_Sales_Model_Order_Address
+    public function getAddressById($addressId)
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getId() == $addressId) {
@@ -1270,8 +1273,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Get random items collection with or without related children
+     *
+     * @return Mage_Sales_Model_Resource_Order_Item_Collection
      */
-    protected function _getItemsRandomCollection(int $limit, bool $nonChildrenOnly = false): Mage_Sales_Model_Resource_Order_Item_Collection
+    protected function _getItemsRandomCollection(int $limit, bool $nonChildrenOnly = false)
     {
         $collection = Mage::getModel('sales/order_item')->getCollection()
             ->setOrderFilter($this)
@@ -1403,8 +1408,9 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param int $paymentId
+     * @return bool|Mage_Sales_Model_Order_Payment
      */
-    public function getPaymentById($paymentId): bool|Mage_Sales_Model_Order_Payment
+    public function getPaymentById($paymentId)
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1495,7 +1501,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param int $statusId
      * @return false|Mage_Sales_Model_Order_Status_History
      */
-    public function getStatusHistoryById($statusId): false|Mage_Sales_Model_Order_Status_History
+    public function getStatusHistoryById($statusId)
     {
         foreach ($this->getStatusHistoryCollection() as $status) {
             if ($status->getId() == $statusId) {
@@ -1674,7 +1680,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      *
      * @return Mage_Sales_Model_Resource_Order_Shipment_Collection|false
      */
-    public function getShipmentsCollection(): Mage_Sales_Model_Resource_Order_Shipment_Collection|false
+    public function getShipmentsCollection()
     {
         if (empty($this->_shipments)) {
             if ($this->getId()) {

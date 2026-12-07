@@ -29,8 +29,11 @@ class Password extends AbstractElement
         $this->setExtType('textfield');
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getHtml(): string
+    public function getHtml()
     {
         $this->addClass('input-text');
         return parent::getHtml();

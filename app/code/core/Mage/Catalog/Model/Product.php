@@ -199,8 +199,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Flag for get Price function
+     *
+     * @var bool
      */
-    protected bool $_calculatePrice = true;
+    protected $_calculatePrice = true;
 
     protected ?Mage_CatalogInventory_Model_Stock_Item $_stockItem = null;
 
@@ -498,8 +500,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Retrieve product id by sku
      *
      * @param   string $sku
+     * @return  string
      */
-    public function getIdBySku($sku): string
+    public function getIdBySku($sku)
     {
         return $this->_getResource()->getIdBySku($sku);
     }
@@ -509,7 +512,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @return int|false
      */
-    public function getCategoryId(): int|false
+    public function getCategoryId()
     {
         if ($category = Mage::registry('current_category')) {
             return $category->getId();
@@ -570,8 +573,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve product categories
+     *
+     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCategoryCollection(): Mage_Catalog_Model_Resource_Category_Collection
+    public function getCategoryCollection()
     {
         return $this->_getResource()->getCategoryCollection($this);
     }
@@ -1509,8 +1514,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Alias for isSalable()
+     *
+     * @return bool
      */
-    public function isSaleable(): bool
+    public function isSaleable()
     {
         return $this->isSalable();
     }
@@ -1618,7 +1625,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return array<string, mixed>
      */
     #[\Override]
-    public function toArray(array $arrAttributes = []): array
+    public function toArray(array $arrAttributes = [])
     {
         $data = parent::toArray($arrAttributes);
         if ($stock = $this->getStockItem()) {
@@ -1713,8 +1720,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve sku through type instance
+     *
+     * @return string
      */
-    public function getSku(): string
+    public function getSku()
     {
         return $this->getTypeInstance(true)->getSku($this);
     }
@@ -1760,8 +1769,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Get option from options array of product by given option id
      *
      * @param string $optionId
+     * @return Mage_Catalog_Model_Product_Option|null
      */
-    public function getOptionById($optionId): ?Mage_Catalog_Model_Product_Option
+    public function getOptionById($optionId)
     {
         return $this->_options[$optionId] ?? null;
     }
@@ -1778,8 +1788,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve is a virtual product
+     *
+     * @return bool
      */
-    public function getIsVirtual(): bool
+    public function getIsVirtual()
     {
         return $this->getTypeInstance(true)->isVirtual($this);
     }
@@ -1844,8 +1856,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Check availability display product in category
+     *
+     * @return  string
      */
-    public function canBeShowInCategory(int $categoryId): string
+    public function canBeShowInCategory(int $categoryId)
     {
         return $this->_getResource()->canBeShowInCategory($this, $categoryId);
     }
@@ -2176,8 +2190,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * @param int $storeId
+     * @return Mage_Review_Model_Review_Summary
      */
-    public function getReviewSummary($storeId = null): Mage_Review_Model_Review_Summary
+    public function getReviewSummary($storeId = null)
     {
         $storeId ??= Mage::app()->getStore()->getId();
         if (empty($this->_reviewSummary[$storeId])) {

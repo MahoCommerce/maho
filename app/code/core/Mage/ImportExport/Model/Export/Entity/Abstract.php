@@ -39,8 +39,10 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * DB connection.
+     *
+     * @var Maho\Db\Adapter\Pdo\Mysql
      */
-    protected ?Maho\Db\Adapter\Pdo\Mysql $_connection = null;
+    protected $_connection;
 
     /**
      * Array of attributes codes which are disabled for export.
@@ -461,8 +463,9 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * Inner writer object getter.
      *
      * @throws Exception
+     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    public function getWriter(): Mage_ImportExport_Model_Export_Adapter_Abstract
+    public function getWriter()
     {
         if (!$this->_writer) {
             Mage::throwException(Mage::helper('importexport')->__('No writer specified'));

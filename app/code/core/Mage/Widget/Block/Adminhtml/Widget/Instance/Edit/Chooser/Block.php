@@ -20,7 +20,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     /**
      * @var \Maho\Simplexml\Element[]
      */
-    protected array $_layoutHandleUpdates = [];
+    protected $_layoutHandleUpdates = [];
 
     /**
      * @var SimpleXMLElement

@@ -141,7 +141,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
      *
      * @return false|Maho\Db\Select
      */
-    protected function _getSearchInOptionSql(string $query): false|Maho\Db\Select
+    protected function _getSearchInOptionSql(string $query)
     {
         $attributeIds    = [];
         $attributeTables = [];

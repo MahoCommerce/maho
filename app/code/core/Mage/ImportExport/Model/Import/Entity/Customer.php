@@ -97,8 +97,10 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Customer entity DB table name.
+     *
+     * @var string
      */
-    protected ?string $_entityTable = null;
+    protected $_entityTable;
 
     /**
      * Array of attribute codes which will be ignored in validation and import procedures.

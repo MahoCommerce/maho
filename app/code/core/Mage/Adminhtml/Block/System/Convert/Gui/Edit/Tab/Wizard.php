@@ -111,7 +111,10 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $maps ?: [];
     }
 
-    public function getAddMapButtonHtml(): string
+    /**
+     * @return string
+     */
+    public function getAddMapButtonHtml()
     {
         if (!$this->_addMapButtonHtml) {
             $this->_addMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')
@@ -121,7 +124,10 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_addMapButtonHtml;
     }
 
-    public function getRemoveMapButtonHtml(): string
+    /**
+     * @return string
+     */
+    public function getRemoveMapButtonHtml()
     {
         if (!$this->_removeMapButtonHtml) {
             $this->_removeMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')

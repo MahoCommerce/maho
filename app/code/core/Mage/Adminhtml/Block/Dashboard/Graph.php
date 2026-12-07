@@ -46,8 +46,10 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
 
     /**
      * Html identifier
+     *
+     * @var string
      */
-    protected string $_htmlId = '';
+    protected $_htmlId = '';
 
     /**
      * Initialize object

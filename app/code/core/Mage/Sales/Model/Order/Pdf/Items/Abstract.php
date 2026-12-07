@@ -211,8 +211,10 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Format price
+     *
+     * @return string
      */
-    public function formatPrice(float $price): string
+    public function formatPrice(float $price)
     {
         if ($this->getOrder()) {
             return $this->getOrder()->formatPriceTxt($price);
@@ -285,9 +287,11 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Render item as HTML
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!$this->getItem()) {
             return '';

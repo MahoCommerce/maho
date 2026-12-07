@@ -14,8 +14,10 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
 {
     /**
      * Store Id
+     *
+     * @var int
      */
-    protected int $_storeId    = 0;
+    protected $_storeId    = 0;
 
     /**
      *  Define resource model

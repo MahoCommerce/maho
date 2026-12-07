@@ -168,9 +168,11 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
     /**
      * Retrieve temporary source index table name
+     *
+     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null): string
+    public function getIdxTable(?string $table = null)
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_eav_indexer_idx');

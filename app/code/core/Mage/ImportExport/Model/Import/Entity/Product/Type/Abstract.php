@@ -61,13 +61,17 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
     /**
      * Product entity object.
+     *
+     * @var Mage_ImportExport_Model_Import_Entity_Product
      */
-    protected ?Mage_ImportExport_Model_Import_Entity_Product $_entityModel = null;
+    protected $_entityModel;
 
     /**
      * Product type (simple, configurable, etc.).
+     *
+     * @var string
      */
-    protected ?string $_type = null;
+    protected $_type;
 
     /**
      * Object constructor.

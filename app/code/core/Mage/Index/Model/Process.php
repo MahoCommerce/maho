@@ -101,8 +101,10 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Check if event can be matched by process
+     *
+     * @return bool
      */
-    public function matchEvent(Mage_Index_Model_Event $event): bool
+    public function matchEvent(Mage_Index_Model_Event $event)
     {
         return $this->getIndexer()->matchEvent($event);
     }

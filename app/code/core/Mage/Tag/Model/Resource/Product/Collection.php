@@ -17,8 +17,10 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Tag Id Filter
+     *
+     * @var int
      */
-    protected ?int $_tagIdFilter = null;
+    protected $_tagIdFilter;
 
     /**
      * Initialize collection select
@@ -180,10 +182,11 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Add Popularity
      *
+     * @param int $tagId
      * @param int $storeId
      * @return $this
      */
-    public function addPopularity(int $tagId, ?int $storeId = null): static
+    public function addPopularity($tagId, ?int $storeId = null): static
     {
         $tagRelationTable = $this->getTable('tag/relation');
 
@@ -218,7 +221,7 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     /**
      * Add Popularity Filter
      *
-     * @param array<string, int>|array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|int|null $condition
+     * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|array<string, int>|int|null $condition
      * @return $this
      */
     public function addPopularityFilter(array|int|null $condition): static

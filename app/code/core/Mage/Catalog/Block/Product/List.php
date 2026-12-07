@@ -99,8 +99,10 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Retrieve current view mode
+     *
+     * @return string
      */
-    public function getMode(): string
+    public function getMode()
     {
         return $this->getChild('toolbar')->getCurrentMode();
     }

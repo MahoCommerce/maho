@@ -41,8 +41,10 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
 
     /**
      * Returns 'Save Currency Symbol' button's HTML code
+     *
+     * @return string
      */
-    public function getSaveButtonHtml(): string
+    public function getSaveButtonHtml()
     {
         $block = $this->getLayout()->createBlock('adminhtml/widget_button');
         $block->setData([

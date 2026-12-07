@@ -41,8 +41,9 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
      *
      * @param string $outermostClass
      * @param string $childrenWrapClass
+     * @return string
      */
-    public function getHtml($outermostClass = '', $childrenWrapClass = ''): string
+    public function getHtml($outermostClass = '', $childrenWrapClass = '')
     {
         Mage::dispatchEvent('page_block_html_topmenu_gethtml_before', [
             'menu' => $this->_menu,

@@ -37,8 +37,10 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Whether load only active quote
+     *
+     * @var bool
      */
-    protected bool $_loadInactive = false;
+    protected $_loadInactive = false;
 
     /**
      * Loaded order instance

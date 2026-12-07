@@ -142,8 +142,10 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
 
     /**
      * Prepare information about the file for moving
+     *
+     * @param string $filePath
      */
-    protected function _setUploadFile(string $filePath): void
+    protected function _setUploadFile($filePath): void
     {
         if (!is_readable($filePath)) {
             Mage::throwException("File '{$filePath}' was not found or has read restriction.");

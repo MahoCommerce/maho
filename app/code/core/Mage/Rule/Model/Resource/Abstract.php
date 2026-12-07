@@ -181,7 +181,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @return list<int|string>
      */
-    public function getWebsiteIds(int $ruleId): array
+    public function getWebsiteIds(int $ruleId)
     {
         return $this->getAssociatedEntityIds($ruleId, 'website');
     }
@@ -191,7 +191,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @return list<int|string>
      */
-    public function getCustomerGroupIds(int $ruleId): array
+    public function getCustomerGroupIds(int $ruleId)
     {
         return $this->getAssociatedEntityIds($ruleId, 'customer_group');
     }

@@ -89,16 +89,20 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Create new cell template
+     *
+     * @return Mage_Adminhtml_Block_Template
      */
-    protected function _createCellTemplate(): Mage_Adminhtml_Block_Template
+    protected function _createCellTemplate()
     {
         return clone($this->_cellTemplate);
     }
 
     /**
      * Render website
+     *
+     * @return string
      */
-    public function renderWebsite(Mage_Core_Model_Website $website): string
+    public function renderWebsite(Mage_Core_Model_Website $website)
     {
         return $this->_createCellTemplate()
             ->setObject($website)
@@ -109,8 +113,10 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Render store group
+     *
+     * @return string
      */
-    public function renderStoreGroup(Mage_Core_Model_Store_Group $storeGroup): string
+    public function renderStoreGroup(Mage_Core_Model_Store_Group $storeGroup)
     {
         $rootCategory = Mage::getModel('catalog/category')->load($storeGroup->getRootCategoryId());
         return $this->_createCellTemplate()
@@ -122,8 +128,10 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Render store
+     *
+     * @return string
      */
-    public function renderStore(Mage_Core_Model_Store $store): string
+    public function renderStore(Mage_Core_Model_Store $store)
     {
         $cell = $this->_createCellTemplate()
             ->setObject($store)

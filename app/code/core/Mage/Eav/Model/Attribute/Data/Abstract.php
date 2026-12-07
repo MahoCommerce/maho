@@ -67,8 +67,9 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Return Attribute instance
      *
      * @throws Mage_Core_Exception
+     * @return Mage_Eav_Model_Attribute
      */
-    public function getAttribute(): Mage_Eav_Model_Attribute
+    public function getAttribute()
     {
         if (!$this->_attribite) {
             Mage::throwException(Mage::helper('eav')->__('Attribute object is undefined'));
@@ -113,8 +114,10 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Returns entity instance
+     *
+     * @return Mage_Core_Model_Abstract
      */
-    public function getEntity(): Mage_Core_Model_Abstract
+    public function getEntity()
     {
         if (!$this->_entity) {
             Mage::throwException(Mage::helper('eav')->__('Entity object is undefined'));
@@ -254,8 +257,9 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Apply attribute output filter to value
      *
      * @param string $value
+     * @return string
      */
-    protected function _applyOutputFilter($value): string
+    protected function _applyOutputFilter($value)
     {
         $filter = $this->_getFormFilter();
         if ($filter) {

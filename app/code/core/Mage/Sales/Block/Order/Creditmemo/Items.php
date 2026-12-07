@@ -40,8 +40,9 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
      * Get creditmemo totals block html
      *
      * @param   Mage_Sales_Model_Order_Creditmemo $creditmemo
+     * @return  string
      */
-    public function getTotalsHtml($creditmemo): string
+    public function getTotalsHtml($creditmemo)
     {
         $totals = $this->getChild('creditmemo_totals');
         $html = '';
@@ -56,8 +57,9 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
      * Get html of creditmemo comments block
      *
      * @param   Mage_Sales_Model_Order_Creditmemo $creditmemo
+     * @return  string
      */
-    public function getCommentsHtml($creditmemo): string
+    public function getCommentsHtml($creditmemo)
     {
         $html = '';
         $comments = $this->getChild('creditmemo_comments');

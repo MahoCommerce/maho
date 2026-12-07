@@ -218,7 +218,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * @param string $code
      * @return \Maho\DataObject|false
      */
-    public function getTotal($code): \Maho\DataObject|false
+    public function getTotal($code)
     {
         return $this->_totals[$code] ?? false;
     }

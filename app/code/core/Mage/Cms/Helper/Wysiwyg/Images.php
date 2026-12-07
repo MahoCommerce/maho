@@ -31,8 +31,10 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Currently selected store ID if applicable
+     *
+     * @var int
      */
-    protected ?int $_storeId = null;
+    protected $_storeId = null;
 
     /**
      * Set a specified store ID value
@@ -256,10 +258,11 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
     /**
      * Reduce filename by replacing some characters with dots
      *
+     * @param string $filename
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */
-    public function getShortFilename(string $filename, int $maxLength = 20): string
+    public function getShortFilename($filename, int $maxLength = 20)
     {
         if (strlen($filename) <= $maxLength) {
             return $filename;

@@ -123,7 +123,7 @@ class Cache
      * @param array<string>|string $tags
      * @return string|false
      */
-    public function save($object, $idx = null, $tags = null): string|false
+    public function save($object, $idx = null, $tags = null)
     {
         //Maho\Profiler::start('OBJECT_SAVE');
         if (!is_object($object)) {

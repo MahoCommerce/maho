@@ -48,8 +48,9 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
 
     /**
      * @param float $basePrice
+     * @return string
      */
-    public function displayPrices(float|int|null $basePrice, float $price, false $strong = false, string $separator = '<br>'): string
+    public function displayPrices(float|int|null $basePrice, float $price, false $strong = false, string $separator = '<br>')
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');
@@ -78,8 +79,10 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
 
     /**
      * Retrieve subtotal price include tax html formatted content
+     *
+     * @return string
      */
-    public function displayShippingPriceInclTax(Mage_Sales_Model_Order $order): string
+    public function displayShippingPriceInclTax(Mage_Sales_Model_Order $order)
     {
         $shipping = $order->getShippingInclTax();
         if ($shipping) {

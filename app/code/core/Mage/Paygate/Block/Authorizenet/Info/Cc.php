@@ -12,8 +12,10 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
 {
     /**
      * Checkout progress information block flag
+     *
+     * @var bool
      */
-    protected bool $_isCheckoutProgressBlockFlag = true;
+    protected $_isCheckoutProgressBlockFlag = true;
     /**
      * Set block template
      */
@@ -26,9 +28,11 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
 
     /**
      * Render as PDF
+     *
+     * @return string
      */
     #[\Override]
-    public function toPdf(): string
+    public function toPdf()
     {
         $this->setTemplate('paygate/info/pdf.phtml');
         return $this->toHtml();

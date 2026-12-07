@@ -180,9 +180,11 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Validate a condition with the checking of the child value
+     *
+     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object): bool
+    public function validate(\Maho\DataObject $object)
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $object->getProduct();

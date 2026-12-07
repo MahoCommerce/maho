@@ -55,7 +55,7 @@ class Mage_Core_Model_Resource
      *
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    public function getConnection(string $name): Maho\Db\Adapter\AdapterInterface|false
+    public function getConnection(string $name)
     {
         if (isset($this->_connections[$name])) {
             $connection = $this->_connections[$name];
@@ -105,7 +105,7 @@ class Mage_Core_Model_Resource
      *
      * @return Maho\Db\Adapter\AdapterInterface[]|false
      */
-    public function getConnections(): array|false
+    public function getConnections()
     {
         return $this->_connections;
     }
@@ -311,8 +311,10 @@ class Mage_Core_Model_Resource
      * Get connection type instance
      *
      * Creates new if doesn't exist
+     *
+     * @return Mage_Core_Model_Resource_Type_Db
      */
-    public function getConnectionTypeInstance(string $type): Mage_Core_Model_Resource_Type_Db
+    public function getConnectionTypeInstance(string $type)
     {
         if (!isset($this->_connectionTypes[$type])) {
             $config = Mage::getConfig()->getResourceTypeConfig($type);
@@ -324,8 +326,10 @@ class Mage_Core_Model_Resource
 
     /**
      * Get resource entity
+     *
+     * @return SimpleXMLElement|\Maho\Simplexml\Config
      */
-    public function getEntity(string $model, string $entity): SimpleXMLElement|\Maho\Simplexml\Config
+    public function getEntity(string $model, string $entity)
     {
         return Mage::getConfig()->getNode()->global->models->$model->entities->{$entity};
     }
@@ -395,8 +399,10 @@ class Mage_Core_Model_Resource
 
     /**
      * Get mapped table name
+     *
+     * @return bool|string
      */
-    public function getMappedTableName(string $tableName): bool|string
+    public function getMappedTableName(string $tableName)
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }

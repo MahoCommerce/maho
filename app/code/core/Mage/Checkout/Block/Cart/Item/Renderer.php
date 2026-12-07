@@ -28,13 +28,17 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Whether qty will be converted to number
+     *
+     * @var bool
      */
-    protected bool $_strictQtyMode = true;
+    protected $_strictQtyMode = true;
 
     /**
      * Check, whether product URL rendering should be ignored
+     *
+     * @var bool
      */
-    protected bool $_ignoreProductUrl = false;
+    protected $_ignoreProductUrl = false;
 
     /**
      * Set item for render
@@ -185,8 +189,10 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item delete url
+     *
+     * @return string
      */
-    public function getDeleteUrl(): string
+    public function getDeleteUrl()
     {
         return $this->getDeleteUrlCustom();
     }
@@ -360,8 +366,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * Get html for MAP product enabled
      *
      * @param Mage_Sales_Model_Quote_Item $item
+     * @return string
      */
-    public function getMsrpHtml($item): string
+    public function getMsrpHtml($item)
     {
         return $this->getLayout()->createBlock('catalog/product_price')
             ->setTemplate('catalog/product/price_msrp_item.phtml')
@@ -408,8 +415,10 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      *  Common code to be called by product renders of gift registry to  generate final html block
+     *
+     * @return string
      */
-    protected function _getPriceContent(Mage_Catalog_Model_Product $product): string
+    protected function _getPriceContent(Mage_Catalog_Model_Product $product)
     {
         return $this->getLayout()->createBlock('catalog/product_price')
             ->setTemplate('catalog/product/price_msrp.phtml')

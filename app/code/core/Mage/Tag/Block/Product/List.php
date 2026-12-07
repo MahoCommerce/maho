@@ -37,7 +37,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     /**
      * @return int|false
      */
-    public function getProductId(): int|false
+    public function getProductId()
     {
         if ($product = Mage::registry('current_product')) {
             return $product->getId();

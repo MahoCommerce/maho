@@ -209,8 +209,10 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Get url for 'Clear All' link
+     *
+     * @return string
      */
-    public function getClearUrl(): string
+    public function getClearUrl()
     {
         return $this->getChild('layer_state')->getClearUrl();
     }

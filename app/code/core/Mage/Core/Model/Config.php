@@ -966,8 +966,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Determine whether provided name begins from any available modules, according to namespaces priority
      * If matched, returns as the matched module "factory" name or a fully qualified module name
+     *
+     * @return string
      */
-    public function determineOmittedNamespace(string $name, bool $asFullModuleName = false): string
+    public function determineOmittedNamespace(string $name, bool $asFullModuleName = false)
     {
         if ($this->_moduleNamespaces === null) {
             $this->_moduleNamespaces = [];
@@ -1045,8 +1047,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve temporary directory path
+     *
+     * @return string
      */
-    public function getTempVarDir(): string
+    public function getTempVarDir()
     {
         return $this->getOptions()->getVarDir();
     }
@@ -1240,8 +1244,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param   string $groupType currently supported model, block, helper
      * @param   string $classAlias slash separated class identifier, ex. group/class
      * @param   string $groupRootNode optional config path for group config
+     * @return  string
      */
-    public function getGroupedClassName(string $groupType, string $classAlias, ?string $groupRootNode = null): string
+    public function getGroupedClassName(string $groupType, string $classAlias, ?string $groupRootNode = null)
     {
         if (empty($groupRootNode)) {
             $groupRootNode = 'global/' . $groupType . 's';
@@ -1468,8 +1473,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve resource type configuration for resource name
+     *
+     * @return Mage_Core_Model_Config_Element
      */
-    public function getResourceTypeConfig(string $type): Mage_Core_Model_Config_Element
+    public function getResourceTypeConfig(string $type)
     {
         return $this->_xml->global->resource->connection->types->{$type};
     }
@@ -1525,8 +1532,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Check whether given path should be secure according to configuration security requirements for URL
      * "Secure" should not be confused with https protocol, it is about web/secure/*_url settings usage only
+     *
+     * @return bool
      */
-    public function shouldUrlBeSecure(string $url): bool
+    public function shouldUrlBeSecure(string $url)
     {
         if (!Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_SECURE_IN_FRONTEND)) {
             return false;
@@ -1565,8 +1574,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @param   string $area event area
      * @param   string $eventName event name
+     * @return  Mage_Core_Model_Config_Element|null
      */
-    public function getEventConfig(string $area, string $eventName): ?Mage_Core_Model_Config_Element
+    public function getEventConfig(string $area, string $eventName)
     {
         if (!array_key_exists($area, $this->_eventAreas)) {
             $areaNode = $this->getNode($area);

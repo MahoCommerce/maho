@@ -86,8 +86,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Get subtotal, including tax.
      * Will return > 0 only if appropriate config settings are enabled.
+     *
+     * @return float
      */
-    public function getSubtotalInclTax(): float
+    public function getSubtotalInclTax()
     {
         if (!Mage::getSingleton('tax/config')->displayCartSubtotalBoth()) {
             return 0;
@@ -97,8 +99,10 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Get shipping tax amount
+     *
+     * @return float
      */
-    protected function _getShippingTaxAmount(): float
+    protected function _getShippingTaxAmount()
     {
         $quote = $this->getCustomQuote() ?: $this->getQuote();
         return $quote->getShippingAddress()->getShippingTaxAmount();

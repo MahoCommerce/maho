@@ -247,9 +247,11 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Prepare html output
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         Mage::dispatchEvent('adminhtml_widget_container_html_before', ['block' => $this]);
         return parent::_toHtml();

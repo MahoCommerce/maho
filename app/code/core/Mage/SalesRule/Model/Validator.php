@@ -1199,8 +1199,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Retrieve information about usage cart fixed rule by quote address
      *
      * @param int $ruleId
+     * @return int|null
      */
-    public function getCartFixedRuleUsedForAddress($ruleId): ?int
+    public function getCartFixedRuleUsedForAddress($ruleId)
     {
         return $this->_cartFixedRuleUsedForAddress[$ruleId] ?? null;
     }
@@ -1311,8 +1312,10 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Return item price
+     *
+     * @return float
      */
-    protected function _getItemPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
+    protected function _getItemPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
     {
         $price = $item->getDiscountCalculationPrice();
         $calcPrice = $item->getCalculationPrice();
@@ -1323,8 +1326,9 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item original price
      *
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
-    protected function _getItemOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
+    protected function _getItemOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
     {
         return Mage::helper('tax')->getPrice($item, $item->getOriginalPrice(), true);
     }
@@ -1344,16 +1348,19 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Return item base original price
      *
      * @throws Mage_Core_Model_Store_Exception
+     * @return float
      */
-    protected function _getItemBaseOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
+    protected function _getItemBaseOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item)
     {
         return Mage::helper('tax')->getPrice($item, $item->getBaseOriginalPrice(), true);
     }
 
     /**
      * Return discount item qty
+     *
+     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      */
-    protected function _getItemQty(Mage_Sales_Model_Quote_Item_Abstract $item, Mage_SalesRule_Model_Rule $rule): float
+    protected function _getItemQty($item, Mage_SalesRule_Model_Rule $rule): float
     {
         return $this->getRuleQty((float) $item->getTotalQty(), $rule);
     }

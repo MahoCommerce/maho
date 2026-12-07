@@ -113,13 +113,10 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     /**
      * Add CSS file to HEAD entity
      *
-     * @param string $name
-     * @param string $params
-     * @param string $referenceName
      * @param bool $before
      * @return $this
      */
-    public function addCss($name, $params = '', $referenceName = '*', $before = null): static
+    public function addCss(string $name, string $params = '', string $referenceName = '*', $before = null): static
     {
         $this->addItem('skin_css', $name, $params, null, $referenceName, $before);
         return $this;
@@ -128,13 +125,10 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     /**
      * Add JavaScript file to HEAD entity
      *
-     * @param string $name
-     * @param string $params
-     * @param string $referenceName
      * @param bool $before
      * @return $this
      */
-    public function addJs($name, $params = '', $referenceName = '*', $before = null): static
+    public function addJs(string $name, string $params = '', string $referenceName = '*', $before = null): static
     {
         $this->addItem('js', $name, $params, null, $referenceName, $before);
         return $this;
@@ -163,7 +157,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *  - skin_css
      *  - rss
      *
-     * @param string $type
      * @param string $name
      * @param string $params
      * @param string $cond
@@ -171,7 +164,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string|bool $before If true insert before the $referenceName instead of after
      * @return $this
      */
-    public function addItem($type, $name, $params = null, $cond = null, $referenceName = '*', $before = false): static
+    public function addItem(string $type, $name, ?string $params = null, ?string $cond = null, string $referenceName = '*', $before = false): static
     {
         // An empty element in layout XML skips a parameter. It arrives as an object, not as ''
         $params = (string) $params ?: null;

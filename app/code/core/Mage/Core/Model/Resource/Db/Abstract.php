@@ -147,8 +147,10 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Get primary key field name
+     *
+     * @return string
      */
-    public function getIdFieldName(): string
+    public function getIdFieldName()
     {
         if (empty($this->_idFieldName)) {
             Mage::throwException(Mage::helper('core')->__('Empty identifier field name'));
@@ -159,8 +161,10 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Returns main table name - extracted from "module/table" style and
      * validated by db adapter
+     *
+     * @return string
      */
-    public function getMainTable(): string
+    public function getMainTable()
     {
         if (empty($this->_mainTable)) {
             Mage::throwException(Mage::helper('core')->__('Empty main table name'));
@@ -214,8 +218,10 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Retrieve table name for the entity separated value
+     *
+     * @return string
      */
-    public function getValueTable(string $entityName, string $valueType): string
+    public function getValueTable(string $entityName, string $valueType)
     {
         return $this->getTable([$entityName, $valueType]);
     }
@@ -225,7 +231,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    protected function _getConnection(string $connectionName): Maho\Db\Adapter\AdapterInterface|false
+    protected function _getConnection(string $connectionName)
     {
         if (isset($this->_connections[$connectionName])) {
             return $this->_connections[$connectionName];
@@ -676,7 +682,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param string|list<string> $table
      * @return array<string, int|string|null>|int|string|null|false
      */
-    public function getChecksum(string|array $table): array|int|string|false|null
+    public function getChecksum(string|array $table)
     {
         if (!$this->_getReadAdapter()) {
             return false;

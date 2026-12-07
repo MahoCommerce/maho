@@ -62,8 +62,9 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * Return template for Price Block renderer
      *
      * @param string $productTypeId Catalog Product type
+     * @return string
      */
-    protected function _getPriceBlockTemplate(?string $productTypeId): string
+    protected function _getPriceBlockTemplate(?string $productTypeId)
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -82,8 +83,9 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @param bool $displayMinimalPrice Display "As low as" etc.
      * @param string $idSuffix Suffix for HTML containers
+     * @return string
      */
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = ''): string
+    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {
@@ -107,7 +109,7 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * @param string $block Block Type
      * @param string $template Template
      */
-    public function addPriceBlockType($type, $block = '', $template = ''): void
+    public function addPriceBlockType(string $type, string $block = '', string $template = ''): void
     {
         if ($type) {
             $this->_priceBlockTypes[$type] = [

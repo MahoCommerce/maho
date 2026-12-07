@@ -185,8 +185,10 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Get amount of segmentation intervals
+     *
+     * @return int
      */
-    public function getIntervalsNumber(): int
+    public function getIntervalsNumber()
     {
         if (!is_null($this->_intervalsNumber)) {
             return $this->_intervalsNumber;

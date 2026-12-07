@@ -12,8 +12,10 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
 {
     /**
      * Entity for editing of gift message
+     *
+     * @var Mage_Sales_Model_Order|null
      */
-    protected ?Mage_Sales_Model_Order $_entity = null;
+    protected $_entity;
 
     /**
      * Retrieve order model instance
@@ -103,9 +105,10 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve default value for giftmessage sender
      *
+     * @return string
      * @throws Exception
      */
-    public function getDefaultSender(): string
+    public function getDefaultSender()
     {
         if (!$this->getEntity()) {
             return '';
@@ -121,9 +124,10 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve default value for giftmessage recipient
      *
+     * @return string
      * @throws Exception
      */
-    public function getDefaultRecipient(): string
+    public function getDefaultRecipient()
     {
         if (!$this->getEntity()) {
             return '';

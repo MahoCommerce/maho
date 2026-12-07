@@ -192,8 +192,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Returns credit memo item by its order id
      *
      * @param int $orderId
+     * @return Mage_Sales_Model_Order_Creditmemo_Item|bool
      */
-    public function getItemByOrderId($orderId): Mage_Sales_Model_Order_Creditmemo_Item|bool
+    public function getItemByOrderId($orderId)
     {
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getOrderItemId() == $orderId) {
@@ -235,8 +236,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Round price considering delta
      *
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
+     * @return float
      */
-    public function roundPrice(float $price, string $type = 'regular', bool $negative = false): float
+    public function roundPrice(float $price, string $type = 'regular', bool $negative = false)
     {
         if ($price) {
             $this->_calculators[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -467,8 +469,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Retrieve Creditmemo state name by state identifier
      *
      * @param   int $stateId
+     * @return  string
      */
-    public function getStateName($stateId = null): string
+    public function getStateName($stateId = null)
     {
         $stateId ??= $this->getState();
 

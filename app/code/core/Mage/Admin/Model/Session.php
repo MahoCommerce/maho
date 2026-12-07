@@ -24,11 +24,20 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      */
     protected $_isFirstPageAfterLogin;
 
-    protected ?Mage_Admin_Model_Redirectpolicy $_urlPolicy = null;
+    /**
+     * @var Mage_Admin_Model_Redirectpolicy
+     */
+    protected $_urlPolicy;
 
-    protected ?Mage_Core_Controller_Response_Http $_response = null;
+    /**
+     * @var Mage_Core_Controller_Response_Http
+     */
+    protected $_response;
 
-    protected ?Mage_Core_Model_Factory $_factory = null;
+    /**
+     * @var Mage_Core_Model_Factory
+     */
+    protected $_factory;
 
     /**
      * Class constructor

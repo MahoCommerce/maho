@@ -59,8 +59,9 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      * @param int $entityPkValue
      * @param bool $approvedOnly
      * @param int $storeId
+     * @return string
      */
-    public function getTotalReviews($entityPkValue, $approvedOnly = false, $storeId = 0): string
+    public function getTotalReviews($entityPkValue, $approvedOnly = false, $storeId = 0)
     {
         return $this->getResource()->getTotalReviews($entityPkValue, $approvedOnly, $storeId);
     }
@@ -146,9 +147,10 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
     /**
      * Append review summary to product collection
      *
+     * @param Mage_Catalog_Model_Resource_Product_Collection $collection
      * @return $this
      */
-    public function appendSummary(Mage_Catalog_Model_Resource_Product_Collection $collection): static
+    public function appendSummary($collection): static
     {
         $entityIds = [];
         foreach ($collection->getItems() as $item) {

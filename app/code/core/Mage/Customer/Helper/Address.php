@@ -85,8 +85,10 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     /**
      * Return Number of Lines in a Street Address for store
+     *
+     * @return int
      */
-    public function getStreetLines(Mage_Core_Model_Store|int|string|null $store = null): int
+    public function getStreetLines(Mage_Core_Model_Store|int|string|null $store = null)
     {
         $websiteId = Mage::app()->getStore($store)->getWebsiteId();
         if (!isset($this->_streetLines[$websiteId])) {
@@ -102,7 +104,10 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
         return $this->_streetLines[$websiteId];
     }
 
-    public function getFormat(string $code): string
+    /**
+     * @return string
+     */
+    public function getFormat(string $code)
     {
         $format = Mage::getSingleton('customer/address_config')->getFormatByCode($code);
         return $format->getRenderer() ? $format->getRenderer()->getFormat() : '';

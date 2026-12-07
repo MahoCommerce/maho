@@ -41,8 +41,10 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
 
     /**
      * Return active website instance
+     *
+     * @return Mage_Core_Model_Website
      */
-    public function getWebsite(): Mage_Core_Model_Website
+    public function getWebsite()
     {
         $this->_website ??= Mage::app()->getWebsite();
         return $this->_website;

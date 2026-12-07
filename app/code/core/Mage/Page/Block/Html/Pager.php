@@ -588,9 +588,11 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Determine whether the pagination should be eventually rendered
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if ($this->_outputRequired || $this->getTotalNum() > $this->getLimit()) {
             return parent::_toHtml();

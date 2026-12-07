@@ -33,13 +33,19 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         }
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getBaseUrl(): string
+    public function getBaseUrl()
     {
         return $this->_urls['base'];
     }
 
-    public function getBaseSecureUrl(): string
+    /**
+     * @return string
+     */
+    public function getBaseSecureUrl()
     {
         return $this->_urls['baseSecure'];
     }
@@ -109,10 +115,9 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
     /**
      * Add CSS class to page body tag
      *
-     * @param string $className
      * @return $this
      */
-    public function addBodyClass($className): static
+    public function addBodyClass(string $className): static
     {
         $className = preg_replace('#[^a-z0-9]+#', '-', strtolower($className));
         $class = $this->getBodyClass() ? $this->getBodyClass() . ' ' . $className : $className;

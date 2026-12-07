@@ -33,8 +33,10 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Elements container
+     *
+     * @var AbstractForm
      */
-    private ?AbstractForm $_container = null;
+    private $_container;
 
     /**
      * Class constructor
@@ -180,8 +182,10 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Find element by ID
+     *
+     * @return AbstractElement|null
      */
-    public function searchById(string $elementId): ?AbstractElement
+    public function searchById(string $elementId)
     {
         foreach ($this->_elements as $element) {
             if ($element->getId() == $elementId) {

@@ -246,8 +246,10 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Ordering by summary columns must use the aggregate expression because
      * addSummary() groups the select by main_table.tag_id
+     *
+     * @return string
      */
-    protected function _getSummaryOrderExpression(string $field): string
+    protected function _getSummaryOrderExpression(string $field)
     {
         if ($this->getFlag('summary')
             && in_array($field, ['store_id', 'popularity', 'customers', 'products'])

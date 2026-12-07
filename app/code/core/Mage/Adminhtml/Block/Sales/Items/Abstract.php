@@ -43,12 +43,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * Add item renderer
      *
-     * @param string $type
-     * @param string $block
-     * @param string $template
      * @return $this
      */
-    public function addItemRender($type, $block, $template): static
+    public function addItemRender(string $type, string $block, string $template): static
     {
         $this->_itemRenders[$type] = [
             'block'     => $block,
@@ -75,8 +72,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * Retrieve item renderer block
      *
      * @param string $type
+     * @return Mage_Core_Block_Abstract
      */
-    public function getItemRenderer($type): Mage_Core_Block_Abstract
+    public function getItemRenderer($type)
     {
         if (!isset($this->_itemRenders[$type])) {
             $type = 'default';
@@ -102,7 +100,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * @param string $compositePart
      * @return false|Mage_Core_Block_Abstract
      */
-    public function getColumnRenderer($column, $compositePart = ''): false|Mage_Core_Block_Abstract
+    public function getColumnRenderer($column, $compositePart = '')
     {
         if (isset($this->_columnRenders[$column . '_' . $compositePart])) {
             $column .= '_' . $compositePart;
@@ -119,8 +117,10 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve rendered item html content
+     *
+     * @return string
      */
-    public function getItemHtml(\Maho\DataObject $item): string
+    public function getItemHtml(\Maho\DataObject $item)
     {
         if ($item->getOrderItem()) {
             $type = $item->getOrderItem()->getProductType();
@@ -136,8 +136,10 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve rendered item extra info html content
+     *
+     * @return string
      */
-    public function getItemExtraInfoHtml(\Maho\DataObject $item): string
+    public function getItemExtraInfoHtml(\Maho\DataObject $item)
     {
         $extraInfoBlock = $this->getChild('order_item_extra_info');
         if ($extraInfoBlock) {
@@ -153,8 +155,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @param string $column the column key
      * @param string $field the custom item field
+     * @return string
      */
-    public function getColumnHtml(\Maho\DataObject $item, $column, $field = null): string
+    public function getColumnHtml(\Maho\DataObject $item, $column, $field = null)
     {
         if ($item->getOrderItem()) {
             $block = $this->getColumnRenderer($column, $item->getOrderItem()->getProductType());

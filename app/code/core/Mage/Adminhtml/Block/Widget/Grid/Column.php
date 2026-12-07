@@ -127,7 +127,10 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->getRenderer()->renderProperty();
     }
 
-    public function getHeaderHtml(): string
+    /**
+     * @return string
+     */
+    public function getHeaderHtml()
     {
         return $this->getRenderer()->renderHeader();
     }

@@ -265,8 +265,10 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve country model
+     *
+     * @return Mage_Directory_Model_Country
      */
-    public function getCountryModel(): Mage_Directory_Model_Country
+    public function getCountryModel()
     {
         $countryId = (string) $this->getCountryId();
         self::$_countryModels[$countryId] ??= Mage::getModel('directory/country')
@@ -279,8 +281,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
      * Retrieve region model
      *
      * @param int|string|null $region
+     * @return Mage_Directory_Model_Region
      */
-    public function getRegionModel($region = null): Mage_Directory_Model_Region
+    public function getRegionModel($region = null)
     {
         $region ??= $this->getRegionId();
 
@@ -308,8 +311,9 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * @param string $type
+     * @return string|null
      */
-    public function format($type): ?string
+    public function format($type)
     {
         if (!($formatType = $this->getConfig()->getFormatByCode($type))
             || !$formatType->getRenderer()

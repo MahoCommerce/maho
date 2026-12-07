@@ -29,8 +29,10 @@ class Mage_Core_Model_App_Area
 
     /**
      * Area code
+     *
+     * @var string
      */
-    protected ?string $_code = null;
+    protected $_code;
 
     /**
      * Area application

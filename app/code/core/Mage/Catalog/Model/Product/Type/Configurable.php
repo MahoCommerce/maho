@@ -748,9 +748,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Check is virtual product
      *
      * @param Mage_Catalog_Model_Product $product
+     * @return bool
      */
     #[\Override]
-    public function isVirtual($product = null): bool
+    public function isVirtual($product = null)
     {
         if (!$productOption = $this->getProduct($product)->getCustomOption('simple_product')) {
             return parent::isVirtual($product);
@@ -843,9 +844,11 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Get sku of product
+     *
+     * @return string
      */
     #[\Override]
-    public function getSku(?Mage_Catalog_Model_Product $product = null): string
+    public function getSku(?Mage_Catalog_Model_Product $product = null)
     {
         /** @var Mage_Sales_Model_Quote_Item_Option $simpleOption */
         $simpleOption = $this->getProduct($product)->getCustomOption('simple_product');

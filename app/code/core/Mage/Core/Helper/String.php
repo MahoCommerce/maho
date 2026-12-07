@@ -23,7 +23,10 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
-    protected ?Mage_Core_Helper_Array $_arrayHelper = null;
+    /**
+     * @var Mage_Core_Helper_Array
+     */
+    protected $_arrayHelper;
 
     /**
      * Truncate a string to a certain length if necessary, appending the $etc string.
@@ -32,8 +35,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * @param string|null $string
      * @param int $length
      * @param string &$remainder
+     * @return string
      */
-    public function truncate($string, $length = 80, string $etc = '...', &$remainder = '', bool $breakWords = true): string
+    public function truncate($string, $length = 80, string $etc = '...', &$remainder = '', bool $breakWords = true)
     {
         $remainder = '';
         if (is_null($string) || $length == 0) {
@@ -90,8 +94,10 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Split string and appending $insert string after $needle
+     *
+     * @param string $str
      */
-    public function splitInjection(string $str, int $length = 50, string $needle = '-', string $insert = ' '): string
+    public function splitInjection($str, int $length = 50, string $needle = '-', string $insert = ' '): string
     {
         $str = $this->str_split($str, $length);
         $newStr = '';

@@ -26,8 +26,10 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Destination file path.
+     *
+     * @var string
      */
-    protected ?string $_destination = null;
+    protected $_destination;
 
     /**
      * Header columns names.

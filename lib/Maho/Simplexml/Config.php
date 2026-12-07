@@ -19,8 +19,10 @@ class Config
 {
     /**
      * Configuration xml
+     *
+     * @var Element|null
      */
-    protected ?Element $_xml = null;
+    protected $_xml = null;
 
     protected ?string $_cacheId = null;
 

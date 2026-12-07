@@ -75,8 +75,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve current category's name
+     *
+     * @return ?string
      */
-    public function getCategoryName(): ?string
+    public function getCategoryName()
     {
         return $this->getCategory()->getName();
     }

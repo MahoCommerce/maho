@@ -32,7 +32,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     protected bool $_plainTemplateMode = false;
 
-    protected bool|string $_inlineCssFile = false;
+    /**
+     * @var bool|string
+     */
+    protected $_inlineCssFile = false;
 
     protected ?Mage_Admin_Model_Variable $_permissionVariable = null;
 
@@ -560,9 +563,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      *
      * @param string $value raw parameters
      * @param string|null $default default value
+     * @return string
      */
     #[\Override]
-    protected function _getVariable($value, $default = '{no_value_defined}'): string
+    protected function _getVariable($value, $default = '{no_value_defined}')
     {
         try {
             return parent::_getVariable($value, $default);

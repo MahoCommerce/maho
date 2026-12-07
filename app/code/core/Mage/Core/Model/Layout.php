@@ -31,8 +31,10 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Layout area (f.e. admin, frontend)
+     *
+     * @var string
      */
-    protected ?string $_area = null;
+    protected $_area;
 
     /**
      * Helper blocks cache for this layout
@@ -474,7 +476,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
      *
      * @return Mage_Core_Block_Abstract|false
      */
-    public function getBlock(string $name): Mage_Core_Block_Abstract|false
+    public function getBlock(string $name)
     {
         return $this->_blocks[$name] ?? false;
     }

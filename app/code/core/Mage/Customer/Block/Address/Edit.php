@@ -55,8 +55,10 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
 
     /**
      * Generate name block html
+     *
+     * @return string
      */
-    public function getNameBlockHtml(): string
+    public function getNameBlockHtml()
     {
         $nameBlock = $this->getLayout()
             ->createBlock('customer/widget_name')
@@ -109,8 +111,11 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $this->_address;
     }
 
+    /**
+     * @return string
+     */
     #[\Override]
-    public function getCountryId(): string
+    public function getCountryId()
     {
         if ($countryId = $this->getAddress()->getCountryId()) {
             return $countryId;

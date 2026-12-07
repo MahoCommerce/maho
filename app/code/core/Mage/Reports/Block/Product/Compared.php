@@ -37,9 +37,11 @@ class Mage_Reports_Block_Product_Compared extends Mage_Reports_Block_Product_Abs
     /**
      * Prepare to html
      * Check has compared products
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if (!Mage::helper('reports')->isProductCompareEnabled()) {
             return '';

@@ -595,12 +595,9 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Add new limit to pager for mode
      *
-     * @param string $mode
-     * @param string $value
-     * @param string $label
      * @return $this
      */
-    public function addPagerLimit($mode, $value, $label = ''): static
+    public function addPagerLimit(string $mode, string $value, string $label = ''): static
     {
         $this->_availableLimit[$mode] ??= [];
         $this->_availableLimit[$mode][$value] = empty($label) ? $value : $label;
@@ -734,8 +731,10 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Render pagination HTML
+     *
+     * @return string
      */
-    public function getPagerHtml(): string
+    public function getPagerHtml()
     {
         $pagerBlock = $this->getChild('product_list_toolbar_pager');
 

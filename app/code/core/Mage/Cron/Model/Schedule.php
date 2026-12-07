@@ -143,7 +143,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * @param int|string $value
      * @return int|string|false
      */
-    public function getNumeric($value): int|string|false
+    public function getNumeric($value)
     {
         static $data = [
             'jan' => 1,
@@ -188,8 +188,10 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      *
      * @param string $oldStatus
      * This is used to implement locking for cron jobs.
+     *
+     * @return bool
      */
-    public function tryLockJob(string $oldStatus = self::STATUS_PENDING): bool
+    public function tryLockJob(string $oldStatus = self::STATUS_PENDING)
     {
         $result = $this->_getResource()->trySetJobStatusAtomic($this->getId(), self::STATUS_RUNNING, $oldStatus);
         if ($result) {

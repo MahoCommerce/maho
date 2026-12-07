@@ -361,9 +361,10 @@ class Filesystem extends Collection
     /**
      * Generate item row basing on the filename
      *
+     * @param string $filename
      * @return FileRow
      */
-    protected function _generateRow(string $filename): array
+    protected function _generateRow($filename): array
     {
         $row = [
             'filename' => $filename,
@@ -445,8 +446,9 @@ class Filesystem extends Collection
      * Skips, if there is no filtered key in the row
      *
      * @param array{0: string, 1: mixed, 2: FileRow} $callbackParams
+     * @return bool
      */
-    protected function _invokeFilter(callable $callback, array $callbackParams): bool
+    protected function _invokeFilter(callable $callback, array $callbackParams)
     {
         [$field, , $row] = $callbackParams;
         if (!array_key_exists((string) $field, $row)) {

@@ -86,8 +86,10 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product final price
+     *
+     * @return  float
      */
-    public function getFinalPrice(Mage_Catalog_Model_Product $product): float
+    public function getFinalPrice(Mage_Catalog_Model_Product $product)
     {
         return $product->getFinalPrice();
     }
@@ -113,14 +115,20 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
         return $url;
     }
 
+    /**
+     * @return string
+     */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getSmallImageUrl(Mage_Catalog_Model_Product $product): string
+    public function getSmallImageUrl(Mage_Catalog_Model_Product $product)
     {
         return $this->getImageUrl($product);
     }
 
+    /**
+     * @return string
+     */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getThumbnailUrl(Mage_Catalog_Model_Product $product): string
+    public function getThumbnailUrl(Mage_Catalog_Model_Product $product)
     {
         return $this->getImageUrl($product);
     }
@@ -484,9 +492,11 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Get default product value by field name
      *
+     * @param string $fieldName
      * @param string $productType
+     * @return int
      */
-    public function getDefaultProductValue(string $fieldName, ?string $productType): int
+    public function getDefaultProductValue($fieldName, $productType)
     {
         $fieldData = $this->getFieldset($fieldName) ? (array) $this->getFieldset($fieldName) : null;
         if (!empty($fieldData)

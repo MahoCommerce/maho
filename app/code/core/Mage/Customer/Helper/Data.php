@@ -166,8 +166,10 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve logged in customer
+     *
+     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer(): Mage_Customer_Model_Customer
+    public function getCustomer()
     {
         if (empty($this->_customer)) {
             $this->_customer = Mage::getSingleton('customer/session')->getCustomer();

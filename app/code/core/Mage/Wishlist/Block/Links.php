@@ -16,8 +16,11 @@ class Mage_Wishlist_Block_Links extends Mage_Page_Block_Template_Links_Block
     #[\Override]
     protected int $_position = 30;
 
+    /**
+     * @return string
+     */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         /** @var Mage_Wishlist_Helper_Data $helper */
         $helper = $this->helper('wishlist');

@@ -60,13 +60,17 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Quote items collection
+     *
+     * @var Mage_Sales_Model_Resource_Quote_Item_Collection|null
      */
-    protected ?Mage_Sales_Model_Resource_Quote_Item_Collection $_items = null;
+    protected $_items = null;
 
     /**
      * Quote payments
+     *
+     * @var Mage_Sales_Model_Resource_Quote_Payment_Collection|null
      */
-    protected ?Mage_Sales_Model_Resource_Quote_Payment_Collection $_payments = null;
+    protected $_payments = null;
 
     /**
      * Different groups of error infos
@@ -922,8 +926,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Add product to quote
      *
      * return error message if product type instance can't prepare product
+     *
+     * @return Mage_Sales_Model_Quote_Item|string
      */
-    public function addProduct(Mage_Catalog_Model_Product $product, float|\Maho\DataObject|null $request = null): Mage_Sales_Model_Quote_Item|string
+    public function addProduct(Mage_Catalog_Model_Product $product, float|\Maho\DataObject|null $request = null)
     {
         return $this->addProductAdvanced(
             $product,
@@ -1121,7 +1127,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     }
 
     /*********************** PAYMENTS ***************************/
-    public function getPaymentsCollection(): Mage_Sales_Model_Resource_Quote_Payment_Collection
+    /**
+     * @return Mage_Sales_Model_Resource_Quote_Payment_Collection
+     */
+    public function getPaymentsCollection()
     {
         if (is_null($this->_payments)) {
             $this->_payments = Mage::getModel('sales/quote_payment')->getCollection()
@@ -1155,7 +1164,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param int $paymentId
      * @return false|Mage_Sales_Model_Quote_Payment
      */
-    public function getPaymentById($paymentId): false|Mage_Sales_Model_Quote_Payment
+    public function getPaymentById($paymentId)
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {
@@ -1707,8 +1716,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Check is allow Guest Checkout
+     *
+     * @return bool
      */
-    public function isAllowedGuestCheckout(): bool
+    public function isAllowedGuestCheckout()
     {
         return Mage::helper('checkout')->isAllowedGuestCheckout($this, $this->getStoreId());
     }

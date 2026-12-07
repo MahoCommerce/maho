@@ -201,7 +201,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      *
      * @return $this
      */
-    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, string|Maho\Db\Expr $entityField, string|Maho\Db\Expr $websiteField): static
+    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, string|Maho\Db\Expr $entityField, string|int|Maho\Db\Expr $websiteField): static
     {
         $inStock = $this->_getReadAdapter()->select()
             ->from(['ciss' => $this->getMainTable()], [new Maho\Db\Expr('1')])

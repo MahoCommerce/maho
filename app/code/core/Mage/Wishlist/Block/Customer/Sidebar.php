@@ -37,9 +37,11 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Prepare before to html
+     *
+     * @return string
      */
     #[\Override]
-    protected function _toHtml(): string
+    protected function _toHtml()
     {
         if ($this->getItemCount()) {
             return parent::_toHtml();

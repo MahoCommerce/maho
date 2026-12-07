@@ -63,8 +63,9 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * @throws Mage_Core_Model_Store_Exception
+     * @return Mage_Tag_Model_Resource_Product_Collection
      */
-    protected function _getProductCollection(): Mage_Tag_Model_Resource_Product_Collection
+    protected function _getProductCollection()
     {
         if (is_null($this->_productCollection)) {
             $tagModel = Mage::getModel('tag/tag');

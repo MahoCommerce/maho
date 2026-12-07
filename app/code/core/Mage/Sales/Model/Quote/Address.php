@@ -352,7 +352,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @return Mage_Sales_Model_Quote_Item[]
      */
     #[\Deprecated(message: 'there are no nominal items, use getAllItems()', since: '26.11')]
-    public function getAllNonNominalItems(): array
+    public function getAllNonNominalItems()
     {
         return $this->getAllItems();
     }
@@ -413,7 +413,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param int $itemId
      * @return Mage_Sales_Model_Quote_Item|false
      */
-    public function getValidItemById($itemId): Mage_Sales_Model_Quote_Item|false
+    public function getValidItemById($itemId)
     {
         foreach ($this->getAllItems() as $item) {
             if ($item->getId() == $itemId) {
@@ -494,7 +494,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   int $rateId
      * @return  Mage_Sales_Model_Quote_Address_Rate | false
      */
-    public function getShippingRateById($rateId): Mage_Sales_Model_Quote_Address_Rate|false
+    public function getShippingRateById($rateId)
     {
         foreach ($this->getShippingRatesCollection() as $rate) {
             if ($rate->getId() == $rateId) {
@@ -510,7 +510,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * @param   string $code
      * @return  Mage_Sales_Model_Quote_Address_Rate|false
      */
-    public function getShippingRateByCode($code): Mage_Sales_Model_Quote_Address_Rate|false
+    public function getShippingRateByCode($code)
     {
         foreach ($this->getShippingRatesCollection() as $rate) {
             // A rate removeAllShippingRates() marked deleted precedes the fresh
@@ -976,8 +976,9 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * Get total amount value by code
      *
      * @param   string $code
+     * @return  float
      */
-    public function getTotalAmount($code): float
+    public function getTotalAmount($code)
     {
         return $this->_totalAmounts[$code] ?? 0;
     }
@@ -986,8 +987,9 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
      * Get total amount value by code in base store curncy
      *
      * @param   string $code
+     * @return  float
      */
-    public function getBaseTotalAmount($code): float
+    public function getBaseTotalAmount($code)
     {
         return $this->_baseTotalAmounts[$code] ?? 0;
     }

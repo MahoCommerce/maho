@@ -370,8 +370,9 @@ class Mage_Eav_Model_Config
      * @param mixed $code
      * @throws Mage_Core_Exception
      * @throws Exception
+     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType($code, ?string $field = null): Mage_Eav_Model_Entity_Type
+    public function getEntityType($code, ?string $field = null)
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;
@@ -416,7 +417,7 @@ class Mage_Eav_Model_Config
      * @param int $storeId
      * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    protected function _getDefaultAttributeIfExists(Mage_Eav_Model_Entity_Type $entityType, $attributeCode, ?int $storeId): Mage_Eav_Model_Entity_Attribute_Abstract|false
+    protected function _getDefaultAttributeIfExists(Mage_Eav_Model_Entity_Type $entityType, $attributeCode, ?int $storeId)
     {
         if (isset($this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode])) {
             return $this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode];
@@ -580,7 +581,7 @@ class Mage_Eav_Model_Config
      * @param int|int[] $attributeSetIds
      * @return false|array{group_id: DbValue, group_sort: DbValue, sort: DbValue}
      */
-    public function getAttributeSetGroupInfo(int $attributeId, array|int $attributeSetIds): false|array
+    public function getAttributeSetGroupInfo(int $attributeId, array|int $attributeSetIds)
     {
         if (!is_array($attributeSetIds)) {
             $attributeSetIds = [$attributeSetIds];

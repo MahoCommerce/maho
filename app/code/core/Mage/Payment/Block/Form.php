@@ -25,8 +25,10 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve payment method code
+     *
+     * @return string
      */
-    public function getMethodCode(): string
+    public function getMethodCode()
     {
         return $this->getMethod()->getCode();
     }

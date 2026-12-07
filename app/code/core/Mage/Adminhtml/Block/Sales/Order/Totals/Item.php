@@ -53,8 +53,10 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 
     /**
      * Price HTML getter
+     *
+     * @return string
      */
-    public function displayPrices(float $baseAmount, float $amount): string
+    public function displayPrices(float $baseAmount, float $amount)
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');
