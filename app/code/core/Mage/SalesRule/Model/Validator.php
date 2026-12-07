@@ -15,7 +15,6 @@ declare(strict_types=1);
  *
  * Allows dispatching before and after events for each controller action
  *
- * @package    Mage_SalesRule
  * The totals of the items that a cart fixed rule applies to, with these keys.
  * - lines: for each quote item by object ID, the price, the base price, the total quantity, the quantity that the
  *   rule applies to, and the row total and the base row total that the discount can take
@@ -23,6 +22,8 @@ declare(strict_types=1);
  * - base_items_price: the same sum in the base currency
  * - items_count: the number of the items
  * @phpstan-type RuleItemTotals array{lines: array<int, array{float, float, float, float, ?float, ?float}>, items_price: float, base_items_price: float, items_count: int}
+ *
+ * @package    Mage_SalesRule
  */
 class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 {

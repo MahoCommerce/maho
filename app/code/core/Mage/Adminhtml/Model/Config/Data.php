@@ -13,8 +13,6 @@ declare(strict_types=1);
 /**
  * Adminhtml config data model
  *
- * @package    Mage_Adminhtml
- *
  * A field of the config form as the admin posts it, with these keys.
  * - value: the value of the field: a string, the selected values of a multiselect, or the rows of a field
  *   array, by row ID and column name
@@ -27,6 +25,8 @@ declare(strict_types=1);
  * A row of the core_config_data table for the current scope.
  * - value: the stored value, encrypted for an encrypted field
  * @phpstan-type ConfigRow array{path: ?string, value: ?string, config_id: int}
+ *
+ * @package    Mage_Adminhtml
  */
 class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 {

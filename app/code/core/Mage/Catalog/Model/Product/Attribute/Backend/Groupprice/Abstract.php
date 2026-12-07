@@ -11,8 +11,6 @@
 /**
  * Catalog product abstract group price backend attribute model
  *
- * @package    Mage_Catalog
- *
  * One group price or tier price of a product, by column name. It comes from the price table, from the admin product
  * form or from the price service.
  * - website_id, cust_group: the website and the customer group of the price
@@ -28,6 +26,8 @@
  * @method Mage_Catalog_Model_Resource_Eav_Attribute getAttribute()
  *
  * @extends Mage_Catalog_Model_Product_Attribute_Backend_Price<Mage_Catalog_Model_Product>
+ *
+ * @package    Mage_Catalog
  */
 abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract extends Mage_Catalog_Model_Product_Attribute_Backend_Price
 {
