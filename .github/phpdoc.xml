@@ -5,6 +5,7 @@
     xmlns="https://www.phpdoc.org"
     xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/phpDocumentor/phpDocumentor/master/data/xsd/phpdoc.xsd"
 >
+    <title>Maho API Reference</title>
     <paths>
         <output>phpdoc</output>
     </paths>
@@ -28,5 +29,8 @@
             <visibility>protected</visibility>
         </api>
     </version>
-    <template name="default"/>
+    <template name="default">
+        <!-- The workflow replaces main with the commit that it builds -->
+        <parameter name="source-url" value="https://github.com/MahoCommerce/maho/blob/main"/>
+    </template>
 </phpdocumentor>

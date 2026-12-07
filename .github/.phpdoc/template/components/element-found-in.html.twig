@@ -1,0 +1,17 @@
+{#
+ # SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ # SPDX-FileCopyrightText: Mike van Riel and the phpDocumentor contributors
+ # SPDX-License-Identifier: MIT
+ #
+ # Override of the default template of phpDocumentor. The build does not include the source, so link each
+ # element to its line on GitHub, at the commit that phpdoc.xml names.
+ #}
+<aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="{{ node.file.path }}">{{ node.file|route('file:short') }}</abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">{{ node.line }}</span>
+
+    {% if parameter['source-url'] is defined and node.line > 0 %}
+        <a href="{{ parameter['source-url'] }}/{{ node.file.path }}#L{{ node.line }}" class="phpdocumentor-element-found-in__source" title="View the source on GitHub"></a>
+    {% endif %}
+</aside>

@@ -1,0 +1,28 @@
+{#
+ # SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ # SPDX-FileCopyrightText: Mike van Riel and the phpDocumentor contributors
+ # SPDX-License-Identifier: MIT
+ #
+ # Override of the default template of phpDocumentor. List only the packages, not the namespaces. Every class
+ # has a package, but a legacy Mage_* class is in the global namespace, so the two lists show the same three
+ # names with different contents.
+ #}
+{% extends 'base.html.twig' %}
+
+{% block content %}
+    <section>
+        <h2>Documentation</h2>
+
+        {{
+        include(
+            'components/table-of-contents.html.twig',
+            {
+                'node': project.namespace,
+                'packages': project.package.children
+            }
+        )
+        }}
+        {{ include('components/constants.html.twig', {'node': project.namespace}) }}
+        {{ include('components/functions.html.twig', {'node': project.namespace}) }}
+    </section>
+{% endblock %}
