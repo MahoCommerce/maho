@@ -258,3 +258,5 @@ This mechanism addresses client-side HTML only. A directive's parameters are pre
 | CMS pages and blocks | `Mage_Cms_Model_Template_Filter` |
 
 These filters form an inheritance chain (newsletter extends widget extends CMS extends email), so they all share the directives and condition evaluation described above. On top of the base set, the email filter adds `{{block}}`, `{{layout}}`, `{{store}}`, `{{skin}}`, `{{media}}`, `{{config}}`, `{{customvar}}`, `{{protocol}}`, `{{inlinecss}}`, and output modifiers such as `{{var subscriber_email|escape}}`; `{{widget}}` is available in the CMS, widget, and newsletter contexts.
+
+Checkout agreements written as HTML run through the same CMS page processor, in the checkout and in the registration form: the save keeps the directives that processor resolves and drops the others. `{{store url="privacy-policy"}}` therefore links the page of the store the agreement is shown in, without a hardcoded URL. An agreement written as text is escaped, and a directive in it stays literal.
