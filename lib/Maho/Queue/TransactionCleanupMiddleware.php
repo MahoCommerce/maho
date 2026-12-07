@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Maho\Queue;
 
+use Maho\Db\TransactionCleanup;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
 use Symfony\Component\Messenger\Middleware\StackInterface;
@@ -19,22 +20,26 @@ final class TransactionCleanupMiddleware implements MiddlewareInterface
     #[\Override]
     public function handle(Envelope $envelope, StackInterface $stack): Envelope
     {
-        $connection = \Mage::getSingleton('core/resource')->getConnection('core_write');
-        $entryLevel = $connection->getTransactionLevel();
+        $resource = \Mage::getSingleton('core/resource');
+        TransactionCleanup::assertIdle($resource);
+        $handlerError = null;
         try {
             $result = $stack->next()->handle($envelope, $stack);
-            if ($connection->getTransactionLevel() > $entryLevel) {
+            if (TransactionCleanup::hasOpenTransactions($resource)) {
                 throw new \RuntimeException('The message handler left a transaction open');
             }
             return $result;
+        } catch (\Throwable $e) {
+            $handlerError = $e;
+            throw $e;
         } finally {
             try {
-                while ($connection->getTransactionLevel() > $entryLevel) {
-                    $connection->rollBack();
-                }
+                TransactionCleanup::rollBackOpenTransactions($resource);
             } catch (\Throwable $e) {
-                $connection->closeConnection();
-                throw $e;
+                if ($handlerError === null) {
+                    throw $e;
+                }
+                // The cleanup error was logged by TransactionCleanup. Preserve the handler's classification.
             }
         }
     }

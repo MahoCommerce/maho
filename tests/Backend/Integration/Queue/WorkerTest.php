@@ -14,12 +14,15 @@ use Maho\Queue\TransactionCleanupMiddleware;
 use Maho\Queue\Transport\DbTransport;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Messenger\Exception\UnrecoverableMessageHandlingException;
+use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\EventListener\AddErrorDetailsStampListener;
 use Symfony\Component\Messenger\EventListener\SendFailedMessageForRetryListener;
 use Symfony\Component\Messenger\Handler\HandlerDescriptor;
 use Symfony\Component\Messenger\Handler\HandlersLocator;
 use Symfony\Component\Messenger\MessageBus;
 use Symfony\Component\Messenger\Middleware\HandleMessageMiddleware;
+use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
+use Symfony\Component\Messenger\Middleware\StackInterface;
 use Symfony\Component\Messenger\Retry\MultiplierRetryStrategy;
 use Symfony\Component\Messenger\Worker;
 
@@ -105,6 +108,33 @@ it('records a failed message after rolling back transactions left open by its ha
     expect($rows)->toHaveCount(1)
         ->and($rows[0]['status'])->toBe(DbTransport::STATUS_PENDING)
         ->and($rows[0]['error_message'])->toContain('The message handler left a transaction open');
+});
+
+it('preserves the handler failure when transaction cleanup fails', function (): void {
+    $adapter = $this->createMock(\Maho\Db\Adapter\AdapterInterface::class);
+    $adapter->method('getTransactionLevel')->willReturnOnConsecutiveCalls(0, 1);
+    $adapter->expects($this->once())->method('rollBack')->willThrowException(new RuntimeException('Rollback failure'));
+    $adapter->expects($this->once())->method('closeConnection');
+    $second = $this->createMock(\Maho\Db\Adapter\AdapterInterface::class);
+    $second->method('getTransactionLevel')->willReturnOnConsecutiveCalls(0, 1, 0, 0);
+    $second->expects($this->once())->method('rollBack');
+    $resource = $this->createMock(Mage_Core_Model_Resource::class);
+    $resource->method('getConnections')->willReturn(['core_write' => $adapter, 'default_write' => $adapter, 'second' => $second]);
+    $originalResource = Mage::getSingleton('core/resource');
+    Mage::unregister('_singleton/core/resource');
+    Mage::register('_singleton/core/resource', $resource);
+
+    $handler = $this->createMock(MiddlewareInterface::class);
+    $handler->method('handle')->willThrowException(new UnrecoverableMessageHandlingException('Permanent error'));
+    $stack = $this->createMock(StackInterface::class);
+    $stack->method('next')->willReturn($handler);
+    try {
+        expect(fn() => new TransactionCleanupMiddleware()->handle(new Envelope(makeEmailMessage()), $stack))
+            ->toThrow(UnrecoverableMessageHandlingException::class, 'Permanent error');
+    } finally {
+        Mage::unregister('_singleton/core/resource');
+        Mage::register('_singleton/core/resource', $originalResource);
+    }
 });
 
 it('marks the row failed once retries are exhausted', function () {

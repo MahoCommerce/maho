@@ -100,6 +100,22 @@ it('rolls back transactions left open by a job before saving its outcome', funct
         ->and($reloaded->getMessages())->toContain('The cron job left a transaction open');
 });
 
+it('refuses to start a job inside a caller transaction', function (): void {
+    $schedule = makePendingSchedule();
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $connection->beginTransaction();
+    try {
+        $called = false;
+        expect(fn() => Mage::getService('cron/job')->execute($schedule, function () use (&$called): void {
+            $called = true;
+        }))->toThrow(LogicException::class)
+            ->and($called)->toBeFalse()
+            ->and($connection->getTransactionLevel())->toBe(1);
+    } finally {
+        $connection->rollBack();
+    }
+});
+
 it('records a fatal error against a schedule still marked running', function () {
     $schedule = makePendingSchedule();
     $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_RUNNING)->save();
@@ -116,6 +132,24 @@ it('records a fatal error against a schedule still marked running', function () 
     expect($reloaded->getMessages())->toContain('Allowed memory size of 1 bytes exhausted');
     expect($reloaded->getMessages())->toContain('/unit/test.php:42');
     expect($reloaded->getFinishedAt())->not->toBeEmpty();
+});
+
+it('restores the connection before recording a fatal outcome', function (): void {
+    $schedule = makePendingSchedule();
+    $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_RUNNING)->save();
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $connection->beginTransaction();
+
+    cronFailureObserver()->recordFatal($schedule, [
+        'type' => E_ERROR,
+        'message' => 'Test fatal error',
+        'file' => '/unit/test.php',
+        'line' => 42,
+    ]);
+
+    expect($connection->getTransactionLevel())->toBe(0);
+    $reloaded = Mage::getModel('cron/schedule')->load($schedule->getId());
+    expect($reloaded->getStatus())->toBe(Mage_Cron_Model_Schedule::STATUS_ERROR);
 });
 
 it('ignores a non-fatal last error', function () {

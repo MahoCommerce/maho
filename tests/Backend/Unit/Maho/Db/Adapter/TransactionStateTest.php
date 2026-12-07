@@ -8,8 +8,12 @@
 declare(strict_types=1);
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Driver\AbstractException;
+use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\NoActiveTransaction;
+use Maho\Db\Adapter\AdapterInterface;
 use Maho\Db\Adapter\Pdo\Mysql;
+use Maho\Db\Adapter\Pdo\Pgsql;
 
 class TransactionStateAdapter extends Mysql
 {
@@ -26,7 +30,18 @@ class TransactionStateAdapter extends Mysql
     {
         $this->_transactionRollbackCause = new RuntimeException('Transaction rolled back');
     }
+
+    public function rollsBackOnTimeout(): bool
+    {
+        return $this->_rollsBackOnTimeout();
+    }
 }
+
+it('reads whether the database rolls back a transaction on timeout', function (int|string $setting, bool $expected): void {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('fetchOne')->willReturn($setting);
+    expect(new TransactionStateAdapter($connection)->rollsBackOnTimeout())->toBe($expected);
+})->with([[0, false], ['OFF', false], [1, true], ['ON', true]]);
 
 it('refuses to commit an invalidated transaction and leaves the adapter ready for the next transaction', function (bool $alreadyRolledBack): void {
     $connection = $this->createMock(Connection::class);
@@ -44,33 +59,63 @@ it('refuses to commit an invalidated transaction and leaves the adapter ready fo
 
     expect(fn() => $adapter->beginTransaction())->toThrow(RuntimeException::class)
         ->and(fn() => $adapter->query('SELECT 1'))->toThrow(RuntimeException::class)
+        ->and(fn() => $adapter->getConnection())->toThrow(RuntimeException::class)
         ->and(fn() => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit')
         ->and($adapter->getTransactionLevel())->toBe(0);
 
     $adapter->beginTransaction()->commit();
 })->with([false, true]);
 
-it('clears only the callbacks of an outer transaction that rolls back', function (): void {
+it('retains the caller transaction levels after a PostgreSQL driver error', function (): void {
     $connection = $this->createMock(Connection::class);
-    $adapter = new TransactionStateAdapter($connection);
-    $resource = new class ($adapter) extends Mage_Core_Model_Resource_Abstract {
-        public function __construct(private readonly TransactionStateAdapter $adapter) {}
+    $error = new DriverException(new class ('Driver failure') extends AbstractException {}, null);
+    $connection->expects($this->once())->method('executeQuery')->willThrowException($error);
+    $connection->expects($this->exactly(2))->method('rollBack')->willReturnCallback(static function (): void {});
+    $adapter = new class ($connection) extends Pgsql {
+        public function __construct(Connection $connection)
+        {
+            parent::__construct([]);
+            $this->_connection = $connection;
+        }
+
+        #[\Override]
+        protected function _connect(): void {}
+    };
+
+    $adapter->beginTransaction()->beginTransaction();
+    expect(fn() => $adapter->query('SELECT 1'))->toThrow(DriverException::class)
+        ->and($adapter->getTransactionLevel())->toBe(2)
+        ->and(fn() => $adapter->getConnection())->toThrow(RuntimeException::class);
+    $adapter->rollBack()->rollBack();
+    expect($adapter->getTransactionLevel())->toBe(0);
+});
+
+function transactionStateResource(AdapterInterface $adapter): Mage_Core_Model_Resource_Abstract
+{
+    return new class ($adapter) extends Mage_Core_Model_Resource_Abstract {
+        public function __construct(private readonly AdapterInterface $adapter) {}
 
         #[\Override]
         protected function _construct(): void {}
 
         #[\Override]
-        protected function _getReadAdapter(): TransactionStateAdapter
+        protected function _getReadAdapter(): AdapterInterface
         {
             return $this->adapter;
         }
 
         #[\Override]
-        protected function _getWriteAdapter(): TransactionStateAdapter
+        protected function _getWriteAdapter(): AdapterInterface
         {
             return $this->adapter;
         }
     };
+}
+
+it('clears only the callbacks of an outer transaction that rolls back', function (): void {
+    $connection = $this->createMock(Connection::class);
+    $adapter = new TransactionStateAdapter($connection);
+    $resource = transactionStateResource($adapter);
     $callbacks = [];
     $adapter->beginTransaction();
     $resource->addCommitCallback(function () use (&$callbacks): void {
@@ -89,4 +134,19 @@ it('clears only the callbacks of an outer transaction that rolls back', function
     })->commit();
 
     expect($callbacks)->toBe(['first', 'third']);
+});
+
+it('keeps resource callbacks compatible with adapters implementing only AdapterInterface', function (): void {
+    $adapter = $this->createMock(AdapterInterface::class);
+    $adapter->method('getTransactionLevel')->willReturn(0);
+    $resource = transactionStateResource($adapter);
+    $callbacks = [];
+    $resource->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'committed';
+    })->commit();
+    $resource->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'discarded';
+    })->rollBack();
+    $resource->commit();
+    expect($callbacks)->toBe(['committed']);
 });

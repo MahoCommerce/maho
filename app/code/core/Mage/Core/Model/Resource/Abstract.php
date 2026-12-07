@@ -24,7 +24,7 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Array of callbacks subscribed to commit transaction commit
      *
-     * @var array<int, list<array{serial: int, callback: callable}>> the callbacks of each write connection
+     * @var array<int, list<callable>> the callbacks of adapters without transaction callback support
      */
     protected static $_commitCallbacks = [];
 
@@ -61,14 +61,11 @@ abstract class Mage_Core_Model_Resource_Abstract
     public function addCommitCallback(callable $callback): static
     {
         $adapter = $this->_getWriteAdapter();
-        $adapterKey = spl_object_id($adapter);
-        $adapter->setRollbackListener(static function (int $serial) use ($adapterKey): void {
-            self::$_commitCallbacks[$adapterKey] = array_values(array_filter(
-                self::$_commitCallbacks[$adapterKey] ?? [],
-                static fn(array $entry): bool => $entry['serial'] !== $serial,
-            ));
-        });
-        self::$_commitCallbacks[$adapterKey][] = ['serial' => $adapter->getTransactionSerial(), 'callback' => $callback];
+        if ($adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface) {
+            $adapter->addCommitCallback($callback);
+        } else {
+            self::$_commitCallbacks[spl_object_id($adapter)][] = $callback;
+        }
         return $this;
     }
 
@@ -79,18 +76,21 @@ abstract class Mage_Core_Model_Resource_Abstract
      */
     public function commit(): static
     {
-        $this->_getWriteAdapter()->commit();
+        $adapter = $this->_getWriteAdapter();
+        $adapter->commit();
         /**
          * Process after commit callbacks
          */
-        if ($this->_getWriteAdapter()->getTransactionLevel() === 0) {
-            $adapterKey = spl_object_id($this->_getWriteAdapter());
-            if (isset(self::$_commitCallbacks[$adapterKey])) {
-                $callbacks = self::$_commitCallbacks[$adapterKey];
-                self::$_commitCallbacks[$adapterKey] = [];
-                foreach ($callbacks as $entry) {
-                    call_user_func($entry['callback']);
-                }
+        if ($adapter->getTransactionLevel() === 0) {
+            if ($adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface) {
+                $callbacks = $adapter->takeCommittedCallbacks();
+            } else {
+                $adapterKey = spl_object_id($adapter);
+                $callbacks = self::$_commitCallbacks[$adapterKey] ?? [];
+                unset(self::$_commitCallbacks[$adapterKey]);
+            }
+            foreach ($callbacks as $callback) {
+                $callback();
             }
         }
         return $this;
@@ -103,7 +103,11 @@ abstract class Mage_Core_Model_Resource_Abstract
      */
     public function rollBack(): static
     {
-        $this->_getWriteAdapter()->rollBack();
+        $adapter = $this->_getWriteAdapter();
+        $adapter->rollBack();
+        if (!$adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface && $adapter->getTransactionLevel() === 0) {
+            unset(self::$_commitCallbacks[spl_object_id($adapter)]);
+        }
         return $this;
     }
 

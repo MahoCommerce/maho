@@ -73,12 +73,6 @@ interface AdapterInterface
      */
     public function rollBack(): self;
 
-    /** Number of outer transactions started on this adapter. */
-    public function getTransactionSerial(): int;
-
-    /** @param (\Closure(int): void)|null $listener Called with the serial of an outer transaction that ended without committing. */
-    public function setRollbackListener(?\Closure $listener): void;
-
     /**
      * Get the underlying Doctrine DBAL Connection
      */

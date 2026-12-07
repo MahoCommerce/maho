@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
-use Doctrine\DBAL\Exception\DeadlockException;
+use Doctrine\DBAL\Exception\DriverException;
 use Maho\Db\Adapter\AbstractPdoAdapter;
 use Maho\Db\Helper;
 
@@ -276,6 +276,11 @@ class Pgsql extends AbstractPdoAdapter
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
+            if ($this->_transactionRollbackCause !== null
+                && !preg_match('/^\s*SELECT\s+pg_advisory_unlock\s*\(\s*\?\s*\)\s*;?\s*$/i', $sql)
+            ) {
+                $this->_assertTransactionUsable();
+            }
 
             $span = $this->_startQuerySpan($sql, $bind);
 
@@ -298,12 +303,14 @@ class Pgsql extends AbstractPdoAdapter
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-            if ($this->_transactionLevel > 0 && $e instanceof DeadlockException) {
-                if ($this->_debug) {
-                    $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER DEADLOCK');
+            if ($this->_transactionLevel > 0 && $e instanceof DriverException && $this->_transactionRollbackCause === null) {
+                // PostgreSQL leaves an errored transaction aborted. Release it before named locks are released.
+                $this->_transactionRollbackCause = $e;
+                try {
+                    $this->_rollBackInvalidatedConnection();
+                } catch (\Throwable) {
+                    // Preserve the original error while callers unwind their transaction levels.
                 }
-                $this->_transactionLevel = 1;
-                $this->rollBack();
             }
 
             $this->_debugException($e);

@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Maho\Db\Adapter\Pdo;
 
 use Doctrine\DBAL\Exception\DeadlockException;
+use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
 use Doctrine\DBAL\Schema\Name\OptionallyQualifiedName;
 use Maho\Db\Adapter\AbstractPdoAdapter;
@@ -417,7 +418,9 @@ class Mysql extends AbstractPdoAdapter
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
             // A server rollback invalidates the whole transaction, including the caller's outer levels.
-            if ($this->_transactionLevel > 0 && $e instanceof DeadlockException) {
+            if ($this->_transactionLevel > 0 && ($e instanceof DeadlockException
+                || ($e instanceof LockWaitTimeoutException && $this->_rollsBackOnTimeout()))
+            ) {
                 if ($this->_debug) {
                     $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER ERROR: ' . $e->getCode());
                 }
@@ -430,6 +433,16 @@ class Mysql extends AbstractPdoAdapter
         }
         $this->_debugStat(self::DEBUG_QUERY, $sql, $bind, $result);
         return $result;
+    }
+
+    protected function _rollsBackOnTimeout(): bool
+    {
+        try {
+            return !in_array($this->_connection->fetchOne('SELECT @@GLOBAL.innodb_rollback_on_timeout'), [0, '0', false, 'OFF'], true);
+        } catch (\Throwable) {
+            // If the server state is unknown, the caller must roll back before continuing.
+            return true;
+        }
     }
 
     /**

@@ -11,6 +11,7 @@
 declare(strict_types=1);
 
 use Mage_Cron_Model_Schedule as Schedule;
+use Maho\Db\TransactionCleanup;
 
 class Mage_Cron_Service_Job
 {
@@ -29,6 +30,7 @@ class Mage_Cron_Service_Job
      */
     public function run(string $jobCode, ?callable $started = null, bool $usePending = false): Schedule
     {
+        TransactionCleanup::assertIdle(Mage::getSingleton('core/resource'));
         $callback = $this->getCallback($jobCode);
         if (!$this->acquireLock($jobCode)) {
             throw $this->alreadyRunning($jobCode);
@@ -50,7 +52,25 @@ class Mage_Cron_Service_Job
                 ->setExecutedAt($now)
                 ->save();
             if ($started !== null) {
-                $started($schedule);
+                $resource = Mage::getSingleton('core/resource');
+                try {
+                    $started($schedule);
+                    TransactionCleanup::assertIdle($resource);
+                } catch (Throwable $e) {
+                    try {
+                        try {
+                            TransactionCleanup::rollBackOpenTransactions($resource);
+                        } catch (Throwable) {
+                            // The cleanup error was logged. The connection may have recovered.
+                        }
+                        TransactionCleanup::assertIdle($resource);
+                        $this->recordError($schedule, $e);
+                        $schedule->setFinishedAt(Mage::app()->getLocale()->formatDateForDb('now'))->save();
+                    } catch (Throwable $recordError) {
+                        Mage::logException($recordError);
+                    }
+                    throw $e;
+                }
             }
 
             $this->execute($schedule, $callback);
@@ -84,8 +104,8 @@ class Mage_Cron_Service_Job
      */
     public function execute(Schedule $schedule, callable $callback): void
     {
-        $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
-        $entryLevel = $connection->getTransactionLevel();
+        $resource = Mage::getSingleton('core/resource');
+        TransactionCleanup::assertIdle($resource);
         \Maho\Profiler::start('cron.job.execute', ['cron.job_code' => $schedule->getJobCode()]);
         try {
             $callback($schedule);
@@ -94,21 +114,19 @@ class Mage_Cron_Service_Job
             $this->recordError($schedule, $e);
         } finally {
             \Maho\Profiler::stop('cron.job.execute');
-        }
-        if ($connection->getTransactionLevel() > $entryLevel) {
-            $message = 'The cron job left a transaction open';
-            try {
-                while ($connection->getTransactionLevel() > $entryLevel) {
-                    $connection->rollBack();
+            if (TransactionCleanup::hasOpenTransactions($resource)) {
+                $message = 'The cron job left a transaction open';
+                try {
+                    TransactionCleanup::rollBackOpenTransactions($resource);
+                } catch (Throwable $e) {
+                    Mage::logException($e);
+                    $message .= ': ' . $e->getMessage();
                 }
-            } catch (Throwable $e) {
-                $connection->closeConnection();
-                Mage::logException($e);
-                $message .= ': ' . $e->getMessage();
+                $schedule->setStatus(Schedule::STATUS_ERROR)
+                    ->setMessages(trim($schedule->getMessages() . "\n" . $message));
             }
-            $schedule->setStatus(Schedule::STATUS_ERROR)
-                ->setMessages(trim($schedule->getMessages() . "\n" . $message));
         }
+        TransactionCleanup::assertIdle($resource);
         $schedule->setFinishedAt(Mage::app()->getLocale()->formatDateForDb('now'));
     }
 

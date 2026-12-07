@@ -35,7 +35,7 @@ use Maho\Db\Statement\Pdo\Mysql as Statement;
  * @phpstan-import-type DdlCacheValue from AdapterInterface
  * @phpstan-import-type ConnectionConfig from AdapterInterface
  */
-abstract class AbstractPdoAdapter implements AdapterInterface
+abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksInterface
 {
     // Numeric data type constants
     public const int INT_TYPE = 0;
@@ -108,10 +108,11 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     // Keep the caller's nesting until it unwinds the transaction the server rolled back.
     protected ?\Throwable $_transactionRollbackCause = null;
 
-    protected int $_transactionSerial = 0;
+    /** @var list<callable> */
+    protected array $_transactionCallbacks = [];
 
-    /** @var (\Closure(int): void)|null */
-    protected ?\Closure $_rollbackListener = null;
+    /** @var list<callable> */
+    protected array $_committedCallbacks = [];
 
     /**
      * Set attribute to connection flag
@@ -246,6 +247,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function getConnection(): Connection
     {
+        $this->_assertTransactionUsable();
         $this->_connect();
         return $this->_connection;
     }
@@ -258,20 +260,22 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function closeConnection(): void
     {
-        $wasOpen = $this->_transactionLevel > 0;
-        if ($wasOpen) {
+        if ($this->_transactionLevel > 0) {
             // The destructor's leaked-transaction check never sees this one
             \Mage::log('Closed a connection with an open transaction, discarding it', \Mage::LOG_WARNING);
         }
 
+        $this->_disconnect();
+        $this->_transactionLevel = 0;
+        $this->_transactionRollbackCause = null;
+        $this->_transactionCallbacks = [];
+    }
+
+    protected function _disconnect(): void
+    {
         $this->_connection?->close();
         $this->_connection = null;
         $this->_connectionFlagsSet = false;
-        $this->_transactionLevel = 0;
-        $this->_transactionRollbackCause = null;
-        if ($wasOpen) {
-            $this->_notifyRollback();
-        }
     }
 
     /**
@@ -339,7 +343,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface
                 throw $e;
             }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'BEGIN');
-            ++$this->_transactionSerial;
         }
         ++$this->_transactionLevel;
         return $this;
@@ -357,6 +360,8 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             $this->_debugTimer();
             $this->_connection->commit();
             $this->_debugStat(self::DEBUG_TRANSACTION, 'COMMIT');
+            $this->_committedCallbacks = array_merge($this->_committedCallbacks, $this->_transactionCallbacks);
+            $this->_transactionCallbacks = [];
         }
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
@@ -379,29 +384,28 @@ abstract class AbstractPdoAdapter implements AdapterInterface
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
             if ($this->_transactionLevel === 0) {
-                $this->_notifyRollback();
+                $this->_transactionCallbacks = [];
             }
         }
         return $this;
     }
 
     #[\Override]
-    public function getTransactionSerial(): int
+    public function addCommitCallback(callable $callback): void
     {
-        return $this->_transactionSerial;
+        if ($this->_transactionLevel > 0) {
+            $this->_transactionCallbacks[] = $callback;
+        } else {
+            $this->_committedCallbacks[] = $callback;
+        }
     }
 
     #[\Override]
-    public function setRollbackListener(?\Closure $listener): void
+    public function takeCommittedCallbacks(): array
     {
-        $this->_rollbackListener = $listener;
-    }
-
-    protected function _notifyRollback(): void
-    {
-        if ($this->_rollbackListener !== null) {
-            ($this->_rollbackListener)($this->_transactionSerial);
-        }
+        $callbacks = $this->_committedCallbacks;
+        $this->_committedCallbacks = [];
+        return $callbacks;
     }
 
     protected function _assertTransactionUsable(): void
@@ -414,18 +418,26 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     protected function _finishImplicitRollback(): void
     {
         try {
-            // DBAL also needs to clear its transaction state, even after the server rolled back.
-            $this->_connection->rollBack();
+            $this->_rollBackInvalidatedConnection();
         } catch (\Throwable $e) {
-            if (!$this->_isNoActiveTransaction($e)) {
-                $this->closeConnection();
-                throw $e;
-            }
+            $this->closeConnection();
+            throw $e;
         } finally {
             $this->_transactionRollbackCause = null;
-            if ($this->_transactionLevel > 0) {
-                $this->_transactionLevel = 0;
-                $this->_notifyRollback();
+            $this->_transactionLevel = 0;
+            $this->_transactionCallbacks = [];
+        }
+    }
+
+    protected function _rollBackInvalidatedConnection(): void
+    {
+        try {
+            // DBAL also needs to clear its own transaction state.
+            $this->_connection?->rollBack();
+        } catch (\Throwable $e) {
+            if (!$this->_isNoActiveTransaction($e)) {
+                $this->_disconnect();
+                throw $e;
             }
         }
     }
@@ -2171,6 +2183,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      */
     protected function _applySurgicalColumnModification(string $tableName, string $columnName, array $definition, ?string $schemaName = null): void
     {
+        $this->_assertTransactionUsable();
         $this->_connect();
         $schemaManager = $this->_connection->createSchemaManager();
         $comparator = $schemaManager->createComparator();
