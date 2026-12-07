@@ -30,12 +30,16 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Empty the lines instead of deleting them, so that the line numbers match the links to GitHub
       - name: Strip SPDX lines from PHP source
-        run: find app lib -name "*.php" -exec sed -i '/ \* SPDX-/d' {} +
+        run: find app lib -name "*.php" -exec sed -i 's/^ \* SPDX-.*$/ */' {} +
 
       # With a declare between them, phpDocumentor does not give the package of the file docblock to the class
       - name: Strip strict_types declarations from PHP source
-        run: find app lib -name "*.php" -exec sed -i '/^declare(strict_types=1);$/d' {} +
+        run: find app lib -name "*.php" -exec sed -i 's/^declare(strict_types=1);$//' {} +
+
+      - name: Link the source to the built commit
+        run: sed -i "s|/blob/main\"|/blob/${GITHUB_SHA}\"|" .github/phpdoc.xml
 
       - name: Generate phpDoc
         run: phpdoc -c .github/phpdoc.xml
