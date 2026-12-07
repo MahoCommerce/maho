@@ -22,9 +22,15 @@ These images are automatically built via Docker Cloud Build and are available on
 [hub.docker.com/r/mahocommerce/maho](https://hub.docker.com/r/mahocommerce/maho){target=_blank}.
 
 The tags for Maho 26.7 and later, `latest` and `nightly` included, ship a Maho Caddyfile at
-`/etc/caddy/Caddyfile`. It routes the `/api/*` paths, denies access to hidden and private files, and
-sets the security headers. Older tags keep the default site block of the base image, because Maho
-before 26.7 has no `rest.php` entry point.
+`/etc/caddy/Caddyfile`. It routes the `/api/*` paths, runs PHP for `index.php`, `api.php` and
+`rest.php` only, denies access to hidden and private files and to the files that customers upload or
+buy, and sets the security headers. Older tags keep the default site block of the base image, because
+Maho before 26.7 has no `rest.php` entry point.
+
+On the tags for Maho 26.11 and later, the rules are in the snippet `maho_rules`. To serve a second
+store view on a second domain, set the `CADDY_EXTRA_CONFIG` environment variable to a site block that
+imports the snippet, as [Web Server Configuration](web-server.md#a-second-store-view-on-a-second-domain)
+shows.
 
 The plain `dunglas/frankenphp` base image has none of these rules. An image that you build on that
 base yourself therefore needs its own Caddyfile. Copy the site block from
