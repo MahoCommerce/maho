@@ -375,7 +375,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         bool $roundPrice = true,
     ): float {
         if (!$price) {
-            return $price;
+            return 0.0;
         }
         $store = $this->_app->getStore($store);
         if (!$this->needPriceConversion($store)) {

@@ -835,7 +835,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * @param   array<int|string>|null $attributes
      * @return  $this
      */
-    public function load(Mage_Core_Model_Abstract $object, ?int $entityId, ?array $attributes = []): mixed
+    public function load(Mage_Core_Model_Abstract $object, int|string|null $entityId, ?array $attributes = []): mixed
     {
         \Maho\Profiler::start('__EAV_LOAD_MODEL__');
         /**

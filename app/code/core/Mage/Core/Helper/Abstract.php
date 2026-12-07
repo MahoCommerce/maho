@@ -305,7 +305,7 @@ abstract class Mage_Core_Helper_Abstract
     public function quoteEscape(?string $data, bool $addSlashes = false): string
     {
         if (!$data) {
-            return $data;
+            return (string) $data;
         }
         if ($addSlashes === true) {
             $data = addslashes($data);

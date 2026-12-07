@@ -336,7 +336,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         if ($this->getUseConfigManageStock()) {
             return (int) Mage::getStoreConfigFlag(self::XML_PATH_MANAGE_STOCK);
         }
-        return $this->getData('manage_stock');
+        $value = $this->getData('manage_stock');
+        return $value === null ? null : (int) $value;
     }
 
     /**

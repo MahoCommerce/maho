@@ -191,7 +191,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
         }
 
         //Validate serialized data
-        if (!Mage::helper('core/string')->validateSerializedObject($value)) {
+        if (is_string($value) && !Mage::helper('core/string')->validateSerializedObject($value)) {
             $label = $this->getAttribute()->getFrontend()->getLabel();
             throw Mage::exception(
                 'Mage_Eav',

@@ -306,7 +306,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      *  Retrieve sort order of current carrier
      */
-    public function getSortOrder(): false|string
+    public function getSortOrder(): false|string|null
     {
         return $this->getConfigData('sort_order');
     }
@@ -578,10 +578,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Define if debugging is enabled
-     *
-     * @return bool
      */
-    public function getDebugFlag(): bool|string
+    public function getDebugFlag(): false|string|null
     {
         return $this->getConfigData('debug');
     }

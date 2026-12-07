@@ -90,7 +90,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     /**
      * Retrieve layout area
      */
-    public function getArea(): string
+    public function getArea(): ?string
     {
         return $this->_area;
     }

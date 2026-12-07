@@ -182,7 +182,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @return list<int>
      */
-    public function getCustomerTaxClasses(int $ruleId): array
+    public function getCustomerTaxClasses(?int $ruleId): array
     {
         $this->_ctc[(int) $ruleId] ??= $this->_getResource()->getDistinct('customer_tax_class_id', (int) $ruleId);
         return $this->_ctc[(int) $ruleId];
@@ -193,7 +193,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @return list<int>
      */
-    public function getProductTaxClasses(int $ruleId): array
+    public function getProductTaxClasses(?int $ruleId): array
     {
         $this->_ptc[(int) $ruleId] ??= $this->getResource()->getDistinct('product_tax_class_id', (int) $ruleId);
         return $this->_ptc[(int) $ruleId];

@@ -1697,7 +1697,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve sku through type instance
      */
-    public function getSku(): string
+    public function getSku(): ?string
     {
         return $this->getTypeInstance(true)->getSku($this);
     }

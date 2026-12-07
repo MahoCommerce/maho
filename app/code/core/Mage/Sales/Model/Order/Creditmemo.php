@@ -485,10 +485,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param float $amount
+     * @param float|string|null $amount A value that ends with % is a percent of the grand total
      * @return $this
      */
-    public function setAdjustmentPositive(?float $amount): static
+    public function setAdjustmentPositive(float|string|null $amount): static
     {
         $amount = trim((string) $amount);
         if (str_ends_with($amount, '%')) {
@@ -504,10 +504,10 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param float $amount
+     * @param float|string|null $amount A value that ends with % is a percent of the grand total
      * @return $this
      */
-    public function setAdjustmentNegative(?float $amount): static
+    public function setAdjustmentNegative(float|string|null $amount): static
     {
         $amount = trim((string) $amount);
         if (str_ends_with($amount, '%')) {

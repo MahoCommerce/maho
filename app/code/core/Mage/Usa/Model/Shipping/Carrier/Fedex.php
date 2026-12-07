@@ -690,7 +690,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     /**
      * Get tracking
      */
-    public function getTracking(mixed $trackings): ?Mage_Shipping_Model_Rate_Result
+    public function getTracking(mixed $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];

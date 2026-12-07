@@ -556,10 +556,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      *
      * @param string $value raw parameters
      * @param string|null $default default value
-     * @return string
+     * @return mixed The value of the variable: a scalar, an array or an object
      */
     #[\Override]
-    protected function _getVariable($value, $default = '{no_value_defined}'): DateTimeInterface|string
+    protected function _getVariable($value, $default = '{no_value_defined}'): mixed
     {
         try {
             return parent::_getVariable($value, $default);

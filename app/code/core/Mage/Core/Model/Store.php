@@ -321,7 +321,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     public function setConfig(string $path, mixed $value): static
     {
         if (isset($this->_configCache[$path])) {
-            $this->_configCache[$path] = $value;
+            $this->_configCache[$path] = is_int($value) || is_float($value) ? (string) $value : $value;
         }
         $fullPath = 'stores/' . $this->getCode() . '/' . $path;
         Mage::getConfig()->setNode($fullPath, $value);
@@ -537,7 +537,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         if ($this->getStoreInUrl()) {
             $url .= $this->getCode() . '/';
         }
-        return $url;
+        return (string) $url;
     }
 
     /**
@@ -1061,7 +1061,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function getIsActive(): ?bool
     {
-        return $this->_getData('is_active');
+        $value = $this->getData('is_active');
+        return $value === null ? null : (bool) $value;
     }
 
     /**

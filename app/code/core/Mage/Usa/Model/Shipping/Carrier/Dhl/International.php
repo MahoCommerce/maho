@@ -712,7 +712,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
      * Get shipping quotes
      */
     #[\Override]
-    protected function _getQuotes(): Mage_Shipping_Model_Rate_Result
+    protected function _getQuotes(): ?Mage_Shipping_Model_Rate_Result
     {
         $responseBody = '';
         try {
@@ -752,7 +752,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         } catch (Exception $e) {
             $this->_errors[$e->getCode()] = $e->getMessage();
         }
-        return $this->_parseResponse($responseBody);
+        $result = $this->_parseResponse($responseBody);
+        return $result instanceof Mage_Shipping_Model_Rate_Result ? $result : null;
     }
 
     /**
@@ -1457,7 +1458,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get tracking
      */
-    public function getTracking(mixed $trackings): ?Mage_Shipping_Model_Rate_Result
+    public function getTracking(mixed $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];

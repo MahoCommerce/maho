@@ -253,7 +253,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
      * @throws Mage_Core_Exception
      */
     public function getGlobalSwatchUrl(
-        Mage_Catalog_Model_Layer_Filter_Item|Mage_Catalog_Model_Product $object,
+        Mage_Catalog_Model_Layer_Filter_Item|Mage_Catalog_Model_Product|null $object,
         ?string $value,
         int|float|null $width = self::SWATCH_DEFAULT_WIDTH,
         int|float|null $height = self::SWATCH_DEFAULT_HEIGHT,

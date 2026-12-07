@@ -975,7 +975,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             $groupId = Mage::getStoreConfig(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $storeId);
             $this->setData('group_id', $groupId);
         }
-        return $this->getData('group_id');
+        $value = $this->getData('group_id');
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
     /**

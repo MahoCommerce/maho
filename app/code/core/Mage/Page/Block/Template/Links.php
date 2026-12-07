@@ -47,7 +47,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Add link to the list
      *
      * @param string $label
-     * @param bool $prepare
+     * @param bool|Mage_Core_Model_Layout_Element|null $prepare An empty layout node counts as false
      * @param array<string, mixed>|Mage_Core_Model_Layout_Element $urlParams the route parameters for getUrl(), an empty element in layout XML arrives as an object
      * @param int $position
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $liParams
@@ -58,7 +58,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
         false|string|null $label,
         string $url = '',
         string $title = '',
-        ?bool $prepare = false,
+        bool|Mage_Core_Model_Layout_Element|null $prepare = false,
         array|Mage_Core_Model_Layout_Element|null $urlParams = [],
         ?int $position = null,
         array|Mage_Core_Model_Layout_Element|string|null $liParams = null,
@@ -71,7 +71,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
         }
         $link = new \Maho\DataObject([
             'label'         => $label,
-            'url'           => ($prepare ? $this->getUrl($url, (is_array($urlParams) ? $urlParams : [])) : $url),
+            'url'           => ((bool) $prepare ? $this->getUrl($url, (is_array($urlParams) ? $urlParams : [])) : $url),
             'title'         => $title,
             'li_params'     => $this->_prepareParams($liParams),
             'a_params'      => $this->_prepareParams($aParams),

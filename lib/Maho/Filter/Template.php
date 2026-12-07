@@ -287,9 +287,9 @@ class Template
      *
      * @param string $value raw parameters
      * @param string|null $default default value
-     * @return string
+     * @return mixed The value of the variable: a scalar, an array or an object
      */
-    protected function _getVariable(string $value, ?string $default = '{no_value_defined}'): \DateTimeInterface|string|null
+    protected function _getVariable(string $value, ?string $default = '{no_value_defined}'): mixed
     {
         \Maho\Profiler::start('email_template_proccessing_variables');
         $result = $default;

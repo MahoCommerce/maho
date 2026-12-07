@@ -99,7 +99,7 @@ it('escapes the additional options of a cart item', function (): void {
         public function getOptionByCode($code): ?\Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
         {
             return $code === 'additional_options'
-                ? new Maho\DataObject(['value' => Mage::helper('core')->jsonEncode(rawAttributesInfo())])
+                ? Mage::getModel('sales/quote_item_option')->setValue(Mage::helper('core')->jsonEncode(rawAttributesInfo()))
                 : null;
         }
 

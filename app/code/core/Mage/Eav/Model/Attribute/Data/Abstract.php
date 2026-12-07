@@ -254,7 +254,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      *
      * @param string $value
      */
-    protected function _applyOutputFilter(?string $value): string
+    protected function _applyOutputFilter(?string $value): ?string
     {
         $filter = $this->_getFormFilter();
         if ($filter) {

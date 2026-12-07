@@ -435,14 +435,14 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
                         if (!empty($ruleData['sub_simple_action'])) {
                             $priceRules = Mage::helper('catalogrule')->calcPriceRule(
                                 $ruleData['sub_simple_action'],
-                                $ruleData['sub_discount_amount'],
+                                (float) $ruleData['sub_discount_amount'],
                                 $priceRules,
                             );
                         }
                     } else {
                         $priceRules = Mage::helper('catalogrule')->calcPriceRule(
                             $ruleData['action_operator'],
-                            $ruleData['action_amount'],
+                            (float) $ruleData['action_amount'],
                             $priceRules,
                         );
                     }

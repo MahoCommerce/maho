@@ -247,7 +247,7 @@ class Mage_Core_Model_Design_Package
         if ($this->_name === null) {
             $this->setPackageName();
         }
-        return $this->_name;
+        return (string) $this->_name;
     }
 
     /**

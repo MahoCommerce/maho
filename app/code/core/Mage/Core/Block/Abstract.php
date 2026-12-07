@@ -34,7 +34,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Block name in layout
      */
-    protected ?string $_nameInLayout = null;
+    protected string $_nameInLayout = '';
 
     /**
      * Parent layout of the block
@@ -54,7 +54,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Suffix for name of anonymous block
      */
-    protected ?string $_anonSuffix = null;
+    protected string $_anonSuffix = '';
 
     /**
      * Contains references to child block objects
@@ -1308,12 +1308,13 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Get block cache lifetime
      */
-    public function getCacheLifetime(): ?int
+    public function getCacheLifetime(): int|false|null
     {
         if (!$this->hasData('cache_lifetime')) {
             return null;
         }
-        return $this->getData('cache_lifetime');
+        $value = $this->getData('cache_lifetime');
+        return $value === null || $value === false ? $value : (int) $value;
     }
 
     /**

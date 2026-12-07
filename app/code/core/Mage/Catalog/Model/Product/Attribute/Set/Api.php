@@ -90,7 +90,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
     /**
      * Add attribute to attribute set
      */
-    public function attributeAdd(string $attributeId, string $attributeSetId, ?string $attributeGroupId = null, string $sortOrder = '0'): bool
+    public function attributeAdd(int|string $attributeId, int|string $attributeSetId, ?string $attributeGroupId = null, string $sortOrder = '0'): bool
     {
         $attribute = $this->_initProductAttribute($attributeId);
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
@@ -119,7 +119,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
     /**
      * Remove attribute from attribute set
      */
-    public function attributeRemove(string $attributeId, string $attributeSetId): bool
+    public function attributeRemove(int|string $attributeId, int|string $attributeSetId): bool
     {
         $attribute = $this->_initProductAttribute($attributeId);
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
@@ -142,7 +142,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
     /**
      * Create group within existing attribute set
      */
-    public function groupAdd(int|string $attributeSetId, string $groupName): int
+    public function groupAdd(int|string $attributeSetId, mixed $groupName): int
     {
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
 

@@ -54,7 +54,12 @@ function makeCaptureFixture(float $grandTotal, bool $canInvoice): array
         #[\Override]
         public function getInvoiceCollection(): ?\Mage_Sales_Model_Resource_Order_Invoice_Collection
         {
-            return $this->stubInvoices;
+            $collection = Mage::getResourceModel('sales/order_invoice_collection');
+            (fn() => $this->_setIsLoaded())->call($collection);
+            foreach ($this->stubInvoices as $invoice) {
+                $collection->addItem($invoice);
+            }
+            return $collection;
         }
     };
     $order->stubCanInvoice = $canInvoice;

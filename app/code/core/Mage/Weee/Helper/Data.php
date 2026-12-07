@@ -737,7 +737,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * The returned value may contain discount if the discount is not included in
      * the discount for subtotal
      */
-    public function getRowWeeeAmountAfterDiscount(Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Shipment_Item|null $item): float
+    public function getRowWeeeAmountAfterDiscount(Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Quote_Item_Abstract|null $item): float
     {
         return $this->getDiscountedRowAmount($item, 'row_amount', 'weee_discount');
     }
@@ -747,7 +747,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * The returned value may contain discount if the discount is not included in
      * the discount for subtotal
      */
-    public function getBaseRowWeeeAmountAfterDiscount(Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Shipment_Item|null $item): float
+    public function getBaseRowWeeeAmountAfterDiscount(Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Shipment_Item|Mage_Sales_Model_Quote_Item_Abstract|null $item): float
     {
         return $this->getDiscountedRowAmount($item, 'base_row_amount', 'base_weee_discount');
     }

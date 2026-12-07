@@ -752,7 +752,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
     /**
      * Reset firstly loaded attributes
-     * @param int|null $entityId
+     * @param int|string|null $entityId
      */
     #[\Override]
     public function load(\Mage_Core_Model_Abstract $object, $entityId, $attributes = []): mixed

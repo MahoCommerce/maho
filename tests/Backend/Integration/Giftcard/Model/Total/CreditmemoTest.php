@@ -23,7 +23,12 @@ function giftcardCreditmemoOrderWith(array $previous): Mage_Sales_Model_Order
         #[\Override]
         public function getCreditmemosCollection(): \Mage_Sales_Model_Resource_Order_Creditmemo_Collection|false
         {
-            return $this->previous;
+            $collection = Mage::getResourceModel('sales/order_creditmemo_collection');
+            (fn() => $this->_setIsLoaded())->call($collection);
+            foreach ($this->previous as $creditmemo) {
+                $collection->addItem($creditmemo);
+            }
+            return $collection;
         }
     };
     $order->previous = $previous;

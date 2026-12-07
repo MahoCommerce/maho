@@ -119,9 +119,9 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
     /**
      * Get template id
      */
-    public function getTemplateId(): ?int
+    public function getTemplateId(): int|string|null
     {
-        return $this->_getData('template_id');
+        return $this->getData('template_id');
     }
 
     /**
