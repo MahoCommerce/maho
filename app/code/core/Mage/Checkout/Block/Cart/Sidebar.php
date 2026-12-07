@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 {
     public const string XML_PATH_CHECKOUT_SIDEBAR_COUNT                  = 'checkout/sidebar/count';

@@ -406,7 +406,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      */
     public function getDefaultGroupId(): ?int
     {
-        return $this->_getData('default_group_id');
+        $value = $this->getData('default_group_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**

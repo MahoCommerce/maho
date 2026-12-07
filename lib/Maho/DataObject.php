@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho;
 
 use ArrayAccess;
@@ -376,7 +378,8 @@ class DataObject implements ArrayAccess, JsonSerializable
             // __call builds the key from the camelized method name, which drops the underscore in floor_2nd
             return $this->setData($this->_underscore($key), $args);
         }
-        $this->$method($args);
+        // A call from an internal function coerces the value, as the setter got it before this file declared strict types
+        call_user_func([$this, $method], $args);
         return $this;
     }
 
@@ -391,7 +394,7 @@ class DataObject implements ArrayAccess, JsonSerializable
         if (!method_exists($this, $method)) {
             return $this->getData($this->_underscore($key), $args);
         }
-        return $this->$method($args);
+        return call_user_func([$this, $method], $args);
     }
 
     /**

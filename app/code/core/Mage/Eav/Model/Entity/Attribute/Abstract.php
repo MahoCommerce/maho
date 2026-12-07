@@ -145,7 +145,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      */
     public function getAttributeId(): ?int
     {
-        return $this->_getData('attribute_id');
+        $value = $this->getData('attribute_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**

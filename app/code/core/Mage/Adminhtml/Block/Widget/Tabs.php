@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * The settings of one tab, with these keys and the other settings of the tab block.
  * - content: the HTML of the tab

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @template TCollection of Mage_Sales_Model_Resource_Report_Collection_Abstract = Mage_Sales_Model_Resource_Report_Collection_Abstract
  * @phpstan-import-type GridColumnData from Mage_Adminhtml_Block_Widget_Grid_Column

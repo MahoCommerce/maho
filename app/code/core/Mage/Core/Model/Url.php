@@ -276,7 +276,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
                 $this->setData('secure', true);
             }
         }
-        return $this->getData('secure');
+        $value = $this->getData('secure');
+        return $value === null ? null : (bool) $value;
     }
 
     /**

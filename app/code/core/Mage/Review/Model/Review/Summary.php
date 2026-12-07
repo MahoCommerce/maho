@@ -37,7 +37,8 @@ class Mage_Review_Model_Review_Summary extends Mage_Core_Model_Abstract
      */
     public function getReviewsCount(): ?int
     {
-        return $this->_getData('reviews_count');
+        $value = $this->getData('reviews_count');
+        return $value === null ? null : (int) $value;
     }
 
     public function setStoreId(?int $value): static

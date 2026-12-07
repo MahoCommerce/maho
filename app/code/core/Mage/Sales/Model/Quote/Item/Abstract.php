@@ -379,7 +379,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
             }
             $this->setBaseCalculationPrice($price);
         }
-        return $this->_getData('base_calculation_price');
+        $value = $this->getData('base_calculation_price');
+        return $value === null ? null : (float) $value;
     }
 
     /**
@@ -401,7 +402,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
             }
             $this->setBaseCalculationPrice($price);
         }
-        return $this->_getData('base_calculation_price');
+        $value = $this->getData('base_calculation_price');
+        return $value === null ? null : (float) $value;
     }
 
     /**

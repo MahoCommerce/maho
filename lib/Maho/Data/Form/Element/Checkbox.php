@@ -65,7 +65,8 @@ class Checkbox extends AbstractElement
      */
     public function getIsChecked(): ?bool
     {
-        return $this->getData('checked');
+        $value = $this->getData('checked');
+        return $value === null ? null : (bool) $value;
     }
 
     public function getChecked(): ?bool

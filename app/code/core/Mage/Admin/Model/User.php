@@ -580,7 +580,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role(Mage_Admin_Model_User|int $user): ?array
+    public function hasAssigned2Role(Mage_Admin_Model_User|int|null $user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }

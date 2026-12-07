@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 /**
  * The attributes of one bundle selection in an order item, which _prepareProduct() stores as JSON (older orders
  * hold a PHP serialized array) in the bundle_selection_attributes product option.
@@ -137,7 +139,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
     {
         if ($this->getProduct($product)->getData('weight_type')) {
-            return $this->getProduct($product)->getData('weight');
+            return parent::getWeight($product);
         }
         $weight = 0;
         if ($this->getProduct($product)->hasCustomOptions()) {
@@ -901,7 +903,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                             $product,
                             $selection,
                             0,
-                            $selectionQty->getValue(),
+                            (float) $selectionQty->getValue(),
                         );
 
                         $option = $options->getItemById($selection->getOptionId());

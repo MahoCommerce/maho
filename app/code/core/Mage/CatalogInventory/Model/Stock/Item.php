@@ -117,7 +117,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      */
     public function getProductId(): ?int
     {
-        return $this->_getData('product_id');
+        $value = $this->getData('product_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**
@@ -323,21 +324,20 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         if ($this->getUseConfigBackorders()) {
             return Mage::getStoreConfigAsInt(self::XML_PATH_BACKORDERS);
         }
-        return $this->getData('backorders');
+        $value = $this->getData('backorders');
+        return $value === null ? null : (int) $value;
     }
 
     /**
      * Retrieve Manage Stock data wrapper
-     *
-     * @return int
      */
-    public function getManageStock(): ?int
+    public function getManageStock(): ?bool
     {
         if ($this->getUseConfigManageStock()) {
-            return (int) Mage::getStoreConfigFlag(self::XML_PATH_MANAGE_STOCK);
+            return Mage::getStoreConfigFlag(self::XML_PATH_MANAGE_STOCK);
         }
         $value = $this->getData('manage_stock');
-        return $value === null ? null : (int) $value;
+        return $value === null ? null : (bool) $value;
     }
 
     /**
@@ -713,7 +713,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {
-        $this->setProductId($product->getId())
+        $productId = $product->getId();
+        $this->setProductId($productId === null ? null : (int) $productId)
             ->setProductName($product->getName())
             ->setStoreId($product->getStoreId())
             ->setProductTypeId($product->getTypeId())
@@ -771,7 +772,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
             }
             $this->setStockQty($stockQty);
         }
-        return $this->getData('stock_qty');
+        $value = $this->getData('stock_qty');
+        return $value === null ? null : (float) $value;
     }
 
     /**

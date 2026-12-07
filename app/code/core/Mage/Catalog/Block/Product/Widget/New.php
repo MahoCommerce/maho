@@ -121,7 +121,8 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
         if (!$this->hasData('products_count')) {
             return parent::getProductsCount();
         }
-        return $this->getData('products_count');
+        $value = $this->getData('products_count');
+        return $value === null ? null : (int) $value;
     }
 
     /**

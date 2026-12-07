@@ -206,7 +206,8 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
             $customerId = Mage::getSingleton('customer/session')->getCustomerId();
             $this->setData('customer_id', $customerId);
         }
-        return $this->getData('customer_id');
+        $value = $this->getData('customer_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**
@@ -220,7 +221,8 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
             $visitorId = Mage::getSingleton('log/visitor')->getVisitorId();
             $this->setData('visitor_id', $visitorId);
         }
-        return $this->getData('visitor_id');
+        $value = $this->getData('visitor_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function setCustomerId(?int $value): static

@@ -8,18 +8,18 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_Block_Cart_Minicart extends Mage_Checkout_Block_Cart_Abstract
 {
     /**
      * Get shopping cart items qty based on configuration (summary qty or items qty)
-     *
-     * @return int | float
      */
-    public function getSummaryCount(): float|int|null
+    public function getSummaryCount(): float
     {
         if ($this->getData('summary_qty')) {
-            return $this->getData('summary_qty');
+            return (float) $this->getData('summary_qty');
         }
-        return Mage::getSingleton('checkout/cart')->getSummaryQty();
+        return (float) Mage::getSingleton('checkout/cart')->getSummaryQty();
     }
 }

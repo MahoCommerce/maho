@@ -248,7 +248,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * @param string $string
      */
-    protected function _escape(?string $string): string
+    protected function _escape(float|int|string|null $string): string
     {
         return htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8');
     }
@@ -393,10 +393,12 @@ abstract class AbstractElement extends AbstractForm
     public function getReadonly(): ?bool
     {
         if ($this->hasData('readonly_disabled')) {
-            return $this->_getData('readonly_disabled');
+            $value = $this->getData('readonly_disabled');
+            return $value === null ? null : (bool) $value;
         }
 
-        return $this->_getData('readonly');
+        $value = $this->getData('readonly');
+        return $value === null ? null : (bool) $value;
     }
 
     /**

@@ -42,7 +42,7 @@ class Mage_Customer_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
     /**
      * Return list of allowed attributes
      */
-    public function getAllowedAttributes(Mage_Eav_Model_Entity_Abstract $entity, ?array $filter = null): array
+    public function getAllowedAttributes(Mage_Customer_Model_Customer|Mage_Customer_Model_Address $entity, ?array $filter = null): array
     {
         $attributes = $entity->getResource()
                         ->loadAllAttributes($entity)

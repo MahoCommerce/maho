@@ -171,7 +171,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      *
      * @return list<int>
      */
-    public function getRates(int $ruleId): array
+    public function getRates(?int $ruleId): array
     {
         $this->_rates[(int) $ruleId] ??= $this->_getResource()->getDistinct('tax_calculation_rate_id', (int) $ruleId);
         return $this->_rates[(int) $ruleId];

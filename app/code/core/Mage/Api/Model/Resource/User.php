@@ -168,7 +168,7 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Retrieve api user role data if it was assigned to role
      */
-    public function hasAssigned2Role(Mage_Api_Model_User|int $user): ?array
+    public function hasAssigned2Role(Mage_Api_Model_User|int|null $user): ?array
     {
         $userId = null;
         $result = null;

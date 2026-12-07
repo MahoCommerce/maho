@@ -58,14 +58,12 @@ function invokeProtected(object $object, string $method): mixed
  * Attribute double exposing a fixed option list through the frontend model,
  * which is all _getCanonicalOptionValue() reads.
  */
-function multiSelectAttributeStub(array $optionValues): Maho\DataObject
+function multiSelectAttributeStub(array $optionValues): Mage_Catalog_Model_Resource_Eav_Attribute
 {
-    $frontend = new class ($optionValues) extends Maho\DataObject {
-        public function __construct(private array $optionValues)
-        {
-            parent::__construct();
-        }
+    $frontend = new class ($optionValues) extends Mage_Eav_Model_Entity_Attribute_Frontend_Default {
+        public function __construct(private array $optionValues) {}
 
+        #[\Override]
         public function getSelectOptions(): array
         {
             return array_map(
@@ -75,13 +73,14 @@ function multiSelectAttributeStub(array $optionValues): Maho\DataObject
         }
     };
 
-    return new class ($frontend) extends Maho\DataObject {
-        public function __construct(private Maho\DataObject $frontend)
+    return new class ($frontend) extends Mage_Catalog_Model_Resource_Eav_Attribute {
+        public function __construct(private Mage_Eav_Model_Entity_Attribute_Frontend_Abstract $frontend)
         {
             parent::__construct();
         }
 
-        public function getFrontend(): Maho\DataObject
+        #[\Override]
+        public function getFrontend(): Mage_Eav_Model_Entity_Attribute_Frontend_Abstract
         {
             return $this->frontend;
         }

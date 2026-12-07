@@ -1101,7 +1101,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      */
     public function escapeHtml(array|false|float|int|string|null $data, ?array $allowedTags = null): array|string|null
     {
-        return $this->helper('core')->escapeHtml($data, $allowedTags);
+        return $this->helper('core')->escapeHtml($data === false ? '' : $data, $allowedTags);
     }
 
     /**

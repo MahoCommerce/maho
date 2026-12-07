@@ -549,7 +549,8 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      */
     public function getEntityId(): ?int
     {
-        return $this->_getData('entity_id');
+        $value = $this->getData('entity_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**

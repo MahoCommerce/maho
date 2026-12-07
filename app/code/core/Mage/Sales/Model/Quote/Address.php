@@ -381,7 +381,8 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     public function getItemQty(int $itemId = 0): float|int|null
     {
         if ($this->hasData('item_qty')) {
-            return $this->getData('item_qty');
+            $value = $this->getData('item_qty');
+            return $value === null ? null : (float) $value;
         }
 
         $qty = 0;

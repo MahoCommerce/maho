@@ -8,6 +8,8 @@
  * @package Mage_Paygate
  */
 
+declare(strict_types=1);
+
 class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
 {
     /**

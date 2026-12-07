@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
 {
     /**

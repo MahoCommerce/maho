@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type PriceRow from Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract
  */

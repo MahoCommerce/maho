@@ -258,7 +258,8 @@ class Node extends \Maho\DataObject
      */
     public function getIsActive(): ?bool
     {
-        return $this->_getData('is_active');
+        $value = $this->getData('is_active');
+        return $value === null ? null : (bool) $value;
     }
 
     /**

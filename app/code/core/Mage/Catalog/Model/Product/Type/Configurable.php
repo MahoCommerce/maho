@@ -806,7 +806,7 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
             }
         }
 
-        return $this->getProduct($product)->getData('weight');
+        return parent::getWeight($product);
     }
 
     /**

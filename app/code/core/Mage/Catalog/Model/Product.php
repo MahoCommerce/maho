@@ -441,7 +441,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         if (is_null($this->_getData('status'))) {
             $this->setData('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
         }
-        return $this->_getData('status');
+        $value = $this->getData('status');
+        return $value === null ? null : (int) $value;
     }
 
     /**
@@ -493,13 +494,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve product id by sku
-     *
-     * @param   string $sku
+     * Retrieve product id by sku, or false when no product has the sku
      */
-    public function getIdBySku(int|string|null $sku): string
+    public function getIdBySku(int|string|null $sku): int|false
     {
-        return $this->_getResource()->getIdBySku($sku);
+        return $sku === null ? false : $this->_getResource()->getIdBySku((string) $sku);
     }
 
     /**
@@ -895,10 +894,10 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param double $qty
      * @return double
      */
-    public function getFinalPrice(float|int|null $qty = null): ?float
+    public function getFinalPrice(?float $qty = null): ?float
     {
-        $price = $this->_getData('final_price');
-        return $price ?? $this->getPriceModel()->getFinalPrice($qty, $this);
+        $price = $this->getData('final_price') ?? $this->getPriceModel()->getFinalPrice($qty, $this);
+        return $price === null ? null : (float) $price;
     }
 
     /**
@@ -906,7 +905,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public function getCalculatedFinalPrice(): ?float
     {
-        return $this->_getData('calculated_final_price');
+        $value = $this->getData('calculated_final_price');
+        return $value === null ? null : (float) $value;
     }
 
     /**
@@ -916,7 +916,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public function getMinimalPrice(): ?float
     {
-        return max($this->_getData('minimal_price'), 0);
+        $value = $this->_getData('minimal_price');
+        return $value === null ? null : max((float) $value, 0.0);
     }
 
     /**
@@ -1479,7 +1480,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
             return $productType->getIsSalable($this);
         }
         if ($this->hasData('is_salable')) {
-            return $this->getData('is_salable');
+            $value = $this->getData('is_salable');
+            return $value === null ? null : (bool) $value;
         }
 
         return $this->isSalable();
@@ -1666,7 +1668,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     public function getGiftMessageAvailable(): ?int
     {
-        return $this->_getData('gift_message_available');
+        $value = $this->getData('gift_message_available');
+        return $value === null ? null : (int) $value;
     }
 
     /**

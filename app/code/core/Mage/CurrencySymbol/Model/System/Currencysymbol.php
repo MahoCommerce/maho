@@ -148,7 +148,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
             }
 
             foreach ($usedLocales as $localeCode) {
-                $locale = Mage::getModel('core/locale', $localeCode);
+                $locale = Mage::getModel('core/locale');
 
                 // Get the actual currency symbol as it appears in this locale using NumberFormatter
                 $formatter = new NumberFormatter($localeCode, NumberFormatter::CURRENCY);

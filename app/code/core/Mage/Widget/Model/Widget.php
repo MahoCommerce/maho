@@ -8,6 +8,8 @@
  * @package Mage_Widget
  */
 
+declare(strict_types=1);
+
 /**
  * A widget type that the admin can insert, with these keys.
  * - name: the label of the widget

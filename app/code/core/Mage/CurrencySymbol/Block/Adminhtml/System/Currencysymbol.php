@@ -8,6 +8,8 @@
  * @package Mage_CurrencySymbol
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SymbolRow from Mage_CurrencySymbol_Model_System_Currencysymbol
  */

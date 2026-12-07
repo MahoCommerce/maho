@@ -205,11 +205,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     }
 
     /**
-     * Retrieve price data object
-     *
-     * @return Mage_Sales_Model_Order
+     * Retrieve the object that holds the prices: the order, or the item that the block renders
      */
-    public function getPriceDataObject(): ?Mage_Sales_Model_Order
+    public function getPriceDataObject(): ?Mage_Core_Model_Abstract
     {
         $obj = $this->getData('price_data_object');
         if (is_null($obj)) {

@@ -8,6 +8,8 @@
  * @package Mage_Install
  */
 
+declare(strict_types=1);
+
 class Mage_Install_Model_Installer extends Maho\DataObject
 {
     /**

@@ -38,7 +38,8 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
             }
             $this->setData('product_stock_qty', $qty);
         }
-        return $this->getData('product_stock_qty');
+        $value = $this->getData('product_stock_qty');
+        return $value === null ? null : (float) $value;
     }
 
     /**

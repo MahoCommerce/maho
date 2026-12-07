@@ -267,7 +267,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      */
     public function getDefaultStoreId(): ?int
     {
-        return $this->_getData('default_store_id');
+        $value = $this->getData('default_store_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function getRootCategoryId(): int
@@ -277,7 +278,8 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     public function getWebsiteId(): ?int
     {
-        return $this->_getData('website_id');
+        $value = $this->getData('website_id');
+        return $value === null ? null : (int) $value;
     }
 
     #[\Override]

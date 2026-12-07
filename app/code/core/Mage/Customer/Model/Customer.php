@@ -990,7 +990,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         if (!$this->getData('tax_class_id')) {
             $this->setTaxClassId(Mage::getModel('customer/group')->getTaxClassId($this->getGroupId()));
         }
-        return $this->getData('tax_class_id');
+        $value = $this->getData('tax_class_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**

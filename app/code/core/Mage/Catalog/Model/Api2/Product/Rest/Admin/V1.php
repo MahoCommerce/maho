@@ -234,7 +234,7 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
     {
         if (isset($productData['stock_data'])) {
             if (!$product->isObjectNew() && !isset($productData['stock_data']['manage_stock'])) {
-                $productData['stock_data']['manage_stock'] = $product->getStockItem()->getManageStock();
+                $productData['stock_data']['manage_stock'] = (int) $product->getStockItem()->getManageStock();
             }
             $this->_filterStockData($productData['stock_data']);
         } else {

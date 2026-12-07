@@ -90,7 +90,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
     /**
      * Add attribute to attribute set
      */
-    public function attributeAdd(int|string $attributeId, int|string $attributeSetId, ?string $attributeGroupId = null, string $sortOrder = '0'): bool
+    public function attributeAdd(int|string $attributeId, int|string $attributeSetId, int|string|null $attributeGroupId = null, string $sortOrder = '0'): bool
     {
         $attribute = $this->_initProductAttribute($attributeId);
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);

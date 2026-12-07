@@ -81,7 +81,7 @@ function invoiceWeeeHtml(Mage_Sales_Model_Order_Invoice_Item $item): string
 
 it('renders invoice WEEE details using the invoice store regardless of the current store', function (string $type, int $currentMode, int $invoiceMode): void {
     foreach (['current' => $currentMode, 'invoice' => $invoiceMode] as $scope => $mode) {
-        Mage::getModel('core/config')->saveConfig('tax/weee/display_sales', $mode, 'stores', $this->scopeStores[$scope]);
+        Mage::getModel('core/config')->saveConfig('tax/weee/display_sales', (string) $mode, 'stores', $this->scopeStores[$scope]);
     }
     Mage::getConfig()->reinit();
     Mage::app()->reinitStores();
@@ -151,7 +151,7 @@ function documentWeeeRender(string $kind, string $type, int $storeId, int $curre
 
 it('renders WEEE details of an order or credit memo item using the store of the document', function (string $kind, string $type, int $currentMode, int $invoiceMode): void {
     foreach (['current' => $currentMode, 'invoice' => $invoiceMode] as $scope => $mode) {
-        Mage::getModel('core/config')->saveConfig('tax/weee/display_sales', $mode, 'stores', $this->scopeStores[$scope]);
+        Mage::getModel('core/config')->saveConfig('tax/weee/display_sales', (string) $mode, 'stores', $this->scopeStores[$scope]);
     }
     Mage::getConfig()->reinit();
     Mage::app()->reinitStores();

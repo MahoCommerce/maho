@@ -53,7 +53,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     protected function _beforeSave(): static
     {
         $this->setData('modulePrefix', self::MODULE_NAME);
-        if (Mage::getModel('catalog/product')->isReservedAttribute($this)) {
+        if (is_string($this->_data['attribute_code'] ?? null) && Mage::getModel('catalog/product')->isReservedAttribute($this)) {
             throw new Mage_Core_Exception(Mage::helper('catalog')->__('The attribute code \'%s\' is reserved by system. Please try another attribute code', $this->getAttributeCode()));
         }
         if (isset($this->_origData['is_global'])) {
@@ -128,7 +128,8 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      */
     public function getIsGlobal(): ?int
     {
-        return $this->_getData('is_global');
+        $value = $this->getData('is_global');
+        return $value === null ? null : (int) $value;
     }
 
     /**

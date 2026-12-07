@@ -107,7 +107,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      */
     public function getPopularity(): ?int
     {
-        return $this->_getData('popularity');
+        $value = $this->getData('popularity');
+        return $value === null ? null : (int) $value;
     }
 
     /**
@@ -123,7 +124,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      */
     public function getTagId(): ?int
     {
-        return $this->_getData('tag_id');
+        $value = $this->getData('tag_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**
@@ -131,7 +133,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
      */
     public function getRatio(): ?int
     {
-        return $this->_getData('ratio');
+        $value = $this->getData('ratio');
+        return $value === null ? null : (int) $value;
     }
 
     /**

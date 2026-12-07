@@ -142,11 +142,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     }
 
     /**
-     * Get product identifier by sku
-     *
-     * @return string
+     * Get product identifier by sku, or false when no product has the sku
      */
-    public function getIdBySku(string $sku): ?string
+    public function getIdBySku(string $sku): int|false
     {
         $adapter = $this->_getReadAdapter();
 
@@ -154,9 +152,10 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->from($this->getEntityTable(), 'entity_id')
             ->where('sku = :sku');
 
-        $bind = [':sku' => (string) $sku];
+        $bind = [':sku' => $sku];
 
-        return $adapter->fetchOne($select, $bind);
+        $id = $adapter->fetchOne($select, $bind);
+        return $id === false || $id === null ? false : (int) $id;
     }
 
     /**

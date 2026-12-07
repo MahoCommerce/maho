@@ -94,7 +94,8 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
             $size = $this->_getProductCollection()->getSize();
             $this->setResultCount($size);
         }
-        return $this->getData('result_count');
+        $value = $this->getData('result_count');
+        return $value === null ? null : (int) $value;
     }
 
     public function getHeaderText(): bool|string

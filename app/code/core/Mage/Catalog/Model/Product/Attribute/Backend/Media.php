@@ -270,7 +270,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
                 $image['position_use_default'] ??= null;
             }
 
-            $this->_getResource()->deleteGalleryValueInStore($image['value_id'], $object->getStoreId());
+            $this->_getResource()->deleteGalleryValueInStore((int) $image['value_id'], (int) $object->getStoreId());
 
             // Add per store labels, position, disabled
             $data = [];

@@ -1467,7 +1467,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve massaction row identifier filter
      */
-    public function getMassactionIdFilter(): string
+    public function getMassactionIdFilter(): ?string
     {
         return $this->_massactionIdFilter;
     }

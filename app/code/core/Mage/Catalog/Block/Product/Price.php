@@ -47,13 +47,12 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
     }
 
     /**
-     * Returns the product's minimal price
-     *
-     * @return float
+     * Whether the block shows the minimal price of the product
      */
-    public function getDisplayMinimalPrice(): ?float
+    public function getDisplayMinimalPrice(): ?bool
     {
-        return $this->_getData('display_minimal_price');
+        $value = $this->getData('display_minimal_price');
+        return $value === null ? null : (bool) $value;
     }
 
     /**

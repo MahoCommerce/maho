@@ -844,7 +844,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
             $count = $this->_getResource()->getProductCount($this); // load product count
             $this->setData('product_count', $count);
         }
-        return $this->getData('product_count');
+        $value = $this->getData('product_count');
+        return $value === null ? null : (int) $value;
     }
 
     /**

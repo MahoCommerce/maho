@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * A file that the cart saves after it adds the product. File options of the product add it, and processFileQueue()
  * saves it.
@@ -517,7 +519,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
                     $group = $option->groupFactory($option->getType())
                         ->setOption($option)
-                        ->setProduct($this->getProduct())
+                        ->setProduct($this->getProduct($product))
                         ->setConfigurationItemOption($confItemOption);
 
                     $optionArr['options'][] = [
@@ -733,7 +735,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      */
     public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
     {
-        return $this->getProduct($product)->getData('weight');
+        $value = $this->getProduct($product)->getData('weight');
+        return $value === null || $value === '' ? null : (float) $value;
     }
 
     /**

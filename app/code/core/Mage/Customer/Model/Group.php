@@ -89,7 +89,8 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
             }
             $this->setData('tax_class_id', self::$_taxClassIds[$groupId]);
         }
-        return $this->getData('tax_class_id');
+        $value = $this->getData('tax_class_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function usesAsDefault(): bool

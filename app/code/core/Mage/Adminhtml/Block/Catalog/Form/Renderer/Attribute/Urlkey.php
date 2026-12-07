@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Renderer for URL key input
  * Allows to manage and overwrite URL Rewrites History save settings

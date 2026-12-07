@@ -60,15 +60,12 @@ class Mage_Page_Block_Html_Header extends Mage_Core_Block_Template
         return $this->getSkinUrl($src);
     }
 
-    /**
-     * @return string
-     */
-    public function getLogoAlt(): ?string
+    public function getLogoAlt(): string
     {
         if (empty($this->_data['logo_alt'])) {
             $this->_data['logo_alt'] = $this->escapeHtmlAsObject((string) Mage::getStoreConfig('design/header/logo_alt'));
         }
-        return $this->_data['logo_alt'];
+        return (string) $this->_data['logo_alt'];
     }
 
     protected function calculateLogoSize(): void
