@@ -267,6 +267,50 @@ it('accepts in a store view the prices that the store view shows, as GET returns
         ->and($savedSelect->getValuesCollection()->getFirstItem()->getTitle())->toBe('Klein');
 });
 
+it('accepts in a store view the converted prices that GET returns when the store view has no price row', function (): void {
+    requireUsdBaseStore($this->storeId);
+    $store = Mage::app()->getStore($this->storeId);
+    $config = [
+        Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE => (string) $store->getConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE),
+        Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE => (string) $store->getConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE),
+    ];
+    $rate = (float) Mage::helper('directory')->getRate('USD', 'EUR');
+    if ($rate <= 0 || $rate == 1.0) {
+        $this->markTestSkipped('USD to EUR rate not available or 1');
+    }
+    $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
+        ['title' => 'Small', 'price' => 10.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],
+    ]);
+    $selectId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), $option)->getId();
+    $fieldId = (int) $this->service->save(optionStoreTitleProduct($this->productId, 0), optionStoreTitleNew('Engraving')->setData('price', 10.0))->getId();
+
+    try {
+        $store->setConfig(Mage_Core_Model_Store::XML_PATH_PRICE_SCOPE, (string) Mage_Core_Model_Store::PRICE_SCOPE_WEBSITE);
+        $store->setConfig(Mage_Directory_Model_Currency::XML_PATH_CURRENCY_BASE, 'EUR');
+        $store->unsetData('base_currency');
+        $product = optionStoreTitleProduct($this->productId, $this->storeId);
+        $small = (int) $this->service->getById($product, $selectId)->getValuesCollection()->getFirstItem()->getId();
+        $provider = new Mage\Catalog\Api\ProductCustomOptionProvider();
+        $field = $provider->mapOption($this->service->getById($product, $fieldId));
+        $select = $provider->mapOption($this->service->getById($product, $selectId));
+
+        $savedField = $this->service->save($product, $this->service->getById($product, $fieldId)
+            ->setTitle('Gravur')->setData('price', $field->price));
+        $savedSelect = $this->service->save($product, $this->service->getById($product, $selectId)
+            ->setTitle('Größe')->setData('values', [['option_type_id' => $small, 'title' => 'Klein', 'price' => $select->values[0]['price']]]));
+
+        expect($field->price)->toBe(round(10.0 * $rate, 4))
+            ->and($select->values[0]['price'])->toBe(round(10.0 * $rate, 4))
+            ->and($savedField->getTitle())->toBe('Gravur')
+            ->and($savedSelect->getValuesCollection()->getFirstItem()->getTitle())->toBe('Klein');
+    } finally {
+        foreach ($config as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+        $store->unsetData('base_currency');
+    }
+});
+
 it('writes no store view title when the title equals the one the store view shows', function (): void {
     $option = optionStoreTitleNew('Size', Mage_Catalog_Model_Product_Option::OPTION_TYPE_DROP_DOWN)->setData('values', [
         ['title' => 'Small', 'price' => 0.0, 'price_type' => 'fixed', 'sku' => '', 'sort_order' => 0],

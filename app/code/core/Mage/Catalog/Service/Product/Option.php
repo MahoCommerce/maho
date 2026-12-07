@@ -197,8 +197,12 @@ class Mage_Catalog_Service_Product_Option
             // A select option stores no price of its own, and no save writes one: its values have the prices
             $fields = array_diff($fields, ['price', 'price_type']);
         }
+        // GET shows a price converted to the currency of the store view, so that price is not a change
+        $shownPrice = Mage::helper('catalog')->deriveOptionPrice(new \Maho\DataObject($option->getOrigData() ?? []), $product->getStoreId());
         foreach ($fields as $field) {
-            if ($option->hasData($field) && $option->dataHasChangedFor($field)) {
+            if ($option->hasData($field) && $option->dataHasChangedFor($field)
+                && ($field !== 'price' || $shownPrice === null || $option->getData('price') != $shownPrice)
+            ) {
                 $errors->addError($field, $helper->__('Only the title can be changed in a store view. Change this field without a store view.'));
             }
         }
@@ -219,7 +223,9 @@ class Mage_Catalog_Service_Product_Option
             }
             $used[(int) $value->getId()] = true;
             foreach (array_diff(self::VALUE_FIELDS, ['title']) as $field) {
-                if (array_key_exists($field, $row) && $row[$field] != $value->getData($field)) {
+                if (array_key_exists($field, $row) && $row[$field] != $value->getData($field)
+                    && ($field !== 'price' || $row['price'] != $value->getPrice())
+                ) {
                     $errors->addError('values', $helper->__('Value at index %s: only the title can be changed in a store view. Change the other fields without a store view.', $index));
                     break;
                 }
