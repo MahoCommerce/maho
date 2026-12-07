@@ -57,10 +57,10 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
     /**
      * Get Carrier Name
      */
-    public function getCarrierName(string $carrierCode): mixed
+    public function getCarrierName(string $carrierCode): string
     {
         if ($name = Mage::getStoreConfig('carriers/' . $carrierCode . '/title')) {
-            return $name;
+            return (string) $name;
         }
         return $carrierCode;
     }
@@ -142,20 +142,16 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Convert price from default currency to current currency
-     *
-     * @return float
      */
-    public function formatPrice(float $price): float|string
+    public function formatPrice(float $price): string
     {
-        return $this->getQuote()->getStore()->convertPrice($price, true);
+        return (string) $this->getQuote()->getStore()->convertPrice($price, true);
     }
 
     /**
      * Get Shipping Price
-     *
-     * @param float $price
      */
-    public function getShippingPrice(?float $price, bool $flag): float
+    public function getShippingPrice(?float $price, bool $flag): string
     {
         /** @var Mage_Tax_Helper_Data $helper */
         $helper = $this->helper('tax');

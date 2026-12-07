@@ -40,13 +40,11 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Retrieve page size
-     *
-     * @return int|array<mixed>
      */
-    public function getPageSize(): array|int|string|null
+    public function getPageSize(): int
     {
         if ($this->hasData('page_size')) {
-            return $this->getData('page_size');
+            return (int) $this->getData('page_size');
         }
         return 5;
     }

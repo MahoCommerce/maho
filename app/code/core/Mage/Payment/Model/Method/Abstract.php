@@ -351,10 +351,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Order payment abstract method
      *
-     * @param float $amount
      * @return $this
      */
-    public function order(\Maho\DataObject $payment, float|string $amount): static
+    public function order(\Maho\DataObject $payment, float $amount): static
     {
         if (!$this->canOrder()) {
             Mage::throwException(Mage::helper('payment')->__('Order action is not available.'));
@@ -366,10 +365,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Authorize payment abstract method
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float $amount
      * @return $this
      */
-    public function authorize(\Maho\DataObject $payment, float|string $amount): static
+    public function authorize(\Maho\DataObject $payment, float $amount): static
     {
         if (!$this->canAuthorize()) {
             Mage::throwException(Mage::helper('payment')->__('Authorize action is not available.'));
@@ -381,10 +379,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Capture payment abstract method
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float $amount
      * @return $this
      */
-    public function capture(\Maho\DataObject $payment, float|string $amount): static
+    public function capture(\Maho\DataObject $payment, float $amount): static
     {
         if (!$this->canCapture()) {
             Mage::throwException(Mage::helper('payment')->__('Capture action is not available.'));
@@ -417,10 +414,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Refund specified amount for payment
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float $amount
      * @return $this
      */
-    public function refund(\Maho\DataObject $payment, float|string $amount): static
+    public function refund(\Maho\DataObject $payment, float $amount): static
     {
         if (!$this->canRefund()) {
             Mage::throwException(Mage::helper('payment')->__('Refund action is not available.'));
@@ -521,8 +517,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
      * Assign data to info model instance
      *
      * @return  $this
+     * @param \Maho\DataObject|array<string, mixed> $data
      */
-    public function assignData(mixed $data): static
+    public function assignData(\Maho\DataObject|array $data): static
     {
         if (is_array($data)) {
             $this->getInfoInstance()->addData($data);
@@ -672,8 +669,9 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Used to call debug method from not Payment Method context
+     * @param array<mixed>|string $debugData
      */
-    public function debugData(mixed $debugData): void
+    public function debugData(array|string $debugData): void
     {
         $this->_debug($debugData);
     }

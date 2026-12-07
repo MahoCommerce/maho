@@ -13,12 +13,10 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_Image extends Mage_Eav_Model
     /**
      * The URL of the original image, or of a resized copy when $size is set, such as "135" or "135x90"
      *
-     * @param string $size
-     * @return false|string
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getUrl(Maho\DataObject $object, ?string $size = null): string|false
+    public function getUrl(Maho\DataObject $object, ?string $size = null): ?string
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         if ($size !== null && $object instanceof Mage_Catalog_Model_Product) {
@@ -32,6 +30,6 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_Image extends Mage_Eav_Model
         if ($image) {
             return Mage::app()->getStore($object->getStore())->getBaseUrl('media') . 'catalog/product/' . ltrim((string) $image, '/');
         }
-        return false;
+        return null;
     }
 }

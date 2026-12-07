@@ -91,10 +91,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Get quote store identifier
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): ?int
     {
         if (!$this->hasStoreId()) {
             return Mage::app()->getStore()->getId();
@@ -274,10 +272,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Loading quote data by customer
      *
-     * @param int|Mage_Customer_Model_Customer $customer
      * @return $this
      */
-    public function loadByCustomer(int|Mage_Customer_Model_Customer|string|null $customer): static
+    public function loadByCustomer(Mage_Customer_Model_Customer|int $customer): static
     {
         if ($customer instanceof Mage_Customer_Model_Customer) {
             $customerId = (int) $customer->getId();
@@ -413,7 +410,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
     }
 
-    public function getCustomerTaxClassId(): mixed
+    public function getCustomerTaxClassId(): ?int
     {
         /*
         * tax class can vary at any time. so instead of using the value from session,
@@ -424,7 +421,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         $this->setCustomerTaxClassId($classId);
         //}
 
-        return $this->getData('customer_tax_class_id');
+        return $classId;
     }
 
     /**
@@ -1043,10 +1040,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return false;
     }
 
-    /**
-     * @return float|int|mixed
-     */
-    public function getItemsSummaryQty(): mixed
+    public function getItemsSummaryQty(): float
     {
         $qty = $this->getData('all_items_qty');
         if (is_null($qty)) {
@@ -1066,13 +1060,10 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             }
             $this->setData('all_items_qty', $qty);
         }
-        return $qty;
+        return (float) $qty;
     }
 
-    /**
-     * @return int|mixed
-     */
-    public function getItemVirtualQty(): mixed
+    public function getItemVirtualQty(): float
     {
         $qty = $this->getData('virtual_items_qty');
         if (is_null($qty)) {
@@ -1096,7 +1087,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             }
             $this->setData('virtual_items_qty', $qty);
         }
-        return $qty;
+        return (float) $qty;
     }
 
     /*********************** PAYMENTS ***************************/

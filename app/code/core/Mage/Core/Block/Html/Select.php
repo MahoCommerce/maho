@@ -80,13 +80,12 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * HTML ID of the element
-     *
-     * @return string
      */
     #[\Override]
-    public function getId(): mixed
+    public function getId(): ?string
     {
-        return $this->getData('id');
+        $value = $this->getData('id');
+        return $value === null ? null : (string) $value;
     }
 
     /**

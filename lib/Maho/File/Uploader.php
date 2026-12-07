@@ -373,13 +373,10 @@ class Uploader
 
     /**
      * Correct filename with special chars and spaces
-     *
-     * @param string $fileName
-     * @return string
      */
-    public static function getCorrectFileName(int|string|null $fileName): ?string
+    public static function getCorrectFileName(int|string|null $fileName): string
     {
-        $fileName = preg_replace('/[^a-z0-9_\\-\\.]+/i', '_', $fileName);
+        $fileName = (string) preg_replace('/[^a-z0-9_\\-\\.]+/i', '_', (string) $fileName);
         $fileInfo = pathinfo($fileName);
 
         if (preg_match('/^_+$/', $fileInfo['filename'])) {

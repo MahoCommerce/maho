@@ -382,11 +382,9 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
 
     /**
      * Print invoices for selected orders
-     *
-     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfinvoices')]
-    public function pdfinvoicesAction(): Mage_Adminhtml_Sales_OrderController|static|null
+    public function pdfinvoicesAction(): ?static
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {
@@ -419,11 +417,9 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
 
     /**
      * Print shipments for selected orders
-     *
-     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfshipments')]
-    public function pdfshipmentsAction(): Mage_Adminhtml_Sales_OrderController|static|null
+    public function pdfshipmentsAction(): ?static
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {
@@ -456,11 +452,9 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
 
     /**
      * Print creditmemos for selected orders
-     *
-     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfcreditmemos')]
-    public function pdfcreditmemosAction(): Mage_Adminhtml_Sales_OrderController|static|null
+    public function pdfcreditmemosAction(): ?static
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {
@@ -493,11 +487,9 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
 
     /**
      * Print all documents for selected orders
-     *
-     * @return Mage_Adminhtml_Sales_OrderController|null
      */
     #[Maho\Config\Route('/admin/sales_order/pdfdocs')]
-    public function pdfdocsAction(): Mage_Adminhtml_Sales_OrderController|static|null
+    public function pdfdocsAction(): ?static
     {
         $orderIds = $this->getRequest()->getPost('order_ids');
         if (!empty($orderIds)) {

@@ -33,16 +33,14 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Currency extends Mage_Adm
 
     /**
      * Returns currency code, false on error
-     *
-     * @return string|false
      */
-    protected function _getCurrencyCode(Maho\DataObject $row): false|string|null
+    protected function _getCurrencyCode(Maho\DataObject $row): string|false
     {
         if ($code = $this->getColumn()->getCurrencyCode()) {
-            return $code;
+            return (string) $code;
         }
         if ($code = $row->getData($this->getColumn()->getCurrency())) {
-            return $code;
+            return (string) $code;
         }
         return false;
     }

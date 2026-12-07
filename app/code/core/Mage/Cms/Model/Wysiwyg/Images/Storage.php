@@ -28,7 +28,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * Config object
      */
-    protected false|Mage_Core_Model_Config_Element|null $_config = null;
+    protected ?Mage_Core_Model_Config_Element $_config = null;
 
     /**
      * Config object as array
@@ -438,15 +438,15 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     /**
      * The thumbnail directory of a file, or the thumbnail root
      *
-     * @param false|string $filePath Path of the file on the media mount
+     * @param ?string $filePath Path of the file on the media mount
      */
-    public function getThumbsPath(bool|string $filePath = false): string
+    public function getThumbsPath(?string $filePath = null): string
     {
-        if (!$filePath) {
+        if ($filePath === null || $filePath === '') {
             return $this->getThumbnailRoot();
         }
 
-        return $this->thumbsDirectoryOf(dirname(str_replace('\\', '/', (string) $filePath)));
+        return $this->thumbsDirectoryOf(dirname(str_replace('\\', '/', $filePath)));
     }
 
     /**
@@ -467,13 +467,13 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
 
     /**
      * Config object getter
-     *
-     * @return Mage_Core_Model_Config_Element
      */
-    public function getConfig(): false|Mage_Core_Model_Config_Element|null
+    public function getConfig(): Mage_Core_Model_Config_Element
     {
-        if (!$this->_config) {
-            $this->_config = Mage::getConfig()->getNode('cms/browser', 'adminhtml');
+        if ($this->_config === null) {
+            $config = Mage::getConfig()->getNode('cms/browser', 'adminhtml');
+            assert($config instanceof Mage_Core_Model_Config_Element);
+            $this->_config = $config;
         }
 
         return $this->_config;

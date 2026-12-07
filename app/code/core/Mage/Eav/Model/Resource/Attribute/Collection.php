@@ -18,7 +18,7 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
     /**
      * Current website scope instance
      */
-    protected false|Mage_Core_Model_Website|null $_website = null;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     /**
      * Attribute Entity Type Filter
@@ -61,10 +61,8 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Return current website scope instance
-     *
-     * @return Mage_Core_Model_Website
      */
-    public function getWebsite(): false|Mage_Core_Model_Website
+    public function getWebsite(): ?Mage_Core_Model_Website
     {
         $this->_website ??= Mage::app()->getStore()->getWebsite();
         return $this->_website;

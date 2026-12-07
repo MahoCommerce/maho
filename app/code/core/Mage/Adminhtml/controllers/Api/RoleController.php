@@ -164,11 +164,11 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
                 ->saveRel();
 
             foreach ($oldRoleUsers as $oUid) {
-                $this->_deleteUserFromRole($oUid, $role->getId());
+                $this->_deleteUserFromRole((int) $oUid, (int) $role->getId());
             }
 
             foreach ($roleUsers as $nRuid) {
-                $this->_addUserToRole($nRuid, $role->getId());
+                $this->_addUserToRole((int) $nRuid, (int) $role->getId());
             }
 
             $rid = $role->getId();
@@ -186,7 +186,7 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
         $this->getResponse()->setBody($this->getLayout()->createBlock('adminhtml/api_role_grid_user')->toHtml());
     }
 
-    protected function _deleteUserFromRole(mixed $userId, mixed $roleId): bool
+    protected function _deleteUserFromRole(int $userId, int $roleId): bool
     {
         try {
             Mage::getModel('api/user')
@@ -199,7 +199,7 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
         return true;
     }
 
-    protected function _addUserToRole(mixed $userId, mixed $roleId): bool
+    protected function _addUserToRole(int $userId, int $roleId): bool
     {
         $user = Mage::getModel('api/user')->load($userId);
         $user->setRoleId($roleId)->setUserId($userId);

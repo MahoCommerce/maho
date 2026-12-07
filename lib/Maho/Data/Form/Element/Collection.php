@@ -107,10 +107,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Add element to collection
-     *
-     * @param string|false $after
      */
-    public function add(AbstractElement $element, bool|string|null $after = false): AbstractElement
+    public function add(AbstractElement $element, string|false $after = false): AbstractElement
     {
         // Set the Form for the node
         if ($this->_container->getForm() instanceof Form) {
@@ -142,7 +140,7 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
     /**
      * Sort elements by values using a user-defined comparison function
      */
-    public function usort(mixed $callback): static
+    public function usort(callable $callback): static
     {
         usort($this->_elements, $callback);
         return $this;

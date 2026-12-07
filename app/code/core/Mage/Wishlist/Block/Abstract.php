@@ -146,10 +146,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Returns item configure url in wishlist
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product
      */
-    public function getItemConfigureUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|null $product): string
+    public function getItemConfigureUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product): string
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $id = $product->getWishlistItemId();
@@ -340,10 +338,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve URL for Removing item from wishlist with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getItemRemoveUrlCustom(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|null $item, bool $addFormKey = true): string
+    public function getItemRemoveUrlCustom(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, bool $addFormKey = true): string
     {
         if (!$addFormKey) {
             return $this->_getHelper()->getRemoveUrlCustom($item, false);

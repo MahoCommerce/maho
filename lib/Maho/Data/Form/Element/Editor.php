@@ -293,15 +293,13 @@ class Editor extends Textarea
 
     /**
      * Check whether Wysiwyg is enabled or not
-     *
-     * @return bool
      */
-    public function isEnabled(): mixed
+    public function isEnabled(): bool
     {
         if ($this->hasData('wysiwyg')) {
-            return $this->getWysiwyg();
+            return (bool) $this->getWysiwyg();
         }
-        return $this->getConfig('enabled');
+        return (bool) $this->getConfig('enabled');
     }
 
     /**

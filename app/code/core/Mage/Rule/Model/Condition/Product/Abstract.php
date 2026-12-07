@@ -74,7 +74,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
     public function bindArrayOfIds(array|bool|float|int|string|null $value): array
     {
         if (!is_array($value)) {
-            $value = explode(',', $value);
+            $value = explode(',', (string) $value);
         }
 
         $value = array_map(trim(...), $value);
@@ -515,8 +515,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
     /**
      * Correct '==' and '!=' operators
      * Categories can't be equal because product is included categories selected by administrator and in their parents
-     *
-     * @param string $operator
      */
     public function correctOperator(false|string|null $operator, string $inputType): string
     {
@@ -528,7 +526,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
             }
         }
 
-        return $operator;
+        return (string) $operator;
     }
 
     /**

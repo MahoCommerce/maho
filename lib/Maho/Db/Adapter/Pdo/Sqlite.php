@@ -376,12 +376,11 @@ class Sqlite extends AbstractPdoAdapter
     /**
      * Prepares SQL query by normalizing bind parameters
      *
-     * @param \Maho\Db\Select|string $sql
      * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
      * @return $this
      */
-    protected function _prepareQuery(\Maho\Db\Select|string|null &$sql, array|float|int|string &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {

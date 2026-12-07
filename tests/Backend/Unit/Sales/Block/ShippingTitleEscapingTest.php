@@ -64,13 +64,13 @@ class ShippingTitleProgressStub extends Mage_Checkout_Block_Onepage_Progress
     }
 
     #[\Override]
-    public function getShippingPriceExclTax(): string|float
+    public function getShippingPriceExclTax(): string
     {
         return '';
     }
 
     #[\Override]
-    public function getShippingPriceInclTax(): string|float
+    public function getShippingPriceInclTax(): string
     {
         return '';
     }

@@ -24,7 +24,7 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
      *
      * @return $this
      */
-    public function setTaxGroupFilter(mixed $classId): static
+    public function setTaxGroupFilter(int $classId): static
     {
         $this->getSelect()->joinLeft(
             ['tax_class_group' => $this->getTable('tax/tax_class_group')],

@@ -248,10 +248,8 @@ final class Mage
 
     /**
      * Retrieve application root absolute path
-     *
-     * @return string
      */
-    public static function getBaseDir(string $type = 'base'): ?string
+    public static function getBaseDir(string $type = 'base'): string
     {
         return self::getConfig()->getOptions()->getDir($type);
     }
@@ -286,11 +284,8 @@ final class Mage
 
     /**
      * Retrieve config value for store by path
-     *
-     * @param string $path
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public static function getStoreConfig(?string $path, bool|int|object|string|null $store = null): mixed
+    public static function getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null): mixed
     {
         return self::app()->getStore($store)->getConfig($path);
     }
@@ -512,11 +507,8 @@ final class Mage
      * $helper = Mage::helper('core'); // Mage_Core_Helper_Data
      * $helper = Mage::helper('core/url'); // Mage_Core_Helper_Url
      * ```
-     *
-     * @param string $helperAlias
-     * @return Mage_Core_Helper_Abstract|false
      */
-    public static function helper(?string $helperAlias): Mage_Core_Helper_Abstract|false
+    public static function helper(string $helperAlias): Mage_Core_Helper_Abstract|false
     {
         $registryKey = "_helper/$helperAlias";
         if (!isset(self::$_registry[$registryKey])) {
@@ -558,10 +550,8 @@ final class Mage
      * ```php
      * $model = Mage::getResourceHelper('core'); // Mage_Core_Model_Resource_Helper_Mysql4
      * ```
-     *
-     * @return Mage_Core_Model_Resource_Helper_Abstract|false
      */
-    public static function getResourceHelper(string $moduleAlias): false|Mage_Core_Model_Resource_Helper_Abstract|null
+    public static function getResourceHelper(string $moduleAlias): Mage_Core_Model_Resource_Helper_Abstract|false
     {
         $registryKey = "_resource_helper/$moduleAlias";
         if (!isset(self::$_registry[$registryKey])) {
@@ -609,9 +599,9 @@ final class Mage
     /**
      * Get initialized application object.
      *
-     * @param string|array<string, mixed> $options
+     * @param array<string, mixed> $options
      */
-    public static function app(string $code = '', string $type = 'store', array|string $options = []): Mage_Core_Model_App
+    public static function app(string $code = '', string $type = 'store', array $options = []): Mage_Core_Model_App
     {
         if (self::$_app === null) {
             self::$_app = new Mage_Core_Model_App();
@@ -629,13 +619,10 @@ final class Mage
     }
 
     /**
-     * @static
-     * @param string $code
-     * @param string $type
      * @param array<string, mixed> $options
      * @param string|list<string> $modules
      */
-    public static function init(?string $code = '', ?string $type = 'store', array $options = [], array|string $modules = []): void
+    public static function init(string $code = '', string $type = 'store', array $options = [], array|string $modules = []): void
     {
         try {
             self::setRoot();
@@ -661,11 +648,9 @@ final class Mage
     /**
      * Front end main entry point
      *
-     * @param string $code
-     * @param string $type
-     * @param string|array<string, mixed> $options
+     * @param array<string, mixed> $options
      */
-    public static function run(?string $code = '', ?string $type = 'store', array|string $options = []): void
+    public static function run(string $code = '', string $type = 'store', array $options = []): void
     {
         try {
             \Maho\Profiler::start('mage');
@@ -716,7 +701,7 @@ final class Mage
      *
      * @param array<string, mixed> $options
      */
-    protected static function _setIsInstalled(array|string $options = []): void
+    protected static function _setIsInstalled(array $options = []): void
     {
         if (isset($options['is_installed'])) {
             self::$_isInstalled = (bool) $options['is_installed'];
@@ -728,7 +713,7 @@ final class Mage
      *
      * @param array<string, mixed> $options
      */
-    protected static function _setConfigModel(array|string $options = []): void
+    protected static function _setConfigModel(array $options = []): void
     {
         if (isset($options['config_model']) && class_exists($options['config_model'])) {
             $alternativeConfigModelName = $options['config_model'];
@@ -792,7 +777,7 @@ final class Mage
      *
      * @param array<mixed>|object|string $message
      */
-    public static function log(array|object|string|null $message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
+    public static function log(array|object|string $message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
     {
         if (!self::getConfig()) {
             return;

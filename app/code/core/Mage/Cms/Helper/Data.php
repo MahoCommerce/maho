@@ -19,13 +19,13 @@ class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Template processor for Page Content
-     *
-     * @return Mage_Core_Model_Abstract|\Maho\Filter\Template
      */
-    public function getPageTemplateProcessor(): false|object
+    public function getPageTemplateProcessor(): Mage_Cms_Model_Template_Filter
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_NODE_PAGE_TEMPLATE_FILTER);
-        return Mage::getModel($model);
+        $model = Mage::getModel($model);
+        assert($model instanceof Mage_Cms_Model_Template_Filter);
+        return $model;
     }
 
     /**
@@ -54,13 +54,13 @@ class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Template processor for Block Content
-     *
-     * @return Mage_Core_Model_Abstract|\Maho\Filter\Template
      */
-    public function getBlockTemplateProcessor(): false|object
+    public function getBlockTemplateProcessor(): Mage_Cms_Model_Template_Filter
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_NODE_BLOCK_TEMPLATE_FILTER);
-        return Mage::getModel($model);
+        $model = Mage::getModel($model);
+        assert($model instanceof Mage_Cms_Model_Template_Filter);
+        return $model;
     }
 
     /**

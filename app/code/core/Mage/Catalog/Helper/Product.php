@@ -46,19 +46,16 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product view page url
-     *
-     * @param   Mage_Catalog_Model_Product|string|int $product
-     * @return  string|false
      */
-    public function getProductUrl(int|Mage_Catalog_Model_Product|string|null $product): string|false
+    public function getProductUrl(Mage_Catalog_Model_Product|int|string $product): ?string
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             return $product->getProductUrl();
         }
         if (is_numeric($product)) {
-            return Mage::getModel('catalog/product')->load($product)->getProductUrl();
+            return Mage::getModel('catalog/product')->load((int) $product)->getProductUrl();
         }
-        return false;
+        return null;
     }
 
     /**
@@ -94,12 +91,10 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve base image url
-     *
-     * @return string
      */
-    public function getImageUrl(Mage_Catalog_Model_Product $product): false|string
+    public function getImageUrl(Mage_Catalog_Model_Product $product): ?string
     {
-        $url = false;
+        $url = null;
         if (!$product->getImage()) {
             $url = Mage::getDesign()->getSkinUrl('images/no_image.jpg');
         } else {
@@ -113,13 +108,13 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     }
 
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getSmallImageUrl(Mage_Catalog_Model_Product $product): string
+    public function getSmallImageUrl(Mage_Catalog_Model_Product $product): ?string
     {
         return $this->getImageUrl($product);
     }
 
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getThumbnailUrl(Mage_Catalog_Model_Product $product): string
+    public function getThumbnailUrl(Mage_Catalog_Model_Product $product): ?string
     {
         return $this->getImageUrl($product);
     }
@@ -446,14 +441,12 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Gets minimal sales quantity
-     *
-     * @return float|null
      */
-    public function getMinimalQty(Mage_Catalog_Model_Product $product): int|float|null
+    public function getMinimalQty(Mage_Catalog_Model_Product $product): ?float
     {
         $stockItem = $product->getStockItem();
         if ($stockItem && $stockItem->getMinSaleQty()) {
-            return $stockItem->getMinSaleQty() * 1;
+            return $stockItem->getMinSaleQty();
         }
         return null;
     }
@@ -461,10 +454,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Get default qty - either as preconfigured, or as 1.
      * Also restricts it by minimal qty.
-     *
-     * @return int|float
      */
-    public function getDefaultQty(Mage_Catalog_Model_Product $product): float|int|null
+    public function getDefaultQty(Mage_Catalog_Model_Product $product): float
     {
         $qty = $this->getMinimalQty($product);
         $configQty = $product->getPreconfiguredValues()->getQty();
@@ -475,7 +466,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
         $qty ??= self::DEFAULT_QTY;
 
-        return $qty;
+        return (float) $qty;
     }
 
     /**

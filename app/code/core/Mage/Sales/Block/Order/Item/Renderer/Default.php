@@ -22,7 +22,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
         return $this;
     }
 
-    public function getItem(): mixed
+    public function getItem(): Mage_Sales_Model_Order_Item|Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item|Mage_Sales_Model_Order_Shipment_Item|null
     {
         return $this->_getData('item');
     }
@@ -37,7 +37,7 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
         return $this->getOrderItem()->getOrder();
     }
 
-    public function getOrderItem(): mixed
+    public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         if ($this->getItem() instanceof Mage_Sales_Model_Order_Item) {
             return $this->getItem();

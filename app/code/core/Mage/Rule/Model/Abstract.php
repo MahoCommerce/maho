@@ -117,15 +117,13 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
         }
 
         // Encode actions as JSON
-        if ($this->getActions()) {
-            try {
-                $this->setActionsSerialized(Mage::helper('core')->jsonEncode($this->getActions()->asArray()));
-            } catch (\JsonException $e) {
-                Mage::logException($e);
-                throw $e;
-            }
-            $this->unsActions();
+        try {
+            $this->setActionsSerialized(Mage::helper('core')->jsonEncode($this->getActions()->asArray()));
+        } catch (\JsonException $e) {
+            Mage::logException($e);
+            throw $e;
         }
+        $this->unsActions();
 
         /**
          * Prepare website Ids if applicable and if they were set as string in comma separated format.
@@ -188,7 +186,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Set rule actions model
      */
-    public function setActions(Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions): Mage_Rule_Model_Abstract
+    public function setActions(Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions): static
     {
         $this->_actions = $actions;
         return $this;
@@ -196,28 +194,28 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve rule actions model
-     *
-     * @return Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
      */
-    public function getActions(): Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine|null
+    public function getActions(): Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
     {
-        if (!$this->_actions) {
-            $this->_resetActions();
+        $actions = $this->_actions;
+        if ($actions === null) {
+            $actions = $this->getActionsInstance();
+            $this->_resetActions($actions);
         }
 
         // Load rule actions if it is applicable
         if ($this->hasActionsSerialized()) {
-            $actions = $this->getActionsSerialized();
-            if (!empty($actions)) {
-                $actions = $this->_decodeRuleData($actions, 'actions_serialized');
-                if (is_array($actions) && !empty($actions)) {
-                    $this->_actions->loadArray($actions);
+            $serialized = $this->getActionsSerialized();
+            if (!empty($serialized)) {
+                $serialized = $this->_decodeRuleData($serialized, 'actions_serialized');
+                if (is_array($serialized) && !empty($serialized)) {
+                    $actions->loadArray($serialized);
                 }
             }
             $this->unsActionsSerialized();
         }
 
-        return $this->_actions;
+        return $actions;
     }
 
     /**

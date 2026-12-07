@@ -217,7 +217,7 @@ it('writes the actual package weights into the DHL quote XML', function (
         }
 
         #[\Override]
-        protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = false): float
+        protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = null): float
         {
             $convertedWeight = parent::_getWeight($weight, $maxWeight, $configWeightUnit);
             return $maxWeight ? $convertedWeight : $convertedWeight * $this->weightMultiplier;

@@ -350,10 +350,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Get password created at timestamp for a customer by id
      * If attribute password_created_at is empty, return created_at timestamp
-     *
-     * @return int|false|array<mixed>
      */
-    public function getPasswordTimestamp(int $customerId): array|false|float|int|string|null
+    public function getPasswordTimestamp(int $customerId): int|false
     {
         $field = $this->_getReadAdapter()->getIfNullSql('t2.value', 't0.created_at');
         $select = $this->_getReadAdapter()->select()
@@ -372,18 +370,17 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
             ->where('t1.attribute_code = ?', 'password_created_at');
 
         $value = $this->_getReadAdapter()->fetchOne($select);
-        if ($value && !is_numeric($value)) { // Convert created_at string to unix timestamp
-            $value = strtotime($value);
+        if ($value === false || $value === null) {
+            return false;
         }
-        return $value;
+        // Convert created_at string to unix timestamp
+        return is_numeric($value) ? (int) $value : strtotime((string) $value);
     }
 
     /**
      * Get email by customer ID.
-     *
-     * @return string|false
      */
-    public function getEmail(int $customerId): false|string|null
+    public function getEmail(int $customerId): string|false
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'email')

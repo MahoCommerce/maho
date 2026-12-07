@@ -149,7 +149,7 @@ class Maho_CatalogLinkRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    public function getActionsInstance(): Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
+    public function getActionsInstance(): Maho_CatalogLinkRule_Model_Rule_Target_Combine
     {
         return Mage::getModel('cataloglinkrule/rule_target_combine');
     }

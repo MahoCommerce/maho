@@ -112,13 +112,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         $this->_tabs = $config->getNode('tabs');
     }
 
-    /**
-     * @param string $sectionCode
-     * @param string $websiteCode
-     * @param string $storeCode
-     * @return \Maho\Simplexml\Element|void
-     */
-    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null): mixed
+    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null): ?\Maho\Simplexml\Element
     {
         if ($sectionCode) {
             return  $this->getSections()->$sectionCode;
@@ -179,12 +173,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Get translate module name
-     *
-     * @param \Maho\Simplexml\Element|false|null|array<mixed> $sectionNode
-     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $groupNode
-     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $fieldNode
      */
-    public function getAttributeModule(array|false|Maho\Simplexml\Element|null $sectionNode = null, \Maho\Simplexml\Element|false|array|null $groupNode = null, \Maho\Simplexml\Element|false|array|null $fieldNode = null): string
+    public function getAttributeModule(?\Maho\Simplexml\Element $sectionNode = null, ?\Maho\Simplexml\Element $groupNode = null, ?\Maho\Simplexml\Element $fieldNode = null): string
     {
         $moduleName = 'adminhtml';
         if ($sectionNode instanceof \Maho\Simplexml\Element) {
@@ -211,15 +201,15 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         $sectionName = trim($sectionName, '/');
         $path = '//sections/' . $sectionName;
         $groupNode = $fieldNode = null;
-        $sectionNode = $this->_sections->xpath($path);
+        $sectionNode = $this->_sections->xpath($path)[0] ?? null;
         if (!empty($groupName)) {
             $path .= '/groups/' . trim($groupName, '/');
-            $groupNode = $this->_sections->xpath($path);
+            $groupNode = $this->_sections->xpath($path)[0] ?? null;
         }
         if (!empty($fieldName)) {
             if (!empty($groupName)) {
                 $path .= '/fields/' . trim($fieldName, '/');
-                $fieldNode = $this->_sections->xpath($path);
+                $fieldNode = $this->_sections->xpath($path)[0] ?? null;
             } else {
                 Mage::throwException(Mage::helper('adminhtml')->__('The group node name must be specified with field node name.'));
             }

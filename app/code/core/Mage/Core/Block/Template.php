@@ -233,10 +233,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Retrieve block view from file (template)
-     *
-     * @return  string
      */
-    public function fetchView(string $fileName): string|false
+    public function fetchView(string $fileName): string
     {
         \Maho\Profiler::start($fileName);
 
@@ -309,7 +307,7 @@ HTML;
         }
 
         if (!$do) {
-            $html = ob_get_clean();
+            $html = (string) ob_get_clean();
         } else {
             $html = '';
         }
@@ -319,10 +317,8 @@ HTML;
 
     /**
      * Render block
-     *
-     * @return string
      */
-    public function renderView(): false|string
+    public function renderView(): string
     {
         $this->setScriptPath(Mage::getBaseDir('design'));
         return $this->fetchView((string) $this->getTemplateFile());
@@ -330,11 +326,9 @@ HTML;
 
     /**
      * Render block HTML
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml(): false|string|null
+    protected function _toHtml(): string
     {
         if (!$this->getTemplate()) {
             return '';

@@ -59,44 +59,40 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
      * Get is step completed. if is set 'toStep' then all steps after him is not completed.
      *
      *  @see: Mage_Checkout_Block_Onepage_Abstract::_getStepCodes() for allowed values
-     * @return bool|array<mixed>
      */
-    public function isStepComplete(string $currentStep): array|bool|string
+    public function isStepComplete(string $currentStep): bool
     {
         $stepsRevertIndex = array_flip($this->_getStepCodes());
 
         $toStep = $this->getRequest()->getParam('toStep');
 
         if (empty($toStep) || !isset($stepsRevertIndex[$currentStep])) {
-            return $this->getCheckout()->getStepData($currentStep, 'complete');
+            return (bool) $this->getCheckout()->getStepData($currentStep, 'complete');
         }
 
         if ($stepsRevertIndex[$currentStep] > $stepsRevertIndex[$toStep]) {
             return false;
         }
 
-        return $this->getCheckout()->getStepData($currentStep, 'complete');
+        return (bool) $this->getCheckout()->getStepData($currentStep, 'complete');
     }
 
     /**
      * Get quote shipping price including tax
      */
-    public function getShippingPriceInclTax(): float|string
+    public function getShippingPriceInclTax(): string
     {
         $inclTax = $this->getQuote()->getShippingAddress()->getShippingInclTax();
         return $this->formatPrice($inclTax);
     }
 
-    public function getShippingPriceExclTax(): float|string
+    public function getShippingPriceExclTax(): string
     {
         return $this->formatPrice($this->getQuote()->getShippingAddress()->getShippingAmount());
     }
 
-    /**
-     * @param float $price
-     */
-    public function formatPrice(?float $price): float|string
+    public function formatPrice(?float $price): string
     {
-        return $this->getQuote()->getStore()->formatPrice($price);
+        return (string) $this->getQuote()->getStore()->formatPrice($price);
     }
 }

@@ -70,13 +70,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_attributes[$entityType];
     }
 
-    /**
-     * @param string $key
-     * @param string $default
-     * @param string|null $defaultNew
-     * @return string|array<mixed>
-     */
-    public function getValue(mixed $key, mixed $default = '', mixed $defaultNew = null): array|string|null
+    public function getValue(string $key, string $default = '', ?string $defaultNew = null): string
     {
         if ($defaultNew !== null) {
             if ($this->getProfileId() == 0) {
@@ -85,14 +79,10 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         }
 
         $value = $this->getData($key);
-        return $this->escapeHtml($value !== null && (string) $value !== '' ? $value : $default);
+        return (string) $this->escapeHtml($value !== null && (string) $value !== '' ? (string) $value : $default);
     }
 
-    /**
-     * @param string $key
-     * @param string|bool|int $value
-     */
-    public function getSelected(mixed $key, mixed $value): string
+    public function getSelected(string $key, bool|int|string|null $value): string
     {
         return $this->getData($key) == $value ? 'selected="selected"' : '';
     }

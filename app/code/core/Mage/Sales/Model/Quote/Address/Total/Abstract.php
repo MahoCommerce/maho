@@ -113,10 +113,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Set total model amount value to address
-     *
-     * @param   float $amount
      */
-    protected function _setAmount(float|string $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setAmount(float $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setTotalAmount($this->getCode(), $amount);

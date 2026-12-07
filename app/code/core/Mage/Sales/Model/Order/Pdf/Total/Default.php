@@ -156,9 +156,10 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
     /**
      * Get title description from source
      */
-    public function getTitleDescription(): mixed
+    public function getTitleDescription(): ?string
     {
-        return $this->getSource()->getDataUsingMethod($this->getTitleSourceField());
+        $value = $this->getSource()->getDataUsingMethod($this->getTitleSourceField());
+        return $value === null ? null : (string) $value;
     }
 
     public function getAmountPrefix(): ?string

@@ -196,10 +196,8 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * Retrieve attribute instance by name, id or config node
      *
      * If attribute is not found false is returned
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract | false
      */
-    public function getProductAttribute(Mage_Core_Model_Config_Element|int|string $attribute): \Mage_Eav_Model_Entity_Attribute_Abstract|false
+    public function getProductAttribute(int|string $attribute): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         return $this->getProduct()->getResource()->getAttribute($attribute);
     }

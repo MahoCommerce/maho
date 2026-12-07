@@ -88,11 +88,10 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
     /**
      * Declare qty
      *
-     * @param float $qty
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setQty(float|int|null $qty): static
+    public function setQty(?float $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;

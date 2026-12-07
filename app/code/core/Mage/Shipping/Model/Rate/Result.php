@@ -52,10 +52,9 @@ class Mage_Shipping_Model_Rate_Result
     /**
      * Add a rate to the result
      *
-     * @param Mage_Shipping_Model_Rate_Result_Error|Mage_Shipping_Model_Rate_Result_Abstract|Mage_Shipping_Model_Rate_Result $result
      * @return $this
      */
-    public function append(Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Abstract|true $result): static
+    public function append(Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Abstract $result): static
     {
         if ($result instanceof Mage_Shipping_Model_Rate_Result_Error) {
             $this->setError(true);

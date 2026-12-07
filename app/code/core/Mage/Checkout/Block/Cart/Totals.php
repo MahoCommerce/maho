@@ -39,11 +39,7 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
         return $this;
     }
 
-    /**
-     * @param string $code
-     * @return false|Mage_Core_Block_Abstract|string
-     */
-    protected function _getTotalRenderer(?string $code): false|Mage_Core_Block_Abstract|string
+    protected function _getTotalRenderer(?string $code): Mage_Core_Block_Abstract
     {
         $blockName = $code . '_total_renderer';
         $block = $this->getLayout()->getBlock($blockName);

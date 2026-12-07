@@ -133,8 +133,11 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
         $stateObject->setIsNotified(true);
     }
 
+    /**
+     * @param \Maho\DataObject|array<string, mixed> $data
+     */
     #[\Override]
-    public function assignData(mixed $data): static
+    public function assignData(\Maho\DataObject|array $data): static
     {
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);

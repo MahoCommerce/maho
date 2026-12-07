@@ -60,10 +60,10 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
     /**
      * Notification flag
      *
-     * @param  mixed $flag OPTIONAL (notification is not applicable by default)
+     * @param bool|int|null $flag OPTIONAL (notification is not applicable by default)
      * @return $this
      */
-    public function setIsCustomerNotified(mixed $flag = null): static
+    public function setIsCustomerNotified(bool|int|null $flag = null): static
     {
         $flag ??= self::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
 

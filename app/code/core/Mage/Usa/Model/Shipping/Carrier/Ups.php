@@ -105,7 +105,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     protected array $_customizableContainerTypes = ['CP', 'CSP'];
 
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|bool|null
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|false|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -621,8 +621,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Get tracking
+     * @param array<string>|string|null $trackings
      */
-    public function getTracking(mixed $trackings): ?Mage_Shipping_Model_Tracking_Result
+    public function getTracking(array|string|null $trackings): ?Mage_Shipping_Model_Tracking_Result
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];

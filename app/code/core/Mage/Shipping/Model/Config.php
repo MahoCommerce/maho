@@ -48,7 +48,7 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
      *
      * @return  Mage_Shipping_Model_Carrier_Abstract[]
      */
-    public function getAllCarriers(mixed $store = null): array
+    public function getAllCarriers(Mage_Core_Model_Store|int|string|null $store = null): array
     {
         $carriers = [];
         $config = Mage::getStoreConfig('carriers', $store);
@@ -67,7 +67,7 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
      * @param   string $carrierCode
      * @return  Mage_Usa_Model_Shipping_Carrier_Abstract|false
      */
-    public function getCarrierInstance(?string $carrierCode, mixed $store = null): \Mage_Shipping_Model_Carrier_Abstract|false
+    public function getCarrierInstance(?string $carrierCode, Mage_Core_Model_Store|int|string|null $store = null): \Mage_Shipping_Model_Carrier_Abstract|false
     {
         $carrierConfig =  Mage::getStoreConfig('carriers/' . $carrierCode, $store);
         if (!empty($carrierConfig)) {

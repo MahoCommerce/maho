@@ -104,12 +104,9 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
     }
 
     /**
-     * Defines is Attribute used by super products
-     *
-     * @param int $attributeSet
-     * @return false|string|null
+     * Return the number of configurable products that use the attribute as a super attribute
      */
-    public function isUsedBySuperProducts(Mage_Core_Model_Abstract $object, ?int $attributeSet = null): false|string|null
+    public function isUsedBySuperProducts(Mage_Core_Model_Abstract $object, ?int $attributeSet = null): int
     {
         $adapter      = $this->_getReadAdapter();
         $attrTable    = $this->getTable('catalog/product_super_attribute');
@@ -131,6 +128,6 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
 
         $helper = Mage::getResourceHelper('core');
         $query  = $helper->getQueryUsingAnalyticFunction($select);
-        return $adapter->fetchOne($query, $bind);
+        return (int) $adapter->fetchOne($query, $bind);
     }
 }

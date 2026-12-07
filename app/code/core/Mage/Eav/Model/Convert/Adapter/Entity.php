@@ -29,10 +29,8 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
 
     /**
      * Retrieve store Id
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): ?int
     {
         if (is_null($this->_store)) {
             try {
@@ -198,18 +196,16 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      * @param array{alias?: string, attribute?: string, bind?: string, joinType?: string, storeId?: int|string|null} $joinAttr
      * @throws Exception
      */
-    public function setJoinAttr(mixed $joinAttr): void
+    public function setJoinAttr(array $joinAttr): void
     {
-        if (is_array($joinAttr)) {
-            $joinArrAttr = [];
-            $joinArrAttr['attribute'] = $joinAttr['attribute'] ?? null;
-            $joinArrAttr['alias'] = isset($joinAttr['attribute']) ? str_replace('/', '_', $joinAttr['attribute']) : null;
-            $joinArrAttr['bind'] = $joinAttr['bind'] ?? null;
-            $joinArrAttr['joinType'] = $joinAttr['joinType'] ?? null;
-            $storeId = $joinAttr['storeId'] ?? $this->getStoreId();
-            $joinArrAttr['storeId'] = $storeId === null ? null : (int) $storeId;
-            $this->_joinAttr[] = $joinArrAttr;
-        }
+        $joinArrAttr = [];
+        $joinArrAttr['attribute'] = $joinAttr['attribute'] ?? null;
+        $joinArrAttr['alias'] = isset($joinAttr['attribute']) ? str_replace('/', '_', $joinAttr['attribute']) : null;
+        $joinArrAttr['bind'] = $joinAttr['bind'] ?? null;
+        $joinArrAttr['joinType'] = $joinAttr['joinType'] ?? null;
+        $storeId = $joinAttr['storeId'] ?? $this->getStoreId();
+        $joinArrAttr['storeId'] = $storeId === null ? null : (int) $storeId;
+        $this->_joinAttr[] = $joinArrAttr;
     }
 
     /**
@@ -231,11 +227,9 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      *         ]
      *     NOTE: Optional key must be have NULL at least
      */
-    public function setJoinField(mixed $joinField): void
+    public function setJoinField(array $joinField): void
     {
-        if (is_array($joinField)) {
-            $this->_joinField[] = $joinField;
-        }
+        $this->_joinField[] = $joinField;
     }
 
     /**

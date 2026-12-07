@@ -22,10 +22,8 @@ class Mage_Core_Model_Calculator
 
     /**
      * Initialize calculator
-     *
-     * @param Mage_Core_Model_Store|int|array<mixed> $store
      */
-    public function __construct(array|int|Mage_Core_Model_Store|null $store)
+    public function __construct(Mage_Core_Model_Store|int|null $store)
     {
         if (!($store instanceof Mage_Core_Model_Store)) {
             $store = Mage::app()->getStore($store);

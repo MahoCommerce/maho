@@ -239,11 +239,10 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Load customer by email
      *
-     * @param string $customerEmail
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadByEmail(int|string|null $customerEmail): static
+    public function loadByEmail(string $customerEmail): static
     {
         $this->_getResource()->loadByEmail($this, $customerEmail);
         return $this;
@@ -345,13 +344,12 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Getting customer address object from collection by identifier
      *
-     * @param int $addressId
-     * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getAddressItemById(int|string|null $addressId): ?\Maho\DataObject
+    public function getAddressItemById(int|string|null $addressId): ?Mage_Customer_Model_Address
     {
-        return $this->getAddressesCollection()->getItemById($addressId);
+        $address = $this->getAddressesCollection()->getItemById($addressId);
+        return $address instanceof Mage_Customer_Model_Address ? $address : null;
     }
 
     /**
@@ -428,10 +426,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Set plain and hashed password
      *
-     * @param string $password
      * @return $this
      */
-    public function setPassword(#[\SensitiveParameter] int|string|null $password): static
+    public function setPassword(#[\SensitiveParameter] string $password): static
     {
         $this->setData('password', $password);
         $this->setPasswordHash($this->hashPassword($password));
@@ -510,10 +507,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Get customer default billing address
      *
-     * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getPrimaryBillingAddress(): false|Mage_Customer_Model_Address|null
+    public function getPrimaryBillingAddress(): Mage_Customer_Model_Address|false
     {
         return $this->getPrimaryAddress('default_billing');
     }
@@ -521,10 +517,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Get customer default billing address
      *
-     * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getDefaultBillingAddress(): false|Mage_Customer_Model_Address|null
+    public function getDefaultBillingAddress(): Mage_Customer_Model_Address|false
     {
         return $this->getPrimaryBillingAddress();
     }
@@ -532,10 +527,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Get default customer shipping address
      *
-     * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getPrimaryShippingAddress(): false|Mage_Customer_Model_Address|null
+    public function getPrimaryShippingAddress(): Mage_Customer_Model_Address|false
     {
         return $this->getPrimaryAddress('default_shipping');
     }
@@ -543,10 +537,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Get default customer shipping address
      *
-     * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getDefaultShippingAddress(): false|Mage_Customer_Model_Address|null
+    public function getDefaultShippingAddress(): Mage_Customer_Model_Address|false
     {
         return $this->getPrimaryShippingAddress();
     }
@@ -1674,15 +1667,14 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Get either first store ID from a set website or the provided as default
      *
-     * @return int
      * @throws Mage_Core_Exception
      */
-    protected function _getWebsiteStoreId(int|string|null $defaultStoreId = null): false|int|string|null
+    protected function _getWebsiteStoreId(?int $defaultStoreId = null): ?int
     {
         if ($this->getWebsiteId() != 0 && empty($defaultStoreId)) {
             $storeIds = Mage::app()->getWebsite($this->getWebsiteId())->getStoreIds();
-            reset($storeIds);
-            $defaultStoreId = current($storeIds);
+            $firstStoreId = reset($storeIds);
+            return $firstStoreId === false ? null : (int) $firstStoreId;
         }
         return $defaultStoreId;
     }

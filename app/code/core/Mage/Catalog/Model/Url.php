@@ -39,7 +39,7 @@ class Mage_Catalog_Model_Url
     /**
      * Store root categories cache
      *
-     * @var array<int, \Maho\DataObject|false|null>
+     * @var array<int, \Maho\DataObject|null>
      */
     protected array $_rootCategories = [];
 
@@ -156,18 +156,15 @@ class Mage_Catalog_Model_Url
 
     /**
      * Returns store root category, uses caching for it
-     *
-     * @param int $storeId
-     * @return \Maho\DataObject
      */
-    public function getStoreRootCategory(?int $storeId): false|Maho\DataObject|null
+    public function getStoreRootCategory(?int $storeId): ?Maho\DataObject
     {
         if (!array_key_exists($storeId, $this->_rootCategories)) {
             $category = null;
             $store = $this->getStores($storeId);
             if ($store) {
                 $rootCategoryId = $store->getRootCategoryId();
-                $category = $this->getResource()->getCategory($rootCategoryId, $storeId);
+                $category = $this->getResource()->getCategory($rootCategoryId, $storeId) ?: null;
             }
             $this->_rootCategories[$storeId] = $category;
         }
@@ -189,10 +186,8 @@ class Mage_Catalog_Model_Url
 
     /**
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
      */
-    public function getShouldSaveRewritesHistory(bool|int|Mage_Core_Model_Store|string|null $storeId = null): bool
+    public function getShouldSaveRewritesHistory(?int $storeId = null): bool
     {
         return $this->_saveRewritesHistory ?? Mage::helper('catalog')->shouldSaveUrlRewritesHistory($storeId);
     }
@@ -292,7 +287,7 @@ class Mage_Catalog_Model_Url
 
             $this->getResource()->saveRewrite($rewriteData, $this->_rewrite);
 
-            if ($this->getShouldSaveRewritesHistory($category->getStoreId())) {
+            if ($this->getShouldSaveRewritesHistory((int) $category->getStoreId())) {
                 $this->_saveRewriteHistory($rewriteData, $this->_rewrite);
             }
 
@@ -383,7 +378,7 @@ class Mage_Catalog_Model_Url
 
         $this->getResource()->saveRewrite($rewriteData, $this->_rewrite);
 
-        if ($this->getShouldSaveRewritesHistory($category->getStoreId())) {
+        if ($this->getShouldSaveRewritesHistory((int) $category->getStoreId())) {
             $this->_saveRewriteHistory($rewriteData, $this->_rewrite);
         }
 

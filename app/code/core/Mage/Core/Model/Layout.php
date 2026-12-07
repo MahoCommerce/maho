@@ -447,7 +447,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     protected function _getBlockInstance(string $type, array $attributes = []): Mage_Core_Block_Abstract
     {
         $className = Mage::getConfig()->getBlockClassName($type);
-        if ($className === false || !class_exists($className)) {
+        if (!class_exists($className)) {
             Mage::throwException(Mage::helper('core')->__('Invalid block type: %s', $type));
         }
         $block = new $className($attributes);
@@ -469,10 +469,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Get block object by name
-     *
-     * @return Mage_Core_Block_Abstract|false
      */
-    public function getBlock(string $name): false|Mage_Core_Block_Abstract|null
+    public function getBlock(string $name): Mage_Core_Block_Abstract|false
     {
         return $this->_blocks[$name] ?? false;
     }
@@ -528,15 +526,14 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     }
 
     /**
-     * @param string $type
      * @return Mage_Core_Block_Abstract|stdClass
      * @throws Mage_Core_Exception
      */
-    public function getBlockSingleton(false|string $type): object
+    public function getBlockSingleton(string $type): object
     {
         if (!isset($this->_helpers[$type])) {
             $className = Mage::getConfig()->getBlockClassName($type);
-            if ($className === false || !class_exists($className)) {
+            if (!class_exists($className)) {
                 Mage::throwException(Mage::helper('core')->__('Invalid block type: %s', $type));
             }
             $helper = new $className();

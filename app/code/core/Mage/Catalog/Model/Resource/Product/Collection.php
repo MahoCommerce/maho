@@ -462,7 +462,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Retrieve max value by attribute
      */
-    public function getMaxAttributeValue(string $attribute): mixed
+    public function getMaxAttributeValue(string $attribute): string|int|float|null
     {
         $select        = clone $this->getSelect();
         $attribute     = $this->getEntity()->getAttribute($attribute);
@@ -1007,7 +1007,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param array<string>|int|string|false|null $attribute
      */
     #[\Override]
-    public function addAttributeToSelect($attribute, $joinType = false): ?static
+    public function addAttributeToSelect($attribute, $joinType = false): static
     {
         $attribute = is_array($attribute)
             ? array_map(Mage_Catalog_Helper_Image::mapDeprecatedAttribute(...), $attribute)
@@ -1019,7 +1019,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
      */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, string $joinType = 'inner'): ?static
+    public function addAttributeToFilter($attribute, $condition = null, string $joinType = 'inner'): static
     {
         $this->_allIdsCache = null;
         $attribute = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($attribute);

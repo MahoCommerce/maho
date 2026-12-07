@@ -434,12 +434,11 @@ class Mysql extends AbstractPdoAdapter
      * (e.g. "foo:bar"). And also changes named bind to positional one, because underlying library has problems
      * with named binds.
      *
-     * @param \Maho\Db\Select|string $sql
      * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
      * @return $this
      */
-    protected function _prepareQuery(\Maho\Db\Select|string|null &$sql, array|float|int|string &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {

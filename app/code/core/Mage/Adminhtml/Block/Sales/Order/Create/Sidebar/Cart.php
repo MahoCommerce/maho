@@ -34,9 +34,11 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
 
     /**
      * Retrieve item collection
+     *
+     * @return array<Mage_Sales_Model_Quote_Item>
      */
     #[\Override]
-    public function getItemCollection(): mixed
+    public function getItemCollection(): array
     {
         $collection = $this->getData('item_collection');
         if (is_null($collection)) {
@@ -65,12 +67,12 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
      * Retrieve product identifier linked with item
      *
      * @param   Mage_Sales_Model_Quote_Item $item
-     * @return  int
      */
     #[\Override]
-    public function getProductId($item): int|string|null
+    public function getProductId($item): ?int
     {
-        return $item->getProduct()->getId();
+        $id = $item->getProduct()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     #[\Override]

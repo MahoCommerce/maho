@@ -169,7 +169,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @return StepResult
      * @throws Mage_Core_Exception
      */
-    public function saveBilling(?array $data, false|int|string|null $customerAddressId): array
+    public function saveBilling(?array $data, int $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -178,8 +178,8 @@ class Mage_Checkout_Model_Type_Onepage
         $quote = $this->getQuote();
         $address = $quote->getBillingAddress();
         try {
-            if (!empty($customerAddressId)) {
-                $this->_getCartService()->useCustomerAddress($quote, Mage_Sales_Model_Quote_Address::TYPE_BILLING, (int) $customerAddressId);
+            if ($customerAddressId) {
+                $this->_getCartService()->useCustomerAddress($quote, Mage_Sales_Model_Quote_Address::TYPE_BILLING, $customerAddressId);
             } else {
                 $this->_importAddressForm($address, $data);
                 $address->setCustomerAddressId(null);
@@ -338,7 +338,7 @@ class Mage_Checkout_Model_Type_Onepage
      * @param StepPost $data
      * @return StepResult
      */
-    public function saveShipping(?array $data, false|int|string|null $customerAddressId): array
+    public function saveShipping(?array $data, int $customerAddressId): array
     {
         if (empty($data)) {
             return ['error' => -1, 'message' => Mage::helper('checkout')->__('Invalid data.')];
@@ -348,8 +348,8 @@ class Mage_Checkout_Model_Type_Onepage
         $this->_setCartCouponCode();
 
         try {
-            if (!empty($customerAddressId)) {
-                $this->_getCartService()->useCustomerAddress($quote, Mage_Sales_Model_Quote_Address::TYPE_SHIPPING, (int) $customerAddressId);
+            if ($customerAddressId) {
+                $this->_getCartService()->useCustomerAddress($quote, Mage_Sales_Model_Quote_Address::TYPE_SHIPPING, $customerAddressId);
             } else {
                 $this->_importAddressForm($address, $data);
                 $address->setCustomerAddressId(null);
@@ -598,13 +598,11 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Get last order increment id by order id
-     *
-     * @return string
      */
-    public function getLastOrderId(): false|string|null
+    public function getLastOrderId(): ?string
     {
         $lastId  = $this->getCheckout()->getLastOrderId();
-        $orderId = false;
+        $orderId = null;
         if ($lastId) {
             $order = Mage::getModel('sales/order');
             $order->load($lastId);

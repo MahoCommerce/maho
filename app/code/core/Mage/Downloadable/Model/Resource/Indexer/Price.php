@@ -34,10 +34,10 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array<mixed> $entityIds
+     * @param array<int> $entityIds the product IDs
      */
     #[\Override]
-    public function reindexEntity($entityIds): static
+    public function reindexEntity(array $entityIds): static
     {
         $this->_prepareFinalPriceData($entityIds);
         $this->_applyCustomOption();

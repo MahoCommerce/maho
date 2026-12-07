@@ -320,7 +320,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      *
      * @return $this
      */
-    public function setSaveStoresFlag(bool|int|string $value): static
+    public function setSaveStoresFlag(bool $value = true): static
     {
         $this->_saveStoresFlag = (bool) $value;
         return $this;
@@ -378,11 +378,9 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Getter for template type
-     *
-     * @return int|string
      */
     #[\Override]
-    public function getType(): int|string|null
+    public function getType(): ?int
     {
         return $this->getNewsletterType();
     }

@@ -81,15 +81,12 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
         $this->renderLayout();
     }
 
-    /**
-     * @return Mage_Core_Controller_Varien_Action|null
-     */
     #[Maho\Config\Route('/customer/address/formPost', name: 'customer.address.formPost', methods: ['POST'])]
-    public function formPostAction(): Mage_Core_Controller_Varien_Action|static|null
+    public function formPostAction(): void
     {
         if (!$this->getRequest()->isPost()) {
             $this->_redirectReferer();
-            return null;
+            return;
         }
 
         $session = $this->_getSession();
@@ -121,7 +118,7 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
             $service->save($address);
             $session->addSuccess($this->__('The address has been saved.'));
             $this->_redirectSuccess(Mage::getUrl('*/*/index', ['_secure' => true]));
-            return null;
+            return;
         } catch (Mage_Core_Exception_Input $e) {
             foreach ($e->getErrors() as $error) {
                 $session->addError($error['message']);
@@ -134,7 +131,7 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
         }
 
         $session->setAddressFormData($this->getRequest()->getPost());
-        return $this->_redirectError(Mage::getUrl('*/*/edit', ['id' => $address->getId()]));
+        $this->_redirectError(Mage::getUrl('*/*/edit', ['id' => $address->getId()]));
     }
 
     #[Maho\Config\Route('/customer/address/delete', name: 'customer.address.delete', methods: ['POST'])]

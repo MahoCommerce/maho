@@ -36,32 +36,22 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
         parent::__construct(Mage::getConfig()->getNode('global/sales/order'));
     }
 
-    /**
-     * @return \Maho\Simplexml\Element
-     */
-    protected function _getStatus(string $status): false|Maho\Simplexml\Element
+    protected function _getStatus(string $status): Maho\Simplexml\Element|false
     {
         return $this->getNode('statuses/' . $status);
     }
 
-    /**
-     * @param string|array<mixed> $state
-     * @return \Maho\Simplexml\Element
-     */
-    protected function _getState(array|string|null $state): false|Maho\Simplexml\Element
+    protected function _getState(?string $state): Maho\Simplexml\Element|false
     {
         return $this->getNode('states/' . $state);
     }
 
     /**
      * Retrieve default status for state
-     *
-     * @param   string $state
-     * @return  string
      */
-    public function getStateDefaultStatus(?string $state): false|string|null
+    public function getStateDefaultStatus(?string $state): ?string
     {
-        $status = false;
+        $status = null;
         $stateNode = $this->_getState($state);
         if ($stateNode) {
             $status = Mage::getModel('sales/order_status')

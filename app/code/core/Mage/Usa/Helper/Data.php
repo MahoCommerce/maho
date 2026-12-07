@@ -22,7 +22,7 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      * @param  string $sourceWeightMeasure
      * @param  string $toWeightMeasure
      */
-    public function convertMeasureWeight(mixed $value, ?string $sourceWeightMeasure, ?string $toWeightMeasure): ?float
+    public function convertMeasureWeight(?float $value, ?string $sourceWeightMeasure, ?string $toWeightMeasure): ?float
     {
         if ($value) {
             $mass = new Mass($value, $sourceWeightMeasure);

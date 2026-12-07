@@ -71,13 +71,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
         return $html;
     }
 
-    /**
-     * @return array<mixed>|string|null
-     */
     #[\Override]
-    public function getEscapedValue(?string $index = null): array|string|null
+    public function getEscapedValue(?string $index = null): string
     {
-        return $this->getValue($index);
+        $value = $this->getValue($index);
+        return is_array($value) ? '' : (string) $value;
     }
 
     /**

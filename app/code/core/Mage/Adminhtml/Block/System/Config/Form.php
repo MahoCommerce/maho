@@ -183,18 +183,15 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Return dependency block object
-     *
-     * @return Mage_Adminhtml_Block_Widget_Form_Element_Dependence|array<mixed>
      */
-    protected function _getDependence(): array|false|Mage_Core_Block_Abstract|null
+    protected function _getDependence(): Mage_Adminhtml_Block_Widget_Form_Element_Dependence
     {
-        if (!$this->getChild('element_dependense')) {
-            $this->setChild(
-                'element_dependense',
-                $this->getLayout()->createBlock('adminhtml/widget_form_element_dependence'),
-            );
+        $block = $this->getChild('element_dependense');
+        if (!$block instanceof Mage_Adminhtml_Block_Widget_Form_Element_Dependence) {
+            $block = $this->getLayout()->createBlock('adminhtml/widget_form_element_dependence');
+            $this->setChild('element_dependense', $block);
         }
-        return $this->getChild('element_dependense');
+        return $block;
     }
 
     /**
@@ -536,9 +533,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     #[\Override]
     protected function _afterToHtml(string $html): string
     {
-        if ($this->_getDependence()) {
-            $html .= $this->_getDependence()->toHtml();
-        }
+        $html .= $this->_getDependence()->toHtml();
         $html = parent::_afterToHtml($html);
         return $html;
     }
@@ -669,11 +664,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * Get current scope code
-     *
-     * @return int|string
+     * Get current scope ID, 0 for the default scope
      */
-    public function getScopeId(): int|string|null
+    public function getScopeId(): int
     {
         $scopeId = $this->getData('scope_id');
         if (is_null($scopeId)) {
@@ -682,11 +675,11 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
             } elseif ($this->getWebsiteCode()) {
                 $scopeId = Mage::app()->getWebsite($this->getWebsiteCode())->getId();
             } else {
-                $scopeId = '';
+                $scopeId = 0;
             }
-            $this->setScopeId($scopeId);
+            $this->setScopeId((int) $scopeId);
         }
-        return $scopeId;
+        return (int) $scopeId;
     }
 
     #[\Override]

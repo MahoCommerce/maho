@@ -97,15 +97,13 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
      * Retrieve store id
      *
      * default return current store id
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
         if ($this->hasData('store_id')) {
             return (int) $this->getData('store_id');
         }
-        return Mage::app()->getStore()->getId();
+        return (int) Mage::app()->getStore()->getId();
     }
 
     /**

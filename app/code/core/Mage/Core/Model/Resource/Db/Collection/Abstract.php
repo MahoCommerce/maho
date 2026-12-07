@@ -451,7 +451,7 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * @return list<array<string, DbValue>>
      */
     #[\Override]
-    public function getData(): mixed
+    public function getData(): array
     {
         if ($this->_data === null) {
             $this->_renderFilters()
@@ -605,10 +605,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Load cached data for select
      *
      * @param Maho\Db\Select|string $select
-     * @return string | false
      */
     #[\Override]
-    protected function _loadCache($select): false|string|null
+    protected function _loadCache($select): string|false
     {
         return Mage::app()->loadCache($this->_getSelectCacheId($select));
     }

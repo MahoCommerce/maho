@@ -36,9 +36,9 @@ class Mage_Core_Model_Factory
      * Retrieve model object
      *
      * @param array<mixed>|object $arguments The one argument of the model constructor.
-     * @return bool|Mage_Core_Model_Abstract
+     * @return Mage_Core_Model_Abstract|false
      */
-    public function getModel(string $modelClass = '', array|object $arguments = []): mixed
+    public function getModel(string $modelClass = '', array|object $arguments = []): object|false
     {
         return Mage::getModel($modelClass, $arguments);
     }
@@ -67,10 +67,8 @@ class Mage_Core_Model_Factory
 
     /**
      * Retrieve helper instance
-     *
-     * @return Mage_Core_Helper_Abstract
      */
-    public function getHelper(string $helperClass): false|Mage_Core_Helper_Abstract|null
+    public function getHelper(string $helperClass): Mage_Core_Helper_Abstract|false
     {
         return Mage::helper($helperClass);
     }

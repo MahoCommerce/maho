@@ -20,12 +20,11 @@ class Mage_ImportExport_Model_Import_Proxy_Product extends Mage_Catalog_Model_Pr
 
     /**
      * Retrieve object id
-     *
-     * @return int
      */
     #[\Override]
-    public function getId(): mixed
+    public function getId(): ?int
     {
-        return $this->_getData('id');
+        $value = $this->_getData('id');
+        return $value === null ? null : (int) $value;
     }
 }

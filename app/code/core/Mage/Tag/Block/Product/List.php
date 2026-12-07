@@ -34,15 +34,12 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
         return $this->_getCollection()->getItems();
     }
 
-    /**
-     * @return int|false
-     */
-    public function getProductId(): false|int|null
+    public function getProductId(): ?int
     {
         if ($product = Mage::registry('current_product')) {
-            return $product->getId();
+            return (int) $product->getId();
         }
-        return false;
+        return null;
     }
 
     /**

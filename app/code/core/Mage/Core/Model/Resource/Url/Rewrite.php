@@ -61,10 +61,8 @@ class Mage_Core_Model_Resource_Url_Rewrite extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Retrieve request_path using id_path and current store's id.
-     *
-     * @return string|false
      */
-    public function getRequestPathByIdPath(string $idPath, Mage_Core_Model_Store|int $store): false|string|null
+    public function getRequestPathByIdPath(string $idPath, Mage_Core_Model_Store|int $store): string|false
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $storeId = (int) $store->getId();

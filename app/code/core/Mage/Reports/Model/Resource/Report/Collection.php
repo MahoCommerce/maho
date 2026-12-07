@@ -199,11 +199,8 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
 
     /**
      * Get report
-     *
-     * @param string|array<mixed> $from
-     * @param string|array<mixed> $to
      */
-    public function getReport(array|string $from, array|string $to): \Maho\Data\Collection
+    public function getReport(string $from, string $to): \Maho\Data\Collection
     {
         return $this->_model->getReport($this->timeShift($from), $this->timeShift($to));
     }

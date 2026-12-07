@@ -184,12 +184,12 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Prepare option value for cart
      *
      * @throws Mage_Core_Exception
-     * @return array<mixed>|int|string|null Prepared option value
      */
-    public function prepareForCart(): array|int|string|null
+    public function prepareForCart(): ?string
     {
         if ($this->getIsValid()) {
-            return $this->getUserValue();
+            $value = $this->getUserValue();
+            return $value === null ? null : (string) $value;
         }
         Mage::throwException(Mage::helper('catalog')->__('Option validation failed to add product to cart.'));
     }
@@ -259,9 +259,9 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Prepare option value for info buy request
      *
-     * @param string $optionValue
+     * @return array<mixed>|string|null
      */
-    public function prepareOptionValueForRequest(?string $optionValue): mixed
+    public function prepareOptionValueForRequest(?string $optionValue): array|string|null
     {
         return $optionValue;
     }

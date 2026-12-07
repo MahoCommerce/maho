@@ -96,10 +96,15 @@ abstract class Mage_Eav_Model_Form
      * Get EAV Entity Form Attribute Collection
      *
      * @return Mage_Eav_Model_Resource_Form_Attribute_Collection<TAttribute>
+     * @throws \RuntimeException
      */
-    protected function _getFormAttributeCollection(): false|object
+    protected function _getFormAttributeCollection(): Mage_Eav_Model_Resource_Form_Attribute_Collection
     {
-        return Mage::getResourceModel($this->_moduleName . '/form_attribute_collection');
+        $collection = Mage::getResourceModel($this->_moduleName . '/form_attribute_collection');
+        if (!$collection instanceof Mage_Eav_Model_Resource_Form_Attribute_Collection) {
+            throw new \RuntimeException('The form attribute collection must extend Mage_Eav_Model_Resource_Form_Attribute_Collection.');
+        }
+        return $collection;
     }
 
     /**
@@ -464,7 +469,7 @@ abstract class Mage_Eav_Model_Form
     /**
      * Combined getter/setter whether to omit invisible attributes during rendering/validation
      *
-     * @return bool|$this
+     * @return ($setValue is null ? bool : $this)
      */
     public function ignoreInvisible(?bool $setValue = null): bool|static
     {

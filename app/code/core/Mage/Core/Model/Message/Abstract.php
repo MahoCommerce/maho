@@ -21,11 +21,7 @@ abstract class Mage_Core_Model_Message_Abstract
     /** @var list<string|\Maho\Message\Link|null>|null */
     protected ?array $_textArgs = null;
 
-    /**
-     * Mage_Core_Model_Message_Abstract constructor.
-     * @param string|array<mixed> $type
-     */
-    public function __construct(array|string $type, string $code = '')
+    public function __construct(string $type, string $code = '')
     {
         $this->_type = $type;
         $this->_code = $code;

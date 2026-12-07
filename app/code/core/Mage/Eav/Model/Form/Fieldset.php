@@ -89,15 +89,14 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve label store scope
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): ?int
     {
         if (!$this->hasStoreId()) {
             $this->setData('store_id', Mage::app()->getStore()->getId());
         }
-        return $this->_getData('store_id');
+        $value = $this->getData('store_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function getCode(): ?string

@@ -17,10 +17,7 @@ declare(strict_types=1);
  */
 class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
 {
-    /**
-     * @return string|null
-     */
-    public function getConfig(string $key): false|string|null
+    public function getConfig(string $key): ?string
     {
         /** @var Mage_Customer_Helper_Address $helper */
         $helper = $this->helper('customer/address');

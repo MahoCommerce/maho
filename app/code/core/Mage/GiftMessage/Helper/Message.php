@@ -62,7 +62,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param self::TYPE_* $type $type
      */
-    public function isMessagesAvailable(string $type, \Maho\DataObject $entity, bool|int|Mage_Core_Model_Store|string|null $store = null): bool
+    public function isMessagesAvailable(string $type, \Maho\DataObject $entity, int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         switch ($type) {
             case self::TYPE_ITEMS:
@@ -100,16 +100,14 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Check availability of gift messages from store config if flag eq 2.
-     *
-     * @param bool $productGiftMessageAllow
      */
-    protected function _getDependenceFromStoreConfig(bool|string|null $productGiftMessageAllow, bool|int|Mage_Core_Model_Store|string|null $store = null): bool
+    protected function _getDependenceFromStoreConfig(bool|int|null $productGiftMessageAllow, int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         $result = Mage::getStoreConfigFlag(self::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, $store);
-        if ($productGiftMessageAllow === '' || is_null($productGiftMessageAllow)) {
+        if (is_null($productGiftMessageAllow)) {
             return $result;
         }
-        return $productGiftMessageAllow;
+        return (bool) $productGiftMessageAllow;
     }
 
     /**
@@ -117,7 +115,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param self::TYPE_* $type
      */
-    public function getIsMessagesAvailable(string $type, \Maho\DataObject $entity, bool|int|Mage_Core_Model_Store|string|null $store = null): bool
+    public function getIsMessagesAvailable(string $type, \Maho\DataObject $entity, int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         return $this->isMessagesAvailable($type, $entity, $store);
     }

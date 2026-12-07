@@ -29,10 +29,8 @@ class Mage_Wishlist_Block_Item_Configure extends Mage_Core_Block_Template
 
     /**
      * Returns wishlist item being configured
-     *
-     * @return Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item
      */
-    protected function getWishlistItem(): Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|null
+    protected function getWishlistItem(): ?Mage_Wishlist_Model_Item
     {
         return Mage::registry('wishlist_item');
     }

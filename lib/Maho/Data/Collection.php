@@ -444,10 +444,9 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set current page
      *
-     * @param   int|null $page
      * @return  $this
      */
-    public function setCurPage(false|int|null $page): static
+    public function setCurPage(?int $page): static
     {
         $this->_curPage = $page;
         return $this;
@@ -554,7 +553,7 @@ class Collection implements IteratorAggregate, Countable
      *
      * @return $this
      */
-    public function load(bool $printQuery = false, bool $logQuery = false): mixed
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         return $this->loadData($printQuery, $logQuery);
     }

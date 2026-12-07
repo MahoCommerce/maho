@@ -96,7 +96,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         reset($this->_items);
     }
 
-    public function getIterableItem(): mixed
+    public function getIterableItem(): Mage_Catalog_Model_Product|false
     {
         $item = current($this->_items);
         next($this->_items);

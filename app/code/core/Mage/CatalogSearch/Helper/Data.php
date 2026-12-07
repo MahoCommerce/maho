@@ -105,7 +105,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     {
         $minQueryLength = $this->getMinQueryLength();
         $thisQueryLength = Mage::helper('core/string')->strlen($this->getQueryText());
-        return !$thisQueryLength || $minQueryLength !== '' && $thisQueryLength < $minQueryLength;
+        return !$thisQueryLength || $minQueryLength !== null && $thisQueryLength < $minQueryLength;
     }
 
     /**
@@ -150,7 +150,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         }
 
         $maxQueryLength = $this->getMaxQueryLength();
-        if ($maxQueryLength !== '' && $stringHelper->strlen($text) > $maxQueryLength) {
+        if ($maxQueryLength !== null && $stringHelper->strlen($text) > $maxQueryLength) {
             $text = $stringHelper->substr($text, 0, $maxQueryLength);
             $this->_isMaxLength = true;
         }
@@ -214,33 +214,30 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve minimum query length
-     *
-     * @return int|string
+     * Retrieve minimum query length, or null when the configuration sets none
      */
-    public function getMinQueryLength(mixed $store = null): int|string|null
+    public function getMinQueryLength(Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
-        return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MIN_QUERY_LENGTH, $store);
+        $value = Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MIN_QUERY_LENGTH, $store);
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
     /**
-     * Retrieve maximum query length
-     *
-     * @return int|string
+     * Retrieve maximum query length, or null when the configuration sets none
      */
-    public function getMaxQueryLength(mixed $store = null): int|string|null
+    public function getMaxQueryLength(Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
-        return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_LENGTH, $store);
+        $value = Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_LENGTH, $store);
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
     /**
-     * Retrieve maximum query words count for like search
-     *
-     * @return int|array<mixed>
+     * Retrieve maximum query words count for like search, or null when the configuration sets none
      */
-    public function getMaxQueryWords(mixed $store = null): array|int|string|null
+    public function getMaxQueryWords(Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
-        return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_WORDS, $store);
+        $value = Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_WORDS, $store);
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
     /**
@@ -278,7 +275,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check query of a warnings
      */
-    public function checkNotes(mixed $store = null): void
+    public function checkNotes(Mage_Core_Model_Store|int|string|null $store = null): void
     {
         if ($this->_isMaxLength) {
             $this->addNoteMessage($this->__('Maximum Search query length is %s. Your query was cut.', $this->getMaxQueryLength()));

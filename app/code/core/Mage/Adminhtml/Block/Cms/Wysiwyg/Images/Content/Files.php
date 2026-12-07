@@ -37,12 +37,10 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * File idetifier getter
-     *
-     * @return string
      */
-    public function getFileId(\Maho\DataObject $file): int|string|null
+    public function getFileId(\Maho\DataObject $file): string
     {
-        return $file->getId();
+        return (string) $file->getId();
     }
 
     /**

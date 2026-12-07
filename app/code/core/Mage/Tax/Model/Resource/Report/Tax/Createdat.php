@@ -21,7 +21,7 @@ class Mage_Tax_Model_Resource_Report_Tax_Createdat extends Mage_Reports_Model_Re
      *
      * @return $this
      */
-    public function aggregate(mixed $from = null, mixed $to = null): static
+    public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
     {
         return $this->_aggregateByOrder('created_at', $from, $to);
     }
@@ -32,7 +32,7 @@ class Mage_Tax_Model_Resource_Report_Tax_Createdat extends Mage_Reports_Model_Re
      * @throws Exception
      * @return $this
      */
-    protected function _aggregateByOrder(string $aggregationField, mixed $from, mixed $to): static
+    protected function _aggregateByOrder(string $aggregationField, DateTime|DateTimeImmutable|int|string|null $from, DateTime|DateTimeImmutable|int|string|null $to): static
     {
         // convert input dates to UTC to be comparable with DATETIME fields in DB
         $from = $this->_dateToUtc($from);

@@ -439,11 +439,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Retrieve configuration for all attributes
      *
-     * @param object $object
      * @return $this
      * @throws Mage_Core_Exception
      */
-    public function loadAllAttributes(int|object|string|null $object = null): static
+    public function loadAllAttributes(?\Maho\DataObject $object = null): static
     {
         $attributeCodes = Mage::getSingleton('eav/config')
             ->getEntityAttributeCodes($this->getEntityType(), $object);
@@ -831,11 +830,10 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Load entity's attributes into the object
      *
-     * @param   int $entityId
      * @param   array<int|string>|null $attributes
      * @return  $this
      */
-    public function load(Mage_Core_Model_Abstract $object, int|string|null $entityId, ?array $attributes = []): mixed
+    public function load(Mage_Core_Model_Abstract $object, int|string|null $entityId, ?array $attributes = []): static
     {
         \Maho\Profiler::start('__EAV_LOAD_MODEL__');
         /**
@@ -940,7 +938,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Retrieve select object for loading base entity row
      */
-    protected function _getLoadRowSelect(\Mage_Core_Model_Abstract $object, mixed $rowId): Maho\Db\Select
+    protected function _getLoadRowSelect(\Mage_Core_Model_Abstract $object, int|string|null $rowId): Maho\Db\Select
     {
         return $this->_getReadAdapter()->select()
             ->from($this->getEntityTable())
@@ -1274,10 +1272,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Insert entity attribute value
      *
-     * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return  $this
      */
-    protected function _insertAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $value): static
+    protected function _insertAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): static
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1285,10 +1282,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     /**
      * Update entity attribute value
      *
-     * @param   Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return  $this
      */
-    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $valueId, mixed $value): static
+    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $valueId, mixed $value): static
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1298,10 +1294,9 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * Collect for mass save
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      * @return $this
      */
-    protected function _saveAttribute(Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $value): static
+    protected function _saveAttribute(Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): static
     {
         $table = $attribute->getBackend()->getTable();
         $this->_attributeValuesToSave[$table] ??= [];
@@ -1493,7 +1488,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
                 $this->getEntityIdField() . '=?' => $id,
             ];
             $this->_getWriteAdapter()->delete($this->getEntityTable(), $where);
-            $this->loadAllAttributes($object);
+            $this->loadAllAttributes($object instanceof \Maho\DataObject ? $object : null);
             foreach (array_keys($this->getAttributesByTable()) as $table) {
                 $this->_getWriteAdapter()->delete($table, $where);
             }

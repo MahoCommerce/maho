@@ -59,10 +59,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
 
     /**
      * Retrieve escaped value
-     *
-     * @return string|array<mixed>
      */
-    public function getEscapedValue(?string $index = null): array|string|null
+    public function getEscapedValue(?string $index = null): string
     {
         return htmlspecialchars((string) $this->getValue($index));
     }

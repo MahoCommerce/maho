@@ -62,11 +62,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Retrieve wishlist object
-     * @param int $wishlistId
-     * @return Mage_Wishlist_Model_Wishlist|false
      */
     #[\Override]
-    protected function _getWishlist($wishlistId = null): false|Mage_Wishlist_Model_Wishlist|null
+    protected function _getWishlist(?int $wishlistId = null): Mage_Wishlist_Model_Wishlist|false
     {
         $wishlist = Mage::registry('wishlist');
         if ($wishlist) {
@@ -97,15 +95,13 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Display customer wishlist
-     *
-     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/wishlist', name: 'wishlist.index.index', methods: ['GET'])]
-    public function indexAction(): Mage_Core_Controller_Varien_Action|static|null
+    public function indexAction(): void
     {
         if (!$this->_getWishlist()) {
             $this->norouteAction();
-            return null;
+            return;
         }
         $this->loadLayout();
 
@@ -113,7 +109,8 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
             Mage::getSingleton('core/session')->addError(Mage::helper('wishlist')->__(
                 'Please add product to wishlist again.',
             ));
-            return $this->_redirectUrl(Mage::getSingleton('customer/session')->getBeforeWishlistUrl());
+            $this->_redirectUrl(Mage::getSingleton('customer/session')->getBeforeWishlistUrl());
+            return;
         }
 
         $session = Mage::getSingleton('customer/session');
@@ -132,7 +129,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
         $this->_initLayoutMessages('wishlist/session');
 
         $this->renderLayout();
-        return null;
     }
 
     /**
@@ -452,16 +448,14 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Add cart item to wishlist and remove from cart
-     *
-     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/wishlist/index/fromcart', name: 'wishlist.index.fromcart', methods: ['POST'])]
-    public function fromcartAction(): Mage_Core_Controller_Varien_Action|static|null
+    public function fromcartAction(): void
     {
         $wishlist = $this->_getWishlist();
         if (!$wishlist) {
             $this->norouteAction();
-            return null;
+            return;
         }
         $itemId = (int) $this->getRequest()->getParam('item');
 
@@ -483,7 +477,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
             $session->addException($e, Mage::helper('wishlist')->__('Cannot move item to wishlist'));
         }
 
-        return $this->_redirectUrl(Mage::helper('checkout/cart')->getCartUrl());
+        $this->_redirectUrl(Mage::helper('checkout/cart')->getCartUrl());
     }
 
     /**

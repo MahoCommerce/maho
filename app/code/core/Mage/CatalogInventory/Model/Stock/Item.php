@@ -135,10 +135,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Subtract quote item quantity
      *
-     * @param   float $qty
      * @return  $this
      */
-    public function subtractQty(float|int|null $qty): static
+    public function subtractQty(?float $qty): static
     {
         if ($this->canSubtractQty()) {
             $this->setQty($this->getQty() - $qty);
@@ -175,17 +174,15 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Store Id (product or current)
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
         $storeId = $this->getData('store_id');
         if (is_null($storeId)) {
             $storeId = Mage::app()->getStore()->getId();
             $this->setData('store_id', $storeId);
         }
-        return $storeId;
+        return (int) $storeId;
     }
 
     /**
@@ -217,10 +214,8 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Getter for customer group id
-     *
-     * @return int
      */
-    public function getCustomerGroupId(): int|string|null
+    public function getCustomerGroupId(): ?int
     {
         return $this->_customerGroupId;
     }
@@ -246,7 +241,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         $customerGroupId = $this->getCustomerGroupId();
         if (!$customerGroupId && Mage::app()->getStore()->isAdmin()) {
             $customerGroupId = Mage_Customer_Model_Group::CUST_GROUP_ALL;
-        } elseif ($customerGroupId === null || $customerGroupId === '') {
+        } elseif ($customerGroupId === null) {
             $customerGroupId = Mage::helper('customer')->getCurrentGroupId();
         }
 
@@ -351,10 +346,9 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
     /**
      * Check quantity
      *
-     * @param   float $qty
      * @throws  Mage_Core_Exception
      */
-    public function checkQty(float|int|string|null $qty): bool
+    public function checkQty(?float $qty): bool
     {
         if (!$this->getManageStock() || Mage::app()->getStore()->isAdmin()) {
             return true;
@@ -415,16 +409,14 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      *
      * @param float|int|string|null $qty quantity of this item (item qty x parent item qty), also a localized string
      * @param float $summaryQty quantity of this product
-     * @param mixed $origQty original qty of item (not multiplied on parent item qty)
+     * @param float|int|string|null $origQty original qty of item (not multiplied on parent item qty)
      */
-    public function checkQuoteItemQty(float|int|string|null $qty, float $summaryQty, mixed $origQty = 0): \Maho\DataObject
+    public function checkQuoteItemQty(float|int|string|null $qty, float $summaryQty, float|int|string|null $origQty = 0): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         $result->setHasError(false);
 
-        if (!is_numeric($qty)) {
-            $qty = Mage::app()->getLocale()->getNumber($qty);
-        }
+        $qty = is_numeric($qty) ? (float) $qty : Mage::app()->getLocale()->getNumber($qty);
 
         /**
          * Check if child product assigned to parent

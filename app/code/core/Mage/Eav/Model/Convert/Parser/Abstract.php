@@ -73,12 +73,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
         return $this;
     }
 
-    /**
-     * @param int $entityTypeId
-     * @param int $id
-     * @return bool
-     */
-    public function getAttributeSetName(mixed $entityTypeId, mixed $id): bool|string
+    public function getAttributeSetName(?int $entityTypeId, ?int $id): string|false
     {
         if (!$this->_attributeSetsById) {
             $this->loadAttributeSets((int) $entityTypeId);
@@ -86,12 +81,7 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
         return $this->_attributeSetsById[$id] ?? false;
     }
 
-    /**
-     * @param int $entityTypeId
-     * @param string $name
-     * @return bool
-     */
-    public function getAttributeSetId(mixed $entityTypeId, mixed $name): bool|int|null
+    public function getAttributeSetId(?int $entityTypeId, string $name): int|false
     {
         if (!$this->_attributeSetsByName) {
             $this->loadAttributeSets((int) $entityTypeId);
@@ -99,14 +89,10 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
         return $this->_attributeSetsByName[$name] ?? false;
     }
 
-    /**
-     * @param string $value
-     * @return string|null|array<mixed>
-     */
-    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, mixed $value): array|int|string|null
+    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, int|string|null $value): int|string|null
     {
         foreach ($source->getAllOptions() as $option) {
-            if (strcasecmp($option['label'], $value) == 0) {
+            if (strcasecmp((string) $option['label'], (string) $value) == 0) {
                 return $option['value'];
             }
         }

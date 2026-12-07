@@ -49,14 +49,14 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     /**
      * @throws Mage_Core_Exception
      */
-    public function getDir(string $type): mixed
+    public function getDir(string $type): string
     {
         $method = 'get' . ucwords($type) . 'Dir';
         $dir = $this->$method();
         if (!$dir) {
             throw Mage::exception('Mage_Core', 'Invalid dir type requested: ' . $type);
         }
-        return $dir;
+        return (string) $dir;
     }
 
     /**

@@ -187,10 +187,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Returns credit memo item by its order id
-     *
-     * @param int $orderId
      */
-    public function getItemByOrderId(int|string|null $orderId): Mage_Sales_Model_Order_Creditmemo_Item|bool
+    public function getItemByOrderId(int|string|null $orderId): Mage_Sales_Model_Order_Creditmemo_Item|false
     {
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getOrderItemId() == $orderId) {

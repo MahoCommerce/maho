@@ -39,7 +39,7 @@ class Mage_Sales_Model_Resource_Report_Shipping extends Mage_Sales_Model_Resourc
      *
      * @return $this
      */
-    protected function _aggregateByOrderCreatedAt(mixed $from, mixed $to): static
+    protected function _aggregateByOrderCreatedAt(?string $from, ?string $to): static
     {
         $table       = $this->getTable('sales/shipping_aggregated_order');
         $sourceTable = $this->getTable('sales/order');
@@ -141,7 +141,7 @@ class Mage_Sales_Model_Resource_Report_Shipping extends Mage_Sales_Model_Resourc
      *
      * @return $this
      */
-    protected function _aggregateByShippingCreatedAt(mixed $from, mixed $to): static
+    protected function _aggregateByShippingCreatedAt(?string $from, ?string $to): static
     {
         $table       = $this->getTable('sales/shipping_aggregated');
         $sourceTable = $this->getTable('sales/invoice');

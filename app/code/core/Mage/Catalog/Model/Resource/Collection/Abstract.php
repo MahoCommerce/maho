@@ -53,15 +53,13 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Return current store id
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
         if (is_null($this->_storeId)) {
             $this->setStoreId(Mage::app()->getStore()->getId());
         }
-        return $this->_storeId;
+        return (int) $this->_storeId;
     }
 
     /**

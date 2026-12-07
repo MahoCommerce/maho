@@ -51,13 +51,12 @@ class Mage_Review_Block_Form extends Mage_Core_Block_Template
     }
 
     /**
-     * @return false|Mage_Catalog_Model_Product|Mage_Core_Model_Abstract
      * @throws Exception
      */
-    public function getProductInfo(): false|object
+    public function getProductInfo(): Mage_Catalog_Model_Product
     {
         $product = Mage::registry('current_product');
-        if (is_object($product) && ($product->getId() == $this->getRequest()->getParam('id'))) {
+        if ($product instanceof Mage_Catalog_Model_Product && ($product->getId() == $this->getRequest()->getParam('id'))) {
             return $product;
         }
 

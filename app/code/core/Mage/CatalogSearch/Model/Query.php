@@ -136,45 +136,37 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store Id
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
         if (!$storeId = $this->getData('store_id')) {
             $storeId = Mage::app()->getStore()->getId();
         }
-        return $storeId;
+        return (int) $storeId;
     }
 
     /**
-     * Retrieve minimum query length
-     *
-     * @return int|array<mixed>
+     * Retrieve minimum query length, or null when the configuration sets none
      */
-    public function getMinQueryLength(): array|int|string|null
+    public function getMinQueryLength(): ?int
     {
-        return Mage::getStoreConfig(self::XML_PATH_MIN_QUERY_LENGTH, $this->getStoreId());
+        return Mage::helper('catalogsearch')->getMinQueryLength($this->getStoreId());
     }
 
     /**
-     * Retrieve maximum query length
-     *
-     * @return int|array<mixed>
+     * Retrieve maximum query length, or null when the configuration sets none
      */
-    public function getMaxQueryLength(): array|int|string|null
+    public function getMaxQueryLength(): ?int
     {
-        return Mage::getStoreConfig(self::XML_PATH_MAX_QUERY_LENGTH, $this->getStoreId());
+        return Mage::helper('catalogsearch')->getMaxQueryLength($this->getStoreId());
     }
 
     /**
-     * Retrieve maximum query words for like search
-     *
-     * @return int|array<mixed>
+     * Retrieve maximum query words for like search, or null when the configuration sets none
      */
-    public function getMaxQueryWords(): array|int|string|null
+    public function getMaxQueryWords(): ?int
     {
-        return Mage::getStoreConfig(self::XML_PATH_MAX_QUERY_WORDS, $this->getStoreId());
+        return Mage::helper('catalogsearch')->getMaxQueryWords($this->getStoreId());
     }
 
     /**

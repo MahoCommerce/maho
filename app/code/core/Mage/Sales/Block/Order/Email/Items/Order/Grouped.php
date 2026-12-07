@@ -14,11 +14,9 @@ class Mage_Sales_Block_Order_Email_Items_Order_Grouped extends Mage_Sales_Block_
      * Prepare item html
      *
      * This method uses renderer for real product type
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml(): ?string
+    protected function _toHtml(): string
     {
         // The invoice and credit memo emails give an item of the document, which getItem() does not accept
         $documentItem = $this->getData('item');

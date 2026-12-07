@@ -130,10 +130,8 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Return field with table prefix
-     *
-     * @param string|array<mixed> $fieldName
      */
-    protected function _getFieldMap(array|string|null $fieldName): string
+    protected function _getFieldMap(string $fieldName): string
     {
         return $this->_fieldMap[$fieldName] ?? ('main_table.' . $fieldName);
     }

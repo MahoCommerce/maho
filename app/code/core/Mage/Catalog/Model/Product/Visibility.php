@@ -144,10 +144,8 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
 
     /**
      * Retrieve option text
-     *
-     * @return string
      */
-    public static function getOptionText(int $optionId): mixed
+    public static function getOptionText(int $optionId): ?string
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;

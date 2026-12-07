@@ -119,11 +119,8 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
 
     /**
      * Retrieve store object by code
-     *
-     * @param string $store
-     * @return Mage_Core_Model_Store|false
      */
-    public function getStoreByCode(mixed $store): Mage_Core_Model_Store|false
+    public function getStoreByCode(string $store): Mage_Core_Model_Store|false
     {
         $this->_stores ??= Mage::app()->getStores(true, true);
         return $this->_stores[$store] ?? false;
@@ -131,11 +128,8 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
 
     /**
      * Retrieve website model by code
-     *
-     * @param string $websiteCode
-     * @return Mage_Core_Model_Website|false
      */
-    public function getWebsiteByCode(mixed $websiteCode): Mage_Core_Model_Website|false
+    public function getWebsiteByCode(string $websiteCode): Mage_Core_Model_Website|false
     {
         $this->_websites ??= Mage::app()->getWebsites(true, true);
         return $this->_websites[$websiteCode] ?? false;
@@ -143,11 +137,8 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
 
     /**
      * Retrieve eav entity attribute model
-     *
-     * @param string $code
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    public function getAttribute(mixed $code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
+    public function getAttribute(string $code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getCustomerModel()->getResource()->getAttribute($code);
         return $this->_attributes[$code];
@@ -155,11 +146,8 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
 
     /**
      * Retrieve region id by country code and region name (if exists)
-     *
-     * @param string $country
-     * @param string $regionName
      */
-    public function getRegionId(mixed $country, mixed $regionName): int
+    public function getRegionId(?string $country, string $regionName): int
     {
         if (is_null($this->_regions)) {
             $this->_regions = [];

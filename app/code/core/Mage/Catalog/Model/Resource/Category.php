@@ -59,10 +59,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Set store Id
      *
-     * @param int $storeId
      * @return $this
      */
-    public function setStoreId(int|string|null $storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -70,12 +69,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Return store id
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
-        return $this->_storeId ?? Mage::app()->getStore()->getId();
+        return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
     }
 
     /**

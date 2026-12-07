@@ -22,16 +22,14 @@ class Mage_Reports_Block_Product_Compared extends Mage_Reports_Block_Product_Abs
 
     /**
      * Retrieve page size (count)
-     *
-     * @return int|array<mixed>
      */
     #[\Override]
-    public function getPageSize(): array|int|string|null
+    public function getPageSize(): int
     {
         if ($this->hasData('page_size')) {
-            return $this->getData('page_size');
+            return (int) $this->getData('page_size');
         }
-        return Mage::getStoreConfig(self::XML_PATH_RECENTLY_COMPARED_COUNT);
+        return Mage::getStoreConfigAsInt(self::XML_PATH_RECENTLY_COMPARED_COUNT);
     }
 
     /**

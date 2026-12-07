@@ -23,7 +23,6 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      * Save Product Status per website
      *
      * @param int $status
-     * @param int|null $websiteId
      * @return $this
      * @throws Doctrine\DBAL\Exception
      */
@@ -33,7 +32,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
         int|bool|null $status,
         float $qty = 0,
         int $stockId = 1,
-        int|string|null $websiteId = null,
+        ?int $websiteId = null,
     ): static {
         $websites = array_keys($object->getWebsites($websiteId));
         $adapter = $this->_getWriteAdapter();

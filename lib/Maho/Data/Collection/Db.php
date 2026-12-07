@@ -378,7 +378,7 @@ class Db extends Collection
      * @param   string $field
      * @param   int|string|SqlCondition|null $condition
      */
-    protected function _translateCondition(?string $field, mixed $condition): string
+    protected function _translateCondition(?string $field, array|int|string|null $condition): string
     {
         $mappedField = $this->_getMappedField($field);
 
@@ -525,7 +525,7 @@ class Db extends Collection
      * @return  $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): mixed
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -541,16 +541,14 @@ class Db extends Collection
         $data = $this->getData();
         $this->resetData();
 
-        if (is_array($data)) {
-            foreach ($data as $row) {
-                $item = $this->getNewEmptyItem();
-                if ($this->getIdFieldName()) {
-                    $item->setIdFieldName($this->getIdFieldName());
-                }
-                $item->addData($row);
-                $item->setDataChanges(false);
-                $this->addItem($item);
+        foreach ($data as $row) {
+            $item = $this->getNewEmptyItem();
+            if ($this->getIdFieldName()) {
+                $item->setIdFieldName($this->getIdFieldName());
             }
+            $item->addData($row);
+            $item->setDataChanges(false);
+            $this->addItem($item);
         }
 
         $this->_setIsLoaded();
@@ -608,7 +606,7 @@ class Db extends Collection
      *
      * @return list<array<string, DbValue>>
      */
-    public function getData(): mixed
+    public function getData(): array
     {
         if ($this->_data === null) {
             $this->_renderFilters()
@@ -710,7 +708,7 @@ class Db extends Collection
      * @param   Select|string $select
      * @return  list<array<string, DbValue>>
      */
-    protected function _fetchAll(Select|string|null $select): ?array
+    protected function _fetchAll(Select|string|null $select): array
     {
         if ($this->_canUseCache()) {
             $data = $this->_loadCache($select);
@@ -730,9 +728,8 @@ class Db extends Collection
      * Load cached data for select
      *
      * @param Select $select
-     * @return string|false
      */
-    protected function _loadCache(Select|string $select): false|string|null
+    protected function _loadCache(Select|string $select): string|false
     {
         $data = false;
         $object = $this->getCache();

@@ -82,10 +82,8 @@ abstract class Mage_Catalog_Block_Layer_Filter_Abstract extends Mage_Core_Block_
 
     /**
      * Retrieve name of the filter block
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
         return $this->_filter->getName();
     }

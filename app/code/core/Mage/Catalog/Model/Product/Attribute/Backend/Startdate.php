@@ -18,11 +18,9 @@
 class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Model_Entity_Attribute_Backend_Datetime
 {
     /**
-     * Get attribute value for save.
-     *
-     * @return string|bool
+     * Get attribute value for save, or false to skip the attribute.
      */
-    protected function _getValueForSave(Maho\DataObject $object): bool|string|null
+    protected function _getValueForSave(Maho\DataObject $object): string|false|null
     {
         $attributeName  = $this->getAttribute()->getName();
         $startDate      = $object->getData($attributeName);

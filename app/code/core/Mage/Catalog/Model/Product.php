@@ -158,7 +158,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Product type instance
      */
-    protected Mage_Catalog_Model_Product_Type_Abstract|false|null $_typeInstance            = null;
+    protected ?Mage_Catalog_Model_Product_Type_Abstract $_typeInstance            = null;
 
     /**
      * Product type instance as singleton
@@ -355,12 +355,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product name
-     *
-     * @return string|null
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
-        return $this->_getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -423,12 +422,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product type identifier
-     *
-     * @return string|null
      */
-    public function getTypeId(): mixed
+    public function getTypeId(): ?string
     {
-        return $this->_getData('type_id');
+        $value = $this->getData('type_id');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -449,10 +447,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Retrieve type instance
      *
      * Type instance implement type depended logic
-     *
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function getTypeInstance(bool $singleton = false): false|Mage_Catalog_Model_Product_Type_Abstract|null
+    public function getTypeInstance(bool $singleton = false): Mage_Catalog_Model_Product_Type_Abstract
     {
         if ($singleton === true) {
             $this->_typeInstanceSingleton ??= Mage::getSingleton('catalog/product_type')
@@ -503,15 +499,13 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve product category id
-     *
-     * @return int|false
      */
-    public function getCategoryId(): false|int|null
+    public function getCategoryId(): ?int
     {
         if ($category = Mage::registry('current_category')) {
             return $category->getId();
         }
-        return false;
+        return null;
     }
 
     /**
@@ -842,8 +836,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public function getTierPrice(?float $qty = null): float|array|null
     {
-        $price = $this->getPriceModel()->getTierPrice($qty, $this);
-        return is_string($price) ? (float) $price : $price;
+        return $this->getPriceModel()->getTierPrice($qty, $this);
     }
 
     /**
@@ -879,10 +872,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * products it's called very often in Item->getProduct(). So removing chain of magic with more cpu consuming
      * algorithms gives nice optimization boost.
      *
-     * @param float|null $price Price amount
      * @return $this
      */
-    public function setFinalPrice(float|int|string|null $price): static
+    public function setFinalPrice(?float $price): static
     {
         $this->_data['final_price'] = $price;
         return $this;
@@ -942,17 +934,19 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Returns starting date of the special price
      */
-    public function getSpecialFromDate(): mixed
+    public function getSpecialFromDate(): ?string
     {
-        return $this->_getData('special_from_date');
+        $value = $this->getData('special_from_date');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * Returns end date of the special price
      */
-    public function getSpecialToDate(): mixed
+    public function getSpecialToDate(): ?string
     {
-        return $this->_getData('special_to_date');
+        $value = $this->getData('special_to_date');
+        return $value === null ? null : (string) $value;
     }
 
     /*******************************************************************************
@@ -1669,15 +1663,15 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     public function getGiftMessageAvailable(): ?int
     {
         $value = $this->getData('gift_message_available');
-        return $value === null ? null : (int) $value;
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
     /**
      * Returns rating summary
      */
-    public function getRatingSummary(): mixed
+    public function getRatingSummary(): ?\Maho\DataObject
     {
-        return $this->_getData('rating_summary');
+        return $this->getData('rating_summary');
     }
 
     /**

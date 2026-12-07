@@ -131,7 +131,7 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
     /**
      * Retrieve min_sale_qty value from config
      */
-    public function getConfigValue(int $customerGroupId, mixed $store = null): ?float
+    public function getConfigValue(int $customerGroupId, Mage_Core_Model_Store|int|string|null $store = null): ?float
     {
         $value = $this->_unserializeValue((string) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_SALE_QTY, $store));
         $groupId = array_key_exists($customerGroupId, $value) ? $customerGroupId : Mage_Customer_Model_Group::CUST_GROUP_ALL;

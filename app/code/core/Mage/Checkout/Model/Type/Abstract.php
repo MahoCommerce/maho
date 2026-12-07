@@ -72,14 +72,12 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve customer default shipping address
-     *
-     * @return Mage_Customer_Model_Address | false
      */
-    public function getCustomerDefaultShippingAddress(): false|Mage_Customer_Model_Address|null
+    public function getCustomerDefaultShippingAddress(): Mage_Customer_Model_Address|false
     {
         $address = $this->getData('customer_default_shipping_address');
         if (is_null($address)) {
-            $address = $this->getCustomer()->getDefaultShippingAddress();
+            $address = $this->getCustomer()->getDefaultShippingAddress() ?: false;
             if (!$address) {
                 foreach ($this->getCustomer()->getAddresses() as $customerAddress) {
                     if ($customerAddress) {
@@ -90,19 +88,17 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
             }
             $this->setData('customer_default_shipping_address', $address);
         }
-        return $address;
+        return $address ?: false;
     }
 
     /**
      * Retrieve customer default billing address
-     *
-     * @return Mage_Customer_Model_Address|false
      */
-    public function getCustomerDefaultBillingAddress(): false|Mage_Customer_Model_Address|null
+    public function getCustomerDefaultBillingAddress(): Mage_Customer_Model_Address|false
     {
         $address = $this->getData('customer_default_billing_address');
         if (is_null($address)) {
-            $address = $this->getCustomer()->getDefaultBillingAddress();
+            $address = $this->getCustomer()->getDefaultBillingAddress() ?: false;
             if (!$address) {
                 foreach ($this->getCustomer()->getAddresses() as $customerAddress) {
                     if ($customerAddress) {
@@ -113,6 +109,6 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
             }
             $this->setData('customer_default_billing_address', $address);
         }
-        return $address;
+        return $address ?: false;
     }
 }

@@ -56,11 +56,9 @@ class Node extends \Maho\DataObject
 
     /**
      * Retrieve node id
-     *
-     * @return int|string|null
      */
     #[\Override]
-    public function getId(): mixed
+    public function getId(): int|string|null
     {
         return $this->getData($this->getIdField());
     }
@@ -262,12 +260,10 @@ class Node extends \Maho\DataObject
         return $value === null ? null : (bool) $value;
     }
 
-    /**
-     * @return string
-     */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
-        return $this->_getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     public function setChildrenWrapClass(?string $value): static

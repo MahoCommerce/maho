@@ -13,9 +13,17 @@ declare(strict_types=1);
 class Mage_Catalog_Model_Product_Configuration_Item_Option extends \Maho\DataObject implements Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
 {
     #[\Override]
-    public function getValue(): mixed
+    public function getId(): ?int
     {
-        return $this->_getData('value');
+        $value = parent::getId();
+        return $value === null ? null : (int) $value;
+    }
+
+    #[\Override]
+    public function getValue(): ?string
+    {
+        $value = $this->getData('value');
+        return $value === null ? null : (string) $value;
     }
 
     #[\Override]

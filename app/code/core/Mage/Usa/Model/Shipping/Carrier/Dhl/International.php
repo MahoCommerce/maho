@@ -137,7 +137,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Returns value of given variable
      */
-    protected function _getDefaultValue(mixed $origValue, string $pathToValue): mixed
+    protected function _getDefaultValue(int|string|null $origValue, string $pathToValue): ?string
     {
         if (!$origValue) {
             $origValue = Mage::getStoreConfig(
@@ -146,16 +146,14 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             );
         }
 
-        return $origValue;
+        return $origValue === null ? null : (string) $origValue;
     }
 
     /**
      * Collect and get rates
-     *
-     * @return bool|Mage_Shipping_Model_Rate_Result|null
      */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request): bool|Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Error|null
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|false|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -192,11 +190,11 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             ->setOrigPostal($origPostcode);
         $this->setRequest($requestDhl);
 
-        $this->_result = $this->_getQuotes();
+        $this->_result = $result = $this->_getQuotes();
 
         $this->_updateFreeMethodQuote($request);
 
-        return $this->_result;
+        return $result;
     }
 
     /**
@@ -494,11 +492,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Convert item weight to needed weight based on config weight unit dimensions
-     *
-     * @param float $weight
-     * @param string|bool $configWeightUnit
      */
-    protected function _getWeight(?float $weight, bool $maxWeight = false, bool|string|null $configWeightUnit = false): float
+    protected function _getWeight(?float $weight, bool $maxWeight = false, ?string $configWeightUnit = null): float
     {
         if ($maxWeight) {
             $configWeightUnit = Mage_Core_Model_Locale::WEIGHT_KILOGRAM;
@@ -659,11 +654,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Convert item dimension to needed dimension based on config dimension unit of measure
-     *
-     * @param float $dimension
-     * @param string|bool $configWeightUnit
      */
-    protected function _getDimension(?float $dimension, bool|string|null $configWeightUnit = false): float
+    protected function _getDimension(?float $dimension, ?string $configWeightUnit = null): float
     {
         if (!$configWeightUnit) {
             $configWeightUnit = $this->getCodeValue('dimensions_variables', (string) $this->getConfigData('unit_of_measure'));
@@ -1457,8 +1449,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Get tracking
+     * @param array<string>|string|null $trackings
      */
-    public function getTracking(mixed $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
+    public function getTracking(array|string|null $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];

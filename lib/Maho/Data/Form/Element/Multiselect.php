@@ -30,11 +30,8 @@ class Multiselect extends AbstractElement
         $this->setSize(10);
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getName(): false|string|null
+    public function getName(): string
     {
         $name = parent::getName();
         if (!str_contains((string) $name, '[]')) {

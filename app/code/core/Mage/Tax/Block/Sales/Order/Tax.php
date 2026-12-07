@@ -292,13 +292,13 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
         return $this->_order;
     }
 
-    public function getLabelProperties(): mixed
+    public function getLabelProperties(): string
     {
-        return $this->getParentBlock()->getLabelProperties();
+        return (string) $this->getParentBlock()->getLabelProperties();
     }
 
-    public function getValueProperties(): mixed
+    public function getValueProperties(): string
     {
-        return $this->getParentBlock()->getValueProperties();
+        return (string) $this->getParentBlock()->getValueProperties();
     }
 }

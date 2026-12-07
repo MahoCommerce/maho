@@ -56,12 +56,14 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
 
     /**
      * Retrieve uploader block
-     *
-     * @return Mage_Adminhtml_Block_Uploader_Multiple|array<mixed>
      */
-    public function getUploader(): array|false|Mage_Core_Block_Abstract|null
+    public function getUploader(): Mage_Adminhtml_Block_Uploader_Abstract
     {
-        return $this->getChild('uploader');
+        $uploader = $this->getChild('uploader');
+        if (!$uploader instanceof Mage_Adminhtml_Block_Uploader_Abstract) {
+            throw new \RuntimeException('The gallery block has no uploader child block.');
+        }
+        return $uploader;
     }
 
     /**

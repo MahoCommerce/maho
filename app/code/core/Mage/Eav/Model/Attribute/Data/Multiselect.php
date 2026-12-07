@@ -8,19 +8,15 @@
  * @package Mage_Eav
  */
 
-/**
- * @phpstan-import-type InputValue from Mage_Eav_Model_Attribute_Data_Abstract
- * @phpstan-import-type OutputValue from Mage_Eav_Model_Attribute_Data_Abstract
- */
 class Mage_Eav_Model_Attribute_Data_Multiselect extends Mage_Eav_Model_Attribute_Data_Select
 {
     /**
      * Extract data from request and return value
      *
-     * @return InputValue
+     * @return array<int|string, scalar|null>|false
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|false
     {
         $values = $this->_getRequestValue($request);
         if ($values !== false && !is_array($values)) {
@@ -45,11 +41,11 @@ class Mage_Eav_Model_Attribute_Data_Multiselect extends Mage_Eav_Model_Attribute
      * Return formatted attribute value from entity model
      *
      * @param string $format
-     * @return OutputValue
+     * @return array<int|string, int|string>|string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
+    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
     {
         $values = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         if (!is_array($values)) {

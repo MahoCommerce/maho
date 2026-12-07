@@ -108,10 +108,9 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Set customer id
      *
-     * @param int|null $id
      * @return $this
      */
-    public function setCustomerId(int|string|null $id): static
+    public function setCustomerId(?int $id): static
     {
         $this->setData('customer_id', $id);
         return $this;
@@ -144,16 +143,14 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Get customer group id
      * If customer is not logged in system, 'not logged in' group id will be returned
-     *
-     * @return int
      */
-    public function getCustomerGroupId(): int|string|null
+    public function getCustomerGroupId(): int
     {
         if ($this->getData('customer_group_id')) {
-            return $this->getData('customer_group_id');
+            return (int) $this->getData('customer_group_id');
         }
         if ($this->isLoggedIn() && $this->getCustomer()) {
-            return $this->getCustomer()->getGroupId();
+            return (int) $this->getCustomer()->getGroupId();
         }
         return Mage_Customer_Model_Group::NOT_LOGGED_IN_ID;
     }

@@ -20,7 +20,7 @@ interface Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Interface
      *
      * @abstract
      */
-    public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column): mixed;
+    public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column): static;
 
     /**
      * Returns row associated with the renderer

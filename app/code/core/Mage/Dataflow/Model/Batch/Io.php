@@ -102,10 +102,8 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Write string
-     *
-     * @param string $string
      */
-    public function write(mixed $string): int|false
+    public function write(string $string): int|false
     {
         $this->_fileSize += strlen($string);
         return $this->getIoAdapter()->streamWrite($string);

@@ -30,14 +30,12 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
      * Retrieve region name
      *
      * If name is no declared, then default_name is used
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
         $name = $this->getData('name');
         $name ??= $this->getData('default_name');
-        return $name;
+        return $name === null ? null : (string) $name;
     }
 
     /**

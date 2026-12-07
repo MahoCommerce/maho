@@ -205,10 +205,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
                     }
                 }
 
-                uasort($this->_comparableAttributes, function (Mage_Eav_Model_Entity_Attribute_Abstract|false $a, Mage_Eav_Model_Entity_Attribute_Abstract|false $b) use ($attributeSortInfo) {
-                    /** @var Mage_Eav_Model_Entity_Attribute_Abstract $a */
-                    /** @var Mage_Eav_Model_Entity_Attribute_Abstract $b */
-
+                uasort($this->_comparableAttributes, function (Mage_Eav_Model_Entity_Attribute_Abstract $a, Mage_Eav_Model_Entity_Attribute_Abstract $b) use ($attributeSortInfo): int {
                     $aSort = $attributeSortInfo[$a->getAttributeCode()]; // contains group_id, group_sort, sort
                     $bSort = $attributeSortInfo[$b->getAttributeCode()]; // contains group_id, group_sort, sort
 

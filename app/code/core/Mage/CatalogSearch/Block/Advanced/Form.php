@@ -62,9 +62,9 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
     /**
      * Retrieve search string for given field from request
      *
-     * @return mixed|string
+     * @return array<mixed>|string|null
      */
-    public function getAttributeValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?string $part = null): mixed
+    public function getAttributeValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?string $part = null): array|string|null
     {
         $value = $this->getRequest()->getQuery($attribute->getAttributeCode());
         if ($part && $value) {

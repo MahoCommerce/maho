@@ -165,12 +165,9 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
         return $this->getItem()->getOrderItem();
     }
 
-    /**
-     * @return string
-     */
-    public function getValueHtml(Mage_Sales_Model_Order_DocumentItemInterface|Mage_Sales_Model_Order_Item $item): ?string
+    public function getValueHtml(Mage_Sales_Model_Order_DocumentItemInterface|Mage_Sales_Model_Order_Item $item): string
     {
-        $result = $this->escapeHtml($item->getName());
+        $result = (string) $this->escapeHtml($item->getName());
         if (!$this->isShipmentSeparately($item)) {
             if ($attributes = $this->getSelectionAttributes($item)) {
                 $result =  sprintf('%d', $attributes['qty']) . ' x ' . $result;

@@ -110,10 +110,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * Payment ID filter setter
      * Can take either the integer id or the payment instance
      *
-     * @param Mage_Sales_Model_Order_Payment|int $payment
      * @return $this
      */
-    public function addPaymentIdFilter(int|Mage_Sales_Model_Order_Payment|string|null $payment): static
+    public function addPaymentIdFilter(Mage_Sales_Model_Order_Payment|int $payment): static
     {
         $id = $payment;
         if (is_object($payment)) {

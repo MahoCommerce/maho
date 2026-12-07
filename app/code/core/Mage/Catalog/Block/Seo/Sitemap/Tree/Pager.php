@@ -19,7 +19,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
     protected bool $_showPerPage     = false;
     protected int $_lastPageNumber  = 1;
     protected int $_totalNum        = 0;
-    protected int|float $_firstNum        = 0;
+    protected int $_firstNum        = 0;
     protected int $_lastNum         = 1;
 
     /**
@@ -38,15 +38,12 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return 1;
     }
 
-    /**
-     * @return int
-     */
     #[\Override]
-    public function getLimit(): int|string
+    public function getLimit(): int
     {
         $limits = $this->getAvailableLimit();
         $limits = array_keys($limits);
-        return $limits[0];
+        return (int) $limits[0];
     }
 
     /**
@@ -60,20 +57,16 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this;
     }
 
-    /**
-     * @return int
-     */
     #[\Override]
-    public function getFirstNum(): int|float
+    public function getFirstNum(): int
     {
         return $this->_firstNum + 1;
     }
 
     /**
-     * @param int $firstNum
      * @return $this
      */
-    public function setFirstNum(float|int $firstNum): static
+    public function setFirstNum(int $firstNum): static
     {
         $this->_firstNum = $firstNum;
         return $this;

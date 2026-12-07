@@ -474,9 +474,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Retrieve child block by name
      *
-     * @param  string $name
+     * @return ($name is '' ? array<string, Mage_Core_Block_Abstract> : Mage_Core_Block_Abstract|false)
      */
-    public function getChild(false|string $name = ''): mixed
+    public function getChild(false|string $name = ''): array|Mage_Core_Block_Abstract|false
     {
         if ($name === '') {
             return $this->_children;
@@ -589,10 +589,9 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Insert child block
      *
-     * @param   Mage_Core_Block_Abstract|string $block
-     * @return  object $this
+     * @return $this
      */
-    public function insert(Mage_Core_Block_Abstract|string|null $block, string $siblingName = '', bool $after = false, string $alias = ''): object
+    public function insert(Mage_Core_Block_Abstract|string|null $block, string $siblingName = '', bool $after = false, string $alias = ''): static
     {
         if (is_string($block)) {
             $block = $this->getLayout()->getBlock($block);
@@ -800,10 +799,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Produce and return block's html output
      *
      * It is a final method, but you can override _toHtml() method in descendants if needed.
-     *
-     * @return string
      */
-    final public function toHtml(): ?string
+    final public function toHtml(): string
     {
         $blockName = $this->getNameInLayout() ?: static::class;
         $timerName = 'BLOCK:render:' . $blockName;
@@ -843,9 +840,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
                 'core_block_abstract_to_html_after',
                 ['block' => $this, 'transport' => self::$_transportObject],
             );
-            $html = self::$_transportObject->getHtml();
-
-            return $html;
+            return (string) self::$_transportObject->getHtml();
         } finally {
             \Maho\Profiler::stop($timerName);
         }
@@ -863,10 +858,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Override this method in descendants to produce html
-     *
-     * @return string
      */
-    protected function _toHtml(): false|string|null
+    protected function _toHtml(): string
     {
         return '';
     }
@@ -982,7 +975,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Retrieve formatting date
      */
-    public function formatDate(DateTime|DateTimeImmutable|DateTimeInterface|int|string|null $date = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
+    public function formatDate(DateTimeInterface|int|string|null $date = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');
@@ -1334,10 +1327,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Load block html from cache storage
-     *
-     * @return string|array<mixed> | false
      */
-    protected function _loadCache(): array|false|float|int|string|null
+    protected function _loadCache(): string|false
     {
         if (is_null($this->getCacheLifetime()) || !$this->_getApp()->useCache(self::CACHE_GROUP)) {
             return false;
@@ -1346,14 +1337,14 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         /** @var Mage_Core_Model_Session $session */
         $session = Mage::getSingleton('core/session');
         $cacheData = $this->_getApp()->loadCache($cacheKey);
-        if ($cacheData) {
-            $cacheData = str_replace(
-                $this->_getFormKeyPlaceholder($cacheKey),
-                $session->getFormKey(),
-                $cacheData,
-            );
+        if (!is_string($cacheData)) {
+            return false;
         }
-        return $cacheData;
+        return str_replace(
+            $this->_getFormKeyPlaceholder($cacheKey),
+            $session->getFormKey(),
+            $cacheData,
+        );
     }
 
     /**
@@ -1415,13 +1406,13 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Collect and retrieve items tags.
      * Item should implement Mage_Core_Model_Abstract::getCacheIdTags method
      *
-     * @param iterable<Mage_Core_Model_Abstract> $items
+     * @param iterable<Mage_Core_Model_Abstract>|null $items
      * @return list<string>
      */
-    public function getItemsTags(iterable|Mage_Catalog_Model_Resource_Product_Collection|null $items): array
+    public function getItemsTags(?iterable $items): array
     {
         $tags = [];
-        foreach ($items as $item) {
+        foreach ($items ?? [] as $item) {
             $itemTags = $item->getCacheIdTags();
             if ($itemTags === false) {
                 continue;

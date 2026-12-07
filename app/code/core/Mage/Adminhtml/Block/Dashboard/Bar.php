@@ -44,21 +44,14 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
 
     /**
      * Formatting value specific for this store
-     *
-     * @param float $price
-     * @return string
      */
-    public function format(?float $price): mixed
+    public function format(?float $price): string
     {
         $formatted = $this->getCurrency()->format($price, [], false);
         $formatter = new NumberFormatter(Mage::app()->getLocale()->getLocaleCode(), NumberFormatter::DECIMAL);
         $decimalSeparator = $formatter->getSymbol(NumberFormatter::DECIMAL_SEPARATOR_SYMBOL) ?: '.';
 
-        if (str_contains($formatted, $decimalSeparator)) {
-            $formatted = strstr($formatted, $decimalSeparator, true);
-        }
-
-        return $formatted;
+        return explode($decimalSeparator, $formatted, 2)[0];
     }
 
     /**

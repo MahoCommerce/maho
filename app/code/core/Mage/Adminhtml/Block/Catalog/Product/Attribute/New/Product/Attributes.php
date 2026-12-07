@@ -64,7 +64,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_New_Product_Attributes exte
     }
 
     #[\Override]
-    protected function _toHtml(): ?string
+    protected function _toHtml(): string
     {
         parent::_toHtml();
         return $this->getForm()->getElement('group_fields')->getChildrenHtml();

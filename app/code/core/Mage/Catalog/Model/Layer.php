@@ -147,9 +147,9 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      *
      * @return $this
      */
-    public function setCurrentCategory(float|int|Mage_Catalog_Model_Category|string $category): static
+    public function setCurrentCategory(Mage_Catalog_Model_Category|int $category): static
     {
-        if (is_numeric($category)) {
+        if (is_int($category)) {
             $category = Mage::getModel('catalog/category')->load($category);
         }
         if (!$category instanceof Mage_Catalog_Model_Category) {

@@ -211,9 +211,8 @@ class Template
      * header/footer.
      *
      * @param array<int, string> $construction
-     * @return mixed|string
      */
-    public function templateDirective(array $construction): mixed
+    public function templateDirective(array $construction): string
     {
         // Processing of {template config_path=... [...]} statement
         $templateParameters = $this->_getIncludeParameters($construction[2]);
@@ -224,7 +223,7 @@ class Template
             $configPath = $templateParameters['config_path'];
             unset($templateParameters['config_path']);
             $templateParameters = array_merge_recursive($templateParameters, $this->_templateVars);
-            $replacedValue = ($this->getTemplateProcessor())($configPath, $templateParameters);
+            $replacedValue = (string) ($this->getTemplateProcessor())($configPath, $templateParameters);
         }
         return $replacedValue;
     }

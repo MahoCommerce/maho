@@ -150,10 +150,8 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * Return price. If $flag is true and price is percent
      *  return converted percent to price
-     *
-     * @return float|int
      */
-    public function getPrice(bool $flag = false): float|int|null
+    public function getPrice(bool $flag = false): ?float
     {
         $price = Mage::helper('catalog')->deriveOptionPrice($this, $this->getPriceStoreId() ?? $this->getStoreId());
         if ($flag && $this->getPriceType() == 'percent') {

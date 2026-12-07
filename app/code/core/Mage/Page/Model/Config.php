@@ -72,11 +72,8 @@ class Mage_Page_Model_Config
 
     /**
      * Retrieve page layout by code
-     *
-     * @param string $layoutCode
-     * @return \Maho\DataObject|false
      */
-    public function getPageLayout(false|string|null $layoutCode): Maho\DataObject|false
+    public function getPageLayout(string $layoutCode): Maho\DataObject|false
     {
         $this->_initPageLayouts();
 

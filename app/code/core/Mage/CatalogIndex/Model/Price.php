@@ -31,10 +31,7 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
         $this->_getResource()->setCustomerGroupId(Mage::helper('customer')->getCurrentGroupId());
     }
 
-    /**
-     * @return float|int
-     */
-    public function getMaxValue(Mage_Eav_Model_Entity_Attribute $attribute, Maho\Db\Select $entityIdsFilter): float|int|null
+    public function getMaxValue(Mage_Eav_Model_Entity_Attribute $attribute, Maho\Db\Select $entityIdsFilter): float
     {
         return $this->_getResource()->getMaxValue($attribute, $entityIdsFilter);
     }

@@ -143,11 +143,9 @@ class Mage_Downloadable_DownloadController extends Mage_Core_Controller_Front_Ac
 
     /**
      * Download link action
-     *
-     * @return Mage_Core_Controller_Varien_Action|null
      */
     #[Maho\Config\Route('/downloadable/download/link/{id}', name: 'downloadable.download.link', methods: ['GET'])]
-    public function linkAction(): Mage_Core_Controller_Varien_Action|static|null
+    public function linkAction(): ?static
     {
         // The hash is the only credential on a shareable link, and hashes issued before the
         // random ones were derived from a timestamp, so cap the guesses against them.

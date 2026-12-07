@@ -93,9 +93,10 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
      * Get option value
      */
     #[\Override]
-    public function getValue(): mixed
+    public function getValue(): ?string
     {
-        return $this->_getData('value');
+        $value = $this->getData('value');
+        return $value === null ? null : (string) $value;
     }
 
     /**

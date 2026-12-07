@@ -10,7 +10,6 @@
 
 /**
  * @phpstan-import-type InputValue from Mage_Eav_Model_Attribute_Data_Abstract
- * @phpstan-import-type OutputValue from Mage_Eav_Model_Attribute_Data_Abstract
  */
 class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_Abstract
 {
@@ -22,10 +21,10 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
     /**
      * Extract data from request and return value
      *
-     * @return InputValue
+     * @return array<int|string, scalar|null>|false
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|false
     {
         if ($this->getIsAjaxRequest()) {
             return false;
@@ -250,11 +249,11 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * Return formatted attribute value from entity model
      *
      * @param string $format
-     * @return OutputValue
+     * @return array<int|string, int|string>|string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
+    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
     {
         $output = '';
         $value  = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());

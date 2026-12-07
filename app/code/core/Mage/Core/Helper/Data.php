@@ -90,9 +90,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert and format price value for current application store
      *
-     * @param   float|array<mixed> $value
+     * @return float|string the formatted string when $format is true
      */
-    public static function currency(array|float|int|string|null $value, bool $format = true, bool $includeContainer = true): mixed
+    public static function currency(float|int|string|null $value, bool $format = true, bool $includeContainer = true): float|string
     {
         return self::currencyByStore($value, null, $format, $includeContainer);
     }
@@ -100,10 +100,9 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert and format price value for specified store
      *
-     * @param   float|array<mixed> $value
-     * @param   int|Mage_Core_Model_Store $store
+     * @return float|string the formatted string when $format is true
      */
-    public static function currencyByStore(array|float|int|null $value, int|Mage_Core_Model_Store|null $store = null, bool $format = true, bool $includeContainer = true): float|string
+    public static function currencyByStore(float|int|null $value, int|Mage_Core_Model_Store|null $store = null, bool $format = true, bool $includeContainer = true): float|string
     {
         try {
             if (!($store instanceof Mage_Core_Model_Store)) {
@@ -164,7 +163,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      * @param   string                      $format   See Mage_Core_Model_Locale::FORMAT_TYPE_* constants
      * @param   bool                        $withTime Whether to include time
      */
-    public function formatDate(DateTime|DateTimeImmutable|DateTimeInterface|int|string|null $date = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
+    public function formatDate(DateTimeInterface|int|string|null $date = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $withTime = false): string
     {
         return $this->formatTimezoneDate($date, $format, $withTime);
     }
@@ -243,13 +242,11 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Format time using current locale options
-     *
-     * @return  string
      */
-    public function formatTime(DateTimeImmutable|DateTimeInterface|string|null $time = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false): DateTimeInterface|false|string|null
+    public function formatTime(DateTimeInterface|string|null $time = null, string $format = Mage_Core_Model_Locale::FORMAT_TYPE_SHORT, bool $showDate = false): string
     {
         if (!in_array($format, $this->_allowedFormats, true)) {
-            return $time;
+            return is_string($time) ? $time : '';
         }
 
         $locale = Mage::app()->getLocale();
@@ -284,7 +281,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
             $date->getTimezone(),
         );
 
-        return $formatter->format($date);
+        return (string) $formatter->format($date);
     }
 
     /**
@@ -386,7 +383,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Generate salted hash from password
      */
-    public function getHash(#[\SensitiveParameter] string $password, bool|int|string $salt = false): string
+    public function getHash(#[\SensitiveParameter] string $password, false|int|string $salt = false): string
     {
         return $this->getEncryptor()->getHash($password, $salt);
     }
@@ -440,12 +437,10 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve store identifier
-     *
-     * @return  int
      */
-    public function getStoreId(Mage_Core_Model_Store|bool|int|string|null $store = null): int|string|null
+    public function getStoreId(Mage_Core_Model_Store|bool|int|string|null $store = null): int
     {
-        return Mage::app()->getStore($store)->getId();
+        return (int) Mage::app()->getStore($store)->getId();
     }
 
     public function removeAccents(string $string, bool $german = false): string
@@ -824,9 +819,9 @@ XML;
      * UnEscapes CSV data
      *
      * @param array<mixed>|null $data
-     * @return mixed array
+     * @return array<mixed>|null
      */
-    public function unEscapeCSVData(?array $data): mixed
+    public function unEscapeCSVData(?array $data): ?array
     {
         if (is_array($data) && Mage::getStoreConfigFlag(Mage_ImportExport_Model_Export_Adapter_Csv::CONFIG_ESCAPING_FLAG)) {
             foreach ($data as $key => $value) {

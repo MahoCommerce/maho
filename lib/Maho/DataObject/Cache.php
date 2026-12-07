@@ -102,12 +102,8 @@ class Cache
 
     /**
      * Load an object from registry
-     *
-     * @param string|object $idx
-     * @param object $default
-     * @return object
      */
-    public function load(object|string|null $idx, ?object $default = null): mixed
+    public function load(?string $idx, ?object $default = null): ?object
     {
         if (isset($this->_references[$idx])) {
             $idx = $this->_references[$idx];

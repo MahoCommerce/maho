@@ -311,7 +311,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Get Rule label by specified store
      */
-    public function getStoreLabel(Mage_Core_Model_Store|bool|int|null $store = null): string|false
+    public function getStoreLabel(Mage_Core_Model_Store|int|null $store = null): ?string
     {
         $storeId = Mage::app()->getStore($store)->getId();
         $labels = $this->getStoreLabels();
@@ -323,7 +323,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
             return $labels[0];
         }
 
-        return false;
+        return null;
     }
 
     /**
@@ -474,16 +474,11 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Return id for address
-     *
-     * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  string
      */
-    private function _getAddressId(mixed $address): int|string|null
+    private function _getAddressId(Mage_Sales_Model_Quote_Address $address): ?int
     {
-        if ($address instanceof Mage_Sales_Model_Quote_Address) {
-            return $address->getId();
-        }
-        return $address;
+        $id = $address->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**

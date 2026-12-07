@@ -38,13 +38,11 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve last prepare at timestamp
-     *
-     * @return string|false
+     * Retrieve last prepare at timestamp, or 0 when there was none
      */
-    public function getPrepareAt(): mixed
+    public function getPrepareAt(): int
     {
-        return Mage::app()->loadCache('log_visitor_online_prepare_at');
+        return (int) Mage::app()->loadCache('log_visitor_online_prepare_at');
     }
 
     /**
@@ -62,12 +60,10 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve data update Frequency in second
-     *
-     * @return int
      */
-    public function getUpdateFrequency(): mixed
+    public function getUpdateFrequency(): int
     {
-        return Mage::getStoreConfig(self::XML_PATH_UPDATE_FREQUENCY);
+        return Mage::getStoreConfigAsInt(self::XML_PATH_UPDATE_FREQUENCY);
     }
 
     /**

@@ -51,7 +51,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     /**
      * Attribute id cache
      *
-     * @var array<string, int|string|false>
+     * @var array<string, ?int>
      */
     protected array $_attributeIdCache            = [];
 
@@ -121,12 +121,11 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Get attribute name
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
-        return $this->_getData('attribute_code');
+        $value = $this->getData('attribute_code');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -171,9 +170,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $this->setData('attribute_model', $data);
     }
 
-    public function getAttributeModel(): mixed
+    public function getAttributeModel(): ?string
     {
-        return $this->_getData('attribute_model');
+        $value = $this->getData('attribute_model');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -184,65 +184,71 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $this->setData('backend_type', $data);
     }
 
-    public function getBackendType(): mixed
+    public function getBackendType(): ?string
     {
-        return $this->_getData('backend_type');
+        $value = $this->getData('backend_type');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * @return $this
      */
-    public function setBackendModel(mixed $data): static
+    public function setBackendModel(?string $data): static
     {
         return $this->setData('backend_model', $data);
     }
 
-    public function getBackendModel(): mixed
+    public function getBackendModel(): ?string
     {
-        return $this->_getData('backend_model');
+        $value = $this->getData('backend_model');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * @return $this
      */
-    public function setBackendTable(mixed $data): static
+    public function setBackendTable(?string $data): static
     {
         return $this->setData('backend_table', $data);
     }
 
-    public function getIsVisibleOnFront(): mixed
+    public function getIsVisibleOnFront(): ?bool
     {
-        return $this->_getData('is_visible_on_front');
+        $value = $this->getData('is_visible_on_front');
+        return $value === null ? null : (bool) $value;
     }
 
-    public function getDefaultValue(): mixed
+    public function getDefaultValue(): ?string
     {
-        return $this->_getData('default_value');
+        $value = $this->getData('default_value');
+        return $value === null ? null : (string) $value;
     }
 
-    public function getAttributeSetId(): mixed
+    public function getAttributeSetId(): ?int
     {
-        return $this->_getData('attribute_set_id');
+        $value = $this->getData('attribute_set_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**
      * @return $this
      */
-    public function setAttributeSetId(int|string|null $id): static
+    public function setAttributeSetId(?int $id): static
     {
         $this->_data['attribute_set_id'] = $id;
         return $this;
     }
 
-    public function getEntityTypeId(): mixed
+    public function getEntityTypeId(): ?int
     {
-        return $this->_getData('entity_type_id');
+        $value = $this->getData('entity_type_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**
      * @return $this
      */
-    public function setEntityTypeId(int|string|null $id): static
+    public function setEntityTypeId(?int $id): static
     {
         $this->_data['entity_type_id'] = $id;
         return $this;
@@ -480,13 +486,14 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Return attribute id
-     *
-     * @return int
      */
-    public function getIdByCode(string $entityType, string $code): false|int|string
+    public function getIdByCode(string $entityType, string $code): ?int
     {
         $k = "{$entityType}|{$code}";
-        $this->_attributeIdCache[$k] ??= $this->_getResource()->getIdByCode($entityType, $code);
+        if (!array_key_exists($k, $this->_attributeIdCache)) {
+            $id = $this->_getResource()->getIdByCode($entityType, $code);
+            $this->_attributeIdCache[$k] = $id === null ? null : (int) $id;
+        }
         return $this->_attributeIdCache[$k];
     }
 

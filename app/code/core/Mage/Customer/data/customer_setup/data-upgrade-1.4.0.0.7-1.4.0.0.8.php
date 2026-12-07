@@ -165,7 +165,7 @@ foreach ($attributes as $attributeCode => $data) {
     /** @var Mage_Customer_Model_Attribute $attribute */
     $attribute = $eavConfig->getAttribute('customer', $attributeCode);
     $website = $store->getWebsite();
-    if ($website !== false) {
+    if ($website !== null) {
         $attribute->setWebsite($website);
     }
     $attribute->addData($data);
@@ -325,7 +325,7 @@ $attributes = [
 foreach ($attributes as $attributeCode => $data) {
     $attribute = $eavConfig->getAttribute('customer_address', $attributeCode);
     $website = $store->getWebsite();
-    if ($website !== false) {
+    if ($website !== null) {
         $attribute->setWebsite($website);
     }
     $attribute->addData($data);

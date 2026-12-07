@@ -171,7 +171,7 @@ class Mage_CatalogRule_Model_Observer
             $this->_rulePrices[$key] = $rulePrice;
         }
         if ($this->_rulePrices[$key] !== false) {
-            $finalPrice = min($product->getData('final_price'), $this->_rulePrices[$key]);
+            $finalPrice = (float) min($product->getData('final_price'), $this->_rulePrices[$key]);
             $product->setFinalPrice($finalPrice);
         }
         return $this;
@@ -216,7 +216,7 @@ class Mage_CatalogRule_Model_Observer
                 $this->_rulePrices[$key] = $rulePrice;
             }
             if ($this->_rulePrices[$key] !== false) {
-                $finalPrice = min($product->getData('final_price'), $this->_rulePrices[$key]);
+                $finalPrice = (float) min($product->getData('final_price'), $this->_rulePrices[$key]);
                 $product->setFinalPrice($finalPrice);
             }
         }

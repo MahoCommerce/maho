@@ -247,10 +247,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Group model factory
-     *
-     * @param string|array<mixed> $type Option type
      */
-    public function groupFactory(array|bool|int|string|null $type): Mage_Catalog_Model_Product_Option_Type_Default
+    public function groupFactory(?string $type): Mage_Catalog_Model_Product_Option_Type_Default
     {
         $group = $this->getGroupByType($type);
         if (!empty($group)) {

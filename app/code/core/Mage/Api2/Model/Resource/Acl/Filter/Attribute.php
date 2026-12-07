@@ -27,7 +27,7 @@ class Mage_Api2_Model_Resource_Acl_Filter_Attribute extends Mage_Core_Model_Reso
     /**
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operation
      */
-    public function getAllowedAttributes(string $userType, string $resourceId, string $operation): string|bool|null
+    public function getAllowedAttributes(string $userType, string $resourceId, string $operation): string|false|null
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getMainTable(), 'allowed_attributes')

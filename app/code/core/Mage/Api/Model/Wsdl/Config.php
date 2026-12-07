@@ -138,7 +138,7 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
      * Return Xml of node as string
      */
     #[\Override]
-    public function getXmlString(): bool|string
+    public function getXmlString(): string|false
     {
         return $this->getNode()->asXML();
     }

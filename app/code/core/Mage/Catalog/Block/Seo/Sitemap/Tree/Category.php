@@ -15,7 +15,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
     protected ?string $_storeRootCategoryPath = '';
     protected int $_storeRootCategoryLevel = 0;
     protected int $_total = 0;
-    protected int|float $_from = 0;
+    protected int $_from = 0;
     protected int $_to = 0;
     protected int $_currentPage = 0;
     /**
@@ -141,11 +141,8 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Return level of indent
-     *
-     * @param Mage_Catalog_Model_Category $item
-     * @return int
      */
-    public function getLevel(?Mage_Catalog_Model_Category $item, int $delta = 1): int|float
+    public function getLevel(Mage_Catalog_Model_Category $item, int $delta = 1): int
     {
         return (int) ($item->getLevel() - $this->_storeRootCategoryLevel - 1) * $delta;
     }

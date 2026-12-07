@@ -46,12 +46,10 @@ class Observer extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
-        return $this->getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     /**

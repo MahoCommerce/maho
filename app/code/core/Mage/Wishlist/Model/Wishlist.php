@@ -93,7 +93,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     public function loadByCustomer(int|Mage_Customer_Model_Customer|null $customer, bool $create = false): static
     {
         if ($customer instanceof Mage_Customer_Model_Customer) {
-            $customerId = $customer->getId();
+            $customerId = (int) $customer->getId();
         } else {
             $customerId = (int) $customer;
         }
@@ -123,13 +123,11 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Get wishlist store identifier
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
         if (!$this->hasStoreId()) {
-            return Mage::app()->getStore()->getId();
+            return (int) Mage::app()->getStore()->getId();
         }
         return (int) $this->_getData('store_id');
     }
@@ -176,13 +174,11 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve wishlist name
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): string
     {
-        $name = $this->_getData('name');
-        if (!strlen((string) $name)) {
+        $name = (string) $this->getData('name');
+        if ($name === '') {
             return Mage::helper('wishlist')->getDefaultWishlistName();
         }
         return $name;
@@ -231,10 +227,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     /**
      * Set customer id
      *
-     * @param int $customerId
      * @return $this
      */
-    public function setCustomerId(int|string|null $customerId): static
+    public function setCustomerId(?int $customerId): static
     {
         return $this->setData($this->_getResource()->getCustomerIdFieldName(), $customerId);
     }
@@ -408,9 +403,9 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Returns new item or string on error.
      *
      * @param int|Mage_Catalog_Model_Product $product
-     * @return Mage_Wishlist_Model_Item|string
+     * @param \Maho\DataObject|array<string, mixed>|string|null $buyRequest
      */
-    public function addNewItem(int|Mage_Catalog_Model_Product|null $product, mixed $buyRequest = null, bool $forciblySetQty = false): Mage_Wishlist_Model_Item|string|null
+    public function addNewItem(int|Mage_Catalog_Model_Product|null $product, \Maho\DataObject|array|string|null $buyRequest = null, bool $forciblySetQty = false): Mage_Wishlist_Model_Item|string|null
     {
         if (is_array($buyRequest)) {
             $buyRequest = new \Maho\DataObject($buyRequest);

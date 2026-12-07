@@ -248,10 +248,10 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name A qualified identifier.
      * @return string A unique correlation name.
      */
-    protected function _uniqueCorrelation(Expr|Select|array|string $name): ?string
+    protected function _uniqueCorrelation(Expr|Select|array|string $name): string
     {
         if (is_array($name)) {
-            $name = array_last($name);
+            $name = array_last($name) ?? '';
         }
 
         // Extract just the table name if it includes a Expr or Select (subquery)

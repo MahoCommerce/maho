@@ -46,11 +46,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Retrieve Product Type Code
-     *
-     * @return string
      */
     #[\Override]
-    public function getTypeId(): mixed
+    public function getTypeId(): string
     {
         if (is_null($this->_typeId)) {
             Mage::throwException(Mage::helper('catalog')->__('A product type is not defined for the indexer.'));
@@ -152,7 +150,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * @param array<int>|null $entityIds the product IDs to index, or null for all products
      * @return $this
      */
-    protected function _prepareFinalPriceData(array|int|null $entityIds = null): static
+    protected function _prepareFinalPriceData(?array $entityIds = null): static
     {
         $this->_prepareDefaultFinalPriceTable();
 

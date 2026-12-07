@@ -116,10 +116,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve option text by option value
-     *
-     * @return string
      */
-    public static function getOptionText(string $optionId): mixed
+    public static function getOptionText(string $optionId): ?string
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;

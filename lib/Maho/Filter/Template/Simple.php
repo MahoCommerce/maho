@@ -41,9 +41,9 @@ class Simple extends DataObject
      *
      * @param array<int, string> $matches
      */
-    protected function _filterDataItem(array $matches): mixed
+    protected function _filterDataItem(array $matches): string
     {
-        return $this->getData($matches[1]);
+        return (string) $this->getData($matches[1]);
     }
 
     /**

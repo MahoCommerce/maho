@@ -111,7 +111,8 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
             $this->setGuiData(serialize($this->getGuiData()));
         }
 
-        if ($this->_getResource()->isProfileExists($this->getName(), $this->getId())) {
+        $id = $this->getId();
+        if ($this->_getResource()->isProfileExists($this->getName(), $id === null ? null : (int) $id)) {
             Mage::throwException(Mage::helper('dataflow')->__('Profile with the same name already exists.'));
         }
         return $this;

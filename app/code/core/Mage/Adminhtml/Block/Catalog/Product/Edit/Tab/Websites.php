@@ -41,12 +41,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Get ID of current product
-     *
-     * @return int
      */
-    public function getProductId(): int|string|null
+    public function getProductId(): ?int
     {
-        return $this->getProduct()->getId();
+        $id = $this->getProduct()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**
@@ -61,10 +60,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Returns whether product associated with website with $websiteId
-     *
-     * @param int $websiteId
      */
-    public function hasWebsite(int|string|null $websiteId): bool
+    public function hasWebsite(int $websiteId): bool
     {
         return in_array($websiteId, $this->getProduct()->getWebsiteIds());
     }

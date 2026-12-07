@@ -889,7 +889,7 @@ class Mage_Core_Model_App
      *
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStore(bool|int|Mage_Core_Model_Store|string|null $id = null): ?Mage_Core_Model_Store
+    public function getStore(bool|int|Mage_Core_Model_Store|string|null $id = null): Mage_Core_Model_Store
     {
         $this->_isInstalled ??= Mage::isInstalled();
 
@@ -898,7 +898,7 @@ class Mage_Core_Model_App
         }
 
         if ($id === true && $this->isSingleStoreMode()) {
-            return $this->_store;
+            return $this->_getDefaultStore();
         }
 
         if (!isset($id) || $id === '' || $id === true) {
@@ -985,10 +985,9 @@ class Mage_Core_Model_App
     /**
      * Retrieve application website object
      *
-     * @param null|Mage_Core_Model_Website|true|int|string|array<mixed> $id
-     * @return Mage_Core_Model_Website
+     * @param null|Mage_Core_Model_Website|true|int|string $id
      */
-    public function getWebsite(array|bool|int|Mage_Core_Model_Website|string|null $id = null): ?Mage_Core_Model_Website
+    public function getWebsite(bool|int|Mage_Core_Model_Website|string|null $id = null): ?Mage_Core_Model_Website
     {
         if (is_null($id)) {
             $id = $this->getStore()->getWebsiteId();
@@ -1107,10 +1106,8 @@ class Mage_Core_Model_App
 
     /**
      * Retrieve helper object
-     *
-     * @return Mage_Core_Helper_Abstract
      */
-    public function getHelper(string $name): false|Mage_Core_Helper_Abstract|null
+    public function getHelper(string $name): Mage_Core_Helper_Abstract|false
     {
         return Mage::helper($name);
     }

@@ -147,10 +147,9 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
      * Set Active Tab
      * Tab has to be not hidden and can show
      *
-     * @param string|array<mixed> $tabId
      * @return $this
      */
-    public function setActiveTab(array|string|null $tabId): static
+    public function setActiveTab(string $tabId): static
     {
         if (isset($this->_tabs[$tabId]) && $this->canShowTab($this->_tabs[$tabId])
             && !$this->getTabIsHidden($this->_tabs[$tabId])
@@ -261,7 +260,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * @param \Maho\DataObject|(Mage_Core_Block_Abstract&Mage_Adminhtml_Block_Widget_Tab_Interface) $tab
      */
-    public function getTabId(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab, bool $withPrefix = true): string
+    public function getTabId(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab, bool $withPrefix = true): string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return ($withPrefix ? $this->getId() . '_' : '') . $tab->getTabId();
@@ -269,10 +268,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
         return ($withPrefix ? $this->getId() . '_' : '') . $tab->getId();
     }
 
-    /**
-     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     */
-    public function canShowTab(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): bool
+    public function canShowTab(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): bool
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->canShowTab();
@@ -280,72 +276,54 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
         return true;
     }
 
-    /**
-     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return bool
-     */
-    public function getTabIsHidden(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): ?bool
+    public function getTabIsHidden(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): bool
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             return $tab->isHidden();
         }
-        return $tab->getIsHidden();
+        return (bool) $tab->getIsHidden();
     }
 
-    /**
-     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return string
-     */
-    public function getTabUrl(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): ?string
+    public function getTabUrl(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             if (method_exists($tab, 'getTabUrl')) {
-                return $tab->getTabUrl();
+                return (string) $tab->getTabUrl();
             }
             return '#';
         }
         if (!is_null($tab->getUrl())) {
-            return $tab->getUrl();
+            return (string) $tab->getUrl();
         }
         return '#';
     }
 
     /**
      * Return the tab title, escaped for an HTML attribute. Existing entities are not encoded again.
-     *
-     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
      */
-    public function getTabTitle(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): string
+    public function getTabTitle(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): string
     {
         $title = $tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface ? $tab->getTabTitle() : $tab->getTitle();
         return (string) $this->quoteEscape((string) $title);
     }
 
-    /**
-     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return string
-     */
-    public function getTabClass(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): ?string
+    public function getTabClass(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
             if (method_exists($tab, 'getTabClass')) {
-                return $tab->getTabClass();
+                return (string) $tab->getTabClass();
             }
             return '';
         }
         return (string) $tab->getClass();
     }
 
-    /**
-     * @param \Maho\DataObject|Mage_Adminhtml_Block_Widget_Tab_Interface $tab
-     * @return string|array<mixed>
-     */
-    public function getTabLabel(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject|null $tab): array|string|null
+    public function getTabLabel(Mage_Adminhtml_Block_Widget_Tab_Interface|Maho\DataObject $tab): string
     {
         if ($tab instanceof Mage_Adminhtml_Block_Widget_Tab_Interface) {
-            return $this->escapeHtml($tab->getTabLabel());
+            return (string) $this->escapeHtml($tab->getTabLabel());
         }
-        return $this->escapeHtml($tab->getLabel());
+        return (string) $this->escapeHtml((string) $tab->getLabel());
     }
 
     /**

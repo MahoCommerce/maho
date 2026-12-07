@@ -19,10 +19,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Current category key
-     *
-     * @var int|string
      */
-    protected int|string|null $_currentCategoryKey = null;
+    protected ?string $_currentCategoryKey = null;
 
     /**
      * Array of level position counters
@@ -81,17 +79,15 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Get current category key
-     *
-     * @return int|string
      */
-    public function getCurrenCategoryKey(): int|string|null
+    public function getCurrenCategoryKey(): string
     {
         if (!$this->_currentCategoryKey) {
             $category = Mage::registry('current_category');
             if ($category) {
-                $this->_currentCategoryKey = $category->getPath();
+                $this->_currentCategoryKey = (string) $category->getPath();
             } else {
-                $this->_currentCategoryKey = Mage::app()->getStore()->getRootCategoryId();
+                $this->_currentCategoryKey = (string) Mage::app()->getStore()->getRootCategoryId();
             }
         }
 
@@ -319,10 +315,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         return [];
     }
 
-    /**
-     * @param Mage_Catalog_Model_Category $category
-     */
-    public function drawOpenCategoryItem(Mage_Catalog_Model_Category|Maho\Data\Tree\Node|null $category): string
+    public function drawOpenCategoryItem(Mage_Catalog_Model_Category|Maho\Data\Tree\Node $category): string
     {
         $html = '';
         if (!$category->getIsActive()) {

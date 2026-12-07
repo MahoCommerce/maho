@@ -35,13 +35,10 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve field value data from payment info object
-     *
-     * @param   string $field
-     * @return  string|array<mixed>
      */
-    public function getInfoData(?string $field): array|string|null
+    public function getInfoData(string $field): string
     {
-        return $this->escapeHtml($this->getMethod()->getInfoInstance()->getData($field));
+        return (string) $this->escapeHtml((string) $this->getMethod()->getInfoInstance()->getData($field));
     }
 
     /**

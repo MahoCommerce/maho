@@ -22,10 +22,10 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
     /**
      * Filter collections by stores
      *
-     * @param bool $withAdmin
+     * @param array<int|string>|Mage_Core_Model_Store|bool|int|string|null $store
      * @return $this
      */
-    public function addStoreFilter(mixed $store, ?bool $withAdmin = true): static
+    public function addStoreFilter(array|Mage_Core_Model_Store|bool|int|string|null $store, ?bool $withAdmin = true): static
     {
         if (!is_array($store)) {
             $store = [Mage::app()->getStore($store)->getId()];

@@ -37,11 +37,7 @@ class Mage_Core_Model_App_Area
      */
     protected ?Mage_Core_Model_App $_application = null;
 
-    /**
-     * Mage_Core_Model_App_Area constructor.
-     * @param string|array<mixed> $areaCode
-     */
-    public function __construct(array|string $areaCode, Mage_Core_Model_App $application)
+    public function __construct(string $areaCode, Mage_Core_Model_App $application)
     {
         $this->_code = $areaCode;
         $this->_application = $application;

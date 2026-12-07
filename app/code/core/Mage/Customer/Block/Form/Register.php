@@ -102,16 +102,10 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
     /**
      * Retrieve customer region identifier
      */
-    public function getRegion(): int|string|null
+    public function getRegion(): ?string
     {
-        if (($region = $this->getFormData()->getRegion()) !== false) {
-            return $region;
-        }
-
-        if (($region = $this->getFormData()->getRegionId()) !== false) {
-            return $region;
-        }
-        return null;
+        $region = $this->getFormData()->getRegion();
+        return $region === null ? null : (string) $region;
     }
 
     /**

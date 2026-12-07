@@ -45,10 +45,8 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve order item value by key
-     *
-     * @return string|array<mixed>
      */
-    public function getOrderItemValue(Mage_Sales_Model_Order $order, string $key): array|string|null
+    public function getOrderItemValue(Mage_Sales_Model_Order $order, string $key): string
     {
         $escape = true;
         switch ($key) {
@@ -75,7 +73,7 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
             default:
                 $value = ($order->getData($key)) ?: $this->__('N/A');
         }
-        return ($escape) ? $this->escapeHtml($value) : $value;
+        return (string) (($escape) ? $this->escapeHtml($value) : $value);
     }
 
     /**

@@ -139,22 +139,20 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Get customer object
-     *
-     * @return Mage_Customer_Model_Customer|false
      */
-    public function getCustomer(): false|Mage_Customer_Model_Customer|null
+    public function getCustomer(): Mage_Customer_Model_Customer|false
     {
         if ($this->_customer === null) {
             $session = Mage::getSingleton('customer/session');
             if ($session->isLoggedIn()) {
-                $this->_customer = $session->getCustomer();
+                $this->_customer = $session->getCustomer() ?? false;
             } elseif ($session->getCustomerId()) {
                 $this->_customer = Mage::getModel('customer/customer')->load($session->getCustomerId());
             } else {
                 $this->_customer = false;
             }
         }
-        return $this->_customer;
+        return $this->_customer ?? false;
     }
 
     /**
@@ -289,7 +287,7 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Get request object for getting tax rate based on store shippig original address
      */
-    public function getRateOriginRequest(Mage_Core_Model_Store|bool|int|string|null $store = null): \Maho\DataObject
+    public function getRateOriginRequest(Mage_Core_Model_Store|int|string|null $store = null): \Maho\DataObject
     {
         $request = new \Maho\DataObject();
         $request->setCountryId(Mage::getStoreConfig(Mage_Shipping_Model_Config::XML_PATH_ORIGIN_COUNTRY_ID, $store))

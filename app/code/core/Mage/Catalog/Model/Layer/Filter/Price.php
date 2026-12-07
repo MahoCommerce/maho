@@ -148,13 +148,11 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Prepare text of range label
-     *
-     * @return string
      */
-    protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice): float|string
+    protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice): string
     {
         $store      = Mage::app()->getStore();
-        $formattedFromPrice  = $store->formatPrice($fromPrice);
+        $formattedFromPrice  = (string) $store->formatPrice($fromPrice);
         if ($toPrice === '') {
             return Mage::helper('catalog')->__('%s and above', $formattedFromPrice);
         }
@@ -374,14 +372,11 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Retrieve active customer group id
-     *
-     * @return int
      */
-    public function getCustomerGroupId(): int|string|null
+    public function getCustomerGroupId(): int
     {
-        $customerGroupId = $this->_getData('customer_group_id');
-        $customerGroupId ??= Mage::helper('customer')->getCurrentGroupId();
-        return $customerGroupId;
+        $customerGroupId = $this->getData('customer_group_id');
+        return $customerGroupId === null ? Mage::helper('customer')->getCurrentGroupId() : (int) $customerGroupId;
     }
 
     /**

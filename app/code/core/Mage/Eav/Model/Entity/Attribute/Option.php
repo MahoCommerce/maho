@@ -24,18 +24,17 @@ class Mage_Eav_Model_Entity_Attribute_Option extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve swatch hex value
-     *
-     * @return string|false
+     * Retrieve swatch hex value, or null when the option has no swatch
      */
-    public function getSwatchValue(): false|string|null
+    public function getSwatchValue(): ?string
     {
         $swatch = Mage::getModel('eav/entity_attribute_option_swatch')
             ->load($this->getId(), 'option_id');
         if (!$swatch->getId()) {
-            return false;
+            return null;
         }
-        return $swatch->getValue();
+        $value = $swatch->getValue();
+        return $value === null ? null : (string) $value;
     }
 
     public function getAttributeId(): ?int

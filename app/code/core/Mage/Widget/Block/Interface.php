@@ -24,9 +24,8 @@ interface Mage_Widget_Block_Interface
      * Retains previous data in the widget.
      *
      * @param array<array-key, mixed> $arr
-     * @return Mage_Widget_Block_Interface
      */
-    public function addData(array $arr): Mage_Widget_Block_Interface|static;
+    public function addData(array $arr): static;
 
     /**
      * Overwrite data in the widget.
@@ -36,7 +35,6 @@ interface Mage_Widget_Block_Interface
      * If $key is an array, it will overwrite all the data in the widget.
      *
      * @param array-key|array<array-key, mixed> $key
-     * @return \Maho\DataObject
      */
-    public function setData(array|int|string|null $key, mixed $value = null): Maho\DataObject|static;
+    public function setData(array|int|string|null $key, mixed $value = null): static;
 }

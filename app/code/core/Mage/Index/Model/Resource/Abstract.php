@@ -68,8 +68,6 @@ abstract class Mage_Index_Model_Resource_Abstract extends Mage_Core_Model_Resour
 
     /**
      * Get DB adapter for index data processing
-     *
-     * @return Maho\Db\Adapter\AdapterInterface
      */
     protected function _getIndexAdapter(): false|Maho\Db\Adapter\AdapterInterface
     {

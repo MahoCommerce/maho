@@ -52,10 +52,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
 
     /**
      * Render column for export
-     *
-     * @return string|array<mixed>
      */
-    public function renderExport(\Maho\DataObject $row): array|string|null
+    public function renderExport(\Maho\DataObject $row): string
     {
         if ($this->getColumn()->getEditable()) {
             return (string) $this->_getValue($row);
@@ -93,10 +91,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $this->_getValue($row);
     }
 
-    /**
-     * @return string|array<mixed>
-     */
-    public function renderHeader(): array|string|null
+    public function renderHeader(): string
     {
         if ($this->getColumn()->getGrid()->getSortable() !== false && $this->getColumn()->getSortable() !== false) {
             $className = 'not-sort';
@@ -108,7 +103,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
             $out = '<a href="#" name="' . $this->getColumn()->getId() . '" title="' . $nDir . '" class="' . $className . '"><span class="sort-title">'
                    . $this->escapeHtml($this->getColumn()->getHeader()) . '</span></a>';
         } else {
-            $out = $this->escapeHtml($this->getColumn()->getHeader());
+            $out = (string) $this->escapeHtml($this->getColumn()->getHeader());
         }
         return $out;
     }

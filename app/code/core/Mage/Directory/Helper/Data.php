@@ -57,7 +57,7 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @var list<string>|null
      */
-    protected array|false|null $_optionalZipCountries = null;
+    protected ?array $_optionalZipCountries = null;
 
     /**
      * Factory instance
@@ -144,7 +144,7 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      * @return array{config: array{show_all_regions: bool, regions_required: list<string>}, ...<string, array<int, array{code: ?string, name: string}>>}
      * @throws Mage_Core_Exception
      */
-    protected function _getRegions(int|string|null $storeId): array
+    protected function _getRegions(?int $storeId): array
     {
         $countryIds = [];
 
@@ -291,14 +291,14 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return ($asJson is true ? string : list<string>)
      */
-    public function getCountriesWithOptionalZip(bool $asJson = false): array|false|string
+    public function getCountriesWithOptionalZip(bool $asJson = false): array|string
     {
         $this->_optionalZipCountries ??= preg_split(
             '/\,/',
-            Mage::getStoreConfig(self::OPTIONAL_ZIP_COUNTRIES_CONFIG_PATH),
+            (string) Mage::getStoreConfig(self::OPTIONAL_ZIP_COUNTRIES_CONFIG_PATH),
             0,
             PREG_SPLIT_NO_EMPTY,
-        );
+        ) ?: [];
         if ($asJson) {
             return Mage::helper('core')->jsonEncode($this->_optionalZipCountries);
         }

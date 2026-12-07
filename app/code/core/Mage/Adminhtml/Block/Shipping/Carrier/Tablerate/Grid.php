@@ -18,10 +18,8 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
 {
     /**
      * Website filter
-     *
-     * @var int|null
      */
-    protected int|string|null $_websiteId = null;
+    protected ?int $_websiteId = null;
 
     /**
      * Condition filter
@@ -40,24 +38,19 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
 
     /**
      * Set current website
-     *
-     * @param int $websiteId
-     * @return $this
      */
-    public function setWebsiteId(int|string|null $websiteId): static
+    public function setWebsiteId(int $websiteId): static
     {
-        $this->_websiteId = Mage::app()->getWebsite($websiteId)->getId();
+        $this->_websiteId = (int) Mage::app()->getWebsite($websiteId)->getId();
         return $this;
     }
 
     /**
      * Retrieve current website id
-     *
-     * @return int
      */
-    public function getWebsiteId(): int|string|null
+    public function getWebsiteId(): int
     {
-        $this->_websiteId ??= Mage::app()->getWebsite()->getId();
+        $this->_websiteId ??= (int) Mage::app()->getWebsite()->getId();
         return $this->_websiteId;
     }
 

@@ -89,12 +89,10 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     /**
      * Return store id, if is not set return current app store
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
-        return $this->_storeId ?? Mage::app()->getStore()->getId();
+        return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
     }
 
     /**
@@ -120,32 +118,17 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this;
     }
 
-    /**
-     * @param int $entityTypeId
-     * @param int $id
-     * @return bool
-     */
-    public function getAttributeSetName(?int $entityTypeId, ?int $id): bool|string|null
+    public function getAttributeSetName(int $entityTypeId, int $id): string|false
     {
-        if (!is_numeric($id)) {
-            return $id;
-        }
         $this->loadAttributeSets();
 
-        if (!is_numeric($entityTypeId)) {
-            $entityTypeId = $this->getEntityType($entityTypeId)->getId();
-        }
         return $this->_attributeSetsById[$entityTypeId][$id] ?? false;
     }
 
-    /**
-     * @param string $name
-     * @return bool|string
-     */
-    public function getAttributeSetId(int|string $entityTypeId, ?string $name): bool|int|string|null
+    public function getAttributeSetId(int|string $entityTypeId, string $name): int|false
     {
         if (is_numeric($name)) {
-            return $name;
+            return (int) $name;
         }
         $this->loadAttributeSets();
 
@@ -179,40 +162,21 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this;
     }
 
-    /**
-     * @param int $attributeSetId
-     * @param int $id
-     * @return bool
-     */
-    public function getAttributeGroupName(?int $attributeSetId, ?int $id): bool|string|null
+    public function getAttributeGroupName(int $attributeSetId, int $id): string|false
     {
-        if (!is_numeric($id)) {
-            return $id;
-        }
-
         $this->loadAttributeGroups();
 
-        if (!is_numeric($attributeSetId)) {
-            $attributeSetId = $this->getAttributeSetId(Mage_Catalog_Model_Product::ENTITY, $attributeSetId);
-        }
         return $this->_attributeGroupsById[$attributeSetId][$id] ?? false;
     }
 
-    /**
-     * @param int $attributeSetId
-     * @return bool|string
-     */
-    public function getAttributeGroupId(?int $attributeSetId, string $name): bool|int|string
+    public function getAttributeGroupId(int $attributeSetId, string $name): int|false
     {
         if (is_numeric($name)) {
-            return $name;
+            return (int) $name;
         }
 
         $this->loadAttributeGroups();
 
-        if (!is_numeric($attributeSetId)) {
-            $attributeSetId = $this->getAttributeSetId(Mage_Catalog_Model_Product::ENTITY, $attributeSetId);
-        }
         $name = strtolower($name);
         return $this->_attributeGroupsByName[$attributeSetId][$name] ?? false;
     }
@@ -244,7 +208,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this;
     }
 
-    public function getProductTypeId(string $name): bool|string
+    public function getProductTypeId(string $name): string|false
     {
         if (is_numeric($name)) {
             return $name;

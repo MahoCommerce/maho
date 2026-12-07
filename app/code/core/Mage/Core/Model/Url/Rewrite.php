@@ -118,12 +118,10 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         return in_array($key, $optArr);
     }
 
-    /**
-     * @return int|null
-     */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): ?int
     {
-        return $this->_getData('store_id');
+        $value = $this->getData('store_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function getCategoryId(): ?int

@@ -190,12 +190,10 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Catalog Price Scope
-     *
-     * @return int|array<mixed>
      */
-    public function getPriceScope(): array|int|string|null
+    public function getPriceScope(): int
     {
-        return Mage::getStoreConfig(self::XML_PATH_PRICE_SCOPE);
+        return (int) Mage::getStoreConfig(self::XML_PATH_PRICE_SCOPE);
     }
 
     /**
@@ -377,10 +375,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
      */
-    public function shouldSaveUrlRewritesHistory(bool|int|Mage_Core_Model_Store|string|null $storeId = null): bool
+    public function shouldSaveUrlRewritesHistory(Mage_Core_Model_Store|int|string|null $storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_SEO_SAVE_HISTORY, $storeId);
     }
@@ -455,26 +451,22 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return MAP explanation message
-     *
-     * @return string|array<mixed>
      */
-    public function getMsrpExplanationMessage(): array|string|null
+    public function getMsrpExplanationMessage(): string
     {
-        return $this->escapeHtml(
-            Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE, $this->_storeId),
+        return (string) $this->escapeHtml(
+            (string) Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE, $this->_storeId),
             ['b','br','strong','i','u', 'p', 'span'],
         );
     }
 
     /**
      * Return MAP explanation message for "What's This" window
-     *
-     * @return string|array<mixed>
      */
-    public function getMsrpExplanationMessageWhatsThis(): array|string|null
+    public function getMsrpExplanationMessageWhatsThis(): string
     {
-        return $this->escapeHtml(
-            Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE_WHATS_THIS, $this->_storeId),
+        return (string) $this->escapeHtml(
+            (string) Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE_WHATS_THIS, $this->_storeId),
             ['b','br','strong','i','u', 'p', 'span'],
         );
     }
@@ -484,9 +476,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * in specific visibility
      *
      * @param int|string|null $visibility Check displaying price in concrete place (by default generally)
-     * @return bool
      */
-    public function canApplyMsrp(Mage_Catalog_Model_Product|int $product, int|string|null $visibility = null, bool $checkAssociatedItems = true): bool|int|null
+    public function canApplyMsrp(Mage_Catalog_Model_Product|int $product, int|string|null $visibility = null, bool $checkAssociatedItems = true): bool
     {
         if (!$this->isMsrpEnabled()) {
             return false;
@@ -529,7 +520,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
             }
         }
 
-        return $result;
+        return (bool) $result;
     }
 
     /**

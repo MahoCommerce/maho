@@ -225,10 +225,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
 
     /**
      * Validate data rows and save bunches to DB.
-     *
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract|null
      */
-    protected function _saveValidatedBunches(): Mage_ImportExport_Model_Import_Entity_Abstract|static|null
+    protected function _saveValidatedBunches(): ?static
     {
         $source          = $this->_getSource();
         $productDataSize = 0;

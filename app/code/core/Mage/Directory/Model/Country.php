@@ -131,10 +131,7 @@ T: {{telephone}}';
         return null;
     }
 
-    /**
-     * @return string
-     */
-    public function getName(): false|string|null
+    public function getName(): string
     {
         // Always use ICU data for country names to ensure proper localization
         $countryId = $this->getData('country_id');
@@ -149,7 +146,7 @@ T: {{telephone}}';
         // Fallback to database name or country_id
         $name = $this->getData('name');
         $name ??= $countryId ?: '';
-        return $name;
+        return (string) $name;
     }
 
     /**

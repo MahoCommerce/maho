@@ -48,12 +48,10 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Return store id.
      * If is not set return current app store
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
-        return $this->_storeId ?? Mage::app()->getStore()->getId();
+        return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
     }
 
     /**

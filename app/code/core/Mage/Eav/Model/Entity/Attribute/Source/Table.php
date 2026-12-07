@@ -63,7 +63,7 @@ class Mage_Eav_Model_Entity_Attribute_Source_Table extends Mage_Eav_Model_Entity
      * @return string|list<string>|false
      */
     #[\Override]
-    public function getOptionText($value): mixed
+    public function getOptionText($value): array|string|false
     {
         $isMultiple = false;
         if ($value && strpos($value, ',')) {

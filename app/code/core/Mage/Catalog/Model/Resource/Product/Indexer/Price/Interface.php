@@ -38,10 +38,8 @@ interface Mage_Catalog_Model_Resource_Product_Indexer_Price_Interface
 
     /**
      * Retrieve Product Type Code
-     *
-     * @return string
      */
-    public function getTypeId(): mixed;
+    public function getTypeId(): string;
 
     /**
      * Set Product Type Composite flag

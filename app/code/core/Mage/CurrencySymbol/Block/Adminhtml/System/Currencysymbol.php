@@ -76,12 +76,11 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
 
     /**
      * Returns store id
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): ?int
     {
-        return $this->getRequest()->getParam('store');
+        $storeId = $this->getRequest()->getParam('store');
+        return $storeId === null || $storeId === '' ? null : (int) $storeId;
     }
 
     /**

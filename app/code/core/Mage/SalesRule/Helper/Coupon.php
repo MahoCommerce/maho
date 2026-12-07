@@ -64,10 +64,8 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get default coupon code format
-     *
-     * @return int|array<mixed>
      */
-    public function getDefaultFormat(): array|int|string|null
+    public function getDefaultFormat(): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_SALES_RULE_COUPON_FORMAT);
     }

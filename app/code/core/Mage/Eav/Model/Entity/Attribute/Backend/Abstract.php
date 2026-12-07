@@ -44,7 +44,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     /**
      * Default value for the attribute
      */
-    protected mixed $_defaultValue = null;
+    protected ?string $_defaultValue = null;
 
     /**
      * Set attribute instance
@@ -162,15 +162,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     /**
      * Retrieve default value
      */
-    public function getDefaultValue(): mixed
+    public function getDefaultValue(): string
     {
-        if ($this->_defaultValue === null) {
-            if ($this->getAttribute()->getDefaultValue()) {
-                $this->_defaultValue = $this->getAttribute()->getDefaultValue();
-            } else {
-                $this->_defaultValue = '';
-            }
-        }
+        $this->_defaultValue ??= $this->getAttribute()->getDefaultValue() ?: '';
 
         return $this->_defaultValue;
     }
@@ -182,7 +176,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this|bool
      * @throws Mage_Eav_Exception|Mage_Core_Exception
      */
-    public function validate(Maho\DataObject $object): mixed
+    public function validate(Maho\DataObject $object): bool|static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = $object->getData($attrCode);

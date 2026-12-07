@@ -55,11 +55,9 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Retrieve Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName(): false|string|null
+    public function getName(): string
     {
         return Mage::helper('catalog')->__('Product Attributes');
     }
@@ -180,7 +178,7 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
         /** @var Mage_Catalog_Model_Product $product */
         $product    = $event->getDataObject();
 
-        $parentIds  = $this->_getResource()->getRelationsByChild($product->getId());
+        $parentIds  = $this->_getResource()->getRelationsByChild((int) $product->getId());
         if ($parentIds) {
             $event->addNewData('reindex_eav_parent_ids', $parentIds);
         }

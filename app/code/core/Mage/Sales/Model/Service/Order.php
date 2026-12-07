@@ -53,7 +53,7 @@ class Mage_Sales_Model_Service_Order
         return $this;
     }
 
-    protected function _getLocaleNumber(mixed $value): ?float
+    protected function _getLocaleNumber(float|int|string|null $value): ?float
     {
         return Mage::app()->getLocale()->getNumber($value);
     }

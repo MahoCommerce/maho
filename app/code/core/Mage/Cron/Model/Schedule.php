@@ -139,11 +139,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
         return ($num >= $from) && ($num <= $to) && ($num % $mod === 0);
     }
 
-    /**
-     * @param int|string $value
-     * @return int|string|false
-     */
-    public function getNumeric(int|string|null $value): false|int|string
+    public function getNumeric(string $value): int|false
     {
         static $data = [
             'jan' => 1,
@@ -169,17 +165,10 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
         ];
 
         if (is_numeric($value)) {
-            return $value;
+            return (int) $value;
         }
 
-        if (is_string($value)) {
-            $value = strtolower(substr($value, 0, 3));
-            if (isset($data[$value])) {
-                return $data[$value];
-            }
-        }
-
-        return false;
+        return $data[strtolower(substr($value, 0, 3))] ?? false;
     }
 
     /**

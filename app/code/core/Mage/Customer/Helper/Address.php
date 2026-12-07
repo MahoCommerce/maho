@@ -54,21 +54,18 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     public function getCreateUrl(): void {}
 
-    public function getRenderer(?string $renderer): mixed
+    public function getRenderer(string $renderer): Mage_Customer_Block_Address_Renderer_Interface
     {
-        if (is_string($renderer) && $className = Mage::getConfig()->getBlockClassName($renderer)) {
-            return new $className();
-        }
-        return $renderer;
+        $className = Mage::getConfig()->getBlockClassName($renderer);
+        $block = $className ? new $className() : null;
+        assert($block instanceof Mage_Customer_Block_Address_Renderer_Interface);
+        return $block;
     }
 
     /**
      * Return customer address config value by key and store
-     *
-     * @param Mage_Core_Model_Store|int|string $store
-     * @return string|null
      */
-    public function getConfig(string $key, int|Mage_Core_Model_Store|string|null $store = null): false|string|null
+    public function getConfig(string $key, int|Mage_Core_Model_Store|string|null $store = null): ?string
     {
         $websiteId = Mage::app()->getStore($store)->getWebsiteId();
         if (!isset($this->_config[$websiteId])) {

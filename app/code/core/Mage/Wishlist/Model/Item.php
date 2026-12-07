@@ -388,10 +388,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Check product representation in item
-     *
-     * @param \Maho\DataObject $buyRequest
      */
-    public function isRepresent(Mage_Catalog_Model_Product $product, mixed $buyRequest): bool
+    public function isRepresent(Mage_Catalog_Model_Product $product, ?\Maho\DataObject $buyRequest): bool
     {
         if ($this->getProductId() != $product->getId()) {
             return false;

@@ -184,13 +184,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
     /**
      * Check price correction value validity (signed integer or float with or without percentage sign).
-     *
-     * @param string $value
-     * @return int
      */
-    protected function _isPriceCorr(float|int|string|true $value): false|int
+    protected function _isPriceCorr(string $value): bool
     {
-        return preg_match('/^-?\d+\.?\d*%?$/', $value);
+        return preg_match('/^-?\d+\.?\d*%?$/', $value) === 1;
     }
 
     /**

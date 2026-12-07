@@ -145,12 +145,9 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
 
     /**
      * Retrieve customer or customer address attribute instance
-     *
-     * @param string $attributeCode
-     * @return Mage_Customer_Model_Attribute|false
      */
     #[\Override]
-    protected function _getAttribute($attributeCode): Mage_Customer_Model_Attribute|false
+    protected function _getAttribute(string $attributeCode): Mage_Customer_Model_Attribute|false
     {
         if ($this->getForceUseCustomerAttributes() || $this->getObject() instanceof Mage_Customer_Model_Customer) {
             return parent::_getAttribute($attributeCode);

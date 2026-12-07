@@ -34,12 +34,10 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Initialize resource helper instance
-     *
-     * @param string|array<mixed> $module
      */
-    public function __construct(array|string|null $module)
+    public function __construct(string $module)
     {
-        $this->_modulePrefix = (string) $module;
+        $this->_modulePrefix = $module;
     }
 
     /**

@@ -57,31 +57,27 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the item's calculation price
-     *
-     * @return float
      */
-    public function getItemEditablePrice(Mage_Sales_Model_Quote_Item $item): int|float
+    public function getItemEditablePrice(Mage_Sales_Model_Quote_Item $item): float
     {
-        return $item->getCalculationPrice() * 1;
+        return (float) $item->getCalculationPrice();
     }
 
     /**
      * Returns the item's original editable price
-     *
-     * @return float
      */
-    public function getOriginalEditablePrice(Mage_Sales_Model_Quote_Item $item): int|float
+    public function getOriginalEditablePrice(Mage_Sales_Model_Quote_Item $item): float
     {
         if ($item->hasOriginalCustomPrice()) {
-            $result = $item->getOriginalCustomPrice() * 1;
-        } elseif ($item->hasCustomPrice()) {
-            $result = $item->getCustomPrice() * 1;
-        } elseif (Mage::helper('tax')->priceIncludesTax($this->getStore())) {
-            $result = $item->getPriceInclTax() * 1;
-        } else {
-            $result = $item->getOriginalPrice() * 1;
+            return (float) $item->getOriginalCustomPrice();
         }
-        return $result;
+        if ($item->hasCustomPrice()) {
+            return (float) $item->getCustomPrice();
+        }
+        if (Mage::helper('tax')->priceIncludesTax($this->getStore())) {
+            return (float) $item->getPriceInclTax();
+        }
+        return (float) $item->getOriginalPrice();
     }
 
     /**

@@ -122,12 +122,13 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * Adds subscribers info to select and loads collection
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): mixed
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->_addSubscribersFlag && !$this->isLoaded()) {
             $this->_addSubscriberInfoToSelect();
         }
-        return parent::load($printQuery, $logQuery);
+        parent::load($printQuery, $logQuery);
+        return $this;
     }
 
     /**

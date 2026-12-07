@@ -103,10 +103,9 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     /**
      * Get rating collection object
      *
-     * @param string $entityPkValue
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
-    public function getEntitySummary(int|string|null $entityPkValue, bool $onlyForCurrentStore = true): \Mage_Rating_Model_Rating|array
+    public function getEntitySummary(?int $entityPkValue, bool $onlyForCurrentStore = true): \Mage_Rating_Model_Rating|array
     {
         $this->setEntityPkValue($entityPkValue);
         return $this->_getResource()->getEntitySummary($this, $onlyForCurrentStore);

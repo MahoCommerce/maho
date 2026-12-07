@@ -328,11 +328,9 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
                     switch ($pathData['scope']) {
                         case 'stores':
                             $store = Mage::app()->getStore($pathData['scope_id']);
-                            if ($store) {
-                                $urlParams['website'] = $store->getWebsite()->getCode();
-                                $urlParams['store'] = $store->getCode();
-                                $scopeLabel = $store->getWebsite()->getName() . '/' . $store->getName();
-                            }
+                            $urlParams['website'] = $store->getWebsite()->getCode();
+                            $urlParams['store'] = $store->getCode();
+                            $scopeLabel = $store->getWebsite()->getName() . '/' . $store->getName();
                             break;
                         case 'websites':
                             $website = Mage::app()->getWebsite($pathData['scope_id']);

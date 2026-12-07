@@ -88,7 +88,7 @@ class Mage_Adminhtml_Block_Api_Buttons extends Mage_Adminhtml_Block_Template
         return $this->getChildHtml('deleteButton');
     }
 
-    public function getUser(): mixed
+    public function getUser(): ?Mage_Api_Model_User
     {
         return Mage::registry('user_data');
     }

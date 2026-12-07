@@ -29,16 +29,14 @@ class Mage_Checkout_Block_Onepage_Payment_Methods extends Mage_Payment_Block_For
 
     /**
      * Retrieve code of current payment method
-     *
-     * @return false|string
      */
     #[\Override]
-    public function getSelectedMethodCode(): false|string
+    public function getSelectedMethodCode(): ?string
     {
         if ($method = $this->getQuote()->getPayment()->getMethod()) {
             return $method;
         }
-        return false;
+        return null;
     }
 
     /**

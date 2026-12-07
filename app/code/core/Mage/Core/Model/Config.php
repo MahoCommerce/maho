@@ -1285,10 +1285,8 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve block class name
-     *
-     * @return string
      */
-    public function getBlockClassName(string $blockType): false|string|null
+    public function getBlockClassName(string $blockType): string
     {
         if (!str_contains($blockType, '/')) {
             return $blockType;

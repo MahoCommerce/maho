@@ -241,10 +241,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Return codes of all product attributes currently used in promo rules for specified customer group and website
      *
-     * @param int $websiteId
      * @return array<mixed>
      */
-    public function getActiveAttributes(int|string|null $websiteId, int $customerGroupId): array
+    public function getActiveAttributes(?int $websiteId, int $customerGroupId): array
     {
         $read = $this->_getReadAdapter();
         $distinctAttributeIds = $read->select()

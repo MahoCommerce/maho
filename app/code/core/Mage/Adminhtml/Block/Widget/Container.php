@@ -203,10 +203,8 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Get header text
-     *
-     * @return string|array<mixed>
      */
-    public function getHeaderText(): array|string|null
+    public function getHeaderText(): string
     {
         return $this->_headerText;
     }

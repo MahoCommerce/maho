@@ -64,7 +64,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
                 $newAttribute = Mage::getModel('eav/entity_attribute')
                     ->setId($attribute->getId())
                     //->setAttributeGroupId($newGroup->getId())
-                    ->setAttributeSetId($this->getId())
+                    ->setAttributeSetId((int) $this->getId())
                     ->setEntityTypeId($this->getEntityTypeId())
                     ->setSortOrder($attribute->getSortOrder());
                 $newAttributes[] = $newAttribute;
@@ -117,7 +117,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
                             // A group that the editor added has no ID yet: its save sets the ID on its attributes
                             $modelAttribute->setId($attribute[0])
                                 ->setAttributeGroupId(is_numeric($attribute[1]) ? (int) $attribute[1] : null)
-                                ->setAttributeSetId($this->getId())
+                                ->setAttributeSetId((int) $this->getId())
                                 ->setEntityTypeId($this->getEntityTypeId())
                                 ->setSortOrder($attribute[2]);
                             $modelAttributeArray[] = $modelAttribute;

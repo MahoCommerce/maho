@@ -115,10 +115,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Retrieve store
-     *
-     * @return string|integer|Mage_Core_Model_Store
      */
-    public function getStore(): int|Mage_Core_Model_Store|string|null
+    public function getStore(): Mage_Core_Model_Store|int|string
     {
         return $this->_store ?? Mage::app()->getStore();
     }

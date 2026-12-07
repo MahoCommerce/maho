@@ -62,9 +62,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * @param array<string, DbValue> $image
-     * @return DbValue
      */
-    protected function _getDefaultValue(string $key, array &$image): mixed
+    protected function _getDefaultValue(string $key, array &$image): string|int|float|null
     {
         return $image[$key . '_default'] ?? '';
     }

@@ -370,7 +370,7 @@ class Mage_Eav_Model_Config
      * @throws Mage_Core_Exception
      * @throws Exception
      */
-    public function getEntityType(mixed $code, ?string $field = null): Mage_Eav_Model_Entity_Type
+    public function getEntityType(Mage_Eav_Model_Entity_Type|int|string|null $code, ?string $field = null): Mage_Eav_Model_Entity_Type
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;
@@ -441,11 +441,10 @@ class Mage_Eav_Model_Config
     /**
      * Get attribute by code for entity type
      *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      * @throws Mage_Core_Exception
      * @throws Exception
      */
-    public function getAttribute(mixed $entityType, mixed $code, ?int $storeId = null): Mage_Eav_Model_Entity_Attribute_Abstract|false|null
+    public function getAttribute(Mage_Eav_Model_Entity_Type|int|string|null $entityType, mixed $code, ?int $storeId = null): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         if ($code instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             return $code;
@@ -551,7 +550,7 @@ class Mage_Eav_Model_Config
      * @param int|int[] $attributeSetId
      * @return int[]
      */
-    public function getAttributeSetAttributeIds(array|int|null $attributeSetId): array
+    public function getAttributeSetAttributeIds(array|int $attributeSetId): array
     {
         if (!is_array($attributeSetId)) {
             $attributeSetId = [$attributeSetId];

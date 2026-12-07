@@ -30,10 +30,9 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
     /**
      * Setter
      *
-     * @param int $storeId
      * @return $this
      */
-    public function setStoreId(?int $storeId): static
+    public function setStoreId(int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -41,10 +40,8 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
 
     /**
      * Getter
-     *
-     * @return int
      */
-    public function getStoreId(): int|string
+    public function getStoreId(): int
     {
         return $this->_storeId;
     }

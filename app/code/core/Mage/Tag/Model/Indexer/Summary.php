@@ -42,11 +42,9 @@ class Mage_Tag_Model_Indexer_Summary extends Mage_Index_Model_Indexer_Abstract
 
     /**
      * Retrieve Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName(): false|string|null
+    public function getName(): string
     {
         return Mage::helper('tag')->__('Tag Aggregation Data');
     }

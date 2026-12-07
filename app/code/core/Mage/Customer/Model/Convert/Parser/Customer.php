@@ -101,19 +101,14 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * Retrieve store ID
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
-        $this->_storeId ??= $this->getStore()->getId();
+        $this->_storeId ??= (int) $this->getStore()->getId();
         return $this->_storeId;
     }
 
-    /**
-     * @param int $storeId
-     */
-    public function getStoreById(mixed $storeId): Mage_Core_Model_Store|bool
+    public function getStoreById(?int $storeId): Mage_Core_Model_Store|false
     {
         $this->_stores ??= Mage::app()->getStores(true);
         return $this->_stores[$storeId] ?? false;
@@ -121,11 +116,8 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * Retrieve website model by id
-     *
-     * @param int $websiteId
-     * @return Mage_Core_Model_Website|false
      */
-    public function getWebsiteById(mixed $websiteId): Mage_Core_Model_Website|false
+    public function getWebsiteById(?int $websiteId): Mage_Core_Model_Website|false
     {
         $this->_websites ??= Mage::app()->getWebsites(true);
         return $this->_websites[$websiteId] ?? false;
@@ -133,20 +125,14 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
     /**
      * Retrieve eav entity attribute model
-     *
-     * @param string $code
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    public function getAttribute(mixed $code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
+    public function getAttribute(string $code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getCustomerModel()->getResource()->getAttribute($code);
         return $this->_attributes[$code];
     }
 
-    /**
-     * @param int $storeId
-     */
-    public function getCollection(mixed $storeId): Mage_Customer_Model_Resource_Customer_Collection
+    public function getCollection(int $storeId): Mage_Customer_Model_Resource_Customer_Collection
     {
         $this->_collections[$storeId] ??= Mage::getResourceModel('customer/customer_collection');
         return $this->_collections[$storeId];

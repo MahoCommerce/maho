@@ -141,11 +141,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
 
     /**
      * Apply tier price for configurable product based on total quantity in cart
-     * @param float|int|string|null $qty
-     * @param float|int|string|null $finalPrice
      */
     #[\Override]
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, $qty, $finalPrice): float|string|null
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice): float
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -157,7 +155,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         // Use the total quantity to determine tier pricing
         $tierPrice = $product->getTierPrice($totalQty);
         if (is_numeric($tierPrice)) {
-            $finalPrice = min($finalPrice, $tierPrice);
+            $finalPrice = min($finalPrice, (float) $tierPrice);
         }
 
         return $finalPrice;

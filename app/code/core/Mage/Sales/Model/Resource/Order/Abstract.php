@@ -219,15 +219,13 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
 
     /**
      * Retrieve grid table
-     *
-     * @return string|false
      */
-    public function getGridTable(): false|string
+    public function getGridTable(): ?string
     {
         if ($this->_grid) {
             return $this->getTable($this->_mainTable . '_grid');
         }
-        return false;
+        return null;
     }
 
     /**

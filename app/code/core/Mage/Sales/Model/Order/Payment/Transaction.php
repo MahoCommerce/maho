@@ -280,10 +280,9 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Close a capture transaction
      * Logic is similar to closeAuthorization(), but for a capture transaction
-     * @return bool|false|$this
      * @see self::closeAuthorization()
      */
-    public function closeCapture(bool $shouldSave = true): bool|static
+    public function closeCapture(bool $shouldSave = true): static|false
     {
         $this->_verifyThisTransactionExists();
         $captureTransaction = false;
@@ -501,16 +500,14 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Retrieve order instance
-     *
-     * @return Mage_Sales_Model_Order|false
      */
-    public function getOrder(): false|Mage_Sales_Model_Order|null
+    public function getOrder(): Mage_Sales_Model_Order|false
     {
         if ($this->_order === null) {
             $this->setOrder();
         }
 
-        return $this->_order;
+        return $this->_order ?? false;
     }
 
     /**
@@ -602,7 +599,7 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
         // prepare children collection
         $children = $this->getResourceCollection()
             ->setOrderFilter($orderFilter)
-            ->addPaymentIdFilter($paymentId)
+            ->addPaymentIdFilter((int) $paymentId)
             ->addParentIdFilter((int) $this->getId());
 
         // set basic children array and attempt to map them per txn_id, if all of them have txn_id

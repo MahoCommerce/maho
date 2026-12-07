@@ -81,13 +81,10 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $title;
     }
 
-    /**
-     * @return mixed|string
-     */
-    public function getBackUrl(): mixed
+    public function getBackUrl(): string
     {
         if ($this->getData('back_url')) {
-            return $this->getData('back_url');
+            return (string) $this->getData('back_url');
         }
 
         if ($this->getCustomerAddressCount()) {

@@ -310,10 +310,8 @@ class Config
 
     /**
      * Return Xml of node as string
-     *
-     * @return string
      */
-    public function getXmlString(): bool|string
+    public function getXmlString(): string|false
     {
         return $this->getNode()->asNiceXml('', false);
     }
@@ -352,8 +350,7 @@ class Config
     /**
      * Imports XML file
      *
-     * @param string $filePath
-     * @return bool
+     * @return bool|$this
      */
     public function loadFile(string|false $filePath): bool|static
     {
@@ -459,10 +456,8 @@ class Config
 
     /**
      * Stub method for processing file data right after loading the file text
-     *
-     * @param string $text
      */
-    public function processFileData(false|string $text): string
+    public function processFileData(string $text): string
     {
         return $text;
     }

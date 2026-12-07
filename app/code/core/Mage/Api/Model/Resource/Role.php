@@ -36,7 +36,7 @@ class Mage_Api_Model_Resource_Role extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     #[\Override]
-    public function load(Mage_Core_Model_Abstract $object, $value, $field = null): mixed
+    public function load(Mage_Core_Model_Abstract $object, $value, $field = null): static
     {
         if (!(int) $value && is_string($value)) {
             $field = 'role_id';

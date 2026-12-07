@@ -130,10 +130,8 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
 
     /**
      * Get item filter name
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
         return $this->getFilter()->getName();
     }

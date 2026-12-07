@@ -71,10 +71,8 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
 
     /**
      * Get shared items collection count
-     *
-     * @return false|string|null
      */
-    public function getSharedCount(): false|string|null
+    public function getSharedCount(): int
     {
         /** @var Mage_Customer_Model_Resource_Customer_Collection $collection */
         $collection = Mage::getResourceModel('customer/customer_collection');
@@ -85,6 +83,6 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
             [],
         )
             ->where('wt.shared=1');
-        return $countSelect->getAdapter()->fetchOne($countSelect);
+        return (int) $countSelect->getAdapter()->fetchOne($countSelect);
     }
 }

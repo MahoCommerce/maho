@@ -1166,7 +1166,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     public function getGiftMessageAvailable(): ?bool
     {
         $value = $this->getData('gift_message_available');
-        return $value === null ? null : (bool) $value;
+        return $value === null || $value === '' ? null : (bool) $value;
     }
 
     public function setGiftMessageAvailable(?bool $value = true): static

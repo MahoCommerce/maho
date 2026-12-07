@@ -31,9 +31,6 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
     public function getCollection(int $storeId): array|false
     {
         $store = Mage::app()->getStore($storeId);
-        if (!$store) {
-            return false;
-        }
 
         $this->_select = $this->_getWriteAdapter()->select()
             ->from(['main_table' => $this->getMainTable()], [$this->getIdFieldName()])

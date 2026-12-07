@@ -31,11 +31,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
 
     /**
      * Get current payment method code or the only available, if there is only one method
-     *
-     * @return string|false
      */
     #[\Override]
-    public function getSelectedMethodCode(): false|string
+    public function getSelectedMethodCode(): ?string
     {
         // One available method. Return this method as selected, because no other variant is possible.
         $methods = $this->getMethods();
@@ -52,7 +50,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
         }
 
         // Several methods, but no preference for one of them.
-        return false;
+        return null;
     }
 
     #[\Override]

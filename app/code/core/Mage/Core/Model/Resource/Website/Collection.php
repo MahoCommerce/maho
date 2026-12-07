@@ -90,7 +90,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): mixed
+    public function load($printQuery = false, $logQuery = false): static
     {
         if (!$this->getLoadDefault()) {
             $this->getSelect()->where('main_table.website_id > ?', 0);

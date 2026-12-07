@@ -12,15 +12,12 @@ declare(strict_types=1);
 
 interface Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
 {
-    /**
-     * @return int|string|null
-     */
-    public function getId(): mixed;
+    public function getId(): int|string|null;
 
     /**
      * Retrieve value associated with this option
      */
-    public function getValue(): mixed;
+    public function getValue(): ?string;
 
     public function setValue(?string $value): static;
 }

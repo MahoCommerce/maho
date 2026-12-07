@@ -1006,9 +1006,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get customer password creation timestamp or customer account creation timestamp
-     *
-     * @param int $customerId
-     * @return int
      */
     public function getPasswordTimestamp(?int $customerId): false|int
     {

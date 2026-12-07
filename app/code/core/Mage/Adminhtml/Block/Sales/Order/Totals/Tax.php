@@ -41,11 +41,8 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Tax extends Mage_Tax_Block_Sales_O
 
     /**
      * Display tax amount
-     *
-     * @param float $amount
-     * @param float $baseAmount
      */
-    public function displayAmount(float|string|null $amount, float|string|null $baseAmount): string
+    public function displayAmount(?float $amount, ?float $baseAmount): string
     {
         return Mage::helper('adminhtml/sales')->displayPrices(
             $this->getSource(),

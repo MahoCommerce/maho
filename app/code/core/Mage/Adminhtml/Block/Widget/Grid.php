@@ -1504,12 +1504,14 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve massaction block
-     *
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract|array<mixed>
      */
-    public function getMassactionBlock(): array|false|Mage_Core_Block_Abstract|null
+    public function getMassactionBlock(): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
-        return $this->getChild('massaction');
+        $block = $this->getChild('massaction');
+        if (!$block instanceof Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract) {
+            throw new \RuntimeException('The grid has no massaction child block.');
+        }
+        return $block;
     }
 
     public function getMassactionBlockHtml(): string
@@ -1626,7 +1628,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Retrieve subtotal item
      */
-    public function getSubTotalItem(Maho\DataObject $item): Maho\DataObject|string
+    public function getSubTotalItem(Maho\DataObject $item): ?Maho\DataObject
     {
         foreach ($this->_subtotals as $subtotalItem) {
             foreach ($this->_groupedColumn as $groupedColumn) {
@@ -1635,7 +1637,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
                 }
             }
         }
-        return '';
+        return null;
     }
 
     /**
@@ -1678,10 +1680,9 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @param string|bool $value
      * @return bool|$this
      */
-    public function isColumnGrouped(object|string $column, bool|string|null $value = null): bool|static
+    public function isColumnGrouped(Mage_Adminhtml_Block_Widget_Grid_Column|string $column, ?bool $value = null): bool|static
     {
         if ($value === null) {
             if (is_object($column)) {

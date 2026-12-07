@@ -92,12 +92,12 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Initialize resource configurations, setup connection, etc
      *
-     * @param string|array<mixed> $resourceName the setup resource name
+     * @param string $resourceName the setup resource name
      * @param string|null $moduleName owning module, for resources discovered by
      *        convention (a sql/data <name>_setup directory with no <resources>
      *        declaration). Ignored when the resource is declared in config.
      */
-    public function __construct(array|string $resourceName, ?string $moduleName = null)
+    public function __construct(string $resourceName, ?string $moduleName = null)
     {
         $config = Mage::getConfig();
         $this->_resourceName = $resourceName;

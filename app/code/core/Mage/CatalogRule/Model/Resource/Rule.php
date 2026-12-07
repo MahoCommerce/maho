@@ -443,13 +443,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Get catalog rules product price for specific date, website and
      * customer group
-     *
-     * @param int|string|DateTimeInterface $date
-     * @param int $wId
-     * @param int $gId
-     * @param int $pId
      */
-    public function getRulePrice(DateTimeImmutable|DateTimeInterface|int|string|null $date, ?int $wId, ?int $gId, int|string|null $pId): float|bool
+    public function getRulePrice(DateTimeInterface|int|string $date, ?int $wId, ?int $gId, int|string|null $pId): float|false
     {
         if ($pId === null) {
             return false;

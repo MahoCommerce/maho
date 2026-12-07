@@ -131,11 +131,8 @@ abstract class AbstractElement extends AbstractForm
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getId(): mixed
+    public function getId(): string|int|null
     {
         return $this->_id;
     }
@@ -172,12 +169,10 @@ abstract class AbstractElement extends AbstractForm
         return $this->getForm()->getHtmlIdPrefix() . $this->getData('html_id') . $this->getForm()->getHtmlIdSuffix();
     }
 
-    /**
-     * @return string
-     */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
         $name = $this->getData('name');
+        $name = $name === null ? null : (string) $name;
         if ($suffix = $this->getForm()->getFieldNameSuffix()) {
             $name = $this->getForm()->addSuffixToName($name, $suffix);
         }

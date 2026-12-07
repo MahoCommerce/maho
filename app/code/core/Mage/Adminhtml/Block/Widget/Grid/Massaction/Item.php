@@ -48,16 +48,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
      *
      * @param string|Mage_Core_Block_Abstract|array<mixed> $block
      * @return $this
-     * @throws Mage_Core_Exception
      */
-    public function setAdditionalActionBlock(array|Mage_Core_Block_Abstract|string|null $block): static
+    public function setAdditionalActionBlock(array|Mage_Core_Block_Abstract|string $block): static
     {
         if (is_string($block)) {
             $block = $this->getLayout()->createBlock($block);
         } elseif (is_array($block)) {
             $block = $this->_createFromConfig($block);
-        } elseif (!($block instanceof Mage_Core_Block_Abstract)) {
-            Mage::throwException('Unknown block type');
         }
 
         $this->setChild('additional_action', $block);

@@ -339,10 +339,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store website
-     *
-     * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite(): Mage_Core_Model_Website|false
+    public function getWebsite(): ?Mage_Core_Model_Website
     {
         $this->_website ??= Mage::app()->getWebsite($this->getWebsiteId());
         return $this->_website;
@@ -915,7 +913,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Round price
      */
-    public function roundPrice(mixed $price): float
+    public function roundPrice(float|int|string|null $price): float
     {
         return round((float) $price, 2);
     }
@@ -1002,9 +1000,10 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Retrieve default group identifier
      */
-    public function getDefaultGroupId(): int|string|null
+    public function getDefaultGroupId(): ?int
     {
-        return $this->_getData('default_group_id');
+        $value = $this->getData('default_group_id');
+        return $value === null ? null : (int) $value;
     }
 
     /**
@@ -1067,12 +1066,11 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store name
-     *
-     * @return string|null
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
-        return $this->_getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     /**

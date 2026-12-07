@@ -272,7 +272,7 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function updateProductsDiscountPercent(mixed $products): static
+    public function updateProductsDiscountPercent(Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int $products): static
     {
         $this->getResource()->updateProductsDiscountPercent($products);
         return $this;

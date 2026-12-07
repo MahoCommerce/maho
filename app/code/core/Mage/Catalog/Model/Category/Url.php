@@ -81,10 +81,8 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Retrieve request path
-     *
-     * @return bool|string
      */
-    protected function _getRequestPath(Mage_Catalog_Model_Category $category): bool|string|null
+    protected function _getRequestPath(Mage_Catalog_Model_Category $category): ?string
     {
         $rewrite = $this->getUrlRewrite();
         $storeId = $category->getStoreId();
@@ -96,7 +94,7 @@ class Mage_Catalog_Model_Category_Url
         if ($rewrite->getId()) {
             return $rewrite->getRequestPath();
         }
-        return false;
+        return null;
     }
 
     /**

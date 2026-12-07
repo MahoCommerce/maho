@@ -173,7 +173,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      *
      * @throws Mage_Core_Exception
      */
-    public function getProductDefaultQty(?Mage_Catalog_Model_Product $product = null): float|int
+    public function getProductDefaultQty(?Mage_Catalog_Model_Product $product = null): float
     {
         if (!$product) {
             $product = $this->getProduct();

@@ -40,7 +40,7 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
      *
      * @return $this
      */
-    protected function _aggregateByInvoiceCreatedAt(mixed $from, mixed $to): static
+    protected function _aggregateByInvoiceCreatedAt(?string $from, ?string $to): static
     {
         $table       = $this->getTable('sales/invoiced_aggregated');
         $sourceTable = $this->getTable('sales/invoice');
@@ -164,7 +164,7 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
      *
      * @return $this
      */
-    protected function _aggregateByOrderCreatedAt(mixed $from, mixed $to): static
+    protected function _aggregateByOrderCreatedAt(?string $from, ?string $to): static
     {
         $table       = $this->getTable('sales/invoiced_aggregated_order');
         $sourceTable = $this->getTable('sales/order');

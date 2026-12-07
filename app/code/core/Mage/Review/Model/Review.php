@@ -55,13 +55,9 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         return Mage::getResourceModel('review/review_status_collection');
     }
 
-    /**
-     * @param int $entityPkValue
-     * @param int $storeId
-     */
-    public function getTotalReviews(int|string|null $entityPkValue, bool $approvedOnly = false, ?int $storeId = 0): string
+    public function getTotalReviews(?int $entityPkValue, bool $approvedOnly = false, ?int $storeId = 0): int
     {
-        return $this->getResource()->getTotalReviews($entityPkValue, $approvedOnly, $storeId);
+        return (int) $this->getResource()->getTotalReviews($entityPkValue, $approvedOnly, $storeId);
     }
 
     /**
@@ -202,12 +198,7 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
      */
     public function isAvailableOnStore(Mage_Core_Model_Store|int|null $store = null): bool
     {
-        $store = Mage::app()->getStore($store);
-        if ($store) {
-            return in_array($store->getId(), (array) $this->getStores());
-        }
-
-        return false;
+        return in_array(Mage::app()->getStore($store)->getId(), (array) $this->getStores());
     }
 
     /**

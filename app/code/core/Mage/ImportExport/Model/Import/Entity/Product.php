@@ -332,9 +332,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     protected ?Mage_ImportExport_Model_Import_Uploader $_fileUploader = null;
 
     /**
-     * url_key attribute id
+     * url_key attribute id, false when the entity type has no url_key attribute
      */
-    protected false|string|null $_urlKeyAttributeId = null;
+    protected int|false|null $_urlKeyAttributeId = null;
 
     public function __construct()
     {
@@ -1580,11 +1580,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Uploading files into the "catalog/product" media folder.
      * Return a new file name if the same file is already exists.
-     *
-     * @param string $fileName
-     * @return string
      */
-    protected function _uploadMediaFiles(float|int|string|true $fileName): int|string
+    protected function _uploadMediaFiles(string $fileName): string
     {
         try {
             $res = $this->_getUploader()->move($fileName);
@@ -2104,11 +2101,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Get product url_key attribute id
-     *
-     * @return string|false|null
+     * Get product url_key attribute id, or false when the entity type has no url_key attribute
      */
-    protected function _getUrlKeyAttributeId(): false|string|null
+    protected function _getUrlKeyAttributeId(): int|false
     {
         if ($this->_urlKeyAttributeId === null) {
             $adapter  = $this->getConnection();
@@ -2122,7 +2117,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 ->where('attribute_code = ?', 'url_key')
                 ->where('entity_type_id = ?', $this->_entityTypeId);
 
-            $this->_urlKeyAttributeId = $adapter->fetchOne($select);
+            $id = $adapter->fetchOne($select);
+            $this->_urlKeyAttributeId = $id === false || $id === null ? false : (int) $id;
         }
 
         return $this->_urlKeyAttributeId;

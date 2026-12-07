@@ -292,15 +292,13 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Get total item quantity (include parent item relation)
-     *
-     * @return  int|float
      */
-    public function getTotalQty(): float|int|null
+    public function getTotalQty(): float
     {
         if ($this->getParentItem()) {
-            return $this->getQty() * $this->getParentItem()->getQty();
+            return (float) ($this->getQty() * $this->getParentItem()->getQty());
         }
-        return $this->getQty();
+        return (float) $this->getQty();
     }
 
     /**

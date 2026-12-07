@@ -111,12 +111,10 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return string
-     */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
-        return $this->_getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -129,19 +127,18 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return int
+     * The popularity of the tag in the list, from 0 to 1
      */
-    public function getRatio(): ?int
+    public function getRatio(): ?float
     {
         $value = $this->getData('ratio');
-        return $value === null ? null : (int) $value;
+        return $value === null ? null : (float) $value;
     }
 
     /**
-     * @param int $ratio
      * @return $this
      */
-    public function setRatio(float|int $ratio): static
+    public function setRatio(float $ratio): static
     {
         $this->setData('ratio', $ratio);
         return $this;

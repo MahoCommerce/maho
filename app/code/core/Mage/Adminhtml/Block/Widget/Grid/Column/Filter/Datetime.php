@@ -119,13 +119,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Datetime extends Mage_Admin
 
     /**
      * Return escaped value for calendar
-     *
-     * @param ?string $index
-     * @return string|array<mixed>
      */
     #[\Override]
-    public function getEscapedValue($index = null): array|string|null
+    public function getEscapedValue(?string $index = null): string
     {
-        return $this->escapeHtml($this->getValue($index));
+        $value = $this->getValue($index);
+        return is_array($value) ? '' : (string) $this->escapeHtml($value);
     }
 }

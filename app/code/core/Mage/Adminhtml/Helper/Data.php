@@ -46,15 +46,9 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
         return str_pad(rtrim($formatted, '0'), strpos($formatted, '.') + 3, '0');
     }
 
-    /**
-     * @return false|int
-     */
-    public function getCurrentUserId(): false|int|null
+    public function getCurrentUserId(): ?int
     {
-        if (Mage::getSingleton('admin/session')->getUser()) {
-            return Mage::getSingleton('admin/session')->getUser()->getId();
-        }
-        return false;
+        return Mage::getSingleton('admin/session')->getUser()?->getId();
     }
 
     /**

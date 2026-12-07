@@ -74,7 +74,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
         if ($this->getLayout()->getBlock('root')
             && $this->getLayout()->getBlock('root')->getLayoutCode()
         ) {
-            return $this->_getConfig()->getPageLayout($this->getLayout()->getBlock('root')->getLayoutCode());
+            return $this->_getConfig()->getPageLayout((string) $this->getLayout()->getBlock('root')->getLayoutCode());
         }
 
         // All loaded handles
@@ -92,7 +92,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
         $layoutCode = array_search($currentHandle, $pageLayoutHandles, true);
 
-        return $this->_getConfig()->getPageLayout($layoutCode);
+        return $this->_getConfig()->getPageLayout((string) $layoutCode);
     }
 
     /**

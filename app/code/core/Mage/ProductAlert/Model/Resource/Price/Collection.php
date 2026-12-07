@@ -25,9 +25,10 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
     /**
      * Add customer filter
      *
+     * @param array<int>|int|Mage_Customer_Model_Customer $customer
      * @return $this
      */
-    public function addCustomerFilter(mixed $customer): static
+    public function addCustomerFilter(array|int|Mage_Customer_Model_Customer $customer): static
     {
         if (is_array($customer)) {
             $condition = $this->getConnection()->quoteInto('customer_id IN(?)', $customer);

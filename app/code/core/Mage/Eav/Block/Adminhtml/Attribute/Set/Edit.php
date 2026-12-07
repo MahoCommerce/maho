@@ -364,12 +364,11 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve current attribute set Id
-     *
-     * @return int
      */
-    protected function _getSetId(): int|string|null
+    protected function _getSetId(): ?int
     {
-        return $this->_getAttributeSet()->getId();
+        $id = $this->_getAttributeSet()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**

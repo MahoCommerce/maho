@@ -546,11 +546,9 @@ class Mage_CatalogInventory_Model_Observer
      *
      * Used before order placing to make order save/place transaction smaller
      * Also called after every successful order placement to ensure subtraction of inventory
-     *
-     * @return Mage_CatalogInventory_Model_Observer|null
      */
     #[Maho\Config\Observer('sales_model_service_quote_submit_before', type: 'singleton')]
-    public function subtractQuoteInventory(\Maho\Event\Observer $observer): Mage_CatalogInventory_Model_Observer|static|null
+    public function subtractQuoteInventory(\Maho\Event\Observer $observer): ?static
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = $observer->getEvent()->getQuote();

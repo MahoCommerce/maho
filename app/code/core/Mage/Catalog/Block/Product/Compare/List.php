@@ -146,13 +146,9 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Retrieve url for adding product to wishlist with params with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product|null $product
-     * @param bool $addFormKey
-     * @return string
      */
     #[\Override]
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true): false|string
+    public function getAddToWishlistUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): false|string
     {
         $continueUrl = Mage::helper('core')->urlEncode($this->getUrl('customer/account'));
         $params = [

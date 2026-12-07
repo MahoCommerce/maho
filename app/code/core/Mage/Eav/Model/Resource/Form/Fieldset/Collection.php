@@ -51,10 +51,8 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
 
     /**
      * Retrieve label store scope
-     *
-     * @return int|null
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): ?int
     {
         if (is_null($this->_storeId)) {
             return Mage::app()->getStore()->getId();

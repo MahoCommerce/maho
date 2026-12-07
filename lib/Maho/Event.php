@@ -71,10 +71,8 @@ class Event extends DataObject
 
     /**
      * Retrieve event name
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
         return $this->_data['name'] ?? null;
     }

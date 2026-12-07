@@ -225,9 +225,9 @@ class Mage_Core_Model_Cookie
     /**
      * Retrieve cookie or false if not exists
      *
-     * @param string $name The cookie name
+     * @return ($name is null ? array<string, string> : string|false)
      */
-    public function get(?string $name = null): mixed
+    public function get(?string $name = null): array|string|false
     {
         return $this->_getRequest()->getCookie($name, false);
     }

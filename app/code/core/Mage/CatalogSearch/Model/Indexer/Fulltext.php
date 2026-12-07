@@ -84,11 +84,9 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName(): false|string|null
+    public function getName(): string
     {
         return Mage::helper('catalogsearch')->__('Catalog Search Index');
     }
@@ -105,15 +103,13 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
     /**
      * Check if event can be matched by process
      * Overwrote for specific save of attribute, store, store_group
-     *
-     * @return bool|array<mixed>
      */
     #[\Override]
-    public function matchEvent(Mage_Index_Model_Event $event): array|bool|int|string|null
+    public function matchEvent(Mage_Index_Model_Event $event): bool
     {
         $data       = $event->getNewData();
         if (isset($data[self::EVENT_MATCH_RESULT_KEY])) {
-            return $data[self::EVENT_MATCH_RESULT_KEY];
+            return (bool) $data[self::EVENT_MATCH_RESULT_KEY];
         }
 
         $entity = $event->getEntity();
@@ -126,7 +122,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
             } elseif ($event->getType() == Mage_Index_Model_Event::TYPE_SAVE) {
                 $result = $attribute->dataHasChangedFor('is_searchable');
             } elseif ($event->getType() == Mage_Index_Model_Event::TYPE_DELETE) {
-                $result = $attribute->getIsSearchable();
+                $result = (bool) $attribute->getIsSearchable();
             } else {
                 $result = false;
             }
@@ -159,7 +155,7 @@ class Mage_CatalogSearch_Model_Indexer_Fulltext extends Mage_Index_Model_Indexer
                 $result = false;
             }
         } else {
-            $result = parent::matchEvent($event);
+            $result = (bool) parent::matchEvent($event);
         }
 
         $event->addNewData(self::EVENT_MATCH_RESULT_KEY, $result);

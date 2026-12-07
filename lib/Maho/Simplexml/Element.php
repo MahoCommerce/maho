@@ -128,9 +128,9 @@ class Element extends SimpleXMLElement
     /**
      * Returns the node and children as an array
      *
-     * @return array<int|string, array<mixed>|string>
+     * @return array<int|string, array<mixed>|string>|string
      */
-    public function asArray(): array|string|null
+    public function asArray(): array|string
     {
         return $this->_asArray();
     }

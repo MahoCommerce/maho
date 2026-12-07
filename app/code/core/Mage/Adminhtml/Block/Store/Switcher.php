@@ -66,11 +66,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $websites;
     }
 
-    public function getGroupCollection(Mage_Core_Model_Website|int|string $website): Mage_Core_Model_Resource_Store_Group_Collection
+    public function getGroupCollection(Mage_Core_Model_Website $website): Mage_Core_Model_Resource_Store_Group_Collection
     {
-        if (!$website instanceof Mage_Core_Model_Website) {
-            $website = Mage::getModel('core/website')->load($website);
-        }
         return $website->getGroupCollection();
     }
 
@@ -84,11 +81,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $website->getGroups();
     }
 
-    public function getStoreCollection(Mage_Core_Model_Store_Group|int|string $group): Mage_Core_Model_Resource_Store_Collection
+    public function getStoreCollection(Mage_Core_Model_Store_Group $group): Mage_Core_Model_Resource_Store_Collection
     {
-        if (!$group instanceof Mage_Core_Model_Store_Group) {
-            $group = Mage::getModel('core/store_group')->load($group);
-        }
         $stores = $group->getStoreCollection();
         $storeIds = $this->getStoreIds();
         if (!empty($storeIds)) {
@@ -139,9 +133,10 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     /**
      * @throws Exception
      */
-    public function getStoreId(): mixed
+    public function getStoreId(): ?int
     {
-        return $this->getRequest()->getParam($this->_storeVarName);
+        $storeId = $this->getRequest()->getParam($this->_storeVarName);
+        return $storeId === null || $storeId === '' ? null : (int) $storeId;
     }
 
     /**

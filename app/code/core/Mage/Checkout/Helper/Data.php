@@ -38,13 +38,9 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->getCheckout()->getQuote();
     }
 
-    /**
-     * @param float $price
-     * @return string
-     */
-    public function formatPrice(float|int|null $price): float|string
+    public function formatPrice(?float $price): string
     {
-        return $this->getQuote()->getStore()->formatPrice($price);
+        return (string) $this->getQuote()->getStore()->formatPrice($price);
     }
 
     /**
@@ -277,11 +273,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check is allowed Guest Checkout
      * Use config settings and observer
-     *
-     * @param int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public function isAllowedGuestCheckout(Mage_Sales_Model_Quote $quote, int|Mage_Core_Model_Store|null $store = null): ?bool
+    public function isAllowedGuestCheckout(Mage_Sales_Model_Quote $quote, int|Mage_Core_Model_Store|null $store = null): bool
     {
         $store ??= $quote->getStoreId();
         $guestCheckout = Mage::getStoreConfigFlag(self::XML_PATH_GUEST_CHECKOUT, $store);
@@ -295,7 +288,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
                 'result' => $result,
             ]);
 
-            $guestCheckout = $result->getIsAllowed();
+            $guestCheckout = (bool) $result->getIsAllowed();
         }
 
         return $guestCheckout;

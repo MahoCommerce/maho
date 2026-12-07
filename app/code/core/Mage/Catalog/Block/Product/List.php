@@ -197,9 +197,10 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
         return $this;
     }
 
-    public function getPriceBlockTemplate(): mixed
+    public function getPriceBlockTemplate(): ?string
     {
-        return $this->_getData('price_block_template');
+        $value = $this->getData('price_block_template');
+        return $value === null ? null : (string) $value;
     }
 
     /**

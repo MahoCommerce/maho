@@ -286,7 +286,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * @param string|null $field field to load by (defaults to model id)
      * @return $this
      */
-    public function load(Mage_Core_Model_Abstract $object, int|string|null $value, ?string $field = null): mixed
+    public function load(Mage_Core_Model_Abstract $object, int|string|null $value, ?string $field = null): static
     {
         $field ??= $this->getIdFieldName();
 

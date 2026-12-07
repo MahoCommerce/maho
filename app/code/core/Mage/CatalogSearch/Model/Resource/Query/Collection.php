@@ -40,10 +40,8 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
 
     /**
      * Retrieve Store ID Filter
-     *
-     * @return int|null
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): ?int
     {
         return $this->_storeId;
     }

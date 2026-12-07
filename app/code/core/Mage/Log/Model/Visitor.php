@@ -134,20 +134,22 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $url;
     }
 
-    public function getFirstVisitAt(): mixed
+    public function getFirstVisitAt(): ?string
     {
         if (!$this->hasData('first_visit_at')) {
             $this->setData('first_visit_at', Mage::app()->getLocale()->formatDateForDb('now'));
         }
-        return $this->getData('first_visit_at');
+        $value = $this->getData('first_visit_at');
+        return $value === null ? null : (string) $value;
     }
 
-    public function getLastVisitAt(): mixed
+    public function getLastVisitAt(): ?string
     {
         if (!$this->hasData('last_visit_at')) {
             $this->setData('last_visit_at', Mage::app()->getLocale()->formatDateForDb('now'));
         }
-        return $this->getData('last_visit_at');
+        $value = $this->getData('last_visit_at');
+        return $value === null ? null : (string) $value;
     }
 
     /**

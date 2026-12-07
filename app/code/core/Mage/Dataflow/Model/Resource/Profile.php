@@ -31,11 +31,8 @@ class Mage_Dataflow_Model_Resource_Profile extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Returns true if profile with name exists
-     *
-     * @param string $name
-     * @param int $id
      */
-    public function isProfileExists(mixed $name, mixed $id = null): bool
+    public function isProfileExists(?string $name, ?int $id = null): bool
     {
         $bind = ['name' => $name];
         $select = $this->_getReadAdapter()->select();

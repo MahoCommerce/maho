@@ -308,16 +308,14 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Return tier price template
-     *
-     * @return mixed|string
      */
-    public function getTierPriceTemplate(): mixed
+    public function getTierPriceTemplate(): string
     {
         if (!$this->hasData('tier_price_template')) {
             return $this->_tierPriceDefaultTemplate;
         }
 
-        return $this->getData('tier_price_template');
+        return (string) $this->getData('tier_price_template');
     }
 
     /**
@@ -341,10 +339,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * This method exists to make the code more testable.
      * By having a protected wrapper for the final method toHtml, we can 'mock' out this method
      * when unit testing
-     *
-     * @return string
      */
-    protected function callParentToHtml(): mixed
+    protected function callParentToHtml(): ?string
     {
         return $this->toHtml();
     }

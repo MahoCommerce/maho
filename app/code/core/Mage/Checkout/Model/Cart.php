@@ -20,10 +20,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 {
     /**
      * Shopping cart items summary quantity(s)
-     *
-     * @var int|null
      */
-    protected float|int|null $_summaryQty = null;
+    protected ?float $_summaryQty = null;
 
     /**
      * List of product ids in shopping cart
@@ -184,8 +182,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get request for product add to cart procedure
+     * @param \Maho\DataObject|array<string, mixed>|float|int|string|null $requestInfo
      */
-    protected function _getProductRequest(mixed $requestInfo): \Maho\DataObject
+    protected function _getProductRequest(\Maho\DataObject|array|float|int|string|null $requestInfo): \Maho\DataObject
     {
         if ($requestInfo instanceof \Maho\DataObject) {
             $request = $requestInfo;
@@ -458,10 +457,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get shopping cart items summary (includes config settings)
-     *
-     * @return int|float
      */
-    public function getSummaryQty(): float|int|null
+    public function getSummaryQty(): float
     {
         $quoteId = Mage::getSingleton('checkout/session')->getQuoteId();
 
@@ -475,12 +472,12 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
         if ($quoteId && $this->_summaryQty === null) {
             if (Mage::getStoreConfig('checkout/cart_link/use_qty')) {
-                $this->_summaryQty = $this->getItemsQty();
+                $this->_summaryQty = (float) $this->getItemsQty();
             } else {
-                $this->_summaryQty = $this->getItemsCount();
+                $this->_summaryQty = (float) $this->getItemsCount();
             }
         }
-        return $this->_summaryQty;
+        return (float) $this->_summaryQty;
     }
 
     /**

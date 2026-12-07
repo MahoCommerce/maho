@@ -240,11 +240,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve price formatted html content
-     *
-     * @param float|array<mixed> $basePrice
-     * @param float|array<mixed> $price
      */
-    public function displayPrices(array|float|int|null $basePrice, array|float|int|null $price, bool $strong = false, string $separator = '<br>'): string
+    public function displayPrices(?float $basePrice, ?float $price, bool $strong = false, string $separator = '<br>'): string
     {
         return $this->displayRoundedPrices($basePrice, $price, 2, $strong, $separator);
     }

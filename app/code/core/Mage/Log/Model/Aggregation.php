@@ -17,11 +17,9 @@
 class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
 {
     /**
-     * Last record data
-     *
-     * @var false|int|string
+     * Unix time of the last record
      */
-    protected false|int|string|null $_lastRecord = null;
+    protected ?int $_lastRecord = null;
 
     /**
      * Init model
@@ -39,18 +37,12 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
     {
         $this->_lastRecord = $this->_timestamp($this->_round($this->getLastRecordDate()));
         foreach (Mage::app()->getStores(false) as $store) {
-            $this->_process($store->getId());
+            $this->_process((int) $store->getId());
         }
     }
 
-    /**
-     * Process
-     *
-     * @param  int $store
-     */
-    private function _process(?int $store): mixed
+    private function _process(int $store): void
     {
-        $lastDateRecord = null;
         $start          = $this->_lastRecord;
         $end            = time();
         $date           = $start;
@@ -69,10 +61,8 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
                 $this->_save($data, $this->_date($date), $this->_date($to));
             }
 
-            $lastDateRecord = $date;
             $date = $to;
         }
-        return $lastDateRecord;
     }
 
     /**
@@ -113,48 +103,27 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
         return $this->_getResource()->getCounts($from, $to, $store);
     }
 
-    /**
-     * @return false|string
-     */
-    public function getLastRecordDate(): false|string
+    public function getLastRecordDate(): string
     {
         $result = $this->_getResource()->getLastRecordDate();
         if (!$result) {
-            $result = $this->_date(strtotime('now - 2 months'));
+            $result = $this->_date((int) strtotime('now - 2 months'));
         }
 
         return $result;
     }
 
-    /**
-     * @param string|int|false $in
-     */
-    private function _date(false|float|int|string|null $in): string|false
+    private function _date(int $in): string
     {
-        $out = $in;
-        if (is_numeric($in)) {
-            $out = date(Mage_Core_Model_Locale::DATETIME_FORMAT, $in);
-        }
-        return $out;
+        return date(Mage_Core_Model_Locale::DATETIME_FORMAT, $in);
     }
 
-    /**
-     * @param string|int $in
-     * @return false|int
-     */
-    private function _timestamp(false|int|string $in): false|int|string
+    private function _timestamp(string $in): int
     {
-        $out = $in;
-        if (!is_numeric($in)) {
-            $out = strtotime($in);
-        }
-        return $out;
+        return is_numeric($in) ? (int) $in : (int) strtotime($in);
     }
 
-    /**
-     * @param  string|int $in
-     */
-    private function _round(string|int|false $in): string
+    private function _round(string $in): string
     {
         return date('Y-m-d H:00:00', $this->_timestamp($in));
     }

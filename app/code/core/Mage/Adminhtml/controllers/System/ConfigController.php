@@ -230,7 +230,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
         } else {
             $conditionName = $website->getConfig('carriers/tablerate/condition_name');
         }
-        $grid->setWebsiteId($website->getId())->setConditionName($conditionName);
+        $grid->setWebsiteId((int) $website->getId())->setConditionName($conditionName);
         $this->_prepareDownloadResponse(...$grid->getCsvFile('tablerates.csv', -1));
     }
 

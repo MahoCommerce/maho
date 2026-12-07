@@ -57,10 +57,8 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Retrieve item value by key
-     *
-     * @return string|array<mixed>
      */
-    public function getItemValue(Mage_Sales_Model_Billing_Agreement $item, string $key): array|string|null
+    public function getItemValue(Mage_Sales_Model_Billing_Agreement $item, string $key): string
     {
         switch ($key) {
             case 'created_at':
@@ -81,7 +79,7 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
             default:
                 $value = $item->getData($key) ?: $this->__('N/A');
         }
-        return $this->escapeHtml($value);
+        return (string) $this->escapeHtml($value);
     }
 
     /**

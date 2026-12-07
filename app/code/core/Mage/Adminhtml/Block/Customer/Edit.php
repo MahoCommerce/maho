@@ -48,14 +48,11 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
         return $id === null ? null : (int) $id;
     }
 
-    /**
-     * @return string|array<mixed>
-     */
     #[\Override]
-    public function getHeaderText(): array|string|null
+    public function getHeaderText(): string
     {
         if (Mage::registry('current_customer')->getId()) {
-            return $this->escapeHtml(Mage::registry('current_customer')->getName());
+            return (string) $this->escapeHtml(Mage::registry('current_customer')->getName());
         }
         return Mage::helper('customer')->__('New Customer');
     }

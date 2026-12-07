@@ -18,13 +18,8 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Retrieve Price From index
-     *
-     * @param int $productId
-     * @param float $qty
-     * @param int $storeId
-     * @param int $groupId
      */
-    public function getPriceFromIndex(?int $productId, ?float $qty, ?int $storeId, ?int $groupId): mixed
+    public function getPriceFromIndex(?int $productId, ?float $qty, ?int $storeId, ?int $groupId): float
     {
         $adapter = $this->_getReadAdapter();
         $select = clone $adapter->select();
@@ -56,9 +51,9 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
 
         $price = $adapter->fetchCol($select, $bind);
         if (!empty($price)) {
-            return array_shift($price);
+            return (float) array_shift($price);
         }
-        return 0;
+        return 0.0;
     }
 
     /**

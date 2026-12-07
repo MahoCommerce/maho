@@ -101,7 +101,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * @param bool $ipToLong converting IP to long format
      * @return false|string IPv4|long
      */
-    public function getRemoteAddr(bool $ipToLong = false): false|string|null
+    public function getRemoteAddr(bool $ipToLong = false): string|false
     {
         if (is_null($this->_remoteAddr)) {
             $headers = $this->getRemoteAddrHeaders();
@@ -135,7 +135,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * @param bool $ipToLong converting IP to long format
      * @return false|string IPv4|long
      */
-    public function getServerAddr(bool $ipToLong = false): false|string|null
+    public function getServerAddr(bool $ipToLong = false): string|false
     {
         $address = $this->_getRequest()->getServer('SERVER_ADDR');
         if (!$address) {

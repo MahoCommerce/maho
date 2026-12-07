@@ -166,11 +166,8 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
         $this->renderLayout();
     }
 
-    /**
-     * @return Mage_Core_Controller_Varien_Action|null
-     */
     #[Maho\Config\Route('/install/wizard/configurationPost', methods: ['POST'])]
-    public function configurationPostAction(): Mage_Core_Controller_Varien_Action|static|null
+    public function configurationPostAction(): void
     {
         $this->_checkIfInstalled();
         $step = $this->_getWizard()->getStepByName('configuration');
@@ -188,14 +185,13 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
             try {
                 $this->_getInstaller()->installConfig($data);
                 $this->_redirect('*/*/installDb');
-                return $this;
+                return;
             } catch (Exception $e) {
                 Mage::getSingleton('install/session')->addError($e->getMessage());
                 $this->getResponse()->setRedirect($step->getUrl());
             }
         }
         $this->getResponse()->setRedirect($step->getUrl());
-        return null;
     }
 
     #[Maho\Config\Route('/install/wizard/installDb')]

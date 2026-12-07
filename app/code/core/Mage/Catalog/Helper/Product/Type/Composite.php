@@ -55,17 +55,14 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
 
     /**
      * Convert price from default currency to current currency
-     *
-     * @param float $price
-     * @return int|float
      */
-    public function convertPrice(?float $price, bool $round = false, ?int $storeId = null): float|int|string
+    public function convertPrice(?float $price, bool $round = false, ?int $storeId = null): float
     {
         if (empty($price)) {
-            return 0;
+            return 0.0;
         }
 
-        $price = $this->getCurrentStore($storeId)->convertPrice($price);
+        $price = (float) $this->getCurrentStore($storeId)->convertPrice($price);
         if ($round) {
             $price = $this->getCurrentStore($storeId)->roundPrice($price);
         }

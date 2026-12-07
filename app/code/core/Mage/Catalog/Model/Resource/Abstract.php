@@ -340,7 +340,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Update attribute value for specific store
      */
-    protected function _updateAttributeForStore(Mage_Catalog_Model_Abstract $object, object $attribute, mixed $value, int $storeId): Mage_Catalog_Model_Resource_Abstract
+    protected function _updateAttributeForStore(Mage_Catalog_Model_Abstract $object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value, int $storeId): static
     {
         $adapter = $this->_getWriteAdapter();
         $table   = $attribute->getBackend()->getTable();
@@ -755,7 +755,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * @param int|string|null $entityId
      */
     #[\Override]
-    public function load(\Mage_Core_Model_Abstract $object, $entityId, $attributes = []): mixed
+    public function load(\Mage_Core_Model_Abstract $object, $entityId, $attributes = []): static
     {
         $this->_attributes = [];
         return parent::load($object, $entityId, $attributes);

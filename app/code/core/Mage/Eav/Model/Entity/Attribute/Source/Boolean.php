@@ -78,7 +78,7 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
      * @param  int|string|null $value
      */
     #[\Override]
-    public function getIndexOptionText($value): bool|string
+    public function getIndexOptionText($value): string|false
     {
         switch ($value) {
             case self::VALUE_YES:
@@ -87,6 +87,6 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
                 return 'No';
         }
 
-        return parent::getIndexOptionText($value);
+        return $this->getOptionText($value);
     }
 }

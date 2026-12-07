@@ -64,11 +64,9 @@ class Mage_Catalog_Model_Category_Indexer_Product extends Mage_Index_Model_Index
 
     /**
      * Get Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName(): false|string|null
+    public function getName(): string
     {
         return Mage::helper('catalog')->__('Category Products');
     }
@@ -85,15 +83,13 @@ class Mage_Catalog_Model_Category_Indexer_Product extends Mage_Index_Model_Index
     /**
      * Check if event can be matched by process.
      * Overwrote for specific config save, store and store groups save matching
-     *
-     * @return bool|array<mixed>
      */
     #[\Override]
-    public function matchEvent(Mage_Index_Model_Event $event): array|bool|int|string
+    public function matchEvent(Mage_Index_Model_Event $event): bool
     {
         $data      = $event->getNewData();
         if (isset($data[self::EVENT_MATCH_RESULT_KEY])) {
-            return $data[self::EVENT_MATCH_RESULT_KEY];
+            return (bool) $data[self::EVENT_MATCH_RESULT_KEY];
         }
 
         $entity = $event->getEntity();
@@ -114,7 +110,7 @@ class Mage_Catalog_Model_Category_Indexer_Product extends Mage_Index_Model_Index
                 $result = false;
             }
         } else {
-            $result = parent::matchEvent($event);
+            $result = (bool) parent::matchEvent($event);
         }
 
         $event->addNewData(self::EVENT_MATCH_RESULT_KEY, $result);

@@ -19,11 +19,9 @@ declare(strict_types=1);
 abstract class Mage_Sales_Model_Abstract extends Mage_Core_Model_Abstract
 {
     /**
-     * Get object store identifier
-     *
-     * @return int|string|Mage_Core_Model_Store
+     * Get object store
      */
-    abstract public function getStore(): int|Mage_Core_Model_Store|string|null;
+    abstract public function getStore(): ?Mage_Core_Model_Store;
 
     /**
      * Descriptor for attaching this document as a PDF to an email, or null when the

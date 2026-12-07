@@ -372,14 +372,11 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Set store id
      *
-     * @param string|int|Mage_Core_Model_Store $storeId
      * @return $this
      */
     public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
-        if (!is_numeric($storeId)) {
-            $storeId = Mage::app()->getStore($storeId)->getId();
-        }
+        $storeId = is_numeric($storeId) ? (int) $storeId : Mage::app()->getStore($storeId)->getId();
         $this->setData('store_id', $storeId);
         $this->getResource()->setStoreId($storeId);
         return $this;
@@ -790,12 +787,11 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Name data wrapper
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
-        return $this->_getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     #[\Override]

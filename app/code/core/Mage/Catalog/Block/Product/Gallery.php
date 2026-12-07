@@ -70,10 +70,8 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
 
     /**
      * Retrieve image width
-     *
-     * @return false|int
      */
-    public function getImageWidth(): false|int|null
+    public function getImageWidth(): ?int
     {
         $file = $this->getCurrentImage()->getPath();
         if (file_exists($file)) {
@@ -86,7 +84,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
             }
         }
 
-        return false;
+        return null;
     }
 
     /**

@@ -83,7 +83,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      *
      * @return $this
      */
-    public function setDateRange(mixed $from = null, mixed $to = null): static
+    public function setDateRange(?string $from = null, ?string $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;
@@ -227,7 +227,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * Redeclare parent load method just for adding method _beforeLoad
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): mixed
+    public function load($printQuery = false, $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -238,7 +238,8 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
             $this->_applyStoresFilter();
             $this->_applyCustomFilter();
         }
-        return parent::load($printQuery, $logQuery);
+        parent::load($printQuery, $logQuery);
+        return $this;
     }
 
 

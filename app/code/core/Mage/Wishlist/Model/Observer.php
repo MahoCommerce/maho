@@ -12,9 +12,6 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
 {
     /**
      * Get customer wishlist model instance
-     *
-     * @param   int $customerId
-     * @return  Mage_Wishlist_Model_Wishlist|false
      */
     protected function _getWishlist(?int $customerId): Mage_Wishlist_Model_Wishlist|false
     {

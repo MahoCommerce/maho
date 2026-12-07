@@ -36,12 +36,11 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Tag ID getter
-     *
-     * @return int
      */
-    protected function _getTagId(): int|string|null
+    protected function _getTagId(): ?int
     {
-        return $this->_currentTagModel->getId();
+        $id = $this->_currentTagModel->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**

@@ -206,7 +206,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     public function getFilter(): Mage_Directory_Model_Currency_Filter
     {
         if (!$this->_filter) {
-            $this->_filter = new Mage_Directory_Model_Currency_Filter($this->getCode());
+            $this->_filter = new Mage_Directory_Model_Currency_Filter((string) $this->getCode());
         }
 
         return $this->_filter;

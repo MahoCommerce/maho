@@ -347,9 +347,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * @return string
+     * Return the filter block type for the column type, or false when the grid disables the filter
      */
-    protected function _getFilterByType(): false|string|null
+    protected function _getFilterByType(): string|false
     {
         $type = strtolower($this->getType());
         $filters = $this->getGrid()->getColumnFilters();

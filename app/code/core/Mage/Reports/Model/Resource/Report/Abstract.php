@@ -343,7 +343,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      *
      * @return array<int, list<array{from: \Maho\Db\Expr, to: \Maho\Db\Expr}>>
      */
-    protected function _getTZOffsetTransitions(string $timezone, mixed $from = null, mixed $to = null): array
+    protected function _getTZOffsetTransitions(string $timezone, DateTimeInterface|string|null $from = null, DateTimeInterface|string|null $to = null): array
     {
         $tzTransitions = [];
         try {

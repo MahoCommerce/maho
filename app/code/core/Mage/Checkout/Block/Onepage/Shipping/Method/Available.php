@@ -39,10 +39,10 @@ class Mage_Checkout_Block_Onepage_Shipping_Method_Available extends Mage_Checkou
         return $this->_address;
     }
 
-    public function getCarrierName(string $carrierCode): mixed
+    public function getCarrierName(string $carrierCode): string
     {
         if ($name = Mage::getStoreConfig('carriers/' . $carrierCode . '/title')) {
-            return $name;
+            return (string) $name;
         }
         return $carrierCode;
     }
@@ -55,12 +55,8 @@ class Mage_Checkout_Block_Onepage_Shipping_Method_Available extends Mage_Checkou
         return $this->getAddress()->getShippingMethod();
     }
 
-    /**
-     * @param float $price
-     * @return float
-     */
-    public function getShippingPrice(?float $price, bool $flag): float|string
+    public function getShippingPrice(?float $price, bool $flag): string
     {
-        return $this->getQuote()->getStore()->convertPrice(Mage::helper('tax')->getShippingPrice($price, $flag, $this->getAddress()), true);
+        return (string) $this->getQuote()->getStore()->convertPrice(Mage::helper('tax')->getShippingPrice($price, $flag, $this->getAddress()), true);
     }
 }

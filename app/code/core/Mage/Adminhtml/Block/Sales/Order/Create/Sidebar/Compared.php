@@ -25,9 +25,11 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Compared extends Mage_Admi
 
     /**
      * Retrieve item collection
+     *
+     * @return \Maho\Data\Collection<\Maho\DataObject>|false
      */
     #[\Override]
-    public function getItemCollection(): mixed
+    public function getItemCollection(): \Maho\Data\Collection|false
     {
         $collection = $this->getData('item_collection');
         if (is_null($collection)) {

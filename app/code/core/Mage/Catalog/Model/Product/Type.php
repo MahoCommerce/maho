@@ -163,10 +163,7 @@ class Mage_Catalog_Model_Product_Type
         return $res;
     }
 
-    /**
-     * @return mixed|null
-     */
-    public static function getOptionText(string $optionId): mixed
+    public static function getOptionText(string $optionId): ?string
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;

@@ -179,13 +179,11 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve default store model
-     *
-     * @return Mage_Core_Model_Store|false
      */
-    public function getDefaultStore(): false|Mage_Core_Model_Store|null
+    public function getDefaultStore(): ?Mage_Core_Model_Store
     {
         if (!$this->hasDefaultStoreId()) {
-            return false;
+            return null;
         }
         if (is_null($this->_stores)) {
             $this->_loadStores();
@@ -238,13 +236,11 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve website model
-     *
-     * @return Mage_Core_Model_Website|false
      */
-    public function getWebsite(): Mage_Core_Model_Website|false
+    public function getWebsite(): ?Mage_Core_Model_Website
     {
         if (is_null($this->getWebsiteId())) {
-            return false;
+            return null;
         }
         $this->_website ??= Mage::app()->getWebsite($this->getWebsiteId());
         return $this->_website;

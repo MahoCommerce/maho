@@ -347,7 +347,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
         if ($this->getRequest()->isPost()) {
             $data = $this->getRequest()->getPost('billing', []);
-            $customerAddressId = $this->getRequest()->getPost('billing_address_id', false);
+            $customerAddressId = (int) $this->getRequest()->getPost('billing_address_id', 0);
 
             if (isset($data['email'])) {
                 $data['email'] = trim($data['email']);
@@ -463,7 +463,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
         if ($this->getRequest()->isPost()) {
             $data = $this->getRequest()->getPost('shipping', []);
-            $customerAddressId = $this->getRequest()->getPost('shipping_address_id', false);
+            $customerAddressId = (int) $this->getRequest()->getPost('shipping_address_id', 0);
             $result = $this->getOnepage()->saveShipping($data, $customerAddressId);
 
             if (!isset($result['error'])) {

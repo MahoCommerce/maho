@@ -96,7 +96,7 @@ class File extends \Maho\Io
     {
         $writeableMode = preg_match('#^[wax]#i', $mode);
         if ($writeableMode && !is_writeable($this->_cwd)) {
-            throw new \Exception('Permission denied for write to ' . $this->getFilteredPath($this->_cwd));
+            throw new \Exception('Permission denied for write to ' . $this->getFilteredPath((string) $this->_cwd));
         }
         if ($writeableMode) {
             $this->_assertInsideCwd($fileName);

@@ -168,10 +168,8 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Get category filter block
-     *
-     * @return Mage_Catalog_Block_Layer_Filter_Category|array<mixed>
      */
-    protected function _getCategoryFilter(): array|false|Mage_Core_Block_Abstract|null
+    protected function _getCategoryFilter(): Mage_Core_Block_Abstract|false
     {
         return $this->getChild('category_filter');
     }
@@ -199,10 +197,8 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve Price Filter block
-     *
-     * @return Mage_Catalog_Block_Layer_Filter_Price|array<mixed>
      */
-    protected function _getPriceFilter(): array|false|Mage_Core_Block_Abstract|null
+    protected function _getPriceFilter(): Mage_Core_Block_Abstract|false
     {
         return $this->getChild('_price_filter');
     }

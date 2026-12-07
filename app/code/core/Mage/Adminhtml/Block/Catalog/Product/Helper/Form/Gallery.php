@@ -51,10 +51,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
 
     /**
      * Check default value usage fact
-     *
-     * @return bool
      */
-    public function usedDefault(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute): ?bool
+    public function usedDefault(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute): bool
     {
         if (is_string($attribute)) {
             $attributeCode = $attribute;
@@ -69,7 +67,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
             if (!count($mediaGallery['images'])) {
                 return true;
             }
-            return $mediaGallery['images'][0]["{$attributeCode}_use_default"];
+            return (bool) $mediaGallery['images'][0]["{$attributeCode}_use_default"];
         }
 
         $defaultValue = $this->getDataObject()->getAttributeDefaultValue($attributeCode);

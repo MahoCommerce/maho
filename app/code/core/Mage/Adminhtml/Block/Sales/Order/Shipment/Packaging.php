@@ -316,14 +316,11 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Get ordered qty of item
-     *
-     * @param int $itemId
-     * @return int|null
      */
-    public function getQtyOrderedItem(?int $itemId): int|float|null
+    public function getQtyOrderedItem(?int $itemId): ?float
     {
         if ($itemId) {
-            return $this->getShipment()->getOrder()->getItemById($itemId)->getQtyOrdered() * 1;
+            return (float) $this->getShipment()->getOrder()->getItemById($itemId)->getQtyOrdered();
         }
         return null;
     }

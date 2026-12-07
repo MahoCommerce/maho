@@ -210,10 +210,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Return Data Form Input/Output Filter
-     *
-     * @return \Maho\Data\Form\Filter\FilterInterface|false
      */
-    protected function _getFormFilter(): false|object
+    protected function _getFormFilter(): \Maho\Data\Form\Filter\FilterInterface|false
     {
         $filterCode = $this->getAttribute()->getInputFilter();
         if ($filterCode) {

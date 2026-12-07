@@ -147,15 +147,13 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Collapsed or expanded fieldset when page loaded?
-     *
-     * @return int|false
      */
-    protected function _getCollapseState(Maho\Data\Form\Element\AbstractElement $element): false|int|string
+    protected function _getCollapseState(Maho\Data\Form\Element\AbstractElement $element): bool
     {
         if ($element->getExpanded() !== null) {
-            return 1;
+            return true;
         }
         $extra = Mage::getSingleton('admin/session')->getUser()->getExtra();
-        return $extra['configState'][$element->getId()] ?? false;
+        return (bool) ($extra['configState'][$element->getId()] ?? false);
     }
 }

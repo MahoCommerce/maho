@@ -77,7 +77,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     public function getRatingSummary(): Mage_Rating_Model_Rating
     {
         if (!$this->getRatingSummaryCache()) {
-            $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getEntitySummary($this->getProductData()->getId()));
+            $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getEntitySummary((int) $this->getProductData()->getId()));
         }
         return $this->getRatingSummaryCache();
     }
@@ -89,8 +89,8 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     public function getTotalReviews(): ?int
     {
         if (!$this->getTotalReviewsCache()) {
-            $this->setTotalReviewsCache((int) Mage::getModel('review/review')->getTotalReviews(
-                $this->getProductData()->getId(),
+            $this->setTotalReviewsCache(Mage::getModel('review/review')->getTotalReviews(
+                (int) $this->getProductData()->getId(),
                 false,
                 Mage::app()->getStore()->getId(),
             ));

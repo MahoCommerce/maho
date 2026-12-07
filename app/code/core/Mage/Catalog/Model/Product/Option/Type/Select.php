@@ -53,14 +53,12 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
 
     /**
      * Prepare option value for cart
-     *
-     * @return int|string|null Prepared option value
      */
     #[\Override]
-    public function prepareForCart(): int|string|null
+    public function prepareForCart(): ?string
     {
         if ($this->getIsValid() && $this->getUserValue()) {
-            return is_array($this->getUserValue()) ? implode(',', $this->getUserValue()) : $this->getUserValue();
+            return is_array($this->getUserValue()) ? implode(',', $this->getUserValue()) : (string) $this->getUserValue();
         }
         return null;
     }

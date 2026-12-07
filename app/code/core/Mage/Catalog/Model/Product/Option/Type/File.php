@@ -597,12 +597,14 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Prepare option value for info buy request
      *
      * @param string|null $optionValue
+     * @return array<mixed>|null
      */
     #[\Override]
-    public function prepareOptionValueForRequest($optionValue): mixed
+    public function prepareOptionValueForRequest($optionValue): ?array
     {
         try {
-            return Mage::helper('core/unserializeArray')->unserialize($optionValue);
+            $value = Mage::helper('core/unserializeArray')->unserialize($optionValue);
+            return is_array($value) ? $value : null;
         } catch (Exception) {
             return null;
         }

@@ -97,17 +97,13 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Customer Address Form instance
-     *
-     * @var Mage_Customer_Model_Form|null
      */
-    protected bool|Mage_Customer_Model_Form|null $_customerAddressForm = null;
+    protected ?Mage_Customer_Model_Form $_customerAddressForm = null;
 
     /**
      * Customer Form instance
-     *
-     * @var Mage_Customer_Model_Form|null
      */
-    protected bool|Mage_Customer_Model_Form|null $_customerForm = null;
+    protected ?Mage_Customer_Model_Form $_customerForm = null;
 
     /**
      * Array of validate errors
@@ -148,19 +144,13 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Retrieve quote item
-     *
-     * @param   int|Mage_Sales_Model_Quote_Item $item
-     * @return  Mage_Sales_Model_Quote_Item|false
      */
-    protected function _getQuoteItem(int|Mage_Sales_Model_Quote_Item|null $item): false|Mage_Sales_Model_Quote_Item|null
+    protected function _getQuoteItem(int|Mage_Sales_Model_Quote_Item $item): ?Mage_Sales_Model_Quote_Item
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item) {
             return $item;
         }
-        if (is_numeric($item)) {
-            return $this->getSession()->getQuote()->getItemById((int) $item);
-        }
-        return false;
+        return $this->getSession()->getQuote()->getItemById($item);
     }
 
     /**
@@ -1126,10 +1116,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Return Customer (Checkout) Form instance
-     *
-     * @return Mage_Customer_Model_Form
      */
-    protected function _getCustomerForm(): bool|Mage_Customer_Model_Form
+    protected function _getCustomerForm(): Mage_Customer_Model_Form
     {
         $this->_customerForm ??= Mage::getModel('customer/form')
             ->setFormCode('adminhtml_checkout')
@@ -1139,10 +1127,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Return Customer Address Form instance
-     *
-     * @return Mage_Customer_Model_Form
      */
-    protected function _getCustomerAddressForm(): bool|Mage_Customer_Model_Form
+    protected function _getCustomerAddressForm(): Mage_Customer_Model_Form
     {
         $this->_customerAddressForm ??= Mage::getModel('customer/form')
             ->setFormCode('adminhtml_customer_address')

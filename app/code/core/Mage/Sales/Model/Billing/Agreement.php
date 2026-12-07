@@ -216,10 +216,8 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Retrieve available customer Billing Agreements
-     *
-     * @param int $customerId
      */
-    public function getAvailableCustomerBillingAgreements(int|string|null $customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
+    public function getAvailableCustomerBillingAgreements(?int $customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $collection = Mage::getResourceModel('sales/billing_agreement_collection');
         $collection->addFieldToFilter('customer_id', $customerId)

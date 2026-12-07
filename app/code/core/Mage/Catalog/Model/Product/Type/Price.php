@@ -11,7 +11,6 @@
 declare(strict_types=1);
 
 /**
- * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type TierPrice from Mage_Catalog_Model_Product
  * @phpstan-import-type TierPriceFormatted from Mage_Catalog_Model_Product
  * @phpstan-import-type AttributeValueRow from Mage_CatalogIndex_Model_Data_Abstract
@@ -83,10 +82,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Apply group price for product
-     *
-     * @return float
      */
-    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice): float|string|null
+    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice): float
     {
         $groupPrice = $product->getGroupPrice();
         if (is_numeric($groupPrice)) {
@@ -129,10 +126,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Apply tier price for product if not return price that was before
-     *
-     * @return  float
      */
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice): float|string|null
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice): float
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -140,7 +135,7 @@ class Mage_Catalog_Model_Product_Type_Price
 
         $tierPrice  = $product->getTierPrice($qty);
         if (is_numeric($tierPrice)) {
-            $finalPrice = min($finalPrice, $tierPrice);
+            $finalPrice = min($finalPrice, (float) $tierPrice);
         }
         return $finalPrice;
     }
@@ -148,9 +143,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get product tier price by qty
      *
-     * @return DbValue|array<int, TierPrice> the tier price for $qty, or the tiers of the customer group when $qty is empty
+     * @return float|array<int, TierPrice>|null the tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getTierPrice(?float $qty, Mage_Catalog_Model_Product $product): mixed
+    public function getTierPrice(?float $qty, Mage_Catalog_Model_Product $product): float|array|null
     {
         $allGroups = Mage_Customer_Model_Group::CUST_GROUP_ALL;
         $prices = $product->getData('tier_price');
@@ -204,7 +199,7 @@ class Mage_Catalog_Model_Product_Type_Price
                     $prevGroup  = $price['cust_group'];
                 }
             }
-            return $prevPrice;
+            return $prevPrice === null ? null : (float) $prevPrice;
         }
         $qtyCache = [];
         foreach ($prices as $i => $price) {
@@ -260,7 +255,7 @@ class Mage_Catalog_Model_Product_Type_Price
      *
      * @return array<int, TierPriceFormatted>|string the formatted tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getFormatedTierPrice(?float $qty, Mage_Catalog_Model_Product $product): array|float|string
+    public function getFormatedTierPrice(?float $qty, Mage_Catalog_Model_Product $product): array|string
     {
         $price = $product->getTierPrice($qty);
         if (is_array($price)) {
@@ -271,7 +266,7 @@ class Mage_Catalog_Model_Product_Type_Price
                 );
             }
         } else {
-            $price = Mage::app()->getStore()->formatPrice($price);
+            $price = (string) Mage::app()->getStore()->formatPrice($price);
         }
 
         return $price;
@@ -282,9 +277,9 @@ class Mage_Catalog_Model_Product_Type_Price
      *
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getFormatedPrice(Mage_Catalog_Model_Product $product): float|string
+    public function getFormatedPrice(Mage_Catalog_Model_Product $product): string
     {
-        return Mage::app()->getStore()->formatPrice($product->getFinalPrice());
+        return (string) Mage::app()->getStore()->formatPrice($product->getFinalPrice());
     }
 
     /**

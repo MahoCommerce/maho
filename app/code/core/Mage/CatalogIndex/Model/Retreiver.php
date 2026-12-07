@@ -55,13 +55,15 @@ class Mage_CatalogIndex_Model_Retreiver extends Mage_Core_Model_Abstract
     /**
      * Returns data retriever model by specified product type
      *
-     * @return Mage_CatalogIndex_Model_Data_Abstract|false
      * @throws Mage_Core_Exception
      */
-    public function getRetreiver(string $type): false|object
+    public function getRetreiver(string $type): Mage_CatalogIndex_Model_Data_Abstract
     {
         if (isset($this->_retreivers[$type])) {
-            return Mage::getSingleton($this->_retreivers[$type]);
+            $retreiver = Mage::getSingleton($this->_retreivers[$type]);
+            if ($retreiver instanceof Mage_CatalogIndex_Model_Data_Abstract) {
+                return $retreiver;
+            }
         }
         Mage::throwException("Data retreiver for '{$type}' is not defined");
     }

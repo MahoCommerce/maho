@@ -83,13 +83,11 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve information from carrier configuration
-     *
-     * @return  string|false
      */
-    public function getConfigData(string $field): false|string|null
+    public function getConfigData(string $field): ?string
     {
         if (empty($this->_code)) {
-            return false;
+            return null;
         }
         $path = 'carriers/' . $this->_code . '/' . $field;
         return Mage::getStoreConfig($path, $this->getStore());
@@ -109,11 +107,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Collect and get rates
-     *
-     * @abstract
-     * @return Mage_Shipping_Model_Rate_Result|bool|null
      */
-    abstract public function collectRates(Mage_Shipping_Model_Rate_Request $request): bool|Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Error|null;
+    abstract public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Error|false|null;
 
     /**
      * Do request to shipment
@@ -128,7 +123,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      * Do return of shipment
      * Implementation must be in overridden method
      */
-    public function returnOfShipment(mixed $request): \Maho\DataObject
+    public function returnOfShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         return new \Maho\DataObject();
     }
@@ -389,12 +384,12 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Calculate price considering free shipping and handling fee
      */
-    public function getMethodPrice(float $cost, string $method = ''): float|string
+    public function getMethodPrice(float $cost, string $method = ''): float
     {
         return $method == $this->getConfigData($this->_freeMethod)
             && $this->getConfigFlag('free_shipping_enable')
             && $this->getConfigData('free_shipping_subtotal') <= $this->_rawRequest->getBaseSubtotalInclTax()
-            ? '0.00'
+            ? 0.0
             : $this->getFinalPriceWithHandlingFee($cost);
     }
 
@@ -587,8 +582,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Used to call debug method from not Payment Method context
+     * @param array<mixed>|string $debugData
      */
-    public function debugData(mixed $debugData): void
+    public function debugData(array|string $debugData): void
     {
         $this->_debug($debugData);
     }

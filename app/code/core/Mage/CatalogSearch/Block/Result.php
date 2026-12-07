@@ -72,10 +72,8 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve search list toolbar block
-     *
-     * @return Mage_Catalog_Block_Product_List|array<mixed>
      */
-    public function getListBlock(): array|false|Mage_Core_Block_Abstract|null
+    public function getListBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getChild('search_result_list');
     }

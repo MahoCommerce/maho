@@ -147,11 +147,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
     }
 
     /**
-     * Retrieve max sort order
-     *
-     * @return false|string|null
+     * Retrieve max sort order, or null when the set has no group
      */
-    protected function _getMaxSortOrder(Mage_Core_Model_Abstract $object): false|string|null
+    protected function _getMaxSortOrder(Mage_Core_Model_Abstract $object): ?int
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':attribute_set_id' => $object->getAttributeSetId()];
@@ -159,7 +157,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
             ->from($this->getMainTable(), new Maho\Db\Expr('MAX(sort_order)'))
             ->where('attribute_set_id = :attribute_set_id');
 
-        return $adapter->fetchOne($select, $bind);
+        $value = $adapter->fetchOne($select, $bind);
+        return $value === false || $value === null ? null : (int) $value;
     }
 
     /**

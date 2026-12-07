@@ -48,11 +48,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * If model is requested first time, store it at static array.
      *
      * It's made by performance reasons to avoid initialization of same models each time when rules are being processed.
-     *
-     * @param  string $modelClass
-     * @return Mage_Rule_Model_Condition_Abstract|bool
      */
-    protected function _getNewConditionModelInstance(?string $modelClass): bool|object
+    protected function _getNewConditionModelInstance(?string $modelClass): Mage_Rule_Model_Condition_Abstract|false
     {
         if (!is_string($modelClass) || $modelClass === ''
             || !is_a(Mage::getConfig()->getModelClassName($modelClass), Mage_Rule_Model_Condition_Abstract::class, true)
@@ -67,7 +64,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
             $model = self::$_conditionModels[$modelClass];
         }
 
-        if (!$model) {
+        if (!$model instanceof Mage_Rule_Model_Condition_Abstract) {
             return false;
         }
 

@@ -42,10 +42,9 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     }
 
     /**
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|mixed
      * @throws Mage_Core_Exception
      */
-    public function getTierPriceAttribute(): mixed
+    public function getTierPriceAttribute(): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $data = $this->getData('tier_price_attribute');
         if (is_null($data)) {
@@ -56,10 +55,9 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     }
 
     /**
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|mixed
      * @throws Mage_Core_Exception
      */
-    public function getPriceAttribute(): mixed
+    public function getPriceAttribute(): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $data = $this->getData('price_attribute');
         if (is_null($data)) {

@@ -31,7 +31,7 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     /**
      * Set active website instance
      */
-    public function setWebsite(Mage_Core_Model_Website|int $website): Mage_Eav_Model_Attribute
+    public function setWebsite(Mage_Core_Model_Website|int $website): static
     {
         $this->_website = Mage::app()->getWebsite($website);
         return $this;
@@ -114,16 +114,18 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      * Return default value for attribute
      */
     #[\Override]
-    public function getDefaultValue(): mixed
+    public function getDefaultValue(): ?string
     {
-        return $this->_getScopeValue('default_value');
+        $value = $this->_getScopeValue('default_value');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * Return count of lines for multiply line attribute
      */
-    public function getMultilineCount(): mixed
+    public function getMultilineCount(): ?int
     {
-        return $this->_getScopeValue('multiline_count');
+        $value = $this->_getScopeValue('multiline_count');
+        return $value === null ? null : (int) $value;
     }
 }

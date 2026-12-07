@@ -44,10 +44,9 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
     /**
      * Declare address customer identifier
      *
-     * @param int $id
      * @return $this
      */
-    public function setCustomerId(int|string|null $id): static
+    public function setCustomerId(?int $id): static
     {
         $this->setParentId($id);
         $this->setData('customer_id', $id);
@@ -80,7 +79,7 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
     {
         $this->_customer = $customer;
         if ($this->getCustomerId() != $customer->getId()) {
-            $this->setCustomerId($customer->getId());
+            $this->setCustomerId((int) $customer->getId());
         }
         return $this;
     }

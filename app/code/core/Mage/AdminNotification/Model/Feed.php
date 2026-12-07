@@ -37,7 +37,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
     public function checkUpdate(): static
     {
         $frequency = (int) $this->getFrequency();
-        if ($frequency === 0 || ($frequency + (int) $this->getLastUpdate()) > time()) {
+        if ($frequency === 0 || ($frequency + $this->getLastUpdate()) > time()) {
             return $this;
         }
 
@@ -84,13 +84,11 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve Last update time
-     *
-     * @return string|false
+     * Retrieve the Unix time of the last update, or 0 when there was none
      */
-    public function getLastUpdate(): false|string|null
+    public function getLastUpdate(): int
     {
-        return Mage::app()->loadCache('admin_notifications_lastcheck');
+        return (int) Mage::app()->loadCache('admin_notifications_lastcheck');
     }
 
     /**

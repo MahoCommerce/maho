@@ -32,9 +32,9 @@ class Mage_Core_Model_Resource
     /**
      * Instances of actual connections
      *
-     * @var array<Maho\Db\Adapter\AdapterInterface>|false
+     * @var array<string, Maho\Db\Adapter\AdapterInterface|false>
      */
-    protected array|false|null $_connections        = [];
+    protected array $_connections = [];
 
     /**
      * Names of actual connections that wait to set cache
@@ -52,10 +52,8 @@ class Mage_Core_Model_Resource
 
     /**
      * Creates a connection to resource whenever needed
-     *
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    public function getConnection(string $name): false|Maho\Db\Adapter\AdapterInterface|null
+    public function getConnection(string $name): Maho\Db\Adapter\AdapterInterface|false
     {
         if (isset($this->_connections[$name])) {
             $connection = $this->_connections[$name];
@@ -103,9 +101,9 @@ class Mage_Core_Model_Resource
     /**
      * Get Instances of actual connections
      *
-     * @return Maho\Db\Adapter\AdapterInterface[]|false
+     * @return array<string, Maho\Db\Adapter\AdapterInterface|false>
      */
-    public function getConnections(): array|false
+    public function getConnections(): array
     {
         return $this->_connections;
     }
@@ -326,10 +324,8 @@ class Mage_Core_Model_Resource
 
     /**
      * Get resource entity
-     *
-     * @return SimpleXMLElement|\Maho\Simplexml\Config
      */
-    public function getEntity(string $model, string $entity): Maho\Simplexml\Config|SimpleXMLElement|null
+    public function getEntity(string $model, string $entity): ?\Maho\Simplexml\Element
     {
         return Mage::getConfig()->getNode()->global->models->$model->entities->{$entity};
     }
@@ -400,7 +396,7 @@ class Mage_Core_Model_Resource
     /**
      * Get mapped table name
      */
-    public function getMappedTableName(string $tableName): bool|string
+    public function getMappedTableName(string $tableName): string|false
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }

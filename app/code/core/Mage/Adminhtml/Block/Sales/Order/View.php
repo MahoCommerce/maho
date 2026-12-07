@@ -193,12 +193,11 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Retrieve Order Identifier
-     *
-     * @return int
      */
-    public function getOrderId(): int|string|null
+    public function getOrderId(): ?int
     {
-        return $this->getOrder()->getId();
+        $id = $this->getOrder()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     #[\Override]

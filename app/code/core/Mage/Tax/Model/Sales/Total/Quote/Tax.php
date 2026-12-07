@@ -236,7 +236,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * We are using price include tax just in case when catalog prices are including tax
      * and customer tax request is same as store tax request
      */
-    protected function _usePriceIncludeTax(Mage_Core_Model_Store|bool|int|string|null $store): bool
+    protected function _usePriceIncludeTax(Mage_Core_Model_Store|int|string|null $store): bool
     {
         if ($this->_config->priceIncludesTax($store) || $this->_config->getNeedUsePriceExcludeTax()) {
             return $this->_areTaxRequestsSimilar;
@@ -1348,11 +1348,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
     /**
      * Calculate the Weee tax based on the discount and rate
-     *
-     * @param float $weeeAmountIncludingTax
-     * @param float $weeeAmountExclTax
      */
-    private function _getWeeeTax(float $rate, Mage_Sales_Model_Quote_Item_Abstract $item, float $discountAmount, float|int|null $weeeAmountIncludingTax, float|int|null $weeeAmountExclTax): float
+    private function _getWeeeTax(float $rate, Mage_Sales_Model_Quote_Item_Abstract $item, float $discountAmount, float $weeeAmountIncludingTax, float $weeeAmountExclTax): float
     {
         $isWeeeTaxAlreadyIncluded = $this->_weeeHelper->isTaxIncluded($this->_store);
 

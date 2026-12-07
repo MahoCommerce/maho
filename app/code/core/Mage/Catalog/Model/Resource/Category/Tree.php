@@ -83,12 +83,10 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Return store id
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
-        $this->_storeId ??= Mage::app()->getStore()->getId();
+        $this->_storeId ??= (int) Mage::app()->getStore()->getId();
         return $this->_storeId;
     }
 

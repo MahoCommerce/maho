@@ -221,13 +221,12 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Getter for template type
-     *
-     * @return int|string
      */
     #[\Override]
-    public function getType(): int|string|null
+    public function getType(): ?int
     {
-        return $this->getTemplateType();
+        $value = $this->getTemplateType();
+        return $value === null ? null : (int) $value;
     }
 
     /**

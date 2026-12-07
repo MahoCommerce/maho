@@ -148,11 +148,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Item Store for URL
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @return Mage_Core_Model_Store
      */
-    protected function _getUrlStore(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|string $item): ?Mage_Core_Model_Store
+    protected function _getUrlStore(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|string $item): Mage_Core_Model_Store
     {
         $storeId = null;
         $product = null;
@@ -394,12 +391,10 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Should display item quantities in my wishlist link
-     *
-     * @return bool|array<mixed>
      */
-    public function isDisplayQty(): array|bool|string|null
+    public function isDisplayQty(): bool
     {
-        return Mage::getStoreConfig(self::XML_PATH_WISHLIST_LINK_USE_QTY);
+        return Mage::getStoreConfigFlag(self::XML_PATH_WISHLIST_LINK_USE_QTY);
     }
 
     /**

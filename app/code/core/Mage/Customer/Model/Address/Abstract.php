@@ -184,8 +184,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         $region   = $this->getData('region');
 
         if ($regionId) {
-            if ($this->getRegionModel($regionId)->getCountryId() == $this->getCountryId()) {
-                $region = $this->getRegionModel($regionId)->getName();
+            if ($this->getRegionModel((int) $regionId)->getCountryId() == $this->getCountryId()) {
+                $region = $this->getRegionModel((int) $regionId)->getName();
                 $this->setData('region', $region);
             }
         }
@@ -193,13 +193,13 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         if (!empty($region) && is_string($region)) {
             $this->setData('region', $region);
         } elseif (!$regionId && is_numeric($region)) {
-            if ($this->getRegionModel($region)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region', $this->getRegionModel($region)->getName());
+            if ($this->getRegionModel((int) $region)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region', $this->getRegionModel((int) $region)->getName());
                 $this->setData('region_id', $region);
             }
         } elseif ($regionId && !$region) {
-            if ($this->getRegionModel($regionId)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region', $this->getRegionModel($regionId)->getName());
+            if ($this->getRegionModel((int) $regionId)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region', $this->getRegionModel((int) $regionId)->getName());
             }
         }
 
@@ -215,12 +215,12 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         $region   = $this->getData('region');
 
         if (!$regionId && is_numeric($region)) {
-            if ($this->getRegionModel($region)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region_code', $this->getRegionModel($region)->getCode());
+            if ($this->getRegionModel((int) $region)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region_code', $this->getRegionModel((int) $region)->getCode());
             }
         } elseif ($regionId) {
-            if ($this->getRegionModel($regionId)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region_code', $this->getRegionModel($regionId)->getCode());
+            if ($this->getRegionModel((int) $regionId)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region_code', $this->getRegionModel((int) $regionId)->getCode());
             }
         } elseif (is_string($region)) {
             $this->setData('region_code', $region);
@@ -274,10 +274,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve region model
-     *
-     * @param int|string|null $region
      */
-    public function getRegionModel(float|int|string|null $region = null): Mage_Directory_Model_Region
+    public function getRegionModel(?int $region = null): Mage_Directory_Model_Region
     {
         $region ??= $this->getRegionId();
 
@@ -302,11 +300,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $this->format($html ? 'html' : 'text');
     }
 
-    /**
-     * @param string $type
-     * @return string|null
-     */
-    public function format(?string $type): mixed
+    public function format(?string $type): ?string
     {
         if (!($formatType = $this->getConfig()->getFormatByCode($type))
             || !$formatType->getRenderer()

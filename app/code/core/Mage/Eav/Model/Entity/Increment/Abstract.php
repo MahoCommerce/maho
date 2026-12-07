@@ -36,7 +36,7 @@ abstract class Mage_Eav_Model_Entity_Increment_Abstract extends \Maho\DataObject
         return $padChar;
     }
 
-    public function format(int|string $id): string
+    public function format(int $id): string
     {
         $result = $this->getPrefix();
         $result .= str_pad((string) $id, $this->getPadLength(), $this->getPadChar(), STR_PAD_LEFT);

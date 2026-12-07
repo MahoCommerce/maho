@@ -216,10 +216,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get minimal possible price for bundle option
      *
-     * @return int|mixed
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getMinimalBundleOptionsPrice(Mage_Catalog_Model_Product $product, ?bool $includeTax, bool $takeTierPrice): mixed
+    protected function _getMinimalBundleOptionsPrice(Mage_Catalog_Model_Product $product, ?bool $includeTax, bool $takeTierPrice): float
     {
         $options = $this->getOptions($product);
         $minimalPrice = 0;
@@ -229,7 +228,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         $selectionMinimalPricesWithTax = [];
 
         if (!$options) {
-            return $minimalPrice;
+            return 0.0;
         }
 
         foreach ($options as $option) {
@@ -270,18 +269,17 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
             $roundedTax = $this->_getApp()->getStore()->roundPrice($tax);
             $minimalPrice = $minimalPriceWithTax - $roundedTax;
         }
-        return $minimalPrice;
+        return (float) $minimalPrice;
     }
 
     /**
      * Get maximal possible price for bundle option
      *
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getMaximalBundleOptionsPrice(Mage_Catalog_Model_Product $product, ?bool $includeTax, bool $takeTierPrice): int|float
+    protected function _getMaximalBundleOptionsPrice(Mage_Catalog_Model_Product $product, ?bool $includeTax, bool $takeTierPrice): float
     {
-        $maximalPrice = 0;
+        $maximalPrice = 0.0;
         $options = $this->getOptions($product);
 
         if (!$options) {
@@ -464,13 +462,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Apply group price for bundle product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param float|int|string|null $finalPrice
      * @throws Mage_Core_Model_Store_Exception
-     * @return float
      */
     #[\Override]
-    protected function _applyGroupPrice($product, $finalPrice): float|string|null
+    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice): float
     {
         $result = $finalPrice;
         $groupPrice = $product->getGroupPrice();
@@ -523,14 +518,10 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Apply tier price for bundle
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param float|int|string|null $qty
-     * @param float|int|string|null $finalPrice
      * @throws Mage_Core_Model_Store_Exception
-     * @return  float
      */
     #[\Override]
-    protected function _applyTierPrice($product, $qty, $finalPrice): float|string|null
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice): float
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -844,8 +835,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Get data helper
-     *
-     * @return Mage_Core_Helper_Abstract
      */
     protected function _getHelperData(string $name): false|Mage_Core_Helper_Abstract
     {

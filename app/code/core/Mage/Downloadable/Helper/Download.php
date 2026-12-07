@@ -198,10 +198,9 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @return bool|mixed|string
      * @throws Exception
      */
-    public function getFilename(): mixed
+    public function getFilename(): string
     {
         $this->_prepareResource();
         if ($this->_linkType == self::LINK_TYPE_FILE) {
@@ -260,7 +259,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      * A signed URL of the file on a remote downloadable mount that supports one, such as S3, so the
      * client downloads from the bucket and not through PHP. Null for a URL link or a local disk.
      */
-    public function getTemporaryUrl(mixed $store = null): ?string
+    public function getTemporaryUrl(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
         if ($this->_linkType != self::LINK_TYPE_FILE || !$this->getMount()->supportsTemporaryUrls()) {
             return null;
@@ -350,12 +349,10 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Use Content-Disposition: attachment
-     *
-     * @return bool|array<mixed>
+     * Return the Content-Disposition type: attachment or inline
      */
-    public function getContentDisposition(mixed $store = null): array|bool|string|null
+    public function getContentDisposition(Mage_Core_Model_Store|int|string|null $store = null): string
     {
-        return Mage::getStoreConfig(self::XML_PATH_CONTENT_DISPOSITION, $store);
+        return (string) Mage::getStoreConfig(self::XML_PATH_CONTENT_DISPOSITION, $store);
     }
 }

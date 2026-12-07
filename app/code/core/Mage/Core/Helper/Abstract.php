@@ -145,10 +145,10 @@ abstract class Mage_Core_Helper_Abstract
      * Escape html entities
      *
      * @param null|string|string[] $data
-     * @param null|string[] $allowedTags
+     * @param null|string|string[] $allowedTags
      * @return ($data is array ? array<?string> : ?string)
      */
-    public function escapeHtml(array|string|null $data, array|false|string|null $allowedTags = null): array|string|null
+    public function escapeHtml(array|string|null $data, array|string|null $allowedTags = null): array|string|null
     {
         if (is_array($data)) {
             $result = [];
@@ -200,17 +200,15 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Wrapper for standard strip_tags() function with extra functionality for html entities
      *
-     * @param string $data
      * @param null|string|string[] $allowableTags
-     * @return string
      */
-    public function stripTags(bool|float|int|string|null $data, array|string|null $allowableTags = null, bool $escape = false): ?string
+    public function stripTags(bool|float|int|string|null $data, array|string|null $allowableTags = null, bool $escape = false): string
     {
         if ($data === null) {
             return '';
         }
-        $result = strip_tags($data, $allowableTags);
-        return $escape ? $this->escapeHtml($result, $allowableTags) : $result;
+        $result = strip_tags((string) $data, $allowableTags);
+        return $escape ? (string) $this->escapeHtml($result, $allowableTags) : $result;
     }
 
     /**

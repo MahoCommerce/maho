@@ -25,9 +25,10 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     /**
      * Add customer filter
      *
+     * @param array<int>|int|Mage_Customer_Model_Customer $customer
      * @return $this
      */
-    public function addCustomerFilter(mixed $customer): static
+    public function addCustomerFilter(array|int|Mage_Customer_Model_Customer $customer): static
     {
         $adapter = $this->getConnection();
         if (is_array($customer)) {

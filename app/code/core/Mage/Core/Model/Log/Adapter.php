@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Log_Adapter
 {
     /**
@@ -31,10 +33,8 @@ class Mage_Core_Model_Log_Adapter
 
     /**
      * Set log file name
-     *
-     * @param string|array<mixed> $fileName
      */
-    public function __construct(array|string|null $fileName)
+    public function __construct(string $fileName)
     {
         $this->_logFileName = $fileName;
     }
@@ -89,8 +89,9 @@ class Mage_Core_Model_Log_Adapter
      * Recursive filter data by private conventions
      *
      * @param array<mixed>|null $debugData
+     * @return array<mixed>|null
      */
-    protected function _filterDebugData(?array $debugData): mixed
+    protected function _filterDebugData(?array $debugData): ?array
     {
         if (is_array($debugData)) {
             foreach (array_keys($debugData) as $key) {

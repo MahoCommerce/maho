@@ -285,7 +285,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      *
      * @return $this
      */
-    public function setStore(mixed $data): static
+    public function setStore(Mage_Core_Model_Store|bool|int|string|null $data): static
     {
         $this->setData('store', Mage::app()->getStore($data));
         return $this;
@@ -765,10 +765,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Get query params part of url
      *
-     * @param bool|array<mixed> $escape "&" escape flag
-     * @return string
+     * @param bool $escape "&" escape flag
      */
-    public function getQuery(array|bool|float|int|Mage_Core_Model_Store|string $escape = false): ?string
+    public function getQuery(bool $escape = false): ?string
     {
         if (!$this->hasData('query')) {
             $params = $this->getQueryParams();
@@ -866,10 +865,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set fragment to URL
      *
-     * @param string|array<mixed> $data
      * @return $this
      */
-    public function setFragment(array|bool|float|int|Mage_Core_Model_Store|string $data): static
+    public function setFragment(?string $data): static
     {
         return $this->setData('fragment', $data);
     }
@@ -897,12 +895,12 @@ class Mage_Core_Model_Url extends \Maho\DataObject
          * in case when we have params
          */
         if (isset($routeParams['_fragment'])) {
-            $this->setFragment($routeParams['_fragment']);
+            $this->setFragment((string) $routeParams['_fragment']);
             unset($routeParams['_fragment']);
         }
 
         if (isset($routeParams['_escape'])) {
-            $escapeQuery = $routeParams['_escape'];
+            $escapeQuery = (bool) $routeParams['_escape'];
             unset($routeParams['_escape']);
         }
 

@@ -59,11 +59,9 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Set field option(s)
      *
-     * @param string $fieldId Field id
-     * @param mixed $option Field option name
-     * @param mixed $value Field option value
+     * @param array<string, mixed>|string $option Field option name, or an array of names and values
      */
-    public function setFieldOption(?string $fieldId, mixed $option, mixed $value = null): void
+    public function setFieldOption(string $fieldId, array|string $option, mixed $value = null): void
     {
         if (is_array($option)) {
             $options = $option;

@@ -17,10 +17,8 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
 
     /**
      * Current entity key
-     *
-     * @var string|int
      */
-    protected int|string|null $_currentEntityKey = null;
+    protected ?string $_currentEntityKey = null;
 
     /**
      * Init top menu tree structure and cache
@@ -223,12 +221,10 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
 
     /**
      * Retrieve current entity key
-     *
-     * @return int|string
      */
-    public function getCurrentEntityKey(): int|string|null
+    public function getCurrentEntityKey(): string
     {
-        $this->_currentEntityKey ??= Mage::registry('current_entity_key') ?: Mage::app()->getStore()->getRootCategoryId();
+        $this->_currentEntityKey ??= (string) (Mage::registry('current_entity_key') ?: Mage::app()->getStore()->getRootCategoryId());
         return $this->_currentEntityKey;
     }
 }

@@ -15,16 +15,13 @@ declare(strict_types=1);
  */
 class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
 {
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getId(): mixed
+    public function getId(): string
     {
         if ($this->getData('id') === null) {
             $this->setData('id', Mage::helper('core')->uniqHash('id_'));
         }
-        return $this->getData('id');
+        return (string) $this->getData('id');
     }
 
     public function getHtmlId(): string

@@ -162,7 +162,7 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     /**
      * Retrieve resource group from config files api2.xml
      */
-    public function getResourceGroup(string $name): Mage_Core_Model_Config_Element|bool
+    public function getResourceGroup(string $name): \Maho\Simplexml\Element|false
     {
         $group = $this->getResourceGroups()->xpath('.//' . $name);
         if (!$group) {
@@ -174,7 +174,7 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     /**
      * Retrieve resource by type (node)
      */
-    public function getResource(string $node): \Maho\Simplexml\Element|bool
+    public function getResource(string $node): \Maho\Simplexml\Element|false
     {
         return $this->getNode('resources/' . $node);
     }

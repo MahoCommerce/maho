@@ -105,17 +105,15 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
 
     /**
      * Retrieve code of current payment method
-     *
-     * @return string|false
      */
-    public function getSelectedMethodCode(): false|string
+    public function getSelectedMethodCode(): ?string
     {
         $methods = $this->getMethods();
         if (!empty($methods)) {
             reset($methods);
             return current($methods)->getCode();
         }
-        return false;
+        return null;
     }
 
     public function getQuote(): ?Mage_Sales_Model_Quote

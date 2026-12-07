@@ -596,10 +596,8 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order payment model object
-     *
-     * @return Mage_Sales_Model_Order_Payment|false
      */
-    public function getPayment(): false|Mage_Sales_Model_Order_Payment|null
+    public function getPayment(): Mage_Sales_Model_Order_Payment|false
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if (!$payment->isDeleted()) {
@@ -672,15 +670,11 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * If status is specified, will add order status history with specified comment
      * the setData() cannot be overridden because of compatibility issues with resource model
      *
-     * @param string $state
-     * @param string|bool $status
-     * @param string $comment
-     * @param bool $isCustomerNotified
      * @return $this
      */
-    public function setState(?string $state, bool|string|null $status = false, ?string $comment = '', ?bool $isCustomerNotified = null): static
+    public function setState(string $state, bool|string|null $status = false, ?string $comment = '', ?bool $isCustomerNotified = null): static
     {
-        return $this->_setState($state, $status, $comment, $isCustomerNotified, true);
+        return $this->_setState($state, $status ?? false, $comment, $isCustomerNotified, true);
     }
 
     /**
@@ -1185,10 +1179,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->_addresses;
     }
 
-    /**
-     * @return false|Mage_Sales_Model_Order_Address
-     */
-    public function getAddressById(int|string $addressId): Mage_Sales_Model_Order_Address|false
+    public function getAddressById(int $addressId): Mage_Sales_Model_Order_Address|false
     {
         foreach ($this->getAddressesCollection() as $address) {
             if ($address->getId() == $addressId) {
@@ -1317,11 +1308,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $items;
     }
 
-    /**
-     * @param int $itemId
-     * @return Mage_Sales_Model_Order_Item|null
-     */
-    public function getItemById(int|string|null $itemId): ?\Maho\DataObject
+    public function getItemById(int|string|null $itemId): ?Mage_Sales_Model_Order_Item
     {
         return $this->getItemsCollection()->getItemById($itemId);
     }
@@ -1382,7 +1369,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $payments;
     }
 
-    public function getPaymentById(int $paymentId): Mage_Sales_Model_Order_Payment|bool
+    public function getPaymentById(int $paymentId): Mage_Sales_Model_Order_Payment|false
     {
         foreach ($this->getPaymentsCollection() as $payment) {
             if ($payment->getId() == $paymentId) {

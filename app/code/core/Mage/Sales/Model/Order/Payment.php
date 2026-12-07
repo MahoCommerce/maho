@@ -305,7 +305,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
                 'payment.amount' => (string) $amountToCapture,
             ]);
             try {
-                $this->getMethodInstance()->setStore($order->getStoreId())->capture($this, $amountToCapture);
+                $this->getMethodInstance()->setStore($order->getStoreId())->capture($this, (float) $amountToCapture);
             } finally {
                 \Maho\Profiler::stop('payment.capture');
             }
@@ -552,7 +552,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
                     try {
                         $gateway->setStore($this->getOrder()->getStoreId())
                             ->processBeforeRefund($invoice, $this)
-                            ->refund($this, $baseAmountToRefund)
+                            ->refund($this, (float) $baseAmountToRefund)
                             ->processCreditmemo($creditmemo, $this)
                         ;
                     } finally {
@@ -888,7 +888,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
         $order  = $this->getOrder();
         $state  = Mage_Sales_Model_Order::STATE_PROCESSING;
         $status = true;
-        $this->getMethodInstance()->setStore($order->getStoreId())->order($this, $amount);
+        $this->getMethodInstance()->setStore($order->getStoreId())->order($this, (float) $amount);
 
         if ($this->getSkipOrderProcessing()) {
             return $this;
@@ -1059,10 +1059,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * This method writes the added transaction ID into last_trans_id field of the payment object
      *
      * To make sure transaction object won't cause trouble before saving, use $failsafe = true
-     *
-     * @param Mage_Sales_Model_Abstract $salesDocument
      */
-    protected function _addTransaction(string $type, Mage_Sales_Model_Abstract|false|null $salesDocument = null, bool $failsafe = false): ?Mage_Sales_Model_Order_Payment_Transaction
+    protected function _addTransaction(string $type, ?Mage_Sales_Model_Abstract $salesDocument = null, bool $failsafe = false): ?Mage_Sales_Model_Order_Payment_Transaction
     {
         if ($this->getSkipTransactionCreation()) {
             $this->unsTransactionId();
@@ -1244,15 +1242,14 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Find one transaction by ID or type
-     * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    protected function _lookupTransaction(false|string|null $txnId, string|false $txnType = false): Mage_Sales_Model_Order_Payment_Transaction|false
+    protected function _lookupTransaction(?string $txnId, ?string $txnType = null): Mage_Sales_Model_Order_Payment_Transaction|false
     {
         if (!$txnId) {
             if ($txnType && $this->getId()) {
                 $collection = Mage::getModel('sales/order_payment_transaction')->getCollection()
                     ->setOrderFilter($this->getOrder())
-                    ->addPaymentIdFilter($this->getId())
+                    ->addPaymentIdFilter((int) $this->getId())
                     ->addTxnTypeFilter($txnType)
                     ->setOrder('created_at', \Maho\Data\Collection::SORT_ORDER_DESC)
                     ->setOrder('transaction_id', \Maho\Data\Collection::SORT_ORDER_DESC);
@@ -1281,9 +1278,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Find one transaction by ID or type
-     * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
-    public function lookupTransaction(false|string $txnId, false|string $txnType = false): Mage_Sales_Model_Order_Payment_Transaction|false
+    public function lookupTransaction(?string $txnId, ?string $txnType = null): Mage_Sales_Model_Order_Payment_Transaction|false
     {
         return $this->_lookupTransaction($txnId, $txnType);
     }
@@ -1301,15 +1297,13 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
         }
 
         if (!$txn) {
-            $txn = $this->_lookupTransaction(false, Mage_Sales_Model_Order_Payment_Transaction::TYPE_AUTH);
+            $txn = $this->_lookupTransaction(null, Mage_Sales_Model_Order_Payment_Transaction::TYPE_AUTH);
         }
         return $txn;
     }
 
     /**
      * Lookup the transaction by id
-     * @param string $transactionId
-     * @return Mage_Sales_Model_Order_Payment_Transaction|false
      */
     public function getTransaction(?string $transactionId): Mage_Sales_Model_Order_Payment_Transaction|false
     {
@@ -1435,11 +1429,8 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Return invoice model for transaction
-     *
-     * @param string $transactionId
-     * @return Mage_Sales_Model_Order_Invoice|false
      */
-    protected function _getInvoiceForTransactionId(?string $transactionId): Mage_Sales_Model_Order_Invoice|false
+    protected function _getInvoiceForTransactionId(?string $transactionId): ?Mage_Sales_Model_Order_Invoice
     {
         foreach ($this->getOrder()->getInvoiceCollection() as $invoice) {
             if ($invoice->getTransactionId() == $transactionId) {
@@ -1454,7 +1445,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
                 return $invoice;
             }
         }
-        return false;
+        return null;
     }
 
     public function getAccountStatus(): ?string

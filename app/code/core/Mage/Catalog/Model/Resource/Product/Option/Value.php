@@ -227,10 +227,8 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
 
     /**
      * Delete values by option type
-     *
-     * @param int $optionTypeId
      */
-    public function deleteValues(int|string|null $optionTypeId): void
+    public function deleteValues(int|string $optionTypeId): void
     {
         $condition = [
             'option_type_id = ?' => $optionTypeId,

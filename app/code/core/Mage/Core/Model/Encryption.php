@@ -48,7 +48,7 @@ class Mage_Core_Model_Encryption
      * integer - a random with specified length will be generated
      * string
      */
-    public function getHash(#[\SensitiveParameter] string $password, bool|int|string $salt = false): string
+    public function getHash(#[\SensitiveParameter] string $password, false|int|string $salt = false): string
     {
         if (is_int($salt)) {
             $salt = $this->_helper->getRandomString($salt);

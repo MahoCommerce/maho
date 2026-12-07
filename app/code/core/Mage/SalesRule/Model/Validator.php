@@ -1204,9 +1204,10 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     /**
      * Calculate quote totals for each rule and save results
      *
+     * @param array<Mage_Sales_Model_Quote_Item_Abstract> $items
      * @return $this
      */
-    public function initTotals(mixed $items, Mage_Sales_Model_Quote_Address $address): static
+    public function initTotals(array $items, Mage_Sales_Model_Quote_Address $address): static
     {
         $address->setCartFixedRules([]);
         $address->setData('cart_fixed_display_rules', []);

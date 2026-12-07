@@ -530,7 +530,7 @@ class Mage_Catalog_Service_Product
             $errors->addError('sku', $helper->__('SKU is required'));
         }
         // A store view on the default value has no name of its own
-        if (!$product->usesDefaultValue('name') && $product->getName() !== false && trim((string) $product->getName()) === '') {
+        if (!$product->usesDefaultValue('name') && trim((string) $product->getName()) === '') {
             $errors->addError('name', $helper->__('Name is required'));
         }
         $product->validateRecord($errors)->throwIfErrors();

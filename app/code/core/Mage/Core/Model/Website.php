@@ -152,10 +152,9 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Get website config data
      *
-     * @param string $path
-     * @return array<mixed>|false|string|null
+     * @return array<mixed>|string|false
      */
-    public function getConfig(?string $path): array|false|string|null
+    public function getConfig(string $path): array|string|false
     {
         if (!isset($this->_configCache[$path])) {
             $config = Mage::getConfig()->getNode('websites/' . $this->getCode() . '/' . $path);

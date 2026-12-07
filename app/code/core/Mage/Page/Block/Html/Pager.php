@@ -72,10 +72,8 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Return current page limit
-     *
-     * @return int
      */
-    public function getLimit(): int|string|null
+    public function getLimit(): ?int
     {
         if ($this->_limit !== null) {
             return $this->_limit;
@@ -83,11 +81,11 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         $limits = $this->getAvailableLimit();
         if ($limit = $this->getRequest()->getParam($this->getLimitVarName())) {
             if (isset($limits[$limit])) {
-                return $limit;
+                return (int) $limit;
             }
         }
-        $limits = array_keys($limits);
-        return $limits[0];
+        $limit = array_key_first($limits);
+        return $limit === null ? null : (int) $limit;
     }
 
     /**
@@ -226,9 +224,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->getCollection()->getCurPage() >= $this->getLastPageNum();
     }
 
-    /**
-     * @param int $limit
-     */
     public function isLimitCurrent(int|string $limit): bool
     {
         return $limit == $this->getLimit();
@@ -303,9 +298,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->getPagerUrl([$this->getPageVarName() => $page]);
     }
 
-    /**
-     * @param int $limit
-     */
     public function getLimitUrl(int|string $limit): string
     {
         return $this->getPagerUrl([$this->getLimitVarName() => $limit]);
@@ -421,10 +413,9 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     /**
      * Setter for $_frameLength
      *
-     * @param int|array<mixed> $frame
      * @return $this
      */
-    public function setFrameLength(array|int|string|null $frame): static
+    public function setFrameLength(int|string|null $frame): static
     {
         $frame = abs((int) $frame);
         if ($frame == 0) {
@@ -441,10 +432,9 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     /**
      * Setter for $_jump
      *
-     * @param int|array<mixed> $jump
      * @return $this
      */
-    public function setJump(array|int|string|null $jump): static
+    public function setJump(int|string|null $jump): static
     {
         $jump = abs((int) $jump);
         if ($this->getJump() != $jump) {

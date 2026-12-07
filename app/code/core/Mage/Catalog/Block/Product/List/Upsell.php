@@ -129,7 +129,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         reset($this->_items);
     }
 
-    public function getIterableItem(): mixed
+    public function getIterableItem(): Mage_Catalog_Model_Product|false
     {
         $item = current($this->_items);
         next($this->_items);

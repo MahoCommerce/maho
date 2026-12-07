@@ -66,7 +66,7 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
      *
      * @param array{product: Mage_Catalog_Model_Product, attribute: string}|array{category: Mage_Catalog_Model_Category, attribute: string} $params
      */
-    public function process(string $method, ?string $result, array $params): mixed
+    public function process(string $method, ?string $result, array $params): ?string
     {
         foreach ($this->getHandlers($method) as $handler) {
             if (method_exists($handler, $method)) {

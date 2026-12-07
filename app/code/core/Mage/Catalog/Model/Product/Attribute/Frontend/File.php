@@ -13,11 +13,10 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
     /**
      * Get file URL
      *
-     * @return string|false
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getUrl(Maho\DataObject $object): string|false
+    public function getUrl(Maho\DataObject $object): ?string
     {
         $fileName = $object->getData($this->getAttribute()->getAttributeCode());
 
@@ -25,7 +24,7 @@ class Mage_Catalog_Model_Product_Attribute_Frontend_File extends Mage_Eav_Model_
             return Mage::app()->getStore($object->getStore())->getBaseUrl('media') . 'catalog/files/' . ltrim($fileName, '/');
         }
 
-        return false;
+        return null;
     }
 
     /**

@@ -281,11 +281,9 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Getter for id of current store (the only one in single-store mode and current in multi-stores mode)
-     *
-     * @return int
      */
-    protected function getStoreId(): int|string|null
+    protected function getStoreId(): int
     {
-        return Mage::app()->getStore(true)->getId();
+        return (int) Mage::app()->getStore(true)->getId();
     }
 }

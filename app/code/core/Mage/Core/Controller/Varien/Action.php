@@ -176,10 +176,10 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Load layout by handles(s)
      *
-     * @param   array<string>|string|null|bool $handles
+     * @param   array<string>|string|null|false $handles
      * @return  $this
      */
-    public function loadLayout(array|bool|string|null $handles = null, bool $generateBlocks = true, bool $generateXml = true): static
+    public function loadLayout(array|false|string|null $handles = null, bool $generateBlocks = true, bool $generateXml = true): static
     {
         // if handles were specified in arguments load them first
         if ($handles !== false && $handles !== '') {
@@ -516,11 +516,9 @@ abstract class Mage_Core_Controller_Varien_Action
     /**
      * Throw control to different action (control and module if was specified).
      *
-     * @param string $action
-     * @param string|null|array<mixed> $controller
      * @param array<string, string>|null $params
      */
-    protected function _forward(?string $action, array|string|null $controller = null, ?string $module = null, ?array $params = null): void
+    protected function _forward(?string $action, ?string $controller = null, ?string $module = null, ?array $params = null): void
     {
         $request = $this->getRequest();
 
@@ -597,7 +595,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * @param   RouteParams $arguments
      * @return  $this
      */
-    protected function _redirect(string $path, array|string|null $arguments = []): static
+    protected function _redirect(string $path, array $arguments = []): static
     {
         return $this->setRedirectWithCookieCheck($path, $arguments);
     }

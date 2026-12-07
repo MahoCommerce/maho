@@ -190,11 +190,8 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     /**
      * Retrieve eav entity attribute model
-     *
-     * @param string $code
-     * @return Mage_Eav_Model_Entity_Attribute|false
      */
-    public function getAttribute(mixed $code): false|\Mage_Eav_Model_Entity_Attribute_Abstract
+    public function getAttribute(int|string $code): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $this->_attributes[$code] ??= $this->getProductModel()->getResource()->getAttribute($code);
         if ($this->_attributes[$code] instanceof Mage_Catalog_Model_Resource_Eav_Attribute) {
@@ -276,11 +273,8 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     /**
      * Retrieve store object by code
-     *
-     * @param string $store
-     * @return Mage_Core_Model_Store|false
      */
-    public function getStoreByCode(mixed $store): false|Mage_Core_Model_Store|null
+    public function getStoreByCode(int|string $store): Mage_Core_Model_Store|false
     {
         $this->_initStores();
         /**
@@ -294,12 +288,9 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     }
 
     /**
-     * Retrieve store object by code
-     *
-     * @param string $id
-     * @return Mage_Core_Model_Store|false
+     * Retrieve store object by ID
      */
-    public function getStoreById(mixed $id): false|Mage_Core_Model_Store|null
+    public function getStoreById(int|string $id): Mage_Core_Model_Store|false
     {
         $this->_initStores();
         /**
@@ -407,10 +398,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         Mage::register('Object_Cache_Product', $id);
     }
 
-    /**
-     * @return object
-     */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::objects()->load(Mage::registry('Object_Cache_Product'));
     }
@@ -425,10 +413,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         Mage::register('Object_Cache_StockItem', $id);
     }
 
-    /**
-     * @return object
-     */
-    public function getStockItem(): ?object
+    public function getStockItem(): ?Mage_CatalogInventory_Model_Stock_Item
     {
         return Mage::objects()->load(Mage::registry('Object_Cache_StockItem'));
     }

@@ -233,24 +233,19 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Get filter text label
-     *
-     * @return string
      */
-    public function getName(): false|string|null
+    public function getName(): ?string
     {
         return $this->getAttributeModel()->getStoreLabel();
     }
 
     /**
      * Retrieve current store id scope
-     *
-     * @return int
      */
-    public function getStoreId(): int|string|null
+    public function getStoreId(): int
     {
-        $storeId = $this->_getData('store_id');
-        $storeId ??= Mage::app()->getStore()->getId();
-        return $storeId;
+        $storeId = $this->getData('store_id');
+        return $storeId === null ? (int) Mage::app()->getStore()->getId() : (int) $storeId;
     }
 
     /**
