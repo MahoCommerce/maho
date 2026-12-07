@@ -410,7 +410,7 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
             $root = \Dom\HTMLDocument::createEmpty()->createElement('body');
             $root->innerHTML = $html;
         } else {
-            $root = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR);
+            $root = \Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8');
         }
 
         $relAttributeDefaultItems = ['noopener', 'noreferrer'];

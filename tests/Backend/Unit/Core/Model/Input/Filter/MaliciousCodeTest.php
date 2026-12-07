@@ -37,6 +37,12 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::linkFilter', function () {
         );
     });
 
+    it('reads a full document as UTF-8 when a meta tag declares another charset', function () {
+        $result = $this->filter->linkFilter('<meta charset="shift_jis"><a href="x">Grüße €</a>', false);
+
+        expect($result)->toContain('<a href="x" rel="noopener noreferrer" target="_blank">Grüße €</a>');
+    });
+
     it('keeps the rel values that a link already has', function () {
         $result = $this->filter->linkFilter('<a href="x" rel="nofollow noopener">l</a>');
 
