@@ -85,6 +85,21 @@ it('still records an error when a job throws an Exception', function () {
     expect($reloaded->getMessages())->toContain('unit test runtime exception');
 });
 
+it('rolls back transactions left open by a job before saving its outcome', function (): void {
+    $schedule = makePendingSchedule();
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+
+    cronFailureObserver()->runCallback($schedule, function () use ($connection): void {
+        $connection->beginTransaction();
+        $connection->beginTransaction();
+    });
+
+    expect($connection->getTransactionLevel())->toBe(0);
+    $reloaded = Mage::getModel('cron/schedule')->load($schedule->getId());
+    expect($reloaded->getStatus())->toBe(Mage_Cron_Model_Schedule::STATUS_ERROR)
+        ->and($reloaded->getMessages())->toContain('The cron job left a transaction open');
+});
+
 it('records a fatal error against a schedule still marked running', function () {
     $schedule = makePendingSchedule();
     $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_RUNNING)->save();

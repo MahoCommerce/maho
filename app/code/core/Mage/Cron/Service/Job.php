@@ -84,6 +84,8 @@ class Mage_Cron_Service_Job
      */
     public function execute(Schedule $schedule, callable $callback): void
     {
+        $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+        $entryLevel = $connection->getTransactionLevel();
         \Maho\Profiler::start('cron.job.execute', ['cron.job_code' => $schedule->getJobCode()]);
         try {
             $callback($schedule);
@@ -92,6 +94,20 @@ class Mage_Cron_Service_Job
             $this->recordError($schedule, $e);
         } finally {
             \Maho\Profiler::stop('cron.job.execute');
+        }
+        if ($connection->getTransactionLevel() > $entryLevel) {
+            $message = 'The cron job left a transaction open';
+            try {
+                while ($connection->getTransactionLevel() > $entryLevel) {
+                    $connection->rollBack();
+                }
+            } catch (Throwable $e) {
+                $connection->closeConnection();
+                Mage::logException($e);
+                $message .= ': ' . $e->getMessage();
+            }
+            $schedule->setStatus(Schedule::STATUS_ERROR)
+                ->setMessages(trim($schedule->getMessages() . "\n" . $message));
         }
         $schedule->setFinishedAt(Mage::app()->getLocale()->formatDateForDb('now'));
     }

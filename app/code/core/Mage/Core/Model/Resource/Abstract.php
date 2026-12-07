@@ -24,7 +24,7 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Array of callbacks subscribed to commit transaction commit
      *
-     * @var array<int, list<callable>> the callbacks of each write connection, by the object ID of the connection
+     * @var array<int, list<array{serial: int, callback: callable}>> the callbacks of each write connection
      */
     protected static $_commitCallbacks = [];
 
@@ -60,8 +60,15 @@ abstract class Mage_Core_Model_Resource_Abstract
      */
     public function addCommitCallback(callable $callback): static
     {
-        $adapterKey = spl_object_id($this->_getWriteAdapter());
-        self::$_commitCallbacks[$adapterKey][] = $callback;
+        $adapter = $this->_getWriteAdapter();
+        $adapterKey = spl_object_id($adapter);
+        $adapter->setRollbackListener(static function (int $serial) use ($adapterKey): void {
+            self::$_commitCallbacks[$adapterKey] = array_values(array_filter(
+                self::$_commitCallbacks[$adapterKey] ?? [],
+                static fn(array $entry): bool => $entry['serial'] !== $serial,
+            ));
+        });
+        self::$_commitCallbacks[$adapterKey][] = ['serial' => $adapter->getTransactionSerial(), 'callback' => $callback];
         return $this;
     }
 
@@ -81,8 +88,8 @@ abstract class Mage_Core_Model_Resource_Abstract
             if (isset(self::$_commitCallbacks[$adapterKey])) {
                 $callbacks = self::$_commitCallbacks[$adapterKey];
                 self::$_commitCallbacks[$adapterKey] = [];
-                foreach ($callbacks as $callback) {
-                    call_user_func($callback);
+                foreach ($callbacks as $entry) {
+                    call_user_func($entry['callback']);
                 }
             }
         }
@@ -97,12 +104,6 @@ abstract class Mage_Core_Model_Resource_Abstract
     public function rollBack(): static
     {
         $this->_getWriteAdapter()->rollBack();
-        if ($this->_getWriteAdapter()->getTransactionLevel() === 0) {
-            $adapterKey = spl_object_id($this->_getWriteAdapter());
-            if (isset(self::$_commitCallbacks[$adapterKey])) {
-                self::$_commitCallbacks[$adapterKey] = [];
-            }
-        }
         return $this;
     }
 

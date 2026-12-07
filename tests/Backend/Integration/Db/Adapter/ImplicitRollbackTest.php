@@ -28,7 +28,7 @@ afterEach(function () {
     }
 });
 
-it('drops every transaction level when the server rolls the transaction back', function (int $errorCode, string $sqlState) {
+it('keeps transaction levels until the caller rolls back', function (int $errorCode, string $sqlState) {
     // SIGNAL gives the same server error on each run, with no second connection that races.
     $this->adapter->query('DROP PROCEDURE IF EXISTS test_raise_error');
     $this->adapter->query(
@@ -39,6 +39,10 @@ it('drops every transaction level when the server rolls the transaction back', f
     $this->adapter->beginTransaction();
 
     expect(fn() => $this->adapter->query('CALL test_raise_error()'))->toThrow(DeadlockException::class);
+    expect($this->adapter->getTransactionLevel())->toBe(2);
+    $this->adapter->rollBack();
+    expect($this->adapter->getTransactionLevel())->toBe(1);
+    $this->adapter->rollBack();
     expect($this->adapter->getTransactionLevel())->toBe(0);
     expect($this->adapter->getConnection()->isTransactionActive())->toBeFalse();
 })->with([

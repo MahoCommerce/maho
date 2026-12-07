@@ -105,6 +105,14 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      */
     protected int $_transactionLevel = 0;
 
+    // Keep the caller's nesting until it unwinds the transaction the server rolled back.
+    protected ?\Throwable $_transactionRollbackCause = null;
+
+    protected int $_transactionSerial = 0;
+
+    /** @var (\Closure(int): void)|null */
+    protected ?\Closure $_rollbackListener = null;
+
     /**
      * Set attribute to connection flag
      */
@@ -250,7 +258,8 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function closeConnection(): void
     {
-        if ($this->_transactionLevel > 0) {
+        $wasOpen = $this->_transactionLevel > 0;
+        if ($wasOpen) {
             // The destructor's leaked-transaction check never sees this one
             \Mage::log('Closed a connection with an open transaction, discarding it', \Mage::LOG_WARNING);
         }
@@ -259,6 +268,10 @@ abstract class AbstractPdoAdapter implements AdapterInterface
         $this->_connection = null;
         $this->_connectionFlagsSet = false;
         $this->_transactionLevel = 0;
+        $this->_transactionRollbackCause = null;
+        if ($wasOpen) {
+            $this->_notifyRollback();
+        }
     }
 
     /**
@@ -307,6 +320,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function beginTransaction(): static
     {
+        $this->_assertTransactionUsable();
         if ($this->_transactionLevel === 0) {
             $this->_debugTimer();
             $this->_connect();
@@ -325,6 +339,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
                 throw $e;
             }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'BEGIN');
+            ++$this->_transactionSerial;
         }
         ++$this->_transactionLevel;
         return $this;
@@ -334,6 +349,11 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     public function commit(): static
     {
         if ($this->_transactionLevel === 1) {
+            if ($this->_transactionRollbackCause !== null) {
+                $cause = $this->_transactionRollbackCause;
+                $this->_finishImplicitRollback();
+                throw new \RuntimeException('The database rolled back the transaction before commit', 0, $cause);
+            }
             $this->_debugTimer();
             $this->_connection->commit();
             $this->_debugStat(self::DEBUG_TRANSACTION, 'COMMIT');
@@ -348,14 +368,78 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     public function rollBack(): static
     {
         if ($this->_transactionLevel === 1) {
+            if ($this->_transactionRollbackCause !== null) {
+                $this->_finishImplicitRollback();
+                return $this;
+            }
             $this->_debugTimer();
             $this->_connection->rollBack();
             $this->_debugStat(self::DEBUG_TRANSACTION, 'ROLLBACK');
         }
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
+            if ($this->_transactionLevel === 0) {
+                $this->_notifyRollback();
+            }
         }
         return $this;
+    }
+
+    #[\Override]
+    public function getTransactionSerial(): int
+    {
+        return $this->_transactionSerial;
+    }
+
+    #[\Override]
+    public function setRollbackListener(?\Closure $listener): void
+    {
+        $this->_rollbackListener = $listener;
+    }
+
+    protected function _notifyRollback(): void
+    {
+        if ($this->_rollbackListener !== null) {
+            ($this->_rollbackListener)($this->_transactionSerial);
+        }
+    }
+
+    protected function _assertTransactionUsable(): void
+    {
+        if ($this->_transactionRollbackCause !== null) {
+            throw new \RuntimeException('The database rolled back the transaction. Roll back before continuing.', 0, $this->_transactionRollbackCause);
+        }
+    }
+
+    protected function _finishImplicitRollback(): void
+    {
+        try {
+            // DBAL also needs to clear its transaction state, even after the server rolled back.
+            $this->_connection->rollBack();
+        } catch (\Throwable $e) {
+            if (!$this->_isNoActiveTransaction($e)) {
+                $this->closeConnection();
+                throw $e;
+            }
+        } finally {
+            $this->_transactionRollbackCause = null;
+            if ($this->_transactionLevel > 0) {
+                $this->_transactionLevel = 0;
+                $this->_notifyRollback();
+            }
+        }
+    }
+
+    private function _isNoActiveTransaction(\Throwable $error): bool
+    {
+        for ($e = $error; $e !== null; $e = $e->getPrevious()) {
+            if ($e instanceof \Doctrine\DBAL\Exception\NoActiveTransaction
+                || ($e instanceof \PDOException && $e->getMessage() === 'There is no active transaction')
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     #[\Override]

@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Maho\Queue\QueueManager;
 use Maho\Queue\ServiceLocator;
 use Maho\Queue\StopWorkerWhenIdleListener;
+use Maho\Queue\TransactionCleanupMiddleware;
 use Maho\Queue\Transport\DbTransport;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Messenger\Exception\UnrecoverableMessageHandlingException;
@@ -33,6 +34,7 @@ function runQueueWorker(callable $handler, int $maxRetries, int $retryDelayMs, a
 {
     $transport = QueueManager::dbTransport();
     $bus = new MessageBus([
+        new TransactionCleanupMiddleware(),
         new HandleMessageMiddleware(new HandlersLocator([
             Mage_Core_Model_Email_SendMessage::class => [new HandlerDescriptor($handler, ['alias' => 'test'])],
         ])),
@@ -49,7 +51,7 @@ function runQueueWorker(callable $handler, int $maxRetries, int $retryDelayMs, a
         $dispatcher->addSubscriber($subscriber);
     }
 
-    (new Worker(['db' => $transport], $bus, $dispatcher))->run(['sleep' => 0]);
+    new Worker(['db' => $transport], $bus, $dispatcher)->run(['sleep' => 0]);
 }
 
 beforeEach(function () {
@@ -87,6 +89,22 @@ it('re-queues a failed message in place with a backoff delay', function () {
     expect((int) $rows[0]['retries'])->toBe(1);
     expect($rows[0]['error_message'])->toContain('boom');
     expect($rows[0]['available_at'])->toBeGreaterThan(Mage_Core_Model_Locale::nowUtc());
+});
+
+it('records a failed message after rolling back transactions left open by its handler', function (): void {
+    QueueManager::dispatch(makeEmailMessage());
+    $connection = queueAdapter();
+
+    runQueueWorker(function () use ($connection): void {
+        $connection->beginTransaction();
+        $connection->beginTransaction();
+    }, 3, 60_000);
+
+    expect($connection->getTransactionLevel())->toBe(0);
+    $rows = fetchQueueRows();
+    expect($rows)->toHaveCount(1)
+        ->and($rows[0]['status'])->toBe(DbTransport::STATUS_PENDING)
+        ->and($rows[0]['error_message'])->toContain('The message handler left a transaction open');
 });
 
 it('marks the row failed once retries are exhausted', function () {

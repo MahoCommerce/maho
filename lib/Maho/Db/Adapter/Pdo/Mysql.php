@@ -390,6 +390,11 @@ class Mysql extends AbstractPdoAdapter
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
+            if ($this->_transactionRollbackCause !== null
+                && !preg_match('/^\s*SELECT\s+RELEASE_LOCK\s*\(\s*\?\s*\)\s*;?\s*$/i', $sql)
+            ) {
+                $this->_assertTransactionUsable();
+            }
 
             $span = $this->_startQuerySpan($sql, $bind);
 
@@ -411,14 +416,12 @@ class Mysql extends AbstractPdoAdapter
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-            // After a deadlock (1213), or ER_CHECKREAD (1020) on MariaDB, the server rolls
-            // the whole transaction back, so the adapter must drop its own nesting as well.
+            // A server rollback invalidates the whole transaction, including the caller's outer levels.
             if ($this->_transactionLevel > 0 && $e instanceof DeadlockException) {
                 if ($this->_debug) {
                     $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER ERROR: ' . $e->getCode());
                 }
-                $this->_transactionLevel = 1; // the server rolled the entire transaction back
-                $this->rollBack();
+                $this->_transactionRollbackCause ??= $e;
             }
 
             $this->_debugException($e);
