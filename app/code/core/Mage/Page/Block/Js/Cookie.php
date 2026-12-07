@@ -24,7 +24,7 @@ class Mage_Page_Block_Js_Cookie extends Mage_Core_Block_Template
      */
     public function getDomain(): string
     {
-        $domain = $this->getCookie()->getDomain();
+        $domain = (string) $this->getCookie()->getDomain();
         if (!empty($domain[0]) && ($domain[0] !== '.')) {
             $domain = '.' . $domain;
         }
