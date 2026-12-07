@@ -14,6 +14,8 @@ use Doctrine\DBAL\Exception\NoActiveTransaction;
 use Maho\Db\Adapter\AdapterInterface;
 use Maho\Db\Adapter\Pdo\Mysql;
 use Maho\Db\Adapter\Pdo\Pgsql;
+use Maho\Db\Adapter\Pdo\Sqlite;
+use Maho\Db\Select;
 
 class TransactionStateAdapter extends Mysql
 {
@@ -36,6 +38,14 @@ class TransactionStateAdapter extends Mysql
         return $this->_rollsBackOnTimeout();
     }
 }
+
+it('preserves a query preparation error before SQL and binds are normalized', function (string $adapterClass): void {
+    $adapter = new $adapterClass([]);
+    $select = $this->createMock(Select::class);
+    $select->expects($this->once())->method('__toString')->willThrowException(new RuntimeException('Query preparation failed'));
+
+    expect(fn() => $adapter->query($select, 1))->toThrow(RuntimeException::class, 'Query preparation failed');
+})->with([Mysql::class, Pgsql::class, Sqlite::class]);
 
 it('reads whether the database rolls back a transaction on timeout', function (int|string $setting, bool $expected): void {
     $connection = $this->createMock(Connection::class);

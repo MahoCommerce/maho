@@ -273,6 +273,7 @@ class Pgsql extends AbstractPdoAdapter
     {
         $this->_debugTimer();
         $span = null;
+        $executing = false;
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
@@ -288,22 +289,26 @@ class Pgsql extends AbstractPdoAdapter
             $this->_connect();
 
             // Execute query using Doctrine DBAL
+            $executing = true;
             if (!empty($bind)) {
                 $result = $this->_connection->executeQuery($sql, $bind);
             } else {
                 $result = $this->_connection->executeQuery($sql);
             }
+            $executing = false;
 
             // Wrap the result in statement class for compatibility
             $result = new \Maho\Db\Statement\Pdo\Pgsql($this, $result);
 
             $span?->setStatus('ok');
         } catch (\Exception $e) {
-            $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            if (is_string($sql) && is_array($bind)) {
+                $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            }
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-            if ($this->_transactionLevel > 0 && $e instanceof DriverException && $this->_transactionRollbackCause === null) {
+            if ($executing && $this->_transactionLevel > 0 && $e instanceof DriverException && $this->_transactionRollbackCause === null) {
                 // PostgreSQL leaves an errored transaction aborted. Release it before named locks are released.
                 $this->_transactionRollbackCause = $e;
                 try {

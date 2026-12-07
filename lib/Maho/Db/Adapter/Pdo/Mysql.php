@@ -388,6 +388,7 @@ class Mysql extends AbstractPdoAdapter
     {
         $this->_debugTimer();
         $span = null;
+        $executing = false;
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
@@ -402,23 +403,27 @@ class Mysql extends AbstractPdoAdapter
             // Connect if not already connected
             $this->_connect();
 
+            $executing = true;
             if (!empty($bind)) {
                 $result = $this->_connection->executeQuery($sql, $bind);
             } else {
                 $result = $this->_connection->executeQuery($sql);
             }
+            $executing = false;
 
             // Wrap the result in \Maho\Db\Statement\Pdo\Mysql for compatibility
             $result = new \Maho\Db\Statement\Pdo\Mysql($this, $result);
 
             $span?->setStatus('ok');
         } catch (\Exception $e) {
-            $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            if (is_string($sql) && is_array($bind)) {
+                $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            }
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
             // A server rollback invalidates the whole transaction, including the caller's outer levels.
-            if ($this->_transactionLevel > 0 && ($e instanceof DeadlockException
+            if ($executing && $this->_transactionLevel > 0 && ($e instanceof DeadlockException
                 || ($e instanceof LockWaitTimeoutException && $this->_rollsBackOnTimeout()))
             ) {
                 if ($this->_debug) {
