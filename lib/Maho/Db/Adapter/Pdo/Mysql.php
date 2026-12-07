@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Maho\Db\Adapter\Pdo;
 
 use Doctrine\DBAL\Exception\DeadlockException;
+use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
 use Doctrine\DBAL\Schema\Name\OptionallyQualifiedName;
 use Maho\Db\Adapter\AbstractPdoAdapter;
@@ -387,38 +388,44 @@ class Mysql extends AbstractPdoAdapter
     {
         $this->_debugTimer();
         $span = null;
+        $executing = false;
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
+            $this->_assertTransactionUsable();
 
             $span = $this->_startQuerySpan($sql, $bind);
 
             // Connect if not already connected
             $this->_connect();
 
+            $executing = true;
             if (!empty($bind)) {
                 $result = $this->_connection->executeQuery($sql, $bind);
             } else {
                 $result = $this->_connection->executeQuery($sql);
             }
+            $executing = false;
 
             // Wrap the result in \Maho\Db\Statement\Pdo\Mysql for compatibility
             $result = new \Maho\Db\Statement\Pdo\Mysql($this, $result);
 
             $span?->setStatus('ok');
         } catch (\Exception $e) {
-            $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            if (is_string($sql) && is_array($bind)) {
+                $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            }
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-            // After a deadlock (1213), or ER_CHECKREAD (1020) on MariaDB, the server rolls
-            // the whole transaction back, so the adapter must drop its own nesting as well.
-            if ($this->_transactionLevel > 0 && $e instanceof DeadlockException) {
+            // A server rollback invalidates the whole transaction, including the caller's outer levels.
+            if ($executing && $this->_transactionLevel > 0 && ($e instanceof DeadlockException
+                || ($e instanceof LockWaitTimeoutException && $this->_rollsBackOnTimeout()))
+            ) {
                 if ($this->_debug) {
                     $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER ERROR: ' . $e->getCode());
                 }
-                $this->_transactionLevel = 1; // the server rolled the entire transaction back
-                $this->rollBack();
+                $this->_transactionRollbackCause ??= $e;
             }
 
             $this->_debugException($e);
@@ -427,6 +434,16 @@ class Mysql extends AbstractPdoAdapter
         }
         $this->_debugStat(self::DEBUG_QUERY, $sql, $bind, $result);
         return $result;
+    }
+
+    protected function _rollsBackOnTimeout(): bool
+    {
+        try {
+            return !in_array($this->_connection->fetchOne('SELECT @@GLOBAL.innodb_rollback_on_timeout'), [0, '0', false, 'OFF'], true);
+        } catch (\Throwable) {
+            // If the server state is unknown, the caller must roll back before continuing.
+            return true;
+        }
     }
 
     /**
@@ -2015,7 +2032,8 @@ class Mysql extends AbstractPdoAdapter
     public function releaseLock(string $lockName): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
+        // Not through query(): the lock must be released also after the server rolls back the transaction.
+        return (bool) $this->_connection->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
     }
 
     /**
