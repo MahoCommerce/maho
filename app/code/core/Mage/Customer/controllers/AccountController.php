@@ -834,6 +834,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     protected function getCustomerId(): ?int
     {
         $customerId = $this->getRequest()->getQuery('id');
+        if (is_int($customerId)) {
+            return $customerId;
+        }
         if (!is_string($customerId) || $customerId === '') {
             return null;
         }
