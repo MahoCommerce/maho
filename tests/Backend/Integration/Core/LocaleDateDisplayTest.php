@@ -89,7 +89,7 @@ it('fills a missing date of the report filter in the format of the date input', 
     $block = localeDateReportGrid('report_period=year');
 
     expect($block->getFilter('report_from'))->toBe('2001-01-01')
-        ->and($block->getFilter('report_to'))->toBe(new DateTime()->format('Y-m-d'))
+        ->and($block->getFilter('report_to'))->toBe(Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT))
         ->and(array_column($block->getCollection()->getIntervals(), 'title')[0] ?? null)->toBe('2001');
 });
 

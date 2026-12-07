@@ -149,7 +149,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
             parse_str(urldecode($filter), $data);
 
             $data['report_from'] ??= '2001-01-01';
-            $data['report_to'] ??= Mage_Core_Model_Locale::todayUtc();
+            $data['report_to'] ??= $this->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT);
 
             $this->_setFilterValues($data);
         } elseif ($filter && is_array($filter)) {
