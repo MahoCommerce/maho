@@ -566,7 +566,7 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
                 if ($captureTxn) {
                     $this->setParentTransactionId($captureTxn->getTxnId());
                 }
-                $this->setShouldCloseParentTransaction(); // TODO: implement multiple refunds per capture
+                $this->setShouldCloseParentTransaction();
                 try {
                     \Maho\Profiler::start('payment.refund', [
                         'payment.method' => $gateway->getCode(),
