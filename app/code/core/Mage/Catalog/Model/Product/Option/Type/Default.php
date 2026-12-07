@@ -334,7 +334,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * @param bool $isPercent Price type - percent or fixed
      * @param float $basePrice For percent price type
      */
-    protected function _getChargableOptionPrice(float|int|string|null $price, bool $isPercent, float|int|string|null $basePrice): float
+    protected function _getChargableOptionPrice(float $price, bool $isPercent, float $basePrice): float
     {
         if ($isPercent) {
             return ($basePrice * $price / 100);

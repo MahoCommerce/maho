@@ -112,10 +112,8 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
 
     /**
      * Prepare text of item label
-     *
-     * @param   float $value
      */
-    protected function _renderItemLabel(int $range, float|int|string|null $value): string
+    protected function _renderItemLabel(int $range, float $value): string
     {
         $from   = Mage::app()->getStore()->formatPrice(($value - 1) * $range, false);
         $to     = Mage::app()->getStore()->formatPrice($value * $range, false);

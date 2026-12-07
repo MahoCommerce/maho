@@ -38,7 +38,7 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
      * @param  string $sourceDimensionMeasure
      * @param  string $toDimensionMeasure
      */
-    public function convertMeasureDimension(float|int|string|null $value, $sourceDimensionMeasure, ?string $toDimensionMeasure): ?float
+    public function convertMeasureDimension(?float $value, $sourceDimensionMeasure, ?string $toDimensionMeasure): ?float
     {
         if ($value) {
             $length = new Length($value, $sourceDimensionMeasure);

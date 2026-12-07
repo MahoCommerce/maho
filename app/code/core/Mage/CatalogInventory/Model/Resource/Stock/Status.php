@@ -24,7 +24,6 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
      *
      * @param int $productId
      * @param int $status
-     * @param int|float $qty
      * @param int $stockId
      * @param int|null $websiteId
      * @return $this
@@ -34,7 +33,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
         Mage_CatalogInventory_Model_Stock_Status $object,
         $productId,
         int|bool|null $status,
-        float|int|string|null $qty = 0,
+        float $qty = 0,
         $stockId = 1,
         int|string|null $websiteId = null,
     ): static {

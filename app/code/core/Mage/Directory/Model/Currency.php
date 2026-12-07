@@ -230,7 +230,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Apply currency format to number with specific rounding precision
      *
-     * @param   float $price
      * @param   array{precision?: int, currency?: string} $options
      */
     public function formatPrecision(
@@ -251,7 +250,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Returns the formatted price
      *
-     * @param float $price
+     * @param float|int|string|null $price a number, also a localized string
      * @param null|array{precision?: int, currency?: string} $options
      */
     public function formatTxt($price, ?array $options = []): string

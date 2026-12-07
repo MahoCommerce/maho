@@ -578,10 +578,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Calculate rated tax abount based on price and tax rate.
      * If you are using price including tax $priceIncludeTax should be true.
      *
-     * @param   float $price
      * @param   float $taxRate
      */
-    public function calcTaxAmount(float|int|string|null $price, $taxRate, bool $priceIncludeTax = false, bool $round = true): float
+    public function calcTaxAmount(float $price, $taxRate, bool $priceIncludeTax = false, bool $round = true): float
     {
         $taxRate = $taxRate / 100;
 
@@ -600,10 +599,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Truncate number to specified precision
-     *
-     * @param   float $price
      */
-    public function truncate(float|int|string|null $price, int $precision = 4): float
+    public function truncate(float $price, int $precision = 4): float
     {
         $exp = 10 ** $precision;
         $price = floor($price * $exp) / $exp;
@@ -612,10 +609,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Round tax amount
-     *
-     * @param   float $price
      */
-    public function round(float|int|string|null $price): float
+    public function round(float $price): float
     {
         return Mage::app()->getStore()->roundPrice($price);
     }

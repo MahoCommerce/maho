@@ -400,10 +400,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Calculate price considering free shipping and handling fee
      *
-     * @param float $cost
      * @param string $method
      */
-    public function getMethodPrice($cost, $method = ''): float|string
+    public function getMethodPrice(float $cost, $method = ''): float|string
     {
         return $method == $this->getConfigData($this->_freeMethod)
             && $this->getConfigFlag('free_shipping_enable')
@@ -415,10 +414,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Get the handling fee for the shipping + cost
      *
-     * @param float $cost
      * @return float final price for shipping method
      */
-    public function getFinalPriceWithHandlingFee($cost): float
+    public function getFinalPriceWithHandlingFee(float $cost): float
     {
         $handlingFee = (float) $this->getConfigData('handling_fee');
         $handlingType = $this->getConfigData('handling_type');
@@ -437,11 +435,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Get final price for shipping method with handling fee per package
-     *
-     * @param float $cost
-     * @param float $handlingFee
      */
-    protected function _getPerpackagePrice(float|int|string|null $cost, string $handlingType, float|int|string|null $handlingFee): float
+    protected function _getPerpackagePrice(float $cost, string $handlingType, float $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost + ($cost * $handlingFee / 100)) * $this->_numBoxes;
@@ -452,11 +447,8 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Get final price for shipping method with handling fee per order
-     *
-     * @param float $cost
-     * @param float $handlingFee
      */
-    protected function _getPerorderPrice(float|int|string|null $cost, string $handlingType, float|int|string|null $handlingFee): float
+    protected function _getPerorderPrice(float $cost, string $handlingType, float $handlingFee): float
     {
         if ($handlingType == self::HANDLING_TYPE_PERCENT) {
             return ($cost * $this->_numBoxes) + ($cost * $this->_numBoxes * $handlingFee / 100);

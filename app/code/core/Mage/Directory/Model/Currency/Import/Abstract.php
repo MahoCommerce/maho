@@ -102,10 +102,7 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
         return $data;
     }
 
-    /**
-     * @param float $number
-     */
-    protected function _numberFormat(float|int|string|null $number): float
+    protected function _numberFormat(float $number): float
     {
         return $number;
     }

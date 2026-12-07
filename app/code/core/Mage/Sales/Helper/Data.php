@@ -23,10 +23,9 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
     /**
      * Check quote amount
      *
-     * @param float $amount
      * @return $this
      */
-    public function checkQuoteAmount(Mage_Sales_Model_Quote $quote, float|int|string|null $amount): static
+    public function checkQuoteAmount(Mage_Sales_Model_Quote $quote, float $amount): static
     {
         if (!$quote->getHasError() && ($amount >= self::MAXIMUM_AVAILABLE_NUMBER)) {
             $quote->setHasError(true);

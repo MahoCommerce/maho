@@ -216,13 +216,13 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
 
             $model->save();
             $this->_getSession()->addSuccess($this->__('The consumer has been saved.'));
-            $this->_setFormData(null);
+            $this->_getSession()->unsetData('consumer_data');
         } catch (Mage_Core_Exception $e) {
             $this->_setFormData($data);
             $this->_getSession()->addError($e->getMessage());
             $this->getRequest()->setParam('back', 'edit');
         } catch (Exception $e) {
-            $this->_setFormData(null);
+            $this->_getSession()->unsetData('consumer_data');
             Mage::logException($e);
             $this->_getSession()->addError($this->__('An error occurred on saving consumer data.'));
         }
@@ -260,7 +260,7 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
      */
     protected function _getFormData(): array
     {
-        return $this->_getSession()->getData('consumer_data', true);
+        return $this->_getSession()->getData('consumer_data', true) ?? [];
     }
 
     /**

@@ -116,9 +116,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     }
 
     /**
-     * Prepare quantity
-     *
-     * @param float|int|null $qty
+     * Parse a quantity, also a localized string such as "2,5"
      */
     protected function _prepareQty(float|int|string|null $qty): int|float
     {

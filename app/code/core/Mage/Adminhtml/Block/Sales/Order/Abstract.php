@@ -51,7 +51,7 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
      * @param float $price
      * @return string
      */
-    public function displayPrices(float|int|string|null $basePrice, float|int|string|null $price, false $strong = false, string $separator = '<br>')
+    public function displayPrices(?float $basePrice, ?float $price, false $strong = false, string $separator = '<br>')
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');

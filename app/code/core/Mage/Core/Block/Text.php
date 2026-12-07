@@ -49,6 +49,6 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
             return '';
         }
 
-        return $this->getText();
+        return $this->getText() ?? '';
     }
 }

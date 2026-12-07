@@ -85,9 +85,10 @@ class Mage_Adminhtml_Block_Api_User_Edit_Tab_Roles extends Mage_Adminhtml_Block_
     }
 
     /**
+     * @return ($json is true ? string : array<int|string>|string)
      * @throws Exception
      */
-    public function _getSelectedRoles(bool $json = false): string
+    public function _getSelectedRoles(bool $json = false): array|string
     {
         if ($this->getRequest()->getParam('user_roles') != '') {
             return $this->getRequest()->getParam('user_roles');

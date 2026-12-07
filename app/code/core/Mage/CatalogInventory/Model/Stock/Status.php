@@ -225,7 +225,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * Process children stock status
      *
      * @param string $productType
-     * @param int|float $qty
      * @param int $status
      * @param int $websiteId
      *
@@ -234,7 +233,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     protected function _processChildren(
         int $productId,
         $productType,
-        float|int|string|null $qty = 0,
+        float $qty = 0,
         int|bool|null $status = self::STATUS_IN_STOCK,
         int $stockId = 1,
         ?int $websiteId = null,
@@ -338,12 +337,11 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      *
      * @param int $productId
      * @param int $status
-     * @param int|float $qty
      * @param int $stockId
      * @param int|null $websiteId
      * @return $this
      */
-    public function saveProductStatus($productId, int|bool|null $status, float|int|string|null $qty = 0, $stockId = 1, int|string|null $websiteId = null): static
+    public function saveProductStatus($productId, int|bool|null $status, float $qty = 0, $stockId = 1, int|string|null $websiteId = null): static
     {
         $this->getResource()->saveProductStatus($this, $productId, $status, $qty, $stockId, $websiteId);
         return $this;

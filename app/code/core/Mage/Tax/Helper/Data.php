@@ -509,12 +509,11 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Given a store price that includes tax at the store rate, this function will back out the store's tax, and add in
      * the customer's tax.  Returns this new price which is the customer's price including tax.
      *
-     * @param float $storePriceInclTax
      * @param float $storePercent
      * @param float $customerPercent
      * @param Mage_Core_Model_Store $store
      */
-    protected function _calculatePriceInclTax(float|int|string|null $storePriceInclTax, $storePercent, $customerPercent, ?\Mage_Core_Model_Store $store): float
+    protected function _calculatePriceInclTax(float $storePriceInclTax, $storePercent, $customerPercent, ?\Mage_Core_Model_Store $store): float
     {
         $priceExclTax         = $this->_calculatePrice($storePriceInclTax, $storePercent, false, false);
         $customerTax          = $this->getCalculator()->calcTaxAmount($priceExclTax, $customerPercent, false, false);
@@ -548,11 +547,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Calculate price including/excluding tax base on tax rate percent
      *
-     * @param   float $price
      * @param   float $percent
      * @param   bool $type true - to calculate the price including tax and false if calculating price to exclude tax
      */
-    protected function _calculatePrice(float|int|string|null $price, $percent, bool $type, bool $roundTaxFirst = false): float
+    protected function _calculatePrice(float $price, $percent, bool $type, bool $roundTaxFirst = false): float
     {
         $calculator = $this->getCalculator();
         if ($type) {
@@ -567,11 +565,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate price including tax when multiple taxes is applied and rounded
      * independently.
      *
-     * @param float $price
      * @param list<CalculationStep> $appliedRates
      * @return float
      */
-    protected function _calculatePriceInclTaxWithMultipleRates(float|int|string|null $price, array $appliedRates): int|float
+    protected function _calculatePriceInclTaxWithMultipleRates(float $price, array $appliedRates): int|float
     {
         $calculator = $this->getCalculator();
         $tax = 0;
@@ -642,11 +639,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get Shipping Price
      *
-     * @param float $price
      * @param mixed $ctc
      * @return float
      */
-    public function getShippingPrice(float|int|string|null $price, ?bool $includingTax = null, ?\Mage_Sales_Model_Quote_Address $shippingAddress = null, $ctc = null, string|bool|int|Mage_Core_Model_Store|null $store = null)
+    public function getShippingPrice(float $price, ?bool $includingTax = null, ?\Mage_Sales_Model_Quote_Address $shippingAddress = null, $ctc = null, string|bool|int|Mage_Core_Model_Store|null $store = null)
     {
         $pseudoProduct = new \Maho\DataObject();
         $pseudoProduct->setTaxClassId($this->getShippingTaxClass($store));

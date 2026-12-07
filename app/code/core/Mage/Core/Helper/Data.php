@@ -801,11 +801,8 @@ XML;
 
     /**
      * Returns the floating point remainder (modulo) of the division of the arguments
-     *
-     * @param float|int $dividend
-     * @param float|int $divisor
      */
-    public function getExactDivision(float|int|string|null $dividend, float|int|null $divisor): float|int
+    public function getExactDivision(float $dividend, float $divisor): float|int
     {
         $epsilon = $divisor / self::DIVIDE_EPSILON;
 

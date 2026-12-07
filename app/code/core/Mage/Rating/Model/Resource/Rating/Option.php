@@ -141,11 +141,8 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 
     /**
      * Aggregate entity by rating id
-     *
-     * @param int $ratingId
-     * @param int $entityPkValue
      */
-    public function aggregateEntityByRatingId(?int $ratingId, float|int|string|null $entityPkValue): void
+    public function aggregateEntityByRatingId(int $ratingId, int $entityPkValue): void
     {
         $readAdapter  = $this->_getReadAdapter();
         $writeAdapter = $this->_getWriteAdapter();

@@ -35,10 +35,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Get base price with apply Group, Tier, Special prises
-     *
-     * @param float|null $qty
      */
-    public function getBasePrice(Mage_Catalog_Model_Product $product, float|int|string|null $qty = null): float
+    public function getBasePrice(Mage_Catalog_Model_Product $product, ?float $qty = null): float
     {
         $price = (float) $product->getPrice();
         return min(
@@ -86,10 +84,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply group price for product
      *
-     * @param float $finalPrice
      * @return float
      */
-    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float|int|string|null $finalPrice)
+    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
     {
         $groupPrice = $product->getGroupPrice();
         if (is_numeric($groupPrice)) {
@@ -135,11 +132,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply tier price for product if not return price that was before
      *
-     * @param   float|null $qty
-     * @param   float $finalPrice
      * @return  float
      */
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, float|int|string|null $qty, float|int|string|null $finalPrice)
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice)
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -242,10 +237,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Apply special price for product if not return price that was before
      *
-     * @param   float $finalPrice
      * @return  float
      */
-    protected function _applySpecialPrice(Mage_Catalog_Model_Product $product, float|int|string|null $finalPrice)
+    protected function _applySpecialPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
     {
         return static::calculateSpecialPrice(
             $finalPrice,
@@ -307,7 +301,7 @@ class Mage_Catalog_Model_Product_Type_Price
      * @param float $finalPrice
      * @return float
      */
-    protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, float|int|string|null $qty, $finalPrice)
+    protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, ?float $qty, $finalPrice)
     {
         if ($optionIds = $product->getCustomOption('option_ids')) {
             $basePrice = $finalPrice;
@@ -384,15 +378,14 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Calculate and apply special price
      *
-     * @param float $finalPrice
      * @param float $specialPrice
      * @param string $specialPriceFrom
      * @param string $specialPriceTo
      * @return float
      */
     public static function calculateSpecialPrice(
-        float|int|string|null $finalPrice,
-        float|int|string|null $specialPrice,
+        float $finalPrice,
+        ?float $specialPrice,
         $specialPriceFrom,
         $specialPriceTo,
         \Mage_Core_Model_Store|int|null $store = null,

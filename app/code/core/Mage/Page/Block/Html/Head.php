@@ -161,7 +161,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      * @param string $params
      * @param string $cond
      * @param string $referenceName name of the item to insert the element before. If name is not found, insert at the end, * has special meaning (before all / before all)
-     * @param string|bool $before If true insert before the $referenceName instead of after
+     * @param string|bool|null $before If true insert before the $referenceName instead of after. Layout XML passes the string "true" or "false"
      * @return $this
      */
     public function addItem(string $type, $name, ?string $params = null, ?string $cond = null, string $referenceName = '*', $before = false): static
@@ -169,6 +169,7 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         // An empty element in layout XML skips a parameter. It arrives as an object, not as ''
         $params = (string) $params ?: null;
         $cond = (string) $cond ?: null;
+        $before = filter_var($before, FILTER_VALIDATE_BOOLEAN);
 
         if ($type === 'skin_css' && empty($params)) {
             $params = 'media="all"';
@@ -642,14 +643,8 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         return is_file($filename);
     }
 
-    /**
-     * @param string|bool $before
-     */
-    protected function _sortItems(string $referenceName, string|bool|null $before, string $type): void
+    protected function _sortItems(string $referenceName, bool $before, string $type): void
     {
-        // Convert string values ("true"/"false") to bool
-        $before = filter_var($before, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-
         $items = $this->_data['items'];
         $newKey = array_key_last($items);
         $newVal = array_pop($items);

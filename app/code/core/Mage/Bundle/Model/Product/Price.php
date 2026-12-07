@@ -59,10 +59,9 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get Total price  for Bundle items
      *
-     * @param null|float $qty
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getTotalBundleItemsPrice(Mage_Catalog_Model_Product $product, float|int|string|null $qty = null): float
+    public function getTotalBundleItemsPrice(Mage_Catalog_Model_Product $product, ?float $qty = null): float
     {
         $price = 0.0;
         if ($product->hasCustomOptions()) {

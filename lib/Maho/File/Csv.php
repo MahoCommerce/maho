@@ -74,10 +74,9 @@ class Csv
     /**
      * Retrieve CSV file data as pairs
      *
-     * @param   int $valueIndex
      * @return  array<int|string, string|null>
      */
-    public function getDataPairs(string $file, int $keyIndex = 0, float|int|string|null $valueIndex = 1): array
+    public function getDataPairs(string $file, int $keyIndex = 0, int $valueIndex = 1): array
     {
         $data = [];
         $csvData = $this->getData($file);
