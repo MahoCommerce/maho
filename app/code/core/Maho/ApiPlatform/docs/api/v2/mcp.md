@@ -236,7 +236,7 @@ Each tool advertises a right-sized input schema rather than the whole resource:
 }
 ```
 
-The [annotation hints](https://modelcontextprotocol.io/specification/latest/server/tools) let clients decide when to ask the user for confirmation. Reads are marked `readOnlyHint`, deletes are the only operations marked `destructiveHint`, and creates are the only ones marked non-idempotent.
+The [annotation hints](https://modelcontextprotocol.io/specification/latest/schema#toolannotations) let clients decide when to ask the user for confirmation. Reads are marked `readOnlyHint`, deletes are the only operations marked `destructiveHint`, and creates are the only ones marked non-idempotent.
 
 Results come back as JSON text plus `structuredContent`, in the same JSON-LD shape REST returns, so a list tool includes `totalItems` alongside `member`:
 
