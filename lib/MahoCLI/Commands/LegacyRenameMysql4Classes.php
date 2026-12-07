@@ -4,6 +4,7 @@
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2023 The OpenMage Contributors <https://www.openmage.org>
  * SPDX-License-Identifier: OSL-3.0
+ * @package MahoCLI
  */
 
 declare(strict_types=1);

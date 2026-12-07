@@ -33,6 +33,10 @@ jobs:
       - name: Strip SPDX lines from PHP source
         run: find app lib -name "*.php" -exec sed -i '/ \* SPDX-/d' {} +
 
+      # With a declare between them, phpDocumentor does not give the package of the file docblock to the class
+      - name: Strip strict_types declarations from PHP source
+        run: find app lib -name "*.php" -exec sed -i '/^declare(strict_types=1);$/d' {} +
+
       - name: Generate phpDoc
         run: phpdoc -c .github/phpdoc.xml
 

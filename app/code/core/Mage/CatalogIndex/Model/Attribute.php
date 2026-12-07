@@ -17,8 +17,7 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogIndex_Model_Resource_Attribute _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Attribute getResource()
- */
-/**
+ *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_CatalogIndex_Model_Attribute extends Mage_Core_Model_Abstract

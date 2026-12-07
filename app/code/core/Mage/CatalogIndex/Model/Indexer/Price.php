@@ -17,8 +17,7 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogIndex_Model_Resource_Indexer_Price _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Indexer_Price getResource()
- */
-/**
+ *
  * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
  */
 class Mage_CatalogIndex_Model_Indexer_Price extends Mage_CatalogIndex_Model_Indexer_Abstract
