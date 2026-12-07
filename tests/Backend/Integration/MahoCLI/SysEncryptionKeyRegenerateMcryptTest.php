@@ -239,7 +239,6 @@ function mcryptCompatHealthCheckMatrix(object $test, bool $withMcryptCompat): ar
     error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
     define('MAHO_ROOT_DIR', '%PROJECT%');
     chdir(MAHO_ROOT_DIR);
-    %LEGACY_ALIASES%
     $loader = require '%PROJECT_VENDOR%/autoload.php';
     %WITH_MODULE%
 
@@ -313,8 +312,8 @@ function mcryptCompatHealthCheckMatrix(object $test, bool $withMcryptCompat): ar
     }
 
     $script = str_replace(
-        ['%PROJECT_VENDOR%', '%PROJECT%', '%WITH_MODULE%', '%LEGACY_ALIASES%'],
-        [dirname(__DIR__, 4) . '/vendor', dirname(__DIR__, 4), $withModule, $withMcryptCompat ? "\$_ENV['MAHO_ENABLE_VARIEN_ALIASES'] = '1';" : ''],
+        ['%PROJECT_VENDOR%', '%PROJECT%', '%WITH_MODULE%'],
+        [dirname(__DIR__, 4) . '/vendor', dirname(__DIR__, 4), $withModule],
         $script,
     );
 
