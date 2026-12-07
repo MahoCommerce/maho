@@ -1984,7 +1984,8 @@ class HealthCheck extends BaseMahoCommand
             $output->writeln('');
             $output->writeln('<comment>Warning: Found deprecated Varien_ class usage:</comment>');
             $output->writeln('These classes have been migrated to the Maho\\ namespace.');
-            $output->writeln('Class aliases exist for backward compatibility, but you should migrate to the new classes.');
+            $output->writeln('Maho does not create the Varien_ aliases unless MAHO_ENABLE_VARIEN_ALIASES=1 is set.');
+            $output->writeln('Migrate this code to the Maho\\ classes, for example with Rector and Maho\\Rector\\VarienToMahoClassMap.');
             $output->writeln('');
             foreach ($this->formatVarienFindings($varienFindings) as $line) {
                 $output->writeln($line);

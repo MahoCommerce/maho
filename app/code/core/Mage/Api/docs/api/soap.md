@@ -559,7 +559,7 @@ Here is an example implementation for XML-RPC:
 
 ```php
 class Mage_Api_Model_Server_Adapter_Customxmlrpc
-    extends Varien_Object
+    extends \Maho\DataObject
     implements Mage_Api_Model_Server_Adapter_Interface
 {
      /**
@@ -627,7 +627,7 @@ class Mage_Api_Model_Server_Adapter_Customxmlrpc
 ```
 
 **Notes:** The `setHandler`, `getHandler`, `setController` and `getController` methods have a simple implementation
-that uses the `Varien_Object`'s `getData` and `setData` methods.
+that uses the `getData` and `setData` methods of `\Maho\DataObject`.
 
 The `run` and `fault` methods are a native implementation for an XML-RPC webservice.
 The `run` method defines webservice logic in this adapter for creating an XML-RPC server to handle XML-RPC requests.
