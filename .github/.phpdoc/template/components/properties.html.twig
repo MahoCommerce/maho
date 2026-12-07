@@ -1,0 +1,22 @@
+{#
+ # SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ # SPDX-FileCopyrightText: Mike van Riel and the phpDocumentor contributors
+ # SPDX-License-Identifier: MIT
+ #
+ # Override of the default template of phpDocumentor. Render the full details only of the properties that the
+ # class or its traits declare. The table of contents still lists the inherited properties, with a link to the
+ # page of the class that declares them. This makes the build 3.5 times faster.
+ #}
+{% set properties = properties(node)|sortByVisibility|filter(p => p.parent is same as(node) or p.parent is trait) %}
+
+{% if properties is not empty %}
+    <section class="phpdocumentor-properties">
+        <h3 class="phpdocumentor-elements__header" id="properties">
+            Properties
+            {{ include('components/headerlink.html.twig', {'on': node, 'at': 'properties'}, with_context = false) }}
+        </h3>
+        {% for property in properties %}
+            {% include 'components/property.html.twig' %}
+        {% endfor %}
+    </section>
+{% endif %}
