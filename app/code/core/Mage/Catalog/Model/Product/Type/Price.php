@@ -119,7 +119,7 @@ class Mage_Catalog_Model_Product_Type_Price
         $matchedPrice = $product->getPrice();
         foreach ($groupPrices as $groupPrice) {
             if ($groupPrice['cust_group'] == $customerGroup && $groupPrice['website_price'] < $matchedPrice) {
-                $matchedPrice = $groupPrice['website_price'];
+                $matchedPrice = (float) $groupPrice['website_price'];
                 break;
             }
         }

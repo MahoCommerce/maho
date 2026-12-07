@@ -44,16 +44,13 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
 
     /**
      * Retrieve threshold of qty to display stock qty message
-     *
-     * @return string
      */
-    public function getThresholdQty(): ?string
+    public function getThresholdQty(): float
     {
         if (!$this->hasData('threshold_qty')) {
-            $qty = Mage::getStoreConfigAsFloat(self::XML_PATH_STOCK_THRESHOLD_QTY);
-            $this->setData('threshold_qty', $qty);
+            $this->setData('threshold_qty', Mage::getStoreConfigAsFloat(self::XML_PATH_STOCK_THRESHOLD_QTY));
         }
-        return $this->getData('threshold_qty');
+        return (float) $this->getData('threshold_qty');
     }
 
     /**

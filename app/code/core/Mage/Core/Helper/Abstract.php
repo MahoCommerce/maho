@@ -144,15 +144,12 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Escape html entities
      *
-     * @param null|int|float|string|array<int|float|string|null> $data
+     * @param null|string|string[] $data
      * @param null|string[] $allowedTags
      * @return ($data is array ? array<?string> : ?string)
      */
-    public function escapeHtml(array|float|int|string|null $data, array|false|string|null $allowedTags = null): array|string|null
+    public function escapeHtml(array|string|null $data, array|false|string|null $allowedTags = null): array|string|null
     {
-        if (is_int($data) || is_float($data)) {
-            $data = (string) $data;
-        }
         if (is_array($data)) {
             $result = [];
             foreach ($data as $item) {

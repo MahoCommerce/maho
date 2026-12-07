@@ -145,10 +145,10 @@ class Node extends \Maho\DataObject
     }
 
     /**
-     * @param int $path
+     * @param string|null $path The ids of the node and its parents, such as 1/2/5
      * @return $this
      */
-    public function setPathId(?int $path): static
+    public function setPathId(?string $path): static
     {
         $this->setData('path_id', $path);
         return $this;

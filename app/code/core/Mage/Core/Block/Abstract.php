@@ -1095,13 +1095,20 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Escape html entities
      *
-     * @param null|string|string[] $data
+     * Templates pass quantities and IDs, so a number is escaped as its string.
+     *
+     * @param null|false|int|float|string|string[] $data
      * @param null|string[] $allowedTags
      * @return ($data is array ? array<?string> : ?string)
      */
     public function escapeHtml(array|false|float|int|string|null $data, ?array $allowedTags = null): array|string|null
     {
-        return $this->helper('core')->escapeHtml($data === false ? '' : $data, $allowedTags);
+        if ($data === false) {
+            $data = '';
+        } elseif (is_int($data) || is_float($data)) {
+            $data = (string) $data;
+        }
+        return $this->helper('core')->escapeHtml($data, $allowedTags);
     }
 
     /**

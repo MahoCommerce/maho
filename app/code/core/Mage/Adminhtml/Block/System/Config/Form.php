@@ -403,7 +403,7 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                 }
 
                 if (isset($element->validate)) {
-                    $field->addClass($element->validate);
+                    $field->addClass((string) $element->validate);
                 }
 
                 if (isset($element->frontend_type)

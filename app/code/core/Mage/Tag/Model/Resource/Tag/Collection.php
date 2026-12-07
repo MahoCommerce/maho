@@ -108,10 +108,10 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Adds summary
      *
-     * @param int $storeId
+     * @param int|list<int>|null $storeId
      * @return $this
      */
-    public function addSummary(?int $storeId): static
+    public function addSummary(array|int|null $storeId): static
     {
         if (!$this->getFlag('summary')) {
             $tableAlias = 'summary';

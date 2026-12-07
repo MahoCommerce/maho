@@ -277,7 +277,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
         if (is_null($this->_groups)) {
             $this->_loadGroups();
         }
-        return $this->_defaultGroup;
+        return $this->_defaultGroup ?? false;
     }
 
     /**
