@@ -65,8 +65,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get price range for building filter steps
-     *
-     * @return int|float|null
      */
     public function getPriceRange(): int|float|null
     {
