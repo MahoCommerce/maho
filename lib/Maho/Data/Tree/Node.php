@@ -160,11 +160,6 @@ class Node extends \Maho\DataObject
     }
 
     /**
-     * @todo LTS implement
-     */
-    public function isChildOf(\Maho\Data\Tree\Node $node): void {}
-
-    /**
      * Load node children
      */
     public function loadChildren(int $recursionLevel = 0): static

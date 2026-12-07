@@ -12,7 +12,6 @@
  * Catalog Template Filter Model
  *
  * @package    Mage_Catalog
- * @todo       Needs to be reimplemented to get rid of the copypasted methods
  */
 class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
 {
@@ -30,7 +29,6 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
         return $this;
     }
 
-    /**
     /**
      * Retrieve Skin URL directive
      *

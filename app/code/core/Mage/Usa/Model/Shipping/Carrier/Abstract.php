@@ -384,9 +384,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * For multi package shipments. Delete requested shipments if the current shipment
-     * request is failed
+     * request is failed. The default does nothing: a carrier that can delete a shipment overrides it.
      *
-     * @todo implement rollback logic
      * @param list<ShipmentLabel> $data
      */
     public function rollBack(array $data): bool

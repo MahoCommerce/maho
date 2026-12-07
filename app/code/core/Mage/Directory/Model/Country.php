@@ -64,9 +64,8 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
      */
     public function formatAddress(\Maho\DataObject $address, bool $html = false)
     {
-        //TODO: is it still used?
+        // getRegion() of a customer address writes the region name that the template reads
         $address->getRegion();
-        $address->getCountry();
 
         $template = $this->getData('address_template_' . ($html ? 'html' : 'plain'));
         if (empty($template)) {

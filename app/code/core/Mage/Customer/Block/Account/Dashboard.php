@@ -53,11 +53,6 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
     }
 
     /**
-     * @todo LTS add tags URL
-     */
-    public function getTagsUrl(): void {}
-
-    /**
      * @return Mage_Newsletter_Model_Subscriber
      */
     public function getSubscriptionObject(): ?\Mage_Newsletter_Model_Subscriber

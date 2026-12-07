@@ -134,9 +134,8 @@ class Ftp extends \Maho\Io
     }
 
     /**
-     * Create a directory
+     * Create a directory. The method ignores $mode and $recursive.
      *
-     * @todo implement $mode and $recursive
      * @return string|false The name of the new directory
      */
     #[\Override]
