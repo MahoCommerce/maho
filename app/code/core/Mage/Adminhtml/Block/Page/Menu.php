@@ -13,8 +13,6 @@ declare(strict_types=1);
 /**
  * Adminhtml menu block
  *
- * @package    Mage_Adminhtml
- *
  * An entry of the admin menu, with these keys.
  * - id: the ACL resource of the entry, with dashes for slashes
  * - url: the URL of the page, or '#' for an entry that only opens its children
@@ -25,6 +23,8 @@ declare(strict_types=1);
  * - children: the child entries, by menu node name
  * - last: true on the last entry of its level
  * @phpstan-type MenuItem array{id: string, label: string, sort_order: int, url: string, click?: string, active: bool, level: int, target?: string, children?: array<string, array<string, mixed>>, last?: true}
+ *
+ * @package    Mage_Adminhtml
  */
 class Mage_Adminhtml_Block_Page_Menu extends Mage_Adminhtml_Block_Template
 {

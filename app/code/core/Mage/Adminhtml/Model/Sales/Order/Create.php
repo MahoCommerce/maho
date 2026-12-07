@@ -13,8 +13,6 @@ declare(strict_types=1);
 /**
  * Order create model
  *
- * @package    Mage_Adminhtml
- *
  * The fields of a form as the admin posts them, by field code. A multiselect or a multiline field posts a list.
  * @phpstan-type FormFields array<string, string|array<int|string, string>>
  *
@@ -42,6 +40,8 @@ declare(strict_types=1);
  * The order form as the admin posts it: the customer account, the comment, the addresses, the shipping
  * and payment methods and the coupon code, and other fields of the order.
  * @phpstan-type OrderInput array{account?: FormFields, comment?: array<string, string>, billing_address?: AddressInput, shipping_address?: AddressInput, shipping_method?: string, payment_method?: string, coupon?: array{code?: string}, ...<string, string|array<int|string, string>>}
+ *
+ * @package    Mage_Adminhtml
  */
 class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implements Mage_Checkout_Model_Cart_Interface
 {

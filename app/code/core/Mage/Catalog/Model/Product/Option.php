@@ -13,8 +13,6 @@ declare(strict_types=1);
 /**
  * Catalog product option model
  *
- * @package    Mage_Catalog
- *
  * An option row and a value row come from the admin product form, the custom option service, the SOAP API or the
  * data of a loaded option. Only an option row of the select group holds values.
  *
@@ -34,6 +32,8 @@ declare(strict_types=1);
  * @method Mage_Catalog_Model_Resource_Product_Option _getResource()
  * @method Mage_Catalog_Model_Resource_Product_Option getResource()
  * @method Mage_Catalog_Model_Resource_Product_Option_Collection getCollection()
+ *
+ * @package    Mage_Catalog
  */
 class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 {
