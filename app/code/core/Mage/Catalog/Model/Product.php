@@ -727,12 +727,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
                             }
                         }
                         $hasOptions = true;
-                    }
-                }
-                foreach ($this->getOptionInstance()->getOptions() as $option) {
-                    if ($option['is_require'] == '1' && ($option['is_delete'] ?? '') != '1') {
-                        $hasRequiredOptions = true;
-                        break;
+                        if (($option['is_require'] ?? '') == '1') {
+                            $hasRequiredOptions = true;
+                        }
                     }
                 }
             }

@@ -28,12 +28,7 @@ final class ProductCustomOptionProcessor extends \Maho\ApiPlatform\Processor
 
     private const array ERROR_FIELDS = [
         'is_require' => 'required',
-        'sort_order' => 'sortOrder',
-        'price_type' => 'priceType',
-        'max_characters' => 'maxCharacters',
         'file_extension' => 'fileExtensions',
-        'image_size_x' => 'imageSizeX',
-        'image_size_y' => 'imageSizeY',
     ];
 
     public function __construct(

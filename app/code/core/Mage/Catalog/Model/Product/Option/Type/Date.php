@@ -159,7 +159,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     public function getFormattedOptionValue($optionValue)
     {
         if ($this->_formattedOptionValue === null) {
-            // The value is the store-local date that the customer entered, so it is formatted without a time zone conversion
+            // The customer enters a store-local date, so do not convert the time zone
             if ($this->getOption()->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE) {
                 $result = Mage::helper('core')->formatTimezoneDate(
                     new DateTimeImmutable($optionValue, new DateTimeZone('UTC')),

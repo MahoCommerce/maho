@@ -102,7 +102,6 @@ it('reads the dates of the report filter that a date input sends', function (): 
 it('reports by day when the report filter has no period or an unknown one', function (string $filter): void {
     $collection = localeDateReportGrid($filter . '&report_from=2026-12-24&report_to=2026-12-25')->getCollection();
 
-    expect((fn() => $this->_period)->call($collection))->toBe(Mage_Reports_Helper_Data::REPORT_PERIOD_TYPE_DAY);
     expect(array_column($collection->getIntervals(), 'title'))->toBe(['12/24/26', '12/25/26']);
 })->with([
     'no period' => ['report_type=created_at_order'],

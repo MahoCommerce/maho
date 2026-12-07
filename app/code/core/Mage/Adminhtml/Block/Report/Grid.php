@@ -148,9 +148,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
             $filter = base64_decode($filter);
             parse_str(urldecode($filter), $data);
 
-            // getting all reports from 2001 year
             $data['report_from'] ??= '2001-01-01';
-            $data['report_to'] ??= new DateTime()->format('Y-m-d');
+            $data['report_to'] ??= Mage_Core_Model_Locale::todayUtc();
 
             $this->_setFilterValues($data);
         } elseif ($filter && is_array($filter)) {
@@ -173,12 +172,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
              * Validate from and to date
              */
             try {
-                // The date inputs send Y-m-d, which new DateTime() reads; an older link can hold the short date of the locale
-                $shortDateFormat = $this->getLocale()->getDateFormat('short');
-                $fromValue = $this->getFilter('report_from');
-                $from = DateTime::createFromFormat($shortDateFormat, $fromValue) ?: new DateTime($fromValue);
-                $toValue = $this->getFilter('report_to');
-                $to = DateTime::createFromFormat($shortDateFormat, $toValue) ?: new DateTime($toValue);
+                $from = new DateTime($this->getFilter('report_from'));
+                $to = new DateTime($this->getFilter('report_to'));
 
                 $collection->setInterval($from, $to);
             } catch (Exception) {

@@ -439,6 +439,31 @@ it('refuses a useDefault code other than title and names it', function (): void 
     }
 });
 
+it('refuses an empty title of an option and of a value in a store view', function (): void {
+    $productId = fixtures('product_id');
+    $token = serviceToken(['products/write', 'products/delete']);
+    [$optionId, $small] = optionStoreUseDefaultFixture($productId, $token);
+
+    try {
+        $update = apiPut("/api/rest/v2/products/{$productId}/custom-options/{$optionId}?store=" . OPTION_STORE_CODE, [
+            'title' => ' ',
+            'values' => [['id' => $small, 'title' => '']],
+        ], $token);
+
+        expect($update['status'])->toBe(422)
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'field'))->toBe(['title', 'values'])
+            ->and(array_column($update['json']['details']['errors'] ?? [], 'message'))->toBe([
+                'Title is required',
+                'Value at index 0 must have a title',
+            ]);
+        $store = optionStoreRead($productId, $optionId, ['X-Store-Code' => OPTION_STORE_CODE]);
+        expect($store['title'])->toBe('Größe')
+            ->and(array_column($store['values'], 'title'))->toBe(['Klein', 'Groß']);
+    } finally {
+        apiDelete("/api/rest/v2/products/{$productId}/custom-options/{$optionId}", $token);
+    }
+});
+
 it('lets useDefault win over a title in the same object, as for a product', function (): void {
     $productId = fixtures('product_id');
     $token = serviceToken(['products/write', 'products/delete']);
