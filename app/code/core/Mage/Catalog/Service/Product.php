@@ -529,8 +529,8 @@ class Mage_Catalog_Service_Product
         if (trim((string) $product->getSku()) === '') {
             $errors->addError('sku', $helper->__('SKU is required'));
         }
-        // A store view on the default value has no name of its own
-        if (!$product->usesDefaultValue('name') && trim((string) $product->getName()) === '') {
+        // A store view on the default value has no name of its own, and false is the legacy way to ask for it
+        if (!$product->usesDefaultValue('name') && $product->getData('name') !== false && trim((string) $product->getName()) === '') {
             $errors->addError('name', $helper->__('Name is required'));
         }
         $product->validateRecord($errors)->throwIfErrors();
