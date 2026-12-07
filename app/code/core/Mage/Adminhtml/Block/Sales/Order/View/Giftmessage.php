@@ -256,11 +256,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Indicates that block can display giftmessages form
      *
-     * TODO set return type
      * @throws Exception
-     * @return bool
      */
-    public function canDisplayGiftmessage()
+    public function canDisplayGiftmessage(): bool
     {
         if (!$this->isModuleOutputEnabled('Mage_GiftMessage')) {
             return false;

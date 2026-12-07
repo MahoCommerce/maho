@@ -37,12 +37,4 @@ class Mage_Adminhtml_Block_Widget_Breadcrumbs extends Mage_Adminhtml_Block_Templ
         ];
         return $this;
     }
-
-    #[\Override]
-    protected function _beforeToHtml()
-    {
-        // TODO - Moved to Beta 2, no breadcrumbs displaying in Beta 1
-        // $this->assign('links', $this->_links);
-        return parent::_beforeToHtml();
-    }
 }

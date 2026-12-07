@@ -57,10 +57,8 @@ class Mage_Sales_Block_Order_Email_Items_Default extends Mage_Core_Block_Templat
 
     /**
      * Return product additional information block
-     *
-     * @return Mage_Core_Block_Abstract|Mage_Core_Block_Text_List
      */
-    public function getProductAdditionalInformationBlock()
+    public function getProductAdditionalInformationBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getLayout()->getBlock('additional.product.info');
     }

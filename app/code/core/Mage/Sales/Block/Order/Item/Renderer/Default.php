@@ -140,10 +140,8 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
 
     /**
      * Return product additional information block
-     *
-     * @return Mage_Core_Block_Abstract|null
      */
-    public function getProductAdditionalInformationBlock()
+    public function getProductAdditionalInformationBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getLayout()->getBlock('additional.product.info');
     }
