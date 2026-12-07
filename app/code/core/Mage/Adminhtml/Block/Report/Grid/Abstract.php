@@ -11,7 +11,7 @@
 declare(strict_types=1);
 
 /**
- * @template TCollection of Mage_Sales_Model_Resource_Report_Collection_Abstract = Mage_Sales_Model_Resource_Report_Collection_Abstract
+ * @template TCollection of Mage_Reports_Model_Resource_Report_Collection_Abstract = Mage_Sales_Model_Resource_Report_Collection_Abstract
  * @phpstan-import-type GridColumnData from Mage_Adminhtml_Block_Widget_Grid_Column
  */
 class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Widget_Grid
@@ -310,7 +310,7 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
      * @param \Maho\DataObject $filterData
      * @return $this
      */
-    protected function _addCustomFilter(Mage_Sales_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
+    protected function _addCustomFilter(Mage_Reports_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
     {
         return $this;
     }

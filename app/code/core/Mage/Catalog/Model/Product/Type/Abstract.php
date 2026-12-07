@@ -308,7 +308,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
             $optionIds = array_keys($options);
             $product->addCustomOption('option_ids', implode(',', $optionIds));
             foreach ($options as $optionId => $optionValue) {
-                $product->addCustomOption(self::OPTION_PREFIX . $optionId, $optionValue);
+                $product->addCustomOption(self::OPTION_PREFIX . $optionId, $optionValue === null ? null : (string) $optionValue);
             }
         }
 

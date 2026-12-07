@@ -21,10 +21,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
         return $this;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
-     */
-    public function getAttributeObject(): ?Mage_Catalog_Model_Resource_Eav_Attribute
+    public function getAttributeObject(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_attribute ?? Mage::registry('entity_attribute');
     }
