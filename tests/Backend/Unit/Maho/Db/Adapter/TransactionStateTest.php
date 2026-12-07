@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Driver\AbstractException;
+use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
+use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Exception\NoActiveTransaction;
 use Maho\Db\Adapter\AdapterInterface;
 use Maho\Db\Adapter\Pdo\Mysql;
@@ -159,4 +161,47 @@ it('keeps resource callbacks compatible with adapters implementing only AdapterI
     })->rollBack();
     $resource->commit();
     expect($callbacks)->toBe(['committed']);
+});
+
+it('marks the transaction as rolled back after a lock wait timeout only when the server rolls back on timeout', function (string $setting, bool $rolledBack): void {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('executeQuery')->willThrowException(
+        new LockWaitTimeoutException(new class ('Lock wait timeout') extends AbstractException {}, null),
+    );
+    $connection->method('fetchOne')->willReturn($setting);
+    $connection->expects($rolledBack ? $this->never() : $this->once())->method('commit');
+    $adapter = new TransactionStateAdapter($connection);
+
+    $adapter->beginTransaction();
+    expect(fn() => $adapter->query('UPDATE t SET a = 1'))->toThrow(LockWaitTimeoutException::class);
+    if ($rolledBack) {
+        expect(fn() => $adapter->commit())->toThrow(RuntimeException::class, 'The database rolled back the transaction before commit');
+    } else {
+        $adapter->commit();
+    }
+    expect($adapter->getTransactionLevel())->toBe(0);
+})->with([['1', true], ['0', false]]);
+
+it('never runs the commit callbacks of a transaction that a deadlock rolled back', function (): void {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('executeQuery')->willThrowException(
+        new DeadlockException(new class ('Deadlock') extends AbstractException {}, null),
+    );
+    $connection->expects($this->once())->method('commit');
+    $adapter = new TransactionStateAdapter($connection);
+    $resource = transactionStateResource($adapter);
+    $callbacks = [];
+
+    $resource->beginTransaction();
+    $resource->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'lost';
+    });
+    expect(fn() => $adapter->query('UPDATE t SET a = 1'))->toThrow(DeadlockException::class)
+        ->and(fn() => $resource->commit())->toThrow(RuntimeException::class);
+
+    $resource->beginTransaction()->addCommitCallback(function () use (&$callbacks): void {
+        $callbacks[] = 'next';
+    })->commit();
+
+    expect($callbacks)->toBe(['next']);
 });

@@ -56,6 +56,7 @@ function makePendingSchedule(): Mage_Cron_Model_Schedule
 }
 
 afterEach(function () {
+    Maho\Db\TransactionCleanup::rollBackOpenTransactions(Mage::getSingleton('core/resource'));
     Mage::getModel('cron/schedule')->getCollection()
         ->addFieldToFilter('job_code', 'unit_test_failing_job')
         ->walk('delete');

@@ -115,11 +115,10 @@ class Mage_Cron_Service_Job
         } finally {
             \Maho\Profiler::stop('cron.job.execute');
             if (TransactionCleanup::hasOpenTransactions($resource)) {
-                $message = 'The cron job left a transaction open';
+                $message = Mage::helper('cron')->__('The cron job left a transaction open');
                 try {
                     TransactionCleanup::rollBackOpenTransactions($resource);
                 } catch (Throwable $e) {
-                    Mage::logException($e);
                     $message .= ': ' . $e->getMessage();
                 }
                 $schedule->setStatus(Schedule::STATUS_ERROR)

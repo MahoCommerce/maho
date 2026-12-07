@@ -105,7 +105,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
      */
     protected int $_transactionLevel = 0;
 
-    // Keep the caller's nesting until it unwinds the transaction the server rolled back.
+    // The server rolled back the transaction. Keep the level until the caller calls rollBack() for each level.
     protected ?\Throwable $_transactionRollbackCause = null;
 
     /** @var list<callable> */

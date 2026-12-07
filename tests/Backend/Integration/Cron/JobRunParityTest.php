@@ -109,6 +109,7 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
+    Maho\Db\TransactionCleanup::rollBackOpenTransactions(Mage::getSingleton('core/resource'));
     Mage::getModel('cron/schedule')->getCollection()->addFieldToFilter('job_code', CRON_PARITY_JOB)->walk('delete');
 });
 

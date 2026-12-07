@@ -16,7 +16,7 @@ final class TransactionCleanup
     public static function assertIdle(\Mage_Core_Model_Resource $resource): void
     {
         if (self::hasOpenTransactions($resource)) {
-            throw new \LogicException('A job must start outside a database transaction');
+            throw new \LogicException('A database transaction is still open');
         }
     }
 
@@ -45,16 +45,9 @@ final class TransactionCleanup
     private static function connections(\Mage_Core_Model_Resource $resource): array
     {
         $connections = [];
-        $resources = [$resource];
-        $current = \Mage::registry('_singleton/core/resource');
-        if ($current instanceof \Mage_Core_Model_Resource && $current !== $resource) {
-            $resources[] = $current;
-        }
-        foreach ($resources as $instance) {
-            foreach ((array) $instance->getConnections() as $adapter) {
-                if ($adapter instanceof AdapterInterface) {
-                    $connections[spl_object_id($adapter)] = $adapter;
-                }
+        foreach ((array) $resource->getConnections() as $adapter) {
+            if ($adapter instanceof AdapterInterface) {
+                $connections[spl_object_id($adapter)] = $adapter;
             }
         }
         return $connections;

@@ -392,11 +392,7 @@ class Mysql extends AbstractPdoAdapter
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
-            if ($this->_transactionRollbackCause !== null
-                && !preg_match('/^\s*SELECT\s+RELEASE_LOCK\s*\(\s*\?\s*\)\s*;?\s*$/i', $sql)
-            ) {
-                $this->_assertTransactionUsable();
-            }
+            $this->_assertTransactionUsable();
 
             $span = $this->_startQuerySpan($sql, $bind);
 
@@ -2036,7 +2032,8 @@ class Mysql extends AbstractPdoAdapter
     public function releaseLock(string $lockName): bool
     {
         $this->_connect();
-        return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
+        // Not through query(): the lock must be released also after the server rolls back the transaction.
+        return (bool) $this->_connection->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
     }
 
     /**

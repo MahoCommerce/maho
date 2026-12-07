@@ -309,6 +309,13 @@ try {
 }
 ```
 
+The server can roll back the whole transaction by itself: after a deadlock on MySQL or MariaDB, after a
+lock wait timeout when `innodb_rollback_on_timeout` is on, and after any error on PostgreSQL. The adapter
+then keeps the transaction level, so each caller still calls `rollBack()` for its own level. Until the
+level is 0, every query throws an exception. If the outer caller calls `commit()` instead, the commit throws
+an exception, because the writes of the transaction are lost. The commit callbacks of that transaction do
+not run.
+
 ## Custom Query Methods
 
 Maho extends Doctrine DBAL with several custom query methods for complex operations:

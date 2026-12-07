@@ -106,6 +106,23 @@ it('keeps worker acknowledgements outside business transactions', function (): v
     expect(fetchQueueRows())->toBe([]);
 });
 
+it('keeps worker claims and rejections outside business transactions', function (string $method): void {
+    QueueManager::dispatch(makeEmailMessage());
+    $transport = QueueManager::dbTransport();
+    $envelope = $method === 'reject' ? [...$transport->get()][0] : null;
+    $status = $method === 'reject' ? DbTransport::STATUS_PROCESSING : DbTransport::STATUS_PENDING;
+
+    $adapter = queueAdapter();
+    $adapter->beginTransaction();
+    try {
+        expect(fn() => $method === 'reject' ? $transport->reject($envelope) : [...$transport->get()])
+            ->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
+    } finally {
+        $adapter->rollBack();
+    }
+    expect(fetchQueueRows()[0]['status'])->toBe($status);
+})->with(['get', 'reject']);
+
 it('honors the dispatch delay via available_at', function () {
     QueueManager::dispatch(makeEmailMessage(), delaySeconds: 3600);
 

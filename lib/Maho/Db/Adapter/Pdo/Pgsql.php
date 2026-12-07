@@ -277,11 +277,7 @@ class Pgsql extends AbstractPdoAdapter
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
-            if ($this->_transactionRollbackCause !== null
-                && !preg_match('/^\s*SELECT\s+pg_advisory_unlock\s*\(\s*\?\s*\)\s*;?\s*$/i', $sql)
-            ) {
-                $this->_assertTransactionUsable();
-            }
+            $this->_assertTransactionUsable();
 
             $span = $this->_startQuerySpan($sql, $bind);
 
@@ -1521,7 +1517,8 @@ class Pgsql extends AbstractPdoAdapter
     {
         $this->_connect();
         $lockKey = crc32($lockName);
-        return (bool) $this->fetchOne('SELECT pg_advisory_unlock(?)', [$lockKey]);
+        // Not through query(): the lock must be released also after the server rolls back the transaction.
+        return (bool) $this->_connection->fetchOne('SELECT pg_advisory_unlock(?)', [$lockKey]);
     }
 
     /**

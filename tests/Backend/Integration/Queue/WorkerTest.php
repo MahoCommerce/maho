@@ -24,6 +24,7 @@ use Symfony\Component\Messenger\Middleware\HandleMessageMiddleware;
 use Symfony\Component\Messenger\Middleware\MiddlewareInterface;
 use Symfony\Component\Messenger\Middleware\StackInterface;
 use Symfony\Component\Messenger\Retry\MultiplierRetryStrategy;
+use Symfony\Component\Messenger\Stamp\ReceivedStamp;
 use Symfony\Component\Messenger\Worker;
 
 uses(Tests\MahoBackendTestCase::class);
@@ -63,6 +64,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
+    Maho\Db\TransactionCleanup::rollBackOpenTransactions(Mage::getSingleton('core/resource'));
     queueAdapter()->delete(QueueManager::tableName());
     QueueManager::reset();
 });
@@ -108,6 +110,18 @@ it('records a failed message after rolling back transactions left open by its ha
     expect($rows)->toHaveCount(1)
         ->and($rows[0]['status'])->toBe(DbTransport::STATUS_PENDING)
         ->and($rows[0]['error_message'])->toContain('The message handler left a transaction open');
+});
+
+it('refuses a received message on the worker bus while a transaction is open', function (): void {
+    $connection = queueAdapter();
+    $connection->beginTransaction();
+    try {
+        // stdClass has no handler, so a bus without the cleanup step fails with another exception and sends nothing.
+        expect(fn() => QueueManager::bus()->dispatch(new Envelope(new stdClass(), [new ReceivedStamp('db')])))
+            ->toThrow(LogicException::class);
+    } finally {
+        $connection->rollBack();
+    }
 });
 
 it('preserves the handler failure when transaction cleanup fails', function (): void {
