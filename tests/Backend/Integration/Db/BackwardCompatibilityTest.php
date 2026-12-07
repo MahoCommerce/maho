@@ -22,14 +22,10 @@ beforeEach(function () {
     $this->testTable = $this->adapter->getTableName('core_config_data');
 });
 
-describe('Varien_Db_Expr Compatibility', function () {
-    it('accepts Varien_Db_Expr objects', function () {
-        // Old code uses Varien_Db_Expr, new code uses Maho\Db\Expr
-        // Both should work
-        $varienExpr = new Varien_Db_Expr('COUNT(*)');
-
+describe('Expr Compatibility', function () {
+    it('accepts Expr objects as columns', function () {
         $select = $this->adapter->select()
-            ->from($this->testTable, ['scope', $varienExpr])
+            ->from($this->testTable, ['scope', new Expr('COUNT(*)')])
             ->group('scope')
             ->limit(5);
 
@@ -39,7 +35,7 @@ describe('Varien_Db_Expr Compatibility', function () {
         expect($sql)->toContain('GROUP BY');
     });
 
-    it('handles Varien_Db_Expr in WHERE clauses', function () {
+    it('handles Expr in WHERE clauses', function () {
         // Use database-agnostic helper method for Unix timestamp
         $expr = $this->adapter->getUnixTimestampExpr();
 
@@ -61,12 +57,20 @@ describe('Varien_Db_Expr Compatibility', function () {
         }
     });
 
-    it('does not quote Varien_Db_Expr values', function () {
-        $expr = new Varien_Db_Expr('NOW()');
-        $quoted = $this->adapter->quote($expr);
+    it('does not quote Expr values', function () {
+        $quoted = $this->adapter->quote(new Expr('NOW()'));
 
         expect($quoted)->toBe('NOW()');
         expect($quoted)->not->toContain("'NOW()'");
+    });
+
+    it('does not create the Varien_* aliases by default', function () {
+        if ((getenv('MAHO_ENABLE_VARIEN_ALIASES') ?: '0') === '1') {
+            $this->markTestSkipped('MAHO_ENABLE_VARIEN_ALIASES=1 turns the aliases on.');
+        }
+
+        expect(class_exists('Varien_Db_Expr'))->toBeFalse();
+        expect(class_exists('Varien_Object'))->toBeFalse();
     });
 });
 

@@ -21,10 +21,9 @@ if (!class_exists('Mage')) {
     }
 }
 
-// Varien to Maho namespace aliases for backward compatibility
-// Create eager aliases so type hints work correctly with inheritance
-// TODO: Migrate all core Maho code from Varien_* to Maho\* namespace, then change the default value to 0
-if (($_ENV['MAHO_ENABLE_VARIEN_ALIASES'] ?? $_SERVER['MAHO_ENABLE_VARIEN_ALIASES'] ?? '1') !== '0') {
+// Varien_* aliases of the Maho\* classes, for third-party code that is not migrated yet.
+// Set MAHO_ENABLE_VARIEN_ALIASES=1 to create them. They are eager, so type hints work with inheritance.
+if (($_ENV['MAHO_ENABLE_VARIEN_ALIASES'] ?? $_SERVER['MAHO_ENABLE_VARIEN_ALIASES'] ?? '0') === '1') {
     class_alias(\Maho\Convert::class, 'Varien_Convert');
     class_alias(\Maho\Convert\Action::class, 'Varien_Convert_Action');
     class_alias(\Maho\Convert\Action\AbstractAction::class, 'Varien_Convert_Action_Abstract');

@@ -301,7 +301,7 @@ All Maho Models inherit from the \Maho\DataObject class. This class is part of t
 
 `lib/Maho/DataObject.php`
 
-(The legacy name Varien_Object still works as a backward-compatible class alias, but \Maho\DataObject is the current, future-proof name.)
+(The legacy name Varien_Object is a class alias that Maho creates only when the `MAHO_ENABLE_VARIEN_ALIASES` environment variable is `1`. Use \Maho\DataObject in new code.)
 
 Maho Models store their data in a protected _data property. The \Maho\DataObject class gives us several methods we can use to extract this data. You've already seen getData, which will return an array of key/value pairs. This method can also be passed a string key to get a specific field.
 

@@ -50,7 +50,7 @@ No more security vulnerabilities from abandoned 2000s-era libraries.
 
 ## Backward Compatibility
 
-All existing code continues to work without any changes:
+Code that uses the adapter and the query builder works without changes:
 
 ```php
 // ✅ Old code still works - no changes needed
@@ -59,14 +59,11 @@ $select = $adapter->select()
     ->from('catalog_product')
     ->where('status = ?', 1);
 
-// ✅ Varien_Db_Expr still works
-$expr = new Varien_Db_Expr('COUNT(*)');
-
-// ✅ New namespace also available
+// ✅ Use the Maho namespace for expressions
 $expr = new Maho\Db\Expr('COUNT(*)');
 ```
 
-The `Varien_Db_*` classes are maintained as autoloader aliases (in `app/bootstrap.php`) for complete backward compatibility, while the new implementation in `lib/Maho/Db/` wraps Doctrine DBAL.
+The implementation in `lib/Maho/Db/` wraps Doctrine DBAL. The old `Varien_Db_*` names are class aliases that `app/bootstrap.php` creates only when the `MAHO_ENABLE_VARIEN_ALIASES` environment variable is `1`. Migrate code that still uses them to the `Maho\Db\*` classes.
 
 ## Query Building
 
@@ -103,7 +100,7 @@ $select = $adapter->select()
 
 ### Column Expressions
 
-Use `Maho\Db\Expr` (or `Varien_Db_Expr`) to prevent quoting of SQL expressions:
+Use `Maho\Db\Expr` to prevent quoting of SQL expressions:
 
 ```php
 use Maho\Db\Expr;
@@ -604,9 +601,8 @@ $select = $adapter->select();
 // Before
 $expr = new Zend_Db_Expr('COUNT(*)');
 
-// After - both work
-$expr = new Varien_Db_Expr('COUNT(*)');  // Backward compatible
-$expr = new Maho\Db\Expr('COUNT(*)');    // Modern approach
+// After
+$expr = new Maho\Db\Expr('COUNT(*)');
 ```
 
 ## GROUP BY Strictness & SQL Modes <span class="version-badge">v26.9+</span>

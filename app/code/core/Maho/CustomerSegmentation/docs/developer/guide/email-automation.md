@@ -283,7 +283,7 @@ Mage::dispatchEvent('customer_segmentation_process_scheduled_emails');
 
 // Or invoke the observer method directly:
 $observer = Mage::getModel('customersegmentation/observer_emailAutomation');
-$observer->processScheduledEmails(new Varien_Event_Observer());
+$observer->processScheduledEmails(new \Maho\Event\Observer());
 ```
 
 ### Generate a Coupon
@@ -388,7 +388,7 @@ Hook into the email sending process to add custom variables:
 ```php
 class My_Module_Model_Observer
 {
-    public function addCustomTemplateVariables(Varien_Event_Observer $observer)
+    public function addCustomTemplateVariables(\Maho\Event\Observer $observer)
     {
         // You would need to create this event in the core
         // This is a conceptual example
@@ -409,7 +409,7 @@ While the core supports 'enter' and 'exit', you could extend this:
 
 ```php
 // In your module's observer
-public function onCustomEvent(Varien_Event_Observer $observer)
+public function onCustomEvent(\Maho\Event\Observer $observer)
 {
     $customer = $observer->getCustomer();
     $segment = $this->determineSegment($customer);
@@ -431,7 +431,7 @@ Add logic after specific sequence steps:
 ```php
 class My_Module_Model_Observer
 {
-    public function afterSequenceEmailSent(Varien_Event_Observer $observer)
+    public function afterSequenceEmailSent(\Maho\Event\Observer $observer)
     {
         $progress = $observer->getProgress();
         $customer = $observer->getCustomer();
@@ -548,7 +548,7 @@ public function testCartAbandonmentSequence()
 
     // Simulate cron run
     $observer = Mage::getModel('customersegmentation/observer_emailAutomation');
-    $observer->processScheduledEmails(new Varien_Event_Observer());
+    $observer->processScheduledEmails(new \Maho\Event\Observer());
 
     // Verify email sent
     $progress->load($progress->getId());  // Reload
