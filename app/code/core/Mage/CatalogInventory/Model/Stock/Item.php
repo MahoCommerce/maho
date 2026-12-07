@@ -416,11 +416,11 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * Second parameter of this method specifies quantity of this product in whole shopping cart
      * which should be checked for stock availability
      *
-     * @param float|int|null $qty quantity of this item (item qty x parent item qty)
-     * @param float $summaryQty quantity of this product
+     * @param float|int|string|null $qty quantity of this item (item qty x parent item qty)
+     * @param float|int|string|null $summaryQty quantity of this product
      * @param mixed $origQty original qty of item (not multiplied on parent item qty)
      */
-    public function checkQuoteItemQty(float|int|null $qty, float $summaryQty, $origQty = 0): \Maho\DataObject
+    public function checkQuoteItemQty(float|int|string|null $qty, float|int|string|null $summaryQty, $origQty = 0): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
         $result->setHasError(false);

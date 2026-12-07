@@ -303,7 +303,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
      * @see Mage_Tax_Helper_Data::getPrice()
      */
     protected function _getPrice(
-        float $price,
+        float|int|string|null $price,
         ?bool $includingTax = null,
         ?Mage_Customer_Model_Address $shippingAddress = null,
         ?Mage_Customer_Model_Address $billingAddress = null,
@@ -392,9 +392,11 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
     /**
      * Calculate price imcluding/excluding tax base on tax rate percent
      *
+     * @param float $price
+     * @param float $percent
      * @param bool $includeTax true - for calculate price including tax and false if price excluding tax
      */
-    protected function _calculatePrice(float $price, float $percent, bool $includeTax): float
+    protected function _calculatePrice(float|int|string|null $price, float|int|string|null $percent, bool $includeTax): float
     {
         /** @var Mage_Tax_Model_Calculation $calculator */
         $calculator = Mage::getSingleton('tax/calculation');
@@ -429,8 +431,10 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
 
     /**
      * Default implementation. May be different for customer/guest/admin role.
+     *
+     * @param float $price
      */
-    protected function _applyTaxToPrice(float $price, bool $withTax = true): float
+    protected function _applyTaxToPrice(float|int|string|null $price, bool $withTax = true): float
     {
         return $price;
     }

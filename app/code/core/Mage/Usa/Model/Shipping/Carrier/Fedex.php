@@ -76,9 +76,11 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Rate result data
+     *
+     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
+    protected $_result = null;
 
     /**
      * Container types that could be customized for FedEx carrier

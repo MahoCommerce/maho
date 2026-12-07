@@ -234,7 +234,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     protected function _processChildren(
         int $productId,
         $productType,
-        int|float|null $qty = 0,
+        float|int|string|null $qty = 0,
         int|bool|null $status = self::STATUS_IN_STOCK,
         int $stockId = 1,
         ?int $websiteId = null,
@@ -343,7 +343,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param int|null $websiteId
      * @return $this
      */
-    public function saveProductStatus($productId, int|bool|null $status, int|float|null $qty = 0, $stockId = 1, int|string|null $websiteId = null): static
+    public function saveProductStatus($productId, int|bool|null $status, float|int|string|null $qty = 0, $stockId = 1, int|string|null $websiteId = null): static
     {
         $this->getResource()->saveProductStatus($this, $productId, $status, $qty, $stockId, $websiteId);
         return $this;
@@ -453,7 +453,7 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
      * @param string|Maho\Db\Expr $websiteField
      * @return $this
      */
-    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, $entityField, $websiteField): static
+    public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, $entityField, string|int|\Maho\Db\Expr $websiteField): static
     {
         if (Mage::helper('cataloginventory')->isShowOutOfStock()) {
             return $this;

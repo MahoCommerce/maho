@@ -291,8 +291,10 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Get resource type
      * If not exists get from Request
+     *
+     * @return string
      */
-    public function getResourceType(): string
+    public function getResourceType(): ?string
     {
         if (!$this->_resourceType) {
             $this->setResourceType($this->getRequest()->getResourceType());

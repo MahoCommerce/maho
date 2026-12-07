@@ -51,9 +51,11 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Rate result data
+     *
+     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
+    protected $_result = null;
 
     /**
      * Countries parameters data
@@ -1641,9 +1643,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get final price for shipping method with handling fee per package
      *
-     * @param float $cost
+     * @param float|int|string|null $cost
      * @param string $handlingType
-     * @param float $handlingFee
+     * @param float|int|string|null $handlingFee
      */
     #[\Override]
     protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float

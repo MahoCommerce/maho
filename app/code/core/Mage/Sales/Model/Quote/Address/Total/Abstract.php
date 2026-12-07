@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type TotalConfig array{before: list<string>, after: list<string>, _code: string, ...<string, mixed>}
  */
@@ -128,7 +130,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      *
      * @param   float $baseAmount
      */
-    protected function _setBaseAmount(?float $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setBaseAmount(float|int|string|null $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setBaseTotalAmount($this->getCode(), $baseAmount);
@@ -141,7 +143,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      *
      * @param   float $amount
      */
-    protected function _addAmount(?float $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _addAmount(float|int|string|null $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addTotalAmount($this->getCode(), $amount);
@@ -154,7 +156,7 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      *
      * @param   float $baseAmount
      */
-    protected function _addBaseAmount(?float $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _addBaseAmount(float|int|string|null $baseAmount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canAddAmountToAddress) {
             $this->_getAddress()->addBaseTotalAmount($this->getCode(), $baseAmount);

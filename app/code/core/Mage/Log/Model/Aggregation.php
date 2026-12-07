@@ -128,10 +128,9 @@ class Mage_Log_Model_Aggregation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string|int $in
-     * @return string
+     * @param string|int|false $in
      */
-    private function _date($in)
+    private function _date($in): string|false
     {
         $out = $in;
         if (is_numeric($in)) {

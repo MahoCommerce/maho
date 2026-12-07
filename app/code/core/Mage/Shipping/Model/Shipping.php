@@ -23,8 +23,10 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Cached result
+     *
+     * @var Mage_Shipping_Model_Rate_Result|null
      */
-    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
+    protected $_result = null;
 
     /**
      * Part of carrier xml config path

@@ -529,9 +529,11 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     /**
      * Retrieve rates by customer tax class
      *
+     * @param int $customerTaxClass
+     * @param int|null $productTaxClass
      * @return list<CustomerTaxClassRate>
      */
-    public function getRatesByCustomerTaxClass(int $customerTaxClass, ?int $productTaxClass = null): array
+    public function getRatesByCustomerTaxClass(float|int|string|null $customerTaxClass, float|int|string|null $productTaxClass = null): array
     {
         $adapter = $this->_getReadAdapter();
         $customerTaxClassId = (int) $customerTaxClass;

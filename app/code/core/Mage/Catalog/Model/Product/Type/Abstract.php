@@ -812,7 +812,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Prepare Quote Item Quantity
      */
-    public function prepareQuoteItemQty(float $qty, ?Mage_Catalog_Model_Product $product = null): float
+    public function prepareQuoteItemQty(float|int|string|null $qty, ?Mage_Catalog_Model_Product $product = null): float
     {
         return (float) $qty;
     }

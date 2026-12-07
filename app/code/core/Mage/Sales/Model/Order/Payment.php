@@ -879,9 +879,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
      *
+     * @param float $amount
      * @return $this
      */
-    protected function _order(float $amount): static
+    protected function _order(float|int|string|null $amount): static
     {
         // update totals
         $amount = $this->_formatAmount($amount, true);
@@ -921,9 +922,10 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
      *
+     * @param float $amount
      * @return $this
      */
-    protected function _authorize(bool $isOnline, float $amount): static
+    protected function _authorize(bool $isOnline, float|int|string|null $amount): static
     {
         // check for authorization amount to be equal to grand total
         $this->setShouldCloseParentTransaction(false);
@@ -1341,8 +1343,9 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Decide whether authorization transaction may close (if the amount to capture will cover entire order)
+     * @param float $amountToCapture
      */
-    protected function _isCaptureFinal(float $amountToCapture): bool
+    protected function _isCaptureFinal(float|int|string|null $amountToCapture): bool
     {
         $amountToCapture = $this->_formatAmount($amountToCapture, true);
         $orderGrandTotal = $this->_formatAmount($this->getOrder()->getBaseGrandTotal(), true);

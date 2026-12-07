@@ -99,9 +99,10 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
     /**
      * Add rate filter
      *
+     * @param int $rateId
      * @return $this
      */
-    public function addRateFilter(int $rateId)
+    public function addRateFilter(float|int|string|null $rateId)
     {
         if ($rateId > 0) {
             return $this->addFieldToFilter('main_table.tax_rate_id', $rateId);

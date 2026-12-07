@@ -612,8 +612,10 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * the customer's tax.  Returns this new price which is the customer's price including tax.
      *
      * @param float $storePriceInclTax
+     * @param float $storeRate
+     * @param float $customerRate
      */
-    protected function _calculatePriceInclTax(?float $storePriceInclTax, float $storeRate, float $customerRate): float
+    protected function _calculatePriceInclTax(float|int|string|null $storePriceInclTax, float|int|string|null $storeRate, float|int|string|null $customerRate): float
     {
         $storeTax = $this->_calculator->calcTaxAmount($storePriceInclTax, $storeRate, true, false);
         $priceExclTax = $storePriceInclTax - $storeTax;

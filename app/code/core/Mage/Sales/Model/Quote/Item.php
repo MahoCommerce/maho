@@ -117,8 +117,10 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Prepare quantity
+     *
+     * @param float|int|null $qty
      */
-    protected function _prepareQty(float|int|null $qty): int|float
+    protected function _prepareQty(float|int|string|null $qty): int|float
     {
         $qty = Mage::app()->getLocale()->getNumber($qty);
         $qty = ($qty > 0) ? $qty : 1;

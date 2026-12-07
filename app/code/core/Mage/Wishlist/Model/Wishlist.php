@@ -480,7 +480,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      *
      * @param   int $qty
      */
-    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, int|float $qty = 1, bool $forciblySetQty = false): Mage_Wishlist_Model_Item
+    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, float|int|string|null $qty = 1, bool $forciblySetQty = false): Mage_Wishlist_Model_Item
     {
         $newItem = false;
         $item = $this->getItemByProduct($product);

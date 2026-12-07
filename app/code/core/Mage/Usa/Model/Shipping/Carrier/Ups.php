@@ -72,9 +72,11 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Rate result data
+     *
+     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
+    protected $_result = null;
 
     /**
      * Tracking result data
@@ -962,12 +964,11 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Return country code according to UPS
      *
-     * @param string $countryCode
+     * @param string|null $countryCode
      * @param string $regionCode
      * @param string $postCode
-     * @return string
      */
-    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode)
+    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode): ?string
     {
         //for UPS, puerto rico state for US will assume as puerto rico country
         if ($countryCode == self::USA_COUNTRY_ID && ($postCode == '00912' || $regionCode == self::PUERTORICO_COUNTRY_ID)) {

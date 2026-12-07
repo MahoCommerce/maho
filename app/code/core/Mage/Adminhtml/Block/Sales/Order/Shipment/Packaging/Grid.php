@@ -91,7 +91,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
      *
      * @param   float $value
      */
-    public function formatPrice(?float $value): string
+    public function formatPrice(float|int|string|null $value): string
     {
         return sprintf('%.2F', $value);
     }

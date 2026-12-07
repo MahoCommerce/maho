@@ -24,8 +24,10 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Product Collection
+     *
+     * @var Mage_Catalog_Model_Resource_Product_Collection|null
      */
-    protected ?Mage_Catalog_Model_Resource_Product_Collection $_productCollection = null;
+    protected $_productCollection;
 
     /**
      * Retrieve loaded category collection

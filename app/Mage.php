@@ -513,7 +513,7 @@ final class Mage
      *
      * @return Mage_Core_Block_Abstract|stdClass|false
      */
-    public static function getBlockSingleton(string $type): Mage_Core_Block_Abstract|stdClass|false
+    public static function getBlockSingleton(string $type)
     {
         $action = self::app()->getFrontController()->getAction();
         return $action ? $action->getLayout()->getBlockSingleton($type) : false;

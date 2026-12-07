@@ -696,6 +696,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * By default allows to set any state. Can also update status to default or specified value
      * Сomplete and closed states are encapsulated intentionally, see the _checkState()
      *
+     * @param string $comment
      * @param bool $isCustomerNotified
      * @return $this
      */
@@ -1560,7 +1561,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->formatPricePrecision($price, 2, $addBrackets);
     }
 
-    public function formatPricePrecision(float $price, int $precision, bool $addBrackets = false): string
+    /**
+     * @param float $price
+     */
+    public function formatPricePrecision(float|int|string|null $price, int $precision, bool $addBrackets = false): string
     {
         return $this->getOrderCurrency()->formatPrecision($price, $precision, [], true, $addBrackets);
     }
@@ -1589,7 +1593,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->formatBasePricePrecision($price, 2);
     }
 
-    public function formatBasePricePrecision(float $price, int $precision): string
+    /**
+     * @param float $price
+     */
+    public function formatBasePricePrecision(float|int|string|null $price, int $precision): string
     {
         return $this->getBaseCurrency()->formatPrecision($price, $precision);
     }

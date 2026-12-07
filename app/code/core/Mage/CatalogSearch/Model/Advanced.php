@@ -44,8 +44,10 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 
     /**
      * Found products collection
+     *
+     * @var Mage_CatalogSearch_Model_Resource_Advanced_Collection|null
      */
-    protected ?Mage_CatalogSearch_Model_Resource_Advanced_Collection $_productCollection = null;
+    protected $_productCollection;
 
     #[\Override]
     protected function _construct(): void

@@ -493,11 +493,12 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Send request with new payment to gateway
      *
+     * @param float $amount
      * @param self::REQUEST_TYPE_AUTH_* $requestType
      * @return $this
      * @throws Mage_Core_Exception
      */
-    protected function _place(Mage_Sales_Model_Order_Payment $payment, float $amount, string $requestType): static
+    protected function _place(Mage_Sales_Model_Order_Payment $payment, float|int|string|null $amount, string $requestType): static
     {
         $payment->setAnetTransType($requestType);
         $payment->setAmount($amount);
@@ -590,10 +591,11 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Send request with new payment to gateway during partial authorization process
      *
+     * @param float $amount
      * @param self::REQUEST_TYPE_AUTH_* $requestType
      * @return $this
      */
-    protected function _partialAuthorization(Mage_Sales_Model_Order_Payment $payment, float $amount, string $requestType): static
+    protected function _partialAuthorization(Mage_Sales_Model_Order_Payment $payment, float|int|string|null $amount, string $requestType): static
     {
         $payment->setAnetTransType($requestType);
 
@@ -681,9 +683,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Send capture request to gateway for capture authorized transactions
      *
+     * @param float $requestedAmount
      * @return $this
      */
-    protected function _preauthorizeCapture(Mage_Sales_Model_Order_Payment $payment, float $requestedAmount): static
+    protected function _preauthorizeCapture(Mage_Sales_Model_Order_Payment $payment, float|int|string|null $requestedAmount): static
     {
         $cardsStorage = $this->getCardsStorage($payment);
 

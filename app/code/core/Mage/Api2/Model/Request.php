@@ -103,7 +103,7 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
     /**
      * Get api type from Request
      */
-    public function getApiType(): string
+    public function getApiType(): ?string
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
         return $this->_params['api_type'] ?? null;
@@ -243,8 +243,10 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Retrieve resource type
+     *
+     * @return string
      */
-    public function getResourceType(): string
+    public function getResourceType(): ?string
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
         return $this->_params['type'] ?? null;

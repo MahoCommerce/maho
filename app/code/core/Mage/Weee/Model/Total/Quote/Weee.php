@@ -86,7 +86,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      *
      * @return  bool Whether tax was affected
      */
-    protected function _process(Mage_Sales_Model_Quote_Address $address, Mage_Sales_Model_Quote_Item_Abstract $item): bool
+    protected function _process(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item): bool
     {
         if (!$this->_weeeHelper->isEnabled($this->_store)) {
             return false;
@@ -220,7 +220,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
      *
      * @return mixed
      */
-    protected function _customerRatePercent(Mage_Sales_Model_Quote_Address $address, Mage_Sales_Model_Quote_Item_Abstract $item)
+    protected function _customerRatePercent(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item)
     {
         $taxCalculationModel = Mage::getSingleton('tax/calculation');
 
@@ -267,8 +267,10 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
 
     /**
      * Reset information about FPT for shopping cart item
+     *
+     * @param Mage_Sales_Model_Quote_Item_Abstract $item
      */
-    protected function _resetItemData(Mage_Sales_Model_Quote_Item_Abstract $item): void
+    protected function _resetItemData(\Maho\DataObject $item): void
     {
         $this->_weeeHelper->setApplied($item, []);
 

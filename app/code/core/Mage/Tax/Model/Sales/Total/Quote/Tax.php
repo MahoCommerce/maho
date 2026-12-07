@@ -248,12 +248,13 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     }
 
     /**
+     * @param float $rate
      * @param list<CalculationStep> $appliedRates
      * @param string $taxId
      */
     protected function _calculateShippingTaxByRate(
         Mage_Sales_Model_Quote_Address $address,
-        float $rate,
+        float|int|string|null $rate,
         array $appliedRates,
         ?string $taxId = null,
     ): void {
@@ -484,13 +485,14 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate unit tax amount based on unit price
      *
+     * @param   float $rate
      * @param array<int|string, RateTaxGroup>|null $taxGroups
      * @param   string $taxId
      * @return  $this
      */
     protected function _calcUnitTaxAmount(
         Mage_Sales_Model_Quote_Item_Abstract $item,
-        float $rate,
+        float|int|string|null $rate,
         ?array &$taxGroups = null,
         ?string $taxId = null,
         bool $recalculateRowTotalInclTax = false,
@@ -741,13 +743,14 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Calculate item tax amount based on row total
      *
+     * @param   float $rate
      * @param array<int|string, RateTaxGroup>|null $taxGroups
      * @param   string $taxId
      * @return  $this
      */
     protected function _calcRowTaxAmount(
         Mage_Sales_Model_Quote_Item_Abstract $item,
-        float $rate,
+        float|int|string|null $rate,
         ?array &$taxGroups = null,
         ?string $taxId = null,
         bool $recalculateRowTotalInclTax = false,
@@ -1014,12 +1017,13 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Aggregate row totals per tax rate in array
      *
+     * @param   float $rate
      * @param array<int|string, TotalTaxGroup> $taxGroups
      * @return  $this
      */
     protected function _aggregateTaxPerRate(
         Mage_Sales_Model_Quote_Item_Abstract $item,
-        float $rate,
+        float|int|string|null $rate,
         array &$taxGroups,
         ?string $taxId = null,
         bool $recalculateRowTotalInclTax = false,
@@ -1313,7 +1317,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param Mage_Sales_Model_Quote_Item_Abstract $item
      * @param float $rate
      * @param bool $base
-     * @return int
+     * @return float
      */
     protected function _calculateRowWeeeTax($discountAmount, $item, $rate, $base = true)
     {
@@ -1367,9 +1371,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param float $discountAmount
      * @param float $weeeAmountIncludingTax
      * @param float $weeeAmountExclTax
-     * @return mixed
      */
-    private function _getWeeeTax($rate, $item, $discountAmount, $weeeAmountIncludingTax, $weeeAmountExclTax)
+    private function _getWeeeTax($rate, $item, $discountAmount, $weeeAmountIncludingTax, $weeeAmountExclTax): float
     {
         $isWeeeTaxAlreadyIncluded = $this->_weeeHelper->isTaxIncluded($this->_store);
 
@@ -1391,9 +1394,10 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     /**
      * Round price based on previous rounding operation delta
      *
+     * @param float $price
      * @param bool $direction price including or excluding tax
      */
-    protected function _deltaRound(float $price, string $rate, ?bool $direction, string $type = 'regular'): float
+    protected function _deltaRound(float|int|string|null $price, string $rate, ?bool $direction, string $type = 'regular'): float
     {
         if ($price) {
             $rate = (string) $rate;
@@ -1431,13 +1435,14 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * @param list<CalculationStep|FixedTaxStep> $applied
      * @param   float $amount
      * @param   float $baseAmount
+     * @param   float|null $rate
      */
     protected function _saveAppliedTaxes(
         Mage_Sales_Model_Quote_Address $address,
         array $applied,
-        ?float $amount,
-        ?float $baseAmount,
-        ?float $rate,
+        float|int|string|null $amount,
+        float|int|string|null $baseAmount,
+        float|int|string|null $rate,
     ): void {
         $previouslyAppliedTaxes = $address->getAppliedTaxes();
         $process = count($previouslyAppliedTaxes);

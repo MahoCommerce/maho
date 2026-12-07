@@ -45,8 +45,10 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
 
     /**
      * Replace ',' on '.' for js
+     *
+     * @param float $price
      */
-    public function registerJsPrice(float $price): string
+    public function registerJsPrice(float|int|string|null $price): string
     {
         return str_replace(',', '.', (string) $price);
     }

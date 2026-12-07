@@ -12,7 +12,10 @@ declare(strict_types=1);
 
 class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
 {
-    protected ?Mage_Tag_Model_Resource_Product_Collection $_productCollection = null;
+    /**
+     * @var Mage_Tag_Model_Resource_Product_Collection|null
+     */
+    protected $_productCollection;
 
     /**
      * @return Mage_Tag_Model_Tag

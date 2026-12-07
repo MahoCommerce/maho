@@ -1407,9 +1407,10 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     /**
      * Save block content to cache storage
      *
+     * @param string|null $data
      * @return $this|false
      */
-    protected function _saveCache(string $data): static|false
+    protected function _saveCache($data): static|false
     {
         if (is_null($this->getCacheLifetime()) || !$this->_getApp()->useCache(self::CACHE_GROUP)) {
             return false;

@@ -286,7 +286,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @param int|Mage_Core_Model_Abstract $user
      */
-    public function hasAssigned2Role($user): array
+    public function hasAssigned2Role($user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }

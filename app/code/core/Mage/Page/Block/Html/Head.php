@@ -642,7 +642,10 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         return is_file($filename);
     }
 
-    protected function _sortItems(string $referenceName, string|bool $before, string $type): void
+    /**
+     * @param string|bool $before
+     */
+    protected function _sortItems(string $referenceName, string|bool|null $before, string $type): void
     {
         // Convert string values ("true"/"false") to bool
         $before = filter_var($before, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);

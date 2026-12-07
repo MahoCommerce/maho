@@ -698,7 +698,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
     /**
      * Prepare JSON formatted data for response to client
      *
-     * @param array<string, array<string, string>|true>|array<string, array<int|string, string>|int|string>|array<string, int|list<string>|string> $response
+     * @param array<string, int|list<string>|string>|array<string, array<int|string, string>|int|string>|array<string, array<string, string>|true> $response
      */
     protected function _prepareDataJSON(array $response): \Mage_Core_Controller_Response_Http
     {
