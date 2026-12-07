@@ -182,7 +182,7 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
      *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute(): mixed
+    public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
         return $this->_attribute;
     }

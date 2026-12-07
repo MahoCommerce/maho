@@ -50,7 +50,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
     }

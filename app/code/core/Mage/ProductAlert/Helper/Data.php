@@ -23,7 +23,7 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!is_null($this->_product)) {
             return $this->_product;

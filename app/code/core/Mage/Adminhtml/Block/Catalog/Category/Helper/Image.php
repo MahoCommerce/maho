@@ -19,9 +19,9 @@ class Mage_Adminhtml_Block_Catalog_Category_Helper_Image extends \Maho\Data\Form
     }
 
     #[\Override]
-    protected function _getUrl(): false|string
+    protected function _getUrl(): ?string
     {
-        $url = false;
+        $url = null;
         if ($this->getValue()) {
             $url = Mage::getBaseUrl('media') . 'catalog/category/' . $this->getValue();
         }

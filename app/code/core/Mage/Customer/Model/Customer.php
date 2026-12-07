@@ -413,9 +413,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Get customer attribute model object
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|null
      */
-    public function getAttribute(string $attributeCode): mixed
+    public function getAttribute(string $attributeCode): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $this->getAttributes();
         return $this->_attributes[$attributeCode] ?? null;

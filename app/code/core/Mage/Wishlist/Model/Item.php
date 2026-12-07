@@ -266,7 +266,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $product = $this->_getData('product');
         if (is_null($product)) {

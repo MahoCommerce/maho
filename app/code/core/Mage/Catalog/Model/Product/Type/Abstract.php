@@ -114,7 +114,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * @param Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(?Mage_Catalog_Model_Product $product = null): mixed
+    public function getProduct(?Mage_Catalog_Model_Product $product = null): ?Mage_Catalog_Model_Product
     {
         if (is_object($product)) {
             return $product;

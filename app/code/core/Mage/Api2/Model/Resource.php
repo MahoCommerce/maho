@@ -267,7 +267,7 @@ abstract class Mage_Api2_Model_Resource
      * @throws Exception
      * @return Mage_Api2_Model_Request
      */
-    public function getRequest(): mixed
+    public function getRequest(): ?Mage_Api2_Model_Request
     {
         if (!$this->_request) {
             throw new Exception('Request is not set.');

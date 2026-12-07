@@ -62,7 +62,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->getItem()->getProduct();
     }

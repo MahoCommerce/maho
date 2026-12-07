@@ -36,7 +36,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
     /**
      * @return Mage_Sales_Model_Order_Creditmemo
      */
-    public function getSource(): mixed
+    public function getSource(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return $this->_source;
     }

@@ -76,7 +76,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!Mage::registry('product') && $this->getProductId()) {
             $product = Mage::getModel('catalog/product')->load($this->getProductId());

@@ -107,7 +107,7 @@ abstract class AbstractForm extends \Maho\DataObject
      * @param   string|false $after
      * @return AbstractElement
      */
-    public function addField(?string $elementId, string $type, array $config, bool|string $after = false): mixed
+    public function addField(?string $elementId, string $type, array $config, bool|string $after = false): ?AbstractElement
     {
         if (isset($this->_types[$type])) {
             $className = $this->_types[$type];

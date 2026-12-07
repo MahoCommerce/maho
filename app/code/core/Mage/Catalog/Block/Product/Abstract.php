@@ -298,7 +298,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->hasData('product')) {
             $this->setData('product', Mage::registry('product'));

@@ -94,7 +94,7 @@ class Config
      * @param   string|array<mixed> $path
      * @return  Element|false
      */
-    public function getNode(array|string|null $path = null): false|Element|null
+    public function getNode(array|string|null $path = null): Element|false
     {
         if (!$this->_xml instanceof Element) {
             return false;

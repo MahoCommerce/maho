@@ -60,7 +60,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->getItem()->getProduct();
     }

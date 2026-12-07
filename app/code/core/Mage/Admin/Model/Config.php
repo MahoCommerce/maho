@@ -83,34 +83,35 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Get acl assert config
-     *
-     * @param string $name
-     * @return false|SimpleXMLElement|\Maho\Simplexml\Element|Mage_Core_Model_Config_Element
+     * Get acl assert config, or false when the configuration does not have it
      */
-    public function getAclAssert(?string $name = ''): false|SimpleXMLElement|null
+    public function getAclAssert(string $name = ''): \Maho\Simplexml\Element|false
     {
-        $asserts = $this->getNode('admin/acl/asserts');
+        $nodes = $this->getNode('admin/acl/asserts');
+        if (!$nodes) {
+            return false;
+        }
         if ($name === '') {
-            return $asserts;
+            return $nodes;
         }
 
-        return $asserts->$name ?? false;
+        return $nodes->$name ?? false;
     }
 
     /**
-     * Retrieve privilege set by name
-     *
-     * @return false|SimpleXMLElement|\Maho\Simplexml\Element
+     * Retrieve privilege set by name, or false when the configuration does not have it
      */
-    public function getAclPrivilegeSet(string $name = ''): false|SimpleXMLElement|null
+    public function getAclPrivilegeSet(string $name = ''): \Maho\Simplexml\Element|false
     {
-        $sets = $this->getNode('admin/acl/privilegeSets');
+        $nodes = $this->getNode('admin/acl/privilegeSets');
+        if (!$nodes) {
+            return false;
+        }
         if ($name === '') {
-            return $sets;
+            return $nodes;
         }
 
-        return $sets->$name ?? false;
+        return $nodes->$name ?? false;
     }
 
     /**

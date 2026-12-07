@@ -65,18 +65,11 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Check if user is assigned to any role
      *
-     * @param int|Mage_Core_Model_Abstract|Mage_Admin_Model_User $user
      * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role(int|Mage_Core_Model_Abstract|null $user): ?array
+    public function hasAssigned2Role(Mage_Admin_Model_User|int $user): ?array
     {
-        if (is_numeric($user)) {
-            $userId = $user;
-        } elseif ($user instanceof Mage_Core_Model_Abstract) {
-            $userId = $user->getUserId();
-        } else {
-            return null;
-        }
+        $userId = is_int($user) ? $user : $user->getUserId();
 
         if ($userId > 0) {
             $adapter = $this->_getReadAdapter();
@@ -258,7 +251,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      *
      * @return $this
      */
-    public function add(Mage_Core_Model_Abstract $user): static
+    public function add(Mage_Admin_Model_User $user): static
     {
         $dbh = $this->_getWriteAdapter();
         $aRoles = $this->hasAssigned2Role($user);

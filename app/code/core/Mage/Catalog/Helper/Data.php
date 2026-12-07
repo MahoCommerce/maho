@@ -120,10 +120,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current Product object
-     *
-     * @return Mage_Catalog_Model_Product|null
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }

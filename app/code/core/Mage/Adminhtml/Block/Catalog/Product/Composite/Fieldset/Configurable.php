@@ -16,7 +16,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Configurable exten
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->hasData('product')) {
             $this->setData('product', Mage::registry('product'));

@@ -125,10 +125,8 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get product
-     *
-     * @return Mage_Catalog_Model_Product|null
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $orderItem = $this->getOrderItem();
         return $orderItem ? $orderItem->getProduct() : null;

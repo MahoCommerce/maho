@@ -236,7 +236,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return TAttribute|false
      */
-    public function getAttribute(string $attributeCode): mixed
+    public function getAttribute(string $attributeCode): Mage_Eav_Model_Attribute|false
     {
         $attributes = $this->getAttributes();
         return $attributes[$attributeCode] ?? false;

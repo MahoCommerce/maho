@@ -34,10 +34,8 @@ interface Mage_Api_Model_Server_Adapter_Interface
 
     /**
      * Retrieve webservice api controller
-     *
-     * @return Mage_Api_Controller_Action
      */
-    public function getController(): mixed;
+    public function getController(): Mage_Api_Controller_Action|\Maho\DataObject;
 
     /**
      * Run webservice

@@ -183,7 +183,7 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * @return Mage_Core_Controller_Request_Http
      * @throws Exception
      */
-    public function getRequest(): mixed
+    public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
         $controller = $this->_getApp()->getFrontController();
         if ($controller) {

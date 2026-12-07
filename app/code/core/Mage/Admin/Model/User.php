@@ -390,7 +390,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
                 );
             }
 
-            if (!$this->hasAssigned2Role($this->getId())) {
+            if (!$this->hasAssigned2Role($this)) {
                 throw new Mage_Core_Exception(
                     Mage::helper('adminhtml')->__('Access denied.'),
                     self::AUTH_ERR_ACCESS_DENIED,
@@ -580,7 +580,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role(Mage_Admin_Model_User|int|null $user): ?array
+    public function hasAssigned2Role(Mage_Admin_Model_User|int $user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }

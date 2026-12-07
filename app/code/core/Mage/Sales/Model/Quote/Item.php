@@ -270,7 +270,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if ($this->_getData('product') === null && $this->isCustomItem()) {
             $this->setProduct($this->_createCustomItemProduct());

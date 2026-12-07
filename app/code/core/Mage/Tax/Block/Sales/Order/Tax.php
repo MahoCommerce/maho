@@ -47,7 +47,7 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
      *
      * @return \Maho\DataObject
      */
-    public function getSource(): mixed
+    public function getSource(): ?\Maho\DataObject
     {
         return $this->_source;
     }

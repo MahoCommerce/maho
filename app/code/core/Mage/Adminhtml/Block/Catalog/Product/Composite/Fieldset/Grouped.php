@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->hasData('product')) {
             $this->setData('product', Mage::registry('product'));

@@ -22,7 +22,7 @@ class Mage_Wishlist_Block_Item_Configure extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Product
      */
-    protected function getProduct(): mixed
+    protected function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
     }

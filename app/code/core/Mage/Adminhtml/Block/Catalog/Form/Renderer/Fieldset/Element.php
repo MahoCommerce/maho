@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
      *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute(): mixed
+    public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
         return $this->getElement()->getEntityAttribute();
     }

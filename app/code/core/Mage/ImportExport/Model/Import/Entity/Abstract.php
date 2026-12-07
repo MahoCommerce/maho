@@ -455,7 +455,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * @throws Exception
      * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
-    public function getSource(): mixed
+    public function getSource(): ?Mage_ImportExport_Model_Import_Adapter_Abstract
     {
         if (!$this->_source) {
             Mage::throwException(Mage::helper('importexport')->__('Source is not set'));

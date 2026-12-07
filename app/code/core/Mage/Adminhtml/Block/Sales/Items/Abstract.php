@@ -410,7 +410,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      *
      * @return Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Mage_Sales_Model_Order_Shipment
      */
-    public function getSource(): mixed
+    public function getSource(): Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Mage_Sales_Model_Order_Shipment|null
     {
         return $this->getInvoice();
     }

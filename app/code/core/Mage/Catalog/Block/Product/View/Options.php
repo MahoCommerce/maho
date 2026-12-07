@@ -33,7 +33,7 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->_product) {
             if (Mage::registry('current_product')) {

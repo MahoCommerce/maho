@@ -44,7 +44,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
     }
@@ -273,7 +273,7 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
      *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute(): mixed
+    public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
         return $this->getElement()->getEntityAttribute();
     }

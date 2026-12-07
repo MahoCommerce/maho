@@ -722,7 +722,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param array<mixed>|string|null $path
      */
     #[\Override]
-    public function getNode($path = null, ?string $scope = '', int|string|null $scopeCode = null): false|Mage_Core_Model_Config_Element|null
+    public function getNode($path = null, ?string $scope = '', int|string|null $scopeCode = null): \Maho\Simplexml\Element|false
     {
         if ($scope !== '') {
             if (($scope === 'store') || ($scope === 'website')) {

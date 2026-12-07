@@ -213,7 +213,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @return  Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttribute(string $attributeCode): mixed
+    public function getAttribute(string $attributeCode): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         if (isset($this->_joinAttributes[$attributeCode])) {
             return $this->_joinAttributes[$attributeCode]['attribute'];

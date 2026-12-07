@@ -69,7 +69,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $product = $this->_getData('product');
         if ($product === null && $this->getProductId()) {

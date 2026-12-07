@@ -168,7 +168,7 @@ class Mage_Core_Model_Image_Config
     {
         $entityNode = $this->getThemeNode($storeId)['entities'][$entity] ?? [];
         $slots = array_values($this->getEntitySlots($entity, $storeId));
-        $config = Mage::getConfig()->getNode(self::XML_PATH_ENTITIES . "/{$entity}");
+        $config = Mage::getConfig()->getNode(self::XML_PATH_ENTITIES . "/{$entity}") ?: null;
         $backgroundPath = trim((string) $config?->background);
         $background = $backgroundPath === '' ? '' : ltrim((string) Mage::getStoreConfig($backgroundPath, $storeId), '#');
         $watermarkPrefix = trim((string) $config?->watermark);

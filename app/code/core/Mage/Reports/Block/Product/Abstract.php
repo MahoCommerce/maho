@@ -88,7 +88,7 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
      *
      * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function getModel(): mixed
+    public function getModel(): ?Mage_Reports_Model_Product_Index_Abstract
     {
         return $this->_getModel();
     }

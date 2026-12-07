@@ -17,9 +17,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Image extends \Maho\Data\
     }
 
     #[\Override]
-    protected function _getUrl(): false|string
+    protected function _getUrl(): ?string
     {
-        $url = false;
+        $url = null;
         if ($this->getValue()) {
             $url = Mage::getBaseUrl('media') . 'catalog/product/' . $this->getValue();
         }

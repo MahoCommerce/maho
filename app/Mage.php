@@ -516,7 +516,7 @@ final class Mage
      * @param string $helperAlias
      * @return Mage_Core_Helper_Abstract|false
      */
-    public static function helper(?string $helperAlias): false|Mage_Core_Helper_Abstract|null
+    public static function helper(?string $helperAlias): Mage_Core_Helper_Abstract|false
     {
         $registryKey = "_helper/$helperAlias";
         if (!isset(self::$_registry[$registryKey])) {

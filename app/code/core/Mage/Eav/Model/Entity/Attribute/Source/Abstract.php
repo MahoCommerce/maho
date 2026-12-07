@@ -42,7 +42,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
      *
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttribute(): mixed
+    public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_attribute;
     }

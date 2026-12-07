@@ -34,7 +34,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      *
      * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttribute(): mixed
+    public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_attribute;
     }
@@ -193,11 +193,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
      */
     public function getOption(mixed $optionId): array|bool|string
     {
-        $source = $this->getAttribute()->getSource();
-        if ($source) {
-            return $source->getOptionText($optionId);
-        }
-        return false;
+        return $this->getAttribute()->getSource()->getOptionText($optionId);
     }
 
     /**

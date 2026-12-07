@@ -23,7 +23,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
      *
      * @return Mage_Oauth_Model_Consumer
      */
-    public function getModel(): mixed
+    public function getModel(): ?Mage_Oauth_Model_Consumer
     {
         $this->_model ??= Mage::registry('current_consumer');
         return $this->_model;

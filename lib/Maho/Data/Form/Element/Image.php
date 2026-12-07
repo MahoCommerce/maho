@@ -42,7 +42,7 @@ class Image extends AbstractElement
 
         $value = $this->getValue();
         if ($value && is_string($value)) {
-            $url = $this->_getUrl();
+            $url = (string) $this->_getUrl();
 
             if (!preg_match("/^http\:\/\/|https\:\/\//", $url)) {
                 $url = \Mage::getBaseUrl('media') . $url;
@@ -98,16 +98,17 @@ class Image extends AbstractElement
 
     /**
      * Get image preview url
-     *
-     * @return string
      */
-    protected function _getUrl(): false|string|null
+    protected function _getUrl(): ?string
     {
         $value = $this->getValue();
+        if ($value === null || $value === '' || $value === false) {
+            return null;
+        }
         if ($baseUrl = $this->getData('base_url')) {
             return $baseUrl . $value;
         }
-        return $value;
+        return (string) $value;
     }
 
     /**

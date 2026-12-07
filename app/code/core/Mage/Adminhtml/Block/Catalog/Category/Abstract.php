@@ -376,12 +376,10 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Get category name
-     *
-     * @return string|array<mixed>
      */
-    public function buildNodeName(Maho\DataObject $node): array|string|null
+    public function buildNodeName(Maho\DataObject $node): string
     {
-        return $this->escapeHtml($node->getName());
+        return (string) $this->escapeHtml((string) $node->getName());
     }
 
     /**

@@ -72,7 +72,7 @@ class Element extends SimpleXMLElement
      * @param   array<string>|string $path Example: "child/grand@attrName=attrValue/subGrand" (to make it faster without regex)
      * @return  Element|false
      */
-    public function descend(array|string $path): false|Element|null
+    public function descend(array|string $path): Element|false
     {
         # $node = $this->xpath($path);
         # return $node[0];

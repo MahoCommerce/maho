@@ -69,7 +69,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * @throws Mage_Core_Exception
      * @return Mage_Eav_Model_Attribute
      */
-    public function getAttribute(): mixed
+    public function getAttribute(): ?Mage_Eav_Model_Attribute
     {
         if (!$this->_attribite) {
             Mage::throwException(Mage::helper('eav')->__('Attribute object is undefined'));

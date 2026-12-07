@@ -1249,7 +1249,7 @@ class Mage_Core_Model_App
      *
      * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest(): mixed
+    public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
         if (empty($this->_request)) {
             $this->_request = new Mage_Core_Controller_Request_Http();

@@ -33,11 +33,8 @@ final class WishlistProcessor extends \Maho\ApiPlatform\Processor
         $this->wishlistService = \Mage::getService('wishlist/wishlist');
     }
 
-    /**
-     * @return WishlistItem|null
-     */
     #[\Override]
-    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): mixed
+    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?WishlistItem
     {
         StoreContext::ensureStore();
         $operationName = $operation->getName();

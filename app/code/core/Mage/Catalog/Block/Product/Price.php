@@ -37,7 +37,7 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct(): mixed
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $product = $this->_getData('product');
         if (!$product) {

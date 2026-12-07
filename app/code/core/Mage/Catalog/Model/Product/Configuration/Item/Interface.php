@@ -17,7 +17,7 @@ interface Mage_Catalog_Model_Product_Configuration_Item_Interface
      *
      * @return Mage_Catalog_Model_Product
      */
-    public function getProduct(): mixed;
+    public function getProduct(): ?Mage_Catalog_Model_Product;
 
     public function getQty(): ?float;
 

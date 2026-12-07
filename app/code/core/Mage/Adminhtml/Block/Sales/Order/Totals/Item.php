@@ -77,7 +77,7 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
      * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getSource(): mixed
+    public function getSource(): ?Mage_Sales_Model_Order
     {
         return $this->getParentBlock()->getSource();
     }

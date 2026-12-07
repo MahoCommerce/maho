@@ -59,7 +59,7 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
      *
      * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest(): mixed
+    public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
         return Mage::app()->getRequest();
     }

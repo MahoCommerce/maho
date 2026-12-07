@@ -201,7 +201,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
             $existing = $product->getId() ? ($this->getChildrenIds((int) $product->getId(), false)[Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED] ?? []) : [];
             $this->_validateChildProducts(
                 array_values(array_diff(array_map(intval(...), array_keys($data)), array_map(intval(...), $existing))),
-                array_keys((array) Mage::getConfig()->getNode('global/catalog/product/type/grouped/allow_product_types')?->asArray()),
+                array_keys((array) (Mage::getConfig()->getNode('global/catalog/product/type/grouped/allow_product_types') ?: null)?->asArray()),
                 'child_product_id',
             );
         }

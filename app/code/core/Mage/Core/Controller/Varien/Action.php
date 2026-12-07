@@ -114,7 +114,7 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest(): mixed
+    public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
         return $this->_request;
     }

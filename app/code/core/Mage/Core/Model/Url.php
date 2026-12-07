@@ -227,7 +227,7 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      *
      * @return Mage_Core_Controller_Request_Http
      */
-    public function getRequest(): mixed
+    public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
         if (!$this->_request) {
             $this->_request = Mage::app()->getRequest();
