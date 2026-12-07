@@ -104,6 +104,29 @@ it('retains the caller transaction levels after a PostgreSQL driver error', func
     expect($adapter->getTransactionLevel())->toBe(0);
 });
 
+it('keeps the PostgreSQL transaction after a bind error that PDO raises itself', function (): void {
+    $connection = $this->createMock(Connection::class);
+    $error = new DriverException(new class ('Invalid parameter number', 'HY093') extends AbstractException {}, null);
+    $connection->expects($this->once())->method('executeQuery')->willThrowException($error);
+    $connection->expects($this->never())->method('rollBack');
+    $connection->expects($this->once())->method('commit');
+    $adapter = new class ($connection) extends Pgsql {
+        public function __construct(Connection $connection)
+        {
+            parent::__construct([]);
+            $this->_connection = $connection;
+        }
+
+        #[\Override]
+        protected function _connect(): void {}
+    };
+
+    $adapter->beginTransaction();
+    expect(fn() => $adapter->query('SELECT CAST(? AS INTEGER)', [1, 2]))->toThrow(DriverException::class);
+    $adapter->commit();
+    expect($adapter->getTransactionLevel())->toBe(0);
+});
+
 function transactionStateResource(AdapterInterface $adapter): Mage_Core_Model_Resource_Abstract
 {
     return new class ($adapter) extends Mage_Core_Model_Resource_Abstract {

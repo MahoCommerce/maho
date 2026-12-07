@@ -304,7 +304,10 @@ class Pgsql extends AbstractPdoAdapter
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-            if ($executing && $this->_transactionLevel > 0 && $e instanceof DriverException && $this->_transactionRollbackCause === null) {
+            // PDO raises HY093 (wrong number of bound values) itself, before the statement reaches the server.
+            if ($executing && $this->_transactionLevel > 0 && $e instanceof DriverException && $e->getSQLState() !== 'HY093'
+                && $this->_transactionRollbackCause === null
+            ) {
                 // PostgreSQL leaves an errored transaction aborted. Release it before named locks are released.
                 $this->_transactionRollbackCause = $e;
                 try {
