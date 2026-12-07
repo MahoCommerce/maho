@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Doctrine\DBAL\Exception\DeadlockException;
+use Doctrine\DBAL\Exception\DriverException;
 use Maho\Db\Adapter\Pdo\Mysql;
 
 uses(Tests\MahoBackendTestCase::class);
@@ -29,7 +30,7 @@ afterEach(function () {
     }
 });
 
-it('keeps transaction levels until the caller rolls back', function (int $errorCode, string $sqlState) {
+it('keeps transaction levels until the caller rolls back', function (int $errorCode, string $sqlState, string $exception) {
     // SIGNAL gives the same server error on each run, with no second connection that races.
     $this->adapter->query('DROP PROCEDURE IF EXISTS test_raise_error');
     $this->adapter->query(
@@ -39,7 +40,7 @@ it('keeps transaction levels until the caller rolls back', function (int $errorC
     $this->adapter->beginTransaction();
     $this->adapter->beginTransaction();
 
-    expect(fn() => $this->adapter->query('CALL test_raise_error()'))->toThrow(DeadlockException::class);
+    expect(fn() => $this->adapter->query('CALL test_raise_error()'))->toThrow($exception);
     expect($this->adapter->getTransactionLevel())->toBe(2);
     $this->adapter->rollBack();
     expect($this->adapter->getTransactionLevel())->toBe(1);
@@ -47,8 +48,9 @@ it('keeps transaction levels until the caller rolls back', function (int $errorC
     expect($this->adapter->getTransactionLevel())->toBe(0);
     expect($this->adapter->getConnection()->isTransactionActive())->toBeFalse();
 })->with([
-    'deadlock' => [1213, '40001'],
-    'MariaDB snapshot isolation conflict' => [1020, 'HY000'],
+    'deadlock' => [1213, '40001', DeadlockException::class],
+    // DBAL 4.5 maps 1020 to no specific exception class.
+    'MariaDB snapshot isolation conflict' => [1020, 'HY000', DriverException::class],
 ]);
 
 it('keeps the transaction usable after a lock wait timeout', function () {

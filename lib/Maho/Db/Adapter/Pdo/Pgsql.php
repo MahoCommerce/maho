@@ -9,10 +9,7 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
-<<<<<<< HEAD
-=======
 use Doctrine\DBAL\Exception\DriverException;
->>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
 use Maho\Db\Adapter\AbstractPdoAdapter;
 use Maho\Db\Helper;
 
@@ -298,14 +295,6 @@ class Pgsql extends AbstractPdoAdapter
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-<<<<<<< HEAD
-            // Detect implicit rollback - PostgreSQL deadlock detection
-            if ($this->_transactionLevel > 0
-                && str_contains($e->getMessage(), 'deadlock detected')
-            ) {
-                if ($this->_debug) {
-                    $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER DEADLOCK');
-=======
             // PDO raises HY093 (wrong number of bound values) itself, before the statement reaches the server.
             if ($executing && $this->_transactionLevel > 0 && $e instanceof DriverException && $e->getSQLState() !== 'HY093'
                 && $this->_transactionRollbackCause === null
@@ -316,7 +305,6 @@ class Pgsql extends AbstractPdoAdapter
                     $this->_rollBackInvalidatedConnection();
                 } catch (\Throwable) {
                     // Preserve the original error while callers unwind their transaction levels.
->>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
                 }
             }
 

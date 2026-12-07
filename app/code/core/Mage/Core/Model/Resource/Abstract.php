@@ -24,11 +24,7 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Array of callbacks subscribed to commit transaction commit
      *
-<<<<<<< HEAD
-     * @var array
-=======
      * @var array<int, list<callable>> the callbacks of adapters without transaction callback support
->>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
      */
     protected static $_commitCallbacks = [];
 

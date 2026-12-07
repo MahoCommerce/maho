@@ -108,7 +108,7 @@ it('refuses to start a job inside a caller transaction', function (): void {
     try {
         $called = false;
         expect(function () use ($schedule, &$called): void {
-            Mage::getService('cron/job')->execute($schedule, function () use (&$called): void {
+            cronFailureObserver()->runCallback($schedule, function () use (&$called): void {
                 $called = true;
             });
         })->toThrow(LogicException::class)

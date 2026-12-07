@@ -480,7 +480,8 @@ class Mage_Cron_Model_Observer
      */
     protected function _executeScheduledJob(Mage_Cron_Model_Schedule $schedule, callable $callback, bool $isAlways = false): self
     {
-        \Maho\Db\TransactionCleanup::assertIdle(Mage::getSingleton('core/resource'));
+        $resource = Mage::getSingleton('core/resource');
+        \Maho\Db\TransactionCleanup::assertIdle($resource);
         if (!$isAlways) {
             $scheduleLifetime = Mage::getStoreConfig(self::XML_PATH_SCHEDULE_LIFETIME) * 60;
             $now = time();
@@ -499,7 +500,6 @@ class Mage_Cron_Model_Observer
                 }
             }
 
-<<<<<<< HEAD
             if (!$isAlways) {
                 if (!$schedule->tryLockJob()) {
                     // another cron started this job intermittently, so skip it
@@ -535,18 +535,24 @@ class Mage_Cron_Model_Observer
         } catch (\Throwable $e) {
             $schedule->setStatus($errorStatus)
                 ->setMessages($e->__toString());
-=======
-            \Maho\Db\TransactionCleanup::assertIdle(Mage::getSingleton('core/resource'));
-            $schedule->save();
-        } finally {
-            $jobService->releaseLock($jobCode);
->>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
+        }
+
+        if (\Maho\Db\TransactionCleanup::hasOpenTransactions($resource)) {
+            $message = Mage::helper('cron')->__('The cron job left a transaction open');
+            try {
+                \Maho\Db\TransactionCleanup::rollBackOpenTransactions($resource);
+            } catch (\Throwable $e) {
+                $message .= ': ' . $e->getMessage();
+            }
+            $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_ERROR)
+                ->setMessages(trim($schedule->getMessages() . "\n" . $message));
         }
 
         if ($schedule->getIsError()) {
             $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_ERROR);
         }
 
+        \Maho\Db\TransactionCleanup::assertIdle($resource);
         $schedule->save();
 
         return $this;

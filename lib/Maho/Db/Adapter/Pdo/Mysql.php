@@ -11,11 +11,9 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
-<<<<<<< HEAD
-=======
 use Doctrine\DBAL\Exception\DeadlockException;
+use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
->>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
 use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
 use Doctrine\DBAL\Schema\Name\OptionallyQualifiedName;
 use Doctrine\DBAL\Types\Type;
@@ -414,22 +412,14 @@ class Mysql extends AbstractPdoAdapter
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-<<<<<<< HEAD
-            // Detect implicit rollback: ER_LOCK_WAIT_TIMEOUT (1205), ER_LOCK_DEADLOCK
-            // (1213), or ER_CHECKREAD (1020) on MariaDB. The server rolls the whole
-            // transaction back, so the adapter must drop its own nesting as well.
-            $previous = $e->getPrevious();
-            if ($this->_transactionLevel > 0
-                && $previous instanceof \PDOException && isset($previous->errorInfo[1])
-                && in_array($previous->errorInfo[1], [1020, 1205, 1213])
-=======
             // A server rollback invalidates the whole transaction, including the caller's outer levels.
+            // DBAL 4.5 does not map ER_CHECKREAD (1020) of MariaDB to DeadlockException.
             if ($executing && $this->_transactionLevel > 0 && ($e instanceof DeadlockException
+                || ($e instanceof DriverException && $e->getCode() === 1020)
                 || ($e instanceof LockWaitTimeoutException && $this->_rollsBackOnTimeout()))
->>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
             ) {
                 if ($this->_debug) {
-                    $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER SQLSTATE: ' . $previous->errorInfo[1]);
+                    $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER ERROR: ' . $e->getCode());
                 }
                 $this->_transactionRollbackCause ??= $e;
             }
@@ -2081,12 +2071,8 @@ class Mysql extends AbstractPdoAdapter
     public function releaseLock(string $lockName): bool
     {
         $this->_connect();
-<<<<<<< HEAD
-        return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$lockName]);
-=======
         // Not through query(): the lock must be released also after the server rolls back the transaction.
-        return (bool) $this->_connection->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
->>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
+        return (bool) $this->_connection->fetchOne('SELECT RELEASE_LOCK(?)', [$lockName]);
     }
 
     /**
