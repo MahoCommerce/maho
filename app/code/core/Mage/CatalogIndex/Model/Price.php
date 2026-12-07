@@ -17,8 +17,7 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogIndex_Model_Resource_Price _getResource()
  * @method Mage_CatalogIndex_Model_Resource_Price getResource()
- */
-/**
+ *
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
 class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
