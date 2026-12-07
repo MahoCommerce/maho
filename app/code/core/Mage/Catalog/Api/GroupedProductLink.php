@@ -60,6 +60,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a grouped association',
         ),
     ],
+    graphQlOperations: [],
 )]
 class GroupedProductLink extends \Maho\ApiPlatform\Resource
 {

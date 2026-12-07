@@ -64,6 +64,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove an image from the gallery',
         ),
     ],
+    graphQlOperations: [],
 )]
 class ProductMedia extends \Maho\ApiPlatform\Resource
 {

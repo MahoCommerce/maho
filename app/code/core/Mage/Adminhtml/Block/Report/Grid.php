@@ -148,17 +148,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
             $filter = base64_decode($filter);
             parse_str(urldecode($filter), $data);
 
-            if (!isset($data['report_from'])) {
-                // getting all reports from 2001 year
-                $date = new DateTime('2001-01-01');
-                $data['report_from'] = $date->format($this->getLocale()->getDateFormat('short'));
-            }
-
-            if (!isset($data['report_to'])) {
-                // getting all reports from 2001 year
-                $date = new DateTime();
-                $data['report_to'] = $date->format($this->getLocale()->getDateFormat('short'));
-            }
+            $data['report_from'] ??= '2001-01-01';
+            $data['report_to'] ??= $this->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT);
 
             $this->_setFilterValues($data);
         } elseif ($filter && is_array($filter)) {
@@ -170,19 +161,19 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         $collection = Mage::getResourceModel('reports/report_collection');
 
         $period = $this->getFilter('report_period');
-        $collection->setPeriod(is_string($period) ? $period : '');
+        if (!is_string($period) || !isset($collection->getPeriods()[$period])) {
+            $period = $this->_defaultFilters['report_period'];
+            $this->setFilter('report_period', $period);
+        }
+        $collection->setPeriod($period);
 
         if ($this->getFilter('report_from') && $this->getFilter('report_to')) {
             /**
              * Validate from and to date
              */
             try {
-                // Use the same format that was used to write the data (locale-specific short date format)
-                $shortDateFormat = $this->getLocale()->getDateFormat('short');
-                $fromValue = $this->getFilter('report_from');
-                $from = DateTime::createFromFormat($shortDateFormat, $fromValue) ?: new DateTime($fromValue);
-                $toValue = $this->getFilter('report_to');
-                $to = DateTime::createFromFormat($shortDateFormat, $toValue) ?: new DateTime($toValue);
+                $from = new DateTime($this->getFilter('report_from'));
+                $to = new DateTime($this->getFilter('report_to'));
 
                 $collection->setInterval($from, $to);
             } catch (Exception) {

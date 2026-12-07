@@ -49,9 +49,11 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
      */
     public function formatDeliveryDate($date): string
     {
-        $locale = Mage::app()->getLocale();
-        $format = $locale->getDateFormat(Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM);
-        return new DateTime('@' . strtotime($date))->format($format);
+        return Mage::helper('core')->formatTimezoneDate(
+            new DateTimeImmutable('@' . strtotime($date)),
+            Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM,
+            useTimezone: false,
+        );
     }
 
     /**
@@ -66,10 +68,7 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
             $time = $date . ' ' . $time;
         }
 
-        $locale = Mage::app()->getLocale();
-
-        $format = $locale->getTimeFormat(Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
-        return new DateTime('@' . strtotime($time))->format($format);
+        return Mage::helper('core')->formatTime(new DateTimeImmutable('@' . strtotime($time)));
     }
 
     /**

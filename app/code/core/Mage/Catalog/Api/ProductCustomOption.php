@@ -76,6 +76,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a custom option',
         ),
     ],
+    graphQlOperations: [],
 )]
 class ProductCustomOption extends \Maho\ApiPlatform\Resource
 {
@@ -85,7 +86,7 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(identifier: true, description: 'Option ID')]
     public ?int $id = null;
 
-    #[ApiProperty(description: 'Option title')]
+    #[ApiProperty(description: 'Option title. With ?store= or X-Store-Code, the title of that store view: a write saves only the titles of the option and of its values in that store view, and refuses a change of another field')]
     public string $title = '';
 
     #[ApiProperty(description: 'Option type (field, area, drop_down, radio, checkbox, multiple, file, date, date_time, time)', extraProperties: [EnumSource::KEY => ['field', 'area', 'drop_down', 'radio', 'checkbox', 'multiple', 'file', 'date', 'date_time', 'time']])]
@@ -118,7 +119,11 @@ class ProductCustomOption extends \Maho\ApiPlatform\Resource
     #[ApiProperty(description: 'SKU suffix (for non-select types)')]
     public ?string $sku = null;
 
-    /** @var list<array{id: int, title: string, price: float, priceType: string, sku: string|null, sortOrder: int}> */
-    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{title, price, priceType, sku, sortOrder}]')]
+    /** @var list<array{id?: int, title?: string, price?: float, priceType?: string, sku?: string|null, sortOrder?: int, useDefault?: list<string>}> A read returns every field but useDefault; a write sends the fields that it changes */
+    #[ApiProperty(description: 'Values for select-type options (drop_down, radio, checkbox, multiple): [{id, title, price, priceType, sku, sortOrder}]. Without a store view, a write sets the list of values: an entry with the id of a value changes the fields that it sends, and the value keeps its id and its store view titles; an entry without an id adds a value; a value that the list leaves out is deleted. An id must be a value of this option, once in the list, or the write answers 422, so the entries of a POST have no id. With ?store= or X-Store-Code, each value names an existing value by its id, and the write changes its title in that store view, or removes it with "useDefault": ["title"], so the store view shows the default title')]
     public array $values = [];
+
+    /** @var list<string>|null Fields whose store view value reverts to the default value; only valid with an explicit ?store= scope */
+    #[ApiProperty(description: 'Fields to revert to their default values in the store view: only "title", which removes the store view title of the option. It wins over the title of the same object: the option, or an entry of values. Requires ?store= or X-Store-Code on a PUT; without a store view, the write answers 422', readable: false, extraProperties: [EnumSource::KEY => ['title']])]
+    public ?array $useDefault = null;
 }

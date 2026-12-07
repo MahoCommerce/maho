@@ -13,7 +13,10 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Datetime extends Mage_Adminh
     #[\Override]
     protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
-        $format = Mage::app()->getLocale()->getDateTimeFormat(Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM);
-        return Mage::app()->getLocale()->utcToStore(null, (int) $element->getValue())->format($format);
+        return Mage::helper('core')->formatTimezoneDate(
+            Mage::app()->getLocale()->utcToStore(null, (int) $element->getValue()),
+            Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM,
+            withTime: true,
+        );
     }
 }

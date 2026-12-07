@@ -150,6 +150,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove an up-sell link',
         ),
     ],
+    graphQlOperations: [],
 )]
 class ProductLink extends \Maho\ApiPlatform\Resource
 {

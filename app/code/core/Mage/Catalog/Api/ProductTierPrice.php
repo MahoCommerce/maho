@@ -53,6 +53,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove all tier prices from a product',
         ),
     ],
+    graphQlOperations: [],
 )]
 class ProductTierPrice extends \Maho\ApiPlatform\Resource
 {

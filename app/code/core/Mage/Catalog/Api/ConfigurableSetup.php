@@ -60,6 +60,7 @@ use ApiPlatform\Metadata\Put;
             description: 'Remove a child product',
         ),
     ],
+    graphQlOperations: [],
 )]
 class ConfigurableSetup extends \Maho\ApiPlatform\Resource
 {

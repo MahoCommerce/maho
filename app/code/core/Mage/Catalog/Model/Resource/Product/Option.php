@@ -160,6 +160,14 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
     }
 
     /**
+     * Save the title of $object in the store view of $object, without its other fields.
+     */
+    public function saveTitle(Mage_Catalog_Model_Product_Option $object): void
+    {
+        $this->_saveValueTitles($object);
+    }
+
+    /**
      * Save titles
      *
      * @throws Doctrine\DBAL\Exception
