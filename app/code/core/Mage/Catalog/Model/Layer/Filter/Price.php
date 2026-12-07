@@ -66,7 +66,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
     /**
      * Get price range for building filter steps
      */
-    public function getPriceRange(): int|float|null
+    public function getPriceRange(): float
     {
         $range = $this->getData('price_range');
         if (!$range) {
@@ -95,7 +95,7 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
             $this->setData('price_range', $range);
         }
 
-        return is_string($range) ? (float) $range : $range;
+        return (float) $range;
     }
 
     /**

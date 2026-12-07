@@ -916,10 +916,9 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Adding catalog product object data to quote
      *
-     * @param float|int $qty
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, float|int|null $qty = 1): Mage_Sales_Model_Quote_Item
+    protected function _addCatalogProduct(Mage_Catalog_Model_Product $product, ?float $qty = 1.0): Mage_Sales_Model_Quote_Item
     {
         $newItem = false;
         $item = $this->getItemByProduct($product);

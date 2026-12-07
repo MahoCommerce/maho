@@ -306,9 +306,10 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      *  Retrieve sort order of current carrier
      */
-    public function getSortOrder(): false|string|null
+    public function getSortOrder(): ?int
     {
-        return $this->getConfigData('sort_order');
+        $value = $this->getConfigData('sort_order');
+        return is_numeric($value) ? (int) $value : null;
     }
 
     protected function _updateFreeMethodQuote(Mage_Shipping_Model_Rate_Request $request): void
@@ -579,9 +580,9 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Define if debugging is enabled
      */
-    public function getDebugFlag(): false|string|null
+    public function getDebugFlag(): bool
     {
-        return $this->getConfigData('debug');
+        return $this->getConfigFlag('debug');
     }
 
     /**

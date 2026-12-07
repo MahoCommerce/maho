@@ -122,11 +122,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * Null means there is no rate to convert with, never a rate of one.
      *
-     * @param mixed $toCurrency A currency or a currency code; any other value throws
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::getRate(), which names both currencies')]
-    public function getRate(mixed $toCurrency): ?float
+    public function getRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
     {
         $code = $this->_currencyCode($toCurrency);
 
@@ -140,11 +139,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * Null means there is no rate to convert with, never a rate of one.
      *
-     * @param mixed $toCurrency A currency or a currency code; any other value throws
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::getAnyRate(), which names both currencies')]
-    public function getAnyRate(mixed $toCurrency): ?float
+    public function getAnyRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
     {
         $code = $this->_currencyCode($toCurrency);
 

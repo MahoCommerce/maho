@@ -142,7 +142,7 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
     /**
      * Create group within existing attribute set
      */
-    public function groupAdd(int|string $attributeSetId, mixed $groupName): int
+    public function groupAdd(int|string $attributeSetId, array|string $groupName): int
     {
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
 

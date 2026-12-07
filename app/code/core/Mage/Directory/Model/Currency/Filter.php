@@ -23,9 +23,8 @@ class Mage_Directory_Model_Currency_Filter
     /**
      * Mage_Directory_Model_Currency_Filter constructor.
      * @param string|array<mixed> $code
-     * @param int $rate
      */
-    public function __construct(array|string $code, float|int|null $rate = 1)
+    public function __construct(array|string $code, ?float $rate = 1.0)
     {
         $this->_currency = Mage::app()->getLocale()->currency($code);
         $this->_rate = $rate;
