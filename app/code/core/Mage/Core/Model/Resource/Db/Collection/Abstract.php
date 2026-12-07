@@ -87,13 +87,13 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     /**
      * Collection constructor
      *
-     * @param Mage_Core_Model_Resource_Db_Abstract $resource
+     * @param Mage_Core_Model_Resource_Db_Abstract|array<mixed>|null $resource Mage::getResourceModel() passes an array
      */
-    public function __construct($resource = null)
+    public function __construct(Mage_Core_Model_Resource_Db_Abstract|array|null $resource = null)
     {
         parent::__construct();
         $this->_construct();
-        $this->_resource = $resource;
+        $this->_resource = $resource instanceof Mage_Core_Model_Resource_Db_Abstract ? $resource : null;
         $this->setConnection($this->getResource()->getReadConnection());
         $this->_initSelect();
     }

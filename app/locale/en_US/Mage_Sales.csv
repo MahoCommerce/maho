@@ -339,7 +339,6 @@
 "Invalid qty to invoice item ""%s""","Invalid qty to invoice item ""%s"""
 "Invalid qty to refund item ""%s""","Invalid qty to refund item ""%s"""
 "Invalid qty to ship for item ""%s""","Invalid qty to ship for item ""%s"""
-"Invalid request for adding product to quote.","Invalid request for adding product to quote."
 "Invalid value(s) for Qty to Ship","Invalid value(s) for Qty to Ship"
 "Invoice","Invoice"
 "Invoice #","Invoice #"
