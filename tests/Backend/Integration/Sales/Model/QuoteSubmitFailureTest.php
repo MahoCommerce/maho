@@ -17,7 +17,7 @@ class QuoteSubmitFailureQuote extends Mage_Sales_Model_Quote
     public bool $failSave = false;
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         if ($this->failSave) {
             throw new RuntimeException('The database refused the cart.');

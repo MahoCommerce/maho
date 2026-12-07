@@ -34,7 +34,7 @@ class ParentPreloadPageCollection extends Mage_Catalog_Model_Resource_Product_Co
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): mixed
     {
         if ($this->isLoaded()) {
             return $this;

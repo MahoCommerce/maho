@@ -386,7 +386,7 @@ it('rebuilds a filtered rule from comma-separated website IDs and drops a remove
         if ($grouped) {
             $rule->setConditions(new class extends Mage_CatalogRule_Model_Rule_Condition_Combine {
                 #[\Override]
-                public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): self
+                public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
                 {
                     parent::collectValidatedAttributes($productCollection);
                     $productCollection->getSelect()->group('e.entity_id');

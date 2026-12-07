@@ -156,7 +156,7 @@ describe('The deprecated Mage_Sales_Model_Service_Order', function () {
             public int $invoices = 0;
 
             #[\Override]
-            public function toInvoice(Mage_Sales_Model_Order $order)
+            public function toInvoice(Mage_Sales_Model_Order $order): \Mage_Sales_Model_Order_Invoice
             {
                 $this->invoices++;
                 return parent::toInvoice($order);

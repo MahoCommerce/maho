@@ -21,13 +21,13 @@ final class FedexRestProbe extends Mage_Usa_Model_Shipping_Carrier_Fedex
     public array $config = [];
 
     #[\Override]
-    public function getConfigData($field)
+    public function getConfigData($field): string|false|null
     {
         return array_key_exists($field, $this->config) ? $this->config[$field] : parent::getConfigData($field);
     }
 
     #[\Override]
-    public function getConfigFlag($field)
+    public function getConfigFlag($field): bool
     {
         return array_key_exists($field, $this->config) ? (bool) $this->config[$field] : parent::getConfigFlag($field);
     }

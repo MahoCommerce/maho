@@ -40,13 +40,13 @@ trait CurrencyImportHarness
     }
 
     #[\Override]
-    protected function _getCurrencyCodes()
+    protected function _getCurrencyCodes(): array
     {
         return $this->allowedCurrencies;
     }
 
     #[\Override]
-    protected function _getDefaultCurrencyCodes()
+    protected function _getDefaultCurrencyCodes(): array
     {
         return $this->baseCurrencies;
     }

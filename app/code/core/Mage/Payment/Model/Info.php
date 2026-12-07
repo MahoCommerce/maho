@@ -27,7 +27,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * @param array<mixed>|int|string|false|null $key
-     * @param int|string|null $index
+     * @param bool|int|string|null $index
      */
     #[\Override]
     public function getData($key = '', $index = null): mixed

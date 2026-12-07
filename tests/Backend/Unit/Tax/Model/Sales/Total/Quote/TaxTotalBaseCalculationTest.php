@@ -18,7 +18,7 @@ it('saves the base currency tax as the base amount of an applied tax', function 
         }
 
         #[\Override]
-        protected function _getAddressItems(Mage_Sales_Model_Quote_Address $address)
+        protected function _getAddressItems(Mage_Sales_Model_Quote_Address $address): array
         {
             return [Mage::getModel('sales/quote_item')];
         }

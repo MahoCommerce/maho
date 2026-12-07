@@ -1834,10 +1834,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * DB connection getter.
-     *
-     * @return Maho\Db\Adapter\Pdo\Mysql
      */
-    public function getConnection(): ?Maho\Db\Adapter\Pdo\Mysql
+    public function getConnection(): ?Maho\Db\Adapter\AdapterInterface
     {
         return $this->_connection;
     }

@@ -1593,7 +1593,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param array<mixed>|int|string|false|null $key
-     * @param int|string|null $index
+     * @param bool|int|string|null $index
      * @return float|mixed
      */
     #[\Override]

@@ -294,9 +294,9 @@ class DataObject implements ArrayAccess, JsonSerializable
      * by new line character and converted to array.
      *
      * @param string|array<mixed> $key
-     * @param string|int $index
+     * @param string|int|bool|null $index A bool is the clear flag of a session
      */
-    public function getData(array|false|int|string|null $key = '', int|string|null $index = null): mixed
+    public function getData(array|false|int|string|null $key = '', bool|int|string|null $index = null): mixed
     {
         if ('' === $key) {
             return $this->_data;

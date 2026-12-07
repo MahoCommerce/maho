@@ -18,7 +18,7 @@ it('reads the stores again after a failed read of the stores', function (): void
         public bool $failStoreTable = false;
 
         #[\Override]
-        public function getTable($entityName)
+        public function getTable($entityName): string
         {
             if ($entityName === 'core/store' && $this->failStoreTable) {
                 $this->failStoreTable = false;

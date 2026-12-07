@@ -66,15 +66,15 @@ it('quotes decimal quantities at the configured package weight limit', function 
             }
 
             #[\Override]
-            public function getConfigData(mixed $field): string|float|bool|null
+            public function getConfigData(string $field): ?string
             {
                 return match ($field) {
                     'client_id', 'client_secret' => 'fixture',
                     'allowed_methods' => 'FEDEX_GROUND',
-                    'max_package_weight' => $this->limit,
-                    'shipment_requesttype' => $this->packItems,
+                    'max_package_weight' => (string) $this->limit,
+                    'shipment_requesttype' => $this->packItems ? '1' : '0',
                     'specificerrmsg' => 'Package exceeds the weight limit.',
-                    'showmethod' => true,
+                    'showmethod' => '1',
                     default => null,
                 };
             }

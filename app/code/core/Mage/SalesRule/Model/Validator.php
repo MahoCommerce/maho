@@ -28,9 +28,11 @@ declare(strict_types=1);
 class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 {
     /**
-     * Rule source collection
+     * Rule collections by website, customer group and coupon code
+     *
+     * @var array<string, Mage_SalesRule_Model_Resource_Rule_Collection>
      */
-    protected ?Mage_SalesRule_Model_Resource_Rule_Collection $_rules = null;
+    protected array $_rules = [];
 
     /**
      * Rounding deltas, by discount percent
@@ -59,7 +61,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Information about item totals for rules, by rule ID
-     * @var array<int, RuleItemTotals>
+     * @var array<string, Mage_SalesRule_Model_Resource_Rule_Collection>
      */
     protected array $_rulesItemTotals = [];
 

@@ -35,7 +35,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     /**
      * DB connection.
      */
-    protected ?Maho\Db\Adapter\Pdo\Mysql $_connection = null;
+    protected ?Maho\Db\Adapter\AdapterInterface $_connection = null;
 
     /**
      * Has data process validation done?

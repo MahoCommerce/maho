@@ -21,7 +21,7 @@ function giftcardCreditmemoOrderWith(array $previous): Mage_Sales_Model_Order
         public array $previous = [];
 
         #[\Override]
-        public function getCreditmemosCollection()
+        public function getCreditmemosCollection(): \Mage_Sales_Model_Resource_Order_Creditmemo_Collection|false
         {
             return $this->previous;
         }

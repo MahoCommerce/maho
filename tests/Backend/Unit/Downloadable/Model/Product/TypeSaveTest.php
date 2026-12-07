@@ -19,7 +19,7 @@ class DownloadableTypeSaveLink extends Mage_Downloadable_Model_Link
     public static array $saved = [];
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         self::$saved[] = $this->getData();
         return $this;
@@ -32,7 +32,7 @@ class DownloadableTypeSaveSample extends Mage_Downloadable_Model_Sample
     public static array $saved = [];
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         self::$saved[] = $this->getData();
         return $this;
@@ -42,7 +42,7 @@ class DownloadableTypeSaveSample extends Mage_Downloadable_Model_Sample
 class DownloadableTypeSaveLinkCollection extends Mage_Downloadable_Model_Resource_Link_Collection
 {
     #[\Override]
-    public function getAllIds()
+    public function getAllIds(): array
     {
         return ['9'];
     }
@@ -51,7 +51,7 @@ class DownloadableTypeSaveLinkCollection extends Mage_Downloadable_Model_Resourc
 class DownloadableTypeSaveSampleCollection extends Mage_Downloadable_Model_Resource_Sample_Collection
 {
     #[\Override]
-    public function getAllIds()
+    public function getAllIds(): array
     {
         return ['3'];
     }

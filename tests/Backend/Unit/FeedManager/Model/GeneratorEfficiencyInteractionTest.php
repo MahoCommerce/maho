@@ -34,7 +34,7 @@ class EfficiencyInteractionCollection extends Mage_Catalog_Model_Resource_Produc
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load($printQuery = false, $logQuery = false): mixed
     {
         if (!$this->isLoaded()) {
             $this->loadedPages[] = [$this->_curPage, $this->_pageSize];

@@ -52,7 +52,7 @@ function makeCaptureFixture(float $grandTotal, bool $canInvoice): array
         }
 
         #[\Override]
-        public function getInvoiceCollection()
+        public function getInvoiceCollection(): ?\Mage_Sales_Model_Resource_Order_Invoice_Collection
         {
             return $this->stubInvoices;
         }

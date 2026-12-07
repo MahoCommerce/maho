@@ -31,7 +31,7 @@ it('renders the grid of the shopping cart price rules after it loads the rule', 
         }
 
         #[\Override]
-        public function renderLayout($output = '')
+        public function renderLayout($output = ''): ?static
         {
             $this->rendered = true;
             return $this;

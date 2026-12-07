@@ -26,7 +26,7 @@ class CurrencyParity_Model_Import extends Mage_Directory_Model_Currency_Import_A
     public static ?string $warning = null;
 
     #[\Override]
-    protected function _convert($currencyFrom, $currencyTo)
+    protected function _convert($currencyFrom, $currencyTo): float
     {
         if (self::$warning !== null) {
             $this->_messages[] = self::$warning;

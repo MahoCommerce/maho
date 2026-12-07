@@ -74,14 +74,14 @@ function templateRecordingObject(ArrayObject $calls): \Maho\DataObject
         }
 
         #[\Override]
-        public function getDataUsingMethod($key, $args = null)
+        public function getDataUsingMethod($key, $args = null): mixed
         {
             $this->calls->append('getDataUsingMethod');
             return parent::getDataUsingMethod($key, $args);
         }
 
         #[\Override]
-        public function setData($key, $value = null)
+        public function setData($key, $value = null): static
         {
             if ($key === 'code') {
                 $this->calls->append('setData');
@@ -90,7 +90,7 @@ function templateRecordingObject(ArrayObject $calls): \Maho\DataObject
         }
 
         #[\Override]
-        public function unsetData($key = null)
+        public function unsetData($key = null): static
         {
             $this->calls->append('unsetData');
             return parent::unsetData($key);

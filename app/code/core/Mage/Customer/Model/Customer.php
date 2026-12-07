@@ -525,7 +525,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getDefaultBillingAddress(): ?Mage_Customer_Model_Address
+    public function getDefaultBillingAddress(): false|Mage_Customer_Model_Address|null
     {
         return $this->getPrimaryBillingAddress();
     }
@@ -547,7 +547,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @return Mage_Customer_Model_Address
      * @throws Mage_Core_Exception
      */
-    public function getDefaultShippingAddress(): ?Mage_Customer_Model_Address
+    public function getDefaultShippingAddress(): false|Mage_Customer_Model_Address|null
     {
         return $this->getPrimaryShippingAddress();
     }

@@ -40,7 +40,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * DB connection.
      */
-    protected ?Maho\Db\Adapter\Pdo\Mysql $_connection = null;
+    protected ?Maho\Db\Adapter\AdapterInterface $_connection = null;
 
     /**
      * Array of attributes codes which are disabled for export.

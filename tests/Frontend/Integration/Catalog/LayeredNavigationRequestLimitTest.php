@@ -264,7 +264,7 @@ describe('layered navigation block', function () {
             public Mage_Catalog_Model_Layer $testLayer;
 
             #[\Override]
-            public function getLayer()
+            public function getLayer(): ?\Mage_Catalog_Model_Layer
             {
                 return $this->testLayer;
             }

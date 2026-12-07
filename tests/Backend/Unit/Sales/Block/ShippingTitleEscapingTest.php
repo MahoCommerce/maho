@@ -14,13 +14,13 @@ const SHIPPING_TITLE_PAYLOAD = '<img src=x onerror=alert(1)>';
 class ShippingTitleTaxCheckoutStub extends Mage_Tax_Block_Checkout_Shipping
 {
     #[\Override]
-    public function displayBoth()
+    public function displayBoth(): bool
     {
         return false;
     }
 
     #[\Override]
-    public function displayIncludeTax()
+    public function displayIncludeTax(): bool
     {
         return true;
     }
@@ -29,13 +29,13 @@ class ShippingTitleTaxCheckoutStub extends Mage_Tax_Block_Checkout_Shipping
 class ShippingTitleOrderCreateStub extends Mage_Adminhtml_Block_Sales_Order_Create_Totals_Shipping
 {
     #[\Override]
-    public function displayBoth()
+    public function displayBoth(): bool
     {
         return false;
     }
 
     #[\Override]
-    public function displayIncludeTax()
+    public function displayIncludeTax(): bool
     {
         return true;
     }
@@ -44,7 +44,7 @@ class ShippingTitleOrderCreateStub extends Mage_Adminhtml_Block_Sales_Order_Crea
 class ShippingTitleProgressStub extends Mage_Checkout_Block_Onepage_Progress
 {
     #[\Override]
-    public function getCheckout()
+    public function getCheckout(): \Mage_Checkout_Model_Session
     {
         $checkout = new Mage_Checkout_Model_Session();
         $checkout->setData('steps', ['shipping_method' => ['complete' => true]]);
@@ -64,13 +64,13 @@ class ShippingTitleProgressStub extends Mage_Checkout_Block_Onepage_Progress
     }
 
     #[\Override]
-    public function getShippingPriceExclTax()
+    public function getShippingPriceExclTax(): string|float
     {
         return '';
     }
 
     #[\Override]
-    public function getShippingPriceInclTax()
+    public function getShippingPriceInclTax(): string|float
     {
         return '';
     }

@@ -31,7 +31,7 @@ describe('the upload directory of a config file field on the media mount', funct
                 }
 
                 #[\Override]
-                public function getOldValue()
+                public function getOldValue(): ?string
                 {
                     return 'a.png';
                 }

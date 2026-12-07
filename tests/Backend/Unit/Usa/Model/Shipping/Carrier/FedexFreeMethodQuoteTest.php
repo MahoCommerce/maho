@@ -26,7 +26,7 @@ final class FedexFreeMethodQuoteProbe extends Mage_Usa_Model_Shipping_Carrier_Fe
     }
 
     #[\Override]
-    public function getConfigData($field)
+    public function getConfigData($field): string|false|null
     {
         $values = [
             'client_id' => 'synthetic-id',
@@ -51,7 +51,7 @@ final class FedexFreeMethodQuoteProbe extends Mage_Usa_Model_Shipping_Carrier_Fe
     }
 
     #[\Override]
-    public function getConfigFlag($field)
+    public function getConfigFlag($field): bool
     {
         return match ($field) {
             'active' => true,

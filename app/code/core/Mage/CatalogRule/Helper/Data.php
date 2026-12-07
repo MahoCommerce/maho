@@ -21,7 +21,7 @@ class Mage_CatalogRule_Helper_Data extends Mage_Core_Helper_Abstract
      * @param  string $actionOperator
      * @param  int $ruleAmount
      */
-    public function calcPriceRule(?string $actionOperator, ?int $ruleAmount, float $price): float|int
+    public function calcPriceRule(?string $actionOperator, float|int|null $ruleAmount, float $price): float|int
     {
         $priceRule = 0;
         $priceRule = match ($actionOperator) {

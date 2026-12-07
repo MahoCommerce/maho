@@ -27,7 +27,7 @@ it('leaves the reset token and the confirmation key out of the Dataflow customer
         public array $rows = [];
 
         #[\Override]
-        public function save()
+        public function save(): static
         {
             $this->rows[] = $this->getBatchData();
             return $this;
