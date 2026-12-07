@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Exception\DriverException;
+>>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
 use Maho\Db\Adapter\AbstractPdoAdapter;
 use Maho\Db\Helper;
 
@@ -263,9 +267,11 @@ class Pgsql extends AbstractPdoAdapter
     {
         $this->_debugTimer();
         $span = null;
+        $executing = false;
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
+            $this->_assertTransactionUsable();
 
             $span = $this->_startQuerySpan($sql, $bind);
 
@@ -273,30 +279,45 @@ class Pgsql extends AbstractPdoAdapter
             $this->_connect();
 
             // Execute query using Doctrine DBAL
+            $executing = true;
             if (!empty($bind)) {
                 $result = $this->_connection->executeQuery($sql, $bind);
             } else {
                 $result = $this->_connection->executeQuery($sql);
             }
+            $executing = false;
 
             // Wrap the result in statement class for compatibility
             $result = new \Maho\Db\Statement\Pdo\Pgsql($this, $result);
 
             $span?->setStatus('ok');
         } catch (\Exception $e) {
-            $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            if (is_string($sql) && is_array($bind)) {
+                $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            }
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
+<<<<<<< HEAD
             // Detect implicit rollback - PostgreSQL deadlock detection
             if ($this->_transactionLevel > 0
                 && str_contains($e->getMessage(), 'deadlock detected')
             ) {
                 if ($this->_debug) {
                     $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER DEADLOCK');
+=======
+            // PDO raises HY093 (wrong number of bound values) itself, before the statement reaches the server.
+            if ($executing && $this->_transactionLevel > 0 && $e instanceof DriverException && $e->getSQLState() !== 'HY093'
+                && $this->_transactionRollbackCause === null
+            ) {
+                // PostgreSQL leaves an errored transaction aborted. Release it before named locks are released.
+                $this->_transactionRollbackCause = $e;
+                try {
+                    $this->_rollBackInvalidatedConnection();
+                } catch (\Throwable) {
+                    // Preserve the original error while callers unwind their transaction levels.
+>>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
                 }
-                $this->_transactionLevel = 1;
-                $this->rollBack();
             }
 
             $this->_debugException($e);
@@ -1495,7 +1516,8 @@ class Pgsql extends AbstractPdoAdapter
     {
         $this->_connect();
         $lockKey = crc32($lockName);
-        return (bool) $this->fetchOne('SELECT pg_advisory_unlock(?)', [$lockKey]);
+        // Not through query(): the lock must be released also after the server rolls back the transaction.
+        return (bool) $this->_connection->fetchOne('SELECT pg_advisory_unlock(?)', [$lockKey]);
     }
 
     /**
@@ -2793,6 +2815,7 @@ class Pgsql extends AbstractPdoAdapter
     #[\Override]
     public function renameTablesBatch(array $tablePairs): bool
     {
+        $this->_assertTransactionUsable();
         if (count($tablePairs) == 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }

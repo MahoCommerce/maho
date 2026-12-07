@@ -352,7 +352,9 @@ class Sqlite extends AbstractPdoAdapter
 
             $span?->setStatus('ok');
         } catch (\Exception $e) {
-            $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            if (is_string($sql) && is_array($bind)) {
+                $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            }
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 

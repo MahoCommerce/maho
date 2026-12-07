@@ -32,6 +32,9 @@ composer dump-autoload
 
 This compiles all attributes into `vendor/composer/maho_attributes.php`, which is what the runtime reads.
 
+A job must end every database transaction that it starts. If a job returns with a transaction still open,
+Maho rolls the transaction back and marks the job as an error.
+
 ### Parameters
 
 | Parameter    | Type     | Default      | Description |

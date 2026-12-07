@@ -11,6 +11,11 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
+<<<<<<< HEAD
+=======
+use Doctrine\DBAL\Exception\DeadlockException;
+use Doctrine\DBAL\Exception\LockWaitTimeoutException;
+>>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
 use Doctrine\DBAL\Schema\Exception\TableDoesNotExist;
 use Doctrine\DBAL\Schema\Name\OptionallyQualifiedName;
 use Doctrine\DBAL\Types\Type;
@@ -379,30 +384,37 @@ class Mysql extends AbstractPdoAdapter
     {
         $this->_debugTimer();
         $span = null;
+        $executing = false;
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
+            $this->_assertTransactionUsable();
 
             $span = $this->_startQuerySpan($sql, $bind);
 
             // Connect if not already connected
             $this->_connect();
 
+            $executing = true;
             if (!empty($bind)) {
                 $result = $this->_connection->executeQuery($sql, $bind);
             } else {
                 $result = $this->_connection->executeQuery($sql);
             }
+            $executing = false;
 
             // Wrap the result in \Maho\Db\Statement\Pdo\Mysql for compatibility
             $result = new \Maho\Db\Statement\Pdo\Mysql($this, $result);
 
             $span?->setStatus('ok');
         } catch (\Exception $e) {
-            $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            if (is_string($sql) && is_array($bind)) {
+                $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            }
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
+<<<<<<< HEAD
             // Detect implicit rollback: ER_LOCK_WAIT_TIMEOUT (1205), ER_LOCK_DEADLOCK
             // (1213), or ER_CHECKREAD (1020) on MariaDB. The server rolls the whole
             // transaction back, so the adapter must drop its own nesting as well.
@@ -410,12 +422,16 @@ class Mysql extends AbstractPdoAdapter
             if ($this->_transactionLevel > 0
                 && $previous instanceof \PDOException && isset($previous->errorInfo[1])
                 && in_array($previous->errorInfo[1], [1020, 1205, 1213])
+=======
+            // A server rollback invalidates the whole transaction, including the caller's outer levels.
+            if ($executing && $this->_transactionLevel > 0 && ($e instanceof DeadlockException
+                || ($e instanceof LockWaitTimeoutException && $this->_rollsBackOnTimeout()))
+>>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
             ) {
                 if ($this->_debug) {
                     $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER SQLSTATE: ' . $previous->errorInfo[1]);
                 }
-                $this->_transactionLevel = 1; // the server rolled the entire transaction back
-                $this->rollBack();
+                $this->_transactionRollbackCause ??= $e;
             }
 
             $this->_debugException($e);
@@ -424,6 +440,16 @@ class Mysql extends AbstractPdoAdapter
         }
         $this->_debugStat(self::DEBUG_QUERY, $sql, $bind, $result);
         return $result;
+    }
+
+    protected function _rollsBackOnTimeout(): bool
+    {
+        try {
+            return !in_array($this->_connection->fetchOne('SELECT @@GLOBAL.innodb_rollback_on_timeout'), [0, '0', false, 'OFF'], true);
+        } catch (\Throwable) {
+            // If the server state is unknown, the caller must roll back before continuing.
+            return true;
+        }
     }
 
     /**
@@ -2055,7 +2081,12 @@ class Mysql extends AbstractPdoAdapter
     public function releaseLock(string $lockName): bool
     {
         $this->_connect();
+<<<<<<< HEAD
         return (bool) $this->fetchOne('SELECT RELEASE_LOCK(?)', [$lockName]);
+=======
+        // Not through query(): the lock must be released also after the server rolls back the transaction.
+        return (bool) $this->_connection->fetchOne('SELECT RELEASE_LOCK(?)', [$this->_serverLockName($lockName)]);
+>>>>>>> adea3945 (Fixed saves that looked successful after the database rolled them back on a deadlock (#2109))
     }
 
     /**
