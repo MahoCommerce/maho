@@ -1553,17 +1553,12 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Get formatted price value including order currency rate to order website currency
-     *
-     * @param   float $price
      */
-    public function formatPrice($price, bool $addBrackets = false): string
+    public function formatPrice(?float $price, bool $addBrackets = false): string
     {
         return $this->formatPricePrecision($price, 2, $addBrackets);
     }
 
-    /**
-     * @param float $price
-     */
     public function formatPricePrecision(?float $price, int $precision, bool $addBrackets = false): string
     {
         return $this->getOrderCurrency()->formatPrecision($price, $precision, [], true, $addBrackets);

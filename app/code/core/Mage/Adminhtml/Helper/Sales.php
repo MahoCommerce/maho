@@ -33,13 +33,11 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
      * Get "double" prices html (block with base and place currency)
      *
      * @param \Maho\DataObject $dataObject
-     * @param   float $basePrice
-     * @param   float $price
      * @param   bool $strong
      * @param   string $separator
      * @return  string
      */
-    public function displayPrices($dataObject, $basePrice, $price, $strong = false, $separator = '<br>')
+    public function displayPrices($dataObject, ?float $basePrice, ?float $price, $strong = false, $separator = '<br>')
     {
         if ($dataObject instanceof Mage_Sales_Model_Order) {
             $order = $dataObject;

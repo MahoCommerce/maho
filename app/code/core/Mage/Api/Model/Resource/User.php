@@ -385,9 +385,9 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     /**
-     * Check if user not unique
+     * Return the row of another user with the same username or email, or false
      */
-    public function userExists(Mage_Core_Model_Abstract $user): array
+    public function userExists(Mage_Core_Model_Abstract $user): array|false
     {
         $usersTable = $this->getTable('api/user');
         $adapter    = $this->_getReadAdapter();
