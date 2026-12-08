@@ -257,6 +257,42 @@ describe('PUT /api/rest/v2/customers/me (self-service gating)', function (): voi
 
 });
 
+describe('PUT /api/rest/v2/customers/me (email change)', function (): void {
+
+    it('keeps the old email and returns the new one in pendingEmail until the link confirms it', function (): void {
+        [$created, $email] = createTestCustomer();
+        $id = (int) $created['json']['id'];
+        $newEmail = CUSTOMER_WRITE_EMAIL_PREFIX . 'new-' . uniqid() . '@example.test';
+
+        $update = apiPut('/api/rest/v2/customers/me', ['email' => $newEmail, 'firstname' => 'Renamed', 'currentPassword' => 'PestWrite1234!'], customerToken($id));
+        $read = apiGet('/api/rest/v2/customers/me', customerToken($id));
+
+        expect($update['status'])->toBe(200)
+            ->and($update['json']['email'])->toBe($email)
+            ->and($update['json']['firstname'])->toBe('Renamed')
+            ->and($update['json']['pendingEmail'])->toBe($newEmail)
+            ->and($read['json']['email'])->toBe($email)
+            ->and($read['json']['pendingEmail'])->toBe($newEmail);
+    });
+
+    it('asks for the current password to change the email', function (): void {
+        [$created, $email] = createTestCustomer();
+        $id = (int) $created['json']['id'];
+
+        $update = apiPut('/api/rest/v2/customers/me', ['email' => CUSTOMER_WRITE_EMAIL_PREFIX . 'new-' . uniqid() . '@example.test'], customerToken($id));
+
+        expect($update['status'])->toBe(422)
+            ->and(apiGet('/api/rest/v2/customers/me', customerToken($id))['json']['email'])->toBe($email);
+    });
+
+    it('refuses a token that no email change has', function (): void {
+        $response = apiPost('/api/rest/v2/customers/email-change/confirm', ['token' => 'not-a-token']);
+
+        expect($response['status'])->toBe(422);
+    });
+
+});
+
 describe('Customer service errors', function (): void {
 
     it('returns 409 when a customer changes their email to the email of another customer', function (): void {
@@ -264,7 +300,7 @@ describe('Customer service errors', function (): void {
         [, $secondEmail] = createTestCustomer();
         $firstId = (int) $first['json']['id'];
 
-        $response = apiPut('/api/rest/v2/customers/me', ['email' => $secondEmail], customerToken($firstId));
+        $response = apiPut('/api/rest/v2/customers/me', ['email' => $secondEmail, 'currentPassword' => 'PestWrite1234!'], customerToken($firstId));
 
         expect($response['status'])->toBe(409);
         expect($response['json']['message'])->toBe('This email is already in use.');

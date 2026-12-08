@@ -100,6 +100,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if ($operationName === 'create_from_order') {
             return $this->createAccountFromOrder($context);
         }
+        if ($operationName === 'confirm_email_change') {
+            return $this->confirmEmailChange($context);
+        }
 
         // Handle REST POST /customers (create customer / registration)
         if ($operation instanceof Post && !in_array($operationName, ['change_password', 'forgot_password_rest', 'reset_password_rest', 'create_from_order'])) {
@@ -115,6 +118,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             'changePassword' => $this->changePasswordGraphQl($context),
             'forgotPassword' => $this->forgotPassword($context),
             'resetPassword' => $this->resetPassword($context),
+            'confirmEmailChange' => $this->confirmEmailChange($context),
             default => $data instanceof Customer ? $data : new Customer(),
         };
     }
@@ -133,6 +137,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             lastName: $data->lastname,
             email: $data->email !== '' ? $data->email : null,
             profile: $this->extractProfileFields($data),
+            currentPassword: $data->currentPassword,
         );
     }
 
@@ -404,6 +409,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             firstName: $args['firstName'] ?? null,
             lastName: $args['lastName'] ?? null,
             email: $args['email'] ?? null,
+            currentPassword: $args['currentPassword'] ?? null,
         );
     }
 
@@ -427,7 +433,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
      *                                      value clears the attribute, an absent key is untouched
      */
     private function doUpdateProfile(?string $firstName, ?string $lastName, #[\SensitiveParameter]
-        ?string $email, array $profile = []): Customer
+        ?string $email, array $profile = [], #[\SensitiveParameter]
+        ?string $currentPassword = null): Customer
     {
         $customerId = $this->getAuthenticatedCustomerId();
         if (!$customerId) {
@@ -452,9 +459,24 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             $customer->setData($field, $value);
         }
 
-        $customer = $this->customerService->save($customer);
+        // The API asks the current password for a new email only, and checks it when the client sends it
+        $dto = Customer::fromModel($this->customerService->updateAccount($customer, $currentPassword, requirePassword: false));
+        $dto->pendingEmail = $this->customerService->getPendingEmail($customer);
+        return $dto;
+    }
 
-        return Customer::fromModel($customer);
+    /**
+     * Change the email of a customer with the token of the confirmation link. The client has no token of the customer.
+     */
+    private function confirmEmailChange(array $context): Customer
+    {
+        $token = $context['args']['input']['token'] ?? null;
+        if (!is_string($token) || $token === '') {
+            throw new UnprocessableEntityHttpException('Token is required');
+        }
+        $this->checkRateLimitByIp('email_change_confirm', 'reset_password', 3600);
+        $this->customerService->confirmEmailChange($token);
+        return new Customer();
     }
 
     /**

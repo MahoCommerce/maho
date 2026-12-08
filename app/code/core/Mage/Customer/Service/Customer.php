@@ -46,6 +46,14 @@ class Mage_Customer_Service_Customer
 
     public const MAX_PAGE_SIZE = 100;
 
+    public const string XML_PATH_CHANGE_PASSWORD_RATE_LIMIT = 'system/rate_limit/change_password';
+
+    public const int RATE_LIMIT_WINDOW = 3600;
+
+    public const int EMAIL_CHANGE_LINK_HOURS = 24;
+
+    private const string XML_PATH_CONFIRMATION_LINK_RATE_LIMIT = 'system/rate_limit/confirmation_link';
+
     /**
      * Search customers like the admin customer grid, newest first.
      *
@@ -195,6 +203,304 @@ class Mage_Customer_Service_Customer
         $customer->save();
 
         return $customer;
+    }
+
+    /**
+     * Refuse the email of $customer when another customer of the same website uses it. A save does the same check:
+     * call this method to tell the client before the save.
+     *
+     * @throws \Mage_Core_Exception_Conflict
+     */
+    public function assertEmailNotInUse(\Mage_Customer_Model_Customer $customer): void
+    {
+        $existing = \Mage::getModel('customer/customer')
+            ->setWebsiteId((int) $customer->getWebsiteId())
+            ->loadByEmail((string) $customer->getEmail());
+        if ($existing->getId() && (int) $existing->getId() !== (int) $customer->getId()) {
+            throw new \Mage_Core_Exception_Conflict(\Mage::helper('customer')->__('This email is already in use.'));
+        }
+    }
+
+    /**
+     * Save the changes that the customer made to their own account. Check $currentPassword first when
+     * $requirePassword is true, when the customer changes the email, or when the transport gives a password. The
+     * storefront form requires the password for each change. The API requires it for a new email only. A store that
+     * registers customers without a password does not check it, and refuses a new password.
+     * A new email does not change the account: the customer keeps the old email, and the new email gets a link.
+     * confirmEmailChange() changes the email when the customer opens the link. The other changes of the save apply
+     * at once. The link is the only proof that the customer owns the new email: other flows, such as a magic link
+     * or the guest orders of the email, trust the email of the account.
+     * A new email or a new password, set with its confirmation,
+     * ends the other sessions of the customer and invalidates the password reset link, and the customer gets an
+     * email about the change at the old address.
+     *
+     * @throws \Mage_Core_Exception_TooManyRequests when the client or the customer is over the password change limit,
+     *                                               or the client or the new email is over the confirmation link limit
+     * @throws \Mage_Core_Exception when $currentPassword is wrong
+     * @throws \Mage_Core_Exception_Input with one error for each problem of the customer, when a new email has
+     *                                     no $currentPassword, or when a store without passwords gets a new password
+     * @throws \Mage_Core_Exception_Conflict when another customer has the email
+     */
+    public function updateAccount(
+        \Mage_Customer_Model_Customer $customer,
+        #[\SensitiveParameter]
+        ?string $currentPassword = null,
+        bool $requirePassword = false,
+    ): \Mage_Customer_Model_Customer {
+        $oldEmail = (string) $customer->getOrigData('email');
+        $isChangeEmail = $oldEmail !== '' && $oldEmail !== (string) $customer->getEmail();
+
+        if (!$this->isPasswordless()) {
+            if ($requirePassword || $currentPassword !== null) {
+                $this->verifyPassword($customer, (string) $currentPassword);
+            } elseif ($isChangeEmail) {
+                throw new \Mage_Core_Exception_Input()
+                    ->addError('current_password', \Mage::helper('customer')->__('Enter your current password to change your email.'));
+            }
+        }
+        $isChangePassword = $customer->getPassword() !== '';
+        // The customer proves the session with a link to the mailbox only, so a password must not replace that proof
+        if ($isChangePassword && $this->isPasswordless()) {
+            throw new \Mage_Core_Exception_Input()
+                ->addError('password', \Mage::helper('customer')->__('This store does not use passwords.'));
+        }
+
+        $this->assertValid($customer);
+
+        $newEmail = (string) $customer->getEmail();
+        $isPendingEmail = $isChangeEmail && strcasecmp($oldEmail, $newEmail) !== 0;
+        if ($isPendingEmail) {
+            $this->assertEmailNotInUse($customer);
+            $this->throwIfTooManyConfirmationLinks($newEmail);
+            $customer->setEmail($oldEmail);
+            $isChangeEmail = false;
+        }
+
+        if ($isChangeEmail || $isChangePassword) {
+            $this->invalidateCredentials($customer);
+        }
+        $customer->cleanPasswordsValidationData();
+        $customer->save();
+
+        if ($isPendingEmail) {
+            $this->requestEmailChange($customer, $newEmail);
+        }
+
+        if ($isChangeEmail || $isChangePassword) {
+            $customer->setOldEmail($oldEmail)
+                ->setIsChangeEmail($isChangeEmail)
+                ->setIsChangePassword($isChangePassword);
+            try {
+                $customer->sendChangedPasswordOrEmail();
+            } catch (\Exception $e) {
+                \Mage::logException($e);
+            }
+        }
+        return $customer;
+    }
+
+    /**
+     * Check that $password is the stored password of $customer. Each check counts in the password change limit.
+     *
+     * @throws \Mage_Core_Exception_TooManyRequests when the client or the customer is over the password change limit
+     * @throws \Mage_Core_Exception when the password is wrong
+     */
+    public function verifyPassword(
+        \Mage_Customer_Model_Customer $customer,
+        #[\SensitiveParameter]
+        string $password,
+    ): void {
+        $core = \Mage::helper('core');
+        $limit = (int) \Mage::getStoreConfig(self::XML_PATH_CHANGE_PASSWORD_RATE_LIMIT);
+        $this->attemptOrThrow($core->rateLimiter('change_password', $limit, self::RATE_LIMIT_WINDOW, \Maho\Security\RateLimitScope::Ip));
+        $this->attemptOrThrow($core->rateLimiterBy('change_password', 'change_password:customer:' . $customer->getId(), $limit, self::RATE_LIMIT_WINDOW));
+
+        // The transport can set the new password on $customer before this check, so compare with the stored hash
+        $hash = (string) ($customer->getId() ? $customer->getOrigData('password_hash') : $customer->getPasswordHash());
+        if ($hash === '' || !$core->validateHash($password, $hash)) {
+            throw new \Mage_Core_Exception(\Mage::helper('customer')->__('Current password is incorrect.'));
+        }
+    }
+
+    /**
+     * Save $newEmail as the pending email of $customer, in place of an older one, and email the link to $newEmail.
+     * The account keeps its email until confirmEmailChange() runs: the link is the only proof that the customer owns
+     * the new email, and other flows, such as a magic link or the guest orders of the email, trust the email of the
+     * account.
+     */
+    protected function requestEmailChange(\Mage_Customer_Model_Customer $customer, #[\SensitiveParameter]
+        string $newEmail): void
+    {
+        $token = bin2hex(random_bytes(32));
+        $expiresAt = (string) \Mage::app()->getLocale()->formatDateForDb(time() + self::EMAIL_CHANGE_LINK_HOURS * 3600);
+        $this->getEmailChangeResource()->savePending((int) $customer->getId(), $newEmail, hash('sha256', $token), $expiresAt);
+        try {
+            $this->sendEmailChangeLink($customer, $newEmail, $token);
+        } catch (\Exception $e) {
+            \Mage::logException($e);
+        }
+    }
+
+    /**
+     * Change the email of the customer to the new email of the link with $token. The other sessions of the customer
+     * end, the password reset link stops working, and the customer gets an email about the change at the old address.
+     * A token works once.
+     *
+     * @throws \Mage_Core_Exception when no pending change has the token, or the link expired
+     * @throws \Mage_Core_Exception_Conflict when another customer of the website took the new email
+     */
+    public function confirmEmailChange(#[\SensitiveParameter]
+        string $token): \Mage_Customer_Model_Customer
+    {
+        [$change, $tokenHash] = $this->findEmailChange($token);
+        $customer = $this->getById($change['customer_id']) ?? throw $this->invalidEmailChangeLink();
+        $oldEmail = (string) $customer->getEmail();
+        $customer->setEmail($change['email']);
+        $this->assertEmailNotInUse($customer);
+        $this->invalidateCredentials($customer);
+
+        $resource = $this->getEmailChangeResource();
+        $resource->beginTransaction();
+        try {
+            if (!$resource->consume($change['customer_id'], $tokenHash)) {
+                throw $this->invalidEmailChangeLink();
+            }
+            $customer->save();
+            $resource->commit();
+        } catch (\Throwable $e) {
+            $resource->rollBack();
+            throw $e;
+        }
+
+        $customer->setOldEmail($oldEmail)->setIsChangeEmail(true)->setIsChangePassword(false);
+        try {
+            $customer->sendChangedPasswordOrEmail();
+        } catch (\Exception $e) {
+            \Mage::logException($e);
+        }
+        return $customer;
+    }
+
+    /**
+     * Return the new email of the link with $token, and do not change the account.
+     *
+     * @throws \Mage_Core_Exception when no pending change has the token, or the link expired
+     */
+    public function getEmailByChangeToken(#[\SensitiveParameter]
+        string $token): string
+    {
+        return $this->findEmailChange($token)[0]['email'];
+    }
+
+    /**
+     * Return the new email that waits for the confirmation link of $customer, or null when there is none or the
+     * link expired.
+     */
+    public function getPendingEmail(\Mage_Customer_Model_Customer $customer): ?string
+    {
+        return $customer->getId() ? $this->getEmailChangeResource()->getPendingEmail((int) $customer->getId()) : null;
+    }
+
+    /**
+     * Email the link with $token, which confirms $newEmail, to $newEmail.
+     */
+    protected function sendEmailChangeLink(
+        \Mage_Customer_Model_Customer $customer,
+        string $newEmail,
+        #[\SensitiveParameter]
+        string $token,
+    ): void {
+        $customer->sendEmailChangeConfirmation($newEmail, $token, self::EMAIL_CHANGE_LINK_HOURS);
+    }
+
+    /**
+     * Return the pending change of the link with $token, and the hash of the token.
+     *
+     * @return array{array{customer_id: int, email: string, expires_at: string}, string}
+     * @throws \Mage_Core_Exception
+     */
+    protected function findEmailChange(#[\SensitiveParameter]
+        string $token): array
+    {
+        $tokenHash = hash('sha256', $token);
+        $change = $this->getEmailChangeResource()->findByTokenHash($tokenHash);
+        if ($change === null || $change['expires_at'] <= \Mage_Core_Model_Locale::nowUtc()) {
+            throw $this->invalidEmailChangeLink();
+        }
+        return [$change, $tokenHash];
+    }
+
+    protected function invalidEmailChangeLink(): \Mage_Core_Exception
+    {
+        return new \Mage_Core_Exception(\Mage::helper('customer')->__('This link is not valid or has expired.'));
+    }
+
+    protected function getEmailChangeResource(): \Mage_Customer_Model_Resource_Email_Change
+    {
+        return \Mage::getResourceSingleton('customer/email_change');
+    }
+
+    protected function isPasswordless(): bool
+    {
+        return \Mage::helper('customer')->getMagicLinkRegistrationMode() === \Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD;
+    }
+
+    /**
+     * Count one confirmation link to $email, for the client and for $email.
+     *
+     * @throws \Mage_Core_Exception_TooManyRequests when the client or $email is over the confirmation link limit
+     */
+    private function throwIfTooManyConfirmationLinks(#[\SensitiveParameter]
+        string $email): void
+    {
+        $core = \Mage::helper('core');
+        $limit = (int) \Mage::getStoreConfig(self::XML_PATH_CONFIRMATION_LINK_RATE_LIMIT);
+        // The limit of the client comes first: a client that sends many addresses gets past the limit of one address
+        $this->attemptOrThrow($core->rateLimiter('confirmation_link', $limit, self::RATE_LIMIT_WINDOW, \Maho\Security\RateLimitScope::Ip));
+        $this->attemptOrThrow($core->rateLimiterBy('confirmation_link', 'confirmation_link:email:' . strtolower($email), $limit, self::RATE_LIMIT_WINDOW));
+    }
+
+    /**
+     * Count one attempt in $limiter.
+     *
+     * @throws \Mage_Core_Exception_TooManyRequests when the key is over its budget
+     */
+    private function attemptOrThrow(\Maho\Security\RateLimiter $limiter): void
+    {
+        if (!$limiter->attempt()) {
+            throw new \Mage_Core_Exception_TooManyRequests(
+                \Mage::helper('core')->__('Too many requests. Please try again later.'),
+                self::RATE_LIMIT_WINDOW,
+            );
+        }
+    }
+
+    /**
+     * Throw the problems of validate() of $customer, one error for each problem.
+     *
+     * @throws \Mage_Core_Exception_Input
+     */
+    private function assertValid(\Mage_Customer_Model_Customer $customer): void
+    {
+        $errors = new \Mage_Core_Exception_Input();
+        $result = $customer->validate();
+        if (is_array($result)) {
+            foreach ($result as $message) {
+                $errors->addError('customer', (string) $message);
+            }
+        }
+        $errors->throwIfErrors();
+    }
+
+    /**
+     * End the other sessions of the customer and invalidate the password reset link.
+     */
+    private function invalidateCredentials(\Mage_Customer_Model_Customer $customer): void
+    {
+        $customer->setRpToken(null)
+            ->setRpTokenCreatedAt(null)
+            ->setRpCustomerId(null)
+            ->setPasswordCreatedAt(time());
     }
 
     /**

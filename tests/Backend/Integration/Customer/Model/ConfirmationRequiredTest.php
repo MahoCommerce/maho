@@ -53,19 +53,3 @@ it('gives no guest order to a customer who has not confirmed the email, on a sto
     $this->customer->setConfirmation(null)->save();
     expect(Mage::helper('customer')->isCustomerEligibleForGuestOrderAssociation($this->customer, 1))->toBeTrue();
 });
-
-it('confirms a pending account at a sign-in, and replaces the password that nobody proved the email for', function (): void {
-    $this->customer->save();
-    $this->customer->confirmBySignIn()->save();
-    $saved = Mage::getModel('customer/customer')->load($this->customer->getId());
-
-    expect($saved->getConfirmation())->toBeNull()
-        ->and($saved->validatePassword('Secret-Pass-123'))->toBeFalse();
-});
-
-it('keeps the password of a confirmed account at a sign-in', function (): void {
-    $this->customer->setForceConfirmed()->save();
-    $this->customer->confirmBySignIn()->save();
-
-    expect(Mage::getModel('customer/customer')->load($this->customer->getId())->validatePassword('Secret-Pass-123'))->toBeTrue();
-});

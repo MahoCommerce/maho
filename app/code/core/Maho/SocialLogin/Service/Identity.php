@@ -76,8 +76,10 @@ class Maho_SocialLogin_Service_Identity
             $this->assertUsable($customer);
             // The provider proved ownership of this address, which is exactly what a
             // pending email confirmation would prove; clear it so login can proceed.
+            // The person who chose the password of a pending account did not prove the address
             if ($customer->getConfirmation()) {
-                $customer->confirmBySignIn()->save();
+                $customer->setPassword($customer->generatePassword(32));
+                $customer->setConfirmation(null)->save();
             }
             $this->createLink($customer, $websiteId, $provider, $claims);
             Mage::log(
