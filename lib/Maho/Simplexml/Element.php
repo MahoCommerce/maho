@@ -70,7 +70,6 @@ class Element extends SimpleXMLElement
      * Find a descendant of a node by path
      *
      * @param   array<string>|string $path Example: "child/grand@attrName=attrValue/subGrand" (to make it faster without regex)
-     * @return  Element|false
      */
     public function descend(array|string $path): Element|false
     {
@@ -235,8 +234,6 @@ class Element extends SimpleXMLElement
 
     /**
      * Converts meaningful xml characters to xml entities
-     *
-     * @param  string $value
      */
     public function xmlentities(Element|string|null $value = null): string
     {

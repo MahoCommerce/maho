@@ -60,8 +60,6 @@ class Mage_Downloadable_Model_Sample extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve sample URL
-     *
-     * @return string
      */
     public function getUrl(): ?string
     {

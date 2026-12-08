@@ -29,7 +29,6 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
 
     /**
      * Setter
-     *
      * @return $this
      */
     public function setStoreId(int $storeId): static
@@ -48,7 +47,6 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add store values to result
-     *
      * @return $this
      */
     public function addValuesToResult(): static

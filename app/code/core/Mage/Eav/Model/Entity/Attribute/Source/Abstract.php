@@ -28,7 +28,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
 
     /**
      * Set attribute instance
-     *
      * @return $this
      */
     public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
@@ -39,8 +38,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
@@ -103,7 +100,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     /**
      * Get a text for index option value
      *
-     * @param string|int $value
      * @return string|bool|array<mixed>
      */
     public function getIndexOptionText(int|string|null $value): array|bool|string

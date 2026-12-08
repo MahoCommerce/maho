@@ -40,7 +40,6 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
     }
 
     /**
-     * @param string $date
      * @return $this
      */
     public function setDate(?string $date): static

@@ -32,7 +32,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Add not allowed layout handle pattern
-     *
      * @return $this
      */
     public function addLayoutHandlePattern(string $pattern): static
@@ -53,11 +52,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Getter
-     *
-     * @return string
      */
     #[\Override]
-    public function getArea(): ?string
+    public function getArea(): string
     {
         if (!$this->_getData('area')) {
             return Mage_Core_Model_Design_Package::DEFAULT_AREA;
@@ -67,8 +64,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Getter
-     *
-     * @return string
      */
     public function getPackage(): ?string
     {
@@ -80,8 +75,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Getter
-     *
-     * @return string
      */
     public function getTheme(): ?string
     {
@@ -129,8 +122,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Filter and collect layout handles into array
-     *
-     * @param SimpleXMLElement $layoutHandles
      */
     protected function _collectLayoutHandles(\SimpleXMLElement|false $layoutHandles): void
     {

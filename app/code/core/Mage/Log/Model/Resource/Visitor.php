@@ -49,8 +49,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving information about url
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _saveUrlInfo(Mage_Core_Model_Abstract $visitor): static
     {
@@ -70,7 +69,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Save url info before save
-     *
      * @return $this
      */
     #[\Override]
@@ -87,7 +85,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Actions after save
-     *
      * @return $this
      */
     #[\Override]
@@ -120,7 +117,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Perform actions after object load
-     *
      * @return $this
      */
     #[\Override]
@@ -143,8 +139,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving visitor information
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _saveVisitorInfo(Mage_Core_Model_Abstract $visitor): static
     {
@@ -178,8 +173,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving visitor and url relation
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _saveVisitorUrl(Mage_Core_Model_Abstract $visitor): static
     {
@@ -196,8 +190,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving information about customer
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _saveCustomerInfo(Mage_Core_Model_Abstract $visitor): static
     {
@@ -241,8 +234,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving information about quote
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _saveQuoteInfo(Mage_Core_Model_Abstract $visitor): static
     {

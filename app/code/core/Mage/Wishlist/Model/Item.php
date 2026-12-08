@@ -81,8 +81,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Set quantity. If quantity is less than 0 - set it to 1
-     *
-     * @param float $qty
      * @return $this
      */
     public function setQty(?float $qty): static
@@ -124,8 +122,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Register option code
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _addOptionCode(Mage_Wishlist_Model_Item_Option $option): static
     {
@@ -153,7 +150,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Save item options
-     *
      * @return $this
      */
     protected function _saveItemOptions(): static
@@ -221,7 +217,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Check required data
-     *
      * @return $this
      */
     #[\Override]
@@ -263,10 +258,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Retrieve item product instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct(): ?Mage_Catalog_Model_Product
+    public function getProduct(): Mage_Catalog_Model_Product
     {
         $product = $this->_getData('product');
         if (is_null($product)) {
@@ -528,7 +522,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      *Remove option from item options
-     *
      * @return $this
      */
     public function removeOption(string $code): static

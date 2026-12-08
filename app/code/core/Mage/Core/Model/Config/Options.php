@@ -59,80 +59,53 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return (string) $dir;
     }
 
-    /**
-     * @return string
-     */
     public function getAppDir(): ?string
     {
         //return $this->getDataSetDefault('app_dir', Mage::getRoot());
         return $this->_data['app_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getBaseDir(): ?string
     {
         //return $this->getDataSetDefault('base_dir', dirname($this->getAppDir()));
         return $this->_data['base_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getCodeDir(): ?string
     {
         //return $this->getDataSetDefault('code_dir', $this->getAppDir().DS.'code');
         return $this->_data['code_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getDesignDir(): ?string
     {
         //return $this->getDataSetDefault('design_dir', $this->getAppDir().DS.'design');
         return $this->_data['design_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getEtcDir(): ?string
     {
         return $this->_data['etc_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getLibDir(): ?string
     {
         //return $this->getDataSetDefault('lib_dir', $this->getBaseDir().DS.'lib');
         return $this->_data['lib_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getLocaleDir(): ?string
     {
         //return $this->getDataSetDefault('locale_dir', $this->getAppDir().DS.'locale');
         return $this->_data['locale_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getMediaDir(): ?string
     {
         //return $this->getDataSetDefault('media_dir', $this->getBaseDir().DS.'media');
         return $this->_data['media_dir'];
     }
 
-    /**
-     * @return string
-     */
     public function getSkinDir(): ?string
     {
         //return $this->getDataSetDefault('skin_dir', $this->getBaseDir().DS.'skin');
@@ -145,7 +118,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      */
     public function getVarDir(): ?string
@@ -162,7 +134,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      */
     public function getTmpDir(): ?string
@@ -178,9 +149,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
     public function getCacheDir(): ?string
     {
         //$dir = $this->getDataSetDefault('cache_dir', $this->getVarDir().DS.'cache');
@@ -189,9 +157,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
     public function getLogDir(): ?string
     {
         //$dir = $this->getDataSetDefault('log_dir', $this->getVarDir().DS.'log');
@@ -200,9 +165,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
     public function getSessionDir(): ?string
     {
         //$dir = $this->getDataSetDefault('session_dir', $this->getVarDir().DS.'session');
@@ -211,9 +173,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
     public function getUploadDir(): ?string
     {
         //$dir = $this->getDataSetDefault('upload_dir', $this->getMediaDir().DS.'upload');
@@ -222,9 +181,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
     public function getExportDir(): ?string
     {
         //$dir = $this->getDataSetDefault('export_dir', $this->getVarDir().DS.'export');
@@ -233,9 +189,6 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @param string $dir
-     */
     public function createDirIfNotExists(?string $dir): bool
     {
         if (!empty($this->_dirExists[$dir])) {

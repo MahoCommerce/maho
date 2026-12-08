@@ -16,7 +16,6 @@ abstract class Mage_Api2_Model_Request_Interpreter
     /**
      * Request body interpreters factory
      *
-     * @return false|Mage_Core_Model_Abstract
      * @throws Mage_Api2_Exception
      */
     public static function factory(string $type): false|Mage_Core_Model_Abstract

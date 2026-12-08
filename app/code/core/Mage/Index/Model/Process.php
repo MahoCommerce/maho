@@ -57,8 +57,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Set indexer class name as data namespace for event object
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _setEventNamespace(Mage_Index_Model_Event $event): static
     {
@@ -70,7 +69,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Remove indexer namespace from event
-     *
      * @return $this
      */
     protected function _resetEventNamespace(Mage_Index_Model_Event $event): static
@@ -82,7 +80,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Register data required by process in event object
-     *
      * @return $this
      */
     public function register(Mage_Index_Model_Event $event): static
@@ -109,9 +106,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Check if specific entity and action type is matched
-     *
-     * @param   string $entity
-     * @param   string $type
      */
     public function matchEntityAndType(?string $entity, ?string $type): bool
     {
@@ -123,7 +117,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Reindex all data what this process responsible is
-     *
      * @return $this
      */
     public function reindexAll(): static
@@ -189,8 +182,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * Reindex all data what this process responsible is
      * Check and using depends processes
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function reindexEverything(): static
     {
@@ -219,7 +212,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Process event with assigned indexer object
-     *
      * @return $this
      */
     public function processEvent(Mage_Index_Model_Event $event): static
@@ -253,7 +245,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * Get Indexer strategy object
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Index_Model_Indexer_Abstract
      */
     public function getIndexer(): ?Mage_Index_Model_Indexer_Abstract
     {
@@ -279,8 +270,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Index pending events addressed to the process
-     *
-     * @return  $this
+     * @return $this
      */
     public function indexEvents(?string $entity = null, ?string $type = null): static
     {
@@ -325,7 +315,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Process all events of the collection
-     *
      * @return $this
      */
     protected function _processEventsCollection(
@@ -443,8 +432,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Update status process/event association
-     *
-     * @return  $this
+     * @return $this
      */
     public function updateEventStatus(Mage_Index_Model_Event $event, string $status): static
     {
@@ -471,7 +459,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Lock process without blocking.
      * This method allow to protect multiple process running and fast lock validation.
-     *
      * @return $this
      */
     public function lock(): static
@@ -484,7 +471,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * Lock and block process.
      * If new instance of the process will try validate locking state
      * script will wait until process will be unlocked
-     *
      * @return $this
      */
     public function lockAndBlock(): static
@@ -495,7 +481,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Unlock process
-     *
      * @return $this
      */
     public function unlock(): static
@@ -514,7 +499,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Change process status
-     *
      * @return $this
      */
     public function changeStatus(string $status): static
@@ -595,8 +579,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Disable keys in index table
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function disableIndexerKeys(): static
     {
@@ -610,8 +594,8 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Enable keys in index table
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function enableIndexerKeys(): static
     {
@@ -624,7 +608,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
 
     /**
      * Process event with locks checking
-     *
      * @return $this
      */
     public function safeProcessEvent(Mage_Index_Model_Event $event): static

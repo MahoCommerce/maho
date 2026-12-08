@@ -41,8 +41,6 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve attribute label
-     *
-     * @return string
      */
     public function getAttributeLabel(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
@@ -51,8 +49,6 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve attribute input validation class
-     *
-     * @return string
      */
     public function getAttributeValidationClass(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
@@ -139,8 +135,6 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Build attribute select element html string
-     *
-     * @return string
      */
     public function getAttributeSelectElement(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
@@ -170,8 +164,6 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve yes/no element html for provided attribute
-     *
-     * @return string
      */
     public function getAttributeYesNoElement(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
@@ -236,8 +228,6 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Build date element html string for attribute
-     *
-     * @return string
      */
     public function getDateInput(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, string $part = 'from'): ?string
     {

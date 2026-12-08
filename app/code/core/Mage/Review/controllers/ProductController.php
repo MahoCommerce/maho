@@ -40,8 +40,6 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
     }
     /**
      * Initialize and check product
-     *
-     * @return Mage_Catalog_Model_Product|false
      */
     protected function _initProduct(): false|\Mage_Catalog_Model_Product
     {

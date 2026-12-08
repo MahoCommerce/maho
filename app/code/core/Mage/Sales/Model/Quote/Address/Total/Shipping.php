@@ -17,7 +17,6 @@ class Mage_Sales_Model_Quote_Address_Total_Shipping extends Mage_Sales_Model_Quo
 
     /**
      * Collect totals information about shipping
-     *
      * @return $this
      */
     #[\Override]
@@ -56,7 +55,6 @@ class Mage_Sales_Model_Quote_Address_Total_Shipping extends Mage_Sales_Model_Quo
 
     /**
      * Add shipping totals information to address object
-     *
      * @return $this
      */
     #[\Override]

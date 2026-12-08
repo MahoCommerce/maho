@@ -94,8 +94,6 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve last notice Title
-     *
-     * @return string
      */
     public function getLatestNotice(): ?string
     {
@@ -105,8 +103,6 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve Last Notice URL
-     *
-     * @return string
      */
     public function getLatestNoticeUrl(): ?string
     {

@@ -23,7 +23,6 @@ class Mage_Adminhtml_Controller_Sales_Invoice extends Mage_Adminhtml_Controller_
 
     /**
      * Init layout, menu and breadcrumb
-     *
      * @return $this
      */
     protected function _initAction(): static

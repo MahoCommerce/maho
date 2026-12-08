@@ -29,11 +29,6 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
      */
     protected ?array $_encryptedPaths = null;
 
-    /**
-     * @param string $sectionCode
-     * @param string $websiteCode
-     * @param string $storeCode
-     */
     public function getSections(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null): Maho\Simplexml\Element
     {
         if (empty($this->_sections)) {
@@ -126,11 +121,6 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         return null;
     }
 
-    /**
-     * @param \Maho\Simplexml\Element $node
-     * @param string $websiteCode
-     * @param string $storeCode
-     */
     public function hasChildren(?Maho\Simplexml\Element $node, ?string $websiteCode = null, ?string $storeCode = null, bool $isField = false): bool
     {
         $showTab = false;

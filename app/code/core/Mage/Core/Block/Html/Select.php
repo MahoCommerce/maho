@@ -56,7 +56,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Set element's HTML ID
-     *
      * @return $this
      */
     #[\Override]
@@ -90,8 +89,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * CSS class of the element
-     *
-     * @return string
      */
     public function getClass(): ?string
     {
@@ -100,8 +97,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Returns HTML title of the element
-     *
-     * @return string
      */
     public function getTitle(): ?string
     {
@@ -219,7 +214,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
     /**
      * Calculate CRC32 hash for option value
      *
-     * @param string $optionValue Value of the option
+     * @param int|string|null $optionValue Value of the option
      */
     public function calcOptionHash(int|string|null $optionValue): string
     {

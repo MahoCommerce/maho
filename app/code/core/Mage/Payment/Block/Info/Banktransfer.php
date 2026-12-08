@@ -27,8 +27,6 @@ class Mage_Payment_Block_Info_Banktransfer extends Mage_Payment_Block_Info
     /**
      * Get instructions text from order payment
      * (or from config, if instructions are missed in payment)
-     *
-     * @return string
      */
     public function getInstructions(): ?string
     {

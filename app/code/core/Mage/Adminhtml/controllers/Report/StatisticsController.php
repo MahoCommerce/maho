@@ -53,7 +53,6 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
 
     /**
      * Refresh statistics for last 25 hours
-     *
      * @return $this
      */
     #[Maho\Config\Route('/admin/report_statistics/refreshRecent')]
@@ -79,7 +78,6 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
 
     /**
      * Queue the refresh of the statistics for all periods, one message for each report
-     *
      * @return $this
      */
     #[Maho\Config\Route('/admin/report_statistics/refreshLifetime')]

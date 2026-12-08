@@ -30,7 +30,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
     /**
      * Before save hook.
      * Prepare attribute value for save
-     *
      * @return $this
      */
     #[\Override]

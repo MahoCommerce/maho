@@ -22,7 +22,6 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
 
     /**
      * Add new email info to corresponding list
-     *
      * @return $this
      */
     public function addEmailInfo(Mage_Core_Model_Email_Info $emailInfo): static
@@ -34,7 +33,6 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
     /**
      * Send all emails from email list
      * @see self::$_emailInfos
-     *
      * @return $this
      */
     public function send(): static
@@ -86,8 +84,6 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
 
     /**
      * Set store id
-     *
-     * @param int $storeId
      * @return $this
      */
     public function setStoreId(int|string|null $storeId): static
@@ -106,7 +102,6 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
 
     /**
      * Set template id
-     *
      * @return $this
      */
     public function setTemplateId(int|string|null $templateId): static

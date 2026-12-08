@@ -77,7 +77,6 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
 
     /**
      * Reset search results cache
-     *
      * @return $this
      */
     public function resetSearchResults(): static
@@ -88,7 +87,6 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
 
     /**
      * Prepare results for query
-     *
      * @return $this
      */
     public function prepareResult(?Mage_CatalogSearch_Model_Query $query = null): static

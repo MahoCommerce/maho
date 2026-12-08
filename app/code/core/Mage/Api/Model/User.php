@@ -95,8 +95,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Save relations for users
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function saveRelations(): static
     {
@@ -114,7 +114,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Delete user from role
-     *
      * @return $this
      */
     public function deleteFromRole(): static
@@ -134,7 +133,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Add user
-     *
      * @return $this
      */
     public function add(): static
@@ -231,7 +229,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Reload user
-     *
      * @return $this
      */
     public function reload(): static
@@ -252,7 +249,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Load user by session id
-     *
      * @return $this
      */
     public function loadBySessId(string $sessId): static
@@ -266,7 +262,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Logout user by session id
-     *
      * @return $this
      */
     public function logoutBySessId(string $sessid): static
@@ -295,8 +290,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Validate user attribute values.
-     *
-     * @return array|true
      */
     public function validate(): true|array
     {

@@ -20,7 +20,6 @@ class Mage_Tax_Model_Resource_Report_Tax_Updatedat extends Mage_Tax_Model_Resour
 
     /**
      * Aggregate Tax data by order updated at
-     *
      * @return $this
      */
     #[\Override]

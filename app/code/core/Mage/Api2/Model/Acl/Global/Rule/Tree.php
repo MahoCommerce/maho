@@ -108,8 +108,8 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
     /**
      * Initialize block
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     protected function _init(): static
     {
@@ -423,7 +423,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Set role
-     *
      * @return $this
      */
     public function setRole(Mage_Api2_Model_Acl_Global_Role $role): static
@@ -442,7 +441,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Set resources permissions
-     *
      * @return $this
      */
     public function setResourcesPermissions(array $resourcesPermissions): static
@@ -461,7 +459,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
 
     /**
      * Set has entity only attributes flag
-     *
      * @return $this
      */
     public function setHasEntityOnlyAttributes(bool $hasEntityOnlyAttributes): static

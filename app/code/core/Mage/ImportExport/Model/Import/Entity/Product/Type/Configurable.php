@@ -139,7 +139,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
 
     /**
      * Is attribute is super-attribute?
-     * @param string $attrCode
      */
     protected function _isAttributeSuper(string|float|int|true $attrCode): bool
     {
@@ -182,7 +181,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
 
     /**
      * Array of SKU to array of super attribute values for all products.
-     *
      * @return $this
      */
     protected function _loadSkuSuperAttributeValues(): static
@@ -232,7 +230,6 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
 
     /**
      * Array of SKU to array of super attribute values for all products.
-     *
      * @return $this
      */
     protected function _loadSkuSuperData(): static

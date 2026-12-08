@@ -31,7 +31,6 @@ class Mage_Core_Model_Encryption
 
     /**
      * Set helper instance
-     *
      * @return $this
      */
     public function setHelper(Mage_Core_Helper_Data $helper): static
@@ -68,8 +67,6 @@ class Mage_Core_Model_Encryption
 
     /**
      * Hash a string
-     *
-     * @param string $data
      */
     public function hash(#[\SensitiveParameter] ?string $data, int $version = self::HASH_VERSION_MD5): string
     {
@@ -88,8 +85,6 @@ class Mage_Core_Model_Encryption
     /**
      * Validate hash against hashing method (with or without salt)
      *
-     * @param string $password
-     * @param string $hash
      * @throws Exception
      */
     public function validateHash(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash): bool
@@ -106,9 +101,6 @@ class Mage_Core_Model_Encryption
 
     /**
      * Validate hash by specified version
-     *
-     * @param string $password
-     * @param string $hash
      */
     public function validateHashByVersion(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash, int $version = self::HASH_VERSION_MD5): bool
     {

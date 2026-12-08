@@ -36,8 +36,6 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Get order object
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?\Mage_Sales_Model_Order
     {
@@ -72,7 +70,6 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Initialize order totals array
-     *
      * @return $this
      */
     protected function _initTotals(): static
@@ -211,8 +208,6 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Get Total object by code
-     *
-     * @return \Maho\DataObject|false
      */
     public function getTotal(string $code): Maho\DataObject|false
     {
@@ -263,8 +258,6 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Format total value based on order currency
-     *
-     * @return  string
      */
     public function formatValue(Maho\DataObject $total): ?string
     {

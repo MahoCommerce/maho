@@ -41,7 +41,7 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
     /**
      * Return Price Block renderer for specified product type
      *
-     * @param string $productTypeId Catalog Product type
+     * @param ?string $productTypeId Catalog Product type
      */
     protected function _getPriceBlock(?string $productTypeId): false|Mage_Core_Block_Abstract
     {
@@ -60,7 +60,7 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
     /**
      * Return template for Price Block renderer
      *
-     * @param string $productTypeId Catalog Product type
+     * @param ?string $productTypeId Catalog Product type
      */
     protected function _getPriceBlockTemplate(?string $productTypeId): string
     {

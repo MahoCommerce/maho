@@ -14,7 +14,6 @@ class Mage_Sales_Model_Resource_Quote_Address_Attribute_Backend extends Mage_Eav
 {
     /**
      * Collect totals
-     *
      * @return $this
      */
     public function collectTotals(Mage_Sales_Model_Quote_Address $address): static

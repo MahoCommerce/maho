@@ -19,7 +19,6 @@ class Mage_Adminhtml_Block_Tag_Edit_Form extends Mage_Adminhtml_Block_Widget_For
 
     /**
      * Prepare form
-     *
      * @return $this
      */
     #[\Override]

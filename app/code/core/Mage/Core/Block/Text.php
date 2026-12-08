@@ -13,7 +13,6 @@ declare(strict_types=1);
 class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
 {
     /**
-     * @param string $text
      * @return $this
      */
     public function setText(?string $text): static
@@ -22,9 +21,6 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getText(): ?string
     {
         return $this->getData('text');

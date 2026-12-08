@@ -69,8 +69,6 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get controller name
-     *
-     * @return string
      */
     public function getControllerName(): ?string
     {

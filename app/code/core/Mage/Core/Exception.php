@@ -40,7 +40,6 @@ class Mage_Core_Exception extends Exception
 
     /**
      * Set or append a message to existing one
-     *
      * @return $this
      */
     public function setMessage(string $message, bool $append = false): static

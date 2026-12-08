@@ -25,8 +25,6 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
 
     /**
      * Retrieve current Newsletter Queue Object
-     *
-     * @return Mage_Newsletter_Model_Queue
      */
     public function getQueue(): ?Mage_Newsletter_Model_Queue
     {

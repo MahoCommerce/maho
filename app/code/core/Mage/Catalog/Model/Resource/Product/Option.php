@@ -18,7 +18,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Save options store data
-     *
      * @return $this
      */
     #[\Override]
@@ -32,7 +31,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Save value prices
-     *
      * @return $this
      */
     protected function _saveValuePrices(Mage_Core_Model_Abstract $object): static
@@ -271,8 +269,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Delete prices
-     *
-     * @param int|string $optionId
      * @return $this
      */
     public function deletePrices(int|string|null $optionId): static
@@ -289,8 +285,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Delete titles
-     *
-     * @param int|string $optionId
      * @return $this
      */
     public function deleteTitles(int|string|null $optionId): static
@@ -307,9 +301,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Duplicate custom options for product
-     *
-     * @param int $oldProductId
-     * @param int $newProductId
      */
     public function duplicate(Mage_Catalog_Model_Product_Option $object, int|string|null $oldProductId, int|string|null $newProductId): Mage_Catalog_Model_Product_Option
     {

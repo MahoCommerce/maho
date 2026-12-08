@@ -51,7 +51,6 @@ class Collection
 
     /**
      * Adds an observer to the collection
-     *
      * @return $this
      */
     public function addObserver(Observer $observer): static
@@ -62,7 +61,6 @@ class Collection
 
     /**
      * Removes an observer from the collection by its name
-     *
      * @return $this
      */
     public function removeObserverByName(string $observerName): static
@@ -73,7 +71,6 @@ class Collection
 
     /**
      * Dispatches an event to all observers in the collection
-     *
      * @return $this
      */
     public function dispatch(Event $event): static

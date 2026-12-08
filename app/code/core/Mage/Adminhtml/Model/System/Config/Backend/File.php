@@ -17,7 +17,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
 
     /**
      * Save uploaded file before saving config value
-     *
      * @return $this
      */
     #[\Override]
@@ -136,8 +135,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * Prepend path with scope info
      *
      * E.g. 'stores/2/path' , 'websites/3/path', 'default/path'
-     *
-     * @param string $path
      */
     protected function _prependScopeInfo(string|int $path): string
     {

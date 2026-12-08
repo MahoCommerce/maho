@@ -100,8 +100,6 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Set store
-     *
-     * @param  string|int|Mage_Core_Model_Store $store
      * @return $this
      */
     public function setStore(string|int|\Mage_Core_Model_Store|null $store): static
@@ -123,7 +121,6 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Set package area
-     *
      * @return $this
      */
     public function setArea(string $area): static
@@ -144,8 +141,6 @@ class Mage_Core_Model_Design_Package
     /**
      * Set package name
      * In case of any problem, the default will be set.
-     *
-     * @param  string $name
      * @return $this
      */
     public function setPackageName(?string $name = ''): static
@@ -248,9 +243,6 @@ class Mage_Core_Model_Design_Package
         return (string) $this->_name;
     }
 
-    /**
-     * @param string $packageName
-     */
     public function designPackageExists(?string $packageName, string $area = self::DEFAULT_AREA): bool
     {
         return true;
@@ -261,7 +253,6 @@ class Mage_Core_Model_Design_Package
      * Polymorph method:
      * 1) if 1 parameter specified, sets everything to this value
      * 2) if 2 parameters, treats 1st as key and 2nd as value
-     *
      * @return $this
      */
     public function setTheme(): static
@@ -283,9 +274,6 @@ class Mage_Core_Model_Design_Package
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getTheme(string $type): ?string
     {
         if (empty($this->_theme[$type])) {

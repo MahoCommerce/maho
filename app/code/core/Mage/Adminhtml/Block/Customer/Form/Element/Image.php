@@ -69,7 +69,6 @@ class Mage_Adminhtml_Block_Customer_Form_Element_Image extends Mage_Adminhtml_Bl
 
     /**
      * Return Image URL
-     * @return string|false
      */
     #[\Override]
     protected function _getPreviewUrl(): string|false

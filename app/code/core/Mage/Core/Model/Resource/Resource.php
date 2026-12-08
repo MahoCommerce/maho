@@ -67,8 +67,6 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Get Module version from DB
-     *
-     * @return string|false
      */
     public function getDbVersion(string $resName): false|string
     {
@@ -103,8 +101,6 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Get resource data version
-     *
-     * @return string|false
      */
     public function getDataVersion(string $resName): false|string
     {
@@ -119,7 +115,6 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Specify resource data version
-     *
      * @return $this
      */
     public function setDataVersion(string $resName, string $version): static

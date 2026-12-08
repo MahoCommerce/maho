@@ -349,7 +349,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Remove existing column
-     *
      * @return $this
      */
     public function removeColumn(string $columnId): static
@@ -396,7 +395,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Sort columns by predefined order
-     *
      * @return $this
      */
     public function sortColumnsByOrder(): static
@@ -436,9 +434,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve grid column by column id
-     *
-     * @param   string $columnId
-     * @return  Mage_Adminhtml_Block_Widget_Grid_Column|false
      */
     public function getColumn(?string $columnId): Mage_Adminhtml_Block_Widget_Grid_Column|false
     {
@@ -502,7 +497,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Add link model filter from grid column to collection
-     *
      * @return $this
      */
     protected function _addLinkModelFilterCallback(Mage_Catalog_Model_Resource_Product_Link_Product_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): static
@@ -530,8 +524,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Prepare grid collection object
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     protected function _prepareCollection(): static
     {
@@ -579,7 +573,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare columns for grid
-     *
      * @return $this
      */
     protected function _prepareColumns(): static
@@ -590,7 +583,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare grid massaction block
-     *
      * @return $this
      */
     protected function _prepareMassactionBlock(): static
@@ -605,7 +597,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare grid massaction actions
-     *
      * @return $this
      */
     protected function _prepareMassaction(): static
@@ -615,7 +606,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare grid massaction column
-     *
      * @return $this
      */
     protected function _prepareMassactionColumn(): static
@@ -647,8 +637,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     protected function _prepareGrid(): static
     {
@@ -908,8 +898,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Add new export type to grid
-     *
-     * @return  $this
+     * @return $this
      */
     public function addExportType(string $url, string $label): static
     {
@@ -951,8 +940,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Add new rss list to grid
      *
-     * @return  $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     public function addRssList(string $url, string $label): static
     {
@@ -1235,8 +1224,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Write item data to Excel 2003 XML export file
-     *
-     * @param \Maho\Convert\Parser\Xml\Excel $parser
      */
     protected function _exportExcelItem(\Maho\DataObject $item, \Maho\Io\File $adapter, ?\Maho\Convert\Parser\Xml\Excel $parser = null): void
     {
@@ -1382,7 +1369,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     /**
      * Grid url getter
      *
-     * @return string current grid url
+     * @return ?string current grid url
      */
     public function getGridUrl(): ?string
     {
@@ -1455,7 +1442,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set massaction row identifier field
-     *
      * @return $this
      */
     public function setMassactionIdField(string $idField): static
@@ -1474,7 +1460,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set massaction row identifier filter
-     *
      * @return $this
      */
     public function setMassactionIdFilter(string $idFilter): static
@@ -1493,7 +1478,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set massaction block name
-     *
      * @return $this
      */
     public function setMassactionBlockName(string $blockName): static
@@ -1521,7 +1505,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set empty text for grid
-     *
      * @return $this
      */
     public function setEmptyText(string $text): static
@@ -1532,8 +1515,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return empty text for grid
-     *
-     * @return string
      */
     public function getEmptyText(): ?string
     {
@@ -1542,7 +1523,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set empty text CSS class
-     *
      * @return $this
      */
     public function setEmptyTextClass(string $cssClass): static
@@ -1553,8 +1533,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Return empty text CSS class
-     *
-     * @return string
      */
     public function getEmptyTextClass(): ?string
     {
@@ -1587,8 +1565,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve totals
-     *
-     * @return \Maho\DataObject
      */
     public function getTotals(): ?Maho\DataObject
     {
@@ -1597,7 +1573,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set subtotals
-     *
      * @return $this
      */
     public function setCountSubTotals(bool $flag = true): static
@@ -1679,9 +1654,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return false;
     }
 
-    /**
-     * @return bool|$this
-     */
     public function isColumnGrouped(Mage_Adminhtml_Block_Widget_Grid_Column|string $column, ?bool $value = null): bool|static
     {
         if ($value === null) {
@@ -1742,8 +1714,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve colspan for empty cell
-     *
-     * @return int
      */
     public function getEmptyCellColspan(): float|int
     {
@@ -1760,7 +1730,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set label for empty cell
-     *
      * @return $this
      */
     public function setEmptyCellLabel(string $label): static

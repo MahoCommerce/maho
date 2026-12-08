@@ -78,8 +78,6 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
     public function getCustomer(): ?Mage_Customer_Model_Customer
     {
@@ -98,8 +96,6 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get active quote
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -147,8 +143,6 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Check if can apply msrp to totals
-     *
-     * @return bool
      */
     public function canApplyMsrp(): ?bool
     {

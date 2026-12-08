@@ -109,9 +109,6 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $stores;
     }
 
-    /**
-     * @return string
-     */
     public function getSwitchUrl(): ?string
     {
         if ($url = $this->getData('switch_url')) {
@@ -121,7 +118,6 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * @param string $varName
      * @return $this
      */
     public function setStoreVarName(?string $varName): static

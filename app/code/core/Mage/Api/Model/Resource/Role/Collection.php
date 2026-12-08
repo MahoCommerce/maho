@@ -26,7 +26,6 @@ class Mage_Api_Model_Resource_Role_Collection extends Mage_Core_Model_Resource_D
 
     /**
      * Aet user filter
-     *
      * @return $this
      */
     public function setUserFilter(int|string $userId): static
@@ -38,7 +37,6 @@ class Mage_Api_Model_Resource_Role_Collection extends Mage_Core_Model_Resource_D
 
     /**
      * Set roles filter
-     *
      * @return $this
      */
     public function setRolesFilter(): static

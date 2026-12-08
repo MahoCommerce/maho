@@ -43,17 +43,11 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
         return $this->getChildHtml('payment_info');
     }
 
-    /**
-     * @return Mage_Sales_Model_Order
-     */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
-    /**
-     * @return Mage_Sales_Model_Order_Invoice
-     */
     public function getCreditmemo(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_creditmemo');
@@ -71,8 +65,6 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
 
     /**
      * Get Creditmemo totals block html gor specific creditmemo
-     *
-     * @return  string
      */
     public function getTotalsHtml(Mage_Sales_Model_Order_Creditmemo $creditmemo): ?string
     {

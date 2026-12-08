@@ -56,8 +56,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
     protected function _getCurrentCustomer(): ?Mage_Customer_Model_Customer
     {
@@ -108,8 +106,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve wishlist item count (include config settings)
      * Used in top link menu only
-     *
-     * @return int
      */
     public function getItemCount(): ?int
     {
@@ -196,8 +192,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve url for adding product to wishlist
-     *
-     * @param int $itemId
      */
     public function getMoveFromCartUrl(int|string|null $itemId): string
     {
@@ -365,7 +359,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate count of wishlist items and put value to customer session.
      * Method called after wishlist modifications and trigger 'wishlist_items_renewed' event.
      * Depends from configuration.
-     *
      * @return $this
      */
     public function calculate(): static

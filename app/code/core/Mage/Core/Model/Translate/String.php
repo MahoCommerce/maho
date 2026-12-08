@@ -35,8 +35,6 @@ class Mage_Core_Model_Translate_String extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve string
-     *
-     * @return string
      */
     public function getString(): ?string
     {

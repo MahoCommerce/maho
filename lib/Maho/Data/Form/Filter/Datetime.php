@@ -20,8 +20,7 @@ class Datetime extends Date
     /**
      * Initialize filter with datetime format default
      *
-     * @param string $format    DateTime input/output format (now defaults to PHP datetime format)
-     * @param string $locale
+     * @param ?string $format    DateTime input/output format (now defaults to PHP datetime format)
      */
     public function __construct(?string $format = null, ?string $locale = null)
     {
@@ -33,7 +32,7 @@ class Datetime extends Date
      * Returns the result of filtering $value
      */
     #[\Override]
-    public function inputFilter(string $value): ?string
+    public function inputFilter(string $value): string
     {
         if ($value === '') {
             return $value;
@@ -58,7 +57,7 @@ class Datetime extends Date
      * Returns the result of filtering $value
      */
     #[\Override]
-    public function outputFilter(string $value): ?string
+    public function outputFilter(string $value): string
     {
         if ($value === '') {
             return $value;

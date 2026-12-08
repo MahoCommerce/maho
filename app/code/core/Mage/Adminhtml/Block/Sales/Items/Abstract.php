@@ -42,7 +42,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Add item renderer
-     *
      * @return $this
      */
     public function addItemRender(string $type, string $block, string $template): static
@@ -70,8 +69,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve item renderer block
-     *
-     * @param string $type
      */
     public function getItemRenderer(?string $type): Mage_Core_Block_Abstract
     {
@@ -94,9 +91,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve column renderer block
-     *
-     * @param string $compositePart
-     * @return false|Mage_Core_Block_Abstract
      */
     public function getColumnRenderer(string $column, ?string $compositePart = ''): Mage_Core_Block_Abstract|false
     {
@@ -132,8 +126,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve rendered item extra info html content
-     *
-     * @return string
      */
     public function getItemExtraInfoHtml(\Maho\DataObject $item): ?string
     {
@@ -150,7 +142,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * Retrieve rendered column html content
      *
      * @param string $column the column key
-     * @param string $field the custom item field
+     * @param ?string $field the custom item field
      */
     public function getColumnHtml(\Maho\DataObject $item, string $column, ?string $field = null): string
     {
@@ -177,8 +169,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve available order
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -248,9 +238,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Display base and regular prices with specified rounding precision
-     *
-     * @param   float $basePrice
-     * @param   float $price
      */
     public function displayRoundedPrices(?float $basePrice, ?float $price, int $precision = 2, bool $strong = false, string $separator = '<br>'): string
     {
@@ -404,8 +391,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Mage_Sales_Model_Order_Shipment
      */
     public function getSource(): Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Mage_Sales_Model_Order_Shipment|null
     {
@@ -414,8 +399,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve invoice model instance
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
     public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
@@ -436,8 +419,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Whether to show 'Return to stock' checkbox for item
-     * @param Mage_Sales_Model_Order_Creditmemo_Item $item
-     * @return bool
      */
     public function canReturnItemToStock(?Mage_Sales_Model_Order_Creditmemo_Item $item = null): ?bool
     {
@@ -457,8 +438,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     }
     /**
      * Whether to show 'Return to stock' column for item parent
-     * @param Mage_Sales_Model_Order_Creditmemo_Item $item
-     * @return bool
      */
     public function canParentReturnToStock(?Mage_Sales_Model_Order_Creditmemo_Item $item = null): ?bool
     {

@@ -22,9 +22,8 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     /**
      * Save Product Status per website
      *
-     * @param int $status
-     * @return $this
      * @throws Doctrine\DBAL\Exception
+     * @return $this
      */
     public function saveProductStatus(
         Mage_CatalogInventory_Model_Stock_Status $object,
@@ -177,7 +176,6 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
 
     /**
      * Add stock status to prepare index select
-     *
      * @return $this
      */
     public function addStockStatusToSelect(\Maho\Db\Select $select, Mage_Core_Model_Website $website): static
@@ -194,8 +192,6 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
 
     /**
      * Add stock status limitation to catalog product price index select object
-     *
-     * @param string|Maho\Db\Expr $websiteField
      * @return $this
      */
     public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, string|Maho\Db\Expr $entityField, string|int|\Maho\Db\Expr $websiteField): static
@@ -212,7 +208,6 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
 
     /**
      * Add only is in stock products filter to product collection
-     *
      * @return $this
      */
     public function addIsInStockFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static

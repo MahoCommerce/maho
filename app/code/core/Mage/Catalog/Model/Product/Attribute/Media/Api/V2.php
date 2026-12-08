@@ -17,8 +17,6 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api_V2 extends Mage_Catalog_Mod
 {
     /**
      * Prepare data to create or update image
-     *
-     * @param stdClass $data
      */
     #[\Override]
     protected function _prepareImageData(array|\stdClass $data): array

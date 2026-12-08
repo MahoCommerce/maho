@@ -48,9 +48,6 @@ class Simple extends DataObject
 
     /**
      * Insert data to template
-     *
-     * @param string $value
-     * @return string
      */
     public function filter(?string $value): ?string
     {

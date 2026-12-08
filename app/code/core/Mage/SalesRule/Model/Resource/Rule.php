@@ -68,7 +68,6 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Add customer group ids and website ids to rule data after load
-     *
      * @return $this
      */
     #[\Override]
@@ -86,7 +85,6 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Prepare sales rule's discount quantity
-     *
      * @return $this
      */
     #[\Override]
@@ -152,8 +150,6 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Retrieve coupon/rule uses for specified customer
-     *
-     * @return string
      */
     public function getCustomerUses(Mage_SalesRule_Model_Rule $rule, int $customerId): ?string
     {
@@ -225,8 +221,6 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Get rule label by specific store id
-     *
-     * @return string
      */
     public function getStoreLabel(int $ruleId, int $storeId): ?string
     {

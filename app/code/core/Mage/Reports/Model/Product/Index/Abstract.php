@@ -159,8 +159,6 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
 
     /**
      * Retrieve count of product index items
-     *
-     * @return int
      */
     public function getCount(): ?int
     {

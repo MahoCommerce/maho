@@ -48,7 +48,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Set attribute instance
-     *
      * @return $this
      */
     public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
@@ -59,8 +58,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
@@ -87,8 +84,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Get table name for the values of the attribute
-     *
-     * @return string
      */
     #[\Override]
     public function getTable(): ?string
@@ -173,7 +168,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * Validate object
      *
      * @param TModel $object
-     * @return $this|bool
      * @throws Mage_Eav_Exception|Mage_Core_Exception
      */
     public function validate(Maho\DataObject $object): bool|static

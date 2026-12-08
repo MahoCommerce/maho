@@ -44,7 +44,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
 
     /**
      * Retrieve quote store object
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -85,7 +84,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
 
     /**
      * Define Cooser Grid Columns and filters
-     *
      * @return $this
      */
     #[\Override]

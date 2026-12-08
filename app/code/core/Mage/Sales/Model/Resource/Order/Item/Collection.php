@@ -33,7 +33,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Assign parent items on after collection load
-     *
      * @return $this
      */
     #[\Override]
@@ -53,7 +52,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Set random items order
-     *
      * @return $this
      */
     public function setRandomOrder(): static
@@ -93,7 +91,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Filter collection by parent_item_id
-     *
      * @return $this
      */
     public function filterByParent(?int $parentId = null): static
@@ -108,7 +105,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Filter only available items.
-     *
      * @return $this
      */
     public function addAvailableFilter(): static

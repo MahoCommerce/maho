@@ -18,8 +18,8 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
     protected ?int $_maxPopularity = null;
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     protected function _loadTags(): static
     {
@@ -59,17 +59,11 @@ class Mage_Tag_Block_All extends Mage_Core_Block_Template
         return $this->_tags;
     }
 
-    /**
-     * @return int
-     */
     public function getMaxPopularity(): ?int
     {
         return $this->_maxPopularity;
     }
 
-    /**
-     * @return int
-     */
     public function getMinPopularity(): ?int
     {
         return $this->_minPopularity;

@@ -21,8 +21,6 @@ class Mage_Newsletter_Model_Resource_Template extends Mage_Core_Model_Resource_D
 
     /**
      * Load an object by template code
-     *
-     * @param string $templateCode
      * @return $this
      */
     public function loadByCode(Mage_Newsletter_Model_Template $object, ?string $templateCode): static

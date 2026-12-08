@@ -176,8 +176,8 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     /**
      * Validate uploaded file
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     protected function _validateUploadedFile(): static
     {
@@ -463,7 +463,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Return formatted option value for quote option
      *
      * @param string|null $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
     public function getFormattedOptionValue(?string $optionValue): ?string
@@ -612,7 +611,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Quote item to order item copy process
-     *
      * @return $this
      */
     public function copyQuoteToOrder(): static
@@ -781,7 +779,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Set url to custom option download controller
-     *
      * @return $this
      */
     public function setCustomOptionDownloadUrl(string $url): static

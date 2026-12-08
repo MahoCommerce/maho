@@ -211,8 +211,6 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Get tax class id for a product
-     *
-     * @return int
      */
     public function getTaxClassId(int $productId, Mage_Core_Model_Store $store): ?int
     {

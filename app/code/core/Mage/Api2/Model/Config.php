@@ -28,8 +28,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      * Constructor
      * Initializes XML for this configuration
      * Local cache configuration
-     *
-     * @param string|\Maho\Simplexml\Element|null $sourceData
      */
     public function __construct(Maho\Simplexml\Element|array|string|null $sourceData = null)
     {
@@ -119,8 +117,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Retrieve all resource groups from config files api2.xml
-     *
-     * @return \Maho\Simplexml\Element|false
      */
     public function getResourceGroups(): \Maho\Simplexml\Element|false
     {

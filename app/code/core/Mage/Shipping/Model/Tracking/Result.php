@@ -31,9 +31,6 @@ class Mage_Shipping_Model_Tracking_Result
         $this->_error = $error;
     }
 
-    /**
-     * @return string
-     */
     public function getError(): ?string
     {
         return $this->_error;

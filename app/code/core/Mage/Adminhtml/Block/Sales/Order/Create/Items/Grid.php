@@ -130,8 +130,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the subtotal
-     *
-     * @return float
      */
     public function getSubtotal(): float|int|null
     {
@@ -170,8 +168,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the discount amount
-     *
-     * @return float
      */
     public function getDiscountAmount(): ?float
     {

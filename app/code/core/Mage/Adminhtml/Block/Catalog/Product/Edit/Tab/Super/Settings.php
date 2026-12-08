@@ -40,8 +40,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
 
     /**
      * Retrieve currently edited product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -50,7 +48,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
 
     /**
      * Prepare form before rendering HTML
-     *
      * @return $this
      */
     #[\Override]

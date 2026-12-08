@@ -12,7 +12,6 @@ class Mage_Core_Model_Resource_Design_Package_Collection extends \Maho\DataObjec
 {
     /**
      * Load design package collection
-     *
      * @return $this
      */
     public function load(): static

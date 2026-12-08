@@ -32,8 +32,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Get data model
-     *
-     * @return Mage_Install_Model_Session|Mage_Install_Model_Installer_Data
      */
     public function getDataModel(): \Mage_Install_Model_Session|\Mage_Install_Model_Installer_Data|null
     {
@@ -74,8 +72,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Retrieve server checking result status
-     *
-     * @return bool
      */
     public function getServerCheckStatus(): ?bool
     {
@@ -103,7 +99,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Database installation
-     *
      * @return $this
      */
     public function installDb(): static

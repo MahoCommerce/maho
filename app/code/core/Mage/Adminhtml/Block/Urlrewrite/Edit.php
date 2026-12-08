@@ -110,7 +110,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Add edit form as child block and add appropriate buttons
-     *
      * @return $this
      */
     protected function _setFormChild(): static
@@ -187,8 +186,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Get current urlrewrite instance id
-     *
-     * @return int
      */
     public function getUrlrewriteId(): ?int
     {
@@ -197,8 +194,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Get current product instance id
-     *
-     * @return int
      */
     public function getProductId(): ?int
     {
@@ -207,8 +202,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Return current category instance id
-     *
-     * @return int
      */
     public function getCategoryId(): ?int
     {
@@ -226,8 +219,8 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
     /**
      * Update layout by specified mode code
      *
-     * @return $this
      * @see Mage_Adminhtml_Block_Urlrewrite_Selector
+     * @return $this
      */
     public function updateModeLayout(?string $mode = null): static
     {

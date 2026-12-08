@@ -109,7 +109,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set current store
-     *
      * @return $this
      */
     public function setStore(Mage_Core_Model_Store|string|int $store): static
@@ -120,7 +119,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set entity instance
-     *
      * @return $this
      */
     public function setEntity(Mage_Core_Model_Abstract $entity): static
@@ -134,8 +132,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set entity type instance
-     *
-     * @param Mage_Eav_Model_Entity_Type|string|int $entityType
      * @return $this
      */
     public function setEntityType(int|Mage_Eav_Model_Entity_Type|string|null $entityType): static
@@ -146,7 +142,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set form code
-     *
      * @return $this
      */
     public function setFormCode(string $formCode): static
@@ -157,8 +152,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Return current store instance
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -182,8 +175,6 @@ abstract class Mage_Eav_Model_Form
     /**
      * Return entity type instance
      * Return EAV entity type if entity type is not defined
-     *
-     * @return Mage_Eav_Model_Entity_Type
      */
     public function getEntityType(): ?Mage_Eav_Model_Entity_Type
     {
@@ -304,7 +295,7 @@ abstract class Mage_Eav_Model_Form
     /**
      * Extract data from request and return associative data array
      *
-     * @param string $scope the request scope
+     * @param ?string $scope the request scope
      * @param bool $scopeOnly search value only in scope or search value in global too
      * @return array<string, InputValue>
      */
@@ -414,7 +405,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Restore entity original data
-     *
      * @return $this
      */
     public function resetEntityData(): static
@@ -431,7 +421,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set is AJAX Request flag
-     *
      * @return $this
      */
     public function setIsAjaxRequest(bool $flag = true): static
@@ -450,7 +439,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set default attribute values for new entity
-     *
      * @return $this
      */
     public function initDefaultValues(): static

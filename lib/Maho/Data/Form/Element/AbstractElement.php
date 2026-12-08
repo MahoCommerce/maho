@@ -115,8 +115,7 @@ abstract class AbstractElement extends AbstractForm
 
     /**
      * Add form element
-     *
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     public function addElement(AbstractElement $element, string|false $after = false): static
@@ -136,9 +135,6 @@ abstract class AbstractElement extends AbstractForm
         return $this->_id;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): ?string
     {
         return $this->_type;
@@ -189,7 +185,6 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @param AbstractForm $form
      * @return $this
      */
     public function setForm(?AbstractForm $form): static
@@ -214,7 +209,6 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * @param string $class
      * @return $this
      */
     public function addClass(?string $class): static
@@ -226,7 +220,6 @@ abstract class AbstractElement extends AbstractForm
 
     /**
      * Remove CSS class
-     *
      * @return $this
      */
     public function removeClass(string $class): static
@@ -239,9 +232,6 @@ abstract class AbstractElement extends AbstractForm
         return $this;
     }
 
-    /**
-     * @param string $string
-     */
     protected function _escape(float|int|string|null $string): string
     {
         return htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8');
@@ -280,17 +270,11 @@ abstract class AbstractElement extends AbstractForm
         return $this;
     }
 
-    /**
-     * @return RendererInterface
-     */
     public function getRenderer(): ?RendererInterface
     {
         return $this->_renderer;
     }
 
-    /**
-     * @return string
-     */
     public function getElementHtml(): ?string
     {
         $html = '<input id="' . $this->getHtmlId() . '" name="' . $this->getName()
@@ -299,9 +283,6 @@ abstract class AbstractElement extends AbstractForm
         return $html;
     }
 
-    /**
-     * @return string
-     */
     public function getAfterElementHtml(): ?string
     {
         return $this->getData('after_element_html');
@@ -321,9 +302,6 @@ abstract class AbstractElement extends AbstractForm
         return $html;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultHtml(): ?string
     {
         $html = $this->getData('default_html');
@@ -336,9 +314,6 @@ abstract class AbstractElement extends AbstractForm
         return $html;
     }
 
-    /**
-     * @return string
-     */
     public function getHtml(): ?string
     {
         if ($this->getRequired()) {
@@ -381,9 +356,6 @@ abstract class AbstractElement extends AbstractForm
         return parent::serialize($attributes, $valueSeparator, $fieldSeparator, $quote);
     }
 
-    /**
-     * @return bool
-     */
     public function getReadonly(): ?bool
     {
         if ($this->hasData('readonly_disabled')) {
@@ -395,9 +367,6 @@ abstract class AbstractElement extends AbstractForm
         return $value === null ? null : (bool) $value;
     }
 
-    /**
-     * @return string
-     */
     public function getHtmlContainerId(): ?string
     {
         if ($this->hasData('container_id')) {

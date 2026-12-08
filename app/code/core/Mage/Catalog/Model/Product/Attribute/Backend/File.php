@@ -50,7 +50,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
 
     /**
      * Save uploaded file and set its name to product attribute
-     *
      * @return $this
      */
     #[\Override]
@@ -129,7 +128,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
 
     /**
      * After load method - no special handling needed for files
-     *
      * @return $this
      */
     #[\Override]
@@ -140,7 +138,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
 
     /**
      * Before delete - remove the physical file
-     *
      * @return $this
      */
     #[\Override]

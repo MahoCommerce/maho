@@ -22,8 +22,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
 
     /**
      * Retrieve disable auto group change element HTML ID
-     *
-     * @return string
      */
     protected function _getDisableAutoGroupChangeElementHtmlId(): ?string
     {

@@ -51,7 +51,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
 
     /**
      * Set interval
-     *
      * @return $this
      */
     public function setInterval(DateTime $from, DateTime $to): static
@@ -176,7 +175,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
 
     /**
      * Init report
-     *
      * @return $this
      */
     public function initReport(string $modelClass): static

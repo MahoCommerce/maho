@@ -24,9 +24,6 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
         return $helper->getConfig($key);
     }
 
-    /**
-     * @return string
-     */
     public function getFieldIdFormat(): ?string
     {
         if (!$this->hasData('field_id_format')) {
@@ -35,9 +32,6 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
         return $this->getData('field_id_format');
     }
 
-    /**
-     * @return string
-     */
     public function getFieldNameFormat(): ?string
     {
         if (!$this->hasData('field_name_format')) {
@@ -58,8 +52,6 @@ class Mage_Customer_Block_Widget_Abstract extends Mage_Core_Block_Template
 
     /**
      * Retrieve customer attribute instance
-     *
-     * @return Mage_Customer_Model_Attribute|false
      */
     protected function _getAttribute(string $attributeCode): false|Mage_Customer_Model_Attribute
     {

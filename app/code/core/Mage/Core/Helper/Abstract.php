@@ -93,7 +93,7 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Check whether the module output is enabled in Configuration
      *
-     * @param string $moduleName Full module name
+     * @param ?string $moduleName Full module name
      */
     public function isModuleOutputEnabled(?string $moduleName = null): bool
     {
@@ -109,7 +109,7 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Check is module exists and enabled in global config.
      *
-     * @param string $moduleName the full module name, example Mage_Core
+     * @param ?string $moduleName the full module name, example Mage_Core
      */
     public function isModuleEnabled(?string $moduleName = null): bool
     {
@@ -178,8 +178,6 @@ abstract class Mage_Core_Helper_Abstract
      *
      * Repeat the pass until the result does not change: the decode after strip_tags() can make
      * new tags from encoded markup, such as "&lt;img&gt;".
-     *
-     * @param   string $html
      */
     public function removeTags(int|string|null $html): string
     {
@@ -297,8 +295,6 @@ abstract class Mage_Core_Helper_Abstract
     /**
      * Escape quotes inside html attributes
      * Use $addSlashes = false for escaping js that inside html attribute (onClick, onSubmit etc)
-     *
-     * @param string $data
      */
     public function quoteEscape(?string $data, bool $addSlashes = false): string
     {
@@ -332,8 +328,6 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      * Retrieve layout model object
-     *
-     * @return Mage_Core_Model_Layout
      */
     public function getLayout(): ?Mage_Core_Model_Layout
     {
@@ -342,8 +336,6 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      *  base64_encode() for URLs encoding
-     *
-     *  @param    string $url
      */
     public function urlEncode(?string $url): string
     {
@@ -352,8 +344,6 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      *  base64_decode() for URLs decoding
-     *
-     *  @param    string $url
      */
     public function urlDecode(?string $url): string
     {
@@ -362,8 +352,6 @@ abstract class Mage_Core_Helper_Abstract
 
     /**
      *  base64_decode() and escape quotes in url
-     *
-     *  @param    string $url
      */
     public function urlDecodeAndEscape(?string $url): string
     {

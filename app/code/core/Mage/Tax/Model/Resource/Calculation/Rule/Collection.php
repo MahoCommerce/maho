@@ -39,7 +39,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Join tax data to collection
-     *
      * @return $this
      */
     protected function _add(string $itemTable, string $primaryJoinField, string $secondaryJoinField, string $titleField, string $dataField): static
@@ -80,7 +79,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add product tax classes to result
-     *
      * @return $this
      */
     public function addProductTaxClassesToResult(): static
@@ -90,7 +88,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add customer tax classes to result
-     *
      * @return $this
      */
     public function addCustomerTaxClassesToResult(): static
@@ -100,7 +97,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add rates to result
-     *
      * @return $this
      */
     public function addRatesToResult(): static

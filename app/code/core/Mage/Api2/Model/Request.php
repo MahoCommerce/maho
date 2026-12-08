@@ -44,8 +44,6 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
      * If a $uri is passed, the object will attempt to populate itself using
      * that information.
      * Override parent class to allow object instance get via Mage::getSingleton()
-     *
-     * @param string $uri
      */
     public function __construct(Symfony\Component\HttpFoundation\Request|string|null $uri = null)
     {
@@ -233,8 +231,6 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Retrieve resource type
-     *
-     * @return string
      */
     public function getResourceType(): ?string
     {
@@ -244,8 +240,6 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get Version header from headers
-     *
-     * @return string
      */
     public function getVersion(): string|false
     {

@@ -22,7 +22,6 @@ class Mage_Customer_Model_Resource_Address extends Mage_Eav_Model_Entity_Abstrac
 
     /**
      * Set default shipping to address
-     *
      * @return $this
      */
     #[\Override]
@@ -48,7 +47,6 @@ class Mage_Customer_Model_Resource_Address extends Mage_Eav_Model_Entity_Abstrac
 
     /**
      * Remove a deleted address from the default billing and shipping address of its customer.
-     *
      * @return $this
      */
     #[\Override]

@@ -18,7 +18,6 @@ class Mage_Sales_Model_Resource_Report_Refunded extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate Refunded data
-     *
      * @return $this
      */
     public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
@@ -37,7 +36,6 @@ class Mage_Sales_Model_Resource_Report_Refunded extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate refunded data by order created at as period
-     *
      * @return $this
      */
     protected function _aggregateByOrderCreatedAt(?string $from, ?string $to): static
@@ -129,7 +127,6 @@ class Mage_Sales_Model_Resource_Report_Refunded extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate refunded data by creditmemo created at as period
-     *
      * @return $this
      */
     protected function _aggregateByRefundCreatedAt(?string $from, ?string $to): static

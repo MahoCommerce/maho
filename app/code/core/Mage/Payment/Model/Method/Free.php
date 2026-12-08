@@ -45,8 +45,8 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
      * isAvailable() runs only when the payment data is imported. The order can be placed later
      * without a new import, after the cart total went up.
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     public function validate(): static

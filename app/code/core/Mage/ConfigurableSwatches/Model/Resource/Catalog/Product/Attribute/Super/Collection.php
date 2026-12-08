@@ -26,7 +26,6 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
 
     /**
      * Attach (join) info from eav_attribute table
-     *
      * @return $this
      */
     public function attachEavAttributes(): static
@@ -46,7 +45,6 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
 
     /**
      * Set store ID
-     *
      * @return $this
      */
     public function setStoreId(int $storeId): static
@@ -66,7 +64,6 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
 
     /**
      * Bypass parent _afterLoad() -- parent depends on single product context
-     *
      * @return $this
      */
     #[\Override]
@@ -79,7 +76,6 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
 
     /**
      * Load attribute option labels for current store and default (fallback)
-     *
      * @return $this
      */
     protected function _loadOptionLabels(): static

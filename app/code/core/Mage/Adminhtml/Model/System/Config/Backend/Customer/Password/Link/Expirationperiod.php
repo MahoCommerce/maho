@@ -14,7 +14,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Password_Link_Expirati
 {
     /**
      * Validate expiration period value before saving
-     *
      * @return $this
      */
     #[\Override]

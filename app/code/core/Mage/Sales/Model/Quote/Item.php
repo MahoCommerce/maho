@@ -75,7 +75,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Quote Item Before Save prepare data process
-     *
      * @return $this
      */
     #[\Override]
@@ -83,16 +82,13 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     {
         parent::_beforeSave();
         $this->setIsVirtual($this->getProduct()->getIsVirtual());
-        if ($this->getQuote()) {
-            $this->setQuoteId($this->getQuote()->getId());
-        }
+        $this->setQuoteId($this->getQuote()->getId());
         return $this;
     }
 
     /**
      * Declare quote model object
-     *
-     * @return  $this
+     * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
@@ -105,11 +101,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Retrieve quote model object
-     *
-     * @return Mage_Sales_Model_Quote
      */
     #[\Override]
-    public function getQuote(): ?Mage_Sales_Model_Quote
+    public function getQuote(): Mage_Sales_Model_Quote
     {
         $this->_quote ??= Mage::getModel('sales/quote')->load($this->getQuoteId());
         return $this->_quote;
@@ -135,8 +129,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Adding quantity to quote item
-     *
-     * @param float $qty
      * @return $this
      */
     public function addQty(?float $qty): static
@@ -167,7 +159,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
         Mage::dispatchEvent('sales_quote_item_qty_set_after', ['item' => $this]);
 
-        if ($this->getQuote() && $this->getQuote()->getIgnoreOldQty()) {
+        if ($this->getQuote()->getIgnoreOldQty()) {
             return $this;
         }
         if ($this->getUseOldQty()) {
@@ -226,10 +218,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     #[\Override]
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {
-        if ($this->getQuote()) {
-            $product->setStoreId($this->getQuote()->getStoreId());
-            $product->setCustomerGroupId($this->getQuote()->getCustomerGroupId());
-        }
+        $product->setStoreId($this->getQuote()->getStoreId());
+        $product->setCustomerGroupId($this->getQuote()->getCustomerGroupId());
         $this->setData('product', $product)
             ->setProductId($product->getId())
             ->setProductType($product->getTypeId())
@@ -262,8 +252,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Retrieve product model object associated with item.
      * A custom line gets a product that exists in memory only.
-     *
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
     public function getProduct(): ?Mage_Catalog_Model_Product
@@ -426,8 +414,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Return real product type of item
-     *
-     * @return string
      */
     public function getRealProductType(): ?string
     {
@@ -534,7 +520,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      *Remove option from item options
-     *
      * @return $this
      */
     public function removeOption(string $code): static
@@ -548,8 +533,7 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Register option code
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _addOptionCode(Mage_Sales_Model_Quote_Item_Option $option): static
     {
@@ -589,7 +573,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Save item options
-     *
      * @return $this
      */
     protected function _saveItemOptions(): static
@@ -674,7 +657,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Sets flag, whether this quote item has some error associated with it.
-     *
      * @return $this
      */
     protected function _setHasError(bool $flag): static
@@ -704,7 +686,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Clears list of errors, associated with this quote item.
      * Also automatically removes error-flag from oneself.
-     *
      * @return $this
      */
     protected function _clearErrorInfo(): static

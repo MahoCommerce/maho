@@ -128,7 +128,6 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
 
     /**
      * Clean recipients data from object
-     *
      * @return $this
      */
     public function clearRecipients(): static

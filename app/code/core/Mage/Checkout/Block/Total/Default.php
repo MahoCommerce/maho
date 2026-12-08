@@ -31,8 +31,6 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
 
     /**
      * Get style assigned to total object
-     *
-     * @return string
      */
     public function getStyle(): ?string
     {
@@ -51,9 +49,6 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
         return $this;
     }
 
-    /**
-     * @return Mage_Core_Model_Store
-     */
     public function getStore(): ?Mage_Core_Model_Store
     {
         return $this->_store;

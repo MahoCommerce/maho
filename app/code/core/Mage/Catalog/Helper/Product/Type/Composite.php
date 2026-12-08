@@ -15,9 +15,6 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
 
     /**
      * Calculation real price
-     *
-     * @param float $price
-     * @param bool $isPercent
      */
     public function preparePrice(Mage_Catalog_Model_Product $product, ?float $price, ?bool $isPercent = false, ?int $storeId = null): string
     {
@@ -30,9 +27,6 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
 
     /**
      * Calculation price before special price
-     *
-     * @param float $price
-     * @param bool $isPercent
      */
     public function prepareOldPrice(Mage_Catalog_Model_Product $product, ?float $price, ?bool $isPercent = false, ?int $storeId = null): string
     {
@@ -45,8 +39,6 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
 
     /**
      * Replace ',' on '.' for js
-     *
-     * @param float $price
      */
     public function registerJsPrice(?float $price): string
     {

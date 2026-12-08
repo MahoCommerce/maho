@@ -39,7 +39,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Grid extends Mage_Adminh
 
     /**
      * Define grid columns
-     *
      * @return $this
      */
     #[\Override]
@@ -86,7 +85,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Grid extends Mage_Adminh
 
     /**
      * Configure grid mass actions
-     *
      * @return $this
      */
     #[\Override]

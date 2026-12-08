@@ -23,7 +23,6 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
 
     /**
      * Set link select
-     *
      * @return $this
      */
     protected function _setLinkSelect(Maho\Db\Select $select): static
@@ -35,7 +34,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
     /**
      * Get link select
      *
-     * @return Maho\Db\Select $select
+     * @return ?Maho\Db\Select $select
      */
     protected function _getLinkSelect(): ?Maho\Db\Select
     {

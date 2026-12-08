@@ -39,8 +39,6 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Retrieve Url for specified category
-     *
-     * @return string
      */
     public function getCategoryUrl(Mage_Catalog_Model_Category $category): ?string
     {

@@ -39,7 +39,6 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
 
     /**
      * Setter
-     *
      * @return $this
      */
     public function setStoreId(int $storeId): static
@@ -50,8 +49,6 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
 
     /**
      * Getter
-     *
-     * @return int
      */
     public function getStoreId(): ?int
     {
@@ -60,8 +57,6 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
 
     /**
      * Load variable by code
-     *
-     * @param string $code
      * @return $this
      */
     public function loadByCode(?string $code): static
@@ -74,9 +69,6 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
 
     /**
      * Return variable value depend on given type
-     *
-     * @param string $type
-     * @return string
      */
     public function getValue(?string $type = null): ?string
     {

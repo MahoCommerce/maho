@@ -293,9 +293,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         return $html;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Category|false
-     */
     public function getCurrentCategory(): Mage_Catalog_Model_Category|false
     {
         if (Mage::getSingleton('catalog/layer')) {

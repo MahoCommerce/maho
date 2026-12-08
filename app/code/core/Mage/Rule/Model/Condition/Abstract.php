@@ -150,9 +150,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $this->_defaultOperatorOptions;
     }
 
-    /**
-     * @return \Maho\Data\Form
-     */
     public function getForm(): ?Maho\Data\Form
     {
         return $this->getRule()->getForm();
@@ -300,7 +297,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * Add the attributes that this condition validates to $productCollection.
      *
      * A condition on products overrides it. Every other condition adds nothing.
-     *
      * @return $this
      */
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
@@ -775,9 +771,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
     /**
      * Case and type insensitive comparison of values
-     *
-     * @param string|int|float $validatedValue
-     * @param string|int|float $value
      */
     protected function _compareValues(bool|float|int|string|null $validatedValue, bool|float|int|string|null $value, bool $strict = true): bool
     {
@@ -799,8 +792,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
     /**
      * Retrieve operator for php validation
-     *
-     * @return string|false|null
      */
     public function getOperatorForValidate(): false|string|null
     {

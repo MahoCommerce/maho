@@ -163,9 +163,6 @@ EndSCRIPT;
         return $html;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
     public function getName(): ?string
     {

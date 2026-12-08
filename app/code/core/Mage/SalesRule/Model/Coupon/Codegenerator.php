@@ -38,11 +38,9 @@ class Mage_SalesRule_Model_Coupon_Codegenerator extends \Maho\DataObject impleme
 
     /**
      * Retrieve delimiter
-     *
-     * @return string
      */
     #[\Override]
-    public function getDelimiter(): ?string
+    public function getDelimiter(): string
     {
         return ($this->getData('delimiter') ?: '-');
     }

@@ -48,8 +48,6 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
     /**
      * Get option text from frontend model by option id
-     *
-     * @param   int|string $optionId
      */
     protected function _getOptionText(int|string|null $optionId): bool|string
     {
@@ -225,8 +223,6 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
 
     /**
      * Check whether specified attribute can be used in LN
-     *
-     * @return int
      */
     protected function _getIsFilterableAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): ?int
     {

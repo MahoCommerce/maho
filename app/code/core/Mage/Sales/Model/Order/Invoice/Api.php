@@ -100,7 +100,6 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
      * @param string $comment
      * @param bool $notifyCustomer
      * @param bool $includeComment
-     * @return string
      */
     public function create(mixed $orderIncrementId, mixed $itemsQty = [], mixed $comment = null, mixed $notifyCustomer = false, mixed $includeComment = false): ?string
     {

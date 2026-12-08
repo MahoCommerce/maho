@@ -88,8 +88,6 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Get contents of export file.
-     *
-     * @return string
      */
     public function getContents(): false|string
     {

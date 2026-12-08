@@ -30,8 +30,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {

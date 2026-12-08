@@ -29,8 +29,6 @@ class Mage_Payment_Block_Form_Banktransfer extends Mage_Payment_Block_Form
 
     /**
      * Get instructions text from config
-     *
-     * @return string
      */
     public function getInstructions(): ?string
     {

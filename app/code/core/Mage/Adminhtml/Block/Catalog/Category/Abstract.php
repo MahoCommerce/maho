@@ -52,8 +52,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve current category instance
-     *
-     * @return Mage_Catalog_Model_Category
      */
     public function getCategory(): ?Mage_Catalog_Model_Category
     {
@@ -103,7 +101,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Return current store requested in URL
      *
-     * @return Mage_Core_Model_Store
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getStore(): ?Mage_Core_Model_Store
@@ -143,8 +140,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
      * Root node will be store's root category, or Mage_Catalog_Model_Category::TREE_ROOT_ID if no store is requested
      * If $parentNodeCategory is given, call will be forwarded to self::getNode() and root will not be registered
      *
-     * @param Mage_Catalog_Model_Category|int|string $parentNodeCategory
-     * @param int $recursionLevel how many levels to load
+     * @param ?int $recursionLevel how many levels to load
      */
     public function getRoot(int|Mage_Catalog_Model_Category|string|null $parentNodeCategory = null, ?int $recursionLevel = null): ?Maho\Data\Tree\Node
     {
@@ -246,7 +242,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
     /**
      * Get category tree with specified category as the root
      *
-     * @param int $recursionLevel how many levels to load
+     * @param ?int $recursionLevel how many levels to load
      */
     public function getNode(Mage_Catalog_Model_Category $parentNodeCategory, ?int $recursionLevel = null): ?\Maho\Data\Tree\Node
     {
@@ -275,8 +271,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Load category collection for adding data to tree nodes
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
     public function getCategoryCollection(): ?Mage_Catalog_Model_Resource_Category_Collection
     {
@@ -309,8 +303,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
 
     /**
      * Get category children as JSON
-     *
-     * @param Mage_Catalog_Model_Category|int|string $parentNodeCategory
      */
     public function getTreeJson(int|Mage_Catalog_Model_Category|string|null $parentNodeCategory = null): string
     {

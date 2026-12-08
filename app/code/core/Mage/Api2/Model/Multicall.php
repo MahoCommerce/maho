@@ -36,7 +36,6 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Make call to specified subresource with data from request
-     *
      * @return $this
      */
     protected function _callSubresource(Mage_Core_Model_Config_Element $subresource): static
@@ -68,7 +67,6 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Make internal call to specified subresource on with specified data via API2 server
-     *
      * @return $this
      */
     protected function _internalCall(Mage_Core_Model_Config_Element $subresource, array $requestData): static
@@ -138,8 +136,6 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Generate subresource uri
-     *
-     * @param string $parentResourceIdFieldName
      */
     protected function _createSubresourceUri(string $subresourceName, ?string $parentResourceIdFieldName = null): string
     {

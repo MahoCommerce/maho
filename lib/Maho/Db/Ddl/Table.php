@@ -273,7 +273,7 @@ class Table
      * @param string $type the column data type
      * @param string|int|array<int|string, int|string>|null $size the column length
      * @param array<string, string|int|float|bool|\Maho\Db\Expr|null> $options array of additional options
-     * @param string $comment column description
+     * @param ?string $comment column description
      * @throws \Maho\Db\Exception
      */
     public function addColumn(string $name, string $type, string|int|array|null $size = null, array $options = [], ?string $comment = null): self
@@ -411,8 +411,8 @@ class Table
      * @param string $column        the foreign key column name
      * @param string $refTable      the reference table name
      * @param string $refColumn     the reference table column name
-     * @param string $onDelete      the action on delete row
-     * @param string $onUpdate      the action on update
+     * @param ?string $onDelete      the action on delete row
+     * @param ?string $onUpdate      the action on update
      * @throws \Maho\Db\Exception
      */
     public function addForeignKey(string $fkName, string $column, string $refTable, string $refColumn, ?string $onDelete = null, ?string $onUpdate = null): self

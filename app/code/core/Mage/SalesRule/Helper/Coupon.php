@@ -72,8 +72,6 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get default coupon code prefix
-     *
-     * @return string
      */
     public function getDefaultPrefix(): ?string
     {
@@ -82,8 +80,6 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get default coupon code suffix
-     *
-     * @return string
      */
     public function getDefaultSuffix(): ?string
     {

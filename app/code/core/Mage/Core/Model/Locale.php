@@ -136,8 +136,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Set locale
-     *
-     * @param   string $locale
      */
     public function setLocale(?string $locale = null): self
     {
@@ -541,8 +539,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     /**
      * Retrieve time format pattern for display purposes (ICU pattern)
      * Use this for frontend forms, user interfaces, display formatting
-     *
-     * @param   string $type
      */
     public function getTimeFormat(?string $type = null): string
     {
@@ -576,7 +572,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     /**
      * @see utcToStore()
      * @see storeToUtc()
-     * @param string             $part
      */
     #[\Deprecated(message: 'since 26.5 Use utcToStore() or storeToUtc() instead')]
     public function date(string|int|DateTime|DateTimeImmutable|null $date = null, ?string $part = null, ?string $locale = null, bool $useTimezone = true): DateTime
@@ -1196,8 +1191,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * types of information.
      * For detailed information about the types look into the documentation
      *
-     * @param  string             $path   (Optional) Type of information to return
-     * @param  string             $value  (Optional) Value for detail list
+     * @param  ?string             $path   (Optional) Type of information to return
+     * @param  ?string             $value  (Optional) Value for detail list
      * @return ($path is 'language'|'script'|'country'|'territory'|'currency'|'currencytoname'|'currencysymbol'|'dateinterval'
      *     ? array<string, string>
      *     : ($path is 'timezone'
@@ -1415,7 +1410,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * For detailed information about the types look into the documentation
      *
      * @param  string             $value  Name to get detailed information about
-     * @param  string             $path   (Optional) Type of information to return
+     * @param  ?string             $path   (Optional) Type of information to return
      * @return string|false The wished information in the given language
      */
     public function getTranslation(string $value, ?string $path = null, ?string $locale = null): string|false
@@ -1483,8 +1478,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * Returns the localized country name
      *
      * @param string $countryId Country to get detailed information about
-     * @param string $locale Locale to get translation for, or system locale if null
-     * @return false|string
+     * @param ?string $locale Locale to get translation for, or system locale if null
      */
     public function getCountryTranslation(string $countryId, ?string $locale = null): string|false
     {

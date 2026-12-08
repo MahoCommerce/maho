@@ -12,7 +12,6 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
 {
     /**
      * Collect address subtotal
-     *
      * @return $this
      */
     #[\Override]
@@ -98,7 +97,6 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
 
     /**
      * Remove item
-     *
      * @return $this
      */
     protected function _removeItem(Mage_Sales_Model_Quote_Address $address, Mage_Core_Model_Abstract $item): static
@@ -112,7 +110,6 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
 
     /**
      * Assign subtotal amount and label to address object
-     *
      * @return $this
      */
     #[\Override]

@@ -183,8 +183,6 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * Build the ACL of the session again when the acl_version of $user is not the version that the
      * session used for its ACL. Mage_Admin_Model_Resource_User::bumpAclVersion() changes the version,
      * so each session of the user gets the new permissions, not only the first one.
-     *
-     * @param  Mage_Admin_Model_User $user
      * @return $this
      */
     public function refreshAcl(?Mage_Admin_Model_User $user = null): static
@@ -239,9 +237,6 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * Mage::getSingleton('admin/session')->isAllowed('admin/catalog')
      * Mage::getSingleton('admin/session')->isAllowed('catalog')
-     *
-     * @param   string $resource
-     * @param   string $privilege
      */
     public function isAllowed(?string $resource, ?string $privilege = null): bool
     {
@@ -277,8 +272,6 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Check if it is the first page after successful login
-     *
-     * @return bool
      */
     public function isFirstPageAfterLogin(): ?bool
     {

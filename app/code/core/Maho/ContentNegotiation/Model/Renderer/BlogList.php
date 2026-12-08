@@ -18,7 +18,7 @@ class Maho_ContentNegotiation_Model_Renderer_BlogList extends Maho_ContentNegoti
     public const int POSTS_LIMIT = 100;
 
     #[\Override]
-    public function render(): ?string
+    public function render(): string
     {
         $category = $this->getCategory();
         $title = $category === null ? $this->__('Blog') : (string) $category->getName();

@@ -107,8 +107,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $opt;
     }
 
-    /**
-     */
     public function getAttributeName(): ?string
     {
         return $this->getAttributeOption()[$this->getAttribute()] ?? null;
@@ -164,9 +162,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $opt;
     }
 
-    /**
-     * @return string
-     */
     public function getValueName(): ?string
     {
         $value = $this->getValue();

@@ -343,7 +343,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Add new export type to grid
-     *
      * @return $this
      */
     #[\Override]

@@ -52,7 +52,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Process produce delete
      * If the deleted product was found in a composite product(s) update it
-     *
      * @return $this
      */
     public function catalogProductDelete(Mage_Index_Model_Event $event): static
@@ -117,7 +116,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * Process product save.
      * Method is responsible for index support
      * when product was saved and changed attribute(s) has an effect on price.
-     *
      * @return $this
      */
     public function catalogProductSave(Mage_Index_Model_Event $event): static
@@ -176,7 +174,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Process product mass update action
-     *
      * @return $this
      */
     public function catalogProductMassAction(Mage_Index_Model_Event $event): static
@@ -340,7 +337,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Rebuild all index data
-     *
      * @return $this
      */
     #[\Override]
@@ -508,7 +504,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Prepare website current dates table
-     *
      * @return $this
      */
     protected function _prepareWebsiteDateTable(): static

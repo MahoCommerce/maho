@@ -69,9 +69,6 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
            ->setCollection($this->_getProductCollection());
     }
 
-    /**
-     * @return Mage_CatalogSearch_Model_Resource_Advanced_Collection
-     */
     protected function _getProductCollection(): ?Mage_CatalogSearch_Model_Resource_Advanced_Collection
     {
         return $this->getSearchModel()->getProductCollection();
@@ -82,9 +79,6 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
         return Mage::getSingleton('catalogsearch/advanced');
     }
 
-    /**
-     * @return int
-     */
     public function getResultCount(): ?int
     {
         if (!$this->getData('result_count')) {

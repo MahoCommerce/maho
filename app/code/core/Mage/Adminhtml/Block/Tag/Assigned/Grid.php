@@ -45,8 +45,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Store getter
-     *
-     * @return Mage_Core_Model_Store
      */
     protected function _getStore(): ?Mage_Core_Model_Store
     {
@@ -79,7 +77,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve Products Collection
-     *
      * @return $this
      */
     #[\Override]

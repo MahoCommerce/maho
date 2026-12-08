@@ -57,8 +57,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Properties extends Ma
 
     /**
      * Getter
-     *
-     * @return Mage_Widget_Model_Widget_Instance
      */
     public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {

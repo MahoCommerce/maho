@@ -65,7 +65,6 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
 
     /**
      * Add entity attribute. Overwrited for flat entities support
-     *
      * @return $this
      */
     #[\Override]

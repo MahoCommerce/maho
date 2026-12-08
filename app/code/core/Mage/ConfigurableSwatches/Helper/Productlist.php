@@ -88,8 +88,6 @@ class Mage_ConfigurableSwatches_Helper_Productlist extends Mage_Core_Helper_Abst
 
     /**
      * Get the model of the first attribute of getSwatchAttributeIds()
-     *
-     * @return Mage_Catalog_Model_Product_Type_Configurable_Attribute|Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
     public function getSwatchAttribute(): Mage_Catalog_Model_Product_Type_Configurable_Attribute|Mage_Eav_Model_Entity_Attribute_Abstract|false
     {

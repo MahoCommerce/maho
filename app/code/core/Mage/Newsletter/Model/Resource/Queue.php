@@ -170,7 +170,6 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Links queue to store
-     *
      * @return $this
      */
     public function setStores(Mage_Newsletter_Model_Queue $queue): static

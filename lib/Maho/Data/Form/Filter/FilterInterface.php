@@ -20,8 +20,6 @@ interface FilterInterface
 
     /**
      * Returns the result of filtering $value
-     *
-     * @return string
      */
     public function outputFilter(string $value): ?string;
 }

@@ -17,8 +17,6 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
 
     /**
      * Retrieve format type object
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
     public function getType(): ?Maho\DataObject
@@ -33,9 +31,6 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getFormat(?Mage_Customer_Model_Address_Abstract $address = null): ?string
     {
         $countryFormat = is_null($address)
@@ -156,8 +151,6 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
 
     /**
      * Get address template data without url and js code
-     * @param string $data
-     * @return string
      */
     protected function _prepareAddressTemplateData(?string $data): ?string
     {

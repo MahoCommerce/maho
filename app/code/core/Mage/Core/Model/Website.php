@@ -252,8 +252,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve number groups in a website
-     *
-     * @return int
      */
     public function getGroupsCount(): ?int
     {
@@ -265,8 +263,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve default group model
-     *
-     * @return Mage_Core_Model_Store_Group|false
      */
     public function getDefaultGroup(): Mage_Core_Model_Store_Group|false
     {
@@ -400,18 +396,12 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
         return implode('-', [$this->getWebsiteId(), $this->getGroupId(), $this->getStoreId()]);
     }
 
-    /**
-     * @return int
-     */
     public function getDefaultGroupId(): ?int
     {
         $value = $this->getData('default_group_id');
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return string
-     */
     public function getCode(): ?string
     {
         return $this->_getData('code');
@@ -426,7 +416,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * rewrite in order to clear configuration cache
-     *
      * @return $this
      */
     #[\Override]
@@ -458,8 +447,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve website base currency
-     *
-     * @return Mage_Directory_Model_Currency
      */
     public function getBaseCurrency(): ?Mage_Directory_Model_Currency
     {
@@ -473,8 +460,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Default Website Store or null
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getDefaultStore(): ?Mage_Core_Model_Store
     {
@@ -496,8 +481,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Get/Set isReadOnly flag
-     *
-     * @param bool $value
      */
     public function isReadOnly(?bool $value = null): bool
     {

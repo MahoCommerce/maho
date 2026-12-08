@@ -82,7 +82,6 @@ class Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default extends Mage_Ca
 
     /**
      * Set Product Type Composite flag
-     *
      * @return $this
      */
     #[\Override]

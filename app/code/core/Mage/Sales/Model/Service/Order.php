@@ -35,9 +35,6 @@ class Mage_Sales_Model_Service_Order
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Order
-     */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;

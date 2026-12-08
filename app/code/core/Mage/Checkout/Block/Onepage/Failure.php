@@ -10,8 +10,6 @@
 
 class Mage_Checkout_Block_Onepage_Failure extends Mage_Core_Block_Template
 {
-    /**
-     */
     public function getRealOrderId(): ?string
     {
         return Mage::getSingleton('checkout/session')->getLastRealOrderId();
@@ -19,8 +17,6 @@ class Mage_Checkout_Block_Onepage_Failure extends Mage_Core_Block_Template
 
     /**
      *  Payment custom error message
-     *
-     *  @return   string
      */
     public function getErrorMessage(): ?string
     {

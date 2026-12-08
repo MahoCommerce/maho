@@ -326,7 +326,6 @@ class Mysql extends AbstractPdoAdapter
      *
      * @throws \PDOException
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_query(string $sql): \Maho\Db\Statement\Pdo\Mysql
     {
         $lostConnectionMessage = 'SQLSTATE[HY000]: General error: 2013 Lost connection to MySQL server during query';
@@ -359,10 +358,8 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Run RAW query and Fetch First row
      *
-     * @param string|int $field
      * @return array<string, DbValue>|string|int|false
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_fetchRow(string $sql, string|int|null $field = null): array|string|int|false
     {
         $result = $this->raw_query($sql);
@@ -634,7 +631,6 @@ class Mysql extends AbstractPdoAdapter
      *
      * @return list<\Maho\Db\Statement\Pdo\Mysql>
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function multi_query(string $sql): array
     {
         ##$result = $this->raw_query($sql);
@@ -1710,7 +1706,6 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Modify the column definition by data from describe table
      *
-     * @param string $schemaName
      * @return $this
      */
     #[\Override]
@@ -1736,7 +1731,7 @@ class Mysql extends AbstractPdoAdapter
      * Retrieve column data type by data from describe table
      */
     #[\Override]
-    protected function _getColumnTypeByDdl(array $column): ?string
+    protected function _getColumnTypeByDdl(array $column): string
     {
         $dataType = strtolower($column['DATA_TYPE'] ?? '');
         switch ($dataType) {
@@ -1800,8 +1795,6 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Change table storage engine
-     *
-     * @param string $schemaName
      */
     public function changeTableEngine(string $tableName, string $engine, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
@@ -2360,7 +2353,7 @@ class Mysql extends AbstractPdoAdapter
      * Retrieve column definition fragment
      *
      * @param array<string, scalar|\Maho\Db\Expr|array<string, bool|int|string>|null> $options
-     * @param string $ddlType Table DDL Column type constant
+     * @param ?string $ddlType Table DDL Column type constant
      * @throws \Maho\Exception
      * @throws \Maho\Db\Exception
      */
@@ -3018,8 +3011,8 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Generate fragment of SQL, that check condition and return true or false value
      *
-     * @param string $true  true value
-     * @param string $false false value
+     * @param \Maho\Db\Expr|string $true  true value
+     * @param \Maho\Db\Expr|string $false false value
      */
     #[\Override]
     public function getCheckSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, \Maho\Db\Expr|string $true, \Maho\Db\Expr|string $false): \Maho\Db\Expr
@@ -3094,7 +3087,7 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param string $valueName Name of value to check
      * @param array<int|string, string|int|float|\Maho\Db\Expr> $casesResults Cases and results
-     * @param string $defaultValue value to use if value doesn't conform to any cases
+     * @param ?string $defaultValue value to use if value doesn't conform to any cases
      */
     #[\Override]
     public function getCaseSql(string $valueName, array $casesResults, ?string $defaultValue = null): \Maho\Db\Expr
@@ -3128,7 +3121,6 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Get Interval Unit SQL fragment
      *
-     * @param int $interval
      * @throws \Maho\Db\Exception
      */
     protected function _getIntervalUnitSql(int|string $interval, string $unit): string
@@ -3146,7 +3138,6 @@ class Mysql extends AbstractPdoAdapter
      * @see INTERVAL_ constants for $unit
      *
      * @param \Maho\Db\Expr|string $date   quoted field name or SQL statement
-     * @param int $interval
      */
     #[\Override]
     public function getDateAddSql(\Maho\Db\Expr|string $date, int|string $interval, string $unit): \Maho\Db\Expr
@@ -3181,7 +3172,7 @@ class Mysql extends AbstractPdoAdapter
      * %m   Month, numeric (00..12)
      * %Y   Year, numeric, four digits
      *
-     * @param string $date  quoted date value or non quoted SQL statement(field)
+     * @param \Maho\Db\Expr|string $date  quoted date value or non quoted SQL statement(field)
      */
     #[\Override]
     public function getDateFormatSql(\Maho\Db\Expr|string $date, string $format): \Maho\Db\Expr
@@ -3367,7 +3358,6 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Stop updating indexes
      *
-     * @param string $schemaName
      * @return $this
      */
     #[\Override]
@@ -3383,7 +3373,6 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Re-create missing indexes
      *
-     * @param string $schemaName
      * @return $this
      */
     #[\Override]
@@ -3717,7 +3706,7 @@ class Mysql extends AbstractPdoAdapter
      * Calculate checksum for table or for group of tables
      *
      * @param list<string>|string $tableNames array of tables names | table name
-     * @param string $schemaName schema name
+     * @param ?string $schemaName schema name
      */
     #[\Override]
     public function getTablesChecksum(array|string $tableNames, ?string $schemaName = null): array
@@ -3747,7 +3736,6 @@ class Mysql extends AbstractPdoAdapter
      * Adds order by random to select object
      * Possible using integer field for optimization
      *
-     * @param string $field
      * @return $this
      */
     #[\Override]
@@ -3797,7 +3785,7 @@ class Mysql extends AbstractPdoAdapter
      * Try to find installed primary key name, if not - format new one.
      *
      * @param string $tableName Table name
-     * @param string $schemaName OPTIONAL
+     * @param ?string $schemaName OPTIONAL
      * @return string Primary Key name
      */
     #[\Override]

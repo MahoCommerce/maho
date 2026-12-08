@@ -36,7 +36,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Uploader extends Mage_Admi
 
     /**
      * Return current media type based on request or data
-     * @return string
      */
     protected function _getMediaType(): ?string
     {

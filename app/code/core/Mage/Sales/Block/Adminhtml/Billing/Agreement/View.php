@@ -63,8 +63,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View extends Mage_Adminhtml_B
 
     /**
      * Retrieve billing agreement model
-     *
-     * @return Mage_Sales_Model_Billing_Agreement
      */
     protected function _getBillingAgreement(): ?Mage_Sales_Model_Billing_Agreement
     {

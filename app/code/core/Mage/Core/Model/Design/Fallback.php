@@ -41,8 +41,6 @@ class Mage_Core_Model_Design_Fallback
 
     /**
      * Retrieve store
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -50,7 +48,6 @@ class Mage_Core_Model_Design_Fallback
     }
 
     /**
-     * @param string|int|Mage_Core_Model_Store $store
      * @return $this
      */
     public function setStore(string|int|\Mage_Core_Model_Store|null $store): static
@@ -150,7 +147,6 @@ class Mage_Core_Model_Design_Fallback
 
     /**
      * Default theme getter
-     * @return string
      */
     protected function _getFallbackTheme(): ?string
     {

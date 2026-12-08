@@ -25,9 +25,6 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
 
     /**
      * Apply custom design
-     *
-     * @param string $design
-     * @return null|false
      */
     public function applyCustomDesign(?string $design): ?false
     {
@@ -68,8 +65,6 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
 
     /**
      * Extract custom layout settings from category or product object
-     *
-     * @param Mage_Catalog_Model_Category|Mage_Catalog_Model_Product $object
      */
     protected function _extractSettings(\Mage_Catalog_Model_Category|Mage_Catalog_Model_Product|null $object): \Maho\DataObject
     {

@@ -19,8 +19,6 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
 
     /**
      * Retrieve current product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -29,8 +27,6 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
 
     /**
      * Retrieve current product name
-     *
-     * @return string
      */
     public function getProductName(): ?string
     {
@@ -39,8 +35,6 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
 
     /**
      * Retrieve product qty increments
-     *
-     * @return float|false
      */
     public function getProductQtyIncrements(): false|float
     {

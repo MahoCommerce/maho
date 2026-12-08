@@ -64,7 +64,6 @@ class Mage_Shipping_Model_Config extends \Maho\DataObject
     /**
      * Retrieve carrier model instance by carrier code
      *
-     * @param   string $carrierCode
      * @return  Mage_Usa_Model_Shipping_Carrier_Abstract|false
      */
     public function getCarrierInstance(?string $carrierCode, Mage_Core_Model_Store|int|string|null $store = null): \Mage_Shipping_Model_Carrier_Abstract|false

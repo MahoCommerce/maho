@@ -70,7 +70,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Prepare additional conditions to collection
-     *
      * @return $this
      */
     protected function _prepareCollection(Mage_Wishlist_Model_Resource_Item_Collection $collection): static
@@ -150,8 +149,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve Escaped Description for Wishlist Item
-     *
-     * @return string
      */
     public function getEscapedDescription(Mage_Wishlist_Model_Item $item): ?string
     {
@@ -306,8 +303,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve URL for adding Product to wishlist with or without Form Key
-     *
-     * @return string
      */
     #[\Override]
     public function getAddToWishlistUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): false|string

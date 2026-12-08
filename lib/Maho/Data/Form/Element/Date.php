@@ -57,9 +57,6 @@ class Date extends AbstractElement
      * Set date value
      * If DateTime instance is provided instead of value, other params will be ignored.
      * Format must be compatible with PHP DateTime
-     *
-     * @param string $format
-     * @param string $locale
      * @return $this
      */
     public function setValue(mixed $value, ?string $format = null, ?string $locale = null): static
@@ -126,7 +123,7 @@ class Date extends AbstractElement
      * Get date value as string.
      * Format can be specified, or it will be taken from $this->getFormat()
      *
-     * @param string $format (compatible with PHP DateTime)
+     * @param ?string $format (compatible with PHP DateTime)
      */
     public function getValue(?string $format = null): string
     {

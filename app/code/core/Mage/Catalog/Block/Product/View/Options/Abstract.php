@@ -32,8 +32,6 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
 
     /**
      * Retrieve Product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -51,8 +49,6 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
 
     /**
      * Get option
-     *
-     * @return Mage_Catalog_Model_Product_Option
      */
     public function getOption(): ?Mage_Catalog_Model_Product_Option
     {
@@ -121,7 +117,6 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
     /**
      * Get price with including/excluding tax
      *
-     * @param bool $includingTax
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getPrice(float $price, ?bool $includingTax = null): float
@@ -136,8 +131,6 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
 
     /**
      * Returns price converted to current currency rate
-     *
-     * @return float
      */
     public function getCurrencyPrice(float $price): ?float
     {

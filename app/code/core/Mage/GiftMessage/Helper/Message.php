@@ -39,8 +39,6 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Retrieve inline giftmessage edit form for specified entity
-     *
-     * @param bool $dontDisplayContainer
      */
     public function getInline(string $type, \Maho\DataObject $entity, ?bool $dontDisplayContainer = false): string
     {
@@ -134,8 +132,6 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Retrieve gift message for entity. If message not exists return null
-     *
-     * @return Mage_GiftMessage_Model_Message
      */
     public function getGiftMessageForEntity(\Maho\DataObject $entity): ?Mage_GiftMessage_Model_Message
     {
@@ -172,7 +168,6 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Set internal cache data with specified key
-     *
      * @return $this
      */
     public function setCached(string $key, mixed $value): static

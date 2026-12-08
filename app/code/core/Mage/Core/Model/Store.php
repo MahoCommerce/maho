@@ -226,8 +226,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Loading store configuration data
-     *
-     * @return  $this
+     * @return $this
      */
     public function loadConfig(string $code): static
     {
@@ -252,8 +251,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Store code
-     *
-     * @return string
      */
     public function getCode(): ?string
     {
@@ -315,7 +312,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Set config value for CURRENT model
      *
      * This value don't save in config
-     *
      * @return $this
      */
     public function setConfig(string $path, string|int|float|false|null $value): static
@@ -527,8 +523,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Add store code to url in case if it is enabled in configuration
-     *
-     * @param   string $url
      */
     protected function _updatePathUseStoreView(?string $url): string
     {
@@ -616,8 +610,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store base currency
-     *
-     * @return Mage_Directory_Model_Currency
      */
     public function getBaseCurrency(): ?Mage_Directory_Model_Currency
     {
@@ -639,8 +631,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store default currency
-     *
-     * @return Mage_Directory_Model_Currency
      */
     public function getDefaultCurrency(): ?Mage_Directory_Model_Currency
     {
@@ -658,8 +648,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Records an explicit shopper choice: applied for this request and written
      * to the session. To apply a currency for this request alone, use
      * setRequestedCurrencyCode().
-     *
-     * @return  $this
+     * @return $this
      */
     public function setCurrentCurrencyCode(string $code): static
     {
@@ -830,8 +819,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store current currency
-     *
-     * @return Mage_Directory_Model_Currency
      */
     public function getCurrentCurrency(): ?Mage_Directory_Model_Currency
     {
@@ -891,7 +878,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Convert price from default currency to current currency
      *
-     * @param   float $price
      * @param   bool $format             Format price to currency format
      * @param   bool $includeContainer   Enclose into <span class="price"><span>
      * @return  float|string The formatted string when $format is true
@@ -920,8 +906,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Format price with currency filter (taking rate into consideration)
-     *
-     * @param   float $price
      */
     public function formatPrice(float|int|string|null $price, bool $includeContainer = true): float|string
     {
@@ -962,8 +946,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Set group model for store
-     *
-     * @param Mage_Core_Model_Store_Group $group
      */
     public function setGroup(?Mage_Core_Model_Store_Group $group): void
     {
@@ -972,8 +954,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve group model
-     *
-     * @return Mage_Core_Model_Store_Group|false
      */
     public function getGroup(): Mage_Core_Model_Store_Group|false
     {
@@ -1087,7 +1067,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * rewrite in order to clear configuration cache
-     *
      * @return $this
      */
     #[\Override]
@@ -1100,7 +1079,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Init indexing process after store delete commit
-     *
      * @return $this
      */
     #[\Override]
@@ -1113,7 +1091,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Reinit and reset Config Data
-     *
      * @return $this
      */
     public function resetConfig(): static
@@ -1129,8 +1106,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Get/Set isReadOnly flag
-     *
-     * @param bool $value
      */
     public function isReadOnly(?bool $value = null): bool
     {
@@ -1142,8 +1117,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve storegroup name
-     *
-     * @return string
      */
     public function getFrontendName(): ?string
     {

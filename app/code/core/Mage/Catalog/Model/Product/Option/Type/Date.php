@@ -154,7 +154,6 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * Return formatted option value for quote option
      *
      * @param string|null $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
     public function getFormattedOptionValue(?string $optionValue): ?string
@@ -290,7 +289,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Save internal value of option in infoBuy_request
      *
-     * @param string $internalValue Datetime value in internal format
+     * @param ?string $internalValue Datetime value in internal format
      * @throws Mage_Core_Exception
      */
     protected function _setInternalInRequest(?string $internalValue): void

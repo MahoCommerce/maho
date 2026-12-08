@@ -78,7 +78,6 @@ class Config
 
     /**
      * Sets xml for this configuration
-     *
      * @return $this
      */
     public function setXml(Element $node): static
@@ -92,7 +91,6 @@ class Config
      *
      * @see     Element::descend
      * @param   string|array<mixed> $path
-     * @return  Element|false
      */
     public function getNode(array|string|null $path = null): Element|false
     {
@@ -157,9 +155,6 @@ class Config
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getCacheId(): ?string
     {
         return $this->_cacheId;
@@ -198,7 +193,6 @@ class Config
     }
 
     /**
-     * @param string|null $data
      * @return $this
      */
     public function setCacheChecksum(false|int|string|null $data): static
@@ -214,7 +208,6 @@ class Config
     }
 
     /**
-     * @param string|false $data
      * @return $this
      */
     public function updateCacheChecksum(false|int|string $data): static
@@ -230,9 +223,6 @@ class Config
         return $this;
     }
 
-    /**
-     * @return string|false|null
-     */
     public function getCacheChecksum(): string|false|null
     {
         return $this->_cacheChecksum;
@@ -349,8 +339,6 @@ class Config
 
     /**
      * Imports XML file
-     *
-     * @return bool|$this
      */
     public function loadFile(string|false $filePath): bool|static
     {
@@ -386,8 +374,6 @@ class Config
 
     /**
      * Imports XML string
-     *
-     * @param  string $string
      */
     public function loadString(?string $string): bool
     {
@@ -433,7 +419,6 @@ class Config
 
     /**
      * Process configuration xml
-     *
      * @return $this
      */
     public function applyExtends(): static

@@ -56,7 +56,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
 
     /**
      * Delete rules for category
-     *
      * @return $this
      */
     public function deleteRulesForCategory(int $categoryId): static

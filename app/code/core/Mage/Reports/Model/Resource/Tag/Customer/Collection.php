@@ -20,7 +20,6 @@ class Mage_Reports_Model_Resource_Tag_Customer_Collection extends Mage_Tag_Model
     }
     /**
      * Add target count
-     *
      * @return $this
      */
     public function addTagedCount(): static

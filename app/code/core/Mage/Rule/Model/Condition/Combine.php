@@ -157,7 +157,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
     }
 
     /**
-     * @param Mage_Rule_Model_Condition_Abstract $condition
      * @return $this
      */
     public function addCondition(\Mage_Rule_Model_Condition_Abstract|true $condition): static
@@ -202,7 +201,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @return ConditionArray
      */
     #[\Override]
-    public function asArray(array $arrAttributes = []): ?array
+    public function asArray(array $arrAttributes = []): array
     {
         $out = parent::asArray();
         $out['aggregator'] = $this->getAggregator();

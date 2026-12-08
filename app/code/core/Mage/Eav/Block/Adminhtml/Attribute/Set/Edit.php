@@ -354,8 +354,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve current Attribute Set object
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Set
      */
     protected function _getAttributeSet(): ?Mage_Eav_Model_Entity_Attribute_Set
     {
@@ -373,8 +371,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Check Current Attribute Set is a default
-     *
-     * @return bool
      */
     public function getIsCurrentSetDefault(): ?bool
     {

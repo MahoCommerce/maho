@@ -179,7 +179,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Calculate cache product compare collection
-     *
      * @return $this
      */
     public function calculate(bool $logout = false): static
@@ -213,8 +212,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve count of items in compare list
-     *
-     * @return int
      */
     public function getItemCount(): ?int
     {
@@ -243,7 +240,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Setter for customer id
-     *
      * @return $this
      */
     public function setCustomerId(int $id): static
@@ -254,8 +250,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Retrieve url for adding product to conpare list with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function getAddUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {

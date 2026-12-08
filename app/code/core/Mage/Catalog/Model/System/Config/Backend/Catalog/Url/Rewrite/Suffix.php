@@ -12,7 +12,6 @@ class Mage_Catalog_Model_System_Config_Backend_Catalog_Url_Rewrite_Suffix extend
 {
     /**
      * Check url rewrite suffix - whether we can support it
-     *
      * @return $this
      */
     #[\Override]

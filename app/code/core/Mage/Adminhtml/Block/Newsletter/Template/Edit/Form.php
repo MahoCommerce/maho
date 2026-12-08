@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
 {
     /**
      * Retrieve template object
-     *
-     * @return Mage_Newsletter_Model_Template
      */
     public function getModel(): ?Mage_Newsletter_Model_Template
     {
@@ -22,7 +20,6 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
 
     /**
      * Prepare form before rendering HTML
-     *
      * @return $this
      */
     #[\Override]

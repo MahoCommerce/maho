@@ -58,7 +58,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Prepare Layout data
-     *
      * @return $this
      */
     #[\Override]
@@ -107,8 +106,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve currently edited product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -195,8 +192,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
 
     /**
      * Retrieve Grid JavaScript object name
-     *
-     * @return string
      */
     public function getGridJsObject(): ?string
     {

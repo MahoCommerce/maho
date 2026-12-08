@@ -131,8 +131,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
 
     /**
      * Return current email template model
-     *
-     * @return Mage_Core_Model_Email_Template
      */
     public function getEmailTemplate(): ?Mage_Core_Model_Email_Template
     {

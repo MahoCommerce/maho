@@ -31,8 +31,6 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * A session that has no stored key gets a key derived from its id, so a lazy session that Maho
      * did not save still accepts the key of its first page on the next request.
-     *
-     * @return string
      */
     public function getFormKey(): ?string
     {

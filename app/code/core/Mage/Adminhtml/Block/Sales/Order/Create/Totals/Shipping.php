@@ -40,8 +40,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Shipping extends Mage_Admin
 
     /**
      * Get shipping amount exclude tax
-     *
-     * @return float
      */
     public function getShippingExcludeTax(): ?float
     {

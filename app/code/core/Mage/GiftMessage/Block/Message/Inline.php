@@ -30,7 +30,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Set entity
-     *
      * @return $this
      */
     public function setEntity(Maho\DataObject $entity): static
@@ -49,7 +48,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Set type
-     *
      * @return $this
      */
     public function setType(string $type): static
@@ -60,8 +58,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get type
-     *
-     * @return string
      */
     public function getType(): ?string
     {
@@ -78,7 +74,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Init message
-     *
      * @return $this
      */
     protected function _initMessage(): static
@@ -91,8 +86,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get default value for From field
-     *
-     * @return string
      */
     public function getDefaultFrom(): ?string
     {
@@ -104,8 +97,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get default value for To field
-     *
-     * @return string
      */
     public function getDefaultTo(): ?string
     {
@@ -117,8 +108,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Retrieve message
-     *
-     * @return Mage_GiftMessage_Model_Message
      */
     public function getMessage(?Mage_Sales_Model_Quote_Item_Abstract $entity = null): ?Mage_GiftMessage_Model_Message
     {
@@ -206,9 +195,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Return escaped value
-     *
-     * @param string $value
-     * @return string
      */
     public function getEscaped(?string $value, string $defaultValue = ''): ?string
     {

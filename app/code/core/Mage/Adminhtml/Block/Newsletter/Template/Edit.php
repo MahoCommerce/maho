@@ -17,8 +17,6 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Retrieve template object
-     *
-     * @return Mage_Newsletter_Model_Template
      */
     public function getModel(): ?Mage_Newsletter_Model_Template
     {
@@ -184,7 +182,6 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Set edit flag for block
-     *
      * @return $this
      */
     public function setEditMode(bool $value = true): static

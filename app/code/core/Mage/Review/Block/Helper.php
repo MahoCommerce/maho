@@ -42,17 +42,11 @@ class Mage_Review_Block_Helper extends Mage_Core_Block_Template
         return $this->toHtml();
     }
 
-    /**
-     * @return int
-     */
     public function getRatingSummary(): ?int
     {
         return $this->getProduct()->getRatingSummary()->getRatingSummary();
     }
 
-    /**
-     * @return int
-     */
     public function getReviewsCount(): ?int
     {
         return $this->getProduct()->getRatingSummary()->getReviewsCount();

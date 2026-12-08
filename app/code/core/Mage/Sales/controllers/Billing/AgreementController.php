@@ -27,7 +27,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
      * Action predispatch
      *
      * Check customer authentication
-     *
      * @return $this
      */
     #[\Override]
@@ -79,8 +78,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
 
     /**
      * Wizard start action
-     *
-     * @return $this|null
      */
     #[Maho\Config\Route('/sales/billing_agreement/startWizard', name: 'sales.billing_agreement.startWizard', methods: ['POST'])]
     public function startWizardAction(): ?static
@@ -182,8 +179,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
 
     /**
      * Init billing agreement model from request
-     *
-     * @return Mage_Sales_Model_Billing_Agreement|false
      */
     protected function _initAgreement(): Mage_Sales_Model_Billing_Agreement|false
     {

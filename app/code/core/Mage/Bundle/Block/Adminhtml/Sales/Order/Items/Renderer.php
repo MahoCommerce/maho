@@ -181,9 +181,6 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
         return $result;
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
-     */
     public function canShowPriceInfo(\Mage_Sales_Model_Order_Invoice_Item|\Mage_Sales_Model_Order_Creditmemo_Item|\Mage_Sales_Model_Order_Shipment_Item $item): bool
     {
         if (($item->getOrderItem()->getParentItem() && $this->isChildCalculated())

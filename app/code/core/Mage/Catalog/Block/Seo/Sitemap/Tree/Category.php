@@ -24,7 +24,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
     protected array $_categoriesToPages = [];
     /**
      * Initialize categories collection
-     *
      * @return $this
      */
     #[\Override]
@@ -66,7 +65,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Prepare array of categories separated into pages
-     *
      * @return $this
      */
     public function prepareCategoriesToPages(): static
@@ -116,7 +114,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Prepare collection filtered by paths
-     *
      * @return $this
      */
     protected function _prepareCollection(): static

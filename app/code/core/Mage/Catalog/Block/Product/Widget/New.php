@@ -99,8 +99,6 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Retrieve display type for products
-     *
-     * @return string
      */
     public function getDisplayType(): ?string
     {
@@ -112,8 +110,6 @@ class Mage_Catalog_Block_Product_Widget_New extends Mage_Catalog_Block_Product_N
 
     /**
      * Retrieve how much products should be displayed
-     *
-     * @return int
      */
     #[\Override]
     public function getProductsCount(): ?int

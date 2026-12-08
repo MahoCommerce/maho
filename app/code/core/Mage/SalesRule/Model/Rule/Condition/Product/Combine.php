@@ -53,7 +53,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Add an attribute condition to the conditions group
-     *
      * @return $this
      */
     protected function _addAttributeToConditionGroup(string $conditionType, string $conditionModel, string $attributeCode, string $attributeLabel): static

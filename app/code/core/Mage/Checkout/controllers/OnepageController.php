@@ -25,7 +25,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Predispatch: should set layout area
-     *
      * @return $this
      */
     #[\Override]
@@ -46,7 +45,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Send Ajax redirect response
-     *
      * @return $this
      */
     protected function _ajaxRedirectResponse(): static

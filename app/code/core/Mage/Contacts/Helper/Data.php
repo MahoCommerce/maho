@@ -38,9 +38,6 @@ class Mage_Contacts_Helper_Data extends Mage_Core_Helper_Abstract
         return trim($customer->getName());
     }
 
-    /**
-     * @return string
-     */
     public function getUserEmail(): ?string
     {
         if (!Mage::getSingleton('customer/session')->isLoggedIn()) {

@@ -29,7 +29,6 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
 
     /**
      * Initialize select object
-     *
      * @return $this
      */
     #[\Override]

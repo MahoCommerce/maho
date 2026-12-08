@@ -351,7 +351,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Delete products.
-     *
      * @return $this
      */
     protected function _deleteProducts(): static
@@ -405,7 +404,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize attribute sets code-to-id pairs.
-     *
      * @return $this
      */
     protected function _initAttributeSets(): static
@@ -422,7 +420,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize categories text-path to ID hash.
-     *
      * @return $this
      */
     protected function _initCategories(): static
@@ -451,7 +448,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize customer groups.
-     *
      * @return $this
      */
     protected function _initCustomerGroups(): static
@@ -464,7 +460,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize existent product SKUs.
-     *
      * @return $this
      */
     protected function _initSkus(): static
@@ -485,7 +480,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize stores hash.
-     *
      * @return $this
      */
     protected function _initStores(): static
@@ -532,7 +526,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize website values.
-     *
      * @return $this
      */
     protected function _initWebsites(): static
@@ -710,7 +703,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Custom options save.
-     *
      * @return $this
      */
     protected function _saveCustomOptions(): static
@@ -1015,7 +1007,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Gather and save information about product links.
      * Must be called after ALL products saving done.
-     *
      * @return $this
      */
     protected function _saveLinks(): static
@@ -1236,7 +1227,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Gather and save information about product entities.
-     *
      * @return $this
      */
     protected function _saveProducts(): static
@@ -1398,8 +1388,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Retrieve attribute by specified code
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     protected function _getAttribute(string $code): false|Mage_Eav_Model_Entity_Attribute_Abstract
     {

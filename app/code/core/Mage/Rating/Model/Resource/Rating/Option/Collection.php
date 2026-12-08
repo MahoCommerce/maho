@@ -47,8 +47,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Collection extends Mage_Core_Mode
 
     /**
      * Set order by position field
-     *
-     * @return  $this
+     * @return $this
      */
     public function setPositionOrder(string $dir = 'ASC'): static
     {

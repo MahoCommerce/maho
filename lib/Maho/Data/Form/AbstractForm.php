@@ -64,7 +64,6 @@ abstract class AbstractForm extends \Maho\DataObject
 
     /**
      * Disable elements
-     *
      * @return $this
      */
     public function setReadonly(bool $readonly, bool $useDisabled = false): static
@@ -84,7 +83,6 @@ abstract class AbstractForm extends \Maho\DataObject
 
     /**
      * Add form element
-     *
      * @return $this
      */
     public function addElement(AbstractElement $element, string|false $after = false): static

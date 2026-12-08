@@ -42,7 +42,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Add cart info to collection
-     *
      * @return $this
      */
     public function addCartInfo(): static
@@ -58,7 +57,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Add customer name to results
-     *
      * @return $this
      */
     public function addCustomerName(): static
@@ -69,7 +67,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Order for each customer
-     *
      * @return $this
      */
     public function joinOrders(string $from = '', string $to = ''): static
@@ -92,7 +89,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Add orders count
-     *
      * @return $this
      */
     public function addOrdersCount(): static
@@ -108,7 +104,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
     /**
      * Order summary info for each customer
      * such as orders_count, orders_avg_amount, orders_total_amount
-     *
      * @return $this
      */
     public function addSumAvgTotals(int $storeId = 0): static
@@ -133,7 +128,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Order by total amount
-     *
      * @return $this
      */
     public function orderByTotalAmount(string $dir = self::SORT_ORDER_DESC): static
@@ -145,7 +139,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Add order statistics
-     *
      * @return $this
      */
     public function addOrdersStatistics(bool|int $isFilter = false): static
@@ -157,7 +150,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Add orders statistics to collection items
-     *
      * @return $this
      */
     protected function _addOrdersStatistics(): static
@@ -200,7 +192,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Collection after load operations like adding orders statistics
-     *
      * @return $this
      */
     #[\Override]
@@ -212,7 +203,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
 
     /**
      * Order by customer registration
-     *
      * @return $this
      */
     public function orderByCustomerRegistration(string $dir = self::SORT_ORDER_DESC): static

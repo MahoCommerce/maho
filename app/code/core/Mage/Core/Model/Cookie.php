@@ -27,7 +27,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Set Store object
-     *
      * @return $this
      */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
@@ -38,8 +37,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Store object
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -65,8 +62,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Domain for cookie
-     *
-     * @return string
      */
     public function getDomain(): false|string
     {
@@ -87,8 +82,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Path for cookie
-     *
-     * @return string
      */
     public function getPath(): ?string
     {
@@ -109,7 +102,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Set cookie lifetime
-     *
      * @return $this
      */
     public function setLifetime(int $lifetime): static
@@ -162,13 +154,8 @@ class Mage_Core_Model_Cookie
      * Set cookie
      *
      * @param string $name The cookie name
-     * @param string $value The cookie value
-     * @param int|bool $period Lifetime period
-     * @param string $path
-     * @param string $domain
-     * @param int|bool $secure
-     * @param bool $httponly
-     * @param string $sameSite
+     * @param false|string|null $value The cookie value
+     * @param bool|int|null $period Lifetime period
      * @return $this
      */
     public function set(string $name, false|string|null $value, bool|int|null $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static
@@ -210,7 +197,7 @@ class Mage_Core_Model_Cookie
      * Postpone cookie expiration time if cookie value defined
      *
      * @param string $name The cookie name
-     * @param int $period Lifetime period
+     * @param ?int $period Lifetime period
      * @return $this
      */
     public function renew(string $name, ?int $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, ?bool $httponly = null, ?string $sameSite = null): static
@@ -234,12 +221,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Delete cookie
-     *
-     * @param string $path
-     * @param string $domain
-     * @param int|bool $secure
-     * @param int|bool $httponly
-     * @param string $sameSite
      * @return $this
      */
     public function delete(string $name, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static

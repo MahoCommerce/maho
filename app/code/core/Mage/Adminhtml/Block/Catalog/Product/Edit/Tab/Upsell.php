@@ -36,8 +36,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Retrieve currently edited product model
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -69,8 +67,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Checks when this block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -79,7 +75,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Prepare collection
-     *
      * @return $this
      */
     #[\Override]
@@ -104,7 +99,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Add columns to grid
-     *
      * @return $this
      */
     #[\Override]
@@ -194,11 +188,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Rerieve grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl(): ?string
+    public function getGridUrl(): string
     {
         return $this->_getData('grid_url') ?: $this->getUrl('*/*/upsellGrid', ['_current' => true]);
     }

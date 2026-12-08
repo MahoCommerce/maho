@@ -69,8 +69,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Check block is readonly.
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -86,8 +84,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
     /**
      * Initialize form object
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function initForm(): static
     {

@@ -64,8 +64,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Info extends Mage_Ad
 
     /**
      * Retrieve billing agreement model
-     *
-     * @return Mage_Sales_Model_Billing_Agreement
      */
     protected function _getBillingAgreement(): ?Mage_Sales_Model_Billing_Agreement
     {

@@ -326,7 +326,6 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
 
     /**
      * Take away user role
-     *
      * @return $this
      */
     protected function _deleteUserFromRole(int $adminId, int $roleId): static
@@ -339,7 +338,6 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
 
     /**
      * Give user a role
-     *
      * @return $this
      */
     protected function _addUserToRole(int $adminId, int $roleId): static

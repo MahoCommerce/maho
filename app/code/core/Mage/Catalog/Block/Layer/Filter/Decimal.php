@@ -18,7 +18,6 @@ class Mage_Catalog_Block_Layer_Filter_Decimal extends Mage_Catalog_Block_Layer_F
 
     /**
      * Prepare filter process
-     *
      * @return $this
      */
     #[\Override]

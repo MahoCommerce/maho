@@ -52,7 +52,6 @@ class Mage_Newsletter_Model_Observer
 
     /**
      * Customer delete handler
-     *
      * @return $this
      */
     #[Maho\Config\Observer('customer_delete_after')]

@@ -73,8 +73,6 @@ class Mage_Cron_Model_Observer
      * Process cron queue
      * Generate tasks schedule
      * Cleanup tasks schedule
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('default', area: 'crontab', id: 'cron_observer')]
     public function dispatch(?Maho\Event\Observer $observer): void
@@ -163,9 +161,6 @@ class Mage_Cron_Model_Observer
         }
     }
 
-    /**
-     * @return Mage_Cron_Model_Resource_Schedule_Collection
-     */
     public function getPendingSchedules(): ?\Mage_Cron_Model_Resource_Schedule_Collection
     {
         if (!$this->_pendingSchedules) {
@@ -179,7 +174,6 @@ class Mage_Cron_Model_Observer
 
     /**
      * Generate cron schedule
-     *
      * @return $this
      */
     public function generate(): static
@@ -266,7 +260,6 @@ class Mage_Cron_Model_Observer
 
     /**
      * Clean up the history of tasks
-     *
      * @return $this
      */
     public function cleanup(): static
@@ -384,8 +377,6 @@ class Mage_Cron_Model_Observer
 
     /**
      * Processing cron task which is marked as always
-     *
-     * @return $this|null
      */
     protected function _processAlwaysTask(string $jobCode, SimpleXMLElement $jobConfig): ?static
     {
@@ -409,8 +400,6 @@ class Mage_Cron_Model_Observer
 
     /**
      * Process cron task
-     *
-     * @param SimpleXMLElement $jobConfig
      */
     protected function _processJob(Mage_Cron_Model_Schedule $schedule, ?SimpleXMLElement $jobConfig, bool $isAlways = false): self
     {

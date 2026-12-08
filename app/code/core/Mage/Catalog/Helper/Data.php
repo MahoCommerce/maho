@@ -53,8 +53,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Set a specified store ID value
-     *
-     * @param int $store
      * @return $this
      */
     public function setStoreId(?int $store): static
@@ -128,8 +126,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Visitor/Customer Last Viewed URL
-     *
-     * @return string
      */
     public function getLastViewedUrl(): ?string
     {
@@ -564,7 +560,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Whether to display items count for each filter option
-     * @param int $storeId Store view ID
+     * @param ?int $storeId Store view ID
      */
     public function shouldDisplayProductCountOnLayer(?int $storeId = null): bool
     {

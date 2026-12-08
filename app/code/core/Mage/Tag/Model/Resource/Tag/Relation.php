@@ -18,7 +18,6 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Load by Tag and Customer
-     *
      * @return $this
      */
     public function loadByTagCustomer(Mage_Tag_Model_Tag_Relation $model): static
@@ -108,7 +107,6 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Deactivate tag relations by tag and customer
-     *
      * @return $this
      */
     public function deactivate(int $tagId, int $customerId): static
@@ -125,7 +123,6 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Add TAG to PRODUCT relations
-     *
      * @return $this
      */
     public function addRelations(Mage_Tag_Model_Tag_Relation $model): static

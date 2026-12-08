@@ -92,7 +92,6 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
      *
      * Uses a subquery instead of GROUP BY to stay compatible with
      * ONLY_FULL_GROUP_BY (MySQL strict mode) and PostgreSQL.
-     *
      * @return $this
      */
     public function showCustomersOnly(): static

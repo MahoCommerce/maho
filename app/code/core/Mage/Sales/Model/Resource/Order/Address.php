@@ -45,7 +45,6 @@ class Mage_Sales_Model_Resource_Order_Address extends Mage_Sales_Model_Resource_
 
     /**
      * Update related grid table after object save
-     *
      * @return $this
      */
     #[\Override]

@@ -114,8 +114,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Get rules collection for current object state
-     *
-     * @return Mage_SalesRule_Model_Resource_Rule_Collection
      */
     protected function _getRules(): ?Mage_SalesRule_Model_Resource_Rule_Collection
     {
@@ -254,7 +252,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Reset quote and address applied rules
-     *
      * @return $this
      */
     public function reset(Mage_Sales_Model_Quote_Address $address): static
@@ -1265,7 +1262,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Set coupon code to address if $rule contains validated coupon
-     *
      * @return $this
      */
     protected function _maintainAddressCouponCode(Mage_Sales_Model_Quote_Address $address, Mage_SalesRule_Model_Rule $rule): static
@@ -1327,8 +1323,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Return item base price
-     *
-     * @return float
      */
     protected function _getItemBasePrice(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
     {
@@ -1361,7 +1355,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Convert address discount description array to string
-     *
      * @return $this
      */
     public function prepareDescription(Mage_Sales_Model_Quote_Address $address, string $separator = ', '): static
@@ -1393,8 +1386,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * wrap Mage::helper
-     *
-     * @return Mage_Core_Helper_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::helper()')]
     protected function _getHelper(string $name): Mage_Core_Helper_Abstract|false

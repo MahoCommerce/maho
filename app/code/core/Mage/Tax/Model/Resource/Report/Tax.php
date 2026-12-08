@@ -18,7 +18,6 @@ class Mage_Tax_Model_Resource_Report_Tax extends Mage_Reports_Model_Resource_Rep
 
     /**
      * Aggregate Tax data
-     *
      * @return $this
      */
     public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static

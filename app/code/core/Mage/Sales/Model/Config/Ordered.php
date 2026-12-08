@@ -47,7 +47,6 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
 
     /**
      * Initialize total models configuration and objects
-     *
      * @return $this
      */
     protected function _initModels(): static
@@ -161,8 +160,7 @@ abstract class Mage_Sales_Model_Config_Ordered extends Mage_Core_Model_Config_Ba
     /**
      * Initialize collectors array.
      * Collectors array is array of total models ordered based on configuration settings
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _initCollectors(): static
     {

@@ -43,8 +43,6 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Retrieve back url
-     *
-     * @return string
      */
     public function getBackUrl(): ?string
     {
@@ -59,8 +57,6 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Retrieve form data
-     *
-     * @return \Maho\DataObject
      */
     public function getFormData(): ?Maho\DataObject
     {
@@ -86,8 +82,6 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
 
     /**
      * Retrieve customer country identifier
-     *
-     * @return string
      */
     #[\Override]
     public function getCountryId(): ?string
@@ -129,7 +123,6 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
     /**
      * Restore entity data from session
      * Entity and form code must be defined for the form
-     *
      * @return $this
      */
     public function restoreSessionData(Mage_Customer_Model_Form $form, ?string $scope = null): static

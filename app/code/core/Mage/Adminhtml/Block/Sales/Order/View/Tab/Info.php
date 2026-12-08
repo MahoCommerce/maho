@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Info extends Mage_Adminhtml_Bloc
 {
     /**
      * Retrieve order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
     public function getOrder(): ?Mage_Sales_Model_Order

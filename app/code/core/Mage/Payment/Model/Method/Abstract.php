@@ -245,8 +245,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * To check billing country is allowed for the payment method
-     *
-     * @param string $country
      */
     public function canUseForCountry(?string $country): bool
     {
@@ -288,8 +286,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve payment method code
-     *
-     * @return string
      */
     public function getCode(): ?string
     {
@@ -330,7 +326,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Validate payment method information object
-     *
      * @return $this
      */
     public function validate(): static
@@ -350,7 +345,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Order payment abstract method
-     *
      * @return $this
      */
     public function order(\Maho\DataObject $payment, float $amount): static
@@ -495,8 +489,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve payment method title
-     *
-     * @return string
      */
     public function getTitle(): ?string
     {
@@ -516,8 +508,8 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Assign data to info model instance
      *
-     * @return  $this
      * @param \Maho\DataObject|array<string, mixed> $data
+     * @return $this
      */
     public function assignData(\Maho\DataObject|array $data): static
     {
@@ -531,7 +523,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Prepare info instance for save
-     *
      * @return $this
      */
     public function prepareSave(): static
@@ -583,8 +574,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Check whether payment method is applicable to quote
      * Purposed to allow use in controllers some logic that was implemented in blocks only before
-     *
-     * @param Mage_Sales_Model_Quote $quote
      */
     public function isApplicableToQuote(?Mage_Sales_Model_Quote $quote, ?int $checksBitMask): bool
     {
@@ -628,9 +617,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Method that will be executed instead of authorize or capture
      * if flag isInitializeNeeded set to true
-     *
-     * @param string $paymentAction
-     *
      * @return $this
      */
     public function initialize(?string $paymentAction, object $stateObject): static

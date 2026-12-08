@@ -37,7 +37,6 @@ class Mage_Oauth_Model_Consumer extends Mage_Core_Model_Abstract
 
     /**
      * BeforeSave actions
-     *
      * @return $this
      */
     #[\Override]

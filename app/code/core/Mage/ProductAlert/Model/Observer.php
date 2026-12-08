@@ -68,7 +68,6 @@ class Mage_ProductAlert_Model_Observer
 
     /**
      * Process price emails
-     *
      * @return $this
      */
     protected function _processPrice(Mage_ProductAlert_Model_Email $emailAlertModel): static
@@ -154,7 +153,6 @@ class Mage_ProductAlert_Model_Observer
 
     /**
      * Process stock emails
-     *
      * @return $this
      */
     protected function _processStock(Mage_ProductAlert_Model_Email $emailAlertModel): static
@@ -241,7 +239,6 @@ class Mage_ProductAlert_Model_Observer
 
     /**
      * Send email to administrator if error
-     *
      * @return $this
      */
     protected function _sendErrorEmail(): static
@@ -269,7 +266,6 @@ class Mage_ProductAlert_Model_Observer
 
     /**
      * Run process send product alerts
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('catalog_product_alert', configPath: 'crontab/jobs/catalog_product_alert/schedule/cron_expr')]

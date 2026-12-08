@@ -27,8 +27,6 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
 
     /**
      * Retrieve info block name
-     *
-     * @return false|string
      */
     protected function _getInfoBlockName(): string|false
     {
@@ -40,8 +38,6 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
 
     /**
      * Retrieve payment info model
-     *
-     * @return Mage_Payment_Model_Info|false
      */
     public function getPaymentInfo(): Mage_Payment_Model_Info|false
     {
@@ -50,9 +46,6 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
 
     /**
      * Declare info block template
-     *
-     * @param   string $method
-     * @param   string $template
      */
     public function setInfoTemplate(?string $method = '', ?string $template = ''): static
     {

@@ -36,7 +36,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Apply extends \Maho\Data\
 
     /**
      * Duplicate interface of \Maho\Data\Form\Element\AbstractElement::setReadonly
-     *
      * @return $this
      */
     #[\Override]

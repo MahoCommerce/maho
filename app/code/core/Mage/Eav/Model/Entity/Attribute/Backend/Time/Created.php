@@ -15,7 +15,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Created extends Mage_Eav_Mode
 {
     /**
      * Returns date format if it matches a certain mask.
-     * @param string $date
      */
     protected function _getFormat(?string $date): ?string
     {

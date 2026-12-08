@@ -35,7 +35,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Set order model
-     *
      * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
@@ -54,7 +53,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Set Source model
-     *
      * @return $this
      */
     public function setSource(Mage_Core_Model_Abstract $source): static
@@ -73,7 +71,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Set item object
-     *
      * @return $this
      */
     public function setItem(\Maho\DataObject $item): static
@@ -92,7 +89,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Set Pdf model
-     *
      * @return $this
      */
     public function setPdf(Mage_Sales_Model_Order_Pdf_Abstract $pdf): static
@@ -134,8 +130,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item name
-     *
-     * @return string
      */
     public function getItemName(): ?string
     {
@@ -145,8 +139,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
 
     /**
      * Get item SKU
-     *
-     * @return string
      */
     public function getItemSku(): ?string
     {

@@ -48,8 +48,8 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
      * Assign data to info model instance
      *
      * @param \Maho\DataObject|array<string, mixed> $data
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     public function assignData(Maho\DataObject|array $data): static

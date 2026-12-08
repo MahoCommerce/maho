@@ -33,8 +33,6 @@ class Mage_Wishlist_Block_Links extends Mage_Page_Block_Template_Links_Block
 
     /**
      * Count items in wishlist
-     *
-     * @return int
      */
     protected function _getItemCount(): ?int
     {
@@ -45,8 +43,6 @@ class Mage_Wishlist_Block_Links extends Mage_Page_Block_Template_Links_Block
 
     /**
      * Create button label based on wishlist item quantity
-     *
-     * @param int $count
      */
     protected function _createLabel(?int $count): string
     {

@@ -19,8 +19,6 @@ class Mage_Wishlist_Block_Item_Configure extends Mage_Core_Block_Template
 {
     /**
      * Returns product being edited
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function getProduct(): ?Mage_Catalog_Model_Product
     {

@@ -57,8 +57,6 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
 
     /**
      * Return checkout method
-     *
-     * @return string
      */
     public function getMethod(): ?string
     {
@@ -69,7 +67,7 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
      * Return Sales Quote Address model
      */
     #[\Override]
-    public function getAddress(): ?Mage_Sales_Model_Quote_Address
+    public function getAddress(): Mage_Sales_Model_Quote_Address
     {
         if (is_null($this->_address)) {
             if ($this->isCustomerLoggedIn()) {
@@ -94,8 +92,6 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     /**
      * Return Customer Address First Name
      * If Sales Quote Address First Name is not defined - return Customer First Name
-     *
-     * @return string
      */
     public function getFirstname(): ?string
     {
@@ -109,8 +105,6 @@ class Mage_Checkout_Block_Onepage_Billing extends Mage_Checkout_Block_Onepage_Ab
     /**
      * Return Customer Address Last Name
      * If Sales Quote Address Last Name is not defined - return Customer Last Name
-     *
-     * @return string
      */
     public function getLastname(): ?string
     {

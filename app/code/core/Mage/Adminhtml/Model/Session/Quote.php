@@ -52,8 +52,6 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve quote model object
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -96,8 +94,6 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve customer model object
-     * @param bool $forceReload
-     * @param bool $useSetStore
      */
     public function getCustomer(?bool $forceReload = false, ?bool $useSetStore = false): Mage_Customer_Model_Customer
     {
@@ -118,8 +114,6 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve store model object
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -135,8 +129,6 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve order model object
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {

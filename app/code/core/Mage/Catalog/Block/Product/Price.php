@@ -33,8 +33,6 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
 
     /**
      * Retrieve product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
     public function getProduct(): ?Mage_Catalog_Model_Product

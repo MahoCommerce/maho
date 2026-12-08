@@ -78,7 +78,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     public const string XML_PATH_PRODUCT_COLLECTION_ATTRIBUTES = 'frontend/product/collection/attributes';
 
     /**
-     * @param int $storeId
      * @return $this
      */
     public function setStoreId(?int $storeId): static
@@ -220,9 +219,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this->_productTypesByName[$name] ?? false;
     }
 
-    /**
-     * @return string|false
-     */
     public function getProductTypeName(int|string $id): false|string
     {
         if (!is_numeric($id)) {
@@ -376,8 +372,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     /**
      * Retrieve Product List Default Sort By
-     *
-     * @return string
      */
     public function getProductListDefaultSortBy(?int $store = null): ?string
     {

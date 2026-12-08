@@ -24,7 +24,6 @@ class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
 
     /**
      * Return true when $type is on the allowlist and the layout validator accepts a block of $type.
-     * @param string $type
      */
     public function isTypeAllowed(?string $type): bool
     {

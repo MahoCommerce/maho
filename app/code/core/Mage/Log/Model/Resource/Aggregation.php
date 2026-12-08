@@ -24,8 +24,6 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Retrieve last added record
-     *
-     * @return string
      */
     public function getLastRecordDate(): ?string
     {
@@ -108,8 +106,6 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Retrieve log id
-     *
-     * @return string
      */
     public function getLogId(string $from, string $to): ?string
     {

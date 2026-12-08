@@ -46,7 +46,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Set Product filter (Configurable)
-     *
      * @return $this
      */
     public function setProductFilter(Mage_Catalog_Model_Product $product): static
@@ -57,7 +56,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Set order collection by Position
-     *
      * @return $this
      */
     public function orderByPosition(string $dir = self::SORT_ORDER_ASC): static
@@ -76,7 +74,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * After load collection process
-     *
      * @return $this
      */
     #[\Override]
@@ -100,7 +97,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Add product attributes to collection items
-     *
      * @return $this
      */
     protected function _addProductAttributes(): static
@@ -115,7 +111,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Add Associated Product Filters (From Product Type Instance)
-     *
      * @return $this
      */
     public function _addAssociatedProductFilters(): static
@@ -128,7 +123,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Load attribute labels
-     *
      * @return $this
      */
     protected function _loadLabels(): static
@@ -173,7 +167,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Load attribute prices information
-     *
      * @return $this
      */
     protected function _loadPrices(): static
@@ -279,8 +272,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
     /**
      * Retrieve product instance
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {

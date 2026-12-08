@@ -111,7 +111,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve regions data json
      *
-     * @return string
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
@@ -362,8 +361,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns flag, which indicates whether region is required for specified country
-     *
-     * @param string $countryId
      */
     public function isRegionRequired(?string $countryId): bool
     {

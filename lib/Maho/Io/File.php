@@ -243,8 +243,6 @@ class File extends \Maho\Io
 
     /**
      * Retrieve stream methods exception
-     *
-     * @return \Exception
      */
     public function getStreamException(): ?\Exception
     {
@@ -500,8 +498,6 @@ class File extends \Maho\Io
 
     /**
      * Check source is file
-     *
-     * @param string $src
      */
     protected function _checkSrcIsFile(?string $src): bool
     {
@@ -517,8 +513,6 @@ class File extends \Maho\Io
      * File put content wrapper
      *
      * @param string|resource $src
-     *
-     * @return int
      */
     public function filePutContent(string $filename, mixed $src): int|false
     {
@@ -580,7 +574,6 @@ class File extends \Maho\Io
     /**
      * Check and create if not exists folder
      *
-     * @param string $folder
      * @throws \Exception
      */
     public function checkAndCreateFolder(string|int|true $folder, int $mode = 0777): bool
@@ -633,8 +626,6 @@ class File extends \Maho\Io
 
     /**
      * Copy a file
-     *
-     * @param string $src
      */
     public function cp(string|false $src, string $dest): bool
     {

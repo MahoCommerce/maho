@@ -23,7 +23,6 @@ class Mage_Directory_Model_Resource_Country_Format_Collection extends Mage_Core_
 
     /**
      * Set country filter
-     *
      * @return $this
      */
     public function setCountryFilter(Mage_Directory_Model_Country|string $country): static

@@ -82,9 +82,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
 
     /**
      * Load the transaction object by specified txn_id
-     *
-     * @param int $orderId
-     * @param int $paymentId
      */
     public function loadObjectByTxnId(
         Mage_Sales_Model_Order_Payment_Transaction $transaction,
@@ -101,8 +98,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
 
     /**
      * Retrieve order website id
-     *
-     * @return string
      */
     public function getOrderWebsiteId(int $orderId): ?string
     {

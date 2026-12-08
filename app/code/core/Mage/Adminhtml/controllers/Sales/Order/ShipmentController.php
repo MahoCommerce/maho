@@ -54,8 +54,8 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Save shipment and order in one transaction
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order_Document::cancelShipment().', since: '27.1')]
     protected function _saveShipment(Mage_Sales_Model_Order_Shipment $shipment): static
@@ -550,9 +550,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
 
     /**
      * Create PDF from image string using HTML/CSS approach
-     *
-     * @param string $filename
-     * @return string|false
      */
     protected function createPdfFromImageString(string $imageString, ?string $filename = 'label'): string|false
     {
@@ -566,8 +563,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
 
     /**
      * Create HTML from image string
-     *
-     * @return string|false
      */
     protected function createHtmlFromImageString(string $imageString): false|string
     {

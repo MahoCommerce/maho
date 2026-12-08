@@ -155,8 +155,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Retrieve collection loading status
-     *
-     * @return bool
      */
     public function isLoaded(): ?bool
     {
@@ -165,7 +163,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Set collection loading status flag
-     *
      * @return $this
      */
     protected function _setIsLoaded(bool $flag = true): static
@@ -205,8 +202,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Retrieve collection page size
-     *
-     * @return int
      */
     public function getPageSize(): false|int|null
     {
@@ -367,8 +362,7 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Remove item from collection by item key
-     *
-     * @return  $this
+     * @return $this
      */
     public function removeItemByKey(int|string|null $key): static
     {
@@ -380,7 +374,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Clear collection
-     *
      * @return $this
      */
     public function clear(): static
@@ -425,7 +418,7 @@ class Collection implements IteratorAggregate, Countable
      * Setting data for all collection items
      *
      * @param   array<mixed>|int|string $key
-     * @return  $this
+     * @return $this
      */
     public function setDataToAll(array|int|string $key, mixed $value = null): static
     {
@@ -443,8 +436,7 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Set current page
-     *
-     * @return  $this
+     * @return $this
      */
     public function setCurPage(?int $page): static
     {
@@ -454,9 +446,7 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Set collection page size
-     *
-     * @param   int|null $size
-     * @return  $this
+     * @return $this
      */
     public function setPageSize(false|int|null $size): static
     {
@@ -468,7 +458,7 @@ class Collection implements IteratorAggregate, Countable
      * Set select order
      *
      * @param   string|array<mixed> $field
-     * @return  $this
+     * @return $this
      */
     public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
     {
@@ -478,8 +468,7 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Set collection item class name
-     *
-     * @return  $this
+     * @return $this
      */
     public function setItemObjectClass(string $className): static
     {
@@ -530,7 +519,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Set select distinct
-     *
      * @return $this
      */
     public function distinct(bool $flag): static
@@ -540,7 +528,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Load data
-     *
      * @return $this
      */
     public function loadData(bool $printQuery = false, bool $logQuery = false): static
@@ -550,7 +537,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Load data
-     *
      * @return $this
      */
     public function load(bool $printQuery = false, bool $logQuery = false): static
@@ -700,9 +686,6 @@ class Collection implements IteratorAggregate, Countable
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getCacheKey(): ?string
     {
         return $this->_cacheKey;
@@ -741,7 +724,6 @@ class Collection implements IteratorAggregate, Countable
 
     /**
      * Set Flag
-     *
      * @return $this
      */
     public function setFlag(string $flag, ?bool $value = null): static

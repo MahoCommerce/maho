@@ -285,7 +285,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      *
      * @param string $errorCode Error code or simply column name
      * @param int $errorRowNum Row number.
-     * @param string $colName OPTIONAL Column name.
+     * @param ?string $colName OPTIONAL Column name.
      */
     public function addRowError(string $errorCode, int $errorRowNum, ?string $colName = null): Mage_ImportExport_Model_Import_Entity_Abstract
     {
@@ -451,7 +451,6 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      * Source object getter.
      *
      * @throws Exception
-     * @return Mage_ImportExport_Model_Import_Adapter_Abstract
      */
     public function getSource(): ?Mage_ImportExport_Model_Import_Adapter_Abstract
     {

@@ -73,7 +73,6 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
 
     /**
      * Prepare Cms static blocks collection
-     *
      * @return $this
      */
     #[\Override]
@@ -87,7 +86,6 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
 
     /**
      * Prepare columns for Cms blocks grid
-     *
      * @return $this
      */
     #[\Override]

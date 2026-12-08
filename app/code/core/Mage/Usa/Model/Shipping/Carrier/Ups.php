@@ -121,7 +121,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Prepare and set request to this instance
-     *
      * @return $this
      */
     public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
@@ -697,8 +696,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Parse REST tracking response
-     *
-     * @param string $jsonResponse
      */
     protected function _parseRestTrackingResponse(string $trackingValue, string|true $jsonResponse): void
     {
@@ -958,9 +955,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Return country code according to UPS
-     *
-     * @param string $regionCode
-     * @param string $postCode
      */
     private function getNormalizedCountryCode(?string $countryCode, ?string $regionCode, ?string $postCode): ?string
     {
@@ -1316,8 +1310,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Get delivery confirmation level based on origin/destination
      * Return null if delivery confirmation is not acceptable
-     *
-     * @param string $countyDest
      */
     protected function _getDeliveryConfirmationLevel(?string $countyDest = null): ?int
     {

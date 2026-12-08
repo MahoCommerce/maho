@@ -23,9 +23,9 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
     /**
      * Perform actions before object save
      *
-     * @return $this
      * @throws Mage_Core_Exception_Input when the new code is too long
      * @throws Mage_Core_Exception_Conflict when another coupon has the new code
+     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
@@ -66,8 +66,6 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Load primary coupon (is_primary = 1) for specified rule
-     *
-     * @param Mage_SalesRule_Model_Rule|int $rule
      */
     public function loadPrimaryByRule(Mage_SalesRule_Model_Coupon $object, \Mage_SalesRule_Model_Rule|int|string|null $rule): bool
     {
@@ -157,7 +155,6 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Update auto generated Specific Coupon if it's rule changed
-     *
      * @return $this
      */
     public function updateSpecificCoupons(Mage_SalesRule_Model_Rule $rule): static

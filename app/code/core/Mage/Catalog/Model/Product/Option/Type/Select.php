@@ -68,7 +68,6 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
      * Return formatted option value for quote option
      *
      * @param string|null $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
     public function getFormattedOptionValue(?string $optionValue): ?string
@@ -102,7 +101,6 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
      * Return formatted option value ready to edit, ready to parse
      *
      * @param string|null $optionValue Prepared for cart option value
-     * @return string
      */
     #[\Override]
     public function getEditableOptionValue(?string $optionValue): ?string
@@ -237,7 +235,6 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
      *
      * @param string|null $optionValue Prepared for cart option value
      * @param string $skuDelimiter Delimiter for Sku parts
-     * @return string
      */
     #[\Override]
     public function getOptionSku(?string $optionValue, string $skuDelimiter): ?string

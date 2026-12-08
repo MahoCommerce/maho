@@ -33,7 +33,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Retrieve product
      *
-     * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
@@ -75,8 +74,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Set preconfigured values to grouped associated products
      *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     #[\Override]
     public function setPreconfiguredValue(): static
@@ -105,7 +104,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Checks whether block is last fieldset in popup
      *
-     * @return bool
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getIsLastFieldset(): ?bool
@@ -121,8 +119,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Returns price converted to current currency rate
      *
-     * @param float $price
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getCurrencyPrice(?float $price): ?float

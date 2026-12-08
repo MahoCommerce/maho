@@ -17,8 +17,7 @@ class Mage_SalesRule_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Set store and base price which will be used during discount calculation to item object
-     *
-     * @return  $this
+     * @return $this
      */
     public function setItemDiscountPrices(Mage_Sales_Model_Quote_Item_Abstract $item, float $basePrice, float $price): static
     {
@@ -29,8 +28,7 @@ class Mage_SalesRule_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Add additional amounts to discount calculation prices
-     *
-     * @return  $this
+     * @return $this
      */
     public function addItemDiscountPrices(Mage_Sales_Model_Quote_Item_Abstract $item, float $basePrice, float $price): static
     {

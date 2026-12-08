@@ -19,8 +19,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Get Order Item
-     *
-     * @return Mage_Sales_Model_Order_Item
      */
     public function getItem(): ?Mage_Sales_Model_Order_Item
     {
@@ -157,8 +155,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve gift message sender
-     *
-     * @return string
      */
     public function getSender(): ?string
     {
@@ -167,8 +163,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve gift message recipient
-     *
-     * @return string
      */
     public function getRecipient(): ?string
     {
@@ -177,8 +171,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
 
     /**
      * Retrieve gift message text
-     *
-     * @return string
      */
     public function getMessageText(): ?string
     {

@@ -38,8 +38,6 @@ class Mage_Sales_Model_Order_Invoice_Comment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve invoice instance
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
     public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
@@ -48,11 +46,9 @@ class Mage_Sales_Model_Order_Invoice_Comment extends Mage_Sales_Model_Abstract
 
     /**
      * Get store object
-     *
-     * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore(): ?Mage_Core_Model_Store
+    public function getStore(): Mage_Core_Model_Store
     {
         if ($this->getInvoice()) {
             return $this->getInvoice()->getStore();
@@ -62,7 +58,6 @@ class Mage_Sales_Model_Order_Invoice_Comment extends Mage_Sales_Model_Abstract
 
     /**
      * Before object save
-     *
      * @return $this
      */
     #[\Override]

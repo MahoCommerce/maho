@@ -20,8 +20,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve feed url
-     *
-     * @return string
      */
     public function getFeedUrl(): ?string
     {
@@ -31,7 +29,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Check feed for modification
-     *
      * @return $this
      */
     public function checkUpdate(): static
@@ -75,8 +72,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Update Frequency
-     *
-     * @return int
      */
     public function getFrequency(): int|float
     {
@@ -93,7 +88,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Set last update time (now)
-     *
      * @return $this
      */
     public function setLastUpdate(): static
@@ -104,8 +98,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve feed data as XML element
-     *
-     * @return SimpleXMLElement|false
      */
     public function getFeedData(): false|\SimpleXMLElement
     {

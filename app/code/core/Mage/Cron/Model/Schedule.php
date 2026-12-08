@@ -36,9 +36,8 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string $expr
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function setCronExpr(?string $expr): static
     {
@@ -175,7 +174,6 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
      * Sets a job to STATUS_RUNNING only if it is currently in STATUS_PENDING.
      * Returns true if status was changed and false otherwise.
      *
-     * @param string $oldStatus
      * This is used to implement locking for cron jobs.
      */
     public function tryLockJob(string $oldStatus = self::STATUS_PENDING): bool

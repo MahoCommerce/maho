@@ -48,8 +48,6 @@ class Mage_Eav_Model_Form_Element extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve EAV Attribute instance
-     *
-     * @return Mage_Eav_Model_Entity_Attribute
      */
     public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute
     {

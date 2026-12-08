@@ -29,7 +29,6 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection extends Mage_Sa
 
     /**
      * Set creditmemo filter
-     *
      * @return $this
      */
     public function setCreditmemoFilter(int $creditmemoId): static

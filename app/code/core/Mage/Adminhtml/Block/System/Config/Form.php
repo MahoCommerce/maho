@@ -467,8 +467,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Set "original_data" array to the element, composed from nodes with scalar values
-     *
-     * @param \Maho\Simplexml\Element $xmlElement
      */
     protected function _prepareFieldOriginalData(\Maho\Data\Form\Element\AbstractElement $field, ?Maho\Simplexml\Element $xmlElement): void
     {
@@ -513,8 +511,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare additional comment for field like tooltip
-     *
-     * @param Mage_Core_Model_Config_Element $element
      */
     protected function _prepareFieldTooltip(?Mage_Core_Model_Config_Element $element, string $helper): string
     {
@@ -586,8 +582,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Checking field visibility
-     *
-     * @param \Maho\Simplexml\Element $field
      */
     protected function _canShowField(?Maho\Simplexml\Element $field): bool
     {
@@ -605,8 +599,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve current scope
-     *
-     * @return string
      */
     public function getScope(): ?string
     {
@@ -627,8 +619,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve label for scope
-     *
-     * @param Mage_Core_Model_Config_Element $element
      */
     public function getScopeLabel(?Mage_Core_Model_Config_Element $element): string
     {
@@ -643,8 +633,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Get current scope code
-     *
-     * @return string
      */
     public function getScopeCode(): ?string
     {
@@ -695,25 +683,16 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getSectionCode(): ?string
     {
         return $this->getRequest()->getParam('section', '');
     }
 
-    /**
-     * @return string
-     */
     public function getWebsiteCode(): ?string
     {
         return $this->getRequest()->getParam('website', '');
     }
 
-    /**
-     * @return string
-     */
     public function getStoreCode(): ?string
     {
         return $this->getRequest()->getParam('store', '');

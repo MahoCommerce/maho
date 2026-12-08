@@ -29,7 +29,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      * Truncate a string to a certain length if necessary, appending the $etc string.
      * $remainder will contain the string that has been replaced with $etc.
      *
-     * @param int $length
      * @param string &$remainder
      */
     public function truncate(?string $string, ?int $length = 80, string $etc = '...', false|string|null &$remainder = '', bool $breakWords = true): string
@@ -60,9 +59,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve string length using default charset
-     *
-     * @param string $string
-     * @return int
      */
     public function strlen(bool|float|int|string|null $string): false|int
     {
@@ -71,11 +67,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Passthrough to iconv_substr()
-     *
-     * @param string $string
-     * @param int $offset
-     * @param int $length
-     * @return string
      */
     public function substr(?string $string, false|float|int $offset, false|int|string|null $length = null): false|string
     {
@@ -89,8 +80,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Split string and appending $insert string after $needle
-     *
-     * @param string $str
      */
     public function splitInjection(?string $str, int $length = 50, string $needle = '-', string $insert = ' '): string
     {
@@ -133,7 +122,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @return list<string>
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function str_split(?string $str, int $length = 1, bool $keepWords = false, bool $trim = false, string $wordSeparatorRegex = '\s'): array
     {
         $result = [];
@@ -257,9 +245,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Clean non UTF-8 characters
-     *
-     * @param string $string
-     * @return string
      */
     public function cleanString(bool|float|int|string|null $string): false|string
     {
@@ -273,8 +258,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Find position of first occurrence of a string
-     *
-     * @return int|false
      */
     public function strpos(string $haystack, string $needle, int $offset = 0): int|false
     {
@@ -563,8 +546,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Validate is Serialized Data Object in string
-     *
-     * @param string $str
      */
     public function validateSerializedObject(?string $str): bool
     {

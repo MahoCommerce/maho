@@ -27,9 +27,6 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
         }
     }
 
-    /**
-     * @return bool
-     */
     public function hasError(): ?bool
     {
         return $this->getQuote()->getHasError();

@@ -31,8 +31,8 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function loadByCode(string $code): static
     {
@@ -59,9 +59,6 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
         return $collection;
     }
 
-    /**
-     * @return string
-     */
     public function formatAddress(\Maho\DataObject $address, bool $html = false): ?string
     {
         // getRegion() of a customer address writes the region name that the template reads
@@ -116,8 +113,6 @@ T: {{telephone}}';
 
     /**
      * Retrieve format
-     *
-     * @param string $type
      */
     public function getFormat(?string $type): ?Mage_Directory_Model_Country_Format
     {

@@ -69,7 +69,6 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Delete calculation settings by rule id
-     *
      * @return $this
      */
     public function deleteByRuleId(int $ruleId): static
@@ -111,8 +110,6 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Get tax rate for specific tax rate request
-     *
-     * @return int
      */
     public function getRate(Maho\DataObject $request): float|int
     {
@@ -213,8 +210,6 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Return combined percent value
-     *
-     * @return int
      */
     protected function _collectPercent(float|int $percent, float|int $rate): int|float
     {

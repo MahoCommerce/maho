@@ -24,7 +24,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
 
     /**
      * Set attribute filter
-     *
      * @return $this
      */
     public function setAttributeFilter(int $setId): static
@@ -35,9 +34,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
     /**
      * Add store filter to collection
      *
-     * @param int $storeId
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     public function setStoreFilter(?int $storeId = null, bool $useDefaultValue = true): static
     {

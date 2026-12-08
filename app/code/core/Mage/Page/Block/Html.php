@@ -83,16 +83,12 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         return $logo;
     }
 
-    /**
-     * @return string
-     */
     public function getPrintLogoText(): ?string
     {
         return Mage::getStoreConfig('sales/identity/address');
     }
 
     /**
-     * @param string $title
      * @return $this
      */
     public function setHeaderTitle(?string $title): static
@@ -108,7 +104,6 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
 
     /**
      * Add CSS class to page body tag
-     *
      * @return $this
      */
     public function addBodyClass(string $className): static
@@ -119,9 +114,6 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getLang(): ?string
     {
         if (!$this->hasData('lang')) {
@@ -143,8 +135,8 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function setTheme(string $theme): static
     {
@@ -157,17 +149,11 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getBodyClass(): ?string
     {
         return $this->_getData('body_class');
     }
 
-    /**
-     * @return string
-     */
     public function getAbsoluteFooter(): ?string
     {
         return Mage::getStoreConfig('design/footer/absolute_footer');

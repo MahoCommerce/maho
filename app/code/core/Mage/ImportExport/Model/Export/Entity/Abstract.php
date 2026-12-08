@@ -159,7 +159,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Initialize website values.
-     *
      * @return $this
      */
     protected function _initWebsites(): static
@@ -172,7 +171,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Initialize stores hash.
-     *
      * @return $this
      */
     protected function _initStores(): static

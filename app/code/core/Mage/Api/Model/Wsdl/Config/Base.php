@@ -41,7 +41,6 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     /**
      * Set handler
-     *
      * @return $this
      */
     public function setHandler(string $handler): static
@@ -86,10 +85,6 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
         return $this;
     }
 
-    /**
-     * @param string $file
-     * @return $this|false
-     */
     #[\Override]
     public function loadFile(string|false $file): false|static
     {

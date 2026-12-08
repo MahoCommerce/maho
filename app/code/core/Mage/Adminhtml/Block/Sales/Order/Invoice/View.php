@@ -96,8 +96,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
 
     /**
      * Retrieve invoice model instance
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
     public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
@@ -175,9 +173,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_View extends Mage_Adminhtml_Block
         ]);
     }
 
-    /**
-     * @param string $flag
-     */
     public function updateBackButtonUrl(?string $flag): static
     {
         if ($flag) {

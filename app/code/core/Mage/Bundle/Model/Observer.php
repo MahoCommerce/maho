@@ -12,7 +12,6 @@ class Mage_Bundle_Model_Observer
 {
     /**
      * Setting Bundle Items Data to product for father processing
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_prepare_save', area: 'adminhtml')]
@@ -40,7 +39,6 @@ class Mage_Bundle_Model_Observer
 
     /**
      * Append bundles in upsell list for current product
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_upsell', area: 'frontend')]
@@ -110,7 +108,6 @@ class Mage_Bundle_Model_Observer
 
     /**
      * Append selection attributes to selection's order item
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_item_to_order_item')]
@@ -133,7 +130,6 @@ class Mage_Bundle_Model_Observer
     /**
      * Add price index data for catalog product collection
      * only for front end
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_collection_load_after', area: 'frontend')]
@@ -148,7 +144,6 @@ class Mage_Bundle_Model_Observer
 
     /**
      * duplicating bundle options and selections
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_model_product_duplicate', area: 'adminhtml')]
@@ -210,7 +205,6 @@ class Mage_Bundle_Model_Observer
 
     /**
      * Setting attribute tab block for bundle
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_edit_action', area: 'adminhtml')]
@@ -228,7 +222,6 @@ class Mage_Bundle_Model_Observer
 
     /**
      * Initialize product options renderer with bundle specific params
-     *
      * @return $this
      */
     #[Maho\Config\Observer('product_option_renderer_init', area: 'frontend')]

@@ -50,8 +50,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Get currency code
-     *
-     * @return string
      */
     public function getCode(): ?string
     {
@@ -60,8 +58,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Get currency code
-     *
-     * @return string
      */
     public function getCurrencyCode(): ?string
     {
@@ -171,7 +167,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Convert price to currency format
      *
-     * @param float $price
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::convert(), which names both currencies')]
@@ -208,9 +203,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Format price to currency format
      *
-     * @param float $price
      * @param array{precision?: int, currency?: string} $options
-     * @param bool $addBrackets
      */
     public function format(?float $price, array $options = [], bool $includeContainer = true, ?bool $addBrackets = false): string
     {

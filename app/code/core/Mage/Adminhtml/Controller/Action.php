@@ -116,7 +116,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Controller pre-dispatch method
-     *
      * @return $this
      */
     #[\Override]
@@ -226,7 +225,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Set currently used module name
-     *
      * @return $this
      */
     public function setUsedModuleName(string $moduleName): static
@@ -250,7 +248,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set referer url for redirect in response
      *
      * Is overridden here to set defaultUrl to admin url
-     *
      * @return $this
      */
     #[\Override]
@@ -315,7 +312,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Validate password for current admin user
      *
-     * @param string $password - current password
+     * @param ?string $password - current password
      *
      * @return array<mixed>|true - returns true or array of errors
      */

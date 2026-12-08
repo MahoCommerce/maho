@@ -23,7 +23,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
     /**
      * Prepare tag model for manipulation
      *
-     * @return Mage_Tag_Model_Tag | false
+     * @return Mage_Tag_Model_Tag|false | false
      */
     protected function _initTag(): Mage_Tag_Model_Tag|false
     {

@@ -48,8 +48,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Set use absolute links flag
-     *
-     * @param bool $flag
      * @return $this
      */
     public function setUseAbsoluteLinks(?bool $flag): static
@@ -60,7 +58,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Setter
-     *
      * @return $this
      */
     public function setPlainTemplateMode(bool $plainTemplateMode): static
@@ -390,8 +387,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Apply modifiers one by one, with specified params
      *
      * Modifier syntax: modifier1[:param1:param2:...][|modifier2:...]
-     *
-     * @return string
      */
     protected function _amplifyModifiers(string $value, string $modifiers): ?string
     {
@@ -515,8 +510,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Set filename of CSS file to inline
-     *
-     * @param string $filename
      * @return $this
      */
     protected function _setInlineCssFile(?string $filename): static

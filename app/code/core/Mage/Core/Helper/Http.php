@@ -148,7 +148,6 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * Retrieve HTTP "clean" value
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
     protected function _getHttpCleanValue(string $var, bool $clean = true): ?string
     {
@@ -215,7 +214,6 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
      * platform differences between Apache and IIS
      *
      * @param bool $clean clean non UTF-8 characters
-     * @return string
      */
     public function getRequestUri(bool $clean = false): ?string
     {

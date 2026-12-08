@@ -72,7 +72,6 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Remove existing button
-     *
      * @return $this
      */
     protected function _removeButton(string $id): static
@@ -87,7 +86,6 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Public wrapper for the _removeButton() method
-     *
      * @return $this
      */
     public function removeButton(string $id): static
@@ -165,8 +163,6 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Produce buttons HTML
-     *
-     * @param string $area
      */
     public function getButtonsHtml(?string $area = null): string
     {

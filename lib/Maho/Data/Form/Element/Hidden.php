@@ -29,9 +29,6 @@ class Hidden extends AbstractElement
         $this->setExtType('hiddenfield');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
     public function getDefaultHtml(): ?string
     {

@@ -22,8 +22,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
 
     /**
      * Add search query filter
-     *
-     * @param string $query
      * @return $this
      */
     public function addSearchFilter(?string $query): static
@@ -138,8 +136,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
 
     /**
      * Retrieve SQL for search entities by option
-     *
-     * @return false|Maho\Db\Select
      */
     protected function _getSearchInOptionSql(string $query): Maho\Db\Select|false
     {

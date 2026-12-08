@@ -118,7 +118,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Set main entity table name and primary key field name
      * If field name is omitted {table_name}_id will be used
-     *
      * @return $this
      */
     protected function _setMainTable(string $mainTable, ?string $idFieldName = null): static
@@ -215,8 +214,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Get connection by name or type
-     *
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
     protected function _getConnection(string $connectionName): Maho\Db\Adapter\AdapterInterface|false
     {
@@ -241,8 +238,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Retrieve connection for read data
-     *
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
     #[\Override]
     protected function _getReadAdapter(): Maho\Db\Adapter\AdapterInterface|false
@@ -260,8 +255,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Retrieve connection for write data
-     *
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
     #[\Override]
     protected function _getWriteAdapter(): Maho\Db\Adapter\AdapterInterface|false
@@ -271,8 +264,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Temporary resolving collection compatibility
-     *
-     * @return Maho\Db\Adapter\AdapterInterface
      */
     public function getReadConnection(): false|Maho\Db\Adapter\AdapterInterface
     {
@@ -400,8 +391,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Delete the object
      *
      * @param TModel $object
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function delete(Mage_Core_Model_Abstract $object): static
     {
@@ -433,7 +424,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Reset unique fields restrictions
-     *
      * @return $this
      */
     public function resetUniqueField(): static
@@ -457,7 +447,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Initialize unique fields
-     *
      * @return $this
      */
     protected function _initUniqueFields(): static
@@ -535,8 +524,8 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Check for unique values existence
      *
      * @param TModel $object
-     * @return $this
      * @throws Mage_Core_Exception_Conflict
+     * @return $this
      */
     protected function _checkUnique(Mage_Core_Model_Abstract $object): static
     {

@@ -12,8 +12,6 @@ class Mage_Sales_Block_Order_Shipment_Items extends Mage_Sales_Block_Items_Abstr
 {
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -32,8 +30,6 @@ class Mage_Sales_Block_Order_Shipment_Items extends Mage_Sales_Block_Items_Abstr
 
     /**
      * Get html of shipment comments block
-     *
-     * @return  string
      */
     public function getCommentsHtml(Mage_Sales_Model_Order_Shipment $shipment): ?string
     {

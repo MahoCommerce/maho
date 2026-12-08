@@ -47,9 +47,6 @@ class Mage_Sales_Model_Service_Quote
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Quote
-     */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->_quote;
@@ -128,8 +125,8 @@ class Mage_Sales_Model_Service_Quote
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     protected function _validate(): static
     {

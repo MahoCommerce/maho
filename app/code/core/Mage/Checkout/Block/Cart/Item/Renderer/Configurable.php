@@ -18,8 +18,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
 
     /**
      * Get item configurable product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getConfigurableProduct(): ?Mage_Catalog_Model_Product
     {
@@ -31,8 +29,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
 
     /**
      * Get item configurable child product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getChildProduct(): ?Mage_Catalog_Model_Product
     {
@@ -63,8 +59,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Configurable extends Mage_Checkout_
 
     /**
      * Get item product name
-     *
-     * @return string
      */
     #[\Override]
     public function getProductName(): ?string

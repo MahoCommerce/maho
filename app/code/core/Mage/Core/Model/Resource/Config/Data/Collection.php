@@ -23,9 +23,6 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
 
     /**
      * Add scope filter to collection
-     *
-     * @param string $scope
-     * @param int $scopeId
      * @return $this
      */
     public function addScopeFilter(?string $scope, ?int $scopeId, string $section): static
@@ -38,7 +35,6 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
 
     /**
      *  Add path filter
-     *
      * @return $this
      */
     public function addPathFilter(string $section): static
@@ -49,7 +45,6 @@ class Mage_Core_Model_Resource_Config_Data_Collection extends Mage_Core_Model_Re
 
     /**
      * Add value filter
-     *
      * @return $this
      */
     public function addValueFilter(int|string $value): static

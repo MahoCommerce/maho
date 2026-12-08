@@ -112,7 +112,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Called after old fields are inited. Forms synchronization map to sync old fields and new fields
      * between each other.
-     *
      * @return $this
      */
     protected function _prepareSyncFieldsMap(): static
@@ -150,9 +149,7 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * set name of object id field
-     *
-     * @param   string $name
-     * @return  $this
+     * @return $this
      */
     public function setIdFieldName(?string $name): static
     {
@@ -162,8 +159,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Retrieve name of object id field
-     *
-     * @return string
      */
     public function getIdFieldName(): ?string
     {
@@ -185,8 +180,7 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Set object id field value
-     *
-     * @return  $this
+     * @return $this
      */
     public function setId(mixed $value): static
     {
@@ -246,8 +240,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Unset data from the object.
      *
      * $key can be a string only. Array will be ignored.
-     *
-     * @param string $key
      * @return $this
      */
     public function unsetData(false|string|null $key = null): static
@@ -269,7 +261,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Unset old fields data from the object.
      *
      * $key can be a string only. Array will be ignored.
-     *
      * @return $this
      */
     public function unsetOldData(?string $key = null): static
@@ -357,8 +348,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Get value from _data array without parse key
-     *
-     * @param   string $key
      */
     protected function _getData(?string $key): mixed
     {
@@ -367,8 +356,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Set object data with calling setter method
-     *
-     * @param string $key
      * @return $this
      */
     public function setDataUsingMethod(?string $key, mixed $args = []): static
@@ -385,8 +372,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Get object data by key with calling getter method
-     *
-     * @param string $key
      */
     public function getDataUsingMethod(?string $key, mixed $args = null): mixed
     {
@@ -409,8 +394,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * If $key is empty, checks whether there's any data in the object
      * Otherwise checks if the specified attribute is set.
-     *
-     * @param string $key
      */
     public function hasData(false|int|string|null $key = ''): bool
     {
@@ -514,7 +497,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Convert object attributes to JSON
      *
      * @param  list<string> $arrAttributes array of required attributes
-     * @return string
      */
     protected function __toJson(array $arrAttributes = []): string|false
     {
@@ -527,7 +509,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Public wrapper for __toJson
      *
      * @param list<string> $arrAttributes
-     * @return string
      */
     public function toJson(array $arrAttributes = []): string|false
     {
@@ -714,7 +695,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Clears data changes status
-     *
      * @return $this
      */
     public function setDataChanges(bool $value): static
@@ -815,7 +795,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * @param string $field
      * @return $this
      */
     public function flagDirty(?string $field, bool $flag = true): static

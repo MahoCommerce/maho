@@ -22,7 +22,6 @@ class Mage_SalesRule_Model_Observer
      * @return $this
      * @throws Mage_Core_Exception
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_place_before')]
     public function sales_order_beforePlace(Maho\Event\Observer $observer): static
     {
@@ -41,7 +40,6 @@ class Mage_SalesRule_Model_Observer
      *
      * @return $this
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_place_after')]
     public function sales_order_afterPlace(Maho\Event\Observer $observer): static
     {
@@ -134,7 +132,6 @@ class Mage_SalesRule_Model_Observer
     /**
      * Registered callback: called after an order payment is canceled
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     #[Maho\Config\Observer('sales_order_payment_cancel')]
     public function sales_order_paymentCancel(Maho\Event\Observer $observer): void
     {
@@ -167,7 +164,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Refresh sales coupons report statistics for last day
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_coupons_data', configPath: 'reports/crontab/coupons_expr')]
@@ -181,8 +177,6 @@ class Mage_SalesRule_Model_Observer
     /**
      * Check rules that contains affected attribute
      * If rules were found they will be set to inactive and notice will be add to admin session
-     *
-     * @param string $attributeCode
      * @return $this
      */
     protected function _checkSalesRulesAvailability(?string $attributeCode): static
@@ -214,9 +208,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Remove catalog attribute condition by attribute code from rule conditions
-     *
-     * @param Mage_Rule_Model_Condition_Combine $combine
-     * @param string $attributeCode
      */
     protected function _removeAttributeFromConditions(\Mage_Rule_Model_Condition_Combine|\Mage_Rule_Model_Action_Collection $combine, ?string $attributeCode): void
     {
@@ -236,7 +227,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * After save attribute if it is not used for promo rules already check rules for containing this attribute
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml')]
@@ -254,7 +244,6 @@ class Mage_SalesRule_Model_Observer
     /**
      * After delete attribute check rules that contains deleted attribute
      * If rules was found they will seted to inactive and added notice to admin session
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_delete_after', area: 'adminhtml')]
@@ -271,7 +260,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Append sales rule product attributes to select by quote item collection
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_quote_config_get_product_attributes')]
@@ -295,7 +283,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Add coupon's rule name to order data
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_to_order')]

@@ -14,7 +14,6 @@ class Mage_Adminhtml_Cms_BlockController extends Mage_Adminhtml_Controller_Actio
 
     /**
      * Init actions
-     *
      * @return $this
      */
     protected function _initAction(): static

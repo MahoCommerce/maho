@@ -21,8 +21,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit extends Mage_Adminhtml_Bl
 
     /**
      * Getter
-     *
-     * @return Mage_Widget_Model_Widget_Instance
      */
     public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {

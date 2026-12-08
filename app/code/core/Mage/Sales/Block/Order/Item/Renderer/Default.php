@@ -29,8 +29,6 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
 
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -121,8 +119,6 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
 
     /**
      * Return sku of order item.
-     *
-     * @return string
      */
     public function getSku(): ?string
     {

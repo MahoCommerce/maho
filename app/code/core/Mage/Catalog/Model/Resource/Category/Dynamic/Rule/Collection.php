@@ -21,7 +21,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
 
     /**
      * Filter by category ID
-     *
      * @return $this
      */
     public function addCategoryFilter(int $categoryId): static
@@ -32,7 +31,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
 
     /**
      * Filter by active status
-     *
      * @return $this
      */
     public function addActiveFilter(bool $isActive = true): static
@@ -43,7 +41,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule_Collection extends Mage_
 
     /**
      * Add category join
-     *
      * @return $this
      */
     public function joinCategory(): static

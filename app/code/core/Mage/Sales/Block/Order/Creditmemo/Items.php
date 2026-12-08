@@ -12,8 +12,6 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
 {
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -32,8 +30,6 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
 
     /**
      * Get creditmemo totals block html
-     *
-     * @return  string
      */
     public function getTotalsHtml(Mage_Sales_Model_Order_Creditmemo $creditmemo): ?string
     {
@@ -48,8 +44,6 @@ class Mage_Sales_Block_Order_Creditmemo_Items extends Mage_Sales_Block_Items_Abs
 
     /**
      * Get html of creditmemo comments block
-     *
-     * @return  string
      */
     public function getCommentsHtml(Mage_Sales_Model_Order_Creditmemo $creditmemo): ?string
     {

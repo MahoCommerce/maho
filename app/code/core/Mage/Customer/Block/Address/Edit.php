@@ -65,9 +65,6 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $nameBlock->toHtml();
     }
 
-    /**
-     * @return string
-     */
     public function getTitle(): ?string
     {
         if ($title = $this->getData('title')) {
@@ -98,17 +95,11 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return Mage::getUrl('customer/address/formPost', ['_secure' => true, 'id' => $this->getAddress()->getId()]);
     }
 
-    /**
-     * @return Mage_Customer_Model_Address
-     */
     public function getAddress(): ?\Mage_Customer_Model_Address
     {
         return $this->_address;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
     public function getCountryId(): ?string
     {

@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Js extends Mage_Adminhtml_Block_
 {
     /**
      * Get currently edited product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -22,8 +20,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Js extends Mage_Adminhtml_Block_
 
     /**
      * Get store object of currently edited product
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {

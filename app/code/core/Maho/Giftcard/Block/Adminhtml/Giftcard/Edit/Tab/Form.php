@@ -261,9 +261,6 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit_Tab_Form extends Mage_Adminhtm
 HTML;
     }
 
-    /**
-     * @param Maho_Giftcard_Model_Giftcard $model
-     */
     protected function _getQrBarcodeHtml(?Maho_Giftcard_Model_Giftcard $model, Maho_Giftcard_Helper_Data $helper): string
     {
         $html = '<div style="display: flex; gap: 20px; align-items: flex-start;">';

@@ -122,8 +122,6 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
 
     /**
      * Retrieve maximum value from layer products set
-     *
-     * @return float
      */
     public function getMaxValue(): ?float
     {
@@ -138,8 +136,6 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
 
     /**
      * Retrieve minimal value from layer products set
-     *
-     * @return float
      */
     public function getMinValue(): ?float
     {
@@ -154,8 +150,6 @@ class Mage_Catalog_Model_Layer_Filter_Decimal extends Mage_Catalog_Model_Layer_F
 
     /**
      * Retrieve range for building filter steps
-     *
-     * @return int
      */
     public function getRange(): ?int
     {

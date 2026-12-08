@@ -61,8 +61,6 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
 
     /**
      * Determine if the passed text matches the label of any of the passed product's images
-     *
-     * @param string $type
      */
     public function getProductImgByLabel(string $text, Mage_Catalog_Model_Product $product, ?string $type = null): ?Maho\DataObject
     {
@@ -162,13 +160,6 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
 
     /**
      * Return the appropriate swatch URL for the given value (matches against product's image labels)
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param string $value
-     * @param int $width
-     * @param int $height
-     * @param string $swatchType
-     * @param string $fallbackFileExt
      */
     public function getSwatchUrl(
         ?Mage_Catalog_Model_Product $product,
@@ -246,10 +237,6 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
     /**
      * Return URL for a matching swatch image from the global directory
      *
-     * @param string $value
-     * @param int $width
-     * @param int $height
-     * @param string $fileExt
      * @throws Mage_Core_Exception
      */
     public function getGlobalSwatchUrl(
@@ -471,9 +458,6 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
 
     /**
      * Determine whether to show an image in the product media gallery
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $image
      */
     public function filterImageInGallery(?Mage_Catalog_Model_Product $product, ?Maho\DataObject $image): bool
     {

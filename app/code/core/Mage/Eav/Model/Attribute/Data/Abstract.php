@@ -67,7 +67,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Return Attribute instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Eav_Model_Attribute
      */
     public function getAttribute(): ?Mage_Eav_Model_Attribute
     {
@@ -79,8 +78,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set Request scope
-     *
-     * @param string $scope
      * @return $this
      */
     public function setRequestScope(?string $scope): static
@@ -92,7 +89,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Set scope visibility
      * Search value only in scope or search value in scope and global
-     *
      * @return $this
      */
     public function setRequestScopeOnly(bool $flag): static
@@ -103,7 +99,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set entity instance
-     *
      * @return $this
      */
     public function setEntity(Mage_Core_Model_Abstract $entity): static
@@ -190,9 +185,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Apply attribute input filter to value
-     *
-     * @param string $value
-     * @return false|string
      */
     protected function _applyInputFilter(false|string|null $value): false|string|null
     {
@@ -228,8 +220,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Get/Set/Reset date filter format
-     *
-     * @return $this|string
      */
     protected function _dateFilterFormat(false|string|null $format = null): static|string
     {
@@ -249,8 +239,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Apply attribute output filter to value
-     *
-     * @param string $value
      */
     protected function _applyOutputFilter(?string $value): ?string
     {
@@ -265,7 +253,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Validate value by attribute input validation rule
      *
-     * @param string $value
      * @return list<string>|true
      */
     protected function _validateInputRule(?string $value): array|true
@@ -338,7 +325,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set is AJAX Request flag
-     *
      * @return $this
      */
     public function setIsAjaxRequest(bool $flag = true): static

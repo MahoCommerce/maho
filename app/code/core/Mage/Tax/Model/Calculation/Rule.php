@@ -128,7 +128,6 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
     /**
      * After save rule
      * Re - declared for populate rate calculations
-     *
      * @return $this
      */
     #[\Override]

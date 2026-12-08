@@ -235,7 +235,6 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
 
     /**
      * Run profile
-     *
      * @return $this
      */
     public function run(): static
@@ -495,8 +494,6 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     /**
      * Get node from xml object
      *
-     * @param object $xmlObject
-     * @return object
      * @throws Exception
      */
     protected function getNode(?object $xmlObject, string $nodeName): ?object

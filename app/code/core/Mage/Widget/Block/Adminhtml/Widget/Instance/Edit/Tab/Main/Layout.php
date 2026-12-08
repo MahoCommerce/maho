@@ -39,7 +39,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Setter
-     *
      * @return $this
      */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
@@ -50,8 +49,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Getter
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
     public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {

@@ -137,8 +137,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
 
     /**
      * Get link to edit order address page
-     *
-     * @param Mage_Sales_Model_Order_Address $address
      */
     public function getAddressEditLink(?Mage_Sales_Model_Order_Address $address, string $label = ''): string
     {

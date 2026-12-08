@@ -84,7 +84,6 @@ class Mage_Sales_Block_Adminhtml_Customer_Edit_Tab_Agreement extends Mage_Sales_
 
     /**
      * Prepare collection for grid
-     *
      * @return $this
      */
     #[\Override]
@@ -99,7 +98,6 @@ class Mage_Sales_Block_Adminhtml_Customer_Edit_Tab_Agreement extends Mage_Sales_
 
     /**
      * Remove some columns and make other not sortable
-     *
      * @return $this
      */
     #[\Override]

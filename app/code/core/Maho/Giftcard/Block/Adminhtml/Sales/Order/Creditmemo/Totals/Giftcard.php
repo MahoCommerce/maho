@@ -12,7 +12,6 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Creditmemo_Totals_Giftcard exten
 {
     /**
      * Add gift card total to parent totals block
-     *
      * @return $this
      */
     public function initTotals(): static

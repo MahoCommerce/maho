@@ -31,9 +31,6 @@ class Mage_Downloadable_Adminhtml_Downloadable_Product_EditController extends Ma
 
     /**
      * Download process
-     *
-     * @param string $resource
-     * @param string $resourceType
      */
     protected function _processDownload(?string $resource, ?string $resourceType): void
     {

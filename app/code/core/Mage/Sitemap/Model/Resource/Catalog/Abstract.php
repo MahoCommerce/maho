@@ -108,7 +108,6 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      * Add attribute to filter
      *
      * @param list<int>|int $value
-     * @return Maho\Db\Select|false
      */
     protected function _addFilter(int $storeId, string $attributeCode, int|array $value, string $type = '='): Maho\Db\Select|false
     {

@@ -33,7 +33,6 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
 
     /**
      * Apply order status filter
-     *
      * @return $this
      */
     protected function _applyOrderStatusFilter(): static
@@ -51,7 +50,6 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
 
     /**
      * Order status filter is custom for this collection
-     *
      * @return $this
      */
     #[\Override]

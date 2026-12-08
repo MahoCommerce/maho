@@ -20,7 +20,6 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Add sidebar conditions to collection
-     *
      * @return $this
      */
     #[\Override]
@@ -49,11 +48,9 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Retrieve Wishlist Product Items collection
-     *
-     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
     #[\Override]
-    public function getWishlistItems(): ?Mage_Wishlist_Model_Resource_Item_Collection
+    public function getWishlistItems(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         if (is_null($this->_collection)) {
             $this->_collection = clone $this->_createWishlistItemCollection();
@@ -66,8 +63,6 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Return wishlist items count
-     *
-     * @return int
      */
     public function getItemCount(): ?int
     {

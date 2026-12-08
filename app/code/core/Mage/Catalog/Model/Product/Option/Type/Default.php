@@ -46,8 +46,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Option Instance setter
-     *
-     * @param Mage_Catalog_Model_Product_Option $option
      * @return $this
      */
     public function setOption(?Mage_Catalog_Model_Product_Option $option): static
@@ -71,7 +69,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Product Instance setter
-     *
      * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
@@ -142,7 +139,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Store Config value
      *
      * @param string $key Config value key
-     * @return string
      */
     public function getConfigData(string $key): ?string
     {
@@ -206,8 +202,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Return formatted option value for quote option
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param ?string $optionValue Prepared for cart option value
      */
     public function getFormattedOptionValue(?string $optionValue): ?string
     {
@@ -228,7 +223,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Return printable option value
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param ?string $optionValue Prepared for cart option value
      */
     public function getPrintableOptionValue(?string $optionValue): string
     {
@@ -239,8 +234,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Return formatted option value ready to edit, ready to parse
      * (ex: Admin re-order, see Mage_Adminhtml_Model_Sales_Order_Create)
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param ?string $optionValue Prepared for cart option value
      */
     public function getEditableOptionValue(?string $optionValue): ?string
     {
@@ -270,7 +264,7 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Return Price for selected option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param ?string $optionValue Prepared for cart option value
      * @param float $basePrice For percent price type
      */
     public function getOptionPrice(?string $optionValue, float $basePrice): float
@@ -287,9 +281,8 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Return SKU for selected option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param ?string $optionValue Prepared for cart option value
      * @param string $skuDelimiter Delimiter for Sku parts
-     * @return string
      */
     public function getOptionSku(?string $optionValue, string $skuDelimiter): ?string
     {

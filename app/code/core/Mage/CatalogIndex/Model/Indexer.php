@@ -68,7 +68,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Create instances of all index types
-     *
      * @return $this
      */
     protected function _loadIndexers(): static
@@ -127,8 +126,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store collection
-     *
-     * @return Mage_Core_Model_Resource_Website_Collection
      */
     protected function _getWebsites(): ?Mage_Core_Model_Resource_Website_Collection
     {
@@ -454,7 +451,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Set CatalogIndex Flag as queue Indexing
-     *
      * @return $this
      */
     public function queueIndexing(): static

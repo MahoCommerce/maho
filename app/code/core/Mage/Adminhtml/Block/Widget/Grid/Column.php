@@ -108,9 +108,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this;
     }
 
-    /**
-     * @return Mage_Adminhtml_Block_Widget_Grid
-     */
     public function getGrid(): ?\Mage_Adminhtml_Block_Widget_Grid
     {
         return $this->_grid;
@@ -185,8 +182,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve row column field value for display
-     *
-     * @return  string
      */
     public function getRowField(\Maho\DataObject $row): ?string
     {
@@ -216,8 +211,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve row column field value for export
-     *
-     * @return  string
      */
     public function getRowFieldExport(\Maho\DataObject $row): ?string
     {
@@ -280,9 +273,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this;
     }
 
-    /**
-     * @return string
-     */
     protected function _getRendererByType(): ?string
     {
         $type = strtolower($this->getType());
@@ -333,9 +323,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $this->_renderer;
     }
 
-    /**
-     * @param string $filterClass
-     */
     public function setFilter(?string $filterClass): void
     {
         /** @var Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract|false $filter */
@@ -374,9 +361,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
         return $filterClass;
     }
 
-    /**
-     * @return Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract|false
-     */
     public function getFilter(): false|\Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract
     {
         if (!$this->_filter) {
@@ -407,8 +391,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
 
     /**
      * Retrieve Header Name for Export
-     *
-     * @return string
      */
     public function getExportHeader(): ?string
     {

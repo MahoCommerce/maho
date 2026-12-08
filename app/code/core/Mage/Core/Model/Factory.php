@@ -58,7 +58,6 @@ class Mage_Core_Model_Factory
      * Retrieve object of resource model
      *
      * @param array<mixed> $arguments The one argument of the resource model constructor.
-     * @return Object
      */
     public function getResourceModel(string $modelClass, array $arguments = []): false|object
     {
@@ -75,8 +74,6 @@ class Mage_Core_Model_Factory
 
     /**
      * Get config instance
-     *
-     * @return Mage_Core_Model_Config
      */
     public function getConfig(): ?Mage_Core_Model_Config
     {

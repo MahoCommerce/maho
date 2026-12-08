@@ -38,8 +38,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set item for render
-     *
-     * @return  $this
+     * @return $this
      */
     public function setItem(Mage_Sales_Model_Quote_Item $item): static
     {
@@ -49,8 +48,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get quote item
-     *
-     * @return Mage_Sales_Model_Quote_Item
      */
     public function getItem(): ?\Mage_Sales_Model_Quote_Item
     {
@@ -59,8 +56,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -139,8 +134,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item product name
-     *
-     * @return string
      */
     public function getProductName(): ?string
     {
@@ -193,8 +186,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item delete url with or without Form Key
-     *
-     * @return string
      */
     public function getDeleteUrlCustom(bool $addFormKey = true): ?string
     {
@@ -266,8 +257,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get checkout session
-     *
-     * @return Mage_Checkout_Model_Session
      */
     public function getCheckoutSession(): ?Mage_Checkout_Model_Session
     {
@@ -366,7 +355,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set qty mode to be strict or not
-     *
      * @return $this
      */
     public function setQtyMode(bool $strict): static
@@ -377,7 +365,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set ignore product URL rendering
-     *
      * @return $this
      */
     public function setIgnoreProductUrl(bool $ignore = true): static

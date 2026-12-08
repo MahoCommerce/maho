@@ -20,8 +20,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit_Form extends Mage_Adminhtml
 
     /**
      * Get consumer model
-     *
-     * @return Mage_Oauth_Model_Consumer
      */
     public function getModel(): ?Mage_Oauth_Model_Consumer
     {

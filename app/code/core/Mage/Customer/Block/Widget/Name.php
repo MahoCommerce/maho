@@ -118,8 +118,6 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
 
     /**
      * Class name getter
-     *
-     * @return string
      */
     public function getClassName(): ?string
     {

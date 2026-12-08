@@ -198,8 +198,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Setter
      * Prepare widget type
-     *
-     * @param string $type
      * @return $this
      */
     public function setType(?string $type): static
@@ -212,8 +210,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Getter
      * Prepare widget type
-     *
-     * @return string
      */
     public function getType(): ?string
     {
@@ -223,7 +219,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Replace '-' to '/', if was passed from request(GET request)
-     *
      * @return $this
      */
     protected function _prepareType(): static
@@ -237,8 +232,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Setter
      * Prepare widget package theme
-     *
-     * @param string $packageTheme
      * @return $this
      */
     public function setPackageTheme(?string $packageTheme): static
@@ -250,8 +243,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Getter
      * Prepare widget package theme
-     *
-     * @return string
      */
     public function getPackageTheme(): ?string
     {
@@ -261,8 +252,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Getter.
      * If not set return default
-     *
-     * @return string
      */
     public function getArea(): ?string
     {
@@ -274,8 +263,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Getter
-     *
-     * @return string
      */
     public function getPackage(): ?string
     {
@@ -287,8 +274,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Getter
-     *
-     * @return string
      */
     public function getTheme(): ?string
     {
@@ -300,7 +285,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Parse packageTheme and set parsed package and theme
-     *
      * @return $this
      */
     protected function _parsePackageTheme(): static
@@ -471,9 +455,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * The result is empty for an incomplete new instance, for a template that cannot be read,
      * and for a type that no widget.xml declares.
-     *
-     * @param string $blockReference
-     * @param string $templatePath
      */
     public function generateLayoutUpdateXml(?string $blockReference, ?string $templatePath = ''): string
     {
@@ -809,7 +790,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Clean related cache types
-     *
      * @return $this
      */
     protected function _cleanCache(): static

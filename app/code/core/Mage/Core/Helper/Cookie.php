@@ -81,8 +81,6 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
 
     /**
      * Return serialized list of accepted save cookie website
-     *
-     * @return string
      */
     public function getAcceptedSaveCookiesWebsiteIds(): string|false
     {

@@ -13,7 +13,6 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Totals_Giftcard extends Mage_Cor
     /**
      * Add gift card total to parent totals block
      * This method is called by the parent block after _initTotals() and after tax's initTotals()
-     *
      * @return $this
      */
     public function initTotals(): static

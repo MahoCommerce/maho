@@ -12,7 +12,6 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_TestEmail extends Mage_Admin
 {
     /**
      * Set template to itself
-     *
      * @return $this
      */
     #[\Override]

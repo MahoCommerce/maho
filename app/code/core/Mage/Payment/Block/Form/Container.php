@@ -50,7 +50,6 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
      * Check and prepare payment method model
      *
      * Redeclare this method in child classes for declaring method info instance
-     *
      * @return $this
      */
     protected function _assignMethod(Mage_Payment_Model_Method_Abstract $method): static
@@ -61,10 +60,7 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
 
     /**
      * Declare template for payment method form block
-     *
-     * @param   string $method
-     * @param   string $template
-     * @return  $this
+     * @return $this
      */
     public function setMethodFormTemplate(?string $method = '', ?string $template = ''): static
     {

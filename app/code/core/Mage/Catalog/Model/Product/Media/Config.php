@@ -91,9 +91,6 @@ class Mage_Catalog_Model_Product_Media_Config
         return Mage::getBaseUrl('media') . $this->getBaseTmpMediaUrlAddition();
     }
 
-    /**
-     * @param string $file
-     */
     public function getMediaUrl(?string $file): string
     {
         $file = $this->_prepareFileForUrl($file);

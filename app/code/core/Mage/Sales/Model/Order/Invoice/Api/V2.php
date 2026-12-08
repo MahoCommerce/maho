@@ -21,7 +21,6 @@ class Mage_Sales_Model_Order_Invoice_Api_V2 extends Mage_Sales_Model_Order_Invoi
      * @param string $comment
      * @param bool $notifyCustomer
      * @param bool $includeComment
-     * @return string
      */
     #[\Override]
     public function create(mixed $invoiceIncrementId, mixed $itemsQty = [], mixed $comment = null, mixed $notifyCustomer = false, mixed $includeComment = false): ?string

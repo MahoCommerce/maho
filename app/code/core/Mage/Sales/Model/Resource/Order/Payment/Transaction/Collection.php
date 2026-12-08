@@ -97,7 +97,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Order ID filter setter
-     *
      * @return $this
      */
     public function addOrderIdFilter(int $orderId): static
@@ -109,7 +108,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Payment ID filter setter
      * Can take either the integer id or the payment instance
-     *
      * @return $this
      */
     public function addPaymentIdFilter(Mage_Sales_Model_Order_Payment|int $payment): static
@@ -124,7 +122,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Parent ID filter setter
-     *
      * @return $this
      */
     public function addParentIdFilter(int $parentId): static
@@ -156,7 +153,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Prepare filters
-     *
      * @return $this
      */
     #[\Override]

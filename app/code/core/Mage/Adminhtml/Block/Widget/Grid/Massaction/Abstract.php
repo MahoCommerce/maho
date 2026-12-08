@@ -151,8 +151,6 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve global form field name for all massaction items
-     *
-     * @return string
      */
     public function getFormFieldName(): ?string
     {
@@ -177,8 +175,6 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Retrieve grid block js object name
-     *
-     * @return string
      */
     public function getGridJsObjectName(): ?string
     {
@@ -253,8 +249,6 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
 
     /**
      * Remove existing massaction item by its id
-     *
-     * @param string $itemId
      */
     public function removeItem(?string $itemId): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {

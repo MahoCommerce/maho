@@ -34,8 +34,8 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
     private array $_defaultType = [];
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
     {
@@ -45,8 +45,6 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve store
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -124,8 +122,6 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve address format by code
-     *
-     * @return \Maho\DataObject
      */
     public function getFormatByCode(string $typeCode): ?Maho\DataObject
     {

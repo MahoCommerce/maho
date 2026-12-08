@@ -17,7 +17,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Price extends Mage_Eav_Model_
     /**
      * Set Attribute instance
      * Rewrite for redefine attribute scope
-     *
      * @return $this
      */
     #[\Override]
@@ -30,7 +29,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Price extends Mage_Eav_Model_
 
     /**
      * Redefine Attribute scope
-     *
      * @return $this
      */
     public function setScope(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static

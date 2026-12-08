@@ -21,8 +21,6 @@ class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Replacing popularity by sum of popularity and base_popularity
-     *
-     * @param int $storeId
      * @return $this
      */
     public function joinFields(?int $storeId = 0): static
@@ -65,7 +63,6 @@ class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Sets limit
-     *
      * @return $this
      */
     public function limit(int $limit): static

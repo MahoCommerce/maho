@@ -23,8 +23,8 @@ class Mage_Sales_Model_Observer
     /**
      * Clean expired quotes (cron process)
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[Maho\Config\CronJob('sales_clean_quotes', schedule: '0 0 * * *')]
     public function cleanExpiredQuotes(): static
@@ -104,7 +104,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * When applying a catalog price rule, make related quotes recollect on demand
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalogrule_after_apply', area: 'adminhtml', id: 'sales_quote_observer')]
@@ -134,7 +133,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Catalog Product After Save (change status process)
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_save_after', area: 'adminhtml', id: 'sales_quote')]
@@ -153,7 +151,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Catalog Mass Status update process
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_status_update', area: 'adminhtml', id: 'sales_quote')]
@@ -171,7 +168,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Refresh sales order report statistics for last day
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_order_data', configPath: 'reports/crontab/sales_expr')]
@@ -185,7 +181,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Refresh sales shipment report statistics for last day
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_shipment_data', configPath: 'reports/crontab/shipping_expr')]
@@ -199,7 +194,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Refresh sales invoiced report statistics for last day
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_invoiced_data', configPath: 'reports/crontab/invoiced_expr')]
@@ -213,7 +207,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Refresh sales refunded report statistics for last day
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_refunded_data', configPath: 'reports/crontab/refunded_expr')]
@@ -227,7 +220,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Refresh bestsellers report statistics for last day
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_bestsellers_data', configPath: 'reports/crontab/bestsellers_expr')]
@@ -256,7 +248,6 @@ class Mage_Sales_Model_Observer
 
     /**
      * Set new customer group to all his quotes
-     *
      * @return $this
      */
     #[Maho\Config\Observer('customer_save_after', area: 'adminhtml', id: 'customer')]

@@ -17,8 +17,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
 
     /**
      * Retrieve order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -88,7 +86,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve entity for form
      *
-     * @return Mage_Sales_Model_Order
      * @throws Exception
      */
     public function getEntity(): ?Mage_Sales_Model_Order
@@ -103,7 +100,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve default value for giftmessage sender
      *
-     * @return string
      * @throws Exception
      */
     public function getDefaultSender(): ?string
@@ -122,7 +118,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve default value for giftmessage recipient
      *
-     * @return string
      * @throws Exception
      */
     public function getDefaultRecipient(): ?string
@@ -185,8 +180,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Initialize gift message for entity
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     protected function _initMessage(): static
     {
@@ -208,7 +203,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     /**
      * Retrieve gift message for entity
      *
-     * @return Mage_GiftMessage_Model_Message
      * @throws Exception
      */
     public function getMessage(): ?Mage_GiftMessage_Model_Message

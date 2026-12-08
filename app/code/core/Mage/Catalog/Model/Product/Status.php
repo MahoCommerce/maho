@@ -177,8 +177,6 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
     public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {

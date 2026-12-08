@@ -29,9 +29,6 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
 
     /**
      * Get "double" prices html (block with base and place currency)
-     *
-     * @param \Maho\DataObject $dataObject
-     * @return  string
      */
     public function displayPrices(?Maho\DataObject $dataObject, ?float $basePrice, ?float $price, bool $strong = false, string $separator = '<br>'): ?string
     {

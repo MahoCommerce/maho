@@ -23,8 +23,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store extends Mage_Adminh
 
     /**
      * Retrieve 'show all stores label' flag
-     *
-     * @return bool
      */
     protected function _getShowAllStoresLabelFlag(): ?bool
     {
@@ -33,8 +31,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store extends Mage_Adminh
 
     /**
      * Retrieve 'show empty stores label' flag
-     *
-     * @return bool
      */
     protected function _getShowEmptyStoresLabelFlag(): ?bool
     {

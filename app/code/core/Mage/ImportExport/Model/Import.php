@@ -163,8 +163,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Get attribute type for upcoming validation.
-     *
-     * @return string
      */
     public static function getAttributeType(Mage_Eav_Model_Entity_Attribute $attribute): ?string
     {
@@ -202,7 +200,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * Override standard entity getter.
      *
      * @throw Mage_Core_Exception
-     * @return string
      */
     public function getEntity(): ?string
     {
@@ -467,7 +464,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Invalidate indexes by process codes.
-     *
      * @return $this
      */
     public function invalidateIndex(): static

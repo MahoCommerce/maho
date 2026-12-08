@@ -28,9 +28,6 @@ class Radios extends AbstractElement
         $this->setType('radios');
     }
 
-    /**
-     * @return string
-     */
     public function getSeparator(): ?string
     {
         $separator = $this->getData('separator');

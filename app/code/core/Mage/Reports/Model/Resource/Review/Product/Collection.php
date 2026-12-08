@@ -18,7 +18,6 @@ class Mage_Reports_Model_Resource_Review_Product_Collection extends Mage_Catalog
     }
     /**
      * Join review table to result
-     *
      * @return $this
      */
     public function joinReview(): static

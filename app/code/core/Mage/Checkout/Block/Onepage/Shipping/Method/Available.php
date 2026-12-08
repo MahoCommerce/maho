@@ -31,7 +31,7 @@ class Mage_Checkout_Block_Onepage_Shipping_Method_Available extends Mage_Checkou
     }
 
     #[\Override]
-    public function getAddress(): ?Mage_Sales_Model_Quote_Address
+    public function getAddress(): Mage_Sales_Model_Quote_Address
     {
         if (empty($this->_address)) {
             $this->_address = $this->getQuote()->getShippingAddress();
@@ -47,9 +47,6 @@ class Mage_Checkout_Block_Onepage_Shipping_Method_Available extends Mage_Checkou
         return $carrierCode;
     }
 
-    /**
-     * @return string
-     */
     public function getAddressShippingMethod(): ?string
     {
         return $this->getAddress()->getShippingMethod();

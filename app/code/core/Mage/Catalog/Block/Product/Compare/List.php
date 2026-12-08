@@ -94,8 +94,6 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Retrieve Product Attribute Value
-     *
-     * @return string
      */
     public function getProductAttributeValue(Mage_Catalog_Model_Product $product, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
@@ -124,7 +122,6 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Setter for customer id
-     *
      * @return $this
      */
     public function setCustomerId(int $id): static

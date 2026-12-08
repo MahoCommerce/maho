@@ -31,8 +31,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
@@ -41,8 +39,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Get attribute type for user interface form
-     *
-     * @return string
      */
     public function getInputType(): ?string
     {
@@ -97,8 +93,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Checks if attribute is visible on frontend
-     *
-     * @return bool
      */
     public function isVisible(): ?bool
     {
@@ -136,8 +130,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     /**
      * Return validate class by attribute input validation rule
-     *
-     * @return string|false
      */
     protected function _getInputValidateClass(): string|false
     {

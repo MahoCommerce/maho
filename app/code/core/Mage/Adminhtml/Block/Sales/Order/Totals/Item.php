@@ -12,7 +12,6 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 {
     /**
      * Determine display parameters before rendering HTML
-     *
      * @return $this
      */
     #[\Override]
@@ -29,7 +28,6 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 
     /**
      * Initialize totals object
-     *
      * @return $this
      */
     public function initTotals(): static
@@ -73,8 +71,6 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 
     /**
      * Source order getter
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
     public function getSource(): ?Mage_Sales_Model_Order

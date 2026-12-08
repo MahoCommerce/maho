@@ -129,8 +129,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Retrieve resource model
-     *
-     * @return Mage_Catalog_Model_Resource_Url
      */
     public function getResource(): ?Mage_Catalog_Model_Resource_Url
     {
@@ -174,8 +172,6 @@ class Mage_Catalog_Model_Url
     /**
      * Setter for $_saveRewritesHistory
      * Force Rewrites History save bypass config settings
-     *
-     * @param bool $flag
      * @return $this
      */
     public function setShouldSaveRewritesHistory(?bool $flag): static
@@ -216,7 +212,6 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh all rewrite urls for some store or for all stores
      * Used to make full reindexing of url rewrites
-     *
      * @return $this
      */
     public function refreshRewrites(?int $storeId = null): static
@@ -241,8 +236,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Refresh category rewrite
-     *
-     * @param string $parentPath
      * @return $this
      */
     protected function _refreshCategoryRewrites(\Maho\DataObject $category, ?string $parentPath = null, bool $refreshProducts = true): static
@@ -320,8 +313,8 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh product rewrite
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     protected function _refreshProductRewrite(\Maho\DataObject $product, \Maho\DataObject $category): static
     {
@@ -396,7 +389,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Refresh products for catwgory
-     *
      * @return $this
      */
     protected function _refreshCategoryProductRewrites(\Maho\DataObject $category): static
@@ -438,8 +430,6 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh category and children rewrites
      * Called when reindexing all rewrites and as a reaction on category change that affects rewrites
-     *
-     * @param int $categoryId
      * @return $this
      */
     public function refreshCategoryRewrite(?int $categoryId, ?int $storeId = null, bool $refreshProducts = true): static
@@ -474,7 +464,6 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh product rewrite urls for one store or all stores
      * Called as a reaction on product change that affects rewrites
-     *
      * @return $this
      */
     public function refreshProductRewrite(int $productId, ?int $storeId = null): static
@@ -553,7 +542,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Refresh all product rewrites for designated store
-     *
      * @return $this
      */
     public function refreshProductRewrites(?int $storeId): static
@@ -618,7 +606,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Deletes old rewrites for store, left from the times when store had some other root category
-     *
      * @return $this
      */
     public function clearStoreInvalidRewrites(?int $storeId = null): static
@@ -638,8 +625,6 @@ class Mage_Catalog_Model_Url
      * Get requestPath that was not used yet.
      *
      * Will try to get unique path by adding -1 -2 etc. between url_key and optional url_suffix
-     *
-     * @param int $storeId
      */
     public function getUnusedPathByUrlKey(?int $storeId, string $requestPath, string $idPath, string $urlKey): string
     {
@@ -705,8 +690,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Retrieve product rewrite sufix for store
-     *
-     * @param int $storeId
      */
     public function getProductUrlSuffix(?int $storeId): string
     {
@@ -715,8 +698,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Retrieve category rewrite sufix for store
-     *
-     * @param int $storeId
      */
     public function getCategoryUrlSuffix(?int $storeId): string
     {
@@ -725,9 +706,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Get unique category request path
-     *
-     * @param string $parentPath
-     * @return string
      */
     public function getCategoryRequestPath(Maho\DataObject $category, ?string $parentPath): ?string
     {
@@ -771,8 +749,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Check if current generated request path is one of the old paths
-     *
-     * @param int $storeId
      */
     protected function _deleteOldTargetPath(string $requestPath, string $idPath, ?int $storeId): bool
     {
@@ -787,8 +763,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Get unique product request path
-     *
-     * @return string
      */
     public function getProductRequestPath(Maho\DataObject $product, Maho\DataObject $category): ?string
     {
@@ -886,7 +860,6 @@ class Mage_Catalog_Model_Url
      *
      * @param \Maho\DataObject|Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject|Mage_Catalog_Model_Category $category
-     * @param string $parentPath
      * @throws Mage_Core_Exception
      */
     public function generatePath(string $type = 'target', ?Maho\DataObject $product = null, ?Maho\DataObject $category = null, ?string $parentPath = null): string

@@ -24,7 +24,6 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
 
     /**
      * Add gift message info to select
-     *
      * @return $this
      */
     protected function _addGiftMessageInfo(Mage_Sales_Model_Resource_Order_Collection $collection): static
@@ -44,7 +43,6 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
 
     /**
      * Add order payment method field to select
-     *
      * @return $this
      */
     protected function _addPaymentMethodInfo(Mage_Sales_Model_Resource_Order_Collection $collection): static
@@ -60,7 +58,6 @@ class Mage_Sales_Model_Api2_Order extends Mage_Api2_Model_Resource
 
     /**
      * Add order tax information to select
-     *
      * @return $this
      */
     protected function _addTaxInfo(Mage_Sales_Model_Resource_Order_Collection $collection): static

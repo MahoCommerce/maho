@@ -476,8 +476,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Check if page identifier exist for specific store
      * return page id if page exists
-     *
-     * @param int $storeId
      */
     public function checkIdentifier(string $identifier, ?int $storeId): ?int
     {
@@ -494,9 +492,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieves cms page title from DB by passed identifier.
-     *
-     * @param string $identifier
-     * @return string
      */
     public function getCmsPageTitleByIdentifier(?string $identifier): ?string
     {
@@ -516,9 +511,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieves cms page title from DB by passed id.
-     *
-     * @param string $id
-     * @return string
      */
     public function getCmsPageTitleById(?string $id): ?string
     {
@@ -571,8 +563,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Set store model
-     *
-     * @param Mage_Core_Model_Store $store
      * @return $this
      */
     public function setStore(?\Mage_Core_Model_Store $store): static
@@ -583,8 +573,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieve store model
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {

@@ -87,9 +87,6 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
         return $res;
     }
 
-    /**
-     * @param object $a
-     */
     protected function _sortMethods(?object $a, object $b): int
     {
         if (is_object($a)) {

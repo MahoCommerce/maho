@@ -23,7 +23,6 @@ class Mage_Adminhtml_Controller_Sales_Creditmemo extends Mage_Adminhtml_Controll
 
     /**
      * Init layout, menu and breadcrumb
-     *
      * @return $this
      */
     protected function _initAction(): static

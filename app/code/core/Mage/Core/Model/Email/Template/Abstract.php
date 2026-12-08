@@ -40,7 +40,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      *
      * @param   string $configPath The path to the config setting that defines which global/template/email/* node
      * should be used to load the email template
-     * @return   $this|null
      */
     public function loadByConfigPath(string $configPath): ?static
     {
@@ -85,8 +84,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Return logo URL for emails
      * Take logo from skin if custom logo is undefined
-     *
-     * @param  Mage_Core_Model_Store|int|string $store
      */
     protected function _getLogoUrl(\Mage_Core_Model_Store|int|string|null $store): string
     {
@@ -149,8 +146,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Merge HTML and CSS and returns HTML that has CSS styles applied "inline" to the HTML tags. This is necessary
      * in order to support all email clients.
-     *
-     * @param string $html
      */
     protected function _applyInlineCss(?string $html): string
     {
@@ -175,8 +170,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
 
     /**
      * Load CSS content from filesystem
-     *
-     * @param string $filename
      */
     protected function _getCssFileContent(string|true $filename): string
     {

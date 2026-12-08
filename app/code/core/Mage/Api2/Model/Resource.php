@@ -265,7 +265,6 @@ abstract class Mage_Api2_Model_Resource
      * Get request
      *
      * @throws Exception
-     * @return Mage_Api2_Model_Request
      */
     public function getRequest(): ?Mage_Api2_Model_Request
     {
@@ -277,7 +276,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set request
-     *
      * @return $this
      */
     public function setRequest(Mage_Api2_Model_Request $request): static
@@ -291,8 +289,6 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Get resource type
      * If not exists get from Request
-     *
-     * @return string
      */
     public function getResourceType(): ?string
     {
@@ -438,7 +434,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set user type
-     *
      * @return $this
      */
     public function setUserType(string $userType): static
@@ -462,7 +457,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set API user
-     *
      * @return $this
      */
     public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser): static
@@ -551,7 +545,6 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Throw exception, critical error - stop execution
      *
-     * @param int $code
      * @param bool $shouldLog Log the error in the log file?
      * @throws Mage_Api2_Exception
      */
@@ -597,7 +590,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Add non-critical error
-     *
      * @return $this
      */
     protected function _error(string $message, int $code): static
@@ -608,7 +600,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Add success message
-     *
      * @return $this
      */
     protected function _successMessage(string $message, int $code, array $params = []): static
@@ -619,7 +610,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Add error message
-     *
      * @return $this
      */
     protected function _errorMessage(string $message, int $code, array $params = []): static
@@ -630,7 +620,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set navigation parameters and apply filters from URL params
-     *
      * @return $this
      */
     final protected function _applyCollectionModifiers(\Maho\Data\Collection\Db $collection): static
@@ -673,7 +662,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Validate filter data and apply it to collection if possible
-     *
      * @return $this
      */
     protected function _applyFilter(\Maho\Data\Collection\Db $collection): static
@@ -777,7 +765,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set 'returnData' flag
-     *
      * @return $this
      */
     public function setReturnData(bool $flag): static

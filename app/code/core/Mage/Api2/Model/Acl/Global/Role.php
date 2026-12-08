@@ -50,7 +50,6 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
 
     /**
      * Before save actions
-     *
      * @return $this
      */
     #[\Override]
@@ -79,7 +78,6 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
 
     /**
      * Perform checks before role delete
-     *
      * @return $this
      */
     #[\Override]

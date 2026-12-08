@@ -26,8 +26,8 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
     protected static ?array $_filterableRequestVars = null;
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -191,9 +191,6 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
         return (int) $this->getRequest()->getParam($pageVar, 1) > 1;
     }
 
-    /**
-     * @return string
-     */
     public function isRssCatalogEnable(): ?string
     {
         return Mage::getStoreConfig('rss/catalog/category');
@@ -225,8 +222,6 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve current category model object
-     *
-     * @return Mage_Catalog_Model_Category
      */
     public function getCurrentCategory(): ?Mage_Catalog_Model_Category
     {
@@ -236,9 +231,6 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
         return $this->getData('current_category');
     }
 
-    /**
-     * @return string
-     */
     public function getCmsBlockHtml(): ?string
     {
         if (!$this->getData('cms_block_html')) {

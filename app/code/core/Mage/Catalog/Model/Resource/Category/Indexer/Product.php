@@ -62,7 +62,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
      * Process product save.
      * Method is responsible for index support
      * when product was saved and assigned categories was changed.
-     *
      * @return $this
      */
     public function catalogProductSave(Mage_Index_Model_Event $event): static
@@ -82,7 +81,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
     /**
      * Process Catalog Product mass action
-     *
      * @return $this
      */
     public function catalogProductMassAction(Mage_Index_Model_Event $event): static
@@ -751,7 +749,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
 
     /**
      * Rebuild all index data
-     *
      * @return $this
      */
     #[\Override]

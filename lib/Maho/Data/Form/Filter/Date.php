@@ -29,8 +29,7 @@ class Date implements FilterInterface
     /**
      * Initialize filter
      *
-     * @param string $format    DateTime input/output format (now defaults to PHP format)
-     * @param string $locale
+     * @param ?string $format    DateTime input/output format (now defaults to PHP format)
      */
     public function __construct(?string $format = null, ?string $locale = null)
     {
@@ -43,7 +42,7 @@ class Date implements FilterInterface
      * Returns the result of filtering $value
      */
     #[\Override]
-    public function inputFilter(string $value): ?string
+    public function inputFilter(string $value): string
     {
         if ($value === '') {
             return $value;
@@ -68,7 +67,7 @@ class Date implements FilterInterface
      * Returns the result of filtering $value
      */
     #[\Override]
-    public function outputFilter(string $value): ?string
+    public function outputFilter(string $value): string
     {
         if ($value === '') {
             return $value;

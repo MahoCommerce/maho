@@ -25,7 +25,6 @@ class Mage_Adminhtml_Block_System_Design_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare grid data collection
-     *
      * @return $this
      */
     #[\Override]
@@ -40,7 +39,6 @@ class Mage_Adminhtml_Block_System_Design_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Define grid columns
-     *
      * @return $this
      */
     #[\Override]

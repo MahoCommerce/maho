@@ -117,7 +117,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Set main collection table
-     *
      * @return $this
      */
     public function setMainTable(string $table): static
@@ -140,7 +139,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Init collection select
-     *
      * @return $this
      */
     #[\Override]
@@ -152,8 +150,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Get Maho\Db\Select instance and applies fields to select if needed
-     *
-     * @return Maho\Db\Select
      */
     #[\Override]
     public function getSelect(): ?Maho\Db\Select
@@ -167,7 +163,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Init fields for select
-     *
      * @return $this
      */
     protected function _initSelectFields(): static
@@ -239,7 +234,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Initialize initial fields to select like id field
-     *
      * @return $this
      */
     protected function _initInitialFieldsToSelect(): static
@@ -342,7 +336,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Removes all fields from select
-     *
      * @return $this
      */
     public function removeAllFieldsFromSelect(): static
@@ -365,8 +358,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Set model name for collection items
-     *
-     * @param string $model
      * @return $this
      */
     public function setModel(?string $model): static
@@ -380,8 +371,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Get model instance
-     *
-     * @return string
      */
     public function getModelName(): ?string
     {
@@ -398,8 +387,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      *  Retrieve resource model name
-     *
-     * @return string
      */
     public function getResourceModelName(): ?string
     {
@@ -421,8 +408,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Retrieve table name
-     *
-     * @param string $table
      */
     public function getTable(?string $table): string
     {
@@ -515,7 +500,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Redeclare before load method for adding event
-     *
      * @return $this
      */
     #[\Override]
@@ -533,7 +517,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Set reset items data changed flag
-     *
      * @return $this
      */
     public function setResetItemsDataChanged(bool $flag): static
@@ -556,7 +539,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Redeclare after load method for specifying collection items original data
-     *
      * @return $this
      */
     #[\Override]

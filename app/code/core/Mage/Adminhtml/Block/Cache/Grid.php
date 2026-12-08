@@ -112,7 +112,6 @@ class Mage_Adminhtml_Block_Cache_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Add mass-actions to grid
-     *
      * @return $this
      */
     #[\Override]

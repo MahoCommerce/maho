@@ -66,7 +66,6 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Flag login as HTTP Basic Auth.
-     *
      * @return $this
      */
     public function setIsInstaLogin(bool $isInstaLogin = true): static

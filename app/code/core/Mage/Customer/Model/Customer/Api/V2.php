@@ -16,8 +16,6 @@ class Mage_Customer_Model_Customer_Api_V2 extends Mage_Customer_Model_Customer_A
     /**
      * Prepare data to insert/update.
      * Creating array for stdClass Object
-     *
-     * @param stdClass $data
      */
     #[\Override]
     protected function _prepareData(array|\stdClass $data): array

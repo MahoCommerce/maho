@@ -24,7 +24,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
 
     /**
      * Set parent massaction block
-     *
      * @return $this
      */
     public function setMassaction(Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract $massaction): static
@@ -35,8 +34,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
 
     /**
      * Retrieve parent massaction block
-     *
-     * @return Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
      */
     public function getMassaction(): ?\Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
@@ -74,8 +71,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Massaction_Item extends Mage_Adminhtml_Bl
 
     /**
      * Retrieve additional action block for this item
-     *
-     * @return Mage_Core_Block_Abstract
      */
     public function getAdditionalActionBlock(): ?Mage_Core_Block_Abstract
     {

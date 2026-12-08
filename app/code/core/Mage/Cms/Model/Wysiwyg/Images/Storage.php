@@ -89,7 +89,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * The files of $path, oldest first, as items with id, name, short_name,
      * url, thumb_url and, for an image on a local mount, width and height.
      *
-     * @param string $type Type of storage, e.g. image, media etc.
+     * @param ?string $type Type of storage, e.g. image, media etc.
      */
     public function getFilesCollection(string $path, ?string $type = null): \Maho\Data\Collection
     {
@@ -347,7 +347,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @param  string $filePath original file path
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
-     * @return string | false
+     * @return string|false | false
      */
     public function getThumbnailPath(string $filePath, bool $checkFile = false): string|false
     {
@@ -370,7 +370,6 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      *
      * @param  string $filePath original file path
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
-     * @return string|false
      */
     public function getThumbnailUrl(string $filePath, bool $checkFile = false): false|string
     {

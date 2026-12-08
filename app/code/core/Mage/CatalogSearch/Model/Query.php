@@ -57,8 +57,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve collection of search results
-     *
-     * @return Mage_Eav_Model_Entity_Collection_Abstract
      */
     public function getResultCollection(): ?Mage_Eav_Model_Entity_Collection_Abstract
     {
@@ -82,8 +80,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve collection of suggest queries
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Query_Collection
      */
     public function getSuggestCollection(): ?Mage_CatalogSearch_Model_Resource_Query_Collection
     {
@@ -99,7 +95,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Load Query object by query string
-     *
      * @return $this
      */
     public function loadByQuery(string $text): static
@@ -112,8 +107,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Load Query object only by query text (skip 'synonym For')
-     *
-     * @param string $text
      * @return $this
      */
     public function loadByQueryText(?string $text): static
@@ -126,8 +119,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Set Store Id
-     *
-     * @param int $storeId
      */
     public function setStoreId(?int $storeId): void
     {

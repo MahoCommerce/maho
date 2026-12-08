@@ -92,7 +92,6 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Prepare data before saving
-     *
      * @return $this
      */
     #[\Override]
@@ -159,8 +158,6 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve rule combine conditions model
-     *
-     * @return Mage_Rule_Model_Condition_Combine
      */
     public function getConditions(): ?Mage_Rule_Model_Condition_Combine
     {

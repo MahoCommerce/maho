@@ -36,7 +36,6 @@ class Mage_Checkout_Model_Resource_Agreement_Collection extends Mage_Core_Model_
 
     /**
      * Filter collection by specified store ids
-     *
      * @return $this
      */
     public function addStoreFilter(int|Mage_Core_Model_Store $store): static
@@ -74,7 +73,6 @@ class Mage_Checkout_Model_Resource_Agreement_Collection extends Mage_Core_Model_
 
     /**
      * Keep the agreements that show at $location, a Mage_Checkout_Model_Agreement::LOCATION_* value.
-     *
      * @return $this
      */
     public function addLocationFilter(string $location): static
@@ -90,7 +88,6 @@ class Mage_Checkout_Model_Resource_Agreement_Collection extends Mage_Core_Model_
 
     /**
      * Make store filter using admin website or not
-     *
      * @return $this
      */
     public function setIsStoreFilterWithAdmin(bool $value): static

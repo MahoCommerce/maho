@@ -80,17 +80,11 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
         return $this->getChildHtml('payment_info');
     }
 
-    /**
-     * @return Mage_Sales_Model_Order
-     */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
-    /**
-     * @return Mage_Sales_Model_Order_Shipment
-     */
     public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
@@ -130,8 +124,6 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
 
     /**
      * Getter for shipment address by format
-     *
-     * @return string
      */
     public function getShipmentAddressFormattedHtml(Mage_Sales_Model_Order_Shipment $shipment): ?string
     {
@@ -144,8 +136,6 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
 
     /**
      * Getter for billing address of order by format
-     *
-     * @return string
      */
     public function getBillingAddressFormattedHtml(Mage_Sales_Model_Order $order): ?string
     {

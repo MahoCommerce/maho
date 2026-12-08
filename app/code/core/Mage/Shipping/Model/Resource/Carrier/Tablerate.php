@@ -242,7 +242,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
 
     /**
      * Load directory countries
-     *
      * @return $this
      */
     protected function _loadDirectoryCountries(): static
@@ -266,7 +265,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
 
     /**
      * Load directory regions
-     *
      * @return $this
      */
     protected function _loadDirectoryRegions(): static

@@ -55,8 +55,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
 
     /**
      * Sets store Id
-     *
-     * @param  int $storeId
      * @return $this
      */
     public function setStoreId(?int $storeId = null): static
@@ -69,7 +67,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
 
     /**
      * Sets website Id
-     *
      * @return $this
      */
     public function setWebsiteId(?int $websiteId = null): static
@@ -242,7 +239,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
 
     /**
      * Clear the caches holding the old symbol
-     *
      * @return $this
      */
     public function clearCache(): static

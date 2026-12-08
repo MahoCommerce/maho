@@ -28,7 +28,6 @@ class Mage_ImportExport_Adminhtml_ImportController extends Mage_Adminhtml_Contro
 
     /**
      * Initialize layout.
-     *
      * @return $this
      */
     protected function _initAction(): static

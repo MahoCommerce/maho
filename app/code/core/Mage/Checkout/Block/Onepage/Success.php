@@ -19,8 +19,6 @@ class Mage_Checkout_Block_Onepage_Success extends Mage_Core_Block_Template
 {
     /**
      * Get url for view order details
-     *
-     * @return string
      */
     public function getViewOrderUrl(): ?string
     {

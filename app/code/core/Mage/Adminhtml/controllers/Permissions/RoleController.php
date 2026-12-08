@@ -14,7 +14,6 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
 
     /**
      * Preparing layout for output
-     *
      * @return $this
      */
     protected function _initAction(): static

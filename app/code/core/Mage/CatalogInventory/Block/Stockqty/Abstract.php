@@ -16,8 +16,6 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
 
     /**
      * Retrieve current product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -26,8 +24,6 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
 
     /**
      * Retrieve current product stock qty
-     *
-     * @return float
      */
     public function getStockQty(): ?float
     {

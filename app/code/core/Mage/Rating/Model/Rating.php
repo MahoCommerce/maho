@@ -52,8 +52,6 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int|string $entityPkValue
-     * @param int $customerId
      * @return $this
      */
     public function addOptionVote(int $optionId, int|string|null $entityPkValue, ?int $customerId = null): static

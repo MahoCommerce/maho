@@ -14,8 +14,6 @@ interface Mage_Widget_Block_Interface
 {
     /**
      * Produce and return widget's html output
-     *
-     * @return string
      */
     public function toHtml(): ?string;
 

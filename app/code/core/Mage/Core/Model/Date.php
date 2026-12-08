@@ -38,7 +38,6 @@ class Mage_Core_Model_Date
     /**
      * Calculates timezone offset
      *
-     * @param  string $timezone
      * @return int offset between timezone and gmt
      */
     public function calculateOffset(?string $timezone = null): int
@@ -65,7 +64,7 @@ class Mage_Core_Model_Date
     /**
      * Forms GMT date
      *
-     * @param  int|string $input date in current timezone
+     * @param  int|string|null $input date in current timezone
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 For DB-bound strings use Mage::app()->getLocale()->formatDateForDb('now')
@@ -107,7 +106,7 @@ class Mage_Core_Model_Date
     /**
      * Forms GMT timestamp
      *
-     * @param  int|string $input date in current timezone
+     * @param  int|string|null $input date in current timezone
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 For "now" use the native time() — Unix epochs are timezone-agnostic.
@@ -178,8 +177,6 @@ class Mage_Core_Model_Date
 
     /**
      * Get current timezone offset in seconds/minutes/hours
-     *
-     * @return int
      */
     #[\Deprecated(message: <<<'TXT'
     since 26.5 Use a DateTimeZone directly:

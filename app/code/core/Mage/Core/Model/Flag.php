@@ -61,7 +61,6 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
 
     /**
      * Set flag data
-     *
      * @return $this
      */
     public function setFlagData(mixed $value): static

@@ -26,7 +26,6 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
 
     /**
      * Set Store ID for filter
-     *
      * @return $this
      */
     public function setStoreId(int|Mage_Core_Model_Store $store): static
@@ -48,8 +47,6 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
 
     /**
      * Set search query text to filter
-     *
-     * @param string $query
      * @return $this
      */
     public function setQueryFilter(?string $query): static
@@ -110,7 +107,6 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
 
     /**
      * Set Recent Queries Order
-     *
      * @return $this
      */
     public function setRecentQueryFilter(): static

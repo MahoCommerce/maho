@@ -17,7 +17,6 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
 
     /**
      * Check if module functionality is enabled
-     *
      * @return $this
      */
     #[\Override]
@@ -158,7 +157,6 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
 
     /**
      * Setter for customer id
-     *
      * @return $this
      */
     public function setCustomerId(int $id): static

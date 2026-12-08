@@ -107,7 +107,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Init indexing process after catalog eav attribute delete commit
-     *
      * @return $this
      */
     #[\Override]
@@ -123,8 +122,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Return is attribute global
-     *
-     * @return int
      */
     public function getIsGlobal(): ?int
     {
@@ -384,8 +381,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Retrieve index type for indexable attribute
-     *
-     * @return string|false
      */
     public function getIndexType(): false|string
     {
@@ -401,7 +396,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Callback function which called after transaction commit in resource model
-     *
      * @return $this
      */
     #[\Override]

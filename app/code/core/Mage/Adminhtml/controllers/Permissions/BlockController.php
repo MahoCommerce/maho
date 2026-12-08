@@ -99,8 +99,6 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
 
     /**
      * Save action
-     *
-     * @return $this|null
      */
     #[Maho\Config\Route('/admin/permissions_block/save')]
     public function saveAction(): ?static

@@ -56,8 +56,6 @@ class Mage_Catalog_Block_Layer_State extends Mage_Core_Block_Template
 
     /**
      * Retrieve Layer object
-     *
-     * @return Mage_Catalog_Model_Layer
      */
     public function getLayer(): ?Mage_Catalog_Model_Layer
     {

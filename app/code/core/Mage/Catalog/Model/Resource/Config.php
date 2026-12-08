@@ -35,8 +35,6 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
 
     /**
      * Set store id
-     *
-     * @param int $storeId
      * @return $this
      */
     public function setStoreId(?int $storeId): static
@@ -56,8 +54,6 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
 
     /**
      * Retrieve catalog_product entity type id
-     *
-     * @return int
      */
     public function getEntityTypeId(): int|string|null
     {

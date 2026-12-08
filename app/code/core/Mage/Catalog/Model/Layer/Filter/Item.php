@@ -109,8 +109,6 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
 
     /**
      * Get url for "clear" link
-     *
-     * @return false|string
      */
     public function getClearLinkUrl(): false|string
     {
@@ -138,8 +136,6 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
 
     /**
      * Get item value as string
-     *
-     * @return string
      */
     public function getValueString(): ?string
     {

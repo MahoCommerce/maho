@@ -181,8 +181,8 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Insert or Update attribute data
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return $this
      * @throws \InvalidArgumentException
+     * @return $this
      */
     protected function _saveAttributeValue(Mage_Catalog_Model_Abstract|\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $value): static
     {
@@ -266,7 +266,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
     /**
      * Insert entity attribute value
-     *
      * @return $this
      */
     #[\Override]
@@ -309,7 +308,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
     /**
      * Update entity attribute value
-     *
      * @return $this
      */
     #[\Override]
@@ -541,9 +539,7 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
     /**
      * Retrieve attribute's raw value from DB.
      *
-     * @param int $entityId
      * @param int|string|list<int|string> $attribute attribute's ids or codes
-     * @param int|Mage_Core_Model_Store $store
      * @return string|int|float|null|array<string, DbValue>|false the value, the values by attribute code when $attribute
      *     has more than one attribute, or false when the entity has no value
      */

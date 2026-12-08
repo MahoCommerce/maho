@@ -23,7 +23,6 @@ class Mage_Core_Model_Design extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $storeId
      * @return $this
      */
     public function loadChange(?int $storeId, ?string $date = null): static

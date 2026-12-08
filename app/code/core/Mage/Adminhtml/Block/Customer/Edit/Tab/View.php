@@ -14,9 +14,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
 
     protected ?Mage_Log_Model_Customer $_customerLog = null;
 
-    /**
-     * @return Mage_Customer_Model_Customer
-     */
     public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (!$this->_customer) {
@@ -37,8 +34,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
 
     /**
      * Load Customer Log model
-     *
-     * @return Mage_Log_Model_Customer
      */
     public function getCustomerLog(): ?\Mage_Log_Model_Customer
     {
@@ -51,8 +46,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
 
     /**
      * Get customer creation date
-     *
-     * @return string
      */
     public function getCreateDate(): ?string
     {
@@ -138,9 +131,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         return $this->getCustomer()->getStoreId();
     }
 
-    /**
-     * @return string
-     */
     public function getBillingAddressHtml(): ?string
     {
         if ($address = $this->getCustomer()->getPrimaryBillingAddress()) {

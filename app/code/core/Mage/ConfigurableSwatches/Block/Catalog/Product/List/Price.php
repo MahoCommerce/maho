@@ -23,8 +23,6 @@ class Mage_ConfigurableSwatches_Block_Catalog_Product_List_Price extends Mage_Co
     /**
      * Get target product IDs from product collection
      * which was set on block
-     *
-     * @return Mage_Eav_Model_Entity_Collection_Abstract
      */
     protected function getProducts(): ?\Mage_Eav_Model_Entity_Collection_Abstract
     {

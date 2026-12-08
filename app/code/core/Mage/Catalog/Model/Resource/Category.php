@@ -58,7 +58,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Set store Id
-     *
      * @return $this
      */
     public function setStoreId(?int $storeId): static
@@ -91,7 +90,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Process category data before delete
      * update children count for parent category
      * delete child categories
-     *
      * @return $this
      */
     #[\Override]
@@ -115,7 +113,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Delete children categories of specific category
-     *
      * @return $this
      */
     public function deleteChildren(\Maho\DataObject $object): static
@@ -147,7 +144,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Process category data before saving
      * prepare path and increment children count for parent categories
-     *
      * @return $this
      */
     #[\Override]
@@ -214,7 +210,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Update path field
-     *
      * @return $this
      */
     protected function _savePath(Mage_Catalog_Model_Category $object): static
@@ -231,9 +226,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get maximum position of child categories by specific tree path
-     *
-     * @param string $path
-     * @return int
      */
     protected function _getMaxPosition(?string $path): ?int
     {
@@ -258,7 +250,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Save category products relation
-     *
      * @return $this
      */
     protected function _saveCategoryProducts(Mage_Catalog_Model_Category $category): static
@@ -484,8 +475,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get children categories count
-     *
-     * @return string
      */
     public function getChildrenCount(int $categoryId): ?string
     {
@@ -499,8 +488,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Check if category id exist
-     *
-     * @return string
      */
     public function checkId(int $entityId): ?string
     {
@@ -533,8 +520,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get count of active/not active children categories
-     *
-     * @return string
      */
     public function getChildrenAmount(Mage_Catalog_Model_Category $category, bool $isActiveFlag = true): ?string
     {
@@ -589,7 +574,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Return entities where attribute value is
      *
      * @param array<int> $entityIdsFilter the category IDs to check
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
      * @param BindValue $expectedValue
      * @return list<int> the IDs of $entityIdsFilter whose attribute has the value $expectedValue
      */
@@ -930,8 +914,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get category path value by its id
-     *
-     * @return string
      */
     public function getCategoryPathById(int $categoryId): ?string
     {
@@ -945,7 +927,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Move category to another parent node
-     *
      * @return $this
      */
     public function changeParent(
@@ -1015,8 +996,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Process positions of old parent category children and new parent category children.
      * Get position for moved category
-     *
-     * @return int
      */
     protected function _processPositions(Mage_Catalog_Model_Category $category, Mage_Catalog_Model_Category $newParent, ?int $afterCategoryId): int|float
     {

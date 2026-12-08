@@ -71,8 +71,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Set store id
-     *
-     * @param int $storeId
      * @return $this
      */
     public function setStoreId(?int $storeId): static
@@ -163,7 +161,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Retrieve inactive categories ids
-     *
      * @return $this
      */
     protected function _initInactiveCategoryIds(): static
@@ -220,8 +217,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Returns attribute id for attribute "is_active"
-     *
-     * @return string
      */
     protected function _getIsActiveAttributeId(): ?string
     {
@@ -340,8 +335,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Move tree before
-     *
-     * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
     protected function _beforeMove(\Maho\DataObject $category, \Maho\Data\Tree\Node $newParent, ?\Maho\Data\Tree\Node $prevNode): static
@@ -374,8 +367,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Move tree after
-     *
-     * @param \Maho\Data\Tree\Node $prevNode
      * @return $this
      */
     protected function _afterMove(\Maho\DataObject $category, \Maho\Data\Tree\Node $newParent, ?\Maho\Data\Tree\Node $prevNode): static

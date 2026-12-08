@@ -235,7 +235,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Prepare and set request in property of current instance
-     *
      * @return $this
      */
     public function setRequest(\Maho\DataObject $request): static
@@ -758,8 +757,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Get shipping quotes from DHL service
-     *
-     * @param string $request
      */
     protected function _getQuotesFromServer(string|false $request): string
     {
@@ -841,9 +838,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Parse response from DHL web service
-     *
-     * @param string $response
-     * @return Mage_Shipping_Model_Rate_Result|\Maho\DataObject
      */
     protected function _parseResponse(?string $response): false|Mage_Shipping_Model_Rate_Result|Maho\DataObject
     {
@@ -928,7 +922,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Add rate to DHL rates array
-     *
      * @return $this
      */
     protected function _addRate(SimpleXMLElement $shipmentDetails): static
@@ -983,8 +976,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Returns dimension unit (cm or inch)
-     *
-     * @return string
      */
     protected function _getDimensionUnit(): ?string
     {
@@ -998,8 +989,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Returns weight unit (kg or pound)
-     *
-     * @return string
      */
     protected function _getWeightUnit(): ?string
     {
@@ -1014,7 +1003,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get Country Params by Country Code
      *
-     * @param string $countryCode ISO 3166 Codes (Countries) A2
+     * @param ?string $countryCode ISO 3166 Codes (Countries) A2
      */
     protected function getCountryParams(?string $countryCode): \Maho\DataObject
     {
@@ -1032,11 +1021,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Do shipment request to carrier web service, obtain Print Shipping Labels and process errors in response
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    protected function _doShipmentRequest(\Maho\DataObject $request): ?Maho\DataObject
+    protected function _doShipmentRequest(\Maho\DataObject $request): Maho\DataObject
     {
         $this->_prepareShipmentRequest($request);
         $this->_mapRequestToShipment($request);
@@ -1047,8 +1034,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Processing additional validation to check is carrier applicable.
-     *
-     * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
     public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result_Error|false|static
@@ -1074,8 +1059,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Show default error
-     *
-     * @return Mage_Shipping_Model_Rate_Result_Error|false
      */
     protected function _showError(): Mage_Shipping_Model_Rate_Result_Error|false
     {
@@ -1149,8 +1132,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Retrieve minimum allowed value for dimensions in given dimension unit
-     *
-     * @param string $dimensionUnit
      */
     protected function _getMinDimension(?string $dimensionUnit): int
     {

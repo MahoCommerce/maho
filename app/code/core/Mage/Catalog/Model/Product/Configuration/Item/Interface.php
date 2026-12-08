@@ -14,8 +14,6 @@ interface Mage_Catalog_Model_Product_Configuration_Item_Interface
 {
     /**
      * Retrieve associated product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product;
 

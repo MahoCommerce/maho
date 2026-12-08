@@ -97,8 +97,8 @@ class Form extends AbstractForm
     /**
      * Add form element
      *
-     * @return $this
      * @throws \Exception
+     * @return $this
      */
     #[\Override]
     public function addElement(Form\Element\AbstractElement $element, string|false $after = false): static
@@ -203,9 +203,6 @@ class Form extends AbstractForm
         return $this;
     }
 
-    /**
-     * @param string $name
-     */
     public function addSuffixToName(?string $name, string $suffix): string
     {
         if (!$name) {
@@ -241,9 +238,6 @@ class Form extends AbstractForm
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getFieldContainerIdPrefix(): ?string
     {
         return $this->getData('field_container_id_prefix');

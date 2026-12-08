@@ -74,8 +74,6 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Render totals html for specific totals area (footer, body)
-     *
-     * @param   int $colspan
      */
     public function renderTotals(?string $area = null, ?int $colspan = 1): string
     {
@@ -116,8 +114,6 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Get active or custom quote
-     *
-     * @return Mage_Sales_Model_Quote
      */
     #[\Override]
     public function getQuote(): ?Mage_Sales_Model_Quote

@@ -97,8 +97,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -441,7 +441,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Remove image from gallery
-     *
      * @return $this
      */
     public function removeImage(Mage_Catalog_Model_Product $product, string $file): static
@@ -553,8 +552,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Move image from temporary directory to normal
-     *
-     * @param string $file
      */
     protected function _moveImageFromTmp(?string $file): string
     {
@@ -597,7 +594,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Copy image and return new filename.
      *
-     * @param string $file
      * @throws Mage_Core_Exception
      */
     protected function _copyImage(?string $file): string

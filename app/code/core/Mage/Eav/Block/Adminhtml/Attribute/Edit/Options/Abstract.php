@@ -60,8 +60,6 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
 
     /**
      * Retrieve stores collection with default store
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
     public function getStores(): ?Mage_Core_Model_Resource_Store_Collection
     {
@@ -158,7 +156,6 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
     /**
      * Retrieve attribute option values for given store id
      *
-     * @param int $storeId
      * @return array<int|string, ?string> The option labels of the store by option ID
      */
     public function getStoreOptionValues(?int $storeId): ?array
@@ -181,8 +178,6 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
 
     /**
      * Retrieve attribute object from registry
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     public function getAttributeObject(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {

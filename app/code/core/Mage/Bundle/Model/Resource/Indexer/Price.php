@@ -78,7 +78,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Prepare temporary price index table for fixed bundle products
-     *
      * @return $this
      */
     protected function _prepareBundlePriceTable(): static
@@ -89,7 +88,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Prepare table structure for temporary bundle selection prices index
-     *
      * @return $this
      */
     protected function _prepareBundleSelectionTable(): static
@@ -100,7 +98,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Prepare table structure for temporary bundle option prices index
-     *
      * @return $this
      */
     protected function _prepareBundleOptionTable(): static
@@ -270,7 +267,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Calculate fixed bundle product selections price
-     *
      * @return $this
      */
     protected function _calculateBundleOptionPrice(): static
@@ -361,7 +357,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Calculate bundle product selections price by product type
-     *
      * @return $this
      */
     protected function _calculateBundleSelectionPrice(int $priceType): static

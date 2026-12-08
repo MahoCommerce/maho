@@ -14,7 +14,6 @@ class Maho_Giftcard_Adminhtml_GiftcardController extends Mage_Adminhtml_Controll
 
     /**
      * Init actions
-     *
      * @return $this
      */
     protected function _initAction(): static

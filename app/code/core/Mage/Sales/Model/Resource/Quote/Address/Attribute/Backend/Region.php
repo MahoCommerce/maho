@@ -12,7 +12,6 @@ class Mage_Sales_Model_Resource_Quote_Address_Attribute_Backend_Region extends M
 {
     /**
      * Set region to the attribute
-     *
      * @return $this
      */
     #[\Override]

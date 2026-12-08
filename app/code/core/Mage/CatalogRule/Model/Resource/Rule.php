@@ -80,7 +80,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Bind catalog rule to customer group(s) and website(s).
      * Update products which are matched for rule.
-     *
      * @return $this
      */
     #[\Override]
@@ -256,7 +255,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Remove catalog rules product prices for specified date range and product
-     *
      * @return $this
      */
     public function removeCatalogPricesForDateRange(int|string $fromDate, int|string $toDate, ?int $productId = null): static
@@ -292,7 +290,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Delete old price rules data
-     *
      * @return $this
      */
     public function deleteOldData(string $date, ?int $productId = null): static
@@ -401,8 +398,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * If from date is not defined - will be used previous day by UTC
      * If to date is not defined - will be used next day by UTC
      *
-     * @param int|Mage_Catalog_Model_Product $product
-     *
      * @throws Exception
      * @return $this
      */
@@ -414,8 +409,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Run reindex
-     *
-     * @param int|Mage_Catalog_Model_Product $product
      */
     protected function _reindexCatalogRule(int|Mage_Catalog_Model_Product|null $product = null): void
     {

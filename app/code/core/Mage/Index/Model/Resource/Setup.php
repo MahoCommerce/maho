@@ -12,7 +12,6 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
 {
     /**
      * Apply Index module DB updates and sync indexes declaration
-     *
      * @return $this
      */
     #[\Override]
@@ -26,7 +25,6 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
 
     /**
      * Sync indexes declarations in config and in DB
-     *
      * @return $this
      */
     protected function _syncIndexes(): static

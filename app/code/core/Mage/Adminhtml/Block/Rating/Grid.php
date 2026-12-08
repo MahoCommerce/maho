@@ -31,7 +31,6 @@ class Mage_Adminhtml_Block_Rating_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Prepare Rating Grid colunms
-     *
      * @return $this
      */
     #[\Override]

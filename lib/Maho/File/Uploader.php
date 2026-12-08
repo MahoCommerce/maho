@@ -173,7 +173,6 @@ class Uploader
      * Used to save uploaded file into destination folder with
      * original or new file name (if specified)
      *
-     * @param string $newFileName
      * @access public
      * @return array<string, string|int>|false
      */

@@ -28,7 +28,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      * Every page uses the default set, whose groups give the order and the titles of the fields.
      */
     #[\Override]
-    public function getAdminPageSettings(): ?Mage_Eav_Model_Entity_Attribute_AdminPageSettings
+    public function getAdminPageSettings(): Mage_Eav_Model_Entity_Attribute_AdminPageSettings
     {
         return new Mage_Eav_Model_Entity_Attribute_AdminPageSettings(
             acl: 'system/attributes/cms_page',
@@ -61,7 +61,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     }
 
     #[\Override]
-    public function getSetNote(Mage_Eav_Model_Entity_Attribute_Set $set): ?string
+    public function getSetNote(Mage_Eav_Model_Entity_Attribute_Set $set): string
     {
         $helper = Mage::helper('cms');
         $lines = [$helper->__('Every CMS page uses this set. A page shows only the attributes of the set.')];

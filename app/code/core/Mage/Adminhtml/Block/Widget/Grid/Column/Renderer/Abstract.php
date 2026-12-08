@@ -28,9 +28,6 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $this;
     }
 
-    /**
-     * @return Mage_Adminhtml_Block_Widget_Grid_Column
-     */
     #[\Override]
     public function getColumn(): ?Mage_Adminhtml_Block_Widget_Grid_Column
     {

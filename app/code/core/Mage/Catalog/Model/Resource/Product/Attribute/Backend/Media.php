@@ -152,7 +152,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
 
     /**
      * Delete gallery value for store in db
-     *
      * @return $this
      */
     public function deleteGalleryValueInStore(int $valueId, int $storeId): static
@@ -253,8 +252,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
 
     /**
      * Get attribute ID
-     *
-     * @return int
      */
     protected function _getAttributeId(): ?int
     {

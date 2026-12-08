@@ -81,7 +81,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
 
     /**
      * Init authorize page
-     *
      * @return $this
      */
     protected function _initForm(bool $simple = false): static
@@ -126,7 +125,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
 
     /**
      * Init confirm page
-     *
      * @return $this
      */
     protected function _initConfirmPage(bool $simple = false): static

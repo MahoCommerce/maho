@@ -12,7 +12,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
 {
     /**
      * Prepares layout of block
-     *
      * @return $this
      */
     #[\Override]
@@ -33,8 +32,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {

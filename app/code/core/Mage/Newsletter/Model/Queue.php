@@ -277,7 +277,6 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Finish queue: set status SENT and update finish date
-     *
      * @return $this
      */
     protected function _finishQueue(): static
@@ -317,7 +316,6 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Setter for save stores flag.
-     *
      * @return $this
      */
     public function setSaveStoresFlag(bool $value = true): static

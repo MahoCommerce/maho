@@ -109,8 +109,6 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Get layer object
-     *
-     * @return Mage_Catalog_Model_Layer
      */
     public function getLayer(): ?Mage_Catalog_Model_Layer
     {
@@ -205,8 +203,6 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Get url for 'Clear All' link
-     *
-     * @return string
      */
     public function getClearUrl(): ?string
     {

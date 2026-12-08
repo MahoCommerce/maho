@@ -49,9 +49,6 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getCopyright(): ?string
     {
         if (!$this->_copyright) {

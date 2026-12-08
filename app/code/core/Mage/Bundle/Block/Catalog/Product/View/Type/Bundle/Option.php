@@ -113,8 +113,6 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
 
     /**
      * Retrieve selected option qty
-     *
-     * @return int
      */
     protected function _getSelectedQty(): float|int
     {
@@ -133,8 +131,6 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
 
     /**
      * Get product model
-     *
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
     public function getProduct(): ?Mage_Catalog_Model_Product
@@ -208,7 +204,6 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle_Option extends Mage_Bun
     /**
      * Format price string
      *
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
     public function formatPriceString(float $price, bool $includeContainer = true): ?string

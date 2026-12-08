@@ -49,7 +49,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * "After save" actions
-     *
      * @return $this
      */
     #[\Override]
@@ -102,7 +101,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Convert token to access type
-     *
      * @return $this
      */
     public function convertToAccess(): static
@@ -124,7 +122,7 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
     /**
      * Generate and save request token
      *
-     * @param int $consumerId Consumer identifier
+     * @param int|string|null $consumerId Consumer identifier
      * @param string $callbackUrl Callback URL
      * @return $this
      */

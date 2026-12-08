@@ -50,7 +50,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * init select
-     *
      * @return $this
      */
     #[\Override]
@@ -63,7 +62,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Adds store filter into array
-     *
      * @return $this
      */
     #[\Override]
@@ -110,7 +108,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Applies all store filters in one place to prevent multiple joins in select
-     *
      * @return $this
      */
     protected function _applyStoresFilterToSelect(?\Maho\Db\Select $select = null): static
@@ -144,7 +141,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Add stores data
-     *
      * @return $this
      */
     public function addStoreData(): static
@@ -155,7 +151,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Add customer filter
-     *
      * @return $this
      */
     public function addCustomerFilter(int $customerId): static
@@ -167,7 +162,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Add entity filter
-     *
      * @return $this
      */
     public function addEntityFilter(int $entityId): static
@@ -179,7 +173,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Add status filter
-     *
      * @return $this
      */
     public function addStatusFilter(int $status): static
@@ -191,7 +184,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Set date order
-     *
      * @return $this
      */
     public function setDateOrder(string $dir = 'DESC'): static
@@ -202,7 +194,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Add review summary
-     *
      * @return $this
      */
     public function addReviewSummary(): static
@@ -220,7 +211,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Add rote votes
-     *
      * @return $this
      */
     public function addRateVotes(): static
@@ -241,7 +231,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * join fields to entity
-     *
      * @return $this
      */
     protected function _joinFields(): static
@@ -386,7 +375,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Action after load
-     *
      * @return $this
      */
     #[\Override]
@@ -433,7 +421,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Redeclare parent method for store filters applying
-     *
      * @return $this
      */
     #[\Override]

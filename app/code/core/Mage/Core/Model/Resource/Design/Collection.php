@@ -23,7 +23,6 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Join store data to collection
-     *
      * @return $this
      */
     public function joinStore(): static
@@ -37,7 +36,6 @@ class Mage_Core_Model_Resource_Design_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Add date filter to collection
-     *
      * @return $this
      */
     public function addDateFilter(DateTime|int|string|null $date = null): static

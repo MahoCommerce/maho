@@ -89,8 +89,6 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Retrieve Current Mode
-     *
-     * @return string
      */
     public function getMode(): ?string
     {

@@ -13,7 +13,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     protected ?bool $_canReturnToStock = null;
     /**
      * Prepare child blocks
-     *
      * @return $this
      */
     #[\Override]
@@ -73,8 +72,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
 
     /**
      * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
      */
     #[\Override]
     public function getSource(): ?Mage_Sales_Model_Order_Creditmemo

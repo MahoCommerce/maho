@@ -25,8 +25,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
 
     /**
      * Retrieve currently edited product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -35,8 +33,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
 
     /**
      * Checks when this block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -63,8 +59,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
 
     /**
      * Returns root node and sets 'checked' flag (if necessary)
-     *
-     * @return \Maho\Data\Tree\Node
      */
     public function getRootNode(): ?Maho\Data\Tree\Node
     {

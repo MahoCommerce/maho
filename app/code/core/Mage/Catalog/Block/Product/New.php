@@ -98,7 +98,6 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Prepare collection with new products
-     *
      * @return $this
      */
     #[\Override]
@@ -110,7 +109,6 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Set how much product should be displayed at once.
-     *
      * @return $this
      */
     public function setProductsCount(int $count): static
@@ -121,8 +119,6 @@ class Mage_Catalog_Block_Product_New extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Get how much products should be displayed at once.
-     *
-     * @return int
      */
     public function getProductsCount(): ?int
     {

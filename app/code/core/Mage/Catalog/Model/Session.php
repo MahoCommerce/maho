@@ -41,9 +41,6 @@ class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
         ];
     }
 
-    /**
-     * @return string
-     */
     public function getDisplayMode(): ?string
     {
         return $this->_getData('display_mode');

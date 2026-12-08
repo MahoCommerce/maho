@@ -25,7 +25,6 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
 
     /**
      * Set store id for each collection item when collection was loaded
-     *
      * @return $this
      */
     #[\Override]
@@ -58,7 +57,6 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
 
     /**
      * Join website scope prices to collection, override default prices
-     *
      * @return $this
      */
     public function joinPrices(int $websiteId): static
@@ -114,7 +112,6 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
 
     /**
      * Set position order
-     *
      * @return $this
      */
     public function setPositionOrder(): static

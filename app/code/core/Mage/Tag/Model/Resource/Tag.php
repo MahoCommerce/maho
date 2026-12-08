@@ -22,7 +22,6 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Initialize unique fields
-     *
      * @return $this
      */
     #[\Override]
@@ -37,8 +36,6 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Loading tag by name
-     *
-     * @return false|null
      */
     public function loadByName(Mage_Tag_Model_Tag $model, string $name): ?false
     {
@@ -346,7 +343,6 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Fetch store ids in which tag visible
-     *
      * @return $this
      */
     #[\Override]

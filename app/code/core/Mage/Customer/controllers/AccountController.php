@@ -376,8 +376,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     /**
      * Success Registration
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer): static
     {
@@ -1110,7 +1110,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Save restore password params to session.
-     *
      * @return $this
      */
     protected function _saveRestorePasswordParameters(int $customerId, string $resetPasswordLinkToken): static

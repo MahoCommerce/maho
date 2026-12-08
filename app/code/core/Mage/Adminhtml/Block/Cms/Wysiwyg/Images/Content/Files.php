@@ -45,8 +45,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * File thumb URL getter
-     *
-     * @return string
      */
     public function getFileThumbUrl(\Maho\DataObject $file): ?string
     {
@@ -55,8 +53,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * File name URL getter
-     *
-     * @return string
      */
     public function getFileName(\Maho\DataObject $file): ?string
     {
@@ -65,8 +61,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * Image file width getter
-     *
-     * @return string
      */
     public function getFileWidth(\Maho\DataObject $file): ?string
     {
@@ -75,8 +69,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * Image file height getter
-     *
-     * @return string
      */
     public function getFileHeight(\Maho\DataObject $file): ?string
     {
@@ -85,8 +77,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * File short name getter
-     *
-     * @return string
      */
     public function getFileShortName(\Maho\DataObject $file): ?string
     {
@@ -105,7 +95,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * Return current media type based on request or data
-     * @return string
      */
     protected function _getMediaType(): ?string
     {

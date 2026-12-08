@@ -18,9 +18,6 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Convert weight in different measure types
-     *
-     * @param  string $sourceWeightMeasure
-     * @param  string $toWeightMeasure
      */
     public function convertMeasureWeight(?float $value, ?string $sourceWeightMeasure, ?string $toWeightMeasure): ?float
     {
@@ -33,9 +30,6 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Convert dimensions in different measure types
-     *
-     * @param  string $sourceDimensionMeasure
-     * @param  string $toDimensionMeasure
      */
     public function convertMeasureDimension(?float $value, ?string $sourceDimensionMeasure, ?string $toDimensionMeasure): ?float
     {
@@ -84,8 +78,6 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Define if we need girth parameter in the package window
-     *
-     * @param string $shippingMethod
      */
     public function displayGirthValue(string|\Maho\DataObject $shippingMethod): bool
     {
@@ -119,7 +111,7 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Validate ups type value
      *
-     * @param string $valueForCheck ups type value for check
+     * @param ?string $valueForCheck ups type value for check
      */
     public function validateUpsType(?string $valueForCheck): bool
     {

@@ -34,7 +34,6 @@ class Mage_Catalog_Block_Product_Price_Template extends Mage_Core_Block_Abstract
 
     /**
      * Adding customized price template for product type
-     *
      * @return $this
      */
     public function addPriceBlockType(string $type, string $block = '', string $template = ''): static

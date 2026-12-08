@@ -71,8 +71,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
 
     /**
      * Retrieve creditmemo model instance
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
      */
     public function getCreditmemo(): ?Mage_Sales_Model_Order_Creditmemo
     {

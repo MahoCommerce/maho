@@ -38,9 +38,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Toolbar_Main extends Mage_Adminhtml
         return $this->getChildHtml('addButton');
     }
 
-    /**
-     * @return string
-     */
     protected function _getHeader(): ?string
     {
         return $this->getData('header_text') ?: Mage::helper('eav')->__('Manage Attribute Sets');

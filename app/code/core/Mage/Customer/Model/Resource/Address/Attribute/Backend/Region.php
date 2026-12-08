@@ -12,7 +12,6 @@ class Mage_Customer_Model_Resource_Address_Attribute_Backend_Region extends Mage
 {
     /**
      * Prepare object for save
-     *
      * @return $this
      */
     #[\Override]

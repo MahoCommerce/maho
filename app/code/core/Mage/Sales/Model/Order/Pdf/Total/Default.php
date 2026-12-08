@@ -145,8 +145,6 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
 
     /**
      * Get Total amount from source
-     *
-     * @return float
      */
     public function getAmount(): ?float
     {

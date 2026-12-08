@@ -51,8 +51,6 @@ class Collection
 
     /**
      * Returns all registered global observers for the collection of events
-     *
-     * @return ObserverCollection
      */
     public function getGlobalObservers(): ?ObserverCollection
     {

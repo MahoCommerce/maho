@@ -104,7 +104,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Method is colling after apply all filters, can be used
      * for prepare some index data before getting information
      * about existing intexes
-     *
      * @return $this
      */
     public function apply(): static
@@ -124,8 +123,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Retrieve current category model
      * If no category found in registry, the root will be taken
-     *
-     * @return Mage_Catalog_Model_Category
      */
     public function getCurrentCategory(): ?Mage_Catalog_Model_Category
     {
@@ -144,7 +141,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Change current category object
-     *
      * @return $this
      */
     public function setCurrentCategory(Mage_Catalog_Model_Category|int $category): static
@@ -168,8 +164,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve current store model
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getCurrentStore(): ?Mage_Core_Model_Store
     {
@@ -238,8 +232,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve layer state object
-     *
-     * @return Mage_Catalog_Model_Layer_State
      */
     public function getState(): ?Mage_Catalog_Model_Layer_State
     {

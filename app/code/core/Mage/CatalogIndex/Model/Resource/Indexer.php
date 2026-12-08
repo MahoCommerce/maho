@@ -489,7 +489,6 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
 
     /**
      * Put data into table
-     *
      * @return $this
      */
     protected function _commitInsert(string $table, bool $forced = true): static

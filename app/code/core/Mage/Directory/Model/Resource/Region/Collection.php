@@ -37,7 +37,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
 
     /**
      * Initialize select object
-     *
      * @return $this
      */
     #[\Override]
@@ -77,7 +76,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
 
     /**
      * Filter by country code (ISO 3)
-     *
      * @return $this
      */
     public function addCountryCodeFilter(string $countryCode): static

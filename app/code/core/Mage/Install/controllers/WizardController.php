@@ -361,9 +361,6 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
         $this->renderLayout();
     }
 
-    /**
-     * @return false|null
-     */
     #[Maho\Config\Route('/install/wizard/administratorPost', methods: ['POST'])]
     public function administratorPostAction(): ?false
     {

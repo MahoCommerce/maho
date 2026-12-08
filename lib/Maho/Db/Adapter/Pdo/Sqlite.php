@@ -276,7 +276,6 @@ class Sqlite extends AbstractPdoAdapter
      *
      * @throws \PDOException
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_query(string $sql): \Maho\Db\Statement\Pdo\Sqlite
     {
         $tries = 0;
@@ -312,10 +311,8 @@ class Sqlite extends AbstractPdoAdapter
     /**
      * Run RAW query and Fetch First row
      *
-     * @param string|int $field
      * @return array<string, DbValue>|string|int|false
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_fetchRow(string $sql, string|int|null $field = null): array|string|int|false
     {
         $result = $this->raw_query($sql);

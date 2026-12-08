@@ -22,9 +22,6 @@ class Mage_Downloadable_Block_Adminhtml_Sales_Items_Column_Downloadable_Name ext
         return $this->_purchased;
     }
 
-    /**
-     * @return string
-     */
     public function getLinksTitle(): ?string
     {
         if ($this->_purchased && $this->_purchased->getLinkSectionTitle()) {

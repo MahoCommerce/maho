@@ -19,8 +19,6 @@ class Mage_Adminhtml_Block_Sales_Order_Address_Form extends Mage_Adminhtml_Block
 
     /**
      * Order address getter
-     *
-     * @return Mage_Sales_Model_Order_Address
      */
     protected function _getAddress(): ?Mage_Sales_Model_Order_Address
     {
@@ -29,7 +27,6 @@ class Mage_Adminhtml_Block_Sales_Order_Address_Form extends Mage_Adminhtml_Block
 
     /**
      * Define form attributes (id, method, action)
-     *
      * @return $this
      */
     #[\Override]

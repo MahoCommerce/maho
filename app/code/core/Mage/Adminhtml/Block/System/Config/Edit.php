@@ -58,8 +58,8 @@ class Mage_Adminhtml_Block_System_Config_Edit extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * @return $this
      * @throws \RuntimeException
+     * @return $this
      */
     public function initForm(): static
     {

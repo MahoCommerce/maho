@@ -12,7 +12,6 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
 {
     /**
      * Set gift messages to order item on import item
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_item_to_order_item')]
@@ -36,7 +35,6 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
 
     /**
      * Set gift messages to order from quote address
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_address_to_order')]
@@ -51,7 +49,6 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
 
     /**
      * Set gift messages to order from quote address
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_to_order')]
@@ -65,7 +62,6 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
     /**
      * Save the gift messages of the shipping method step of the checkout through Mage_Checkout_Service_Cart, which
      * the API uses too. The step saves the shipping method, so a message that the store refuses does not stop it.
-     *
      * @return $this
      */
     #[Maho\Config\Observer('checkout_controller_onepage_save_shipping_method', area: 'frontend')]
@@ -111,7 +107,6 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
 
     /**
      * Duplicates giftmessage from order to quote on import or reorder
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_order_to_quote', area: 'adminhtml')]
@@ -141,7 +136,6 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
 
     /**
      * Duplicates giftmessage from order item to quote item on import or reorder
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_order_item_to_quote_item', area: 'adminhtml')]

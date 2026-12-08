@@ -14,7 +14,6 @@ class Mage_Api_Model_Cron
 {
     /**
      * Clean session table
-     *
      * @return $this
      */
     #[Maho\Config\CronJob('api_session_cleanup', schedule: '0 35 * * *')]

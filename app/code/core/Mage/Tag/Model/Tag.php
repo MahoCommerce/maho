@@ -56,7 +56,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Init indexing process after tag data commit
-     *
      * @return $this
      */
     #[\Override]
@@ -73,7 +72,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Setter for addBasePopularity flag
-     *
      * @return $this
      */
     public function setAddBasePopularity(bool $flag = true): static
@@ -102,9 +100,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
             ->load();
     }
 
-    /**
-     * @return int
-     */
     public function getPopularity(): ?int
     {
         $value = $this->getData('popularity');
@@ -117,9 +112,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $value === null ? null : (string) $value;
     }
 
-    /**
-     * @return int
-     */
     public function getTagId(): ?int
     {
         $value = $this->getData('tag_id');
@@ -175,7 +167,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Product delete event action
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_before', area: 'adminhtml')]
@@ -269,8 +260,8 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(): static
@@ -282,8 +273,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
     /**
      * Save tag relation with product, customer and store
      *
-     * @param int $customerId
-     * @param int $storeId
      * @return string - relation add status
      */
     public function saveRelation(int $productId, ?int $customerId, ?int $storeId): string
@@ -382,7 +371,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Processing object after save data
-     *
      * @return $this
      */
     #[\Override]

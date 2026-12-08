@@ -21,7 +21,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
     }
     /**
      * Add unique target count to result
-     *
      * @return $this
      */
     public function addUniqueTagedCount(): static
@@ -39,7 +38,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add all target count to result
-     *
      * @return $this
      */
     public function addAllTagedCount(): static
@@ -51,7 +49,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add target count to result
-     *
      * @return $this
      */
     public function addTagedCount(): static
@@ -64,7 +61,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add group by product to result
-     *
      * @return $this
      */
     public function addGroupByProduct(): static
@@ -77,7 +73,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add group by tag to result
-     *
      * @return $this
      */
     #[\Override]
@@ -92,7 +87,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add product filter
-     *
      * @return $this
      */
     public function addProductFilter(int $customerId): static
@@ -122,7 +116,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Join fields
-     *
      * @return $this
      */
     #[\Override]

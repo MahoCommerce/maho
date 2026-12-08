@@ -19,8 +19,8 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Password extends Mage_Eav_M
      * b) transform temporary attribute 'password' into real attribute 'password_hash'
      *
      * @param Mage_Customer_Model_Customer $object
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static

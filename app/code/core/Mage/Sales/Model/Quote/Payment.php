@@ -34,8 +34,7 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
 
     /**
      * Declare quote model instance
-     *
-     * @return  $this
+     * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
@@ -48,8 +47,6 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
 
     /**
      * Retrieve quote model instance
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?\Mage_Sales_Model_Quote
     {
@@ -128,8 +125,6 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
 
     /**
      * Checkout redirect URL getter
-     *
-     * @return string
      */
     public function getCheckoutRedirectUrl(): ?string
     {
@@ -138,8 +133,6 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
 
     /**
      * Checkout order place redirect URL getter
-     *
-     * @return string
      */
     public function getOrderPlaceRedirectUrl(): ?string
     {

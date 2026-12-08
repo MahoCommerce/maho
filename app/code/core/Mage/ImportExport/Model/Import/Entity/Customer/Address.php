@@ -263,7 +263,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Initialize customer address attributes.
-     *
      * @return $this
      */
     protected function _initAttributes(): static
@@ -289,7 +288,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Initialize country regions hash for clever recognition.
-     *
      * @return $this
      */
     protected function _initCountryRegions(): static
@@ -394,7 +392,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * Get column name which holds value for attribute with specified code.
      *
      * @static
-     * @param string $attrCode
      */
     public static function getColNameForAttrCode(?string $attrCode): string
     {

@@ -34,7 +34,6 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
 
     /**
      * Join url rewrite table to eav collection
-     *
      * @return $this
      */
     #[\Override]
@@ -56,7 +55,6 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
 
     /**
      * Join url rewrite to select
-     *
      * @return $this
      */
     #[\Override]

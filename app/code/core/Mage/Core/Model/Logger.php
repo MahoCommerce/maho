@@ -27,7 +27,6 @@ class Mage_Core_Model_Logger
      * Log wrapper
      *
      * @param array<mixed>|object|string $message
-     * @param string $file
      */
     public function log(array|object|string $message, Level|int|null $level = null, ?string $file = '', bool $forceLog = false): void
     {

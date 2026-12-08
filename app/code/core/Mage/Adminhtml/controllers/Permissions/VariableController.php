@@ -98,8 +98,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
 
     /**
      * Save action
-     *
-     * @return $this|null
      */
     #[Maho\Config\Route('/admin/permissions_variable/save')]
     public function saveAction(): ?static

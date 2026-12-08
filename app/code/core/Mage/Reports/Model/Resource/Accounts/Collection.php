@@ -14,7 +14,6 @@ class Mage_Reports_Model_Resource_Accounts_Collection extends Mage_Reports_Model
 {
     /**
      * Join created_at and accounts fields
-     *
      * @return $this
      */
     protected function _joinFields(string $from = '', string $to = ''): static

@@ -41,7 +41,6 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
             if ($idx) {
                 /* If we are here it means that we have two rows: one with known customer, but second just visitor is set
                  * One row should be updated with customer_id, second should be deleted
-                 *
                  */
                 $adapter->delete($this->getMainTable(), ['index_id = ?' => $row['index_id']]);
                 $where = ['index_id = ?' => $idx['index_id']];
@@ -86,8 +85,8 @@ abstract class Mage_Reports_Model_Resource_Product_Index_Abstract extends Mage_C
     /**
      * Save Product Index data (forced save)
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     public function save(Mage_Core_Model_Abstract  $object): static

@@ -38,8 +38,6 @@ class Mage_Sales_Model_Order_Creditmemo_Comment extends Mage_Sales_Model_Abstrac
 
     /**
      * Retrieve Creditmemo instance
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
      */
     public function getCreditmemo(): ?Mage_Sales_Model_Order_Creditmemo
     {
@@ -48,11 +46,9 @@ class Mage_Sales_Model_Order_Creditmemo_Comment extends Mage_Sales_Model_Abstrac
 
     /**
      * Get store object
-     *
-     * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore(): ?Mage_Core_Model_Store
+    public function getStore(): Mage_Core_Model_Store
     {
         if ($this->getCreditmemo()) {
             return $this->getCreditmemo()->getStore();
@@ -62,7 +58,6 @@ class Mage_Sales_Model_Order_Creditmemo_Comment extends Mage_Sales_Model_Abstrac
 
     /**
      * Before object save
-     *
      * @return $this
      */
     #[\Override]

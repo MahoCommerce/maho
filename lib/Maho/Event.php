@@ -34,8 +34,6 @@ class Event extends DataObject
 
     /**
      * Returns all the registered observers for the event
-     *
-     * @return ObserverCollection
      */
     public function getObservers(): ?ObserverCollection
     {

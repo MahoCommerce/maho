@@ -85,7 +85,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Load template by code
-     *
      * @return $this
      */
     public function loadByCode(string $templateCode): static
@@ -180,7 +179,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
      * Makes additional text preparations for HTML templates
      *
      * @param bool $usePreprocess Use Preprocessed text or original text
-     * @return string
      */
     public function getPreparedTemplateText(bool $usePreprocess = false, ?string $html = null): ?string
     {

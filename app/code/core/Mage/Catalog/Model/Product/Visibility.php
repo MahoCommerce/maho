@@ -162,8 +162,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
     public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {

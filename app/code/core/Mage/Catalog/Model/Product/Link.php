@@ -132,7 +132,6 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Save grouped product relation links
-     *
      * @return $this
      */
     public function saveGroupedLinks(Mage_Catalog_Model_Product $product): static

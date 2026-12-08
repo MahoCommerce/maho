@@ -12,7 +12,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Address_Street extends
 {
     /**
      * Actions after save
-     *
      * @return $this
      */
     #[\Override]
@@ -40,7 +39,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Address_Street extends
 
     /**
      * Processing object after delete data
-     *
      * @return $this
      */
     #[\Override]

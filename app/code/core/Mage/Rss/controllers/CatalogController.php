@@ -84,7 +84,6 @@ class Mage_Rss_CatalogController extends Mage_Rss_Controller_Abstract
 
     /**
      * Controller pre-dispatch method to change area for some specific action.
-     *
      * @return $this
      */
     #[\Override]

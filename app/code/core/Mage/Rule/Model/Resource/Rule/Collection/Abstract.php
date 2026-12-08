@@ -40,7 +40,6 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
 
     /**
      * Add website ids to rules data
-     *
      * @return $this
      */
     #[\Override]
@@ -70,7 +69,6 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * Limit rules collection by specific websites
      *
      * @param int|string|SqlCondition|Mage_Core_Model_Website|null $websiteId
-     *
      * @return $this
      */
     public function addWebsiteFilter(Mage_Core_Model_Website|array|int|string|null $websiteId): static
@@ -98,7 +96,6 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
-     *
      * @return $this
      */
     #[\Override]

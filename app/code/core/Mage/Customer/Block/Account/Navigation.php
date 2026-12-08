@@ -46,7 +46,6 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * @param string $path
      * @return $this
      */
     public function setActive(?string $path): static
@@ -74,9 +73,6 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
         return false;
     }
 
-    /**
-     * @param string $path
-     */
     protected function _completePath(?string $path): string
     {
         $path = rtrim($path, '/');

@@ -14,7 +14,7 @@ class Mage_Dataflow_Model_Convert_Adapter_Io extends Mage_Dataflow_Model_Convert
      * @return \Maho\Io\IoInterface
      */
     #[\Override]
-    public function getResource(bool $forWrite = false): ?object
+    public function getResource(bool $forWrite = false): object
     {
         if (!$this->_resource) {
             $type = $this->getVar('type', 'file');
@@ -45,9 +45,6 @@ class Mage_Dataflow_Model_Convert_Adapter_Io extends Mage_Dataflow_Model_Convert
             $this->loadFromStorage();
             return $this;
         }
-        if (!$this->getResource()) {
-            return $this;
-        }
 
         $batchModel = Mage::getSingleton('dataflow/batch');
         $destFile = $batchModel->getIoAdapter()->getFile(true);
@@ -74,9 +71,6 @@ class Mage_Dataflow_Model_Convert_Adapter_Io extends Mage_Dataflow_Model_Convert
     {
         if ($this->isStorageType()) {
             $this->saveToStorage();
-            return $this;
-        }
-        if (!$this->getResource(true)) {
             return $this;
         }
 

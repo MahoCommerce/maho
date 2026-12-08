@@ -36,8 +36,6 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
 
     /**
      * Get top menu html
-     *
-     * @return string
      */
     public function getHtml(string $outermostClass = '', string $childrenWrapClass = ''): ?string
     {

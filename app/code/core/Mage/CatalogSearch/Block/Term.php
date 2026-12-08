@@ -19,7 +19,6 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
 
     /**
      * Load terms and try to sort it by names
-     *
      * @return $this
      */
     protected function _loadTerms(): static
@@ -80,17 +79,11 @@ class Mage_CatalogSearch_Block_Term extends Mage_Core_Block_Template
         return $url->getUrl('catalogsearch/result');
     }
 
-    /**
-     * @return int
-     */
     public function getMaxPopularity(): ?int
     {
         return $this->_maxPopularity;
     }
 
-    /**
-     * @return int
-     */
     public function getMinPopularity(): ?int
     {
         return $this->_minPopularity;

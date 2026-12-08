@@ -25,7 +25,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
 
     /**
      * Adds title, price & price_type attributes to result
-     *
      * @return $this
      */
     public function getOptions(int $storeId): static
@@ -38,7 +37,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
 
     /**
      * Add title to result
-     *
      * @return $this
      */
     public function addTitleToResult(int $storeId): static
@@ -73,8 +71,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
 
     /**
      * Add price to result
-     *
-     * @param int $storeId
      * @return $this
      */
     public function addPriceToResult(?int $storeId): static
@@ -123,8 +119,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
 
     /**
      * Add value to result
-     *
-     * @param int $storeId
      * @return $this
      */
     public function addValuesToResult(?int $storeId = null): static
@@ -178,8 +172,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
 
     /**
      * Add is_required filter to select
-     *
-     * @param bool $required
      * @return $this
      */
     public function addRequiredFilter(?bool $required = true): static
@@ -190,7 +182,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
 
     /**
      * Add filtering by option ids
-     *
      * @return $this
      */
     public function addIdsToFilter(int $optionIds): static
@@ -201,7 +192,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
 
     /**
      * Call of protected method reset
-     *
      * @return $this
      */
     public function reset(): static

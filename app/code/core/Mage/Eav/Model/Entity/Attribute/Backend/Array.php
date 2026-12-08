@@ -12,7 +12,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Array extends Mage_Eav_Model_Entit
 {
     /**
      * Prepare data for save
-     *
      * @return $this
      */
     #[\Override]

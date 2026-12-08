@@ -21,7 +21,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
 
     /**
      * Load attribute options
-     *
      * @return $this
      */
     #[\Override]

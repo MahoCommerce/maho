@@ -186,18 +186,12 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->_availableLimit;
     }
 
-    /**
-     * @return int
-     */
     public function getFirstNum(): int|float
     {
         $collection = $this->getCollection();
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + 1;
     }
 
-    /**
-     * @return int
-     */
     public function getLastNum(): int|float
     {
         $collection = $this->getCollection();
@@ -284,9 +278,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->getPageUrl($this->getCollection()->getLastPageNumber());
     }
 
-    /**
-     * @param int $page
-     */
     public function getPageUrl(?int $page): string
     {
         // For first page, return clean URL without page parameter
@@ -412,7 +403,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Setter for $_frameLength
-     *
      * @return $this
      */
     public function setFrameLength(int|string|null $frame): static
@@ -431,7 +421,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Setter for $_jump
-     *
      * @return $this
      */
     public function setJump(int|string|null $jump): static
@@ -479,7 +468,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Initialize frame data, such as frame start, frame start etc.
-     *
      * @return $this
      */
     protected function _initFrame(): static
@@ -518,7 +506,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Setter for flag _frameInitialized
-     *
      * @return $this
      */
     protected function _setFrameInitialized(bool $flag): static
@@ -537,8 +524,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Getter for alternative text for Previous link in pagination frame
-     *
-     * @return string
      */
     public function getAnchorTextForPrevious(): ?string
     {
@@ -547,8 +532,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Getter for alternative text for Next link in pagination frame
-     *
-     * @return string
      */
     public function getAnchorTextForNext(): ?string
     {
@@ -557,7 +540,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Set whether output of the pager is mandatory
-     *
      * @return $this
      */
     public function setIsOutputRequired(bool $isRequired): static

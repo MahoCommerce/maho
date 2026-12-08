@@ -38,9 +38,6 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         return Mage_Core_Controller_Varien_Action::PARAM_NAME_URL_ENCODED;
     }
 
-    /**
-     * @return string
-     */
     public function getLanguageSelect(): ?string
     {
         $locale  = Mage::app()->getLocale();

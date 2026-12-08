@@ -240,8 +240,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve default attribute set id
-     *
-     * @return int
      */
     public function getDefaultAttributeSetId(): ?int
     {
@@ -357,8 +355,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      * Return store id.
      *
      * If store id is undefined for category return current active store id
-     *
-     * @return int
      */
     #[\Override]
     public function getStoreId(): ?int
@@ -371,7 +367,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Set store id
-     *
      * @return $this
      */
     public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
@@ -417,8 +412,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Format Key for URL
-     *
-     * @param string $str
      */
     public function formatUrlKey(?string $str, ?string $locale = null): string
     {
@@ -581,8 +574,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve URL path
-     *
-     * @return string
      */
     public function getUrlPath(): ?string
     {
@@ -612,7 +603,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get parent category object
-     *
      * @return $this
      */
     public function getParentCategory(): ?static
@@ -672,8 +662,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve attribute by code
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     private function _getAttribute(string $attributeCode): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
@@ -774,8 +762,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Request Path
-     *
-     * @return string
      */
     public function getRequestPath(): ?string
     {
@@ -831,8 +817,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve count products of category
-     *
-     * @return int
      */
     public function getProductCount(): ?int
     {
@@ -847,7 +831,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     /**
      * Retrieve categories by parent
      *
-     * @param bool $sorted
      * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
     public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): Mage_Catalog_Model_Resource_Category_Collection|Maho\Data\Tree\Node\Collection
@@ -945,8 +928,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Product Listing Default Sort By
-     *
-     * @return string
      */
     public function getDefaultSortBy(): ?string
     {
@@ -983,7 +964,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Callback function which called after transaction commit in resource model
-     *
      * @return $this
      */
     #[\Override]

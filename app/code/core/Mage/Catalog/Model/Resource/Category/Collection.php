@@ -100,7 +100,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Set flag for loading product count
-     *
      * @return $this
      */
     public function setLoadProductCount(bool $flag): static
@@ -132,8 +131,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Set id of the store that we should count products on
-     *
-     * @param int $storeId
      * @return $this
      */
     public function setProductStoreId(?int $storeId): static
@@ -277,7 +274,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add category path filter
-     *
      * @return $this
      */
     public function addPathFilter(string $regexp): static
@@ -288,7 +284,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Joins url rewrite rules to collection
-     *
      * @return $this
      */
     public function joinUrlRewrite(): static
@@ -309,7 +304,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add filter by path to collection
-     *
      * @return $this
      */
     public function addParentPathFilter(string $parent): static
@@ -320,7 +314,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add store filter
-     *
      * @return $this
      */
     public function addStoreFilter(): static
@@ -331,7 +324,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add active category filter
-     *
      * @return $this
      */
     public function addIsActiveFilter(): static
@@ -346,7 +338,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add name attribute to result
-     *
      * @return $this
      */
     public function addNameToResult(): static
@@ -357,7 +348,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add url rewrite rules to collection
-     *
      * @return $this
      */
     public function addUrlRewriteToResult(): static
@@ -388,7 +378,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add category level filter
-     *
      * @return $this
      */
     public function addLevelFilter(int|string $level): static
@@ -399,7 +388,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add root category filter
-     *
      * @return $this
      */
     public function addRootLevelFilter(): static
@@ -411,7 +399,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Add order field
-     *
      * @return $this
      */
     public function addOrderField(string $field): static

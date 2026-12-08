@@ -20,8 +20,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Retrieve edited product model instance
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -30,8 +28,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Get store ID of current product
-     *
-     * @return int
      */
     #[\Override]
     public function getStoreId(): ?int
@@ -68,8 +64,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Check websites block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {

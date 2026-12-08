@@ -26,7 +26,6 @@ class Observer extends \Maho\DataObject
 
     /**
      * Dispatches an event to observer's callback
-     *
      * @return $this
      */
     public function dispatch(Event $event): static
@@ -60,9 +59,6 @@ class Observer extends \Maho\DataObject
         return $this->setData('name', $data);
     }
 
-    /**
-     * @return string
-     */
     public function getEventName(): ?string
     {
         return $this->getData('event_name');
@@ -94,8 +90,6 @@ class Observer extends \Maho\DataObject
 
     /**
      * Get observer event object
-     *
-     * @return Event
      */
     public function getEvent(): ?Event
     {

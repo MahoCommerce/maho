@@ -90,8 +90,6 @@ class Mage_Cms_Model_Page extends Mage_Core_Model_Abstract
     /**
      * Check if page identifier exist for specific store
      * return page id if page exists
-     *
-     * @param int $storeId
      */
     public function checkIdentifier(?string $identifier, ?int $storeId): ?int
     {

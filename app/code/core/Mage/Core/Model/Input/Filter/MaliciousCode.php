@@ -370,7 +370,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
 
     /**
      * Add expression
-     *
      * @return $this
      */
     public function addExpression(string $expression): static

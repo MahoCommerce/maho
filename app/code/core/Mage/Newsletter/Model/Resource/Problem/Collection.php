@@ -38,7 +38,6 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
 
     /**
      * Adds subscribers info
-     *
      * @return $this
      */
     public function addSubscriberInfo(): static
@@ -56,7 +55,6 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
 
     /**
      * Adds queue info
-     *
      * @return $this
      */
     public function addQueueInfo(): static

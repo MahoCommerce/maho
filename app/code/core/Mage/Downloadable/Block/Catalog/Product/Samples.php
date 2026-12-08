@@ -19,8 +19,6 @@ class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block
 
     /**
      * Get downloadable product samples
-     *
-     * @return Mage_Downloadable_Model_Resource_Sample_Collection
      */
     public function getSamples(): ?\Mage_Downloadable_Model_Resource_Sample_Collection
     {
@@ -36,8 +34,6 @@ class Mage_Downloadable_Block_Catalog_Product_Samples extends Mage_Catalog_Block
 
     /**
      * Return title of samples section
-     *
-     * @return string
      */
     public function getSamplesTitle(): ?string
     {

@@ -35,8 +35,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Declare creditmemo instance
-     *
-     * @return  $this
+     * @return $this
      */
     public function setCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
@@ -59,8 +58,6 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Retrieve creditmemo instance
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
      */
     public function getCreditmemo(): ?\Mage_Sales_Model_Order_Creditmemo
     {
@@ -69,8 +66,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Declare order item instance
-     *
-     * @return  $this
+     * @return $this
      */
     public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
@@ -83,8 +79,6 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Retrieve order item instance
-     *
-     * @return Mage_Sales_Model_Order_Item
      */
     #[\Override]
     public function getOrderItem(): ?Mage_Sales_Model_Order_Item
@@ -102,9 +96,7 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Declare qty
-     *
-     * @param   float $qty
-     * @return  $this
+     * @return $this
      */
     public function setQty(?float $qty): static
     {
@@ -129,7 +121,6 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Applying qty to order item
-     *
      * @return $this
      */
     public function register(): static
@@ -170,7 +161,6 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Invoice item row total calculation
-     *
      * @return $this
      */
     public function calcRowTotal(): static
@@ -220,7 +210,6 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
 
     /**
      * Before object save
-     *
      * @return $this
      */
     #[\Override]

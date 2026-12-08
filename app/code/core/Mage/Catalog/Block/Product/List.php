@@ -29,8 +29,6 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Retrieve loaded category collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
     protected function _getProductCollection(): ?Mage_Catalog_Model_Resource_Product_Collection
     {
@@ -77,8 +75,6 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Get catalog layer model
-     *
-     * @return Mage_Catalog_Model_Layer
      */
     public function getLayer(): ?Mage_Catalog_Model_Layer
     {
@@ -99,8 +95,6 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Retrieve current view mode
-     *
-     * @return string
      */
     public function getMode(): ?string
     {
@@ -213,7 +207,6 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Prepare Sort By fields from Category Data
-     *
      * @return $this
      */
     public function prepareSortableFieldsByCategory(Mage_Catalog_Model_Category $category): static

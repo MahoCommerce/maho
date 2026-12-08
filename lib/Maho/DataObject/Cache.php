@@ -114,10 +114,7 @@ class Cache
     /**
      * Save an object entry
      *
-     * @param object $object
-     * @param string $idx
      * @param array<string>|string $tags
-     * @return string|false
      */
     public function save(?object $object, ?string $idx = null, array|string|null $tags = null): false|string
     {

@@ -46,7 +46,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
     /**
      * Set Type for COUNT SQL Select
-     *
      * @return $this
      */
     public function setSelectCountSqlType(int $type): static
@@ -74,7 +73,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Set product entity table name
-     *
      * @return $this
      */
     public function setProductEntityTableName(string $value): static
@@ -85,8 +83,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get product entity table name
-     *
-     * @return string
      */
     public function getProductEntityTableName(): ?string
     {
@@ -95,7 +91,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Set product entity type id
-     *
      * @return $this
      */
     public function setProductEntityTypeId(int $value): static
@@ -106,8 +101,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get product entity tyoe id
-     *
-     * @return int
      */
     public function getProductEntityTypeId(): ?int
     {
@@ -116,7 +109,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Join fields
-     *
      * @return $this
      */
     protected function _joinFields(): static
@@ -163,7 +155,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add carts count
-     *
      * @return $this
      */
     public function addCartsCount(): static
@@ -195,7 +186,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add orders count
-     *
      * @return $this
      */
     public function addOrdersCount(string $from = '', string $to = ''): static
@@ -229,7 +219,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add ordered qty's
-     *
      * @return $this
      */
     public function addOrderedQty(string $from = '', string $to = ''): static
@@ -306,7 +295,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add views count
-     *
      * @return $this
      */
     public function addViewsCount(string $from = '', string $to = ''): static

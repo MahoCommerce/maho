@@ -46,7 +46,6 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Return message for gateway transaction request
      *
-     * @param string $lastTransactionId
      * @param float|false $amount
      */
     public function getTransactionMessage(
@@ -136,7 +135,6 @@ class Mage_Paygate_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Format price with currency sign
-     * @param float $amount
      */
     protected function _formatPrice(Mage_Payment_Model_Info $payment, ?float $amount): string
     {

@@ -29,7 +29,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
 
     /**
      * Load attribute options
-     *
      * @return $this
      */
     #[\Override]
@@ -74,7 +73,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
 
     /**
      * Load operator options
-     *
      * @return $this
      */
     #[\Override]
@@ -100,7 +98,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
 
     /**
      * Collect validated attributes
-     *
      * @return $this
      */
     #[\Override]

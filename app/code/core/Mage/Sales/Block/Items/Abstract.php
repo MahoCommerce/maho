@@ -32,8 +32,7 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
 
     /**
      * Add renderer for item product type
-     *
-     * @return  $this
+     * @return $this
      */
     public function addItemRender(string $type, string $block, string $template): static
     {
@@ -64,7 +63,6 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
 
     /**
      * Prepare item before output
-     *
      * @return $this
      */
     protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
@@ -74,8 +72,6 @@ class Mage_Sales_Block_Items_Abstract extends Mage_Core_Block_Template
 
     /**
      * Return product type for quote/order item
-     *
-     * @return string
      */
     protected function _getItemType(\Maho\DataObject $item): ?string
     {

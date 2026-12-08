@@ -62,8 +62,6 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Retrieves connection to the resource
-     *
-     * @return Maho\Db\Adapter\AdapterInterface
      */
     protected function _getConnection(string $name): false|Maho\Db\Adapter\AdapterInterface
     {

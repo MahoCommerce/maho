@@ -56,8 +56,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Start webservice session
-     *
-     * @param string $sessionId
      */
     protected function _startSession(?string $sessionId = null): Mage_Api_Model_Server_Handler_Abstract
     {
@@ -68,7 +66,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Allow insta-login via HTTP Basic Auth
-     *
      * @return $this
      */
     protected function _instaLogin(stdClass|string|null &$sessionId): static
@@ -82,8 +79,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Check current user permission on resource and privilege
-     *
-     * @param   string $privilege
      */
     protected function _isAllowed(string $resource, ?string $privilege = null): bool
     {
@@ -92,9 +87,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Dispatch webservice fault
-     *
-     * @param string $resourceName
-     * @param string $customMessage
      */
     protected function _fault(string $faultName, ?string $resourceName = null, ?string $customMessage = null): void
     {
@@ -115,9 +107,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Retrieve webservice fault as array
-     *
-     * @param string $resourceName
-     * @param string $customMessage
      */
     protected function _faultAsArray(string $faultName, ?string $resourceName = null, ?string $customMessage = null): array
     {
@@ -149,7 +138,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * End web service session
      *
      * @param string $sessionId
-     * @return true
      */
     public function endSession(mixed $sessionId): stdClass|true
     {

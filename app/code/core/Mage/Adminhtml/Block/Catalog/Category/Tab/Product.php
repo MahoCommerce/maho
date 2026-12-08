@@ -28,9 +28,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_B
         $this->setUseAjax();
     }
 
-    /**
-     * @return Mage_Catalog_Model_Category
-     */
     public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('category');

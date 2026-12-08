@@ -120,7 +120,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Initialize Quote identifier before save
-     *
      * @return $this
      */
     #[\Override]
@@ -216,7 +215,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Save child collections
-     *
      * @return $this
      */
     #[\Override]
@@ -231,8 +229,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Declare address quote model object
-     *
-     * @return  $this
+     * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
@@ -245,8 +242,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Retrieve quote object
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -256,8 +251,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Import quote address data from customer address object
-     *
-     * @return  $this
+     * @return $this
      */
     public function importCustomerAddress(Mage_Customer_Model_Address $address): static
     {
@@ -286,8 +280,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Import address data from order address
-     *
-     * @return  $this
+     * @return $this
      */
     public function importOrderAddress(Mage_Sales_Model_Order_Address $address): static
     {
@@ -406,8 +399,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Get prepared not deleted item
-     *
-     * @return Mage_Sales_Model_Quote_Item|false
      */
     public function getValidItemById(int $itemId): Mage_Sales_Model_Quote_Item|false
     {
@@ -485,7 +476,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
     /**
      * Retrieve shipping rate by identifier
      *
-     * @return  Mage_Sales_Model_Quote_Address_Rate | false
+     * @return  Mage_Sales_Model_Quote_Address_Rate|false | false
      */
     public function getShippingRateById(int $rateId): Mage_Sales_Model_Quote_Address_Rate|false
     {
@@ -499,8 +490,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Retrieve shipping rate by code
-     *
-     * @return  Mage_Sales_Model_Quote_Address_Rate|false
      */
     public function getShippingRateByCode(string $code): Mage_Sales_Model_Quote_Address_Rate|false
     {
@@ -517,7 +506,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Mark all shipping rates as deleted
-     *
      * @return $this
      */
     public function removeAllShippingRates(): static
@@ -530,7 +518,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Add shipping rate
-     *
      * @return $this
      */
     public function addShippingRate(Mage_Sales_Model_Quote_Address_Rate $rate): static
@@ -633,7 +620,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Collecting shipping rates by address
-     *
      * @return $this
      */
     public function collectShippingRates(): static
@@ -774,7 +760,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Collect address totals
-     *
      * @return $this
      */
     public function collectTotals(): static
@@ -880,8 +865,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Set shipping amount
-     *
-     * @param float $value
      * @return $this
      */
     public function setShippingAmount(?float $value, bool $alreadyExclTax = false): static
@@ -891,7 +874,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Set base shipping amount
-     *
      * @return $this
      */
     public function setBaseShippingAmount(float $value, bool $alreadyExclTax = false): static
@@ -901,8 +883,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Set total amount value
-     *
-     * @return  $this
+     * @return $this
      */
     public function setTotalAmount(string $code, ?float $amount): static
     {
@@ -916,9 +897,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Set total amount value in base store currency
-     *
-     * @param   float $amount
-     * @return  $this
+     * @return $this
      */
     public function setBaseTotalAmount(string $code, ?float $amount): static
     {
@@ -932,9 +911,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Add amount total amount value
-     *
-     * @param   float $amount
-     * @return  $this
+     * @return $this
      */
     public function addTotalAmount(string $code, ?float $amount): static
     {
@@ -945,9 +922,7 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Add amount total amount value in base store currency
-     *
-     * @param   float $amount
-     * @return  $this
+     * @return $this
      */
     public function addBaseTotalAmount(string $code, ?float $amount): static
     {
@@ -994,8 +969,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Get subtotal amount with applied discount in base currency
-     *
-     * @return float
      */
     public function getBaseSubtotalWithDiscount(): float|int
     {
@@ -1004,8 +977,6 @@ class Mage_Sales_Model_Quote_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Get subtotal amount with applied discount
-     *
-     * @return float
      */
     public function getSubtotalWithDiscount(): float|int
     {

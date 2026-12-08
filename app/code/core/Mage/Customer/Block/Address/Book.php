@@ -52,17 +52,11 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         return $this->getUrl('customer/address/edit', ['_secure' => true, 'id' => $address->getId()]);
     }
 
-    /**
-     * @return Mage_Customer_Model_Address
-     */
     public function getPrimaryBillingAddress(): ?Mage_Customer_Model_Address
     {
         return $this->getCustomer()->getPrimaryBillingAddress();
     }
 
-    /**
-     * @return Mage_Customer_Model_Address
-     */
     public function getPrimaryShippingAddress(): ?Mage_Customer_Model_Address
     {
         return $this->getCustomer()->getPrimaryShippingAddress();
@@ -88,9 +82,6 @@ class Mage_Customer_Block_Address_Book extends Mage_Core_Block_Template
         //return $address->toString($address->getHtmlFormat());
     }
 
-    /**
-     * @return Mage_Customer_Model_Customer
-     */
     public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         $customer = $this->getData('customer');

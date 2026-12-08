@@ -61,8 +61,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Declare template processing filter
-     *
-     * @return  $this
+     * @return $this
      */
     public function setTemplateFilter(Mage_Core_Model_Email_Template_Filter $filter): static
     {
@@ -85,8 +84,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Load template by code
-     *
-     * @return   $this
+     * @return $this
      */
     public function loadByCode(string $templateCode): static
     {
@@ -96,9 +94,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Load default email template from locale translate
-     *
-     * @param string $templateId
-     * @param string $locale
      * @return $this
      */
     public function loadDefault(?string $templateId, ?string $locale = null): static
@@ -275,11 +270,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Makes additional text preparations for HTML templates
-     *
-     * @return string
-     */
-    /**
-     * @return string
      */
     public function getPreparedTemplateText(?string $html = null): ?string
     {
@@ -432,15 +422,13 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Send transactional email to recipient
      *
-     * @param   string|int $templateId
      * @param   string|array{name: string, email: string} $sender sender information, can be declared as part of config path
      * @param   string|array<string> $email recipient email
      * @param   string|array<string|null>|null $name recipient name
      * @param   array<string, mixed> $vars variables which can be used in template
      *
      * @throws Mage_Core_Exception
-     *
-     * @return  $this
+     * @return $this
      */
     public function sendTransactional(int|string|null $templateId, array|string|null $sender, #[\SensitiveParameter] array|string|null $email, array|string|null $name, ?array $vars = [], ?int $storeId = null): static
     {
@@ -531,7 +519,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Set Return Path
-     *
      * @return $this
      */
     public function setReturnPath(#[\SensitiveParameter] string $email): static
@@ -542,7 +529,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Add Reply-To header
-     *
      * @return $this
      */
     public function setReplyTo(#[\SensitiveParameter] string $email): static
@@ -554,7 +540,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     /**
      * Parse variables string into array of variables
      *
-     * @param string $variablesString
      * @return array<array-key, mixed> the decoded JSON object: the label of each variable, by variable directive
      */
     protected function _parseVariablesString(?string $variablesString): array

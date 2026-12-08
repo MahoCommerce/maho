@@ -22,7 +22,7 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * getDetailHtml return short detail info in HTML
-     * @param string $origDetail Full detail info
+     * @param ?string $origDetail Full detail info
      */
     public function getDetailHtml(?string $origDetail): string
     {

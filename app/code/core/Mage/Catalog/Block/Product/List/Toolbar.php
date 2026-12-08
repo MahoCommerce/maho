@@ -151,7 +151,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Memorize parameter value for session
-     *
      * @return $this
      */
     protected function _memorizeParam(string $param, string $value): static
@@ -238,8 +237,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Get grit products sort order field
-     *
-     * @return string
      */
     public function getCurrentOrder(): ?string
     {
@@ -271,8 +268,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve current direction
-     *
-     * @return string
      */
     public function getCurrentDirection(): ?string
     {
@@ -324,7 +319,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Set default Order field
-     *
      * @return $this
      */
     public function setDefaultOrder(string $field): static
@@ -337,7 +331,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Set default sort direction
-     *
      * @return $this
      */
     public function setDefaultDirection(string $dir): static
@@ -372,7 +365,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Add order to available orders
-     *
      * @return $this
      */
     public function addOrderToAvailableOrders(string $order, string $value): static
@@ -430,8 +422,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve current View mode
-     *
-     * @return string
      */
     public function getCurrentMode(): ?string
     {
@@ -501,7 +491,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Disable view switcher
-     *
      * @return $this
      */
     public function disableViewSwitcher(): static
@@ -512,7 +501,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Enable view switcher
-     *
      * @return $this
      */
     public function enableViewSwitcher(): static
@@ -531,7 +519,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Disable Expanded
-     *
      * @return $this
      */
     public function disableExpanded(): static
@@ -542,7 +529,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Enable Expanded
-     *
      * @return $this
      */
     public function enableExpanded(): static
@@ -562,7 +548,7 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
     /**
      * Retrieve default per page values
      *
-     * @return string (comma separated)
+     * @return ?string (comma separated)
      */
     public function getDefaultPerPageValue(): ?string
     {
@@ -583,7 +569,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Add new limit to pager for mode
-     *
      * @return $this
      */
     public function addPagerLimit(string $mode, string $value, string $label = ''): static
@@ -629,8 +614,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Get specified products limit display per page
-     *
-     * @return string
      */
     public function getLimit(): ?string
     {
@@ -666,8 +649,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Retrieve Limit Pager URL
-     *
-     * @param int $limit
      */
     public function getLimitUrl(int|string $limit): string
     {
@@ -677,26 +658,17 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         ]);
     }
 
-    /**
-     * @param int $limit
-     */
     public function isLimitCurrent(int|string $limit): bool
     {
         return $limit == $this->getLimit();
     }
 
-    /**
-     * @return int
-     */
     public function getFirstNum(): int|float
     {
         $collection = $this->getCollection();
         return $collection->getPageSize() * ($collection->getCurPage() - 1) + 1;
     }
 
-    /**
-     * @return int
-     */
     public function getLastNum(): int|float
     {
         $collection = $this->getCollection();

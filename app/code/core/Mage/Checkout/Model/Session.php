@@ -74,7 +74,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set customer instance
-     *
      * @return $this
      */
     public function setCustomer(?Mage_Customer_Model_Customer $customer): static
@@ -93,7 +92,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set quote to be loaded even if inactive
-     *
      * @return $this
      */
     public function setLoadInactive(bool $load = true): static
@@ -104,8 +102,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get checkout quote instance by current session
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -182,17 +178,11 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return 'quote_id_' . Mage::app()->getStore()->getWebsiteId();
     }
 
-    /**
-     * @param int|null $quoteId
-     */
     public function setQuoteId(int|string|null $quoteId): void
     {
         $this->setData($this->_getQuoteIdKey(), $quoteId);
     }
 
-    /**
-     * @return int
-     */
     public function getQuoteId(): ?int
     {
         return $this->getData($this->_getQuoteIdKey());
@@ -200,7 +190,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Load data for customer quote and merge with current quote
-     *
      * @return $this
      */
     public function loadCustomerQuote(): static
@@ -331,7 +320,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Adds new message in this session to a list of additional messages for some item
      * itemKey is a unique hash (e.g 'quote_item17') to distinguish item messages among message collections
-     *
      * @return $this
      */
     public function addItemAdditionalMessage(string $itemKey, Mage_Core_Model_Message_Abstract $message): static
@@ -346,7 +334,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Retrieves list of quote item messages
-     * @param int $itemId
      */
     public function getQuoteItemMessages(int|string|null $itemId, bool $clear = false): ?Mage_Core_Model_Message_Collection
     {
@@ -355,7 +342,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Adds new message to a list of quote item messages, saved in this session
-     *
      * @return $this
      */
     public function addQuoteItemMessage(int $itemId, Mage_Core_Model_Message_Abstract $message): static

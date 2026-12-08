@@ -16,7 +16,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Frontend_Image extends Mage_
 
     /**
      * Retrieve image url
-     * @param \Maho\DataObject $object
      */
     public function getUrl(?Maho\DataObject $object): ?string
     {

@@ -70,9 +70,6 @@ class Editor extends Textarea
         return parent::getElementHtml();
     }
 
-    /**
-     * @return string
-     */
     public function getTheme(): ?string
     {
         if (!$this->hasData('theme')) {
@@ -259,7 +256,7 @@ class Editor extends Textarea
     /**
      * Editor config retriever
      *
-     * @param string $key Config var key
+     * @param ?string $key Config var key
      */
     public function getConfig(?string $key = null): mixed
     {
@@ -304,8 +301,6 @@ class Editor extends Textarea
 
     /**
      * Check whether Wysiwyg is loaded on demand or not
-     *
-     * @return bool
      */
     public function isHidden(): ?bool
     {

@@ -110,8 +110,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get tax configuration object
-     *
-     * @return Mage_Tax_Model_Config
      */
     public function getConfig(): ?Mage_Tax_Model_Config
     {
@@ -356,11 +354,10 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * Get product price with all tax settings processing
      *
      * @param Mage_Catalog_Model_Product|\Maho\DataObject $product
-     * @param float $price inputted product price
-     * @param bool $includingTax return price include tax flag
+     * @param bool|float|int|string|null $price inputted product price
+     * @param ?bool $includingTax return price include tax flag
      * @param null|int $ctc customer tax class
-     * @param null|Mage_Core_Model_Store $store
-     * @param bool $priceIncludesTax flag what price parameter contain tax
+     * @param ?bool $priceIncludesTax flag what price parameter contain tax
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getPrice(
@@ -494,10 +491,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Given a store price that includes tax at the store rate, this function will back out the store's tax, and add in
      * the customer's tax.  Returns this new price which is the customer's price including tax.
-     *
-     * @param float $storePercent
-     * @param float $customerPercent
-     * @param Mage_Core_Model_Store $store
      */
     protected function _calculatePriceInclTax(float $storePriceInclTax, ?float $storePercent, ?float $customerPercent, ?\Mage_Core_Model_Store $store): float
     {
@@ -533,7 +526,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Calculate price including/excluding tax base on tax rate percent
      *
-     * @param   float $percent
      * @param   bool $type true - to calculate the price including tax and false if calculating price to exclude tax
      */
     protected function _calculatePrice(float $price, ?float $percent, bool $type, bool $roundTaxFirst = false): float
@@ -552,7 +544,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * independently.
      *
      * @param list<CalculationStep> $appliedRates
-     * @return float
      */
     protected function _calculatePriceInclTaxWithMultipleRates(float $price, array $appliedRates): int|float
     {
@@ -749,8 +740,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get value of "Apply Tax On" custom/original price configuration settings.
      * Result is 0 or 1
-     *
-     * @return string
      */
     public function getTaxBasedOn(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
@@ -805,7 +794,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      *  ]
      * ]
      *
-     * @param Mage_Sales_Model_Order $source
      * @return list<CalculatedTax>
      */
     public function getCalculatedTaxes(?Mage_Sales_Model_Order $source): array
@@ -907,7 +895,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      *  ]
      * ]
      *
-     * @param Mage_Sales_Model_Order $source
      * @return list<array{tax_amount: float, base_tax_amount: float, hidden_tax_amount?: float, title: string, percent: null}>
      */
     public function getShippingTax(?Mage_Sales_Model_Order $source): array

@@ -212,7 +212,6 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * Override standard entity getter.
      *
      * @throw Exception
-     * @return string
      */
     public function getEntity(): ?string
     {
@@ -234,7 +233,6 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * Override standard entity getter.
      *
      * @throw Exception
-     * @return string
      */
     public function getFileFormat(): ?string
     {

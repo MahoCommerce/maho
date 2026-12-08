@@ -157,7 +157,6 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Add error
-     *
      * @return $this
      */
     public function addError(string $error): static
@@ -189,8 +188,6 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
      *
      * Returns true for 'yes', 1, 'true'
      * Case insensitive
-     *
-     * @param string $value
      */
     protected function _checkFlag(string|true|null $value): bool
     {
@@ -228,7 +225,6 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Prepare data and save it in data model
-     *
      * @return $this
      */
     protected function _prepareData(): static
@@ -382,7 +378,6 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
 
     /**
      * Print available currency, locale and timezone options
-     *
      * @return $this
      */
     public function printOptions(): static
@@ -399,7 +394,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     /**
      * Check if installer is run in shell, and redirect if run on web
      *
-     * @param string $url fallback url to redirect to
+     * @param ?string $url fallback url to redirect to
      */
     public function checkConsole(?string $url = null): bool
     {

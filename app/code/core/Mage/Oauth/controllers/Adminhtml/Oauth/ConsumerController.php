@@ -29,7 +29,6 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
 
     /**
      * Init titles
-     *
      * @return $this
      */
     #[\Override]
@@ -265,7 +264,6 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
 
     /**
      * Set form data
-     *
      * @return $this
      */
     protected function _setFormData(array $data): static

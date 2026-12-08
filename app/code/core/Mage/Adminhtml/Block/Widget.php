@@ -49,8 +49,6 @@ class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
 
     /**
      * Create button and return its html
-     *
-     * @param string $id
      */
     public function getButtonHtml(string $label, string $onclick, string $class = '', ?string $id = null): string
     {

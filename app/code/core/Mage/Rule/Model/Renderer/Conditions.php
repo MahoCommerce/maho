@@ -10,9 +10,6 @@
 
 class Mage_Rule_Model_Renderer_Conditions implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
-    /**
-     * @return string
-     */
     #[\Override]
     public function render(\Maho\Data\Form\Element\AbstractElement $element): ?string
     {

@@ -69,17 +69,12 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Alias for getCustomerGroupCode
-     *
-     * @return string
      */
     public function getCode(): ?string
     {
         return $this->getCustomerGroupCode();
     }
 
-    /**
-     * @return int
-     */
     public function getTaxClassId(?int $groupId = null): ?int
     {
         if (!is_null($groupId)) {
@@ -104,7 +99,6 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Processing data save after transaction commit
-     *
      * @return $this
      */
     #[\Override]
@@ -190,7 +184,6 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Prepare customer group data
-     *
      * @return $this
      */
     protected function _prepareData(): static

@@ -18,7 +18,6 @@ class Mage_Sales_Model_Resource_Billing_Agreement extends Mage_Core_Model_Resour
 
     /**
      * Add order relation to billing agreement
-     *
      * @return $this
      */
     public function addOrderRelation(int $agreementId, int $orderId): static

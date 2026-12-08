@@ -68,8 +68,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Layout update instance
-     *
-     * @return Mage_Core_Model_Layout_Update
      */
     public function getUpdate(): ?Mage_Core_Model_Layout_Update
     {
@@ -78,8 +76,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Set layout area
-     *
-     * @param   string $area
      */
     public function setArea(?string $area): static
     {
@@ -189,7 +185,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Add block object to layout based on xml node data
-     *
      * @return $this
      */
     protected function _generateBlock(Maho\Simplexml\Element $node, Mage_Core_Model_Layout_Element $parent): static
@@ -372,7 +367,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Save block in blocks registry
-     *
      * @return $this
      */
     public function setBlock(string $name, Mage_Core_Block_Abstract $block): static
@@ -383,7 +377,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Remove block from registry
-     *
      * @return $this
      */
     public function unsetBlock(string $name): static
@@ -430,8 +423,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Add a block to registry, create new object if needed
-     *
-     * @return Mage_Core_Block_Abstract
      */
     public function addBlock(Mage_Core_Block_Abstract|string $block, string $blockName): \Mage_Core_Block_Abstract|false
     {
@@ -477,7 +468,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Add a block to output
-     *
      * @return $this
      */
     public function addOutputBlock(string $blockName, string $method = 'toHtml'): static
@@ -513,16 +503,17 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Retrieve messages block
-     *
-     * @return Mage_Core_Block_Messages
      */
-    public function getMessagesBlock(): \Mage_Core_Block_Messages|\Mage_Core_Block_Abstract|false
+    public function getMessagesBlock(): \Mage_Core_Block_Messages
     {
         $block = $this->getBlock('messages');
-        if ($block instanceof Mage_Core_Block_Messages) {
-            return $block;
+        if (!$block instanceof Mage_Core_Block_Messages) {
+            $block = $this->createBlock('core/messages', 'messages');
         }
-        return $this->createBlock('core/messages', 'messages');
+        if (!$block instanceof Mage_Core_Block_Messages) {
+            throw new \RuntimeException('The core/messages block is not a messages block.');
+        }
+        return $block;
     }
 
     /**
@@ -547,8 +538,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Retrieve helper object
-     *
-     * @return  Mage_Core_Helper_Abstract|false
      */
     public function helper(string $name): Mage_Core_Helper_Abstract|false
     {

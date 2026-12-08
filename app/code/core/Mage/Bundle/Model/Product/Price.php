@@ -36,8 +36,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
 
     /**
      * Is min/max prices have been calculated by index
-     *
-     * @return bool
      */
     public function getIsPricesCalculatedByIndex(): ?bool
     {
@@ -102,7 +100,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get product final price
      *
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
@@ -626,7 +623,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * Calculate product price based on special price data and price rules
      *
      * @param float|null|false $rulePrice
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
@@ -782,7 +778,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
      * Calculate and apply special price
      *
      * @throws Mage_Core_Model_Store_Exception
-     * @return float
      */
     #[\Override]
     public static function calculateSpecialPrice(
@@ -791,7 +786,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         ?string $specialPriceFrom,
         ?string $specialPriceTo,
         Mage_Core_Model_Store|int|null $store = null,
-    ): float|string|null {
+    ): ?float {
         if (!is_null($specialPrice) && $specialPrice != false) {
             if (Mage::app()->getLocale()->isStoreDateInInterval($store, $specialPriceFrom, $specialPriceTo)) {
                 $specialPrice = Mage::app()->getStore()->roundPrice($finalPrice * $specialPrice / 100);

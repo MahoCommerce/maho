@@ -69,7 +69,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Image extends Mage_E
 
     /**
      * Before delete - remove the physical file
-     *
      * @return $this
      */
     #[\Override]

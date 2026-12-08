@@ -57,8 +57,6 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
     /**
      * Retrieves store id from store code, if no store id specified,
      * it uses set session or admin store
-     *
-     * @param string|int $store
      */
     protected function _getStoreId(string|int|null $store = null): int
     {
@@ -114,7 +112,6 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Update attributes for entity
-     *
      * @return $this
      */
     protected function _updateAttributes(array $data, Mage_Core_Model_Abstract $object, string $type, ?array $attributes = null): static

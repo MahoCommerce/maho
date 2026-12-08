@@ -30,7 +30,7 @@ class AdminSessionAuthenticator extends AbstractAuthenticator
      * Check if this authenticator supports the request
      */
     #[\Override]
-    public function supports(Request $request): ?bool
+    public function supports(Request $request): bool
     {
         // Check if there's an admin session or admin context set
         return $this->hasAdminSession() || $this->hasAdminContext();
@@ -82,7 +82,7 @@ class AdminSessionAuthenticator extends AbstractAuthenticator
      * Handle authentication failure
      */
     #[\Override]
-    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response
+    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
     {
         return new JsonResponse([
             'errors' => [[

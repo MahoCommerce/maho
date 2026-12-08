@@ -39,8 +39,8 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search_
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -73,9 +73,9 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search_
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -180,7 +180,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search_
     }
 
     /**
-     * @return Mage_Core_Model_Store
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getStore(): ?Mage_Core_Model_Store

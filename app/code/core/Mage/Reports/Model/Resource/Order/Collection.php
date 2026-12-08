@@ -22,7 +22,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Check range for live mode
-     *
      * @return $this
      */
     public function checkIsLive(?string $range): static
@@ -172,8 +171,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Get range expression
-     *
-     * @param string $range
      */
     protected function _getRangeExpression(?string $range): Maho\Db\Expr
     {
@@ -189,8 +186,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Retrieve range expression adapted for attribute
-     *
-     * @param string $range
      */
     protected function _getRangeExpressionForAttribute(?string $range, string $attribute): string
     {
@@ -200,8 +195,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Retrieve query for attribute with timezone conversion
-     *
-     * @param string $range
      */
     protected function _getTZRangeOffsetExpression(?string $range, string $attribute, ?\DateTime $from = null, ?\DateTime $to = null): string
     {
@@ -295,7 +288,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Add item count expression
-     *
      * @return $this
      */
     #[\Override]
@@ -307,7 +299,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Calculate totals report
-     *
      * @return $this
      */
     public function calculateTotals(bool|int $isFilter = 0): static
@@ -323,8 +314,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Calculate totals live report
-     *
-     * @param int $isFilter
      * @return $this
      */
     protected function _calculateTotalsLive(int|bool $isFilter = 0): static
@@ -374,8 +363,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Calculate totals aggregated report
-     *
-     * @param int $isFilter
      * @return $this
      */
     protected function _calculateTotalsAggregated(int|bool $isFilter = 0): static
@@ -404,7 +391,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Calculate lifitime sales
-     *
      * @return $this
      */
     public function calculateSales(bool|int $isFilter = 0): static
@@ -528,7 +514,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Add group By customer attribute
-     *
      * @return $this
      */
     public function groupByCustomer(): static
@@ -585,7 +570,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
      * MAX() is used because the customer name is expected to be consistent
      * across orders for the same customer; using MAX() gives a deterministic
      * result without changing any visible behaviour.
-     *
      * @return $this
      */
     public function joinCustomerName(string $alias = 'name'): static
@@ -612,7 +596,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Add Order count field to select
-     *
      * @return $this
      */
     public function addOrdersCount(): static
@@ -626,7 +609,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Add revenue
-     *
      * @return $this
      */
     public function addRevenueToSelect(bool $convertCurrency = false): static
@@ -646,7 +628,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Add summary average totals
-     *
      * @return $this
      */
     public function addSumAvgTotals(int $storeId = 0): static
@@ -675,7 +656,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Sort order by total amount
-     *
      * @return $this
      */
     public function orderByTotalAmount(string $dir = self::SORT_ORDER_DESC): static
@@ -686,7 +666,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Order by orders count
-     *
      * @return $this
      */
     public function orderByOrdersCount(string $dir = self::SORT_ORDER_DESC): static
@@ -697,7 +676,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Order by customer registration
-     *
      * @return $this
      */
     public function orderByCustomerRegistration(string $dir = self::SORT_ORDER_DESC): static
@@ -708,7 +686,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Sort order by order created_at date
-     *
      * @return $this
      */
     public function orderByCreatedAt(string $dir = self::SORT_ORDER_DESC): static
@@ -737,7 +714,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Initialize initial fields to select
-     *
      * @return $this
      */
     #[\Override]

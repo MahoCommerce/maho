@@ -17,8 +17,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 {
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
@@ -129,8 +127,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Return name of container type by its code
-     *
-     * @param string $code
      */
     public function getContainerTypeByCode(?string $code): string
     {
@@ -144,8 +140,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Return name of delivery confirmation type by its code
-     *
-     * @param string $code
      */
     public function getDeliveryConfirmationTypeByCode(?string $code): string
     {
@@ -161,8 +155,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Return name of content type by its code
-     *
-     * @param string $code
      */
     public function getContentTypeByCode(?string $code): string
     {
@@ -305,8 +297,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
 
     /**
      * Display formatted customs price
-     *
-     * @param float $price
      */
     public function displayCustomsPrice(?float $price): string
     {

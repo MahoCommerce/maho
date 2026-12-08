@@ -116,7 +116,6 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Prepare and set request to this instance
-     *
      * @return $this
      */
     public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
@@ -366,8 +365,6 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
 
     /**
      * Remove Errors in Case When Rate Exist
-     *
-     * @return Mage_Shipping_Model_Rate_Result
      */
     protected function _removeErrorsIfRateExist(): ?Mage_Shipping_Model_Rate_Result
     {

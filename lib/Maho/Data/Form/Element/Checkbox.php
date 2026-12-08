@@ -60,8 +60,6 @@ class Checkbox extends AbstractElement
 
     /**
      * Return check status of checkbox
-     *
-     * @return bool
      */
     public function getIsChecked(): ?bool
     {

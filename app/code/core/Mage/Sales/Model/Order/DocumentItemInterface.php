@@ -14,8 +14,6 @@ interface Mage_Sales_Model_Order_DocumentItemInterface
 {
     /**
      * Return the order item that this document item belongs to
-     *
-     * @return Mage_Sales_Model_Order_Item
      */
     public function getOrderItem(): ?Mage_Sales_Model_Order_Item;
 

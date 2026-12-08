@@ -73,11 +73,9 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Return items count per page
-     *
-     * @return int
      */
     #[\Override]
-    public function getLimit(): ?int
+    public function getLimit(): int
     {
         if ($this->_limit > 0) {
             return $this->_limit;
@@ -115,22 +113,18 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Return position number in collection for first item on current page
-     *
-     * @return int
      */
     #[\Override]
-    public function getFirstNum(): int|float
+    public function getFirstNum(): int
     {
         return $this->getLimit() * ($this->getCurrentPage() - 1) + 1;
     }
 
     /**
      * Return position number in collection for last item on current page
-     *
-     * @return int
      */
     #[\Override]
-    public function getLastNum(): int|float
+    public function getLastNum(): int
     {
         $collection = $this->getCollection();
         return $this->getLimit() * ($this->getCurrentPage() - 1) + $collection->count();
@@ -238,7 +232,6 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Initialize frame data, such as frame start, frame start etc.
-     *
      * @return $this
      */
     #[\Override]

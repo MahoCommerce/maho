@@ -29,10 +29,6 @@ class Tree
         return $this;
     }
 
-    /**
-     * @param Node $parentNode
-     * @param int $recursionLevel
-     */
     public function load(?Node $parentNode = null, ?int $recursionLevel = 0): static
     {
         return $this;
@@ -45,7 +41,6 @@ class Tree
 
     /**
      * @param array<string, mixed>|Node $data
-     * @param Node $prevNode
      */
     public function appendChild(array|Node $data, Node $parentNode, ?Node $prevNode = null): Node
     {
@@ -58,9 +53,6 @@ class Tree
         return $this->addNode($data, $parentNode);
     }
 
-    /**
-     * @param Node $parent
-     */
     public function addNode(Node $node, ?Node $parent = null): Node
     {
         $this->_nodes->add($node);
@@ -97,9 +89,6 @@ class Tree
         return [];
     }
 
-    /**
-     * @return NodeCollection
-     */
     public function getNodes(): ?NodeCollection
     {
         return $this->_nodes;
@@ -119,16 +108,12 @@ class Tree
         return $ids;
     }
 
-    /**
-     * @param int $nodeId
-     */
     public function getNodeById(int|string|null $nodeId): ?Node
     {
         return $this->_nodes->searchById($nodeId);
     }
 
     /**
-     * @param Node $node
      * @return list<Node>
      */
     public function getPath(float|int|Node|string|null $node): array

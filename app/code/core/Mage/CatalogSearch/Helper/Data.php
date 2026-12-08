@@ -161,8 +161,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve HTML escaped search query
-     *
-     * @return string
      */
     public function getEscapedQueryText(): ?string
     {
@@ -244,7 +242,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Add Note message
-     *
      * @return $this
      */
     public function addNoteMessage(string $message): static

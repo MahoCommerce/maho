@@ -61,7 +61,6 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
 
     /**
      * Set current store to collection
-     *
      * @return $this
      */
     public function setStore(Mage_Core_Model_Store|int|string $store): static
@@ -72,8 +71,6 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
 
     /**
      * Return current store instance
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -83,7 +80,6 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
 
     /**
      * Set entity type instance to collection
-     *
      * @return $this
      */
     public function setEntityType(Mage_Eav_Model_Entity_Type|int|string $entityType): static
@@ -94,8 +90,6 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
 
     /**
      * Return current entity type instance
-     *
-     * @return Mage_Eav_Model_Entity_Type
      */
     public function getEntityType(): ?Mage_Eav_Model_Entity_Type
     {
@@ -107,7 +101,6 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
 
     /**
      * Add Form Code filter to collection
-     *
      * @return $this
      */
     public function addFormCodeFilter(string $code): static
@@ -131,7 +124,6 @@ class Mage_Eav_Model_Resource_Form_Attribute_Collection extends Mage_Core_Model_
 
     /**
      * Set order by attribute sort order
-     *
      * @return $this
      */
     public function setSortOrder(string $direction = self::SORT_ORDER_ASC): static

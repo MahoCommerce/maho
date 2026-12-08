@@ -20,7 +20,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection extends Mage_Core_
 
     /**
      * Add filter by entity type id to collection
-     *
      * @return $this
      */
     public function setEntityTypeFilter(int|string|null $typeId): static

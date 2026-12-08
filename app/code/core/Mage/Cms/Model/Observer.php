@@ -12,7 +12,6 @@ class Mage_Cms_Model_Observer
 {
     /**
      * Modify No Route Forward object
-     *
      * @return $this
      */
     #[Maho\Config\Observer('controller_action_noroute', area: 'frontend')]

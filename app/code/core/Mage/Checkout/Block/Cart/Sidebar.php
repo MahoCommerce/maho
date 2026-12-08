@@ -26,8 +26,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Retrieve count of display recently added items
-     *
-     * @return int
      */
     public function getItemCount(): ?int
     {
@@ -59,7 +57,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
      * It will include tax, if required by config settings.
      *
      * @param   bool $skipTax flag for getting price with tax or not. Ignored when we display just subtotal incl.tax
-     * @return  float
      */
     public function getSubtotal(bool $skipTax = true): ?float
     {
@@ -99,8 +96,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Get shipping tax amount
-     *
-     * @return float
      */
     protected function _getShippingTaxAmount(): ?float
     {
@@ -204,7 +199,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Deserialize renders from string
-     *
      * @return $this
      */
     public function deserializeRenders(string $renders): static
@@ -249,8 +243,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Processing block html after rendering
-     *
-     * @return  string
      */
     #[\Override]
     protected function _afterToHtml(string $html): ?string

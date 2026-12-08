@@ -88,7 +88,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
 
     /**
      * Init virtual grid records for entity
-     *
      * @return $this
      */
     protected function _initVirtualGridColumns(): static
@@ -307,7 +306,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
 
     /**
      * Perform actions before object save
-     *
      * @return $this
      */
     #[\Override]
@@ -344,7 +342,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
 
     /**
      * Set main resource table
-     *
      * @return $this
      */
     public function setMainTable(string $table): static
@@ -355,7 +352,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
 
     /**
      * Save object data
-     *
      * @return $this
      */
     #[\Override]
@@ -370,7 +366,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
 
     /**
      * Update grid table on entity update
-     *
      * @return $this
      */
     public function updateOnRelatedRecordChanged(string $field, int $entityId): static

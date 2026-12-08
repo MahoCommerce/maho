@@ -37,7 +37,6 @@ class Mage_Customer_Model_Flowpassword extends Mage_Core_Model_Abstract
 
     /**
      * Set the address of the client and the date of the request.
-     *
      * @return $this
      */
     protected function _prepareData(): static

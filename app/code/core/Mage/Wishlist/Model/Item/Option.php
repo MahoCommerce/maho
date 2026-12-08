@@ -30,8 +30,6 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
 
     /**
      * Checks that item option model has data changes
-     *
-     * @return bool
      */
     #[\Override]
     protected function _hasModelChanged(): ?bool
@@ -67,8 +65,6 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
 
     /**
      * Set option product
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
     public function setProduct(?Mage_Catalog_Model_Product $product): static
     {
@@ -81,8 +77,6 @@ class Mage_Wishlist_Model_Item_Option extends Mage_Core_Model_Abstract implement
 
     /**
      * Get option product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?\Mage_Catalog_Model_Product
     {

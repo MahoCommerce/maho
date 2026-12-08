@@ -31,7 +31,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Process role before saving
-     *
      * @return $this
      */
     #[\Override]
@@ -67,7 +66,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Process role after saving
-     *
      * @return $this
      */
     #[\Override]
@@ -82,7 +80,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Process role after deleting
-     *
      * @return $this
      */
     #[\Override]

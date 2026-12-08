@@ -36,8 +36,6 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Set a specified store ID value
-     *
-     * @param int $store
      * @return $this
      */
     public function setStoreId(?int $store): static
@@ -169,7 +167,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * Prepare Image insertion declaration for Wysiwyg or textarea(as_is mode)
      *
      * @param string $filename Filename transferred via Ajax
-     * @param string $alt Alt text for the image
+     * @param ?string $alt Alt text for the image
      */
     public function getImageHtmlDeclaration(string $filename, ?string $alt = ''): string
     {
@@ -244,8 +242,6 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Revert operation to idEncode
-     *
-     * @param string $string
      */
     public function idDecode(?string $string): string
     {
@@ -256,7 +252,6 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
     /**
      * Reduce filename by replacing some characters with dots
      *
-     * @param string $filename
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */

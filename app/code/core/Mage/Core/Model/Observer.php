@@ -22,7 +22,6 @@ class Mage_Core_Model_Observer
 
     /**
      * Cleans cache by tags
-     *
      * @return $this
      */
     #[Maho\Config\Observer('clean_cache_by_tags', area: 'adminhtml')]

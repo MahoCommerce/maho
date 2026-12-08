@@ -27,7 +27,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Init configuration for webservices api
-     *
      * @return $this
      */
     protected function _construct(): static

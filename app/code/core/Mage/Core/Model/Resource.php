@@ -294,8 +294,6 @@ class Mage_Core_Model_Resource
 
     /**
      * Retrieve default connection name by required connection name
-     *
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
     protected function _getDefaultConnection(string $requiredConnectionName): Maho\Db\Adapter\AdapterInterface|false
     {
@@ -309,8 +307,6 @@ class Mage_Core_Model_Resource
      * Get connection type instance
      *
      * Creates new if doesn't exist
-     *
-     * @return Mage_Core_Model_Resource_Type_Db
      */
     public function getConnectionTypeInstance(string $type): ?Mage_Core_Model_Resource_Type_Db
     {
@@ -384,7 +380,6 @@ class Mage_Core_Model_Resource
 
     /**
      * Set mapped table name
-     *
      * @return $this
      */
     public function setMappedTableName(string $tableName, string $mappedName): static

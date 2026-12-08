@@ -72,7 +72,6 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve current product model
      *
-     * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Exception
      */
     #[\Override]

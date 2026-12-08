@@ -88,7 +88,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * @param string $modelType Model Type
      * @param string $attributeName Attribute Name
      * @param string $entityId Form Entity ID
-     * @return string
      */
     protected function _getModelAttributeByEntityId(string $modelType, string $attributeName, string $entityId): ?string
     {
@@ -106,8 +105,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
 
     /**
      * Category Tree node onClick listener js function
-     *
-     * @return string
      */
     public function getNodeClickListener(): ?string
     {

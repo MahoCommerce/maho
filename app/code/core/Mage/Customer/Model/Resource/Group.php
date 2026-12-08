@@ -18,7 +18,6 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
 
     /**
      * Initialize unique fields
-     *
      * @return $this
      */
     #[\Override]
@@ -86,7 +85,6 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
 
     /**
      * Method set default group id to the customers collection
-     *
      * @return $this
      */
     #[\Override]

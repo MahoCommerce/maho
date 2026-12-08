@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Configurable exten
 {
     /**
      * Retrieve product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
     public function getProduct(): ?Mage_Catalog_Model_Product
@@ -31,8 +29,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Configurable exten
 
     /**
      * Retrieve current store
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getCurrentStore(): ?Mage_Core_Model_Store
     {

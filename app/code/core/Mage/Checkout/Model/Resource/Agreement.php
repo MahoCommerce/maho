@@ -18,7 +18,6 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
 
     /**
      * Method to run before save
-     *
      * @return $this
      */
     #[\Override]
@@ -51,7 +50,6 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
 
     /**
      * Method to run after save
-     *
      * @return $this
      */
     #[\Override]
@@ -168,7 +166,6 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
 
     /**
      * Method to run after load
-     *
      * @return $this
      */
     #[\Override]

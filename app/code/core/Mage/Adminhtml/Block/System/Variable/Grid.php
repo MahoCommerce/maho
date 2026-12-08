@@ -24,7 +24,6 @@ class Mage_Adminhtml_Block_System_Variable_Grid extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare grid collection object
-     *
      * @return $this
      */
     #[\Override]
@@ -38,7 +37,6 @@ class Mage_Adminhtml_Block_System_Variable_Grid extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare grid columns
-     *
      * @return $this
      */
     #[\Override]

@@ -36,7 +36,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Set customer filter to collection
-     *
      * @return $this
      */
     public function setCustomerId(int $customerId): static
@@ -48,7 +47,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Set visitor filter to collection
-     *
      * @return $this
      */
     public function setVisitorId(int $visitorId): static
@@ -60,8 +58,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Retrieve customer filter applied to collection
-     *
-     * @return int
      */
     public function getCustomerId(): ?int
     {
@@ -70,8 +66,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Retrieve visitor filter applied to collection
-     *
-     * @return int
      */
     public function getVisitorId(): ?int
     {
@@ -98,7 +92,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Add join to select
-     *
      * @return $this
      */
     public function _addJoinToSelect(): static
@@ -218,7 +211,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Load Comparable attributes
-     *
      * @return $this
      */
     public function loadComparableAttributes(): static
@@ -263,7 +255,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Clear compare items by condition
-     *
      * @return $this
      */
     #[\Override]

@@ -96,8 +96,6 @@ class Dbp extends Tree
 
     /**
      * Retrieve current select object
-     *
-     * @return Select
      */
     public function getDbSelect(): ?Select
     {
@@ -160,7 +158,6 @@ class Dbp extends Tree
 
     /**
      * @param Node|array<array-key, list<array<string, mixed>>> $children
-     * @param string $path
      */
     public function addChildNodes(Node|array $children, ?string $path, ?Node $parentNode, int $level = 0): void
     {
@@ -226,7 +223,6 @@ class Dbp extends Tree
      * Move tree node
      *
      * @todo Use adapter for generate conditions
-     * @param Node $prevNode
      */
     public function move(Node|\Maho\DataObject $node, Node $newParent, ?Node $prevNode = null): void
     {
@@ -311,7 +307,6 @@ class Dbp extends Tree
 
     /**
      * @param Node|array<array-key, list<array<string, mixed>>> $children
-     * @param string $path
      */
     protected function _addChildNodes(Node|array $children, ?string $path, Node $parentNode, bool $withChildren = false, int $level = 0): void
     {

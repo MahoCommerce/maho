@@ -57,7 +57,6 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Add security headers to response, depends on config settings
-     *
      * @return $this
      */
     #[Maho\Config\Observer('controller_action_predispatch')]

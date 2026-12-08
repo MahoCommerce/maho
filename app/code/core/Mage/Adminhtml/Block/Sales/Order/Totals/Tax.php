@@ -55,11 +55,9 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Tax extends Mage_Tax_Block_Sales_O
 
     /**
      * Get store object for process configuration settings
-     *
-     * @return Mage_Core_Model_Store
      */
     #[\Override]
-    public function getStore(): ?Mage_Core_Model_Store
+    public function getStore(): Mage_Core_Model_Store
     {
         return Mage::app()->getStore();
     }

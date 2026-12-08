@@ -21,8 +21,6 @@ class Mage_CatalogIndex_Model_Resource_Abstract extends Mage_Core_Model_Resource
 
     /**
      * storeId setter
-     *
-     * @param int $storeId
      */
     public function setStoreId(?int $storeId): void
     {
@@ -31,8 +29,6 @@ class Mage_CatalogIndex_Model_Resource_Abstract extends Mage_Core_Model_Resource
 
     /**
      * storeId getter
-     *
-     * @return int
      */
     public function getStoreId(): ?int
     {

@@ -40,7 +40,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
 
     /**
      * Fill array of options by item and product
-     *
      * @return $this
      */
     #[\Override]

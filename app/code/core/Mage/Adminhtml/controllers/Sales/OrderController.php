@@ -29,7 +29,6 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
 
     /**
      * Init layout, menu and breadcrumb
-     *
      * @return $this
      */
     protected function _initAction(): static
@@ -44,7 +43,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
     /**
      * Initialize order model instance
      *
-     * @return Mage_Sales_Model_Order | false
+     * @return Mage_Sales_Model_Order|false | false
      */
     protected function _initOrder(): Mage_Sales_Model_Order|false
     {

@@ -56,7 +56,7 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * The type is compared as a string and never goes into an XPath expression.
      *
-     * @param string $type Widget type
+     * @param ?string $type Widget type
      */
     public function getXmlElementByType(?string $type): ?\Maho\Simplexml\Element
     {

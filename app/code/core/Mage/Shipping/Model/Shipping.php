@@ -45,7 +45,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Reset cached result
-     *
      * @return $this
      */
     public function resetResult(): static
@@ -64,7 +63,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Retrieve all methods for supplied shipping data
-     *
      * @return $this
      */
     public function collectRates(Mage_Shipping_Model_Rate_Request $request): static
@@ -103,8 +101,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Collect rates of given carrier
-     *
-     * @param string                           $carrierCode
      * @return $this
      */
     public function collectCarrierRates(?string $carrierCode, Mage_Shipping_Model_Rate_Request $request): static
@@ -359,7 +355,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Set part of carrier xml config path
-     *
      * @return $this
      */
     public function setCarrierAvailabilityConfigField(string $code = 'active'): static
@@ -370,8 +365,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Get carrier by its code
-     *
-     * @return Mage_Shipping_Model_Carrier_Abstract|false
      */
     public function getCarrierByCode(string $carrierCode, ?int $storeId = null): false|\Mage_Shipping_Model_Carrier_Abstract
     {

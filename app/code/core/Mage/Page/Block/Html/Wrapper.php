@@ -53,7 +53,6 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
 
     /**
      * Wrapper element tag name getter
-     * @return string
      */
     public function getElementTagName(): ?string
     {

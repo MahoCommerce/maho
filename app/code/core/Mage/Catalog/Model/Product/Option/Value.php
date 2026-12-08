@@ -89,9 +89,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Product_Option
-     */
     public function getOption(): ?\Mage_Catalog_Model_Product_Option
     {
         return $this->_option;
@@ -106,9 +103,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $this->_product ??= $this->getOption()->getProduct();
@@ -116,8 +110,8 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function saveValues(): static
     {
@@ -179,7 +173,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int|string $optionId
      * @return $this
      */
     public function deleteValue(int|string|null $optionId): static
@@ -189,7 +182,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param int $optionTypeId
      * @return $this
      */
     public function deleteValues(int|string $optionTypeId): static
@@ -213,8 +205,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
 
     /**
      * Duplicate product options value
-     *
-     * @param int $newOptionId
      * @return $this
      */
     public function duplicate(int $oldOptionId, int|string $newOptionId): static

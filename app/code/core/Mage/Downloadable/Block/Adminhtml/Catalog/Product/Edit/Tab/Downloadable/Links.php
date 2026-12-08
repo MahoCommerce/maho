@@ -35,8 +35,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Get product that is being edited
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -93,8 +91,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Retrieve default links title
-     *
-     * @return string
      */
     public function getLinksTitle(): ?string
     {
@@ -194,8 +190,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
 
     /**
      * Return formatted price with two digits after decimal point
-     *
-     * @param float $value
      */
     public function getPriceValue(?float $value): string
     {

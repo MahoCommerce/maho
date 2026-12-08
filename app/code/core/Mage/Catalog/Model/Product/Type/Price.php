@@ -49,8 +49,6 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Retrieve product final price
-     *
-     * @return float
      */
     public function getFinalPrice(?float $qty, Mage_Catalog_Model_Product $product): ?float
     {
@@ -284,9 +282,6 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Apply options price
-     *
-     * @param float $qty
-     * @param float $finalPrice
      */
     protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, ?float $qty, ?float $finalPrice): float
     {
@@ -310,13 +305,7 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Calculate product price based on special price data and price rules
      *
-     * @param   float $basePrice
-     * @param   float $specialPrice
-     * @param   string $specialPriceFrom
-     * @param   string $specialPriceTo
      * @param   float|null|false $rulePrice
-     * @param   null|int $productId
-     * @return  float
      */
     public static function calculatePrice(
         ?float $basePrice,
@@ -362,11 +351,6 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Calculate and apply special price
-     *
-     * @param float $specialPrice
-     * @param string $specialPriceFrom
-     * @param string $specialPriceTo
-     * @return float
      */
     public static function calculateSpecialPrice(
         float $finalPrice,

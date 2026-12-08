@@ -119,8 +119,6 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Format and convert currency using current store option
-     *
-     * @return  string
      */
     public function formatCurrency(float $value, bool $includeContainer = true): ?string
     {
@@ -129,8 +127,6 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Formats price
-     *
-     * @return string
      */
     public function formatPrice(float $price, bool $includeContainer = true): float|string
     {
@@ -418,8 +414,6 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @param string $password
-     * @param string $hash
      * @throws Exception
      */
     public function validateHash(#[\SensitiveParameter] ?string $password, ?string $hash): bool
@@ -691,7 +685,6 @@ XML;
      *
      * switch added to prevent exceptions in json_decode
      *
-     * @param string $encodedValue
      * @param bool $associative When true, JSON objects will be returned as associative arrays
      * @throws JsonException
      */
@@ -718,9 +711,6 @@ XML;
 
     /**
      * Return default country code
-     *
-     * @param Mage_Core_Model_Store|string|int $store
-     * @return string
      */
     public function getDefaultCountry(int|Mage_Core_Model_Store|string|null $store = null): ?string
     {
@@ -770,8 +760,6 @@ XML;
 
     /**
      * Check whether specified country is in EU countries list
-     *
-     * @param string $countryCode
      */
     public function isCountryInEU(?string $countryCode, ?int $storeId = null): bool
     {

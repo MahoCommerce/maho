@@ -27,8 +27,8 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
     /**
      * Prepare collection for grid
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static

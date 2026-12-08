@@ -39,7 +39,6 @@ class Mage_Sales_Model_Resource_Order_Creditmemo extends Mage_Sales_Model_Resour
 
     /**
      * Init virtual grid records for entity
-     *
      * @return $this
      */
     #[\Override]

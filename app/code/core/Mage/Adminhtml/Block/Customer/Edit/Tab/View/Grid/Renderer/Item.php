@@ -25,8 +25,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
 
     /**
      * Returns helper for product type
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     protected function _getProductHelper(?Mage_Catalog_Model_Product $product): Mage_Catalog_Helper_Product_Configuration_Interface
     {
@@ -57,8 +55,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
 
     /**
      * Returns product associated with this block
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {

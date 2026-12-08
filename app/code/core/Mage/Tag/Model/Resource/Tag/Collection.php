@@ -57,7 +57,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Sett
-     *
      * @return $this
      */
     public function limit(int $limit): static
@@ -68,7 +67,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Replacing popularity by sum of popularity and base_popularity
-     *
      * @return $this
      */
     public function addPopularity(?int $limit = null): static
@@ -145,7 +143,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds store visibility
-     *
      * @return $this
      */
     public function addStoresVisibility(): static
@@ -156,7 +153,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds store visibility
-     *
      * @return $this
      */
     protected function _addStoresVisibility(): static
@@ -225,7 +221,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Add select order
-     *
      * @return $this
      */
     #[\Override]
@@ -301,7 +296,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds filtering by active
-     *
      * @return $this
      */
     public function setActiveFilter(): static
@@ -316,7 +310,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds filter by status
-     *
      * @return $this
      */
     public function addStatusFilter(int $status): static
@@ -327,8 +320,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds filter by product id
-     *
-     * @param int $productId
      * @return $this
      */
     public function addProductFilter(?int $productId): static
@@ -342,7 +333,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds filter by customer id
-     *
      * @return $this
      */
     public function addCustomerFilter(int $customerId): static
@@ -358,7 +348,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds grouping by tag id
-     *
      * @return $this
      */
     public function addTagGroup(): static
@@ -370,7 +359,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Joins tag/relation table
-     *
      * @return $this
      */
     public function joinRel(): static

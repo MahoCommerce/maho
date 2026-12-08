@@ -29,7 +29,6 @@ class Mage_Sales_Model_Resource_Order_Invoice_Item_Collection extends Mage_Sales
 
     /**
      * Set invoice filter
-     *
      * @return $this
      */
     public function setInvoiceFilter(int $invoiceId): static

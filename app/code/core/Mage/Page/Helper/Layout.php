@@ -15,7 +15,6 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
     /**
      * Apply page layout handle
-     *
      * @return $this
      */
     public function applyHandle(string $pageLayout): static
@@ -36,8 +35,6 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
     /**
      * Apply page layout template
      * (for old design packages)
-     *
-     * @param string $pageLayout
      * @return $this
      */
     public function applyTemplate(?string $pageLayout = null): static
@@ -66,8 +63,6 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current applied page layout
-     *
-     * @return \Maho\DataObject|false
      */
     public function getCurrentPageLayout(): \Maho\DataObject|false
     {

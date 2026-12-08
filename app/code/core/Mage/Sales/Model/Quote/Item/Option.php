@@ -41,8 +41,7 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Set quote item
-     *
-     * @return  $this
+     * @return $this
      */
     public function setItem(Mage_Sales_Model_Quote_Item $item): static
     {
@@ -55,8 +54,6 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Get option item
-     *
-     * @return Mage_Sales_Model_Quote_Item
      */
     public function getItem(): ?\Mage_Sales_Model_Quote_Item
     {
@@ -65,9 +62,7 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Set option product
-     *
-     * @param   Mage_Catalog_Model_Product $product
-     * @return  $this
+     * @return $this
      */
     public function setProduct(?Mage_Catalog_Model_Product $product): static
     {
@@ -80,8 +75,6 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Get option product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?\Mage_Catalog_Model_Product
     {

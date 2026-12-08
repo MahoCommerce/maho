@@ -94,9 +94,6 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
         return $this->_streetLines[$websiteId];
     }
 
-    /**
-     * @return string
-     */
     public function getFormat(string $code): ?string
     {
         $format = Mage::getSingleton('customer/address_config')->getFormatByCode($code);
@@ -213,8 +210,6 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     /**
      * Check whether VAT ID validation is enabled
-     *
-     * @param Mage_Core_Model_Store|string|int $store
      */
     public function isVatValidationEnabled(Mage_Core_Model_Store|string|int|null $store = null): bool
     {
@@ -231,8 +226,6 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve 'validate on each transaction' value
-     *
-     * @param Mage_Core_Model_Store|string|int $store
      */
     public function getValidateOnEachTransaction(Mage_Core_Model_Store|string|int|null $store = null): bool
     {

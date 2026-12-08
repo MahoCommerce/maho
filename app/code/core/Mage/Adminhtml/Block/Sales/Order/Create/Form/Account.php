@@ -28,7 +28,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtm
 
     /**
      * Prepare Form and add elements to form
-     *
      * @return $this
      */
     #[\Override]
@@ -77,7 +76,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtm
 
     /**
      * Add additional data to form element
-     *
      * @return $this
      */
     #[\Override]

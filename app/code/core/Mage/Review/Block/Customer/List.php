@@ -46,7 +46,6 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Initializes toolbar
-     *
      * @return $this
      */
     #[\Override]
@@ -61,8 +60,6 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Get collection
-     *
-     * @return Mage_Review_Model_Resource_Review_Product_Collection
      */
     protected function _getCollection(): ?Mage_Review_Model_Resource_Review_Product_Collection
     {

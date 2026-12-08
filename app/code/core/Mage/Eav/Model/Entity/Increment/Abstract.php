@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 abstract class Mage_Eav_Model_Entity_Increment_Abstract extends \Maho\DataObject implements Mage_Eav_Model_Entity_Increment_Interface
 {
-    /**
-     * @return int
-     */
     public function getPadLength(): ?int
     {
         $padLength = $this->getData('pad_length');
@@ -24,9 +21,6 @@ abstract class Mage_Eav_Model_Entity_Increment_Abstract extends \Maho\DataObject
         return $padLength;
     }
 
-    /**
-     * @return string
-     */
     public function getPadChar(): ?string
     {
         $padChar = $this->getData('pad_char');

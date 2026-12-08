@@ -195,8 +195,6 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
      * Get most suitable store by locale
      * If no store with given locale is found - default store is returned
      * If group has no stores - null is returned
-     *
-     * @param string $locale
      */
     public function getDefaultStoreByLocale(?string $locale): ?Mage_Core_Model_Store
     {
@@ -258,9 +256,6 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
         return $this->getWebsite()->getDefaultGroupId() != $this->getId();
     }
 
-    /**
-     * @return int
-     */
     public function getDefaultStoreId(): ?int
     {
         $value = $this->getData('default_store_id');
@@ -287,8 +282,6 @@ class Mage_Core_Model_Store_Group extends Mage_Core_Model_Abstract
 
     /**
      * Get/Set isReadOnly flag
-     *
-     * @param bool $value
      */
     public function isReadOnly(?bool $value = null): bool
     {

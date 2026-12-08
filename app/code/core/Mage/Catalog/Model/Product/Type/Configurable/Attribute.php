@@ -56,8 +56,6 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
 
     /**
      * Retrieve attribute label
-     *
-     * @return string
      */
     public function getLabel(): ?string
     {
@@ -73,7 +71,6 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
 
     /**
      * After save process
-     *
      * @return $this
      */
     #[\Override]

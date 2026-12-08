@@ -47,8 +47,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Retrieve product in question
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -68,7 +66,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Sets internal reference to element
-     *
      * @return $this
      */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
@@ -79,8 +76,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Retrieves element
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
     public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {

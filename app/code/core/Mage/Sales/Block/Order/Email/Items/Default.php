@@ -15,8 +15,6 @@ class Mage_Sales_Block_Order_Email_Items_Default extends Mage_Core_Block_Templat
 {
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {

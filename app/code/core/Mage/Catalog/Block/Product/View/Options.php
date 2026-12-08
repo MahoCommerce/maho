@@ -30,8 +30,6 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 
     /**
      * Retrieve product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -78,9 +76,6 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
         return $this->_optionRenders[$type] ?? $this->_optionRenders['default'];
     }
 
-    /**
-     * @param string $type
-     */
     public function getGroupOfOption(?string $type): string
     {
         $group = Mage::getSingleton('catalog/product_option')->getGroupByType($type);

@@ -117,7 +117,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Add value of option to values array
-     *
      * @return $this
      */
     public function addValue(Mage_Catalog_Model_Product_Option_Value $value): static
@@ -128,8 +127,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Get value by given id
-     *
-     * @return Mage_Catalog_Model_Product_Option_Value
      */
     public function getValueById(int|string $valueId): ?Mage_Catalog_Model_Product_Option_Value
     {
@@ -191,7 +188,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Set options to empty array
-     *
      * @return $this
      */
     public function unsetOptions(): static
@@ -202,8 +198,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve product instance
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -212,7 +206,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Set product instance
-     *
      * @return $this
      */
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
@@ -223,8 +216,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Get group name of option by given option type
-     *
-     * @param string $type
      */
     public function getGroupByType(?string $type = null): string
     {
@@ -261,7 +252,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Save options.
-     *
      * @return $this
      */
     public function saveOptions(): static
@@ -413,7 +403,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * After save
-     *
      * @return $this
      */
     #[\Override]
@@ -437,8 +426,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Return price. If $flag is true and price is percent
      *  return converted percent to price
-     *
-     * @return float
      */
     public function getPrice(bool $flag = false): ?float
     {
@@ -452,8 +439,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Delete prices of option
-     *
-     * @param int|string $optionId
      * @return $this
      */
     public function deletePrices(int|string|null $optionId): static
@@ -464,8 +449,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Delete titles of option
-     *
-     * @param int|string $optionId
      * @return $this
      */
     public function deleteTitles(int|string|null $optionId): static
@@ -539,9 +522,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Duplicate options for product
-     *
-     * @param int $oldProductId
-     * @param int $newProductId
      * @return $this
      */
     public function duplicate(int|string|null $oldProductId, int|string|null $newProductId): static
@@ -563,7 +543,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Clearing object's data
-     *
      * @return $this
      */
     #[\Override]
@@ -576,7 +555,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Clearing cyclic references
-     *
      * @return $this
      */
     #[\Override]

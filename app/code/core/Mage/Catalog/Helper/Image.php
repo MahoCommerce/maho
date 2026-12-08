@@ -83,7 +83,7 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
      * Start an image of the product: the file of $attributeName, or $imageFile when it is given.
      * A product without the image gets the placeholder of $attributeName.
      *
-     * @param string $attributeName image, or another media image attribute. small_image and
+     * @param ?string $attributeName image, or another media image attribute. small_image and
      *                              thumbnail are deprecated and give image.
      * @param string|null $imageFile path below catalog/product, such as /a/b/shirt.jpg
      * @return $this
@@ -113,7 +113,6 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     /**
      * Ask for an image of this size. The URL is the one of the smallest width that is the
      * larger of $width and $height or more.
-     *
      * @return $this
      */
     public function resize(int|string|null $width, int|string|null $height = null): static
@@ -290,8 +289,6 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     }
 
     /**
-     * @param string $size
-     * @param int $imageOpacity
      * @return $this
      */
     #[\Deprecated(message: 'the store config sets the watermark of all product images', since: '26.11')]

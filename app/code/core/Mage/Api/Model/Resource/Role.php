@@ -21,7 +21,6 @@ class Mage_Api_Model_Resource_Role extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Action before save
-     *
      * @return $this
      */
     #[\Override]

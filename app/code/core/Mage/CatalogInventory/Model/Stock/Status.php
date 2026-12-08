@@ -70,8 +70,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Product Type Instance By Product Type
-     *
-     * @return Mage_Catalog_Model_Product_Type_Abstract|false
      */
     public function getProductTypeInstance(string $productType): Mage_Catalog_Model_Product_Type_Abstract|false
     {
@@ -98,8 +96,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Default website store Id
-     *
-     * @return int
      */
     public function getWebsiteDefaultStoreId(int $websiteId): ?int
     {
@@ -133,7 +129,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Change Stock Item status process
-     *
      * @return $this
      */
     public function changeItemStatus(Mage_CatalogInventory_Model_Stock_Item $item): static
@@ -154,7 +149,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Assign Stock Status to Product
-     *
      * @return $this
      */
     public function assignProduct(Mage_Catalog_Model_Product $product, int $stockId = 1, bool|int|null $stockStatus = null): static
@@ -175,7 +169,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Rebuild stock status for all products
-     *
      * @return $this
      */
     public function rebuild(?int $websiteId = null): static
@@ -220,11 +213,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Process children stock status
-     *
-     * @param string $productType
-     * @param int $status
-     * @param int $websiteId
-     *
      * @return $this
      */
     protected function _processChildren(
@@ -331,7 +319,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
     /**
      * Save product status per website
      * if website is null, saved for all websites
-     *
      * @return $this
      */
     public function saveProductStatus(int $productId, int|bool|null $status, float $qty = 0, int $stockId = 1, ?int $websiteId = null): static
@@ -421,7 +408,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Add stock status to prepare index select
-     *
      * @return $this
      */
     public function addStockStatusToSelect(\Maho\Db\Select $select, Mage_Core_Model_Website $website): static
@@ -432,7 +418,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Add stock status limitation to catalog product price index select object
-     *
      * @return $this
      */
     public function prepareCatalogProductIndexSelect(\Maho\Db\Select $select, string|Maho\Db\Expr $entityField, string|int|\Maho\Db\Expr $websiteField): static
@@ -448,7 +433,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
 
     /**
      * Add only is in stock products filter to product collection
-     *
      * @return $this
      */
     public function addIsInStockFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static

@@ -66,7 +66,6 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
 
     /**
      * Set first store flag
-     *
      * @return $this
      */
     public function setFirstStoreFlag(bool $flag = false): static

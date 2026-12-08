@@ -86,8 +86,6 @@ class Mage_Customer_Block_Form_Login extends Mage_Core_Block_Template
 
     /**
      * Retrieve create new account url
-     *
-     * @return string
      */
     public function getCreateAccountUrl(): ?string
     {

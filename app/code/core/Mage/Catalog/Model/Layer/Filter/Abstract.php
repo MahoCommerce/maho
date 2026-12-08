@@ -33,9 +33,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Set request variable name which is used for apply filter
-     *
-     * @param   string $varName
-     * @return  $this
+     * @return $this
      */
     public function setRequestVar(?string $varName): static
     {
@@ -139,8 +137,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Initialize filter items
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _initItems(): static
     {
@@ -159,8 +156,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve layer object
-     *
-     * @return Mage_Catalog_Model_Layer
      */
     public function getLayer(): ?Mage_Catalog_Model_Layer
     {
@@ -175,9 +170,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Create filter item object
      *
-     * @param   string $label
      * @param   list<string>|string|int|float|null $value
-     * @param   int $count
      */
     protected function _createItem(?string $label, array|string|int|float|null $value, ?int $count = 0): Mage_Catalog_Model_Layer_Filter_Item
     {
@@ -208,8 +201,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Set attribute model to filter
-     *
-     * @return  $this
+     * @return $this
      */
     public function setAttributeModel(Mage_Eav_Model_Entity_Attribute $attribute): static
     {
@@ -220,8 +212,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Get attribute model associated with filter
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
     public function getAttributeModel(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
@@ -251,8 +241,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Set store id scope
-     *
-     * @param int $storeId
      * @return $this
      */
     public function setStoreId(?int $storeId): static
@@ -262,8 +250,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve Website ID scope
-     *
-     * @return int
      */
     public function getWebsiteId(): ?int
     {
@@ -274,7 +260,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Set Website ID scope
-     *
      * @return $this
      */
     public function setWebsiteId(int $websiteId): static
@@ -284,8 +269,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Clear current element link text, for example 'Clear Price'
-     *
-     * @return false|string
      */
     public function getClearLinkText(): false|string
     {

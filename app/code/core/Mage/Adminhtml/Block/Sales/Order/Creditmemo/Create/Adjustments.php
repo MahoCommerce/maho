@@ -14,7 +14,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
 
     /**
      * Initialize creditmemo adjustment totals
-     *
      * @return $this
      */
     public function initTotals(): static
@@ -33,9 +32,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Order_Creditmemo
-     */
     public function getSource(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return $this->_source;
@@ -43,7 +39,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
 
     /**
      * Get credit memo shipping amount depend on configuration settings
-     * @return float
      */
     public function getShippingAmount(): int|float
     {

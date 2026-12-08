@@ -214,8 +214,6 @@ class Mage_Tax_Model_Config
 
     /**
      * Get defined tax calculation algorithm
-     *
-     * @return  string
      */
     public function getAlgorithm(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {

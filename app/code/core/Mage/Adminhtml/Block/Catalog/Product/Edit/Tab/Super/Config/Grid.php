@@ -37,8 +37,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Retrieve currently edited product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -98,7 +96,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Prepare collection
-     *
      * @return $this
      */
     #[\Override]
@@ -158,8 +155,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Check block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -359,7 +354,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Checking the data contains the same value of data after collection
-     *
      * @return $this
      */
     #[\Override]

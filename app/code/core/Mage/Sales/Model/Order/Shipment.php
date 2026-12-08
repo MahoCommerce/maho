@@ -79,7 +79,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Load shipment by increment id
-     *
      * @return $this
      */
     public function loadByIncrementId(string $incrementId): static
@@ -97,8 +96,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Declare order for shipment
-     *
-     * @return  $this
+     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -150,8 +148,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      *
      * Apply to order, order items etc.
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function register(): static
     {
@@ -259,8 +257,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function addItem(Mage_Sales_Model_Order_Shipment_Item $item): static
     {
@@ -302,9 +300,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $tracks;
     }
 
-    /**
-     * @return Mage_Sales_Model_Order_Shipment_Track|false
-     */
     public function getTrackById(int $trackId): Mage_Sales_Model_Order_Shipment_Track|false
     {
         foreach ($this->getTracksCollection() as $track) {
@@ -316,8 +311,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function addTrack(Mage_Sales_Model_Order_Shipment_Track $track): static
     {
@@ -342,8 +337,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * Adds comment to shipment with additional possibility to send it to customer via email
      * and show it in customer account
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function addComment(Mage_Sales_Model_Order_Shipment_Comment|string $comment, bool $notify = false, bool $visibleOnFront = false): static
     {
@@ -387,7 +382,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with shipment data
-     *
      * @return $this
      */
     public function sendEmail(bool $notifyCustomer = true, string $comment = ''): static
@@ -464,7 +458,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     #[\Override]
-    protected function _getPdfAttachmentInfo(): ?array
+    protected function _getPdfAttachmentInfo(): array
     {
         return [
             'source_model'    => 'sales/order_pdf_shipment',
@@ -475,7 +469,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with shipment update information
-     *
      * @return $this
      */
     public function sendUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
@@ -615,7 +608,7 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     /**
      * Set shipping label
      *
-     * @param string $label   label representation (image or pdf file)
+     * @param ?string $label   label representation (image or pdf file)
      * @return $this
      */
     public function setShippingLabel(?string $label): static
@@ -626,8 +619,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Get shipping label and decode by db adapter
-     *
-     * @return string
      */
     public function getShippingLabel(): ?string
     {

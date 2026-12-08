@@ -134,8 +134,6 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
 
     /**
      * Retrieve current store model
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -165,7 +163,6 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
 
     /**
      * ReDefine Product Type Instance to Product
-     *
      * @return $this
      */
     public function setProductTypeInstance(Mage_Catalog_Model_Product $product): static

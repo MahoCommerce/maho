@@ -53,7 +53,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Declare link model and initialize type attributes join
-     *
      * @return $this
      */
     public function setLinkModel(Mage_Catalog_Model_Product_Link $linkModel): static
@@ -67,7 +66,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Enable strong mode for inner join of linked products
-     *
      * @return $this
      */
     public function setIsStrongMode(): static
@@ -78,8 +76,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Retrieve collection link model
-     *
-     * @return Mage_Catalog_Model_Product_Link
      */
     public function getLinkModel(): ?Mage_Catalog_Model_Product_Link
     {
@@ -88,7 +84,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Initialize collection parent product and add limitation join
-     *
      * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
@@ -103,8 +98,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Retrieve collection base product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -145,7 +138,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Add random sorting order
-     *
      * @return $this
      */
     public function setRandomOrder(): static
@@ -180,7 +172,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Join linked products and their attributes
-     *
      * @return $this
      */
     protected function _joinLinks(): static
@@ -258,7 +249,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Join attributes
-     *
      * @return $this
      */
     public function joinAttributes(): static

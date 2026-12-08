@@ -67,18 +67,15 @@ class ApiResource extends BaseApiResource
      * (Laravel, not a Maho dependency). Both are pure pass-through values; we
      * accept them as `mixed` and forward verbatim.
      *
-     * @param ?string $mahoId
      *   Canonical permission identifier, the slug used in role grants
      *   (`carts/read`), in REST URL routing, and as the GraphQL field key.
      *   Defaults to the kebab-cased + pluralised `shortName` (`Cart` → `carts`,
      *   `CmsPage` → `cms-pages`). Set explicitly only for irregular plurals
      *   or when the auto-derivation collides with another resource.
-     * @param ?string $mahoLabel
      *   Human-readable label shown in the admin role editor and OpenAPI docs.
      *   Defaults to title-cased `mahoId` (`cms-pages` → `Cms Pages`). Override
      *   for acronyms or branded casing (`CMS Pages`, `URL Resolver`).
      *
-     * @param ?string $mahoSection
      *   Section heading the resource is grouped under in the admin role-editor
      *   tree (one level deep, `Catalog`, `Sales`, `Customers`, `Content`,
      *   `System`, `Other`). Defaults to the module segment of the namespace
@@ -93,14 +90,12 @@ class ApiResource extends BaseApiResource
      *   `read → View`, `create → Create`, `write → Update`, `delete → Delete`.
      *   Override the whole map to customise display strings (`'write' => 'Submit'`).
      *
-     * @param ?bool $mahoPublicRead
      *   Marks the resource as readable without authentication. Auto-derived to
      *   `true` when every read operation (Get/GetCollection or any HttpOperation
      *   with method GET/HEAD) carries `security: 'true'`. Set explicitly only
      *   when the read security expression doesn't use that literal form
      *   (e.g. a custom voter expression that's effectively public).
      *
-     * @param bool $mahoCustomerScoped
      *   Marks the resource as bound to a logged-in customer (Cart, Order,
      *   Address, Wishlist, Review, NewsletterSubscription). Access is gated by
      *   the customer JWT, not admin role grants, the admin role editor surfaces
@@ -109,7 +104,6 @@ class ApiResource extends BaseApiResource
      *   for each entry, so write it action-oriented ("View cart, add/remove
      *   items, …"). No equivalent in API Platform, must be set explicitly.
      *
-     * @param ?bool $mahoMcp
      *   Opt out of MCP tool derivation. When the MCP protocol is enabled, every
      *   HTTP operation on the resource is mirrored as an MCP tool by
      *   `Maho\ApiPlatform\Metadata\McpToolResourceMetadataCollectionFactory`.
@@ -117,7 +111,6 @@ class ApiResource extends BaseApiResource
      *   endpoints, auth handshakes, anything an agent has no business calling).
      *   An explicit `mcp: [...]` on the attribute always wins over derivation.
      *
-     * @param bool $mahoSelfResolvingWrites
      *   The resource's processor resolves and verifies its own state on writes,
      *   so `Maho\ApiPlatform\Metadata\SelfResolvingWriteResourceMetadataCollectionFactory`
      *   defaults `read: false` on every item-scoped HTTP write operation and

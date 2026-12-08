@@ -38,8 +38,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Set order object
-     *
-     * @return  $this
+     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -80,8 +79,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -102,7 +99,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
     /**
      * Get store object
      *
-     * @return Mage_Core_Model_Store
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
@@ -116,7 +112,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Set order again if required
-     *
      * @return $this
      */
     #[\Override]

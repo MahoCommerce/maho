@@ -72,8 +72,6 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
 
     /**
      * Return order view url
-     *
-     * @param int $orderId
      */
     public function getOrderViewUrl(?int $orderId): string
     {

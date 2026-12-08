@@ -20,9 +20,9 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
     /**
      * Inits layout for viewing product page
      *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function initProductLayout(Mage_Catalog_Model_Product $product, Mage_Core_Controller_Front_Action $controller): static
     {
@@ -84,7 +84,6 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
      *   - 'buy_request' - \Maho\DataObject holding buyRequest to configure product
      *   - 'specify_options' - boolean, whether to show 'Specify options' message
      *   - 'configure_mode' - boolean, whether we're in Configure-mode to edit product configuration
-     *
      * @return $this
      */
     public function prepareAndRender(int $productId, Mage_Core_Controller_Front_Action $controller, ?Maho\DataObject $params = null): static

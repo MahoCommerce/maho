@@ -19,8 +19,6 @@ interface Mage_Customer_Block_Address_Renderer_Interface
 
     /**
      * Retrieve format type object
-     *
-     * @return \Maho\DataObject
      */
     public function getType(): ?Maho\DataObject;
 

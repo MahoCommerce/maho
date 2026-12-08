@@ -43,7 +43,7 @@ class OAuth2Authenticator extends AbstractAuthenticator
      * Check if this authenticator supports the request
      */
     #[\Override]
-    public function supports(Request $request): ?bool
+    public function supports(Request $request): bool
     {
         return $request->headers->has(self::AUTHORIZATION_HEADER)
             && str_starts_with(
@@ -164,7 +164,7 @@ class OAuth2Authenticator extends AbstractAuthenticator
      * Handle authentication failure
      */
     #[\Override]
-    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response
+    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
     {
         $data = [
             'error' => 'authentication_error',

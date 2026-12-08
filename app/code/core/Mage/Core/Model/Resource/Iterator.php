@@ -37,7 +37,6 @@ class Mage_Core_Model_Resource_Iterator extends \Maho\DataObject
     /**
      * Fetch statement instance
      *
-     * @param \Maho\Db\Adapter\AdapterInterface $conn
      * @throws Mage_Core_Exception
      */
     protected function _getStatement(Maho\Db\Select|Maho\Db\Statement\StatementInterface|string $query, ?\Maho\Db\Adapter\AdapterInterface $conn = null): \Maho\Db\Statement\StatementInterface

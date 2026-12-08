@@ -168,7 +168,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Register event in each indexing process process
-     *
      * @return $this
      */
     public function registerEvent(Mage_Index_Model_Event $event): static
@@ -311,7 +310,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Enable/Disable keys in index tables
-     *
      * @return $this
      */
     protected function _changeKeyStatus(bool $enable = true): static
@@ -368,7 +366,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Allow DDL operations while indexing
-     *
      * @return $this
      */
     public function allowTableChanges(): static
@@ -379,7 +376,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Disallow DDL operations while indexing
-     *
      * @return $this
      */
     public function disallowTableChanges(): static

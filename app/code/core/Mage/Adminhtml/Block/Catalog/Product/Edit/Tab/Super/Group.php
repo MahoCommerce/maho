@@ -44,8 +44,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
 
     /**
      * Retrieve currently edited product model
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -174,11 +172,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Group extends Mage_Adm
 
     /**
      * Get Grid Url
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl(): ?string
+    public function getGridUrl(): string
     {
         return $this->_getData('grid_url') ?: $this->getUrl('*/*/superGroupGridOnly', ['_current' => true]);
     }

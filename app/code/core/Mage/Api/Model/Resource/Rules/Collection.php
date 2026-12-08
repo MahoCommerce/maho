@@ -38,7 +38,6 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
 
     /**
      * Add sort by length
-     *
      * @return $this
      */
     public function addSortByLength(): static

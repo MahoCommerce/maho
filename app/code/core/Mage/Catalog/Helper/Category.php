@@ -105,8 +105,6 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve category rewrite sufix for store
-     *
-     * @param int $storeId
      */
     public function getCategoryUrlSuffix(?int $storeId = null): string
     {
@@ -118,11 +116,6 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve clear url for category as parent
-     *
-     * @param string $urlPath
-     * @param int $storeId
-     *
-     * @return string
      */
     public function getCategoryUrlPath(?string $urlPath, bool $slash = false, ?int $storeId = null): ?string
     {

@@ -161,8 +161,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Make condition for using in where section
      * from select statement with single date column
-     *
-     * @return string|false
      */
     protected function _makeConditionFromDateRangeSelect(Maho\Db\Select|string $select, string $periodColumn): string|false
     {
@@ -441,8 +439,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
     /**
      * Retrieve date in UTC timezone
-     *
-     * @param string|null $date
      */
     protected function _dateToUtc(DateTimeImmutable|string|null $date): ?DateTimeImmutable
     {

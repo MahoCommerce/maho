@@ -98,8 +98,6 @@ abstract class Mage_ConfigurableSwatches_Block_Catalog_Media_Js_Abstract extends
 
     /**
      * Get image type to pass to configurable media image JS
-     *
-     * @return string
      */
     public function getImageType(): ?string
     {

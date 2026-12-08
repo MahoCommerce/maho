@@ -50,8 +50,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve payment method model object
-     *
-     * @return Mage_Payment_Model_Method_Abstract
      */
     public function getMethodInstance(): ?Mage_Payment_Model_Method_Abstract
     {
@@ -75,8 +73,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Encrypt data
-     *
-     * @param   string $data
      */
     public function encrypt(?string $data): string
     {
@@ -88,8 +84,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Decrypt data
-     *
-     * @param   string $data
      */
     public function decrypt(?string $data): string
     {
@@ -124,7 +118,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
     /**
      * Getter for entire additional_information value or one of its element by key
      *
-     * @param string $key
      * @return array|null|mixed
      */
     public function getAdditionalInformation(?string $key = null): mixed
@@ -138,7 +131,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Unsetter for entire additional_information value or one of its element by key
-     *
      * @return $this
      */
     public function unsAdditionalInformation(?string $key = null): static

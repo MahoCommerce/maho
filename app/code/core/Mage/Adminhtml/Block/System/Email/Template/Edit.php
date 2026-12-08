@@ -175,8 +175,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Return edit flag for block
-     *
-     * @return int|string
      */
     public function getEditMode(): int|string|null
     {
@@ -233,8 +231,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve email template model
-     *
-     * @return Mage_Core_Model_Email_Template
      */
     public function getEmailTemplate(): ?Mage_Core_Model_Email_Template
     {
@@ -363,8 +359,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Return original template code of current template
-     *
-     * @return string
      */
     public function getOrigTemplateCode(): ?string
     {

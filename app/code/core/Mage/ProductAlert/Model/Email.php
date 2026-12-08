@@ -71,7 +71,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Set website model
-     *
      * @return $this
      */
     public function setWebsite(Mage_Core_Model_Website $website): static
@@ -82,7 +81,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Set website id
-     *
      * @return $this
      */
     public function setWebsiteId(int $websiteId): static
@@ -93,7 +91,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Set customer by id
-     *
      * @return $this
      */
     public function setCustomerId(int $customerId): static
@@ -104,7 +101,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Set customer model
-     *
      * @return $this
      */
     public function setCustomer(Mage_Customer_Model_Customer $customer): static
@@ -115,7 +111,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Clean data
-     *
      * @return $this
      */
     public function clean(): static
@@ -129,7 +124,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Add product (price change) to collection
-     *
      * @return $this
      */
     public function addPriceProduct(Mage_Catalog_Model_Product $product): static
@@ -140,7 +134,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 
     /**
      * Add product (back in stock) to collection
-     *
      * @return $this
      */
     public function addStockProduct(Mage_Catalog_Model_Product $product): static

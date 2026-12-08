@@ -83,7 +83,6 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     }
     /**
      * Return a batch model instance
-     * @return Mage_Dataflow_Model_Batch
      */
     protected function _getBatchModel(): ?Mage_Dataflow_Model_Batch
     {
@@ -100,7 +99,6 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     }
     /**
      * Get a profile
-     * @return object
      */
     public function getProfile(): ?object
     {

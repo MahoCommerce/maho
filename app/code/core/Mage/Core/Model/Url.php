@@ -165,7 +165,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set use_url_cache flag
-     *
      * @return $this
      */
     public function setUseUrlCache(bool $flag): static
@@ -176,8 +175,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set route front name
-     *
-     * @param string $name
      * @return $this
      */
     public function setRouteFrontName(?string $name): static
@@ -213,7 +210,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set request
-     *
      * @return $this
      */
     public function setRequest(Mage_Core_Controller_Request_Http $request): static
@@ -224,8 +220,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Zend request object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
     public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
@@ -237,8 +231,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve URL type
-     *
-     * @return string
      */
     public function getType(): ?string
     {
@@ -250,8 +242,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve is secure mode URL
-     *
-     * @return bool
      */
     public function getSecure(): ?bool
     {
@@ -282,7 +272,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set store entity
-     *
      * @return $this
      */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $data): static
@@ -293,8 +282,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Get current store for the url instance
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -439,8 +426,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set route name
-     *
-     * @param string $data
      * @return $this
      */
     public function setRouteName(?string $data): static
@@ -458,8 +443,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve route front name
-     *
-     * @return string
      */
     public function getRouteFrontName(): ?string
     {
@@ -484,8 +467,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * Set Controller Name
      *
      * Reset action name and route path if has change
-     *
-     * @param string $data
      * @return $this
      */
     public function setControllerName(?string $data): static
@@ -508,8 +489,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set Action name
      * Reset route path if action name has changed
-     *
-     * @param string $data
      * @return $this
      */
     public function setActionName(?string $data): static
@@ -634,8 +613,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Retrieve route params
-     *
-     * @param string $key
      */
     public function getRouteParam(int|string $key): mixed
     {
@@ -750,7 +727,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set URL query param(s)
-     *
      * @return $this
      */
     public function setQuery(string $data): static
@@ -804,7 +780,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Purge Query params array
-     *
      * @return $this
      */
     public function purgeQueryParams(): static
@@ -864,7 +839,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set fragment to URL
-     *
      * @return $this
      */
     public function setFragment(?string $data): static

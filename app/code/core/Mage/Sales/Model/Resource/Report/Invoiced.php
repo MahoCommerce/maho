@@ -18,7 +18,6 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate Invoiced data
-     *
      * @return $this
      */
     public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
@@ -37,7 +36,6 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate Invoiced data by invoice created_at as period
-     *
      * @return $this
      */
     protected function _aggregateByInvoiceCreatedAt(?string $from, ?string $to): static
@@ -161,7 +159,6 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate Invoiced data by order created_at as period
-     *
      * @return $this
      */
     protected function _aggregateByOrderCreatedAt(?string $from, ?string $to): static

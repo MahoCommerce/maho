@@ -128,8 +128,6 @@ class Image extends AbstractElement
 
     /**
      * Return name
-     *
-     * @return string
      */
     #[\Override]
     public function getName(): ?string

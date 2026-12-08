@@ -29,8 +29,8 @@ class Mage_Catalog_Model_Resource_Product_Website extends Mage_Core_Model_Resour
      *
      * @param array<int|string> $websiteIds
      * @param list<int> $productIds
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function removeProducts(array $websiteIds, array $productIds): static
     {

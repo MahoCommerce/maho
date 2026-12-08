@@ -14,8 +14,6 @@ class Mage_ImportExport_Model_Import_Proxy_Product_Resource extends Mage_Catalog
 {
     /**
      * Product to category table.
-     *
-     * @return string
      */
     public function getProductCategoryTable(): ?string
     {
@@ -24,8 +22,6 @@ class Mage_ImportExport_Model_Import_Proxy_Product_Resource extends Mage_Catalog
 
     /**
      * Product to website table.
-     *
-     * @return string
      */
     public function getProductWebsiteTable(): ?string
     {

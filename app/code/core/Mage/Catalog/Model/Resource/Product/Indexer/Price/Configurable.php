@@ -71,7 +71,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
 
     /**
      * Prepare table structure for custom option temporary aggregation data
-     *
      * @return $this
      */
     protected function _prepareConfigurableOptionAggregateTable(): static
@@ -82,7 +81,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
 
     /**
      * Prepare table structure for custom option prices data
-     *
      * @return $this
      */
     protected function _prepareConfigurableOptionPriceTable(): static
@@ -94,7 +92,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
     /**
      * Calculate minimal and maximal prices for configurable product options
      * and apply it to final price
-     *
      * @return $this
      */
     protected function _applyConfigurableOption(): static

@@ -26,8 +26,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Set store scope
-     *
-     * @param int|string|Mage_Core_Model_Store $store
      * @return $this
      */
     public function setStore(int|string|\Mage_Core_Model_Store|null $store): static
@@ -38,8 +36,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Set store scope
-     *
-     * @param int|string|Mage_Core_Model_Store $storeId
      * @return $this
      */
     public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static

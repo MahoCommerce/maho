@@ -223,7 +223,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Retrieve protocol parameters from query string
-     *
      * @return $this
      */
     protected function _fetchProtocolParamsFromQuery(): static
@@ -263,7 +262,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Load token object, validate it depending on request type, set access data and save
-     *
      * @return $this
      */
     protected function _initToken(): static
@@ -323,8 +321,8 @@ class Mage_Oauth_Model_Server
      * Extract parameters from sources (GET, FormBody, Authorization header), decode them and validate
      *
      * @param string $requestType Request type - one of REQUEST_... class constant
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     protected function _processRequest(string $requestType): static
     {
@@ -874,7 +872,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Set response object
-     *
      * @return $this
      */
     public function setResponse(Mage_Core_Controller_Response_Http $response): static

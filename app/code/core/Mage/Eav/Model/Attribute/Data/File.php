@@ -175,8 +175,8 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * Export attribute value to entity model
      *
      * @param InputValue $value
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     public function compactValue(array|string|int|float|bool|null $value): static

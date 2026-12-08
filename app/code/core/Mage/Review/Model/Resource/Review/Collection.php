@@ -59,7 +59,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * init select
-     *
      * @return $this
      */
     #[\Override]
@@ -107,7 +106,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add stores data
-     *
      * @return $this
      */
     public function addStoreData(): static
@@ -118,8 +116,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add entity filter
-     *
-     * @param int $pkValue
      * @return $this
      */
     public function addEntityFilter(int|string $entity, int|string|null $pkValue): static
@@ -155,7 +151,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add status filter
-     *
      * @return $this
      */
     public function addStatusFilter(int|string $status): static
@@ -176,7 +171,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * Set date order
-     *
      * @return $this
      */
     public function setDateOrder(string $dir = 'DESC'): static
@@ -187,7 +181,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add rate votes
-     *
      * @return $this
      */
     public function addRateVotes(): static
@@ -210,7 +203,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add reviews total count
-     *
      * @return $this
      */
     public function addReviewsTotalCount(): static

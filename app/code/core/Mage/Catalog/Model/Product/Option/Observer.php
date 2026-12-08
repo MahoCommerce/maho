@@ -12,7 +12,6 @@ class Mage_Catalog_Model_Product_Option_Observer
 {
     /**
      * Copy quote custom option files to order custom option files
-     *
      * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_item_to_order_item')]

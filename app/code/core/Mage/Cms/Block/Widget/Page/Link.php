@@ -32,8 +32,6 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
     /**
      * Prepare page url. Use passed identifier
      * or retrieve such using passed page id.
-     *
-     * @return string
      */
     public function getHref(): ?string
     {
@@ -52,8 +50,6 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
     /**
      * Prepare anchor title attribute using passed title
      * as parameter or retrieve page title from DB using passed identifier or page id.
-     *
-     * @return string
      */
     public function getTitle(): ?string
     {
@@ -77,8 +73,6 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
      * Prepare anchor text using passed text as parameter.
      * If anchor text was not specified use title instead and
      * if title will be blank string, page identifier will be used.
-     *
-     * @return string
      */
     public function getAnchorText(): ?string
     {

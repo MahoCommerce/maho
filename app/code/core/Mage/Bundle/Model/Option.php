@@ -104,8 +104,6 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
 
     /**
      * Return selection by it's id
-     *
-     * @return Mage_Catalog_Model_Product|false
      */
     public function getSelectionById(int $selectionId): Mage_Catalog_Model_Product|false
     {

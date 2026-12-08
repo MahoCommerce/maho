@@ -67,8 +67,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get GA account id
-     *
-     * @return string
      */
     public function getAccountId(?string $store = null): ?string
     {
@@ -77,8 +75,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get GTM account id
-     *
-     * @return string
      */
     public function getGoogleTagManagerContainerId(?string $store = null): ?string
     {
@@ -111,8 +107,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Log debug message
-     *
-     * @param string $message
      */
     public function log(?string $message = null): void
     {

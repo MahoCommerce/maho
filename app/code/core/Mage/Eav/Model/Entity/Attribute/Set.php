@@ -34,7 +34,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
 
     /**
      * Init attribute set from skeleton (another attribute set)
-     *
      * @return $this
      */
     public function initFromSkeleton(int $skeletonId): static
@@ -177,7 +176,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * Add set info to attributes
      *
      * @param array<Mage_Eav_Model_Entity_Attribute_Abstract|int|string> $attributes
-     * @param int $setId
      * @return $this
      */
     public function addSetInfo(string|Mage_Eav_Model_Entity_Type $entityType, array $attributes, ?int $setId = null): static
@@ -232,8 +230,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
 
     /**
      * Return default Group Id for current or defined Attribute Set
-     *
-     * @param int $setId
      */
     public function getDefaultGroupId(?int $setId = null): ?string
     {

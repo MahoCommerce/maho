@@ -22,7 +22,6 @@ class Mage_Adminhtml_Block_System_Currency_Rate_Services extends Mage_Adminhtml_
 
     /**
      * Create import services form select element
-     *
      * @return $this
      */
     #[\Override]

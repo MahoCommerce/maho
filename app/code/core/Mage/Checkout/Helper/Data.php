@@ -30,8 +30,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve checkout quote model object
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -43,9 +41,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
         return (string) $this->getQuote()->getStore()->formatPrice($price);
     }
 
-    /**
-     * @return float
-     */
     public function convertPrice(float $price, bool $format = true): float|string
     {
         return $this->getQuote()->getStore()->convertPrice($price, $format);
@@ -90,7 +85,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * excluding weee tax
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return  float
      */
     public function getPriceInclTax(?Maho\DataObject $item): ?float
     {
@@ -107,7 +101,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * Get sales item (quote item, order item etc) row total price including tax
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return  float
      */
     public function getSubtotalInclTax(?Maho\DataObject $item): ?float
     {
@@ -133,7 +126,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * Get the base price of the item including tax , excluding weee
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return float
      */
     public function getBasePriceInclTax(?\Maho\DataObject $item): int|float
     {
@@ -146,7 +138,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * Get sales item (quote item, order item etc) row total price including tax excluding wee
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return float
      */
     public function getBaseSubtotalInclTax(?\Maho\DataObject $item): int|float
     {
@@ -157,7 +148,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Send email id payment was failed
-     *
      * @return $this
      */
     public function sendPaymentFailedEmail(Mage_Sales_Model_Quote $checkout, string $message, string $checkoutType = 'onepage'): static

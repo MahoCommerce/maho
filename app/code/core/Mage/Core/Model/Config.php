@@ -232,8 +232,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get configuration options object
-     *
-     * @return Mage_Core_Model_Config_Options
      */
     public function getOptions(): ?Mage_Core_Model_Config_Options
     {
@@ -285,7 +283,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load base system configuration (config.xml and local.xml files)
-     *
      * @return $this
      */
     public function loadBase(): static
@@ -395,7 +392,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load modules configuration
-     *
      * @return $this
      */
     public function loadModules(): static
@@ -426,7 +422,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load config data from DB
-     *
      * @return $this
      */
     public function loadDb(): static
@@ -842,7 +837,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Load declared modules configuration
      *
      * @param null $mergeConfig deprecated
-     * @return $this|null
      */
     protected function _loadDeclaredModules(null $mergeConfig = null): ?static
     {
@@ -1099,8 +1093,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get module config node
-     *
-     * @return Mage_Core_Model_Config_Element
      */
     public function getModuleConfig(string $moduleName = ''): ?Mage_Core_Model_Config_Element
     {
@@ -1116,7 +1108,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * If $moduleName is specified retrieves specific value for the module.
      *
-     * @return string
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'in favor of Mage_Core_Model_Config_Options')]
@@ -1233,7 +1224,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      *
      * @param   string $groupType currently supported model, block, helper
      * @param   string $classAlias slash separated class identifier, ex. group/class
-     * @param   string $groupRootNode optional config path for group config
+     * @param   ?string $groupRootNode optional config path for group config
      */
     public function getGroupedClassName(string $groupType, string $classAlias, ?string $groupRootNode = null): string
     {
@@ -1460,8 +1451,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve resource type configuration for resource name
-     *
-     * @return Mage_Core_Model_Config_Element
      */
     public function getResourceTypeConfig(string $type): ?Mage_Core_Model_Config_Element
     {
@@ -1571,8 +1560,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Save config value to DB
-     *
-     * @param int $scopeId
      * @return $this
      */
     public function saveConfig(string $path, string $value, string $scope = 'default', ?int $scopeId = 0): static
@@ -1597,8 +1584,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Get config value from DB
-     *
-     * @return  string|false
      */
     public function getConfig(string $path, string $scope = 'default', int $scopeId = 0): false|string|null
     {
@@ -1681,8 +1666,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Retrieve resource model class name
-     *
-     * @return string|false
      */
     public function getResourceModelClassName(string $modelAlias): string|false
     {

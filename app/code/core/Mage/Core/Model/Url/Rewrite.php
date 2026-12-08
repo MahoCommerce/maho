@@ -43,7 +43,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
 
     /**
      * Clean cache for front-end menu
-     *
      * @return $this
      */
     #[\Override]
@@ -76,7 +75,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
     }
 
     /**
-     * @param string $path
      * @return $this
      */
     public function loadByIdPath(?string $path): static

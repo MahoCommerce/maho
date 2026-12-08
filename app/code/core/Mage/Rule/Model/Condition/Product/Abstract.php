@@ -148,7 +148,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Load attribute options
-     *
      * @return $this
      */
     #[\Override]
@@ -182,7 +181,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * Result is stored in following keys:
      *  'value_select_options' - normal select array: [['value' => $value, 'label' => $label], ...]
      *  'value_option' - hashed array: [$value => $label, ...],
-     *
      * @return $this
      */
     protected function _prepareValueOptions(): static
@@ -260,7 +258,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @return list<ValueSelectOption>
      */
     #[\Override]
-    public function getValueSelectOptions(): ?array
+    public function getValueSelectOptions(): array
     {
         $this->_prepareValueOptions();
         return $this->getData('value_select_options') ?? [];
@@ -299,7 +297,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Collect validated attributes
-     *
      * @return $this
      */
     #[\Override]

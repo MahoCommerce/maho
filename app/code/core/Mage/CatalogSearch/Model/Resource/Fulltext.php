@@ -346,7 +346,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Reset search results
-     *
      * @return $this
      */
     public function resetSearchResults(): static
@@ -373,7 +372,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Prepare results for query
-     *
      * @return $this
      */
     public function prepareResult(Mage_CatalogSearch_Model_Fulltext $object, string $queryText, Mage_CatalogSearch_Model_Query $query): static
@@ -539,9 +537,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve searchable attribute by Id or code
-     *
-     * @param int|string $attribute
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     protected function _getSearchableAttribute(int|string|null $attribute): false|Mage_Eav_Model_Entity_Attribute_Abstract
     {
@@ -892,7 +887,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Save Product index
-     *
      * @return $this
      */
     protected function _saveProductIndex(int $productId, int $storeId, string $index): static
@@ -920,8 +914,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve Date value for store
-     *
-     * @param string $date
      */
     protected function _getStoreDate(int $storeId, ?string $date = null): ?string
     {

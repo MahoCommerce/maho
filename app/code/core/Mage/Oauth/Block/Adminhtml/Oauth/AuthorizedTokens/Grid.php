@@ -28,7 +28,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
 
     /**
      * Prepare collection
-     *
      * @return $this
      */
     #[\Override]
@@ -46,7 +45,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
 
     /**
      * Prepare columns
-     *
      * @return $this
      */
     #[\Override]
@@ -117,7 +115,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
 
     /**
      * Add mass-actions to grid
-     *
      * @return $this
      */
     #[\Override]

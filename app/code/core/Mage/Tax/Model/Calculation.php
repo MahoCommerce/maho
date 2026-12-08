@@ -220,8 +220,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Get calculation tax rate by specific request
-     *
-     * @return  float
      */
     public function getRate(Maho\DataObject $request): ?float
     {
@@ -549,8 +547,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Calculate rated tax abount based on price and tax rate.
      * If you are using price including tax $priceIncludeTax should be true.
-     *
-     * @param   float $taxRate
      */
     public function calcTaxAmount(float $price, ?float $taxRate, bool $priceIncludeTax = false, bool $round = true): float
     {

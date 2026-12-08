@@ -172,7 +172,6 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Add columns to grid
-     *
      * @return $this
      */
     #[\Override]
@@ -244,8 +243,6 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Element filter ID getter.
-     *
-     * @param string $attributeCode
      */
     public function getFilterElementId(?string $attributeCode): string
     {
@@ -254,8 +251,6 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Element filter full name getter.
-     *
-     * @param string $attributeCode
      */
     public function getFilterElementName(?string $attributeCode): string
     {

@@ -25,9 +25,6 @@ class Mage_Core_Model_Config_Element extends \Maho\Simplexml\Element
         return !empty($flag) && (strcasecmp((string) $value, (string) $flag) === 0);
     }
 
-    /**
-     * @return false|string
-     */
     public function getClassName(): false|string
     {
         if ($this->class) {

@@ -14,7 +14,6 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Cost extends Mage_Sales_Model_Orde
 {
     /**
      * Collect total cost of refunded items
-     *
      * @return $this
      */
     #[\Override]

@@ -21,8 +21,8 @@ class Mage_Api2_Model_Auth_Adapter
     /**
      * Load adapters configuration and create adapters models
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     protected function _initAdapters(): static
     {

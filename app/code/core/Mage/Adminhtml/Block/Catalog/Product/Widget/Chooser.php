@@ -152,7 +152,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Prepare products collection, defined collection filters (category, product type)
-     *
      * @return $this
      */
     #[\Override]
@@ -186,7 +185,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     /**
      * Prepare columns for products grid
-     *
      * @return $this
      */
     #[\Override]

@@ -34,7 +34,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Process role before saving
-     *
      * @return $this
      */
     #[\Override]
@@ -70,7 +69,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Action after save
-     *
      * @return $this
      */
     #[\Override]
@@ -83,7 +81,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Action after delete
-     *
      * @return $this
      */
     #[\Override]

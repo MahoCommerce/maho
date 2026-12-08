@@ -83,8 +83,6 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Get absolute path to template
-     *
-     * @return string
      */
     public function getTemplateFile(): false|string
     {
@@ -118,7 +116,6 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Get design area
-     * @return string
      */
     public function getArea(): ?string
     {
@@ -129,7 +126,7 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
      * Assign variable
      *
      * @param   string|array<string, mixed> $key
-     * @return  $this
+     * @return $this
      */
     public function assign(array|string $key, mixed $value = null): static
     {
@@ -145,7 +142,6 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Set template location directory
-     *
      * @return $this
      */
     public function setScriptPath(string $dir): static

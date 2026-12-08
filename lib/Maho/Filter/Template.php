@@ -120,8 +120,6 @@ class Template
 
     /**
      * Filter the string as template.
-     *
-     * @param string $value
      */
     public function filter(?string $value): string
     {

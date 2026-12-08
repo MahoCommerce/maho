@@ -132,9 +132,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Parent transaction ID setter
      * Can set the transaction id as well
-     * @param string $txnId
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function setParentTxnId(string $parentTxnId, ?string $txnId = null): static
     {
@@ -153,7 +152,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Transaction type setter
-     *
      * @return $this
      */
     public function setTxnType(string $txnType): static
@@ -165,8 +163,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Parent transaction getter
      * May attempt to load it.
-     *
-     * @return $this|false
      */
     public function getParentTransaction(bool $shouldLoad = true): false|static
     {
@@ -244,7 +240,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Returns the authorization transaction on success. Otherwise false.
      * $dryRun = true prevents actual closing, it just allows to check whether this operation is possible
      *
-     * @return $this|false
      * @throws Exception
      */
     public function closeAuthorization(bool $shouldSave = true, bool $dryRun = false): false|static
@@ -320,7 +315,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Getter/Setter of whether current transaction has a child transaction
-     * @return bool|$this
      */
     public function hasChildTransaction(?bool $whetherHasChild = null): bool|static
     {
@@ -381,8 +375,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Doesn't allow to set arrays
      *
      * @param array<mixed>|bool|object|string|null $value
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function setAdditionalInformation(string $key, array|bool|object|string|null $value): static
     {
@@ -399,7 +393,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Getter for entire additional_information value or one of its element by key
-     * @param string $key
      * @return array|null|mixed
      */
     public function getAdditionalInformation(?string $key = null): mixed
@@ -433,8 +426,8 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Close this transaction
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function close(bool $shouldSave = true): static
     {
@@ -466,7 +459,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Order Payment instance getter
      * Will attempt to load by payment_id if it is set in data
-     * @return Mage_Sales_Model_Order_Payment
      */
     public function getOrderPaymentObject(bool $shouldLoad = true): ?Mage_Sales_Model_Order_Payment
     {
@@ -535,8 +527,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Setter/Getter whether transaction is supposed to prevent exceptions on saving
-     *
-     * @return bool|$this
      */
     public function isFailsafe(?bool $setFailsafe = null): bool|static
     {
@@ -666,7 +656,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Check whether specified or set transaction type is supported
-     * @param string $txnType
      * @throws Mage_Core_Exception
      */
     protected function _verifyTxnType(?string $txnType = null): void
@@ -688,7 +677,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Check whether the payment object is set and it has order object or there is an order_id is set
      * $dryRun allows to not throw exception
-     * @return Mage_Sales_Model_Order_Payment|null|false
      * @throws Mage_Core_Exception
      */
     protected function _verifyPaymentObject(bool $dryRun = false): Mage_Sales_Model_Order_Payment|false|null
@@ -726,8 +714,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Get HTML format for transaction id
-     *
-     * @return string
      */
     public function getHtmlTxnId(): ?string
     {

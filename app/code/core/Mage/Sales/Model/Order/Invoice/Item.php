@@ -45,8 +45,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
     }
     /**
      * Declare invoice instance
-     *
-     * @return  $this
+     * @return $this
      */
     public function setInvoice(Mage_Sales_Model_Order_Invoice $invoice): static
     {
@@ -56,8 +55,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Retrieve invoice instance
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
     public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
@@ -66,8 +63,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Declare order item instance
-     *
-     * @return  $this
+     * @return $this
      */
     public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
@@ -80,8 +76,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Retrieve order item instance
-     *
-     * @return Mage_Sales_Model_Order_Item
      */
     #[\Override]
     public function getOrderItem(): ?Mage_Sales_Model_Order_Item
@@ -99,8 +93,7 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Declare qty
-     *
-     * @return  $this
+     * @return $this
      */
     public function setQty(float $qty): static
     {
@@ -127,7 +120,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Applying qty to order item
-     *
      * @return $this
      */
     public function register(): static
@@ -150,7 +142,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Cancelling invoice item
-     *
      * @return $this
      */
     public function cancel(): static
@@ -173,7 +164,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Invoice item row total calculation
-     *
      * @return $this
      */
     public function calcRowTotal(): static
@@ -216,7 +206,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * Before object save
-     *
      * @return $this
      */
     #[\Override]
@@ -233,7 +222,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
 
     /**
      * After object save
-     *
      * @return $this
      */
     #[\Override]

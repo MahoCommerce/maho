@@ -29,8 +29,6 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
 
     /**
      * Get any dimension
-     *
-     * @return int
      */
     public function getDimension(string $area, string $dimension, bool $outer = false): int|float
     {
@@ -45,8 +43,6 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
 
     /**
      * Get inner width for any area
-     *
-     * @return int
      */
     public function getInnerWidth(string $area): int|float
     {
@@ -55,8 +51,6 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
 
     /**
      * Get inner height for any area
-     *
-     * @return int
      */
     public function getInnerHeight(string $area): int|float
     {
@@ -65,8 +59,6 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
 
     /**
      * Get outer width for any area
-     *
-     * @return int
      */
     public function getOuterWidth(string $area): int|float
     {
@@ -75,8 +67,6 @@ class Mage_ConfigurableSwatches_Helper_Swatchdimensions extends Mage_Core_Helper
 
     /**
      * Get outer height for any area
-     *
-     * @return int
      */
     public function getOuterHeight(string $area): int|float
     {

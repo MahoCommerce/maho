@@ -43,8 +43,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Check customer scope, email and confirmation key before saving
      *
      * @param Mage_Customer_Model_Customer $customer
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     protected function _beforeSave(\Maho\DataObject $customer): static
@@ -123,7 +123,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Save/delete customer address
-     *
      * @return $this
      */
     protected function _saveAddresses(Mage_Customer_Model_Customer $customer): static
@@ -193,7 +192,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Load customer by email
      *
      * @throws Mage_Core_Exception
-     *
      * @return $this
      */
     public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] string $email, bool $testOnly = false): static
@@ -227,7 +225,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Change customer password
-     *
      * @return $this
      */
     public function changePassword(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter]
@@ -278,8 +275,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Get customer website id
-     *
-     * @return string
      */
     public function getWebsiteId(int $customerId): ?string
     {
@@ -294,7 +289,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Custom setter of increment ID if its needed
-     *
      * @return $this
      */
     #[\Override]
@@ -311,7 +305,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      *
      * Stores the hash of a new reset password link token and its creation time. The rp_token of the customer is
      * the hash too. The store never keeps the token itself.
-     *
      * @return $this
      */
     public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, string $newResetPasswordLinkToken): static
@@ -331,8 +324,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      *
      * Stores new reset password link customer Id
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function changeResetPasswordLinkCustomerId(
         Mage_Customer_Model_Customer $customer,

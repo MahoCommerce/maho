@@ -123,9 +123,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $this->getStreet(4);
     }
 
-    /**
-     * @return string
-     */
     public function getStreetFull(): ?string
     {
         return $this->getData('street');
@@ -175,8 +172,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve region name
-     *
-     * @return string
      */
     public function getRegion(): ?string
     {
@@ -246,9 +241,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return string
-     */
     public function getCountry(): ?string
     {
         /*if ($this->getData('country_id') && !$this->getData('country')) {
@@ -292,9 +284,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $this->getConfig()->getFormatByCode('html');
     }
 
-    /**
-     * @return string
-     */
     public function getFormated(bool $html = false): ?string
     {
         return $this->format($html ? 'html' : 'text');
@@ -437,7 +426,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Add error
-     *
      * @return $this
      */
     public function addError(string $error): static
@@ -458,7 +446,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Reset errors array
-     *
      * @return $this
      */
     protected function _resetErrors(): static

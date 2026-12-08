@@ -65,7 +65,6 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
 
     /**
      * Set order by customer
-     *
      * @return $this
      */
     public function setCustomerOrder(string $sort = 'ASC'): static

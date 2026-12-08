@@ -122,8 +122,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_W
 
     /**
      * Gets customer assigned to this block
-     *
-     * @return Mage_Customer_Model_Customer
      */
     public function getCustomer(): ?Mage_Customer_Model_Customer
     {
@@ -137,7 +135,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Cart extends Mage_Adminhtml_Block_W
     }
 
     /**
-     * @return string
      * @throws Exception
      */
     public function getGridParentHtml(): string|false

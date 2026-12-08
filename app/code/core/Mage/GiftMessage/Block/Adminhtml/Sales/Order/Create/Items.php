@@ -12,8 +12,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
 {
     /**
      * Get order item
-     *
-     * @return Mage_Sales_Model_Quote_Item
      */
     public function getItem(): ?Mage_Sales_Model_Quote_Item
     {
@@ -52,8 +50,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
 
     /**
      * Retrieve gift message for item
-     *
-     * @return string
      */
     public function getMessageText(): ?string
     {

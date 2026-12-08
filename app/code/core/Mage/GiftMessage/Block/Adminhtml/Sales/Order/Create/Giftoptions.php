@@ -12,8 +12,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Giftoptions extends Ma
 {
     /**
      * Get order item object from parent block
-     *
-     * @return Mage_Sales_Model_Order_Item
      */
     public function getItem(): ?Mage_Sales_Model_Order_Item
     {

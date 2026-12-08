@@ -20,25 +20,16 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
         return $this->getQuote()->getShippingAddress();
     }
 
-    /**
-     * @return string
-     */
     public function getShippingMethod(): ?string
     {
         return $this->getQuote()->getShippingAddress()->getShippingMethod();
     }
 
-    /**
-     * @return string
-     */
     public function getShippingDescription(): ?string
     {
         return $this->getQuote()->getShippingAddress()->getShippingDescription();
     }
 
-    /**
-     * @return float
-     */
     public function getShippingAmount(): ?float
     {
         /*$amount = $this->getQuote()->getShippingAddress()->getShippingAmount();

@@ -12,7 +12,6 @@ class Mage_Sales_Model_Resource_Order_Invoice_Attribute_Backend_Item extends Mag
 {
     /**
      * Method is invoked after save
-     *
      * @return $this
      */
     #[\Override]

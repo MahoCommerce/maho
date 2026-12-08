@@ -18,7 +18,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Tracking extends Mage_Admi
 
     /**
      * Prepares layout of block
-     *
      * @return $this
      */
     #[\Override]
@@ -38,8 +37,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Tracking extends Mage_Admi
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
@@ -48,8 +45,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Tracking extends Mage_Admi
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     public function getInvoice(): ?Mage_Sales_Model_Order_Shipment
     {

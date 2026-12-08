@@ -41,8 +41,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve current product instance
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -61,7 +59,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Set form element instance
-     *
      * @return $this
      */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
@@ -72,8 +69,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve form element instance
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
     public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
@@ -244,8 +239,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve customized price column header
-     *
-     * @return string
      */
     public function getPriceColumnHeader(string $default): ?string
     {
@@ -257,8 +250,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve customized price column header
-     *
-     * @return string
      */
     public function getPriceValidation(string $default): ?string
     {
@@ -270,8 +261,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Retrieve Group Price entity attribute
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
     public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {

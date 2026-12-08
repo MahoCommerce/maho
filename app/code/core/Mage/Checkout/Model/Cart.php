@@ -93,8 +93,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get quote object associated with cart. By default it is current customer session quote
-     *
-     * @return Mage_Sales_Model_Quote
      */
     #[\Override]
     public function getQuote(): ?Mage_Sales_Model_Quote
@@ -107,7 +105,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Set quote object associated with the cart
-     *
      * @return $this
      */
     #[\Override]
@@ -119,7 +116,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Initialize cart quote state to be able use it on cart page
-     *
      * @return $this
      */
     public function init(): static
@@ -142,7 +138,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Convert order item to quote item
      *
-     * @param Mage_Sales_Model_Order_Item $orderItem
      * @param float|null $qtyFlag if is null set product qty like in order
      * @return $this
      */
@@ -399,7 +394,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Save cart
-     *
      * @return $this
      */
     public function save(): static
@@ -428,7 +422,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Mark all quote items as deleted (empty shopping cart)
-     *
      * @return $this
      */
     public function truncate(): static
@@ -481,8 +474,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get shopping cart items count
-     *
-     * @return int
      */
     public function getItemsCount(): int|float
     {

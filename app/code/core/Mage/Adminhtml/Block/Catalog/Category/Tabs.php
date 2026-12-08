@@ -29,8 +29,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
 
     /**
      * Retrieve cattegory object
-     *
-     * @return Mage_Catalog_Model_Category
      */
     public function getCategory(): ?Mage_Catalog_Model_Category
     {
@@ -58,7 +56,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Tabs extends Mage_Adminhtml_Block_Wi
 
     /**
      * Prepare Layout Content
-     *
      * @return $this
      */
     #[\Override]

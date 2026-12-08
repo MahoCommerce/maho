@@ -65,7 +65,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Initialization translation data
-     *
      * @return $this
      */
     public function init(string $area, bool $forceReload = false): static
@@ -197,9 +196,6 @@ class Mage_Core_Model_Translate
         return $this;
     }
 
-    /**
-     * @param string $string
-     */
     protected function _prepareDataString(string|int $string): string
     {
         return str_replace('""', '"', $string);
@@ -217,7 +213,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Loading current store translation from DB
-     *
      * @return $this
      */
     protected function _loadDbTranslation(): static
@@ -229,8 +224,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve translation file for module
-     *
-     * @return string
      */
     protected function _getModuleFilePath(string $module, string $fileName): string|false
     {
@@ -274,7 +267,6 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * @param string $locale
      * @return $this
      */
     public function setLocale(?string $locale): static
@@ -371,8 +363,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve translated template file
-     *
-     * @param string $localeCode
      */
     public function getTemplateFile(string $file, string $type, ?string $localeCode = null): string
     {
@@ -446,7 +436,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Saving data cache
-     *
      * @return $this
      */
     protected function _saveCache(): static
@@ -468,9 +457,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Return translated string from text.
-     *
-     * @param string $text
-     * @param string $code
      */
     protected function _getTranslatedString(DateTimeInterface|float|int|string|Stringable|true $text, ?string $code): string
     {

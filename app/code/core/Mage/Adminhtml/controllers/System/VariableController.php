@@ -14,7 +14,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
 
     /**
      * Initialize Layout and set breadcrumbs
-     *
      * @return $this
      */
     protected function _initLayout(): static

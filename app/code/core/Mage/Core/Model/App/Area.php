@@ -45,8 +45,6 @@ class Mage_Core_Model_App_Area
 
     /**
      * Retrieve area application
-     *
-     * @return Mage_Core_Model_App
      */
     public function getApplication(): ?Mage_Core_Model_App
     {
@@ -123,7 +121,6 @@ class Mage_Core_Model_App_Area
     }
 
     /**
-     * @return $this|null
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */

@@ -30,7 +30,6 @@ class Mage_Sales_Model_Resource_Quote_Address_Collection extends Mage_Core_Model
     /**
      * Setting filter on quote_id field but if quote_id is 0
      * we should exclude loading junk data from DB
-     *
      * @return $this
      */
     public function setQuoteFilter(int $quoteId): static
@@ -41,7 +40,6 @@ class Mage_Sales_Model_Resource_Quote_Address_Collection extends Mage_Core_Model
 
     /**
      * Redeclare after load method for dispatch event
-     *
      * @return $this
      */
     #[\Override]

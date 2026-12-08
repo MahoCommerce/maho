@@ -41,7 +41,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Authenticate user by $username and $password
-     *
      * @return $this
      */
     public function recordLogin(Mage_Admin_Model_User $user): static
@@ -106,7 +105,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Unserialize user extra data after user save
-     *
      * @return $this
      */
     #[\Override]
@@ -131,8 +129,8 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Delete user role record with user
      *
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     #[\Override]
     public function delete(Mage_Core_Model_Abstract $user): static
@@ -158,9 +156,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
         return $this;
     }
 
-    /**
-     * @return $this|Mage_Core_Model_Abstract
-     */
     public function _saveRelations(Mage_Core_Model_Abstract $user): \Mage_Core_Model_Abstract|static
     {
         $rolesIds = $user->getRoleIds();
@@ -248,7 +243,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Save user roles
-     *
      * @return $this
      */
     public function add(Mage_Admin_Model_User $user): static
@@ -292,7 +286,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Delete user role
-     *
      * @return $this
      */
     public function deleteFromRole(Mage_Core_Model_Abstract $user): static
@@ -367,7 +360,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Save user extra data
-     *
      * @return $this
      */
     public function saveExtra(Mage_Core_Model_Abstract $object, string $data): static
@@ -386,7 +378,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Make each session of the user build its ACL again on its next request. A $flag that is not 0
      * gives the user a new ACL version (see bumpAclVersion()). A $flag of 0 clears the reload_acl_flag.
-     *
      * @return $this
      */
     public function saveReloadAclFlag(Mage_Core_Model_Abstract $object, bool|int $flag): static

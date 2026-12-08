@@ -56,8 +56,6 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
     /**
      * Retrieve request object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
     public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
@@ -84,8 +82,6 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
     /**
      * Retrieve router by name
-     *
-     * @return  Mage_Core_Controller_Varien_Router_Abstract|false
      */
     public function getRouter(string $name): Mage_Core_Controller_Varien_Router_Abstract|false
     {
@@ -104,7 +100,6 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
     /**
      * Init Front Controller
-     *
      * @return $this
      */
     public function init(): static
@@ -137,8 +132,8 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function dispatch(): static
     {

@@ -63,8 +63,8 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /**
      * @param array<string, string|array{type: string, bind?: string}> $attrFilterArray The filter type of each field
      * @param array<string, string>|null $attrToDb The attribute of each field
-     * @return $this
      * @throws Exception
+     * @return $this
      */
     public function setFilter(array $attrFilterArray, ?array $attrToDb = null, ?string $bind = null, ?string $joinType = null): static
     {
@@ -297,7 +297,6 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /**
      * Retrieve collection for load
      *
-     * @param string $entityType
      * @return Mage_Eav_Model_Entity_Collection_Abstract|false
      */
     protected function _getCollectionForLoad(?string $entityType): false|object

@@ -56,7 +56,6 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Set handler class name for webservice
-     *
      * @return $this
      */
     #[\Override]
@@ -79,7 +78,6 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Set webservice api controller
-     *
      * @return $this
      */
     #[\Override]
@@ -110,8 +108,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
     /**
      * Run webservice
      *
-     * @return $this
      * @throws SoapFault
+     * @return $this
      */
     #[\Override]
     public function run(): static

@@ -158,7 +158,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Return price block
      *
-     * @param string $productTypeId
      * @return Mage_Catalog_Block_Product_Abstract|false
      */
     protected function _getPriceBlock(?string $productTypeId): Mage_Core_Block_Abstract|false
@@ -177,8 +176,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Return Block template
-     *
-     * @param string $productTypeId
      */
     protected function _getPriceBlockTemplate(?string $productTypeId): string
     {
@@ -196,7 +193,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Prepares and returns block to render some product type
      *
-     * @param string $productType
      * @return Mage_Catalog_Block_Product_Abstract|null
      */
     public function _preparePriceRenderer(?string $productType): ?Mage_Core_Block_Abstract
@@ -208,8 +204,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Returns product price block html
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function getPriceHtml(?Mage_Catalog_Model_Product $product, bool $displayMinimalPrice = false, string $idSuffix = ''): string
     {
@@ -295,8 +289,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve currently viewed product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -320,8 +312,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Returns product tier price block html
-     *
-     * @return string
      */
     public function getTierPriceHtml(?Mage_Catalog_Model_Product $product = null, ?Mage_Catalog_Model_Product $parent = null): ?string
     {
@@ -421,10 +411,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve given media attribute label or product name if no label
-     *
-     * @param Mage_Catalog_Model_Product $product
-     *
-     * @return string
      */
     public function getImageLabel(?Mage_Catalog_Model_Product $product = null, string $mediaAttributeCode = 'image'): ?string
     {
@@ -498,7 +484,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Remove row size depends on page layout
-     *
      * @return $this
      */
     public function removeColumnCountLayoutDepend(string $pageLayout): static
@@ -512,8 +497,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve row size depends on page layout
-     *
-     * @param string $pageLayout
      */
     public function getColumnCountLayoutDepend(?string $pageLayout): ?int
     {
@@ -522,8 +505,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve current page layout
-     *
-     * @return \Maho\DataObject
      */
     public function getPageLayout(): false|Maho\DataObject
     {
@@ -534,8 +515,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Check whether the price can be shown for the specified product
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function getCanShowProductPrice(?Mage_Catalog_Model_Product $product): bool
     {
@@ -554,9 +533,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Return link to Add to Wishlist with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
     public function getAddToWishlistUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): false|string
     {
@@ -571,8 +547,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve Add Product to Compare Products List URL with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function getAddToCompareUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
@@ -587,7 +561,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * If exists price template block, retrieve price blocks from it
-     *
      * @return $this
      */
     #[\Override]
@@ -610,7 +583,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve url for add product to cart with or without Form Key
      * Will return product view page URL if product has required options
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      */
     public function getAddToCartUrlCustom(?Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string

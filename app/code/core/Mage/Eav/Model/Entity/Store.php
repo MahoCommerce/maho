@@ -24,7 +24,6 @@ class Mage_Eav_Model_Entity_Store extends Mage_Core_Model_Abstract
 
     /**
      * Load entity by store
-     *
      * @return $this
      */
     public function loadByEntityStore(int $entityTypeId, int $storeId): static

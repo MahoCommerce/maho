@@ -27,9 +27,6 @@ abstract class Mage_Core_Model_Message_Abstract
         $this->_code = $code;
     }
 
-    /**
-     * @return string
-     */
     public function getCode(): ?string
     {
         return $this->_code;
@@ -75,9 +72,6 @@ abstract class Mage_Core_Model_Message_Abstract
         }
     }
 
-    /**
-     * @return string
-     */
     public function getType(): ?string
     {
         return $this->_type;
@@ -117,8 +111,6 @@ abstract class Mage_Core_Model_Message_Abstract
 
     /**
      * Get message identifier
-     *
-     *  @return string
      */
     public function getIdentifier(): ?string
     {

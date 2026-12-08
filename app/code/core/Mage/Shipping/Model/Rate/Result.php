@@ -24,7 +24,6 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Reset result
-     *
      * @return $this
      */
     public function reset(): static
@@ -51,7 +50,6 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Add a rate to the result
-     *
      * @return $this
      */
     public function append(Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Abstract $result): static
@@ -143,7 +141,6 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Sort rates by price from min to max
-     *
      * @return $this
      */
     public function sortRatesByPrice(): static
@@ -171,7 +168,6 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Set price for each rate according to count of packages
-     *
      * @return $this
      */
     public function updateRatePrice(int $packageCount): static

@@ -111,7 +111,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Retrieve attribute configuration (deprecated)
-     *
      * @return $this
      */
     public function getConfig(): static
@@ -130,8 +129,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Specify attribute identifier
-     *
-     * @return  $this
+     * @return $this
      */
     public function setAttributeId(int $data): static
     {
@@ -266,7 +264,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     /**
      * Get attribute alias as "entity_type/attribute_code"
      *
-     * @param Mage_Eav_Model_Entity_Abstract $entity exclude this entity
+     * @param ?Mage_Eav_Model_Entity_Abstract $entity exclude this entity
      */
     public function getAlias(?Mage_Eav_Model_Entity_Abstract $entity = null): string
     {
@@ -281,8 +279,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Set attribute name
-     *
-     * @return  $this
+     * @return $this
      */
     public function setName(string $name): static
     {
@@ -299,7 +296,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Set attribute entity instance
-     *
      * @return $this
      */
     public function setEntity(Mage_Eav_Model_Entity_Abstract $entity): static
@@ -507,8 +503,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Get attribute backend table name
-     *
-     * @return string
      */
     public function getBackendTable(): ?string
     {

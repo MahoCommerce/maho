@@ -78,11 +78,6 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
 
     /**
      * Prepare product attribute html output
-     *
-     * @param   Mage_Catalog_Model_Product $product
-     * @param   string $attributeHtml
-     * @param   string $attributeName
-     * @return  string
      */
     public function productAttribute(?Mage_Catalog_Model_Product $product, ?string $attributeHtml, ?string $attributeName): ?string
     {
@@ -127,9 +122,6 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
 
     /**
      * Prepare category attribute html output
-     *
-     * @param   string $attributeHtml
-     * @return  string
      */
     public function categoryAttribute(Mage_Catalog_Model_Category $category, ?string $attributeHtml, string $attributeName): ?string
     {

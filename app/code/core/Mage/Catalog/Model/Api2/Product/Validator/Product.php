@@ -208,8 +208,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate product type
-     *
-     * @return true|null
      */
     protected function _validateProductType(array $data): ?true
     {
@@ -227,8 +225,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate attribute set
-     *
-     * @return true|null
      */
     protected function _validateAttributeSet(array $data, Mage_Eav_Model_Entity_Type $productEntity): ?true
     {
@@ -248,8 +244,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validate SKU
-     *
-     * @return true|null
      */
     protected function _validateSku(array $data): ?true
     {

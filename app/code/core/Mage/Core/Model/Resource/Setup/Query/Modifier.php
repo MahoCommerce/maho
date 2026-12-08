@@ -213,8 +213,6 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
 
     /**
      * Trims and lowercases identifier, to make common view of all of them
-     *
-     * @param string $identifier
      */
     protected function _prepareIdentifier(?string $identifier): string
     {

@@ -10,7 +10,6 @@ class Maho_Giftcard_Block_Sales_Order_Creditmemo_Totals extends Mage_Sales_Block
 {
     /**
      * Initialize gift card totals
-     *
      * @return $this
      */
     #[\Override]

@@ -42,7 +42,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Load type by code
-     *
      * @return $this
      */
     public function loadByCode(string $code): static
@@ -121,8 +120,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
     /**
      * Retrieve new incrementId
      *
-     * @param int $storeId
-     * @return false|string
      * @throws Exception
      */
     public function fetchNewIncrementId(?int $storeId = null): false|string
@@ -234,8 +231,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve entity table prefix
-     *
-     * @return string
      */
     public function getEntityTablePrefix(): ?string
     {
@@ -284,8 +279,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Get attribute model code for entity type
-     *
-     * @return string
      */
     public function getAttributeModel(): ?string
     {
@@ -310,8 +303,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
 
     /**
      * Return attribute collection. If not specify return default
-     *
-     * @return string
      */
     public function getEntityAttributeCollection(): ?string
     {

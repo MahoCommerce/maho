@@ -169,8 +169,8 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
     /**
      * Generate XML file
      *
-     * @return $this
      * @throws Throwable
+     * @return $this
      */
     public function generateXml(): static
     {

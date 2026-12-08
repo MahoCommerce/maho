@@ -50,8 +50,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Get frontend checkout session object
-     *
-     * @return Mage_Checkout_Model_Session
      */
     public function getCheckout(): ?Mage_Checkout_Model_Session
     {
@@ -60,8 +58,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Quote object getter
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -70,7 +66,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Declare checkout quote instance
-     *
      * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
@@ -81,8 +76,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Get customer session object
-     *
-     * @return Mage_Customer_Model_Session
      */
     public function getCustomerSession(): ?Mage_Customer_Model_Session
     {
@@ -91,7 +84,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Initialize quote state to be valid for one page checkout
-     *
      * @return $this
      */
     public function initCheckout(): static
@@ -134,7 +126,6 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify checkout method
      *
-     * @param string $method
      * @return StepResult
      */
     public function saveCheckoutMethod(?string $method): array
@@ -376,7 +367,6 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Specify quote shipping method
      *
-     * @param string $shippingMethod
      * @return StepResult
      */
     public function saveShippingMethod(?string $shippingMethod): array
@@ -445,7 +435,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Prepare quote for guest checkout order submit
-     *
      * @return $this
      */
     protected function _prepareGuestQuote(): static
@@ -491,7 +480,6 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Log in the customer who registered in the checkout, or tell the customer to confirm the email first.
      * Mage_Customer_Service_Customer::register() sends the email.
-     *
      * @return $this
      */
     protected function _involveNewCustomer(): static
@@ -516,8 +504,8 @@ class Mage_Checkout_Model_Type_Onepage
      *
      * @param list<int|string>|null $agreementIds the agreements that the customer accepted, or null when the flow
      *                                            of the caller has no agreements step
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function saveOrder(?array $agreementIds = null): static
     {
@@ -578,10 +566,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Check if customer email exists
-     *
-     * @param string $email
-     * @param int $websiteId
-     * @return false|Mage_Customer_Model_Customer
      */
     protected function _customerEmailExists(#[\SensitiveParameter] ?string $email, int|string|null $websiteId = null): false|Mage_Customer_Model_Customer
     {
@@ -613,7 +597,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Sets cart coupon code from checkout to quote
-     *
      * @return $this
      */
     protected function _setCartCouponCode(): static

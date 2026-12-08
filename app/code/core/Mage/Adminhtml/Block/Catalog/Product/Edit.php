@@ -19,8 +19,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
 
     /**
      * Retrieve currently edited product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -193,9 +191,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
         return $this->getUrl('*/*/duplicate', ['_current' => true]);
     }
 
-    /**
-     * @return string
-     */
     public function getHeader(): ?string
     {
         if ($this->getProduct()->getId()) {
@@ -209,9 +204,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit extends Mage_Adminhtml_Block_Wid
         return $header;
     }
 
-    /**
-     * @return string
-     */
     public function getAttributeSetName(): ?string
     {
         if ($setId = $this->getProduct()->getAttributeSetId()) {

@@ -44,8 +44,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Get data (totals) source model
-     *
-     * @return \Maho\DataObject
      */
     public function getSource(): ?\Maho\DataObject
     {
@@ -54,7 +52,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Initialize all order totals relates with tax
-     *
      * @return $this
      */
     public function initTotals(): static
@@ -80,7 +77,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Add tax total string
-     *
      * @return $this
      */
     protected function _addTax(string $after = 'discount'): static
@@ -98,8 +94,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Get order store object
-     *
-     * @return Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -284,9 +278,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Order
-     */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;

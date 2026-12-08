@@ -23,8 +23,7 @@ class Mage_SalesRule_Model_Quote_Freeshipping extends Mage_Sales_Model_Quote_Add
 
     /**
      * Collect information about free shipping for all address items
-     *
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address): static
@@ -79,7 +78,6 @@ class Mage_SalesRule_Model_Quote_Freeshipping extends Mage_Sales_Model_Quote_Add
     /**
      * Add information about free shipping for all address items to address object
      * By default we not present such information
-     *
      * @return $this
      */
     #[\Override]

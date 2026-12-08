@@ -73,11 +73,9 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve delimiter
-     *
-     * @return string
      */
     #[\Override]
-    public function getDelimiter(): ?string
+    public function getDelimiter(): string
     {
         if ($this->getData('delimiter')) {
             return $this->getData('delimiter');
@@ -87,7 +85,6 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
 
     /**
      * Generate Coupons Pool
-     *
      * @return $this
      */
     public function generatePool(): static

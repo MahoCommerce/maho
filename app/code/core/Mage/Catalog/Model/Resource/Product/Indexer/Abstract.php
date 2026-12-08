@@ -28,7 +28,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param string $attrCode               the attribute code
      * @param string|Maho\Db\Expr $entity    the entity field or expression for condition
      * @param string|Maho\Db\Expr $store     the store field or expression for condition
-     * @param string|Maho\Db\Expr $condition the limitation condition
+     * @param string|Maho\Db\Expr|null $condition the limitation condition
      * @param bool $required                 if required or has condition used INNER join, else - LEFT
      * @return Maho\Db\Expr                  the attribute value expression
      */
@@ -89,7 +89,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      *
      * @param Maho\Db\Select $select              the select object
      * @param bool $store                           add default store join
-     * @param string|Maho\Db\Expr $joinCondition    the limitation for website_id
+     * @param string|Maho\Db\Expr|null $joinCondition    the limitation for website_id
      */
     protected function _addWebsiteJoinToSelect(Maho\Db\Select $select, bool $store = true, string|Maho\Db\Expr|null $joinCondition = null): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {

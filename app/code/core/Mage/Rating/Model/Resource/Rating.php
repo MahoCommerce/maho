@@ -24,7 +24,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Initialize unique fields
-     *
      * @return $this
      */
     #[\Override]
@@ -63,7 +62,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Actions after load
-     *
      * @return $this
      */
     #[\Override]
@@ -108,7 +106,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Actions after save
-     *
      * @return $this
      */
     #[\Override]
@@ -405,8 +402,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Get rating entity type id by code
-     *
-     * @return string
      */
     public function getEntityIdByCode(string $entityCode): ?string
     {
@@ -419,7 +414,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Delete ratings by product id
-     *
      * @return $this
      */
     public function deleteAggregatedRatingsByProductId(int $productId): static

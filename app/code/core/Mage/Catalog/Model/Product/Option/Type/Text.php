@@ -62,7 +62,6 @@ class Mage_Catalog_Model_Product_Option_Type_Text extends Mage_Catalog_Model_Pro
      * Return formatted option value for quote option
      *
      * @param string|null $value Prepared for cart option value
-     * @return string
      */
     #[\Override]
     public function getFormattedOptionValue(?string $value): ?string

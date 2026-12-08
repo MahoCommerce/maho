@@ -94,7 +94,6 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
 
     /**
      * Init collection select
-     *
      * @return $this
      */
     #[\Override]
@@ -152,7 +151,6 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
     /**
      * Redeclare parent method for applying filters after parent method
      * but before adding unions and calculating totals
-     *
      * @return $this
      */
     #[\Override]

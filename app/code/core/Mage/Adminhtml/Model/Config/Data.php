@@ -435,7 +435,6 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      *
      * @param array<string, ?string>|null $configData the config values, by path
      * @param-out bool $inherit
-     * @return \Maho\Simplexml\Element
      */
     public function getConfigDataValue(string $path, ?bool &$inherit = null, ?array $configData = null): false|Maho\Simplexml\Element|string|null
     {
@@ -454,8 +453,6 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 
     /**
      * Get config root node for current scope
-     *
-     * @return Mage_Core_Model_Config_Element
      */
     public function getConfigRoot(): false|Mage_Core_Model_Config_Element
     {

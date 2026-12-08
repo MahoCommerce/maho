@@ -92,9 +92,6 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * Returns price converted to current currency rate
-     *
-     * @param float $price
-     * @return float
      */
     public function getCurrencyPrice(?float $price): ?float
     {
@@ -123,8 +120,6 @@ class Mage_Downloadable_Block_Catalog_Product_Links extends Mage_Catalog_Block_P
 
     /**
      * Return title of links section
-     *
-     * @return string
      */
     public function getLinksTitle(): ?string
     {

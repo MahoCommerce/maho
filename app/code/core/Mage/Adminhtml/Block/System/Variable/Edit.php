@@ -18,9 +18,6 @@ class Mage_Adminhtml_Block_System_Variable_Edit extends Mage_Adminhtml_Block_Wid
         $this->_controller = 'system_variable';
     }
 
-    /**
-     * @return Mage_Core_Model_Variable
-     */
     public function getVariable(): ?Mage_Core_Model_Variable
     {
         return Mage::registry('current_variable');

@@ -20,9 +20,6 @@ class Mage_Payment_Block_Info_Checkmo extends Mage_Payment_Block_Info
         $this->setTemplate('payment/info/checkmo.phtml');
     }
 
-    /**
-     * @return string
-     */
     public function getPayableTo(): ?string
     {
         if (is_null($this->_payableTo)) {
@@ -31,9 +28,6 @@ class Mage_Payment_Block_Info_Checkmo extends Mage_Payment_Block_Info
         return $this->_payableTo;
     }
 
-    /**
-     * @return string
-     */
     public function getMailingAddress(): ?string
     {
         if (is_null($this->_mailingAddress)) {

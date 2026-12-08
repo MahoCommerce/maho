@@ -20,7 +20,6 @@ class Mage_SalesRule_Model_Resource_Report_Rule_Updatedat extends Mage_SalesRule
 
     /**
      * Aggregate Coupons data by order updated at
-     *
      * @return $this
      */
     #[\Override]

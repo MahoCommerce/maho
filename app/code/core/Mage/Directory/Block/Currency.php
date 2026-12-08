@@ -66,8 +66,6 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
 
     /**
      * Retrieve Current Currency code
-     *
-     * @return string
      */
     public function getCurrentCurrencyCode(): ?string
     {

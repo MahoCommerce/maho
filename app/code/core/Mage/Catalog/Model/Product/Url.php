@@ -61,8 +61,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * 'no_selection' shouldn't be a valid image attribute value
-     *
-     * @return string
      */
     protected function _validImage(string $image): ?string
     {
@@ -93,8 +91,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Format Key for URL
-     *
-     * @param string $str
      */
     public function formatUrlKey(?string $str, ?string $locale = null): string
     {
@@ -104,10 +100,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Retrieve Product Url path (with category if exists)
-     *
-     * @param Mage_Catalog_Model_Category $category
-     *
-     * @return string
      */
     public function getUrlPath(Mage_Catalog_Model_Product $product, ?Mage_Catalog_Model_Category $category = null): ?string
     {
@@ -159,8 +151,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Returns checked store_id value
-     *
-     * @return int
      */
     protected function _getStoreId(?int $id = null): ?int
     {

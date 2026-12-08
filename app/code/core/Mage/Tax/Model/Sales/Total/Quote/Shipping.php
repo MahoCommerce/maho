@@ -49,7 +49,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Shipping extends Mage_Sales_Model_Quote_A
 
     /**
      * Collect totals information about shipping
-     *
      * @return $this
      */
     #[\Override]

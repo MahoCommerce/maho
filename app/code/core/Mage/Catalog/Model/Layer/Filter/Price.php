@@ -100,8 +100,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get maximum price from layer products set
-     *
-     * @return float
      */
     public function getMaxPriceInt(): ?float
     {
@@ -266,7 +264,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Apply price range filter to collection
-     *
      * @return $this
      */
     protected function _applyPriceRange(): static
@@ -381,7 +378,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Set active customer group id for filter
-     *
      * @return $this
      */
     public function setCustomerGroupId(int $customerGroupId): static
@@ -391,8 +387,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Retrieve active currency rate for filter
-     *
-     * @return float
      */
     public function getCurrencyRate(): ?float
     {
@@ -403,7 +397,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Set active currency rate for filter
-     *
      * @return $this
      */
     public function setCurrencyRate(float $rate): static
@@ -446,8 +439,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get 'clear price' link text
-     *
-     * @return false|string
      */
     #[\Override]
     public function getClearLinkText(): false|string

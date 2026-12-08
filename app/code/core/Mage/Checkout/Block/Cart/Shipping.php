@@ -45,8 +45,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Address Model
-     *
-     * @return Mage_Sales_Model_Quote_Address
      */
     public function getAddress(): ?Mage_Sales_Model_Quote_Address
     {
@@ -67,8 +65,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Shipping Method
-     *
-     * @return string
      */
     public function getAddressShippingMethod(): ?string
     {
@@ -77,8 +73,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Estimate Country Id
-     *
-     * @return string
      */
     public function getEstimateCountryId(): ?string
     {
@@ -87,8 +81,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Estimate Postcode
-     *
-     * @return string
      */
     public function getEstimatePostcode(): ?string
     {
@@ -97,8 +89,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
 
     /**
      * Get Estimate City
-     *
-     * @return string
      */
     public function getEstimateCity(): ?string
     {

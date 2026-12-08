@@ -103,9 +103,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Attributes_Extend ext
         return $html;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->getData('product')) {

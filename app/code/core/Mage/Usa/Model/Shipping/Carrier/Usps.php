@@ -115,7 +115,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Prepare and set request to this instance
-     *
      * @return $this
      */
     public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
@@ -258,7 +257,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Convert weight from store's unit to pounds (required by USPS API)
      *
      * @param float|null $weight Weight in store's unit
-     * @return float Weight in pounds
+     * @return ?float Weight in pounds
      */
     #[\Override]
     public function convertWeightToLbs(?float $weight): ?float
@@ -282,8 +281,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Convert dimension from store's unit to inches (required by USPS API)
      *
-     * @param float $dimension
-     * @return float Dimension in inches
+     * @return ?float Dimension in inches
      */
     protected function convertDimensionToInches(?float $dimension): ?float
     {

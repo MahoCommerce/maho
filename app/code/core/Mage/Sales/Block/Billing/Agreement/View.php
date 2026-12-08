@@ -78,7 +78,6 @@ class Mage_Sales_Block_Billing_Agreement_View extends Mage_Core_Block_Template
 
     /**
      * Set pager
-     *
      * @return $this
      */
     #[\Override]

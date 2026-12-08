@@ -42,9 +42,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
      * order and the name of another group of the set. A group with no sort order goes after the last group.
      *
      * @param Mage_Eav_Model_Entity_Attribute_Group $object
-     * @return $this
      * @throws Mage_Core_Exception_Input
      * @throws Mage_Core_Exception_Conflict
+     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
@@ -81,7 +81,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
 
     /**
      * Perform actions after object save
-     *
      * @return $this
      */
     #[\Override]
@@ -163,7 +162,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
 
     /**
      * Set any group default if old one was removed
-     *
      * @return $this
      */
     public function updateDefaultGroup(int $attributeSetId): static

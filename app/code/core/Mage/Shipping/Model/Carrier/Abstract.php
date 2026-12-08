@@ -210,9 +210,6 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         return [];
     }
 
-    /**
-     * @return $this|false|Mage_Shipping_Model_Rate_Result_Error
-     */
     public function checkAvailableShipCountries(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result_Error|false|static
     {
         $speCountriesAllow = $this->getConfigData('sallowspecific');
@@ -246,8 +243,6 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Processing additional validation to check is carrier applicable.
-     *
-     * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): false|Mage_Shipping_Model_Rate_Result_Error|static
     {
@@ -443,7 +438,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
      *  Return weight in pounds
      *
      *  @param float|null $weight Weight in someone measure
-     *  @return float Weight in pounds
+     *  @return ?float Weight in pounds
      */
     public function convertWeightToLbs(?float $weight): ?float
     {
@@ -593,8 +588,6 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Getter for carrier code
-     *
-     * @return string
      */
     public function getCarrierCode(): ?string
     {

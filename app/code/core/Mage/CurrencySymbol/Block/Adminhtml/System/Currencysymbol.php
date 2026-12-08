@@ -24,7 +24,6 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
 
     /**
      * Prepares layout
-     *
      * @return $this
      */
     #[\Override]
@@ -66,8 +65,6 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
 
     /**
      * Returns website id
-     *
-     * @return int
      */
     public function getWebsiteId(): ?int
     {

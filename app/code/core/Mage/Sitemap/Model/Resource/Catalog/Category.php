@@ -68,7 +68,6 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
 
     /**
      * Loads category attribute by given attribute code.
-     *
      * @return $this
      */
     #[\Override]

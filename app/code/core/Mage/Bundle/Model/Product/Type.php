@@ -132,8 +132,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Return product weight based on weight_type attribute
-     *
-     * @return float
      */
     #[\Override]
     public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
@@ -230,7 +228,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Before save type related data
-     *
      * @return $this
      */
     #[\Override]
@@ -283,7 +280,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Save type related data
-     *
      * @return $this
      */
     #[\Override]
@@ -450,9 +446,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Retrieve bundle option collection
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Bundle_Model_Resource_Option_Collection
      */
     public function getOptionsCollection(?Mage_Catalog_Model_Product $product = null): ?Mage_Bundle_Model_Resource_Option_Collection
     {
@@ -1001,8 +994,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Check if product can be bought
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): static

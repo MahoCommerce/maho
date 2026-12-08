@@ -14,8 +14,6 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
 {
     /**
      * Retrieve checkout session model
-     *
-     * @return Mage_Checkout_Model_Session
      */
     public function getCheckoutSession(): ?Mage_Checkout_Model_Session
     {
@@ -29,8 +27,6 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve quote model
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -49,8 +45,6 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve customer session vodel
-     *
-     * @return Mage_Customer_Model_Session
      */
     public function getCustomerSession(): ?Mage_Customer_Model_Session
     {

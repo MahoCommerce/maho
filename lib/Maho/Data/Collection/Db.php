@@ -92,7 +92,6 @@ class Db extends Collection
 
     /**
      * Add variable to bind list
-     *
      * @return $this
      */
     public function addBindParam(string $name, int|string|null $value): static
@@ -118,7 +117,6 @@ class Db extends Collection
 
     /**
      * Specify collection objects id field name
-     *
      * @return $this
      */
     protected function _setIdFieldName(string $fieldName): static
@@ -129,8 +127,6 @@ class Db extends Collection
 
     /**
      * Id field name getter
-     *
-     * @return string
      */
     public function getIdFieldName(): ?string
     {
@@ -169,8 +165,6 @@ class Db extends Collection
 
     /**
      * Get Select instance
-     *
-     * @return Select
      */
     public function getSelect(): ?Select
     {
@@ -179,8 +173,6 @@ class Db extends Collection
 
     /**
      * Retrieve connection object
-     *
-     * @return AdapterInterface
      */
     public function getConnection(): ?AdapterInterface
     {
@@ -228,8 +220,6 @@ class Db extends Collection
 
     /**
      * Get sql select string or object
-     *
-     * @return  string|Select
      */
     public function getSelectSql(bool $stringMode = false): Select|string|null
     {
@@ -243,7 +233,7 @@ class Db extends Collection
      * Add select order
      *
      * @param   array<mixed>|string|null $field
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
@@ -253,7 +243,6 @@ class Db extends Collection
 
     /**
      * self::setOrder() alias
-     *
      * @return $this
      */
     public function addOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
@@ -263,7 +252,6 @@ class Db extends Collection
 
     /**
      * Add select order to the beginning
-     *
      * @return $this
      */
     public function unshiftOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
@@ -273,7 +261,6 @@ class Db extends Collection
 
     /**
      * Add ORDERBY to the end or to the beginning
-     *
      * @return $this
      */
     private function _setOrder(string $field, string $direction, bool $unshift = false): static
@@ -297,8 +284,7 @@ class Db extends Collection
 
     /**
      * Render sql select conditions
-     *
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     protected function _renderFilters(): static
@@ -348,7 +334,7 @@ class Db extends Collection
      *
      * @param   string|list<string> $field
      * @param   int|string|SqlCondition|null $condition
-     * @return  $this
+     * @return $this
      */
     public function addFieldToFilter(string|array|null $field, array|int|string|null $condition = null): static
     {
@@ -374,7 +360,6 @@ class Db extends Collection
     /**
      * Build sql where condition part
      *
-     * @param   string $field
      * @param   int|string|SqlCondition|null $condition
      */
     protected function _translateCondition(?string $field, array|int|string|null $condition): string
@@ -391,9 +376,6 @@ class Db extends Collection
 
     /**
      * Try to get mapped field name for filter to collection
-     *
-     * @param   string $field
-     * @return  string
      */
     protected function _getMappedField(?string $field): Expr|string
     {
@@ -445,7 +427,7 @@ class Db extends Collection
      * If non matched - sequential array is expected and OR conditions
      * will be built using above mentioned structure
      *
-     * @param string $fieldName Field name must be already escaped with AdapterInterface::quoteIdentifier()
+     * @param Expr|string|null $fieldName Field name must be already escaped with AdapterInterface::quoteIdentifier()
      * @param integer|string|SqlCondition|null $condition
      */
     protected function _getConditionSql(Expr|string|null $fieldName, array|int|string|null $condition): string
@@ -460,8 +442,7 @@ class Db extends Collection
 
     /**
      * Render sql select orders
-     *
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     protected function _renderOrders(): static
@@ -478,8 +459,7 @@ class Db extends Collection
 
     /**
      * Render sql select limit
-     *
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     protected function _renderLimit(): static
@@ -493,8 +473,7 @@ class Db extends Collection
 
     /**
      * Set select distinct
-     *
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     public function distinct(bool $flag): static
@@ -505,7 +484,6 @@ class Db extends Collection
 
     /**
      * Before load action
-     *
      * @return $this
      */
     protected function _beforeLoad(): static
@@ -515,8 +493,7 @@ class Db extends Collection
 
     /**
      * Load data
-     *
-     * @return  $this
+     * @return $this
      */
     #[\Override]
     public function load(bool $printQuery = false, bool $logQuery = false): static
@@ -614,7 +591,6 @@ class Db extends Collection
 
     /**
      * Process loaded collection data
-     *
      * @return $this
      */
     protected function _afterLoadData(): static
@@ -624,7 +600,6 @@ class Db extends Collection
 
     /**
      * Reset loaded for collection data array
-     *
      * @return $this
      */
     public function resetData(): static
@@ -652,10 +627,7 @@ class Db extends Collection
 
     /**
      * Print and/or log query
-     *
-     * @param   string $sql
-     *
-     * @return  $this
+     * @return $this
      */
     public function printLogQuery(bool $printQuery = false, bool $logQuery = false, ?string $sql = null): static
     {
@@ -671,7 +643,6 @@ class Db extends Collection
 
     /**
      * Add the FROM part to the select. A subclass that has a main table overrides this method.
-     *
      * @return $this
      */
     protected function _initSelect(): static
@@ -681,7 +652,6 @@ class Db extends Collection
 
     /**
      * Reset collection
-     *
      * @return $this
      */
     protected function _reset(): static
@@ -697,7 +667,6 @@ class Db extends Collection
     /**
      * Fetch collection data
      *
-     * @param   Select|string $select
      * @return  list<array<string, DbValue>>
      */
     protected function _fetchAll(Select|string|null $select): array
@@ -718,8 +687,6 @@ class Db extends Collection
 
     /**
      * Load cached data for select
-     *
-     * @param Select $select
      */
     protected function _loadCache(Select|string $select): string|false
     {
@@ -735,7 +702,6 @@ class Db extends Collection
      * Save collection data to cache
      *
      * @param list<array<string, DbValue>> $data
-     * @param Select $select
      * @return $this
      */
     protected function _saveCache(array $data, Select|string $select): static
@@ -784,7 +750,6 @@ class Db extends Collection
      * Add filter to Map
      *
      * @param string $group default 'fields'
-     *
      * @return $this
      */
     public function addFilterToMap(string $filter, string $alias, string $group = 'fields'): static

@@ -25,10 +25,10 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
     /**
      * Get product collection array
      *
-     * @return array<int, \Maho\DataObject>|false
+     * @return array<int, \Maho\DataObject>
      */
     #[\Override]
-    public function getCollection(int $storeId): array|false
+    public function getCollection(int $storeId): array
     {
         $store = Mage::app()->getStore($storeId);
 

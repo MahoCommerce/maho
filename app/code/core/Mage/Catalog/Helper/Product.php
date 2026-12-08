@@ -73,8 +73,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product price
-     *
-     * @return  float
      */
     public function getPrice(Mage_Catalog_Model_Product $product): ?float
     {
@@ -160,8 +158,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product rewrite sufix for store
-     *
-     * @param int $storeId
      */
     public function getProductUrlSuffix(?int $storeId = null): string
     {
@@ -324,8 +320,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Prepares product options by buyRequest: retrieves values and assigns them as default.
      * Also parses and adds product management related values - e.g. qty
-     *
-     * @param \Maho\DataObject $buyRequest
      * @return $this
      */
     public function prepareProductOptions(Mage_Catalog_Model_Product $product, ?Maho\DataObject $buyRequest): static
@@ -386,8 +380,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Return loaded product instance
      *
-     * @param  int|string $productId (SKU or ID)
-     * @param  string $identifierType
+     * @param  int|string|null $productId (SKU or ID)
      */
     public function getProduct(int|string|null $productId, ?int $store, ?string $identifierType = null): Mage_Catalog_Model_Product
     {
@@ -422,7 +415,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Set flag that shows if Maho has to check product to be saleable (enabled and/or inStock)
      *
      * For instance, during order creation in the backend admin has ability to add any products to order
-     *
      * @return $this
      */
     public function setSkipSaleableCheck(bool $skipSaleableCheck = false): static
@@ -471,9 +463,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Get default product value by field name
-     *
-     * @param string $productType
-     * @return int
      */
     public function getDefaultProductValue(string $fieldName, ?string $productType): ?int
     {

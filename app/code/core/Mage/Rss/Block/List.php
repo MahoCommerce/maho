@@ -20,8 +20,8 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
     /**
      * Add Link elements to head
      *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -73,7 +73,6 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getCurrentStoreId(): ?int

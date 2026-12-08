@@ -275,9 +275,9 @@ class Select implements \Stringable
     /**
      * Add columns to the query
      *
-     * @param  string $correlationName Correlation name or table name
+     * @param  ?string $correlationName Correlation name or table name
      * @param  array<int|string, string|Expr|Select|null>|string|Expr $cols The columns to add
-     * @param  string $afterCorrelationName OPTIONAL place the columns after this correlation
+     * @param  ?string $afterCorrelationName OPTIONAL place the columns after this correlation
      */
     protected function _tableCols(?string $correlationName, array|string|Expr $cols, ?string $afterCorrelationName = null): void
     {
@@ -542,8 +542,8 @@ class Select implements \Stringable
     /**
      * Sets a limit count and offset to the query.
      *
-     * @param int $count OPTIONAL The number of rows to return.
-     * @param int $offset OPTIONAL Start returning after this many rows.
+     * @param ?int $count OPTIONAL The number of rows to return.
+     * @param ?int $offset OPTIONAL Start returning after this many rows.
      * @return $this
      */
     public function limit(?int $count = null, ?int $offset = null): self
@@ -628,7 +628,7 @@ class Select implements \Stringable
      * Adds columns to the current query.
      *
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols The columns to select.
-     * @param string $correlationName Correlation name or table alias
+     * @param ?string $correlationName Correlation name or table alias
      * @return $this
      */
     public function columns(array|string|Expr $cols = '*', ?string $correlationName = null): self
@@ -828,7 +828,6 @@ class Select implements \Stringable
 
     /**
      * Validate LEFT joins, and remove it if not exists
-     *
      * @return $this
      */
     protected function _resetJoinLeft(): static
@@ -863,7 +862,6 @@ class Select implements \Stringable
      * Find table name in condition (where, column)
      *
      * @param string|list<\Maho\Db\Expr|\Maho\Db\Select|string>|\Maho\Db\Expr|\Maho\Db\Select $table
-     * @param string|Expr $cond
      */
     protected function _findTableInCond(string|array|\Maho\Db\Expr|\Maho\Db\Select $table, string|Expr|null $cond): bool
     {

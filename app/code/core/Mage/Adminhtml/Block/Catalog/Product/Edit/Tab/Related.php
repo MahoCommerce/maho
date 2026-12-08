@@ -38,8 +38,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Retrieve currently edited product model
-     *
-     * @return Mage_Catalog_Model_Product
      */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -71,7 +69,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Prepare collection
-     *
      * @return $this
      */
     #[\Override]
@@ -96,8 +93,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Checks when this block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -106,7 +101,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Add columns to grid
-     *
      * @return $this
      */
     #[\Override]
@@ -197,11 +191,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Rerieve grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl(): ?string
+    public function getGridUrl(): string
     {
         return $this->getData('grid_url') ?: $this->getUrl('*/*/relatedGrid', ['_current' => true]);
     }

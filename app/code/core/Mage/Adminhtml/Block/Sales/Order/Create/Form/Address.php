@@ -71,7 +71,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Prepare Form and add elements to form
-     *
      * @return $this
      */
     #[\Override]
@@ -190,8 +189,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Return customer address formatted as one-line string
-     *
-     * @return string
      */
     public function getAddressAsString(Mage_Customer_Model_Address $address): ?string
     {

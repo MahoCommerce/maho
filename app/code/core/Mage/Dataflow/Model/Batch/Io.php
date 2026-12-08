@@ -40,7 +40,6 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Init model (required)
-     *
      * @return $this
      */
     public function init(Mage_Dataflow_Model_Batch $object): static

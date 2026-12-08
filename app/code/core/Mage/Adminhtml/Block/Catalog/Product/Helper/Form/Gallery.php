@@ -119,8 +119,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
 
     /**
      * Retrieve attribute field name
-     *
-     * @return string
      */
     public function getAttributeFieldName(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): ?string
     {

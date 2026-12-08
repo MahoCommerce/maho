@@ -36,8 +36,6 @@ class Mage_CatalogInventory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if quantity defined for specified product type
-     *
-     * @param string $productTypeId
      */
     public function isQty(?string $productTypeId): bool
     {

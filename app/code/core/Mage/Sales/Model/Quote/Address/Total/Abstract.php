@@ -44,8 +44,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Retrieve total code name
-     *
-     * @return string
      */
     public function getCode(): ?string
     {
@@ -62,7 +60,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Collect totals process.
-     *
      * @return $this
      */
     public function collect(Mage_Sales_Model_Quote_Address $address): static
@@ -78,7 +75,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Add the totals of this collector to $address
-     *
      * @return $this
      */
     public function fetch(Mage_Sales_Model_Quote_Address $address): static
@@ -165,8 +161,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Getter for row default total
-     *
-     * @return float
      */
     public function getItemRowTotal(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
     {
@@ -178,8 +172,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Getter for row default base total
-     *
-     * @return float
      */
     public function getItemBaseRowTotal(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
     {

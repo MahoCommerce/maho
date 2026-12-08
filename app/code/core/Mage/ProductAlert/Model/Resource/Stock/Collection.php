@@ -67,7 +67,6 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
 
     /**
      * Add status filter
-     *
      * @return $this
      */
     public function addStatusFilter(int $status): static
@@ -79,7 +78,6 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
 
     /**
      * Set order by customer
-     *
      * @return $this
      */
     public function setCustomerOrder(string $sort = 'ASC'): static

@@ -30,8 +30,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
 
     /**
      * Set column to group by
-     *
-     * @param string $column
      * @return $this
      */
     public function setColumnGroupBy(?string $column): static
@@ -42,7 +40,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
 
     /**
      * Load collection
-     *
      * @return $this
      */
     #[\Override]
@@ -76,7 +73,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
 
     /**
      * Merge empty data collection with resource collection
-     *
      * @return $this
      */
     protected function _mergeWithEmptyData(): static
@@ -102,7 +98,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
 
     /**
      * Group data in resource collection
-     *
      * @return $this
      */
     protected function _groupResourceData(): static

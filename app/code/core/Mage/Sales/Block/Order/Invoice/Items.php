@@ -12,8 +12,6 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
 {
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -32,8 +30,6 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
 
     /**
      * Get html of invoice totals block
-     *
-     * @return  string
      */
     public function getInvoiceTotalsHtml(Mage_Sales_Model_Order_Invoice $invoice): ?string
     {
@@ -48,8 +44,6 @@ class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstra
 
     /**
      * Get html of invoice comments block
-     *
-     * @return  string
      */
     public function getInvoiceCommentsHtml(Mage_Sales_Model_Order_Invoice $invoice): ?string
     {

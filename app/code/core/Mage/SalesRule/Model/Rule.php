@@ -206,7 +206,6 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Save/delete coupon
-     *
      * @return $this
      */
     #[\Override]
@@ -233,7 +232,6 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     /**
      * Initialize rule model data from array.
      * Set store labels if applicable.
-     *
      * @return $this
      */
     #[\Override]
@@ -447,8 +445,7 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Set validation result for specific address to results cache
-     *
-     * @return  $this
+     * @return $this
      */
     public function setIsValidForAddress(Mage_Sales_Model_Quote_Address $address, bool $validationResult): static
     {

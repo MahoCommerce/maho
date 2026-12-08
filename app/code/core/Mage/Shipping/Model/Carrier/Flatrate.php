@@ -22,9 +22,6 @@ class Mage_Shipping_Model_Carrier_Flatrate extends Mage_Shipping_Model_Carrier_A
     #[\Override]
     protected bool $_isFixed = true;
 
-    /**
-     * @return Mage_Shipping_Model_Rate_Result|false
-     */
     #[\Override]
     public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|false
     {

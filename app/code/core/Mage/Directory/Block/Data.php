@@ -28,7 +28,6 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
 
     /**
      * @param string|null $type Address type ('shipping' or 'billing') to filter the country list
-     * @return Mage_Directory_Model_Resource_Country_Collection
      */
     public function getCountryCollection(?string $type = null): ?Mage_Directory_Model_Resource_Country_Collection
     {
@@ -72,9 +71,6 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
         return $html;
     }
 
-    /**
-     * @return Mage_Directory_Model_Resource_Region_Collection
-     */
     public function getRegionCollection(): ?Mage_Directory_Model_Resource_Region_Collection
     {
         $collection = $this->getData('region_collection');
@@ -113,9 +109,6 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
         return $html;
     }
 
-    /**
-     * @return string
-     */
     public function getCountryId(): ?string
     {
         $countryId = $this->getData('country_id');
@@ -123,9 +116,6 @@ class Mage_Directory_Block_Data extends Mage_Core_Block_Template
         return $countryId;
     }
 
-    /**
-     * @return string
-     */
     public function getRegionsJs(): ?string
     {
         $regionsJs = $this->getData('regions_js');

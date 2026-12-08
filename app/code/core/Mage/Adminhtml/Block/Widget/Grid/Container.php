@@ -60,17 +60,11 @@ class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Wi
         return $this->getChildHtml('grid');
     }
 
-    /**
-     * @return string
-     */
     protected function getAddButtonLabel(): ?string
     {
         return $this->_addButtonLabel;
     }
 
-    /**
-     * @return string
-     */
     protected function getBackButtonLabel(): ?string
     {
         return $this->_backButtonLabel;

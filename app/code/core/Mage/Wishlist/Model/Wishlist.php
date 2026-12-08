@@ -86,7 +86,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
     /**
      * Load wishlist by customer
      *
-     * @param int|Mage_Customer_Model_Customer $customer
      * @param bool $create Create wishlist if don't exists
      * @return $this
      */
@@ -134,8 +133,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Get wishlist store model object
-     *
-     * @return  Mage_Core_Model_Store
      */
     public function getStore(): ?Mage_Core_Model_Store
     {
@@ -144,8 +141,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Declare wishlist store model
-     *
-     * @return  $this
+     * @return $this
      */
     public function setStore(Mage_Core_Model_Store $store): static
     {
@@ -186,7 +182,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Set random sharing code
-     *
      * @return $this
      */
     public function generateSharingCode(): static
@@ -226,7 +221,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Set customer id
-     *
      * @return $this
      */
     public function setCustomerId(?int $customerId): static
@@ -236,8 +230,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve customer id
-     *
-     * @return int
      */
     public function getCustomerId(): ?int
     {
@@ -368,7 +360,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Mark all wishlist items as deleted (empty wishlist)
-     *
      * @return $this
      */
     public function removeAllItems(): static
@@ -385,8 +376,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Adding item to wishlist
-     *
-     * @return  $this
+     * @return $this
      */
     public function addItem(Mage_Wishlist_Model_Item $item): static
     {
@@ -402,7 +392,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Adds new product to wishlist.
      * Returns new item or string on error.
      *
-     * @param int|Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject|array<string, mixed>|string|null $buyRequest
      */
     public function addNewItem(int|Mage_Catalog_Model_Product|null $product, \Maho\DataObject|array|string|null $buyRequest = null, bool $forciblySetQty = false): Mage_Wishlist_Model_Item|string|null

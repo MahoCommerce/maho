@@ -156,7 +156,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Set only saleable filter
-     *
      * @return $this
      */
     public function setSaleableStatus(?Mage_Catalog_Model_Product $product = null): static
@@ -187,8 +186,8 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Check the products that the grouped link data adds: each must exist and have an allowed type.
      *
-     * @return $this
      * @throws Mage_Core_Exception_Input
+     * @return $this
      */
     #[\Override]
     public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
@@ -258,7 +257,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Save type related data
-     *
      * @return $this
      */
     #[\Override]

@@ -22,9 +22,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Comment extends Mage_Adminhtml_Blo
         return Mage::helper('sales')->__('Order Comment');
     }
 
-    /**
-     * @return string
-     */
     public function getCommentNote(): ?string
     {
         return $this->escapeHtml($this->getQuote()->getCustomerNote());

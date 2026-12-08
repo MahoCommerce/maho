@@ -52,7 +52,6 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Predispatch: should set layout area
-     *
      * @return $this
      */
     #[\Override]
@@ -134,7 +133,6 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Postdispatch: should set last visited url
-     *
      * @return $this
      */
     #[\Override]

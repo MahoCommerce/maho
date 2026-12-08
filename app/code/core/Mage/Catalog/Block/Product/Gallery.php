@@ -22,9 +22,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return Mage_Catalog_Model_Product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
@@ -52,17 +49,11 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return $image;
     }
 
-    /**
-     * @return string
-     */
     public function getImageUrl(): ?string
     {
         return $this->getCurrentImage()->getUrl();
     }
 
-    /**
-     * @return string
-     */
     public function getImageFile(): ?string
     {
         return $this->getCurrentImage()->getFile();
@@ -88,7 +79,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     }
 
     /**
-     * @return false|\Maho\DataObject
      * @throws Exception
      */
     public function getPreviusImage(): Maho\DataObject|false
@@ -108,7 +98,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     }
 
     /**
-     * @return false|\Maho\DataObject
      * @throws Exception
      */
     public function getNextImage(): Maho\DataObject|false
@@ -131,9 +120,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return $next;
     }
 
-    /**
-     * @return false|string
-     */
     public function getPreviusImageUrl(): false|string
     {
         if ($image = $this->getPreviusImage()) {
@@ -142,9 +128,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return false;
     }
 
-    /**
-     * @return false|string
-     */
     public function getNextImageUrl(): false|string
     {
         if ($image = $this->getNextImage()) {

@@ -39,8 +39,8 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
     /**
      * Check the fields, and prepare the location settings and the tax postcode. The resource model refuses a code that another rate uses.
      *
-     * @return $this
      * @throws Mage_Core_Exception_Input with one error for each invalid field
+     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -135,8 +135,8 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
     /**
      * Processing object before delete data
      *
-     * @return $this
      * @throws Mage_Core_Exception_Conflict when a tax rule uses the rate
+     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(): static
@@ -199,7 +199,6 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
 
     /**
      * Deletes all tax rates
-     *
      * @return $this
      */
     public function deleteAllRates(): static
@@ -211,7 +210,6 @@ class Mage_Tax_Model_Calculation_Rate extends Mage_Core_Model_Abstract
 
     /**
      * Load rate model by code
-     *
      * @return $this
      */
     public function loadByCode(string $code): static

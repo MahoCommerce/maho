@@ -23,9 +23,6 @@ abstract class Mage_Core_Controller_Varien_Router_Abstract
         return $this;
     }
 
-    /**
-     * @return Mage_Core_Controller_Varien_Front
-     */
     public function getFront(): ?Mage_Core_Controller_Varien_Front
     {
         return $this->_front;

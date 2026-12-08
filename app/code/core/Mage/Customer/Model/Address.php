@@ -43,7 +43,6 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Declare address customer identifier
-     *
      * @return $this
      */
     public function setCustomerId(?int $id): static
@@ -55,8 +54,6 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Retrieve address customer
-     *
-     * @return Mage_Customer_Model_Customer|false
      */
     public function getCustomer(): false|\Mage_Customer_Model_Customer|null
     {
@@ -72,7 +69,6 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Specify address customer
-     *
      * @return $this
      */
     public function setCustomer(Mage_Customer_Model_Customer $customer): static
@@ -86,7 +82,6 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Delete customer address
-     *
      * @return $this
      */
     #[\Override]
@@ -129,8 +124,6 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Return Entity Type ID
-     *
-     * @return int
      */
     public function getEntityTypeId(): ?int
     {

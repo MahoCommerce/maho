@@ -17,8 +17,6 @@ abstract class Mage_Dataflow_Model_Convert_Adapter_Abstract extends Mage_Dataflo
 
     /**
      * Retrieve resource generic method
-     *
-     * @return object
      */
     public function getResource(): ?object
     {

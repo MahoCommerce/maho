@@ -31,8 +31,6 @@ class Mage_Payment_Block_Info extends Mage_Core_Block_Template
 
     /**
      * Retrieve info model
-     *
-     * @return Mage_Payment_Model_Info
      */
     public function getInfo(): ?Mage_Payment_Model_Info
     {

@@ -21,7 +21,6 @@ class Mage_Core_Model_Resource_Website extends Mage_Core_Model_Resource_Db_Abstr
 
     /**
      * Initialize unique fields
-     *
      * @return $this
      */
     #[\Override]

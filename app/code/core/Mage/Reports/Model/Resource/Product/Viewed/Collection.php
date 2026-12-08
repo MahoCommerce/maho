@@ -19,7 +19,6 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
 
     /**
      * Join fields
-     *
      * @return $this
      */
     #[\Override]
@@ -32,7 +31,6 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
 
     /**
      * Set date range
-     *
      * @return $this
      */
     public function setDateRange(string $from, string $to): static
@@ -73,7 +71,6 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
 
     /**
      * Apply store filter
-     *
      * @return $this
      */
     protected function _applyStoreIds(): static
@@ -84,7 +81,6 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
 
     /**
      * Apply filters
-     *
      * @return $this
      */
     #[\Override]

@@ -28,8 +28,6 @@ class Mage_Adminhtml_Block_Template extends Mage_Core_Block_Template
 
     /**
      * Deleting script tags from string
-     *
-     * @param string $html
      */
     public function maliciousCodeFilter(?string $html): string
     {

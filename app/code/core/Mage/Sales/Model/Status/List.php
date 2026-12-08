@@ -127,7 +127,6 @@ class Mage_Sales_Model_Status_List
 
     /**
      * Clears list from all items
-     *
      * @return $this
      */
     public function clear(): static

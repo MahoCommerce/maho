@@ -299,9 +299,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
      * Get product price with all tax settings processing
      *
      * @param float $price inputted product price
-     * @param bool $includingTax return price include tax flag
+     * @param ?bool $includingTax return price include tax flag
      * @param null|int $ctc customer tax class
-     * @param bool $priceIncludesTax flag that price parameter contain tax
+     * @param ?bool $priceIncludesTax flag that price parameter contain tax
      * @see Mage_Tax_Helper_Data::getPrice()
      */
     protected function _getPrice(

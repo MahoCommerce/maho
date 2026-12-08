@@ -25,7 +25,6 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Returns analytic expression for database column
      *
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
-     * @param string $orderBy
      */
     public function prepareColumn(string $column, string|array|null $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
     {

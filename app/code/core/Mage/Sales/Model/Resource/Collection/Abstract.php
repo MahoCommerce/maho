@@ -35,7 +35,6 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
     /**
      * Add attribute to select result set.
      * Backward compatibility with EAV collection
-     *
      * @return $this
      */
     public function addAttributeToSelect(string $attribute): static
@@ -59,7 +58,6 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
     /**
      * Specify collection select order by attribute value
      * Backward compatibility with EAV collection
-     *
      * @return $this
      */
     public function addAttributeToSort(string $attribute, string $dir = 'asc'): static
@@ -71,7 +69,6 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
     /**
      * Set collection page start and records to show
      * Backward compatibility with EAV collection
-     *
      * @return $this
      */
     public function setPage(int $pageNum, int $pageSize): static
@@ -84,9 +81,6 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
     /**
      * Create all ids retrieving select with limitation
      * Backward compatibility with EAV collection
-     *
-     * @param int $limit
-     * @param int $offset
      */
     protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null): Maho\Db\Select
     {
@@ -117,7 +111,6 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
 
     /**
      * Backward compatibility with EAV collection
-     *
      * @return $this
      */
     public function joinAttribute(string $alias, string $attribute, string $bind, ?string $filter = null, string $joinType = 'inner', ?int $storeId = null): static

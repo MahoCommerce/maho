@@ -17,7 +17,6 @@ class Mage_Adminhtml_System_StoreController extends Mage_Adminhtml_Controller_Ac
 
     /**
      * Init actions
-     *
      * @return $this
      */
     protected function _initAction(): static

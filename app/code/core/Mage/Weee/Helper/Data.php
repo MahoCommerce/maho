@@ -441,8 +441,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns amount to display including taxes
-     *
-     * @return float
      */
     public function getAmountForDisplayInclTaxes(Mage_Catalog_Model_Product $product): float|int
     {
@@ -651,8 +649,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get the total tax applied on weee by unit
-     *
-     * @return float
      */
     public function getTotalTaxAppliedForWeeeTax(Mage_Core_Model_Abstract $item): int|float
     {
@@ -667,8 +663,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get the total tax applied on weee by unit
-     *
-     * @return float
      */
     public function getBaseTotalTaxAppliedForWeeeTax(Mage_Core_Model_Abstract $item): int|float
     {
@@ -683,8 +677,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get the Total tax applied for Weee
-     *
-     * @return float
      */
     public function getTotalRowTaxAppliedForWeeeTax(Mage_Core_Model_Abstract|\Maho\DataObject $item): int|float
     {
@@ -701,7 +693,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Get the Total tax applied in base for Weee
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return float
      */
     public function getBaseTotalRowTaxAppliedForWeeeTax(?\Maho\DataObject $item): int|float
     {

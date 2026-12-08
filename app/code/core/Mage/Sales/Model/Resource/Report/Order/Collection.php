@@ -86,7 +86,6 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
 
     /**
      * Add selected data
-     *
      * @return $this
      */
     #[\Override]

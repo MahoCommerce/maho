@@ -111,8 +111,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Retrieve request object
-     *
-     * @return Mage_Core_Controller_Request_Http
      */
     public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
@@ -121,8 +119,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Retrieve response object
-     *
-     * @return Mage_Core_Controller_Response_Http
      */
     public function getResponse(): ?Mage_Core_Controller_Response_Http
     {
@@ -142,8 +138,7 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Setting flag value
-     *
-     * @return  $this
+     * @return $this
      */
     public function setFlag(string $action, string $flag, bool $value): static
     {
@@ -177,7 +172,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * Load layout by handles(s)
      *
      * @param   array<string>|string|null|false $handles
-     * @return  $this
+     * @return $this
      */
     public function loadLayout(array|false|string|null $handles = null, bool $generateBlocks = true, bool $generateXml = true): static
     {
@@ -206,8 +201,8 @@ abstract class Mage_Core_Controller_Varien_Action
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     public function addActionLayoutHandles(): static
     {
@@ -229,8 +224,8 @@ abstract class Mage_Core_Controller_Varien_Action
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     public function loadLayoutUpdates(): static
     {
@@ -303,8 +298,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Rendering layout
-     *
-     * @return  $this|null
      */
     public function renderLayout(string $output = ''): ?static
     {
@@ -412,7 +405,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Dispatch event before action
-     *
      * @return $this
      */
     public function preDispatch(): static
@@ -576,9 +568,7 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Set redirect url into response
-     *
-     * @param   string $url
-     * @return  $this
+     * @return $this
      */
     protected function _redirectUrl(?string $url): static
     {
@@ -590,7 +580,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * Set redirect into response
      *
      * @param   RouteParams $arguments
-     * @return  $this
+     * @return $this
      */
     protected function _redirect(string $path, array $arguments = []): static
     {
@@ -599,7 +589,7 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * @param   RouteParams $arguments
-     * @return  $this
+     * @return $this
      */
     public function setRedirectWithCookieCheck(string $path, array $arguments = []): static
     {
@@ -609,8 +599,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Redirect to success page
-     *
-     * @param string $defaultUrl
      * @return $this
      */
     protected function _redirectSuccess(?string $defaultUrl): static
@@ -628,8 +616,7 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Redirect to error page
-     *
-     * @return  $this
+     * @return $this
      */
     protected function _redirectError(string $defaultUrl): static
     {
@@ -646,9 +633,7 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Set referer url for redirect in response
-     *
-     * @param   string $defaultUrl
-     * @return  $this
+     * @return $this
      */
     protected function _redirectReferer(?string $defaultUrl = null): static
     {
@@ -663,8 +648,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Identify referer url via all accepted methods (HTTP_REFERER, regular or base64-encoded request param)
-     *
-     * @return string
      */
     protected function _getRefererUrl(): ?string
     {
@@ -686,8 +669,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Check url to be used as internal
-     *
-     * @param   string $url
      */
     protected function _isUrlInternal(?string $url): bool
     {
@@ -886,8 +867,7 @@ abstract class Mage_Core_Controller_Varien_Action
      * Declare headers and content file in response for file download
      *
      * @param string|DownloadContent $content
-     * @param string $contentType
-     * @param int $contentLength    explicit content length, if strlen($content) isn't applicable
+     * @param ?int $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this
      */
     protected function _prepareDownloadResponse(

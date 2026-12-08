@@ -12,8 +12,6 @@ class Mage_Catalog_Block_Product_View_Options_Type_File extends Mage_Catalog_Blo
 {
     /**
      * Returns info of file
-     *
-     * @return \Maho\DataObject
      */
     public function getFileInfo(): ?Maho\DataObject
     {

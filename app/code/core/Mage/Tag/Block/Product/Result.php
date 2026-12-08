@@ -14,9 +14,6 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
 {
     protected ?Mage_Tag_Model_Resource_Product_Collection $_productCollection = null;
 
-    /**
-     * @return Mage_Tag_Model_Tag
-     */
     public function getTag(): ?Mage_Tag_Model_Tag
     {
         return Mage::registry('current_tag');
@@ -85,7 +82,6 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getResultCount(): ?int

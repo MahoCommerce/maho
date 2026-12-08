@@ -23,9 +23,6 @@ class Mage_Downloadable_Block_Sales_Order_Item_Renderer_Downloadable extends Mag
         return $this->_purchasedLinks;
     }
 
-    /**
-     * @return string
-     */
     public function getLinksTitle(): ?string
     {
         if ($this->_purchasedLinks->getLinkSectionTitle()) {

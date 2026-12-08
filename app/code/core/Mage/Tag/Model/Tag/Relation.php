@@ -37,7 +37,6 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
 
     /**
      * Init indexing process after tag data commit
-     *
      * @return $this
      */
     #[\Override]
@@ -56,8 +55,6 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
      * Load relation by Product (optional), tag, customer and store
      *
      * @param int|array<int|string>|null $productId
-     * @param int $tagId
-     * @param int $customerId
      * @return $this
      */
     public function loadByTagCustomer(int|array|null $productId, int|string|null $tagId, ?int $customerId, ?int $storeId = null): static
@@ -102,7 +99,6 @@ class Mage_Tag_Model_Tag_Relation extends Mage_Core_Model_Abstract
 
     /**
      * Deactivate tag relations (using current settings)
-     *
      * @return $this
      */
     public function deactivate(): static

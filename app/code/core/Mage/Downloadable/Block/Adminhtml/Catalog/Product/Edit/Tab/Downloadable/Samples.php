@@ -23,8 +23,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
 
     /**
      * Get model of the product that is being edited
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -33,8 +31,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
 
     /**
      * Check block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -113,8 +109,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
 
     /**
      * Retrieve Default samples title
-     *
-     * @return string
      */
     public function getSamplesTitle(): ?string
     {

@@ -199,7 +199,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Retrieve used product attributes
      *
-     * @param  Mage_Catalog_Model_Product $product
      * @return Mage_Catalog_Model_Resource_Eav_Attribute[]
      */
     public function getUsedProductAttributes(?Mage_Catalog_Model_Product $product = null): ?array
@@ -350,8 +349,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Retrieve related products collection
-     *
-     * @param  Mage_Catalog_Model_Product $product
      */
     public function getUsedProductCollection(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection
     {
@@ -410,7 +407,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Before save process
-     *
      * @return $this
      */
     #[\Override]
@@ -445,7 +441,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Save configurable product depended data
-     *
      * @return $this
      */
     #[\Override]
@@ -507,8 +502,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check whether the product is available for sale
      * is alias to isSalable for compatibility
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function getIsSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
@@ -680,8 +673,8 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check if product can be bought
      *
-     * @return $this
      * @throws Mage_Core_Exception
+     * @return $this
      */
     #[\Override]
     public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): static
@@ -742,8 +735,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Check is virtual product
-     *
-     * @return bool
      */
     #[\Override]
     public function isVirtual(?Mage_Catalog_Model_Product $product = null): ?bool
@@ -784,8 +775,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Return product weight based on simple product
      * weight or configurable product weight
-     *
-     * @return float
      */
     #[\Override]
     public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
@@ -805,7 +794,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Implementation of product specify logic of which product needs to be assigned to option.
      * For example if product which was added to option already removed from catalog.
-     *
      * @return $this
      */
     #[\Override]

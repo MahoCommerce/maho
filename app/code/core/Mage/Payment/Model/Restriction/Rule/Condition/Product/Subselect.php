@@ -42,7 +42,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
      * @return ConditionArray
      */
     #[\Override]
-    public function asArray(array $arrAttributes = []): ?array
+    public function asArray(array $arrAttributes = []): array
     {
         $out = parent::asArray();
         $out['attribute'] = $this->getAttribute();
@@ -66,7 +66,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
 
     /**
      * Load attribute options
-     *
      * @return $this
      */
     #[\Override]
@@ -81,7 +80,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
 
     /**
      * Load operator options
-     *
      * @return $this
      */
     #[\Override]

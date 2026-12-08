@@ -33,7 +33,6 @@ class Mage_Adminhtml_Block_Report_Product_Viewed_Grid extends Mage_Adminhtml_Blo
 
     /**
      * Custom columns preparation
-     *
      * @return $this
      */
     #[\Override]
@@ -86,7 +85,6 @@ class Mage_Adminhtml_Block_Report_Product_Viewed_Grid extends Mage_Adminhtml_Blo
 
     /**
      * Don't use orders in collection
-     *
      * @return $this
      */
     #[\Override]

@@ -24,8 +24,6 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * Get logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
     public function getCustomer(): ?Mage_Customer_Model_Customer
     {
@@ -48,8 +46,6 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
 
     /**
      * Retrieve sales quote model
-     *
-     * @return Mage_Sales_Model_Quote
      */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
@@ -64,8 +60,6 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
         return Mage::getSingleton('customer/session')->isLoggedIn();
     }
 
-    /**
-     */
     public function getCountryCollection(): Mage_Directory_Model_Resource_Country_Collection
     {
         if (!$this->_countryCollection) {
@@ -75,8 +69,6 @@ abstract class Mage_Checkout_Block_Onepage_Abstract extends Mage_Core_Block_Temp
         return $this->_countryCollection;
     }
 
-    /**
-     */
     public function getRegionCollection(): Mage_Directory_Model_Resource_Region_Collection
     {
         if (!$this->_regionCollection) {

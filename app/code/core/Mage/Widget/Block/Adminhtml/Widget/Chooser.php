@@ -27,8 +27,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Chooser source URL getter
-     *
-     * @return string
      */
     public function getSourceUrl(): ?string
     {
@@ -37,8 +35,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Chooser form element getter
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
     public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
@@ -87,8 +83,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Unique identifier for block that uses Chooser
-     *
-     * @return string
      */
     public function getUniqId(): ?string
     {
@@ -97,8 +91,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Form element fieldset id getter for working with form in chooser
-     *
-     * @return string
      */
     public function getFieldsetId(): ?string
     {

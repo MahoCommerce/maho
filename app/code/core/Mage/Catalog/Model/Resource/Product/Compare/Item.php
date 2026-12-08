@@ -66,7 +66,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Clean compare table
-     *
      * @return $this
      */
     public function clean(): static
@@ -99,7 +98,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Purge visitor data after customer logout
-     *
      * @return $this
      */
     public function purgeVisitorByCustomer(Mage_Catalog_Model_Product_Compare_Item $object): static
@@ -121,7 +119,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
     /**
      * Update (Merge) customer data from visitor
      * After Login process
-     *
      * @return $this
      */
     public function updateCustomerFromVisitor(Mage_Catalog_Model_Product_Compare_Item $object): static
@@ -191,7 +188,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Clear compare items by visitor and/or customer
-     *
      * @return $this
      */
     public function clearItems(?int $visitorId = null, ?int $customerId = null): static

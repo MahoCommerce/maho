@@ -43,7 +43,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
 
     /**
      * Set filter by customer
-     *
      * @return $this
      */
     public function setCustomerFilter(Mage_Customer_Model_Customer $customer): static
@@ -74,7 +73,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
 
     /**
      * Before load action
-     *
      * @return $this
      */
     #[\Override]

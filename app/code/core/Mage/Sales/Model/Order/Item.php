@@ -102,7 +102,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Prepare data before save
-     *
      * @return $this
      */
     #[\Override]
@@ -120,9 +119,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set parent item
-     *
-     * @param   Mage_Sales_Model_Order_Item $item
-     * @return  $this
+     * @return $this
      */
     public function setParentItem(?Mage_Sales_Model_Order_Item $item): static
     {
@@ -262,8 +259,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Declare order
-     *
-     * @return  $this
+     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -276,8 +272,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve order model object
-     *
-     * @return Mage_Sales_Model_Order
      */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
@@ -370,7 +364,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Cancel order item
-     *
      * @return $this
      */
     public function cancel(): static
@@ -413,8 +406,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Redeclare getter for back compatibility
-     *
-     * @return float
      */
     public function getOriginalPrice(): ?float
     {
@@ -594,8 +585,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -617,8 +606,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Get the discount amount applied on weee in base
-     *
-     * @return float
      */
     public function getBaseDiscountAppliedForWeeeTax(): ?float
     {
@@ -638,8 +625,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Get the discount amount applied on Weee
-     *
-     * @return float
      */
     public function getDiscountAppliedForWeeeTax(): ?float
     {

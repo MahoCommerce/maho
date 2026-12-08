@@ -12,7 +12,6 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
 {
     /**
      * Add wishlist conditions to collection
-     *
      * @return $this
      */
     #[\Override]
@@ -24,7 +23,6 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
 
     /**
      * Preparing global layout
-     *
      * @return $this
      */
     #[\Override]

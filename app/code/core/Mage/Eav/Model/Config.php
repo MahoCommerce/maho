@@ -89,7 +89,6 @@ class Mage_Eav_Model_Config
 
     /**
      * Reset object state
-     *
      * @return $this
      */
     public function clear(): static
@@ -202,7 +201,6 @@ class Mage_Eav_Model_Config
     }
 
     /**
-     * @param int $storeId
      * @throws Exception
      */
     protected function _loadEntityAttributes(Mage_Eav_Model_Entity_Type $entityType, ?int $storeId): void
@@ -253,7 +251,6 @@ class Mage_Eav_Model_Config
     }
 
     /**
-     * @param int $storeId
      * @return bool true if successfully loaded from cache, false otherwise
      * @throws Exception
      */
@@ -410,10 +407,6 @@ class Mage_Eav_Model_Config
     /**
      * Default attributes are loaded only on getAttribute(...) call to avoid infinite loading loop between
      * Entity_Type->getEntity() which itself requires this class and re-triggers loading.
-     *
-     * @param string $attributeCode
-     * @param int $storeId
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
     protected function _getDefaultAttributeIfExists(Mage_Eav_Model_Entity_Type $entityType, ?string $attributeCode, ?int $storeId): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {

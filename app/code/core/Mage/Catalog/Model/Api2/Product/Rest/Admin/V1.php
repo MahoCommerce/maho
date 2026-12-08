@@ -339,8 +339,6 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Check if attribute is allowed
-     *
-     * @param array $attributes
      */
     protected function _isAllowedAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?array $attributes = null): bool
     {

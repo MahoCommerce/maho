@@ -114,7 +114,6 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
     }
 
     /**
-     * @param Node $node
      * @return $this
      */
     public function delete(?Node $node): static

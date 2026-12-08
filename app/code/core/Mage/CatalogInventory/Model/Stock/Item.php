@@ -112,8 +112,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Product Id data wrapper
-     *
-     * @return int
      */
     public function getProductId(): ?int
     {
@@ -134,8 +132,7 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Subtract quote item quantity
-     *
-     * @return  $this
+     * @return $this
      */
     public function subtractQty(?float $qty): static
     {
@@ -155,7 +152,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add quantity process
-     *
      * @return $this
      */
     public function addQty(float $qty): static
@@ -289,8 +285,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Quantity Increments data wrapper
-     *
-     * @return float|false
      */
     public function getQtyIncrements(): float|false
     {
@@ -311,8 +305,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve backorders status
-     *
-     * @return int
      */
     public function getBackorders(): ?int
     {
@@ -553,8 +545,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Check qty increments
-     *
-     * @param int|float $qty
      */
     public function checkQtyIncrements(int|float|string|null $qty): \Maho\DataObject
     {
@@ -587,7 +577,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add join for catalog in stock field to product collection
-     *
      * @return $this
      */
     public function addCatalogInventoryToProductCollection(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
@@ -598,7 +587,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add error to Quote Item
-     *
      * @return $this
      */
     protected function _addQuoteItemError(
@@ -616,7 +604,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Before save prepare process
-     *
      * @return $this
      */
     #[\Override]
@@ -700,7 +687,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add product data to stock item
-     *
      * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
@@ -728,8 +714,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve stock qty whether product is composite or no
-     *
-     * @return float
      */
     public function getStockQty(): ?float
     {
@@ -780,7 +764,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set whether index events should be processed immediately
-     *
      * @return $this
      */
     public function setProcessIndexEvents(bool $process = true): static
@@ -791,7 +774,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Callback function which called after transaction commit in resource model
-     *
      * @return $this
      */
     #[\Override]

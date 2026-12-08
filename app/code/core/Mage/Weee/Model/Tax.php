@@ -239,8 +239,6 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Get discount percentage for a product
-     *
-     * @return int
      */
     protected function _getDiscountPercentForProduct(Mage_Catalog_Model_Product $product): int|float
     {
@@ -258,7 +256,6 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Update discounts for FPT amounts of all products
-     *
      * @return $this
      */
     public function updateDiscountPercents(): static
@@ -269,7 +266,6 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Update discounts for FPT amounts base on products condiotion
-     *
      * @return $this
      */
     public function updateProductsDiscountPercent(Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int $products): static

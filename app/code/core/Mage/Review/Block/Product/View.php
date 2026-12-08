@@ -49,7 +49,6 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
     }
 
     /**
-     * @return Mage_Review_Model_Resource_Review_Collection
      * @throws Mage_Core_Model_Store_Exception|Mage_Core_Exception
      */
     public function getReviewsCollection(): ?\Mage_Review_Model_Resource_Review_Collection

@@ -22,7 +22,6 @@ class Mage_Page_Model_Config
 
     /**
      * Initialize page layouts list
-     *
      * @return $this
      */
     protected function _initPageLayouts(): static

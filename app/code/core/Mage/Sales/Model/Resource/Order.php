@@ -41,7 +41,6 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
 
     /**
      * Init virtual grid records for entity
-     *
      * @return $this
      */
     #[\Override]
@@ -110,8 +109,6 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
 
     /**
      * Retrieve order_increment_id by order_id
-     *
-     * @return string
      */
     public function getIncrementId(int $orderId): ?string
     {

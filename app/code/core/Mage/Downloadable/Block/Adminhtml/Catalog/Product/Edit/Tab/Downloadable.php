@@ -28,8 +28,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable ex
 
     /**
      * Check is readonly block
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -38,8 +36,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable ex
 
     /**
      * Retrieve product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {

@@ -22,8 +22,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Grouped extends Mage_Checkout_Block
 
     /**
      * Get item grouped product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getGroupedProduct(): ?Mage_Catalog_Model_Product
     {

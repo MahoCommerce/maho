@@ -27,8 +27,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Retireve associated with element attribute object
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
     public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
@@ -37,8 +35,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Retrieve associated attribute code
-     *
-     * @return string
      */
     public function getAttributeCode(): ?string
     {
@@ -103,7 +99,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Disable field in default value using case
-     *
      * @return $this
      */
     public function checkFieldDisable(): static

@@ -20,8 +20,7 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * Apply all catalog price rules for specific product
-     *
-     * @return  $this
+     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_save_commit_after', area: 'adminhtml', type: 'singleton')]
     public function applyAllRulesOnProduct(Maho\Event\Observer $observer): static
@@ -40,8 +39,7 @@ class Mage_CatalogRule_Model_Observer
     /**
      * Apply all price rules for current date.
      * Handle catalog_product_import_after event
-     *
-     * @return  $this
+     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_import_after', area: 'adminhtml', type: 'singleton')]
     public function applyAllRules(Maho\Event\Observer $observer): static
@@ -84,8 +82,7 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * Preload all price rules for all items in quote
-     *
-     * @return  $this
+     * @return $this
      */
     #[Maho\Config\Observer('sales_quote_collect_totals_before', area: 'frontend', type: 'singleton', id: 'preload_price_rules')]
     #[Maho\Config\Observer('sales_quote_collect_totals_before', area: 'api', type: 'singleton', id: 'preload_price_rules')]
@@ -132,8 +129,7 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * Apply catalog price rules to product on frontend
-     *
-     * @return  $this
+     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'frontend', type: 'singleton')]
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'api', type: 'singleton')]
@@ -179,8 +175,7 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * Apply catalog price rules to product in admin
-     *
-     * @return  $this
+     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'adminhtml', type: 'singleton')]
     #[Maho\Config\Observer('catalog_product_get_final_price', area: 'crontab', type: 'singleton')]
@@ -226,7 +221,6 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * Calculate price using catalog price rules of configurable product
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_product_type_configurable_price', type: 'singleton')]
@@ -263,8 +257,7 @@ class Mage_CatalogRule_Model_Observer
      * Update include interval 3 days - current day - 1 days before + 1 days after
      * This method is called from cron process, cron is working in UTC time and
      * we should generate data for interval -1 day ... +1 day
-     *
-     * @return  $this
+     * @return $this
      */
     #[Maho\Config\CronJob('catalogrule_apply_all', schedule: '0 1 * * *')]
     public function dailyCatalogUpdate(Maho\Event\Observer $observer): static
@@ -288,7 +281,6 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * Calculate minimal final price with catalog rule price
-     *
      * @return $this
      */
     #[Maho\Config\Observer('prepare_catalog_product_price_index_table', type: 'singleton')]
@@ -368,7 +360,6 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * After save attribute if it is not used for promo rules already check rules for containing this attribute
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml', type: 'singleton')]
@@ -385,7 +376,6 @@ class Mage_CatalogRule_Model_Observer
 
     /**
      * After delete attribute check rules that contains deleted attribute
-     *
      * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_delete_after', area: 'adminhtml', type: 'singleton')]
@@ -401,8 +391,8 @@ class Mage_CatalogRule_Model_Observer
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     #[Maho\Config\Observer('prepare_catalog_product_collection_prices', area: 'frontend', type: 'singleton')]
     public function prepareCatalogProductCollectionPrices(\Maho\Event\Observer $observer): static

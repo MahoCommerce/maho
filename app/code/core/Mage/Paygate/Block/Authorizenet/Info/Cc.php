@@ -36,8 +36,6 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
 
     /**
      * Retrieve card info object
-     *
-     * @return Mage_Payment_Model_Info
      */
     #[\Override]
     public function getInfo(): ?Mage_Payment_Model_Info
@@ -69,7 +67,6 @@ class Mage_Paygate_Block_Authorizenet_Info_Cc extends Mage_Payment_Block_Info_Cc
      * Set checkout progress information block flag
      * to avoid showing credit card information from payment quote
      * in Previously used card information block
-     *
      * @return $this
      */
     public function setCheckoutProgressBlock(bool $flag): static

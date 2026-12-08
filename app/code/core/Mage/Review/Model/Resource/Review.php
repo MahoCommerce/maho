@@ -72,7 +72,6 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Perform actions before object save
-     *
      * @return $this
      */
     #[\Override]
@@ -92,8 +91,8 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Perform actions after object save
      *
-     * @return $this
      * @throws Doctrine\DBAL\Exception
+     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -157,8 +156,8 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Perform actions after object load
      *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
+     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
@@ -178,7 +177,6 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Action before delete
-     *
      * @return $this
      */
     #[\Override]
@@ -194,7 +192,6 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Perform actions after object delete
-     *
      * @return $this
      */
     public function afterDeleteCommit(Mage_Core_Model_Abstract $object): static
@@ -232,10 +229,6 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Retrieves total reviews
-     *
-     * @param int $entityPkValue
-     * @param int $storeId
-     * @return string
      */
     public function getTotalReviews(?int $entityPkValue, bool $approvedOnly = false, ?int $storeId = 0): ?string
     {
@@ -400,7 +393,6 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
     /**
      * Delete reviews by product id.
      * Better to call this method in transaction, because operation performed on two separated tables
-     *
      * @return $this
      */
     public function deleteReviewsByProductId(int $productId): static
