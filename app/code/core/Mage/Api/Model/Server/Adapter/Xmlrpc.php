@@ -90,7 +90,7 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
         $this->getController()->getResponse()
             ->clearHeaders()
             ->setHeader('Content-Type', 'text/xml; charset=' . $apiConfigCharset)
-            ->setBody($this->_xmlRpc->handle());
+            ->setBody((string) $this->_xmlRpc->handle());
         return $this;
     }
 

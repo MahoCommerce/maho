@@ -206,8 +206,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
             : Mage::helper('api')->getServiceUrl('*/*/*');
 
         if ($withAuth) {
-            $phpAuthUser = rawurlencode($this->getController()->getRequest()->getServer('PHP_AUTH_USER', false));
-            $phpAuthPw = rawurlencode($this->getController()->getRequest()->getServer('PHP_AUTH_PW', false));
+            $phpAuthUser = rawurlencode((string) $this->getController()->getRequest()->getServer('PHP_AUTH_USER', ''));
+            $phpAuthPw = rawurlencode((string) $this->getController()->getRequest()->getServer('PHP_AUTH_PW', ''));
             $scheme = rawurlencode($this->getController()->getRequest()->getScheme());
 
             if ($phpAuthUser && $phpAuthPw) {
