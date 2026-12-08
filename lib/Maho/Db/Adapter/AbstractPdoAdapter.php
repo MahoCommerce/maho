@@ -36,7 +36,7 @@ use Maho\Db\Statement\Pdo\Mysql as Statement;
  * @phpstan-import-type DdlCacheValue from AdapterInterface
  * @phpstan-import-type ConnectionConfig from AdapterInterface
  */
-abstract class AbstractPdoAdapter implements AdapterInterface
+abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksInterface
 {
     // Numeric data type constants
     public const int INT_TYPE = 0;
@@ -105,6 +105,12 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      * Current Transaction Level
      */
     protected int $_transactionLevel = 0;
+
+    // The server rolled back the transaction. Keep the level until the caller calls rollBack() for each level.
+    protected ?\Throwable $_transactionRollbackCause = null;
+
+    /** @var list<callable> */
+    protected array $_transactionCallbacks = [];
 
     /**
      * Set attribute to connection flag
@@ -239,6 +245,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function getConnection(): Connection
     {
+        $this->_assertTransactionUsable();
         $this->_connect();
         return $this->_connection;
     }
@@ -256,10 +263,17 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             \Mage::log('Closed a connection with an open transaction, discarding it', \Mage::LOG_WARNING);
         }
 
+        $this->_disconnect();
+        $this->_transactionLevel = 0;
+        $this->_transactionRollbackCause = null;
+        $this->_transactionCallbacks = [];
+    }
+
+    protected function _disconnect(): void
+    {
         $this->_connection?->close();
         $this->_connection = null;
         $this->_connectionFlagsSet = false;
-        $this->_transactionLevel = 0;
     }
 
     /**
@@ -308,6 +322,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function beginTransaction(): static
     {
+        $this->_assertTransactionUsable();
         if ($this->_transactionLevel === 0) {
             $this->_debugTimer();
             $this->_connect();
@@ -334,13 +349,38 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function commit(): static
     {
+        $callbacks = [];
         if ($this->_transactionLevel === 1) {
+            if ($this->_transactionRollbackCause !== null) {
+                $cause = $this->_transactionRollbackCause;
+                $this->_finishImplicitRollback();
+                throw new \RuntimeException('The database rolled back the transaction before commit', 0, $cause);
+            }
             $this->_debugTimer();
-            $this->_connection->commit();
+            try {
+                $this->_connection->commit();
+            } catch (\Throwable $e) {
+                // DBAL forgets the transaction when the COMMIT fails, but the database can still hold it open.
+                try {
+                    $native = $this->_connection->getNativeConnection();
+                    if ($native instanceof \PDO && $native->inTransaction()) {
+                        $native->rollBack();
+                    }
+                } catch (\Throwable) {
+                    $this->_disconnect();
+                }
+                $this->_finishImplicitRollback();
+                throw $e;
+            }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'COMMIT');
+            $callbacks = $this->_transactionCallbacks;
+            $this->_transactionCallbacks = [];
         }
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
+        }
+        foreach ($callbacks as $callback) {
+            $callback();
         }
         return $this;
     }
@@ -349,14 +389,77 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     public function rollBack(): static
     {
         if ($this->_transactionLevel === 1) {
+            if ($this->_transactionRollbackCause !== null) {
+                $this->_finishImplicitRollback();
+                return $this;
+            }
             $this->_debugTimer();
             $this->_connection->rollBack();
             $this->_debugStat(self::DEBUG_TRANSACTION, 'ROLLBACK');
         }
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
+            if ($this->_transactionLevel === 0) {
+                $this->_transactionCallbacks = [];
+            }
         }
         return $this;
+    }
+
+    #[\Override]
+    public function addCommitCallback(callable $callback): void
+    {
+        if ($this->_transactionLevel > 0) {
+            $this->_transactionCallbacks[] = $callback;
+        } else {
+            $callback();
+        }
+    }
+
+    protected function _assertTransactionUsable(): void
+    {
+        if ($this->_transactionRollbackCause !== null) {
+            throw new \RuntimeException('The database rolled back the transaction. Roll back before continuing.', 0, $this->_transactionRollbackCause);
+        }
+    }
+
+    protected function _finishImplicitRollback(): void
+    {
+        try {
+            $this->_rollBackInvalidatedConnection();
+        } catch (\Throwable $e) {
+            $this->closeConnection();
+            throw $e;
+        } finally {
+            $this->_transactionRollbackCause = null;
+            $this->_transactionLevel = 0;
+            $this->_transactionCallbacks = [];
+        }
+    }
+
+    protected function _rollBackInvalidatedConnection(): void
+    {
+        try {
+            // DBAL also needs to clear its own transaction state.
+            $this->_connection?->rollBack();
+        } catch (\Throwable $e) {
+            if (!$this->_isNoActiveTransaction($e)) {
+                $this->_disconnect();
+                throw $e;
+            }
+        }
+    }
+
+    private function _isNoActiveTransaction(\Throwable $error): bool
+    {
+        for ($e = $error; $e !== null; $e = $e->getPrevious()) {
+            if ($e instanceof \Doctrine\DBAL\Exception\NoActiveTransaction
+                || ($e instanceof \PDOException && $e->getMessage() === 'There is no active transaction')
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     #[\Override]
@@ -2093,6 +2196,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      */
     protected function _applySurgicalColumnModification(string $tableName, string $columnName, array $definition, ?string $schemaName = null): void
     {
+        $this->_assertTransactionUsable();
         $this->_connect();
         $schemaManager = $this->_connection->createSchemaManager();
         $comparator = $schemaManager->createComparator();

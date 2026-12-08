@@ -367,6 +367,12 @@ class Mage_Cron_Model_Observer
             return;
         }
         try {
+            $resource = Mage::getSingleton('core/resource');
+            try {
+                \Maho\Db\TransactionCleanup::rollBackOpenTransactions($resource);
+            } catch (\Throwable) {
+                \Maho\Db\TransactionCleanup::assertIdle($resource);
+            }
             $schedule->setStatus(Mage_Cron_Model_Schedule::STATUS_ERROR)
                 ->setMessages("{$error['message']} in {$error['file']}:{$error['line']}")
                 ->setFinishedAt(Mage::app()->getLocale()->formatDateForDb('now'))
@@ -437,6 +443,7 @@ class Mage_Cron_Model_Observer
      */
     protected function _executeScheduledJob(Mage_Cron_Model_Schedule $schedule, callable $callback, bool $isAlways = false): self
     {
+        \Maho\Db\TransactionCleanup::assertIdle(Mage::getSingleton('core/resource'));
         if (!$isAlways) {
             $scheduleLifetime = Mage::getStoreConfig(self::XML_PATH_SCHEDULE_LIFETIME) * 60;
             $now = time();
@@ -486,6 +493,7 @@ class Mage_Cron_Model_Observer
                 $jobService->recordError($schedule, $e);
             }
 
+            \Maho\Db\TransactionCleanup::assertIdle(Mage::getSingleton('core/resource'));
             $schedule->save();
         } finally {
             $jobService->releaseLock($jobCode);

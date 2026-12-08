@@ -93,6 +93,7 @@ final class QueueManager
                 ['*' => [self::TRANSPORT_DB]],
                 new ServiceLocator([self::TRANSPORT_DB => self::dbTransport()]),
             )),
+            new TransactionCleanupMiddleware(),
             new HandleMessageMiddleware(HandlerRegistry::handlersLocator()),
         ]);
     }

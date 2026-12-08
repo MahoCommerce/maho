@@ -69,6 +69,7 @@
 "Success","Success"
 "Success History Lifetime","Success History Lifetime"
 "The cron job %s is already running.","The cron job %s is already running."
+"The cron job left a transaction open","The cron job left a transaction open"
 "Timed out","Timed out"
 "Too late for the schedule.","Too late for the schedule."
 "Total of %d cron job(s) were disabled.","Total of %d cron job(s) were disabled."
