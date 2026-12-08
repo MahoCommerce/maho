@@ -90,7 +90,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Combine extends Mage_Rule_Mo
      * Override to ensure rule is properly set on conditions
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         parent::loadArray($arr, $key);
 

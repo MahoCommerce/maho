@@ -41,17 +41,6 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
     #[\Override]
     protected string $_mapRenderer = 'msrp_noform';
 
-    /**
-     * Retrieve url for adding product to wishlist with params
-     *
-     * @param Mage_Catalog_Model_Product $product
-     */
-    #[\Override]
-    public function getAddToWishlistUrl($product): string
-    {
-        return $this->getAddToWishlistUrlCustom($product);
-    }
-
     #[\Override]
     protected function _prepareLayout(): static
     {

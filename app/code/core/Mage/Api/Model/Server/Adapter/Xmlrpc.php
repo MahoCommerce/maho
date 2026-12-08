@@ -21,11 +21,10 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
     /**
      * Set handler class name for webservice
      *
-     * @param string $handler
      * @return $this
      */
     #[\Override]
-    public function setHandler($handler): static
+    public function setHandler(string $handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -100,7 +99,7 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
      * @param string $message
      */
     #[\Override]
-    public function fault($code, $message): never
+    public function fault(mixed $code, mixed $message): never
     {
         throw new Laminas\XmlRpc\Server\Exception\RuntimeException($message, $code);
     }

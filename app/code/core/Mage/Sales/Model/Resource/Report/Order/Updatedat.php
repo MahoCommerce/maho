@@ -21,12 +21,10 @@ class Mage_Sales_Model_Resource_Report_Order_Updatedat extends Mage_Sales_Model_
     /**
      * Aggregate Orders data by order updated at
      *
-     * @param mixed $from
-     * @param mixed $to
      * @return $this
      */
     #[\Override]
-    public function aggregate($from = null, $to = null): static
+    public function aggregate(DateTime|DateTimeImmutable|string|int|null $from = null, DateTime|DateTimeImmutable|string|int|null $to = null): static
     {
         return $this->_aggregateByField('updated_at', $from, $to);
     }

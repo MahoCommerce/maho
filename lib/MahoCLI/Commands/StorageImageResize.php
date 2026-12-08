@@ -87,7 +87,9 @@ class StorageImageResize extends BaseMahoCommand
             $count = 0;
             $failed = [];
             if ($jobCount === 1) {
-                $count = $resizer->createFiles($name, $files, $settingsList, $existing, fn() => $progress->advance(), function (string $file) use (&$failed): void {
+                $count = $resizer->createFiles($name, $files, $settingsList, $existing, function () use ($progress): void {
+                    $progress->advance();
+                }, function (string $file) use (&$failed): void {
                     $failed[] = $file;
                 });
             } else {
@@ -157,7 +159,9 @@ class StorageImageResize extends BaseMahoCommand
         $progress->start();
         $failed = [];
         if ($jobCount === 1) {
-            $failed = $this->readSizes($paths, fn() => $progress->advance());
+            $failed = $this->readSizes($paths, function () use ($progress): void {
+                $progress->advance();
+            });
         } else {
             $this->runJobs(
                 $progress,
@@ -212,7 +216,9 @@ class StorageImageResize extends BaseMahoCommand
 
         $failed = $this->readSizes(
             array_map(strval(...), array_values($paths)),
-            fn() => $io->writeln(self::JOB_ITEM_LINE, OutputInterface::OUTPUT_RAW),
+            function () use ($io): void {
+                $io->writeln(self::JOB_ITEM_LINE, OutputInterface::OUTPUT_RAW);
+            },
         );
         $io->writeln(self::JOB_RESULT_PREFIX . Mage::helper('core')->jsonEncode(['failed' => $failed]), OutputInterface::OUTPUT_RAW);
 
@@ -239,7 +245,9 @@ class StorageImageResize extends BaseMahoCommand
             array_map(strval(...), array_values($part['files'])),
             null,
             array_fill_keys(array_map(strval(...), $part['existing']), true),
-            fn() => $io->writeln(self::JOB_ITEM_LINE, OutputInterface::OUTPUT_RAW),
+            function () use ($io): void {
+                $io->writeln(self::JOB_ITEM_LINE, OutputInterface::OUTPUT_RAW);
+            },
             function (string $file) use (&$failed): void {
                 $failed[] = $file;
             },

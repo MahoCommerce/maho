@@ -639,7 +639,7 @@ class Mage_Sales_Service_Order
      */
     protected function sendNewOrderEmail(Order $order): void
     {
-        $this->sendSafely(fn() => $order->queueNewOrderEmail());
+        $this->sendSafely(fn(): Order => $order->queueNewOrderEmail());
     }
 
     /**
@@ -647,7 +647,7 @@ class Mage_Sales_Service_Order
      */
     protected function sendPaymentFailedEmail(\Mage_Sales_Model_Quote $quote, string $message): void
     {
-        $this->sendSafely(fn() => Mage::helper('checkout')->sendPaymentFailedEmail($quote, $message));
+        $this->sendSafely(fn(): Mage_Checkout_Helper_Data => Mage::helper('checkout')->sendPaymentFailedEmail($quote, $message));
     }
 
     private function getCartService(): Mage_Checkout_Service_Cart
@@ -1011,7 +1011,7 @@ class Mage_Sales_Service_Order
             ->setIsCustomerNotified($notifyCustomer)
             ->setIsVisibleOnFront($visibleOnFront);
         $order->save();
-        $this->sendSafely(fn() => $order->sendOrderUpdateEmail($notifyCustomer, trim(strip_tags($note))));
+        $this->sendSafely(fn(): Order => $order->sendOrderUpdateEmail($notifyCustomer, trim(strip_tags($note))));
 
         return $order;
     }
@@ -1103,7 +1103,7 @@ class Mage_Sales_Service_Order
         // Newest first, as the admin shows them. The collection loads in that order, but a
         // comment added in this request sits at its end, so sort again.
         $history = array_values($order->getStatusHistoryCollection()->getItems());
-        usort($history, fn(Mage_Sales_Model_Order_Status_History $a, Mage_Sales_Model_Order_Status_History $b) => [(string) $b->getCreatedAt(), (int) $b->getId()] <=> [(string) $a->getCreatedAt(), (int) $a->getId()]);
+        usort($history, fn(Mage_Sales_Model_Order_Status_History $a, Mage_Sales_Model_Order_Status_History $b): int => [(string) $b->getCreatedAt(), (int) $b->getId()] <=> [(string) $a->getCreatedAt(), (int) $a->getId()]);
 
         foreach ($history as $status) {
             if ($visibleOnly && ($status->isDeleted() || !$status->getIsVisibleOnFront())) {

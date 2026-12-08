@@ -48,7 +48,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Combine extends Mage_Rul
                 'value' => 'customersegmentation/segment_condition_customer_clv|' . $code,
             ];
         }
-        usort($orderConditions, fn(array $a, array $b) => strcasecmp($a['label'], $b['label']));
+        usort($orderConditions, fn(array $a, array $b): int => strcasecmp($a['label'], $b['label']));
 
         // Generate order items conditions from condition class
         $orderItemsConditions = [];

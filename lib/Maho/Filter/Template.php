@@ -58,17 +58,13 @@ class Template
 
     /**
      * Template processor
-     *
-     * @var callable|null
      */
-    protected $_templateProcessor = null;
+    protected ?\Closure $_templateProcessor = null;
 
     /**
      * Include processor
-     *
-     * @var callable|null
      */
-    protected $_includeProcessor = null;
+    protected ?\Closure $_includeProcessor = null;
 
     /**
      * Sets template variables that's can be called through {var ...} statement
@@ -91,16 +87,16 @@ class Template
      */
     public function setTemplateProcessor(callable $callback): static
     {
-        $this->_templateProcessor = $callback;
+        $this->_templateProcessor = $callback(...);
         return $this;
     }
 
     /**
      * Sets the proccessor of templates.
      */
-    public function getTemplateProcessor(): ?callable
+    public function getTemplateProcessor(): ?\Closure
     {
-        return is_callable($this->_templateProcessor) ? $this->_templateProcessor : null;
+        return $this->_templateProcessor;
     }
 
     /**
@@ -110,16 +106,16 @@ class Template
      */
     public function setIncludeProcessor(callable $callback): static
     {
-        $this->_includeProcessor = $callback;
+        $this->_includeProcessor = $callback(...);
         return $this;
     }
 
     /**
      * Sets the proccessor of includes.
      */
-    public function getIncludeProcessor(): ?callable
+    public function getIncludeProcessor(): ?\Closure
     {
-        return is_callable($this->_includeProcessor) ? $this->_includeProcessor : null;
+        return $this->_includeProcessor;
     }
 
     /**
@@ -142,7 +138,7 @@ class Template
             $value = $this->replaceDirectives($pattern, $value, [$this, $directive]);
         }
 
-        return $this->replaceDirectives(self::CONSTRUCTION_PATTERN, $value, function (array $construction) {
+        return $this->replaceDirectives(self::CONSTRUCTION_PATTERN, $value, function (array $construction): string {
             $callback = [$this, $construction[1] . 'Directive'];
             return is_callable($callback) ? $callback($construction) : $construction[0];
         });

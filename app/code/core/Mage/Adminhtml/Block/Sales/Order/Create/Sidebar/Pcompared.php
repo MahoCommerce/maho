@@ -92,12 +92,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
 
     /**
      * Retrieve product identifier of block item
-     *
-     * @param   mixed $item
-     * @return  int
      */
     #[\Override]
-    public function getProductId($item): ?int
+    public function getProductId(Maho\DataObject $item): ?int
     {
         return $item->getId();
     }

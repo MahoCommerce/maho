@@ -41,7 +41,7 @@ class Mage_Cms_IndexController extends Mage_Core_Controller_Front_Action
     #[Maho\Config\Route('/cms', name: 'cms.index')]
     #[Maho\Config\Route('/cms/index', name: 'cms.index_index')]
     #[Maho\Config\Route('/cms/index/noroute', name: 'cms.noroute')]
-    public function norouteAction($coreRoute = null): void
+    public function norouteAction(?bool $coreRoute = null): void
     {
         $this->setNoRouteStatus();
 

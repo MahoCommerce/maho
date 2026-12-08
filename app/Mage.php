@@ -284,8 +284,10 @@ final class Mage
 
     /**
      * Retrieve config value for store by path
+     *
+     * @return array<string, mixed>|false|string|null
      */
-    public static function getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null): mixed
+    public static function getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null): array|false|string|null
     {
         return self::app()->getStore($store)->getConfig($path);
     }

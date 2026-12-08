@@ -80,7 +80,7 @@ class Mage_Page_Block_Html_Wrapper extends Mage_Core_Block_Abstract
         if (!$this->hasMayBeInvisible()) {
             return false;
         }
-        return array_all($this->_children, fn(Mage_Core_Block_Abstract $child) => !$child->hasWrapperMustBeVisible());
+        return array_all($this->_children, fn(Mage_Core_Block_Abstract $child): bool => !$child->hasWrapperMustBeVisible());
     }
 
     public function getElementClass(): ?string

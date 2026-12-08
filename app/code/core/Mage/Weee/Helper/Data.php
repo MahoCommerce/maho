@@ -170,9 +170,9 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
      * Return the store of a product, a quote item or a sales item. An invoice item and a credit
      * memo item have no store, so they return the store of their order item.
      */
-    protected function getStoreIdOfItem(mixed $item): ?int
+    protected function getStoreIdOfItem(?\Maho\DataObject $item): ?int
     {
-        if (!$item instanceof Maho\DataObject) {
+        if ($item === null) {
             return null;
         }
         $storeId = $item->getStoreId();
@@ -581,7 +581,7 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Set a value to a specific property searching FPT by title for the Item
      */
-    public function setWeeeTaxesAppliedProperty(\Maho\DataObject $item, ?string $title, string $property, mixed $value): void
+    public function setWeeeTaxesAppliedProperty(\Maho\DataObject $item, ?string $title, string $property, float $value): void
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
         foreach ($weeeTaxAppliedAmounts as &$weeeTaxAppliedAmount) {

@@ -542,11 +542,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Get item option by code
-     *
-     * @param   string $code
      */
     #[\Override]
-    public function getOptionByCode($code): ?Mage_Wishlist_Model_Item_Option
+    public function getOptionByCode(string $code): ?Mage_Wishlist_Model_Item_Option
     {
         if (isset($this->_optionsByCode[$code]) && !$this->_optionsByCode[$code]->isDeleted()) {
             return $this->_optionsByCode[$code];

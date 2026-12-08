@@ -34,7 +34,7 @@ class SearchTerms extends AbstractImporter
             foreach ($this->requiredColumns() as $column) {
                 $this->requireValue($file, $line, $row, $column);
             }
-            $row['store_id'] = $this->at($file, $line, fn() => $this->resolver->storeId($row['store_code']));
+            $row['store_id'] = $this->at($file, $line, fn(): int => $this->resolver->storeId($row['store_code']));
             foreach (['popularity' => '1', 'num_results' => '0', 'hours_ago' => '0'] as $column => $default) {
                 $row[$column] = ($row[$column] ?? '') !== '' ? $row[$column] : $default;
                 if (!ctype_digit($row[$column])) {

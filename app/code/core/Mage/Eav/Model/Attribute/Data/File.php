@@ -131,7 +131,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value): true|array
+    public function validateValue(array|string|int|float|bool|null $value): true|array
     {
         if ($this->getIsAjaxRequest()) {
             return true;
@@ -179,7 +179,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function compactValue($value): static
+    public function compactValue(array|string|int|float|bool|null $value): static
     {
         if ($this->getIsAjaxRequest()) {
             return $this;
@@ -240,7 +240,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @return $this
      */
     #[\Override]
-    public function restoreValue($value): static
+    public function restoreValue(array|string|int|float|bool|null $value): static
     {
         return $this;
     }
@@ -248,12 +248,11 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
      * @return array<int|string, int|string>|string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
+    public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
     {
         $output = '';
         $value  = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());

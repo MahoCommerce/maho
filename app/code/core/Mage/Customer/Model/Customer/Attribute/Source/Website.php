@@ -21,7 +21,7 @@ class Mage_Customer_Model_Customer_Attribute_Source_Website extends Mage_Eav_Mod
     }
 
     #[\Override]
-    public function getOptionText($value): string|false
+    public function getOptionText(string $value): string|false
     {
         if (!$this->_options) {
             $this->_options = $this->getAllOptions();

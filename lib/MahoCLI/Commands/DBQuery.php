@@ -161,7 +161,7 @@ class DBQuery extends BaseMahoCommand
         return Command::SUCCESS;
     }
 
-    private function executeMysql(mixed $connConfig, string $query): int
+    private function executeMysql(\Maho\Simplexml\Element|false $connConfig, string $query): int
     {
         $host = (string) $connConfig->host;
         $dbname = (string) $connConfig->dbname;
@@ -185,7 +185,7 @@ class DBQuery extends BaseMahoCommand
         return $this->runInteractiveCommand($command);
     }
 
-    private function executePgsql(mixed $connConfig, string $query): int
+    private function executePgsql(\Maho\Simplexml\Element|false $connConfig, string $query): int
     {
         $host = (string) $connConfig->host;
         $dbname = (string) $connConfig->dbname;
@@ -208,7 +208,7 @@ class DBQuery extends BaseMahoCommand
         return $this->runInteractiveCommand($command);
     }
 
-    private function executeSqlite(mixed $connConfig, string $query): int
+    private function executeSqlite(\Maho\Simplexml\Element|false $connConfig, string $query): int
     {
         $dbPath = BP . DS . 'var' . DS . 'db' . DS . (string) $connConfig->dbname;
 

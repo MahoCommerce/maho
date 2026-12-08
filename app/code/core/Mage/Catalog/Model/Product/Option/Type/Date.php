@@ -11,10 +11,11 @@
 class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Product_Option_Type_Default
 {
     /**
+     * @param array<int|string, mixed> $values
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validateUserValue(mixed $values): static
+    public function validateUserValue(array $values): static
     {
         parent::validateUserValue($values);
 
@@ -156,7 +157,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * @return string
      */
     #[\Override]
-    public function getFormattedOptionValue($optionValue): ?string
+    public function getFormattedOptionValue(?string $optionValue): ?string
     {
         if ($this->_formattedOptionValue === null) {
             // The customer enters a store-local date, so do not convert the time zone
@@ -190,7 +191,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getPrintableOptionValue($optionValue): string
+    public function getPrintableOptionValue(?string $optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }
@@ -201,7 +202,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
      * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue): string
+    public function getEditableOptionValue(?string $optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }
@@ -226,11 +227,10 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     /**
      * Prepare option value for info buy request
      *
-     * @param string|null $optionValue
      * @return array<string, mixed>
      */
     #[\Override]
-    public function prepareOptionValueForRequest($optionValue): array
+    public function prepareOptionValueForRequest(?string $optionValue): array
     {
         $confItem = $this->getConfigurationItem();
         $infoBuyRequest = $confItem->getOptionByCode('info_buyRequest');

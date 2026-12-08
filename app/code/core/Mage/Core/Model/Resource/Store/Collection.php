@@ -114,7 +114,7 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if (!$this->getLoadDefault()) {
             $this->setWithoutDefaultFilter();

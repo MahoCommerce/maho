@@ -169,7 +169,7 @@ abstract class AbstractImportExportImporter extends AbstractImporter
         $first = 0;
         foreach ($import->getErrors() as $message => $rowNumbers) {
             $numbers = array_map(
-                static fn(array|int|null $row) => $sourceLines[(int) (is_array($row) ? $row[0] : $row) - 1] ?? (int) (is_array($row) ? $row[0] : $row) + 1,
+                static fn(int $row): int => $sourceLines[$row - 1] ?? $row + 1,
                 (array) $rowNumbers,
             );
             sort($numbers);

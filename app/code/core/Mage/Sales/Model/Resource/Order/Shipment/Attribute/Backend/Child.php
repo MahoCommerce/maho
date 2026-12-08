@@ -13,11 +13,10 @@ class Mage_Sales_Model_Resource_Order_Shipment_Attribute_Backend_Child extends M
     /**
      * Performed before data is saved
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         if ($object->getShipment()) {
             $object->setParentId($object->getShipment()->getId());

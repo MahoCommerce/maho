@@ -13,11 +13,10 @@ class Mage_Sales_Model_Resource_Quote_Address_Attribute_Backend_Parent extends M
     /**
      * Save items collection and shipping rates collection
      *
-     * @param \Maho\DataObject|Mage_Sales_Model_Quote_Address $object
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         parent::afterSave($object);
 

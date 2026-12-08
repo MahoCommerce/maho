@@ -536,11 +536,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Filter the string as template.
      * Rewritten for logging exceptions
-     *
-     * @param string|null $value
      */
     #[\Override]
-    public function filter($value): string
+    public function filter(?string $value): string
     {
         try {
             $value = parent::filter($value);
@@ -559,7 +557,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * @return mixed The value of the variable: a scalar, an array or an object
      */
     #[\Override]
-    protected function _getVariable($value, $default = '{no_value_defined}'): mixed
+    protected function _getVariable(string $value, ?string $default = '{no_value_defined}'): mixed
     {
         try {
             return parent::_getVariable($value, $default);

@@ -38,7 +38,7 @@ class Mage_Bundle_Model_Sales_Order_Pdf_Items_Invoice extends Mage_Bundle_Model_
     }
 
     #[\Override]
-    public function canShowPriceInfo(mixed $item): bool
+    public function canShowPriceInfo(Mage_Sales_Model_Order_DocumentItemInterface $item): bool
     {
         return parent::canShowPriceInfo($item);
     }

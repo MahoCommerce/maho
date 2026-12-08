@@ -1130,7 +1130,7 @@ class Maho_FeedManager_Model_Mapper
             return $galleryImages;
         }
 
-        return array_values(array_filter($galleryImages, fn(string $url) => $url !== $mainImageUrl));
+        return array_values(array_filter($galleryImages, fn(string $url): bool => $url !== $mainImageUrl));
     }
 
     /**
@@ -1885,7 +1885,7 @@ class Maho_FeedManager_Model_Mapper
 
             // Convert arrays to comma-separated string
             if (is_array($value)) {
-                $value = implode(',', array_filter($value, fn(mixed $v) => $v !== null && $v !== ''));
+                $value = implode(',', array_filter($value, fn(mixed $v): bool => $v !== null && $v !== ''));
             }
 
             // Build XML element
@@ -1912,7 +1912,7 @@ class Maho_FeedManager_Model_Mapper
     /**
      * Format a price value using feed settings
      */
-    protected function _formatPrice(mixed $value): string
+    protected function _formatPrice(float|int|string $value): string
     {
         if (!is_numeric($value)) {
             return (string) $value;

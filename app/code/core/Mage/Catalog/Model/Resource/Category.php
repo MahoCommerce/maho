@@ -172,7 +172,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             }
             $object->setPath($object->getPath() . '/');
 
-            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn(string $v) => $v !== '');
+            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn(string $v): bool => $v !== '');
 
             if (!empty($toUpdateChild)) {
                 $this->_getWriteAdapter()->update(
@@ -906,7 +906,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     public function getRootIds(): array
     {
         return array_map(
-            fn(\Mage_Core_Model_Store_Group $store) => (int) $store->getRootCategoryId(),
+            fn(\Mage_Core_Model_Store_Group $store): int => (int) $store->getRootCategoryId(),
             Mage::app()->getGroups(),
         );
     }

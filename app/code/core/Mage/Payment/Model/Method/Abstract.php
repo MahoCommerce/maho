@@ -506,7 +506,7 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     /**
      * Retrieve information from payment configuration
      */
-    public function getConfigData(string $field, Mage_Core_Model_Store|int|string|null $storeId = null): mixed
+    public function getConfigData(string $field, Mage_Core_Model_Store|int|string|null $storeId = null): ?string
     {
         $storeId ??= $this->getStore();
         $path = 'payment/' . $this->getCode() . '/' . $field;
@@ -649,8 +649,10 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
 
     /**
      * Log debug data to file
+     *
+     * @param array<mixed>|string $debugData
      */
-    protected function _debug(mixed $debugData): void
+    protected function _debug(array|string $debugData): void
     {
         if ($this->getDebugFlag()) {
             Mage::getModel('core/log_adapter', 'payment_' . $this->getCode() . '.log')

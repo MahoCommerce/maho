@@ -54,7 +54,8 @@ afterEach(function () {
     Mage::unregister('_singleton/core/design_breakpoints');
 });
 
-it('reads a width as a whole number in range', function (mixed $value, ?int $expected) {
+it('reads a width as a whole number in range', function (?string $value, ?int $expected) {
+
     expect(Mage_Core_Model_Design_Breakpoints::toWidth($value))->toBe($expected);
 })->with([
     'a number' => ['767', 767],

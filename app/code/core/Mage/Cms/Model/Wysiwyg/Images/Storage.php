@@ -110,7 +110,7 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
             }
             $files[] = ['path' => $item->path(), 'name' => $name, 'mtime' => $item->lastModified() ?? 0];
         }
-        usort($files, fn(array $a, array $b) => $a['mtime'] <=> $b['mtime'] ?: strcmp($a['name'], $b['name']));
+        usort($files, fn(array $a, array $b): int => $a['mtime'] <=> $b['mtime'] ?: strcmp($a['name'], $b['name']));
 
         // One listing of the thumbnail directory replaces one existence check per file
         $thumbs = [];
@@ -496,11 +496,13 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
 
     /**
      * Wysiwyg Config reader
+     *
+     * @param array<mixed>|string|false $default
+     * @return array<mixed>|string|false
      */
-    public function getConfigData(string $key, mixed $default = false): mixed
+    public function getConfigData(string $key, array|string|false $default = false): array|string|false
     {
         $configArray = $this->getConfigAsArray();
-        $key = (string) $key;
 
         return array_key_exists($key, $configArray) ? $configArray[$key] : $default;
     }

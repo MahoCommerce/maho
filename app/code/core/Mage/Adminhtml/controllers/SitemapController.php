@@ -14,7 +14,7 @@ class Mage_Adminhtml_SitemapController extends Mage_Adminhtml_Controller_Action
 
     /** The link of a notice from the message queue has no secret key: the grid only reads. */
     #[\Override]
-    protected mixed $_publicActions = ['index'];
+    protected array $_publicActions = ['index'];
 
     public const int MAXIMUM_SITEMAP_NAME_LENGTH = 32;
 

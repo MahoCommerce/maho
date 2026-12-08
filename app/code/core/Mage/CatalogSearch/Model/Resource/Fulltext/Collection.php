@@ -148,13 +148,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Set Order field
-     *
-     * @param array<mixed>|string|null $attribute
-     * @param string $dir
-     * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = 'desc'): static
+    public function setOrder(array|string|null $attribute, string $dir = 'desc'): static
     {
         if ($attribute == 'relevance') {
             $this->_relevanceSortOrder = ($dir == 'asc') ? SORT_ASC : SORT_DESC;

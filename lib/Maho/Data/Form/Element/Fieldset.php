@@ -32,7 +32,7 @@ class Fieldset extends AbstractElement
     /**
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->_renderer = Form::getFieldsetRenderer();
@@ -83,13 +83,10 @@ class Fieldset extends AbstractElement
     }
 
     /**
-     * @param string|null $elementId
-     * @param string $type
      * @param ElementConfig $config
-     * @param string|false $after
      */
     #[\Override]
-    public function addField($elementId, $type, $config, $after = false): AbstractElement
+    public function addField(?string $elementId, string $type, array $config, string|false $after = false): AbstractElement
     {
         $element = parent::addField($elementId, $type, $config, $after);
         if ($renderer = Form::getFieldsetElementRenderer()) {

@@ -47,7 +47,7 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
      *
      * @param string $uri
      */
-    public function __construct($uri = null)
+    public function __construct(Symfony\Component\HttpFoundation\Request|string|null $uri = null)
     {
         parent::__construct($uri ?: null);
     }

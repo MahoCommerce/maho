@@ -159,7 +159,7 @@ foreach ($alwaysSerializedTables as $tableConfig) {
 
     // Filter out columns that don't exist in this table
     $tableColumns = $connection->describeTable($tableName);
-    $columns = array_filter($tableConfig['columns'], fn(string $col) => isset($tableColumns[$col]));
+    $columns = array_filter($tableConfig['columns'], fn(string $col): bool => isset($tableColumns[$col]));
     if (empty($columns)) {
         continue;
     }

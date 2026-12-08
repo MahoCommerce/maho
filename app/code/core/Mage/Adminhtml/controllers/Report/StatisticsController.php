@@ -14,7 +14,7 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
 
     /** The link of a notice from the message queue has no secret key: the grid only reads. */
     #[\Override]
-    protected mixed $_publicActions = ['index'];
+    protected array $_publicActions = ['index'];
 
     /**
      * Admin session model

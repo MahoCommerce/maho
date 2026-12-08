@@ -107,7 +107,7 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
             $positions[$code] = preg_match($pattern, $format, $match, PREG_OFFSET_CAPTURE) ? $match[0][1] : PHP_INT_MAX;
         }
         asort($positions);
-        return implode('', array_map(fn(string $code) => $this->_dateInputs[$code], array_keys($positions)));
+        return implode('', array_map(fn(string $code): string => $this->_dateInputs[$code], array_keys($positions)));
     }
 
     /**

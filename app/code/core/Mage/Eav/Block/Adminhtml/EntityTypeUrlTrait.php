@@ -13,11 +13,10 @@ declare(strict_types=1);
 trait Mage_Eav_Block_Adminhtml_EntityTypeUrlTrait
 {
     /**
-     * @param string|null $route
      * @param array<mixed> $params The route parameters, such as _query, _secure or _store
      */
     #[\Override]
-    public function getUrl($route = '', $params = []): string
+    public function getUrl(?string $route = '', array $params = []): string
     {
         $entityType = $this->getRequest()->getParam('entity_type');
         if ($entityType !== null && !isset($params['entity_type'])) {

@@ -47,9 +47,9 @@ class Mage_Checkout_Service_Cart
     /**
      * @phpstan-assert-if-true non-empty-string $maskedId
      */
-    public function isValidMaskedId(mixed $maskedId): bool
+    public function isValidMaskedId(?string $maskedId): bool
     {
-        return is_string($maskedId) && preg_match('/^' . self::MASKED_ID_PATTERN . '$/i', $maskedId) === 1;
+        return $maskedId !== null && preg_match('/^' . self::MASKED_ID_PATTERN . '$/i', $maskedId) === 1;
     }
 
     /**
@@ -1185,7 +1185,9 @@ class Mage_Checkout_Service_Cart
     ): \Mage_Sales_Model_Quote {
         $paymentData = array_diff_key($paymentData, array_flip(self::PAYMENT_RESERVED_KEYS));
         $paymentData['checks'] = $this->getPaymentChecks($actor);
-        $import = fn() => $this->importPayment($quote, $paymentData, $methodOnly);
+        $import = function () use ($quote, $paymentData, $methodOnly): void {
+            $this->importPayment($quote, $paymentData, $methodOnly);
+        };
         // Staff imports in the scope of the caller, in which Mage_Sales_Service_Order::submit() also places the order
         $actor === \Mage_Checkout_Model_Actor::Staff ? $import() : $this->inQuoteStoreScope($quote, $import);
         $this->collectAndSave($quote);
@@ -1249,7 +1251,7 @@ class Mage_Checkout_Service_Cart
             // The payment method can add a total, such as a payment fee
             $this->collectAndVerifyTotals($quote);
         }
-        $this->inQuoteStoreScope($quote, fn() => $quote->save());
+        $this->inQuoteStoreScope($quote, fn(): \Mage_Sales_Model_Quote => $quote->save());
 
         return $quote;
     }
@@ -1295,7 +1297,9 @@ class Mage_Checkout_Service_Cart
         $address = $quote->getShippingAddress();
         $address->addData(array_intersect_key($addressData, array_flip(self::ADDRESS_FIELDS)))->setSameAsBilling(false);
         $this->applySaveInAddressBook($quote, $address, $addressData);
-        $this->inQuoteStoreScope($quote, fn() => $this->validateAddress($address, $actor));
+        $this->inQuoteStoreScope($quote, function () use ($address, $actor): void {
+            $this->validateAddress($address, $actor);
+        });
 
         // Flag to trigger shipping rate collection
         $address->setCollectShippingRates();
@@ -1319,7 +1323,9 @@ class Mage_Checkout_Service_Cart
         $address = $quote->getBillingAddress();
         $address->addData(array_intersect_key($addressData, array_flip(self::ADDRESS_FIELDS)));
         $this->applySaveInAddressBook($quote, $address, $addressData);
-        $this->inQuoteStoreScope($quote, fn() => $this->validateAddress($address, $actor));
+        $this->inQuoteStoreScope($quote, function () use ($address, $actor): void {
+            $this->validateAddress($address, $actor);
+        });
         $quote->setTotalsCollectedFlag(false);
     }
 
@@ -1639,7 +1645,7 @@ class Mage_Checkout_Service_Cart
      * the customer cart of the current store. A merge that fails does not fail the login: the customer then gets the active cart of the
      * current store, or null when there is none.
      */
-    public function mergeAtLogin(mixed $guestMaskedId, int $customerId): ?\Mage_Sales_Model_Quote
+    public function mergeAtLogin(?string $guestMaskedId, int $customerId): ?\Mage_Sales_Model_Quote
     {
         if ($this->isValidMaskedId($guestMaskedId)) {
             try {
@@ -1745,7 +1751,9 @@ class Mage_Checkout_Service_Cart
      */
     public function collectAndVerifyTotals(\Mage_Sales_Model_Quote $quote): void
     {
-        $this->inQuoteStoreScope($quote, fn() => self::collectTotalsInCurrentScope($quote));
+        $this->inQuoteStoreScope($quote, static function () use ($quote): void {
+            self::collectTotalsInCurrentScope($quote);
+        });
     }
 
     /**

@@ -18,13 +18,11 @@ class Mage_Checkout_Block_Onepage_Payment_Methods extends Mage_Payment_Block_For
 
     /**
      * Check payment method model
-     *
-     * @param Mage_Payment_Model_Method_Abstract|null $method
      */
     #[\Override]
-    protected function _canUseMethod($method): bool
+    protected function _canUseMethod(Mage_Payment_Model_Method_Abstract $method): bool
     {
-        return $method && $method->canUseCheckout() && parent::_canUseMethod($method);
+        return $method->canUseCheckout() && parent::_canUseMethod($method);
     }
 
     /**

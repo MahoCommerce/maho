@@ -599,9 +599,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Set/Get attribute wrapper
      *
      * @param   list<mixed> $args
-     * @return  mixed
      */
-    public function __call(string $method, array $args)
+    public function __call(string $method, array $args): mixed
     {
         switch (substr($method, 0, 3)) {
             case 'get':
@@ -640,10 +639,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Attribute getter (deprecated)
-     *
-     * @return mixed
      */
-    public function __get(string $var)
+    public function __get(string $var): mixed
     {
         $var = $this->_underscore($var);
         return $this->getData($var);
@@ -652,7 +649,7 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Attribute setter (deprecated)
      */
-    public function __set(string $var, mixed $value)
+    public function __set(string $var, mixed $value): void
     {
         $var = $this->_underscore($var);
         $this->setData($var, $value);

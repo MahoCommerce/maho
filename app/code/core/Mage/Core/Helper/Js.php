@@ -160,7 +160,7 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
             // Check for <script> nodes and if we have loaded the JS file
             if ($node->getName() === 'script' && isset($node['path'])) {
                 $type = $node['type'] ?? 'js';
-                $paths = array_map(fn(string $path) => "$type/$path", explode($separator, $node['path']));
+                $paths = array_map(fn(string $path): string => "$type/$path", explode($separator, $node['path']));
                 if (array_intersect($paths, $scripts)) {
                     foreach ($node->children() as $child) {
                         $module = $child->xpath('ancestor-or-self::*/@module')[0]['module'] ?? null;

@@ -35,7 +35,9 @@ class AdminUserTwofaReset extends BaseMahoCommand
 
         $result = $this->runUserAction(
             $output,
-            fn(\Mage_Admin_Service_User $service) => $service->resetTwofa($service->getByUsername(trim($username))),
+            function (\Mage_Admin_Service_User $service) use ($username): void {
+                $service->resetTwofa($service->getByUsername(trim($username)));
+            },
             "2FA removed for user {$username}",
         );
         if ($result === Command::SUCCESS) {

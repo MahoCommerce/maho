@@ -28,11 +28,10 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
      * Reviews collection count will be jerked here
      *
      * @param string|false $templateType
-     * @param bool $displayIfNoReviews
      * @throws Mage_Core_Model_Store_Exception|Mage_Core_Exception
      */
     #[\Override]
-    public function getReviewsSummaryHtml(Mage_Catalog_Model_Product $product, $templateType = false, $displayIfNoReviews = false): string
+    public function getReviewsSummaryHtml(Mage_Catalog_Model_Product $product, string|bool $templateType = false, bool $displayIfNoReviews = false): string
     {
         /** @var Mage_Core_Block_Template $reviewContBlock */
         $reviewContBlock = $this->getLayout()->getBlock('product_review_list.count');

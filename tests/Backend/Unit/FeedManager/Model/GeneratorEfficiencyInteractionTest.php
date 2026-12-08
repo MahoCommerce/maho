@@ -27,14 +27,14 @@ class EfficiencyInteractionCollection extends Mage_Catalog_Model_Resource_Produc
     }
 
     #[\Override]
-    public function getAllIds($limit = null, $offset = null): array
+    public function getAllIds(?int $limit = null, ?int $offset = null): array
     {
         $this->fullIdCalls++;
         return [5, 2, 9, 7, 99];
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if (!$this->isLoaded()) {
             $this->loadedPages[] = [$this->_curPage, $this->_pageSize];

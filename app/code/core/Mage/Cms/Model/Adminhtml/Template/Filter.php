@@ -63,11 +63,10 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
      * The parent filter swallows exceptions, so the directive method is called directly and a
      * bad path reaches the caller as an exception.
      *
-     * @param string|null $value
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function filter($value): string
+    public function filter(?string $value): string
     {
         $value = trim((string) $value);
         if (!preg_match_all(self::CONSTRUCTION_PATTERN, $value, $constructions, PREG_SET_ORDER)
@@ -161,6 +160,6 @@ class Mage_Cms_Model_Adminhtml_Template_Filter extends Mage_Cms_Model_Template_F
         foreach (Maho::getInstalledPackages() as $package) {
             $skinDirs[] = $package['path'] . '/public/skin';
         }
-        return array_any(array_unique($skinDirs), fn(?string $skinDir) => \Maho\Io::getPathWithinDir($skinDir, $path) !== null);
+        return array_any(array_unique($skinDirs), fn(string $skinDir): bool => \Maho\Io::getPathWithinDir($skinDir, $path) !== null);
     }
 }

@@ -32,14 +32,12 @@ class Mage_Downloadable_Model_Link_Api_V2 extends Mage_Downloadable_Model_Link_A
     /**
      * Add downloadable content to product
      *
-     * @param int|string $productId
      * @param object $resource
-     * @param string $resourceType
      * @param string|int $store
      * @param string $identifierType ('sku'|'id')
      */
     #[\Override]
-    public function add($productId, $resource, $resourceType, $store = null, $identifierType = null): bool
+    public function add(string|int $productId, array $resource, string $resourceType, string|int|null $store = null, ?string $identifierType = null): bool
     {
         $this->_prepareData($resource);
         return parent::add($productId, $resource, $resourceType, $store, $identifierType);

@@ -13,11 +13,10 @@ class Mage_Sales_Model_Resource_Order_Invoice_Attribute_Backend_Child extends Ma
     /**
      * Method is invoked before save
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         if ($object->getInvoice()) {
             $object->setParentId($object->getInvoice()->getId());

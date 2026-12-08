@@ -34,7 +34,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Created extends Mage_Eav_Mode
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         $date = $object->getData($attributeCode);
@@ -58,7 +58,7 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Created extends Mage_Eav_Mode
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         $date = $object->getData($attributeCode);

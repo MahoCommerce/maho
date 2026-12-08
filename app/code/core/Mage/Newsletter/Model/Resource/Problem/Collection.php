@@ -109,13 +109,9 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
 
     /**
      * Loads collection and adds customers info
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         parent::load($printQuery, $logQuery);
         if ($this->_subscribersInfoJoinedFlag && !$this->isLoaded()) {

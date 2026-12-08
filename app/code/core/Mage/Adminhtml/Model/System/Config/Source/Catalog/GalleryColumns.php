@@ -16,7 +16,7 @@ class Mage_Adminhtml_Model_System_Config_Source_Catalog_GalleryColumns
     public function toOptionArray(): array
     {
         return array_map(
-            fn(int $columns) => ['value' => $columns, 'label' => (string) $columns],
+            fn(int $columns): array => ['value' => $columns, 'label' => (string) $columns],
             range(1, Mage_Catalog_Block_Product_View_Media::GALLERY_GRID_COLUMNS_MAX),
         );
     }

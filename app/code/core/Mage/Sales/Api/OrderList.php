@@ -61,7 +61,7 @@ final class OrderList
             foreach ($words as $word) {
                 $like = '%' . $word . '%';
                 $collection->getSelect()->where(implode(' OR ', array_map(
-                    fn(string $column) => $adapter->prepareSqlCondition($column, ['like' => $like]),
+                    fn(string $column): string => $adapter->prepareSqlCondition($column, ['like' => $like]),
                     ['main_table.increment_id', 'main_table.customer_email', 'main_table.customer_firstname',
                         'main_table.customer_lastname', 'billing_addr.firstname', 'billing_addr.lastname'],
                 )), null, \Maho\Db\Select::TYPE_CONDITION);

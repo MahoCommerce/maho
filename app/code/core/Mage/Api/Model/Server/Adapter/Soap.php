@@ -55,11 +55,10 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
     /**
      * Set handler class name for webservice
      *
-     * @param string $handler
      * @return $this
      */
     #[\Override]
-    public function setHandler($handler): static
+    public function setHandler(string $handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -167,7 +166,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @param string $message
      */
     #[\Override]
-    public function fault($code, $message): void
+    public function fault(mixed $code, mixed $message): void
     {
         if ($this->_extensionLoaded()) {
             throw new SoapFault($code, $message);

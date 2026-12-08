@@ -925,7 +925,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      * Return false when the ID column of the entity table cannot hold $entityId: an empty value, a text that is not
      * a whole number, or a number out of the range of the column. No row has such an ID, and PostgreSQL refuses the query.
      */
-    protected function _canEntityIdExist(mixed $entityId): bool
+    protected function _canEntityIdExist(int|string|null $entityId): bool
     {
         if ($entityId === null || $entityId === '') {
             return false;
@@ -1284,7 +1284,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
      *
      * @return  $this
      */
-    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $valueId, mixed $value): static
+    protected function _updateAttribute(\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?int $valueId, mixed $value): static
     {
         return $this->_saveAttribute($object, $attribute, $value);
     }
@@ -1431,7 +1431,8 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
             if ($origValueId === false && ($newValue !== null)) {
                 $this->_insertAttribute($object, $attribute, $newValue);
             } elseif ($origValueId !== false && ($newValue !== null)) {
-                $this->_updateAttribute($object, $attribute, $origValueId, $newValue);
+                $this->_updateAttribute($object, $attribute, (int) $origValueId, $newValue);
+
             } elseif ($origValueId !== false) {
                 $adapter->delete($table, $where);
             }

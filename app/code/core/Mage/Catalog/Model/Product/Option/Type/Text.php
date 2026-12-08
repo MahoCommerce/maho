@@ -16,10 +16,11 @@ class Mage_Catalog_Model_Product_Option_Type_Text extends Mage_Catalog_Model_Pro
     }
 
     /**
+     * @param array<int|string, mixed> $values
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validateUserValue(mixed $values): static
+    public function validateUserValue(array $values): static
     {
         parent::validateUserValue($values);
 
@@ -64,7 +65,7 @@ class Mage_Catalog_Model_Product_Option_Type_Text extends Mage_Catalog_Model_Pro
      * @return string
      */
     #[\Override]
-    public function getFormattedOptionValue($value): ?string
+    public function getFormattedOptionValue(?string $value): ?string
     {
         return Mage::helper('core')->escapeHtml($value);
     }

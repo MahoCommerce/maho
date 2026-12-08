@@ -33,7 +33,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value): true|array
+    public function validateValue(array|string|int|float|bool|null $value): true|array
     {
         $errors     = [];
         $attribute  = $this->getAttribute();
@@ -66,7 +66,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return $this
      */
     #[\Override]
-    public function compactValue($value): static
+    public function compactValue(array|string|int|float|bool|null $value): static
     {
         if ($value !== false) {
             $this->getEntity()->setData($this->getAttribute()->getAttributeCode(), $value);
@@ -81,7 +81,7 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
      * @return $this
      */
     #[\Override]
-    public function restoreValue($value): static
+    public function restoreValue(array|string|int|float|bool|null $value): static
     {
         return $this->compactValue($value);
     }
@@ -100,12 +100,11 @@ class Mage_Eav_Model_Attribute_Data_Select extends Mage_Eav_Model_Attribute_Data
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
      * @return OutputValue
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
+    public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $value = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         switch ($format) {

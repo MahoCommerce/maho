@@ -157,11 +157,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Declare quote item quantity
-     *
-     * @param float|null $qty
      */
     #[\Override]
-    public function setQty($qty): static
+    public function setQty(?float $qty): static
     {
         $qty = $this->_prepareQty($qty);
         $oldQty = $this->_getData('qty');
@@ -224,11 +222,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Setup product for quote item
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
     #[\Override]
-    public function setProduct($product): static
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         if ($this->getQuote()) {
             $product->setStoreId($this->getQuote()->getStoreId());
@@ -567,11 +563,9 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Get item option by code
-     *
-     * @param   string $code
      */
     #[\Override]
-    public function getOptionByCode($code): ?Mage_Sales_Model_Quote_Item_Option
+    public function getOptionByCode(string $code): ?Mage_Sales_Model_Quote_Item_Option
     {
         if (isset($this->_optionsByCode[$code]) && !$this->_optionsByCode[$code]->isDeleted()) {
             return $this->_optionsByCode[$code];

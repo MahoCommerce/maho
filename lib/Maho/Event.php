@@ -83,7 +83,7 @@ class Event extends DataObject
         return $this;
     }
 
-    public function getBlock(): mixed
+    public function getBlock(): ?\Mage_Core_Block_Abstract
     {
         return $this->_getData('block');
     }

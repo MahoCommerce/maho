@@ -18,11 +18,10 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
     /**
      * Set handler class name for webservice
      *
-     * @param string $handler
      * @return $this
      */
     #[\Override]
-    public function setHandler($handler): static
+    public function setHandler(string $handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -120,7 +119,7 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @throws Laminas\Json\Server\Exception\RuntimeException
      */
     #[\Override]
-    public function fault($code, $message): never
+    public function fault(mixed $code, mixed $message): never
     {
         throw new Laminas\Json\Server\Exception\RuntimeException($message, $code);
     }

@@ -152,19 +152,19 @@ class Sqlite extends AbstractPdoAdapter
 
         // REGEXP function - uses PHP's preg_match for regex matching
         // Usage in SQL: column REGEXP 'pattern'
-        $this->_createSqliteFunction($pdo, 'REGEXP', function (mixed $pattern, mixed $value) {
+        $this->_createSqliteFunction($pdo, 'REGEXP', function (float|int|string|null $pattern, float|int|string|null $value): ?int {
             if ($pattern === null || $value === null) {
                 return null;
             }
             // Convert MySQL-style regex to PCRE
             // MySQL REGEXP is case-insensitive by default, so we add 'i' modifier
-            return (int) @preg_match('/' . str_replace('/', '\\/', $pattern) . '/i', (string) $value);
+            return (int) @preg_match('/' . str_replace('/', '\\/', (string) $pattern) . '/i', (string) $value);
         }, 2);
 
         // GREATEST function - returns the largest value from a list of arguments
         // SQLite doesn't have GREATEST(), so we implement it using MAX() scalar behavior
-        $this->_createSqliteFunction($pdo, 'GREATEST', function (...$args) {
-            $args = array_filter($args, fn(mixed $v) => $v !== null);
+        $this->_createSqliteFunction($pdo, 'GREATEST', function (float|int|string|null ...$args): float|int|string|null {
+            $args = array_filter($args, fn(float|int|string|null $v): bool => $v !== null);
             if (empty($args)) {
                 return null;
             }
@@ -173,8 +173,8 @@ class Sqlite extends AbstractPdoAdapter
 
         // LEAST function - returns the smallest value from a list of arguments
         // SQLite's built-in MIN() is aggregate, so we need scalar version
-        $this->_createSqliteFunction($pdo, 'LEAST', function (...$args) {
-            $args = array_filter($args, fn(mixed $v) => $v !== null);
+        $this->_createSqliteFunction($pdo, 'LEAST', function (float|int|string|null ...$args): float|int|string|null {
+            $args = array_filter($args, fn(float|int|string|null $v): bool => $v !== null);
             if (empty($args)) {
                 return null;
             }
@@ -1366,7 +1366,9 @@ class Sqlite extends AbstractPdoAdapter
             $this->_connection->executeStatement('PRAGMA foreign_keys = OFF');
         }
         try {
-            $this->_connection->transactional(static fn() => $schemaManager->alterTable($diff));
+            $this->_connection->transactional(static function () use ($schemaManager, $diff): void {
+                $schemaManager->alterTable($diff);
+            });
         } finally {
             if ($foreignKeys) {
                 $this->_connection->executeStatement('PRAGMA foreign_keys = ON');
@@ -1381,7 +1383,7 @@ class Sqlite extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn(array $column) => strcasecmp($column['COLUMN_NAME'], $columnName) === 0);
+        return array_any($describe, fn(array $column): bool => strcasecmp($column['COLUMN_NAME'], $columnName) === 0);
     }
 
     /**
@@ -2129,7 +2131,7 @@ class Sqlite extends AbstractPdoAdapter
 
         // Add composite PRIMARY KEY if no identity column and multiple primary columns
         if (!$hasIdentity && !empty($primary) && count($primary) > 0) {
-            $hasInlinePrimary = array_any($definition, fn(string $def) => str_contains($def, 'PRIMARY KEY'));
+            $hasInlinePrimary = array_any($definition, fn(string $def): bool => str_contains($def, 'PRIMARY KEY'));
             if (!$hasInlinePrimary) {
                 asort($primary, SORT_NUMERIC);
                 $primaryCols = array_map($this->quoteIdentifier(...), array_keys($primary));
@@ -2769,7 +2771,7 @@ class Sqlite extends AbstractPdoAdapter
     /**
      * Transform string sql condition
      */
-    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
@@ -2949,7 +2951,7 @@ class Sqlite extends AbstractPdoAdapter
      * SQLite doesn't support table comments
      */
     #[\Override]
-    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed
+    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): null
     {
         // SQLite doesn't support table comments
         return null;

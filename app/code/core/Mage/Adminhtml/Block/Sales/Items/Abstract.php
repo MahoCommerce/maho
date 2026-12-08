@@ -343,7 +343,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      */
     public function canCreateShipment(): bool
     {
-        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item) => $item->getOrderItem()->getQtyToShip() > 0);
+        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item): bool => $item->getOrderItem()->getQtyToShip() > 0);
     }
 
     /**

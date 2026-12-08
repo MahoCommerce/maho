@@ -249,12 +249,10 @@ class Filesystem extends Collection
     /**
      * Launch data collecting
      *
-     * @param bool $printQuery
-     * @param bool $logQuery
      * @return $this
      */
     #[\Override]
-    public function loadData($printQuery = false, $logQuery = false): static
+    public function loadData(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -348,11 +346,10 @@ class Filesystem extends Collection
      * Currently supports only sorting by one column
      *
      * @param   array<mixed>|string|null $field
-     * @param   string $direction
      * @return  $this
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
     {
         $this->_orders = [$field => $direction];
         return $this;
@@ -456,11 +453,12 @@ class Filesystem extends Collection
     /**
      * Fancy field filter
      *
+     * @param array<string, mixed>|string|int|float|bool|null $cond a value, or the values by operator ('eq', 'in', 'from', ...)
      * @param string $type 'and' | 'or'
      * @see \Maho\Data\Collection\Db::addFieldToFilter()
      * @return $this
      */
-    public function addFieldToFilter(string $field, mixed $cond, string $type = 'and'): static
+    public function addFieldToFilter(string $field, array|string|int|float|bool|null $cond, string $type = 'and'): static
     {
         $inverted = true;
 
@@ -598,7 +596,7 @@ class Filesystem extends Collection
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackLike(string $field, mixed $filterValue, array $row): bool
+    public function filterCallbackLike(string $field, string $filterValue, array $row): bool
     {
         $filterValueRegex = str_replace('%', '(.*?)', preg_quote($filterValue, '/'));
         return (bool) preg_match("/^{$filterValueRegex}$/i", $row[$field]);
@@ -619,11 +617,12 @@ class Filesystem extends Collection
     /**
      * Callback method for 'in' fancy filter
      *
+     * @param array<mixed> $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()
      */
-    public function filterCallbackInArray(string $field, mixed $filterValue, array $row): bool
+    public function filterCallbackInArray(string $field, array $filterValue, array $row): bool
     {
         return in_array($row[$field], $filterValue);
     }

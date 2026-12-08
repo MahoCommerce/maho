@@ -27,10 +27,9 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * @param array<mixed>|int|string|false|null $key
-     * @param bool|int|string|null $index
      */
     #[\Override]
-    public function getData($key = '', $index = null): mixed
+    public function getData(array|string|int|false|null $key = '', string|int|bool|null $index = null): mixed
     {
         // An earlier read keeps the decrypted value in _data, so the guard in decrypt() does not run again
         if (($key === 'cc_number' || $key === 'cc_cid') && \Maho\Filter\Template::isProcessingVariable()) {

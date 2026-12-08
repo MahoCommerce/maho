@@ -23,7 +23,7 @@ class Maho_Giftcard_Block_Checkout_Cart_Item_Renderer extends Mage_Checkout_Bloc
      * @return array{value: string|list<string>, full_view?: string}
      */
     #[\Override]
-    public function getFormatedOptionValue(mixed $optionValue): array
+    public function getFormatedOptionValue(array|string $optionValue): array
     {
         // Extract value from option array if needed
         $value = is_array($optionValue) && isset($optionValue['value']) ? $optionValue['value'] : $optionValue;

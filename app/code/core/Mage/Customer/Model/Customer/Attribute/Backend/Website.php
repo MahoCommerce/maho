@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Customer_Model_Customer_Attribute_Backend_Website extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         if ($object->getId()) {
             return $this;

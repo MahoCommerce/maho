@@ -48,7 +48,7 @@ class Reviews extends AbstractImporter
             if ($row['product_id'] === 0) {
                 $this->fail($file, $line, "unknown sku '{$row['sku']}'");
             }
-            $row['store_id'] = $this->at($file, $line, fn() => $this->resolver->storeId($row['store_code']));
+            $row['store_id'] = $this->at($file, $line, fn(): int => $this->resolver->storeId($row['store_code']));
             $status = ($row['status'] ?? '') !== '' ? $row['status'] : 'approved';
             if (!isset(self::STATUSES[$status])) {
                 $this->fail($file, $line, "status '$status' is not one of " . implode(', ', array_keys(self::STATUSES)));

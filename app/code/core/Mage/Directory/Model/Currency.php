@@ -107,11 +107,9 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Caller-set rates belong to the currency being replaced, so they do not carry over.
-     *
-     * @return $this
      */
     #[\Override]
-    public function setId($id): static
+    public function setId(mixed $id): static
     {
         $this->_rates = [];
         return parent::setId($id);
@@ -161,15 +159,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
         return is_numeric($rate) && (float) $rate > 0 ? (float) $rate : null;
     }
 
-    /**
-     * @throws Mage_Core_Exception
-     */
-    protected function _currencyCode(mixed $toCurrency): string
+    protected function _currencyCode(Mage_Directory_Model_Currency|string $toCurrency): string
     {
         if ($toCurrency instanceof self) {
-            $toCurrency = $toCurrency->getCurrencyCode();
-        } elseif (!is_string($toCurrency)) {
-            throw Mage::exception('Mage_Directory', Mage::helper('directory')->__('Invalid target currency.'));
+            $toCurrency = (string) $toCurrency->getCurrencyCode();
         }
 
         return Mage::helper('directory')->normalizeCurrencyCode($toCurrency);

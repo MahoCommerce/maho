@@ -198,7 +198,7 @@ class Maho_FeedManager_Model_Platform_GoogleLocalInventory extends Maho_FeedMana
      * Transform availability - Google Local Inventory supports on_display_to_order
      */
     #[\Override]
-    protected function _transformAvailability(mixed $value, bool $useUnderscore = true): string
+    protected function _transformAvailability(bool|float|int|string|null $value, bool $useUnderscore = true): string
     {
         $normalized = strtolower(trim((string) $value));
 
@@ -216,7 +216,7 @@ class Maho_FeedManager_Model_Platform_GoogleLocalInventory extends Maho_FeedMana
     /**
      * Transform pickup method value to Google format (uses spaces)
      */
-    protected function _transformPickupMethod(mixed $value): string
+    protected function _transformPickupMethod(bool|float|int|string|null $value): string
     {
         $map = [
             'buy' => 'buy',
@@ -234,7 +234,7 @@ class Maho_FeedManager_Model_Platform_GoogleLocalInventory extends Maho_FeedMana
     /**
      * Transform pickup SLA value to Google format (uses spaces for day values)
      */
-    protected function _transformPickupSla(mixed $value): string
+    protected function _transformPickupSla(bool|float|int|string|null $value): string
     {
         $valid = ['same day', 'next day', '2-day', '3-day', '4-day', '5-day', '6-day', 'multi-week'];
         $normalized = strtolower(trim((string) $value));

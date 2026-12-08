@@ -20,7 +20,7 @@ class Mage_CatalogInventory_Model_Stock_Item_Api_V2 extends Mage_CatalogInventor
      * @param array $data
      */
     #[\Override]
-    public function update($productId, $data): bool
+    public function update(mixed $productId, mixed $data): bool
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = Mage::getModel('catalog/product');

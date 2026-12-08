@@ -101,11 +101,8 @@ class Mage_Sales_Model_Observer_AddressAttributes
         $this->copy($observer->getEvent()->getSource(), $observer->getEvent()->getTarget());
     }
 
-    protected function copy(mixed $source, mixed $target): void
+    protected function copy(\Maho\DataObject $source, \Maho\DataObject $target): void
     {
-        if (!$source instanceof \Maho\DataObject || !$target instanceof \Maho\DataObject) {
-            return;
-        }
         foreach ($this->getAttributes() as $code => $attribute) {
             if (!$source->hasData($code)) {
                 continue;
@@ -138,12 +135,18 @@ class Mage_Sales_Model_Observer_AddressAttributes
         $address->setCustomAttributeLabels($labels);
     }
 
-    protected static function asText(mixed $value): string
+    /**
+     * @param array<int|string>|float|int|string|null $value a multiselect value is a list of option IDs
+     */
+    protected static function asText(array|float|int|string|null $value): string
     {
         return is_array($value) ? implode(',', $value) : (string) $value;
     }
 
-    protected static function asSortedText(mixed $value): string
+    /**
+     * @param array<int|string>|float|int|string|null $value
+     */
+    protected static function asSortedText(array|float|int|string|null $value): string
     {
         $ids = explode(',', static::asText($value));
         sort($ids);
@@ -196,10 +199,9 @@ class Mage_Sales_Model_Observer_AddressAttributes
         return $this->attributes;
     }
 
-    protected function isUserAddressAttribute(mixed $attribute): bool
+    protected function isUserAddressAttribute(Mage_Eav_Model_Entity_Attribute $attribute): bool
     {
-        return $attribute instanceof Mage_Eav_Model_Entity_Attribute
-            && $attribute->getIsUserDefined()
+        return $attribute->getIsUserDefined()
             && $attribute->getEntityType()->getEntityTypeCode() === 'customer_address';
     }
 

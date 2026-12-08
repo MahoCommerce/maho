@@ -102,7 +102,7 @@ final class MediaProvider implements ProviderInterface
             $files[] = $media;
         }
 
-        usort($files, fn(Media $a, Media $b) => strcasecmp($a->filename ?? '', $b->filename ?? ''));
+        usort($files, fn(Media $a, Media $b): int => strcasecmp($a->filename ?? '', $b->filename ?? ''));
 
         return $files;
     }

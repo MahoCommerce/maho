@@ -21,11 +21,10 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
     /**
      * Add sidebar conditions to collection
      *
-     * @param Mage_Wishlist_Model_Resource_Item_Collection $collection
      * @return $this
      */
     #[\Override]
-    protected function _prepareCollection($collection): static
+    protected function _prepareCollection(Mage_Wishlist_Model_Resource_Item_Collection $collection): static
     {
         $collection->setCurPage(1)
             ->setPageSize(3)

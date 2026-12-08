@@ -90,9 +90,10 @@ class Maho_OpenTelemetry_Model_Span
     /**
      * Set a single attribute on the span
      *
+     * @param array<bool|float|int|string>|bool|float|int|string|null $value an array holds values of one type
      * @return $this
      */
-    public function setAttribute(string $key, mixed $value): self
+    public function setAttribute(string $key, array|bool|float|int|string|null $value): self
     {
         if ($this->_sdkSpan) {
             try {

@@ -51,6 +51,6 @@ class Maho_Giftcard_Block_Checkout_Cart_Giftcard extends Mage_Core_Block_Templat
     public function canApplyGiftcard(): bool
     {
         $quote = $this->getQuote();
-        return array_all($quote->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item) => $item->getProductType() !== 'giftcard');
+        return array_all($quote->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item): bool => $item->getProductType() !== 'giftcard');
     }
 }

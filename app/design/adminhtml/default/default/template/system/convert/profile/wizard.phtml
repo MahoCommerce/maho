@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                     <?php $_groupShow = true; ?>
                                     <optgroup label="&nbsp;&nbsp;&nbsp;&nbsp;<?= $this->escapeHtml($_group->getName()) ?>">
                                 <?php endif ?>
-                                <option value="<?= $_store->getId() ?>" <?= $this->getSelected('store_id', $_store->getId()) ?>>&nbsp;&nbsp;&nbsp;&nbsp;<?= $this->escapeHtml($_store->getName()) ?></option>
+                                <option value="<?= $_store->getId() ?>" <?= $this->getSelected('store_id', (string) $_store->getId()) ?>>&nbsp;&nbsp;&nbsp;&nbsp;<?= $this->escapeHtml($_store->getName()) ?></option>
                             <?php endforeach ?>
                             <?php if ($_groupShow): ?>
                                 </optgroup>
@@ -215,8 +215,8 @@ document.addEventListener('DOMContentLoaded', function() {
         <span class="field-row">
             <label for="profile_add_url_field"><?= $this->__('Add Field with URL:') ?></label>
             <select id="profile_add_url_field" name="gui_data[export][add_url_field]" class="option-control">
-                <option value="0"<?= $this->getSelected('gui_data/export/add_url_field', 0) ?>><?= $this->__('No') ?></option>
-                <option value="1"<?= $this->getSelected('gui_data/export/add_url_field', 1) ?>><?= $this->__('Yes') ?></option>
+                <option value="0"<?= $this->getSelected('gui_data/export/add_url_field', '0') ?>><?= $this->__('No') ?></option>
+                <option value="1"<?= $this->getSelected('gui_data/export/add_url_field', '1') ?>><?= $this->__('Yes') ?></option>
             </select>
         </span>
         <span class="field-row">
@@ -292,15 +292,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 <span class="field-row">
                     <label for="file_mode"><?= $this->__('File mode') ?></label>
                     <select id="file_mode" name="gui_data[file][file_mode]" onchange="showOption(this)" class="option-control">
-                        <option value="<?= FTP_BINARY ?>" <?= $this->getSelected('gui_data/file/file_mode', FTP_BINARY) ?>><?= $this->__('BINARY') ?></option>
-                        <option value="<?= FTP_ASCII ?>" <?= $this->getSelected('gui_data/file/file_mode', FTP_ASCII) ?>><?= $this->__('ASCII') ?></option>
+                        <option value="<?= FTP_BINARY ?>" <?= $this->getSelected('gui_data/file/file_mode', (string) FTP_BINARY) ?>><?= $this->__('BINARY') ?></option>
+                        <option value="<?= FTP_ASCII ?>" <?= $this->getSelected('gui_data/file/file_mode', (string) FTP_ASCII) ?>><?= $this->__('ASCII') ?></option>
                     </select>
                 </span>
                 <span class="field-row">
                     <label for="file_passive"><?= $this->__('Passive mode') ?></label>
                     <select id="file_passive" name="gui_data[file][passive]" onchange="showOption(this)" class="option-control">
-                        <option value="" <?= $this->getSelected('gui_data/file/passive', false) ?>><?= $this->__('No') ?></option>
-                        <option value="true" <?= $this->getSelected('gui_data/file/passive', true) ?>><?= $this->__('Yes') ?></option>
+                        <option value="" <?= $this->getSelected('gui_data/file/passive', '') ?>><?= $this->__('No') ?></option>
+                        <option value="true" <?= $this->getSelected('gui_data/file/passive', 'true') ?>><?= $this->__('Yes') ?></option>
                     </select>
                 </span>
             </div>
@@ -344,8 +344,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <label for="parse_fieldnames"><?= $this->__('Original Magento attribute names in first row:') ?></label>
             <span class="with-tip">
                 <select id="parse_fieldnames" name="gui_data[parse][fieldnames]" onchange="showFieldMapping();showOption(this)" class="option-control">
-                    <option value="" <?= $this->getSelected('gui_data/parse/fieldnames', false) ?>><?= $this->__('No') ?></option>
-                    <option value="true" <?= $this->getSelected('gui_data/parse/fieldnames', true) ?>><?= $this->__('Yes') ?></option>
+                    <option value="" <?= $this->getSelected('gui_data/parse/fieldnames', '') ?>><?= $this->__('No') ?></option>
+                    <option value="true" <?= $this->getSelected('gui_data/parse/fieldnames', 'true') ?>><?= $this->__('Yes') ?></option>
                 </select>
                 <small class="profile_direction_import">
                     <span class="parse_fieldnames_">
@@ -358,8 +358,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <span class="field-row">
                 <label for="map_only_specified"><?= $this->__('Export:') ?></label>
                 <select id="map_only_specified" name="gui_data[map][only_specified]" onchange="showFieldMapping();showOption(this)">
-                    <option value="" <?= $this->getSelected('gui_data/map/only_specified', false) ?>><?= $this->__('All fields') ?></option>
-                    <option value="true" <?= $this->getSelected('gui_data/map/only_specified', true) ?>><?= $this->__('Only mapped fields') ?></option>
+                    <option value="" <?= $this->getSelected('gui_data/map/only_specified', '') ?>><?= $this->__('All fields') ?></option>
+                    <option value="true" <?= $this->getSelected('gui_data/map/only_specified', 'true') ?>><?= $this->__('Only mapped fields') ?></option>
                 </select>
             </span>
         </div>
@@ -393,7 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <span class="field-row">
                             <?= $this->__('In Database:') ?> <select name="gui_data[map][<?= $_entityType ?>][db][]">
                             <?php foreach ($this->getAttributes($_entityType) as $_value => $_label): ?>
-                                <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/map/' . $_entityType . '/db/' . $_i, $_value) ?>><?= $_label ?></option>
+                                <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/map/' . $_entityType . '/db/' . $_i, (string) $_value) ?>><?= $_label ?></option>
                             <?php endforeach ?>
                             </select>
                             &lt;--&gt;
@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label for="product_filter_type"><?= $this->__('Type:') ?></label>
                     <select id="product_filter_type" name="gui_data[product][filter][type]">
                         <?php foreach ($this->getProductTypeFilterOptions() as $_value => $_label): ?>
-                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/type', $_value) ?>><?= htmlspecialchars($_label) ?></option>
+                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/type', (string) $_value) ?>><?= htmlspecialchars($_label) ?></option>
                         <?php endforeach ?>
                     </select>
                 </span>
@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label for="product_filter_attribute_set"><?= $this->__('Attribute Set Name:') ?></label>
                     <select id="product_filter_attribute_set" name="gui_data[product][filter][attribute_set]">
                         <?php foreach ($this->getProductAttributeSetFilterOptions() as $_value => $_label): ?>
-                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/attribute_set', $_value) ?>><?= htmlspecialchars($_label) ?></option>
+                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/attribute_set', (string) $_value) ?>><?= htmlspecialchars($_label) ?></option>
                         <?php endforeach ?>
                     </select>
                 </span>
@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label for="product_filter_visibility"><?= $this->__('Visibility:') ?></label>
                     <select id="product_filter_visibility" name="gui_data[product][filter][visibility]">
                         <?php foreach ($this->getProductVisibilityFilterOptions() as $_value => $_label): ?>
-                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/visibility', $_value) ?>><?= htmlspecialchars($_label) ?></option>
+                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/visibility', (string) $_value) ?>><?= htmlspecialchars($_label) ?></option>
                         <?php endforeach ?>
                     </select>
                 </span>
@@ -461,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label for="product_filter_status"><?= $this->__('Status:') ?></label>
                     <select id="product_filter_status" name="gui_data[product][filter][status]">
                         <?php foreach ($this->getProductStatusFilterOptions() as $_value => $_label): ?>
-                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/status', $_value) ?>><?= htmlspecialchars($_label) ?></option>
+                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/product/filter/status', (string) $_value) ?>><?= htmlspecialchars($_label) ?></option>
                         <?php endforeach ?>
                     </select>
                 </span>
@@ -486,7 +486,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label for="customer_filter_group"><?= $this->__('Group:') ?></label>
                     <select id="customer_filter_group" name="gui_data[customer][filter][group]">
                         <?php foreach ($this->getCustomerGroupFilterOptions() as $_value => $_label): ?>
-                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/customer/filter/group', $_value) ?>><?= htmlspecialchars($_label) ?></option>
+                            <option value="<?= $_value ?>" <?= $this->getSelected('gui_data/customer/filter/group', (string) $_value) ?>><?= htmlspecialchars($_label) ?></option>
                         <?php endforeach ?>
                     </select>
                 </span>
@@ -510,7 +510,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label for="customer_filter_country"><?= $this->__('Country:') ?></label>
                     <select id="customer_filter_country" name="gui_data[customer][filter][country]">
                         <?php foreach ($this->getCountryFilterOptions() as $_value): ?>
-                            <option value="<?= $_value['value'] ?>" <?= $this->getSelected('gui_data/customer/filter/country', $_value['value']) ?>><?= htmlspecialchars($_value['label']) ?></option>
+                            <option value="<?= $_value['value'] ?>" <?= $this->getSelected('gui_data/customer/filter/country', (string) $_value['value']) ?>><?= htmlspecialchars($_value['label']) ?></option>
                         <?php endforeach ?>
                     </select>
                 </span>

@@ -141,11 +141,12 @@ abstract class Mage_Dataflow_Model_Convert_Profile_Abstract implements Mage_Data
         return $this;
     }
 
-    public function setDataflowProfile(mixed $profile): static
+    /**
+     * @param array<string, DbValue|GuiData> $profile
+     */
+    public function setDataflowProfile(array $profile): static
     {
-        if (is_array($profile)) {
-            $this->_dataflow_profile = $profile;
-        }
+        $this->_dataflow_profile = $profile;
         return $this;
     }
 

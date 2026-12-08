@@ -449,6 +449,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     {
         $transport = new stdClass();
         $transport->options = [];
+        $requestOptions = $buyRequest->getOptions();
+        $requestOptions = is_array($requestOptions) ? $requestOptions : [];
         foreach ($this->getProduct($product)->getOptions() as $option) {
             /** @var Mage_Catalog_Model_Product_Option $option */
             $group = $option->groupFactory($option->getType())
@@ -456,7 +458,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
                 ->setProduct($this->getProduct($product))
                 ->setRequest($buyRequest)
                 ->setProcessMode($processMode)
-                ->validateUserValue($buyRequest->getOptions());
+                ->validateUserValue($requestOptions);
+
 
             $preparedValue = $group->prepareForCart();
             if ($preparedValue !== null) {

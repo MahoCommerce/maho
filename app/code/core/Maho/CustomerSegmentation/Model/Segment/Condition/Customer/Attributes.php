@@ -159,7 +159,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Attributes exte
         return false;
     }
 
-    protected function buildAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, mixed $value): string|false
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, array|bool|float|int|string|null $value): string|false
     {
         $attributeData = $this->getCustomerAttributeTable($attributeCode);
         if (!$attributeData) {
@@ -181,14 +184,20 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Attributes exte
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildDaysSinceCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildDaysSinceCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value): string
     {
         $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
         $dateDiff = $adapter->getDateDiffSql("'{$currentDate}'", $field);
         return $this->buildSqlCondition($adapter, (string) $dateDiff, $operator, $value);
     }
 
-    protected function buildDaysUntilBirthdayCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string|false
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildDaysUntilBirthdayCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string|false
     {
         $attributeData = $this->getCustomerAttributeTable('dob');
         if (!$attributeData) {
@@ -239,11 +248,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Attributes exte
         return Mage::helper('customersegmentation')->__('Customer') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $this->loadAttributeOptions();

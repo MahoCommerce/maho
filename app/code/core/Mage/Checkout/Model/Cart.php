@@ -202,11 +202,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * adds the product as it is, also a product that the storefront does not show (a gift, a fee). For a product
      * that the shopper names, use addRequestedProduct().
      *
-     * @param   int|Mage_Catalog_Model_Product $productInfo
-     * @param   mixed $requestInfo
+     * @param   \Maho\DataObject|array<string, mixed>|int|float|numeric-string|null $requestInfo
      */
     #[\Override]
-    public function addProduct($productInfo, $requestInfo = null): static
+    public function addProduct(Mage_Catalog_Model_Product|int $productInfo, Maho\DataObject|array|string|int|float|null $requestInfo = null): static
     {
         $product = $this->_getProduct($productInfo);
         $request = $this->_getProductRequest($requestInfo);

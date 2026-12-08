@@ -92,7 +92,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      * Reset value for a normal filter; the remaining selected values for a
      * multi-select filter, or the reset value when this was the last one.
      */
-    protected function _getRemovedValue(): mixed
+    protected function _getRemovedValue(): int|string|null
     {
         $filter = $this->getFilter();
         if (!$filter->isMultipleSelect()) {

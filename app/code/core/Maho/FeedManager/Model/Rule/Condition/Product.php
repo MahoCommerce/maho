@@ -227,7 +227,7 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
      * with `equals 0` rather than `is empty`.
      */
     #[\Override]
-    public function validateAttribute($validatedValue): bool
+    public function validateAttribute(mixed $validatedValue): bool
     {
         $operator = $this->getOperatorForValidate();
 

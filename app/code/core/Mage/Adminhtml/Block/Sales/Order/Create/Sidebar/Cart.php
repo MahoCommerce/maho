@@ -69,7 +69,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
      * @param   Mage_Sales_Model_Quote_Item $item
      */
     #[\Override]
-    public function getProductId($item): ?int
+    public function getProductId(Maho\DataObject $item): ?int
     {
         $id = $item->getProduct()->getId();
         return $id === null ? null : (int) $id;

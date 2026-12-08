@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -16,11 +18,10 @@ class Mage_Customer_Model_Api2_Customer_Address_Rest_Customer_V1 extends Mage_Cu
     /**
      * Load customer address by id
      *
-     * @param int $id
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    protected function _loadCustomerAddressById($id): Mage_Customer_Model_Address
+    protected function _loadCustomerAddressById(int $id): Mage_Customer_Model_Address
     {
         $customerAddress = parent::_loadCustomerAddressById($id);
         // check owner
@@ -33,11 +34,10 @@ class Mage_Customer_Model_Api2_Customer_Address_Rest_Customer_V1 extends Mage_Cu
     /**
      * Load customer by id
      *
-     * @param int $id
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    protected function _loadCustomerById($id): Mage_Customer_Model_Customer
+    protected function _loadCustomerById(int $id): Mage_Customer_Model_Customer
     {
         $customer = parent::_loadCustomerById($id);
         // check customer accaunt owner

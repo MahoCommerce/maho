@@ -12,11 +12,9 @@ class Mage_Catalog_Model_Category_Attribute_Backend_Sortby extends Mage_Eav_Mode
 {
     /**
      * Validate process
-     *
-     * @param \Maho\DataObject $object
      */
     #[\Override]
-    public function validate($object): bool
+    public function validate(Maho\DataObject $object): bool
     {
         $attributeCode = $this->getAttribute()->getName();
         $postDataConfig = $object->getData('use_post_data_config');
@@ -69,11 +67,10 @@ class Mage_Catalog_Model_Category_Attribute_Backend_Sortby extends Mage_Eav_Mode
     /**
      * Before Attribute Save Process
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $attributeCode = $this->getAttribute()->getName();
         if ($attributeCode == 'available_sort_by') {
@@ -90,11 +87,10 @@ class Mage_Catalog_Model_Category_Attribute_Backend_Sortby extends Mage_Eav_Mode
     }
 
     /**
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         $attributeCode = $this->getAttribute()->getName();
         if ($attributeCode == 'available_sort_by') {

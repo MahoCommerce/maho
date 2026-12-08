@@ -16,11 +16,10 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
     /**
      * Retrieve list of tags for specified product as array of objects
      *
-     * @param int $productId
      * @param string|int $store
      */
     #[\Override]
-    public function items($productId, $store = null): array
+    public function items(int $productId, mixed $store = null): array
     {
         $result = parent::items($productId, $store);
         foreach ($result as $key => $tag) {
@@ -32,11 +31,9 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
     /**
      * Add tag(s) to product.
      * Return array of objects
-     *
-     * @param array $data
      */
     #[\Override]
-    public function add($data): array
+    public function add(array $data): array
     {
         $result = [];
         foreach (parent::add($data) as $key => $value) {
@@ -49,12 +46,10 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
     /**
      * Retrieve tag info as object
      *
-     * @param int $tagId
-     * @param string|int $store
      * @return object|array
      */
     #[\Override]
-    public function info($tagId, $store): mixed
+    public function info(int $tagId, string|int $store): mixed
     {
         $result = parent::info($tagId, $store);
         $result = Mage::helper('api')->wsiArrayPacker($result);
@@ -70,7 +65,7 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * @param array|object $data
      */
     #[\Override]
-    protected function _prepareDataForAdd($data): array
+    protected function _prepareDataForAdd(array $data): array
     {
         Mage::helper('api')->toArray($data);
         return parent::_prepareDataForAdd($data);
@@ -82,7 +77,7 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * @param array|object $data
      */
     #[\Override]
-    protected function _prepareDataForUpdate($data): array
+    protected function _prepareDataForUpdate(array $data): array
     {
         Mage::helper('api')->toArray($data);
         return parent::_prepareDataForUpdate($data);

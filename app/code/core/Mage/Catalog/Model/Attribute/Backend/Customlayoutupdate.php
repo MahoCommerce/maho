@@ -14,11 +14,10 @@ class Mage_Catalog_Model_Attribute_Backend_Customlayoutupdate extends Mage_Eav_M
      * Product custom layout update attribute validate function.
      * In case invalid data throws exception.
      *
-     * @param \Maho\DataObject $object
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
     #[\Override]
-    public function validate($object): bool
+    public function validate(Maho\DataObject $object): bool
     {
         $attributeName = $this->getAttribute()->getName();
         $xml = trim((string) $object->getData($attributeName));

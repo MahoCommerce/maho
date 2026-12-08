@@ -19,11 +19,11 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
     /**
      * Assign data to info model instance
      *
-     * @param mixed $data
+     * @param \Maho\DataObject|array<string, mixed> $data
      * @return $this
      */
     #[\Override]
-    public function assignData($data): static
+    public function assignData(Maho\DataObject|array $data): static
     {
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);
@@ -253,11 +253,9 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
 
     /**
      * Check whether there are CC types set in configuration
-     *
-     * @param Mage_Sales_Model_Quote|null $quote
      */
     #[\Override]
-    public function isAvailable($quote = null): bool
+    public function isAvailable(?Mage_Sales_Model_Quote $quote = null): bool
     {
         return $this->getConfigData('cctypes', ($quote ? $quote->getStoreId() : null))
             && parent::isAvailable($quote);

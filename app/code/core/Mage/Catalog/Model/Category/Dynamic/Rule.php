@@ -75,7 +75,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    protected function _resetConditions(mixed $conditions = null): self
+    protected function _resetConditions(?Mage_Rule_Model_Condition_Combine $conditions = null): self
     {
         $conditions ??= $this->getConditionsInstance();
         $conditions->setRule($this)->setId('1')->setPrefix('conditions');
@@ -119,7 +119,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    public function setConditions(mixed $conditions): self
+    public function setConditions(Mage_Rule_Model_Condition_Combine $conditions): self
     {
         $this->_conditions = $conditions;
         return $this;

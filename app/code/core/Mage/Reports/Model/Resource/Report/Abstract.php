@@ -194,7 +194,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         // Use IN clause instead of multiple LIKE conditions for better performance
         // and cross-database compatibility (LIKE doesn't work on DATE columns in PostgreSQL)
         $adapter = $this->_getReadAdapter();
-        $dates = array_map(fn(mixed $date) => substr($date, 0, 10), $selectResult);
+        $dates = array_map(fn(string $date): string => substr($date, 0, 10), $selectResult);
 
         return $adapter->quoteInto("$periodColumn IN (?)", $dates);
     }
@@ -434,7 +434,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
     /**
      * Retrieve store timezone offset from UTC in the form acceptable by SQL's CONVERT_TZ()
      */
-    protected function _getStoreTimezoneUtcOffset(Mage_Core_Model_Store|bool|int|string|null $store = null): string
+    protected function _getStoreTimezoneUtcOffset(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         return Mage::app()->getLocale()->utcToStore($store)->format('P');
     }

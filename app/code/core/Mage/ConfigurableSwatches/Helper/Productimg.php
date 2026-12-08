@@ -130,7 +130,7 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
                 return; //nothing to do here
             }
 
-            $imageHaystack = array_map(fn(array $value) => Mage_ConfigurableSwatches_Helper_Data::normalizeKey($value['label']), $mediaGallery['images']);
+            $imageHaystack = array_map(fn(array $value): string => Mage_ConfigurableSwatches_Helper_Data::normalizeKey($value['label']), $mediaGallery['images']);
 
             foreach ($searchValues as $label) {
                 $imageKeys = [];

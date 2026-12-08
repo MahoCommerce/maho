@@ -68,7 +68,7 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      * @param string|null $apiKey
      */
     #[\Override]
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey = null): \stdClass
+    public function login(#[\SensitiveParameter] mixed $username, #[\SensitiveParameter] mixed $apiKey = null): \stdClass
     {
         if (is_object($username)) {
             $apiKey = $username->apiKey;
@@ -150,7 +150,7 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      * @param stdClass|string $sessionId
      */
     #[\Override]
-    public function endSession($sessionId): \stdClass
+    public function endSession(mixed $sessionId): \stdClass
     {
         $stdObject = new stdClass();
         $stdObject->result = parent::endSession($sessionId->sessionId);

@@ -17,10 +17,9 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
 
     /**
      * Check if product can be configured
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function canConfigure($product = null): bool
+    public function canConfigure(?Mage_Catalog_Model_Product $product = null): bool
     {
         return true;
     }
@@ -28,10 +27,9 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
     /**
      * Check is product available for sale
      * Gift cards are always available (no stock management)
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function isSalable($product = null): bool
+    public function isSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
         return true;
     }
@@ -90,10 +88,9 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
      * @return list<Mage_Catalog_Model_Product>|string
      * @throws Mage_Core_Exception_Input when the delivery date is not a date in the format Y-m-d, or when a name,
      *     an email or the message is not a text
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function prepareForCartAdvanced(Maho\DataObject $buyRequest, $product = null, ?string $processMode = null): array|string
+    public function prepareForCartAdvanced(Maho\DataObject $buyRequest, ?Mage_Catalog_Model_Product $product = null, ?string $processMode = null): array|string
     {
         $result = parent::prepareForCartAdvanced($buyRequest, $product, $processMode);
 
@@ -177,7 +174,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
                 if ($allowedAmounts) {
                     $amounts = array_map(trim(...), explode(',', $allowedAmounts));
                     $amounts = array_map(floatval(...), $amounts);
-                    $isValid = array_any($amounts, fn(?float $allowedAmount) => abs($amount - $allowedAmount) < 0.01);
+                    $isValid = array_any($amounts, fn(float $allowedAmount): bool => abs($amount - $allowedAmount) < 0.01);
 
                     if (!$isValid) {
                         return Mage::helper('giftcard')->__('Please select a valid gift card amount');
@@ -251,7 +248,7 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
         $amounts = $product->getData('giftcard_amounts');
         if ($amounts) {
             $amountsArray = array_map(trim(...), explode(',', $amounts));
-            $amountsArray = array_filter($amountsArray, fn(?string $a) => is_numeric($a) && $a > 0);
+            $amountsArray = array_filter($amountsArray, fn(string $a): bool => is_numeric($a) && $a > 0);
             if ($amountsArray !== []) {
                 return (float) min($amountsArray);
             }
@@ -268,10 +265,9 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
 
     /**
      * Check if product has required options
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function hasRequiredOptions($product = null): bool
+    public function hasRequiredOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         // Gift cards always have required options (amount, recipient info)
         return true;
@@ -280,10 +276,9 @@ class Maho_Giftcard_Model_Product_Type_Giftcard extends Mage_Catalog_Model_Produ
     /**
      * Check if product has options
      * Gift cards always have options (amount selection, recipient info)
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function hasOptions($product = null): bool
+    public function hasOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         return true;
     }

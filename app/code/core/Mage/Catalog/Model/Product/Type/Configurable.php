@@ -411,11 +411,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Before save process
      *
-     * @param  Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
-    public function beforeSave($product = null): static
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::beforeSave($product);
         $this->_validateNewAttributesAndChildren($this->getProduct($product));
@@ -447,11 +446,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Save configurable product depended data
      *
-     * @param  Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
-    public function save($product = null): static
+    public function save(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::save($product);
 
@@ -484,11 +482,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Check is product available for sale
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function isSalable($product = null): bool
+    public function isSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
         $salable = parent::isSalable($product);
 
@@ -747,11 +743,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Check is virtual product
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return bool
      */
     #[\Override]
-    public function isVirtual($product = null): ?bool
+    public function isVirtual(?Mage_Catalog_Model_Product $product = null): ?bool
     {
         if (!$productOption = $this->getProduct($product)->getCustomOption('simple_product')) {
             return parent::isVirtual($product);
@@ -766,11 +761,9 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Return true if product has options
-     *
-     * @param  Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function hasOptions($product = null): bool
+    public function hasOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         if ($this->getProduct($product)->getOptions()) {
             return true;
@@ -813,13 +806,10 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Implementation of product specify logic of which product needs to be assigned to option.
      * For example if product which was added to option already removed from catalog.
      *
-     * @param  Mage_Catalog_Model_Product|null $optionProduct
-     * @param  Mage_Sales_Model_Quote_Item_Option $option
-     * @param  Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
-    public function assignProductToOption($optionProduct, $option, $product = null): static
+    public function assignProductToOption(?Mage_Catalog_Model_Product $optionProduct, Mage_Sales_Model_Quote_Item_Option $option, ?Mage_Catalog_Model_Product $product = null): static
     {
         if ($optionProduct) {
             $option->setProduct($optionProduct);
@@ -874,19 +864,16 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     {
         $superAttribute = $buyRequest->getSuperAttribute();
         // Keep only values that are non-zero when cast to int
-        $superAttribute = (is_array($superAttribute)) ? array_filter($superAttribute, fn(mixed $o) => (int) $o !== 0) : [];
+        $superAttribute = (is_array($superAttribute)) ? array_filter($superAttribute, fn(mixed $o): bool => (int) $o !== 0) : [];
 
         return ['super_attribute' => $superAttribute];
     }
 
     /**
      * Check if Minimum Advertise Price is enabled at least in one option
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param int|string|null $visibility
      */
     #[\Override]
-    public function isMapEnabledInOptions($product, $visibility = null): null
+    public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, string|int|null $visibility = null): null
     {
         return null;
     }

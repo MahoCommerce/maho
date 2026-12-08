@@ -83,9 +83,9 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * The result for each type stays for the rest of the request. resetDeclaredTypes() clears it.
      */
-    public function isWidgetTypeDeclared(mixed $type): bool
+    public function isWidgetTypeDeclared(?string $type): bool
     {
-        if (!is_string($type) || $type === '') {
+        if ($type === null || $type === '') {
             return false;
         }
 

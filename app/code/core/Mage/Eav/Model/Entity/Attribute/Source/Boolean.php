@@ -56,12 +56,9 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
 
     /**
      * Get a text for option value
-     *
-     * @param string|int $value
-     * @return string|false
      */
     #[\Override]
-    public function getOptionText($value): string|false
+    public function getOptionText(string $value): string|false
     {
         $options = $this->getAllOptions();
         foreach ($options as $option) {
@@ -74,11 +71,9 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
 
     /**
      * Get a text for index option value
-     *
-     * @param  int|string|null $value
      */
     #[\Override]
-    public function getIndexOptionText($value): string|false
+    public function getIndexOptionText(string|int|null $value): string|false
     {
         switch ($value) {
             case self::VALUE_YES:

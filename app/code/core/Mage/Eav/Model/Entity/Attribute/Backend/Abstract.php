@@ -220,7 +220,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         return $this;
     }
@@ -232,7 +232,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         if (!$object->hasData($attrCode) && $this->getDefaultValue()) {
@@ -249,7 +249,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         return $this;
     }
@@ -261,7 +261,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function beforeDelete($object): static
+    public function beforeDelete(Maho\DataObject $object): static
     {
         return $this;
     }
@@ -273,7 +273,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * @return $this
      */
     #[\Override]
-    public function afterDelete($object): static
+    public function afterDelete(Maho\DataObject $object): static
     {
         return $this;
     }

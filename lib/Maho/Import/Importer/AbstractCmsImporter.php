@@ -40,12 +40,12 @@ abstract class AbstractCmsImporter extends AbstractImporter
             if ($path === null || !is_file($path)) {
                 $this->fail($file, $line, "content_file '$fileName' not found in $dir");
             }
-            return $this->at($file, $line, fn() => $this->resolver->expand((string) file_get_contents($path), (bool) ($options[self::OPTION_LENIENT_MACROS] ?? false)));
+            return $this->at($file, $line, fn(): string => $this->resolver->expand((string) file_get_contents($path), (bool) ($options[self::OPTION_LENIENT_MACROS] ?? false)));
         }
         if ($inline === '' && $required) {
             $this->fail($file, $line, 'content or content_file is required');
         }
-        return $inline === '' ? null : $this->at($file, $line, fn() => $this->resolver->expand($inline, (bool) ($options[self::OPTION_LENIENT_MACROS] ?? false)));
+        return $inline === '' ? null : $this->at($file, $line, fn(): string => $this->resolver->expand($inline, (bool) ($options[self::OPTION_LENIENT_MACROS] ?? false)));
     }
 
     /**
@@ -54,7 +54,7 @@ abstract class AbstractCmsImporter extends AbstractImporter
      */
     protected function storeIds(CsvFile $file, int $line, array $row): array
     {
-        $ids = $this->at($file, $line, fn() => $this->resolver->storeIds($row['stores'] ?? ''));
+        $ids = $this->at($file, $line, fn(): array => $this->resolver->storeIds($row['stores'] ?? ''));
         sort($ids);
         return array_values(array_unique($ids));
     }

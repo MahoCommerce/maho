@@ -52,11 +52,8 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
         return parent::isAvailable($quote);
     }
 
-    /**
-     * @param string|null $paymentAction
-     */
     #[\Override]
-    public function initialize($paymentAction, object $stateObject): static
+    public function initialize(?string $paymentAction, object $stateObject): static
     {
         $payment = $this->getInfoInstance();
         $captureId = $payment->getAdditionalInformation('paypal_capture_id');
@@ -135,10 +132,9 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
     /**
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float|string $amount
      */
     #[\Override]
-    public function authorize(\Maho\DataObject $payment, $amount): static
+    public function authorize(\Maho\DataObject $payment, float $amount): static
     {
         $paypalOrderId = $payment->getAdditionalInformation('paypal_order_id');
         if (!$paypalOrderId) {
@@ -161,10 +157,9 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
     /**
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float|string $amount
      */
     #[\Override]
-    public function capture(\Maho\DataObject $payment, $amount): static
+    public function capture(\Maho\DataObject $payment, float $amount): static
     {
         $authId = $payment->getAdditionalInformation('paypal_authorization_id')
             ?: $payment->getParentTransactionId();
@@ -218,10 +213,9 @@ abstract class Maho_Paypal_Model_Method_Abstract extends Mage_Payment_Model_Meth
 
     /**
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float|string $amount
      */
     #[\Override]
-    public function refund(\Maho\DataObject $payment, $amount): static
+    public function refund(\Maho\DataObject $payment, float $amount): static
     {
         $captureId = $payment->getAdditionalInformation('paypal_capture_id')
             ?: $payment->getParentTransactionId();

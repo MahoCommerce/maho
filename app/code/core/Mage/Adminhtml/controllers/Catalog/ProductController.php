@@ -23,7 +23,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
      * @var string[]
      */
     #[\Override]
-    protected mixed $_publicActions = ['edit'];
+    protected array $_publicActions = ['edit'];
 
     #[\Override]
     protected function _construct(): void

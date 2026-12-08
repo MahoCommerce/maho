@@ -96,11 +96,11 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     }
 
     /**
-     * Update specified button property
+     * Set the property $key of the button $id to $data, or replace the whole button when $key is empty
      *
-     * @return $this
+     * @param array<string, string|int|bool|null>|int|string $data
      */
-    protected function _updateButton(string $id, string $key, mixed $data): static
+    protected function _updateButton(string $id, string $key, array|int|string $data): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -126,9 +126,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _updateButton method
      *
-     * @return $this
+     * @param array<string, string|int|bool|null>|int|string $data
      */
-    public function updateButton(string $id, string $key, mixed $data): static
+    public function updateButton(string $id, string $key, array|int|string $data): static
     {
         return $this->_updateButton($id, $key, $data);
     }

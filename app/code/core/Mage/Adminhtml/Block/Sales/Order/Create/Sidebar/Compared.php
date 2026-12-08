@@ -51,7 +51,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Compared extends Mage_Admi
     }
 
     #[\Override]
-    public function getItemId($item): ?int
+    public function getItemId(Maho\DataObject $item): ?int
     {
         return $item->getCatalogCompareItemId();
     }

@@ -98,7 +98,7 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * @return $this
      */
     #[\Override]
-    public function setCollection($collection): static
+    public function setCollection(?Maho\Data\Collection $collection): static
     {
         $this->_collection = $collection;
         $this->_collection->setPageSize(null)->setCurPage(null);

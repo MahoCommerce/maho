@@ -21,7 +21,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     protected mixed $_loadedFiles = [];
 
-    public function __construct($sourceData = null)
+    public function __construct(Maho\Simplexml\Element|array|string|null $sourceData = null)
     {
         $this->_elementClass = 'Mage_Api_Model_Wsdl_Config_Element';
 
@@ -60,11 +60,9 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     /**
      * Processing file data
-     *
-     * @param string|false $text
      */
     #[\Override]
-    public function processFileData($text): string
+    public function processFileData(string $text): string
     {
         /** @var Mage_Core_Model_Email_Template_Filter $template */
         $template = Mage::getModel('core/email_template_filter');
@@ -93,7 +91,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      * @return $this|false
      */
     #[\Override]
-    public function loadFile($file): false|static
+    public function loadFile(string|false $file): false|static
     {
         if (in_array($file, $this->_loadedFiles)) {
             return false;

@@ -192,7 +192,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
         $this->generatePagesSitemap($storeId, $baseUrl, $date, $maxUrlsPerFile);
 
         // Dispatch event for other modules (like blog) to add their sitemaps, with Mage::getUrl() on the sitemap store
-        Mage::app()->withStore($storeId, fn() => Mage::dispatchEvent('sitemap_urlset_generating_before', [
+        Mage::app()->withStore($storeId, fn(): Mage_Core_Model_App => Mage::dispatchEvent('sitemap_urlset_generating_before', [
             'sitemap' => $this,
             'base_url' => $baseUrl,
             'date' => $date,

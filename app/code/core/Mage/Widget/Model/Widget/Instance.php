@@ -650,12 +650,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * That shape is one <reference> with one <block> of the type of this instance. The only children of the
      * block are <action method="setData"> elements, each with a <name> and a <value>.
      */
-    public function isGeneratedLayoutUpdateXml(mixed $xml): bool
+    public function isGeneratedLayoutUpdateXml(string $xml): bool
     {
-        if (!is_string($xml)) {
-            return false;
-        }
-
         // generateLayoutUpdateXml() gives an empty update for an incomplete instance, and it adds nothing
         if (trim($xml) === '') {
             return true;
@@ -669,7 +665,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return self::LAYOUT_UPDATE_UNDECLARED_TYPE|self::LAYOUT_UPDATE_UNEXPECTED_XML|null
      */
-    public function getLayoutUpdateRemovalReason(mixed $xml): ?string
+    public function getLayoutUpdateRemovalReason(string $xml): ?string
     {
         if ($this->isGeneratedLayoutUpdateXml($xml)) {
             return null;
@@ -683,9 +679,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * This method does not check the type. isGeneratedLayoutUpdateXml() compares it with the type of this instance.
      */
-    public function getGeneratedLayoutUpdateBlockType(mixed $xml): ?string
+    public function getGeneratedLayoutUpdateBlockType(string $xml): ?string
     {
-        if (!is_string($xml) || trim($xml) === '') {
+        if (trim($xml) === '') {
             return null;
         }
 
@@ -792,13 +788,13 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
                 return false;
             }
         }
-        return array_all($requiredAttributes, fn(string $attribute) => $element->getAttribute($attribute) !== '');
+        return array_all($requiredAttributes, fn(string $attribute): bool => $element->getAttribute($attribute) !== '');
     }
 
     /**
      * Escape a value for the text or a quoted attribute of layout update XML
      */
-    protected function escapeXml(mixed $value): string
+    protected function escapeXml(bool|float|int|string|null $value): string
     {
         $escaped = htmlspecialchars((string) $value, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
         // XML 1.0 does not allow control characters, not even escaped, so the layout would not load

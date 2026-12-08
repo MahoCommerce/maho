@@ -127,7 +127,7 @@ class ApiResource extends BaseApiResource
      *   with the read pass off, a PUT no longer merges the body into loaded state.
      *
      * @param string[]|string|null $types
-     * @param mixed $operations
+     * @param list<\ApiPlatform\Metadata\HttpOperation>|array<string, \ApiPlatform\Metadata\HttpOperation>|\ApiPlatform\Metadata\Operations<\ApiPlatform\Metadata\HttpOperation>|null $operations
      * @param array<int|string, string|string[]>|string|null $formats
      * @param array<int|string, string|string[]>|string|null $inputFormats
      * @param array<int|string, string|string[]>|string|null $outputFormats
@@ -155,6 +155,10 @@ class ApiResource extends BaseApiResource
      * @param array<string, mixed>|null $jsonldContext
      * @param array<string, mixed>|null $validationContext
      * @param string[]|null $filters
+     * @param array<string, mixed>|bool|string|null $mercure the Mercure options
+     * @param array<string, mixed>|bool|string|null $messenger
+     * @param array<string, mixed>|bool|string|null $input the input class, or its options
+     * @param array<string, mixed>|bool|string|null $output the output class, or its options
      * @param array<int|string, string>|null $order
      * @param list<array{field: string, direction: string}>|null $paginationViaCursor
      * @param array<class-string, int>|null $exceptionToStatus
@@ -183,11 +187,11 @@ class ApiResource extends BaseApiResource
         ?string $shortName = null,
         ?string $description = null,
         string|array|null $types = null,
-        $operations = null,
+        array|\ApiPlatform\Metadata\Operations|null $operations = null,
         array|string|null $formats = null,
         array|string|null $inputFormats = null,
         array|string|null $outputFormats = null,
-        $uriVariables = null,
+        array|string|null $uriVariables = null,
         ?string $routePrefix = null,
         ?array $defaults = null,
         ?array $requirements = null,
@@ -213,10 +217,10 @@ class ApiResource extends BaseApiResource
         bool|OpenApiOperation|null $openapi = null,
         ?array $validationContext = null,
         ?array $filters = null,
-        $mercure = null,
-        $messenger = null,
-        $input = null,
-        $output = null,
+        array|bool|string|null $mercure = null,
+        array|bool|string|null $messenger = null,
+        array|bool|string|null $input = null,
+        array|bool|string|null $output = null,
         ?array $order = null,
         ?bool $fetchPartial = null,
         ?bool $forceEager = null,
@@ -242,8 +246,8 @@ class ApiResource extends BaseApiResource
         ?bool $queryParameterValidationEnabled = null,
         ?array $links = null,
         ?array $graphQlOperations = null,
-        $provider = null,
-        $processor = null,
+        callable|string|null $provider = null,
+        callable|string|null $processor = null,
         ?OptionsInterface $stateOptions = null,
         mixed $rules = null,
         ?string $policy = null,

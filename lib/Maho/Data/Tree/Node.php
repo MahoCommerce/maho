@@ -40,11 +40,8 @@ class Node extends \Maho\DataObject
      * Data tree node constructor
      *
      * @param array<string, mixed> $data
-     * @param string $idField
-     * @param Tree $tree
-     * @param Node $parent
      */
-    public function __construct($data, $idField, $tree, $parent = null)
+    public function __construct(array $data, string $idField, Tree $tree, ?Node $parent = null)
     {
         parent::__construct();
         $this->setTree($tree);

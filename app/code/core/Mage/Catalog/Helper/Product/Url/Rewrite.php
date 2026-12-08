@@ -36,11 +36,9 @@ class Mage_Catalog_Helper_Product_Url_Rewrite extends Mage_Core_Helper_Abstract 
      * Prepare and return select
      *
      * @param list<int> $productIds
-     * @param int|string $categoryId
-     * @param int|null $storeId
      */
     #[\Override]
-    public function getTableSelect(array $productIds, $categoryId, $storeId): \Maho\Db\Select
+    public function getTableSelect(array $productIds, string|int $categoryId, ?int $storeId): \Maho\Db\Select
     {
         return $this->_connection->select()
             ->from($this->_resource->getTableName('core/url_rewrite'), ['product_id', 'request_path'])

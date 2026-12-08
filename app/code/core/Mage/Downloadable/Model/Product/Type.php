@@ -70,11 +70,9 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
 
     /**
      * Check if product has options
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function hasOptions($product = null): bool
+    public function hasOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         //return true;
         return $this->getProduct($product)->getLinksPurchasedSeparately()
@@ -83,11 +81,9 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
 
     /**
      * Check if product has required options
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function hasRequiredOptions($product = null): bool
+    public function hasRequiredOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         if (parent::hasRequiredOptions($product) || $this->getProduct($product)->getLinksPurchasedSeparately()) {
             return true;
@@ -137,11 +133,10 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     /**
      * Save Product downloadable information (links and samples)
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
-    public function save($product = null): static
+    public function save(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::save($product);
 
@@ -390,11 +385,10 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
      * Setting flag if dowenloadable product can be or not in complex product
      * based on link can be purchased separately or not
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
-    public function beforeSave($product = null): static
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::beforeSave($product);
         if ($this->getLinkSelectionRequired($product)) {
@@ -450,11 +444,9 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
 
     /**
      * Check is product available for sale
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function isSalable($product = null): bool
+    public function isSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
         return $this->hasLinks($product) && parent::isSalable($product);
     }
@@ -468,18 +460,16 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     public function processBuyRequest(Mage_Catalog_Model_Product $product, Maho\DataObject $buyRequest): array
     {
         $links = $buyRequest->getLinks();
-        $links = is_array($links) ? array_values(array_filter(array_map(intval(...), $links), fn(int $id) => $id !== 0)) : [];
+        $links = is_array($links) ? array_values(array_filter(array_map(intval(...), $links), fn(int $id): bool => $id !== 0)) : [];
 
         return ['links' => $links];
     }
 
     /**
      * Check if downloadable product has links and they can be purchased separately
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function canConfigure($product = null): bool
+    public function canConfigure(?Mage_Catalog_Model_Product $product = null): bool
     {
         return $this->hasLinks($product) && $this->getProduct($product)->getLinksPurchasedSeparately();
     }

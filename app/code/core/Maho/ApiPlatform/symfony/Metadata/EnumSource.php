@@ -34,14 +34,15 @@ final class EnumSource
     public const string KEY = 'enumSource';
 
     /**
+     * @param array<bool|float|int|string>|string|null $source
      * @return list<int|string>
      */
-    public static function values(mixed $source): array
+    public static function values(array|string|null $source): array
     {
         if (is_array($source)) {
-            return array_values(array_unique(array_map(static fn(mixed $v): int|string => is_int($v) ? $v : (string) $v, $source), SORT_REGULAR));
+            return array_values(array_unique(array_map(static fn(bool|float|int|string $v): int|string => is_int($v) ? $v : (string) $v, $source), SORT_REGULAR));
         }
-        if (!is_string($source) || $source === '') {
+        if ($source === null || $source === '') {
             return [];
         }
         try {

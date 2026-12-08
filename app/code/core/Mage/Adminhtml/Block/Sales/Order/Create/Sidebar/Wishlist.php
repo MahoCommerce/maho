@@ -75,7 +75,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
      * @param   Mage_Wishlist_Model_Item $item
      */
     #[\Override]
-    public function getProductId($item): ?int
+    public function getProductId(Maho\DataObject $item): ?int
     {
         $id = $item->getProduct()->getId();
         return $id === null ? null : (int) $id;

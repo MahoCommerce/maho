@@ -50,11 +50,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     /**
      * Get a text for option value
      *
-     * @param  string|int $value
      * @return string|list<string>|false
      */
     #[\Override]
-    public function getOptionText($value): mixed
+    public function getOptionText(string $value): array|string|false
     {
         $options = $this->getAllOptions();
         // Fixed for tax_class_id and custom_design

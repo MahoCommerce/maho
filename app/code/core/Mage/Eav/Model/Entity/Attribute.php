@@ -814,11 +814,10 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     /**
      * Return store label of attribute
      *
-     * @param int|string|Mage_Core_Model_Store|null $storeId
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getStoreLabel($storeId = null): ?string
+    public function getStoreLabel(?int $storeId = null): ?string
     {
         if ($this->hasData('store_label')) {
             $value = $this->getData('store_label');

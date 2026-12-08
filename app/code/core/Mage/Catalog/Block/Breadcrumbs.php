@@ -13,7 +13,7 @@ class Mage_Catalog_Block_Breadcrumbs extends Mage_Core_Block_Template
     /**
      * Retrieve HTML title value separator (with space)
      */
-    public function getTitleSeparator(mixed $store = null): string
+    public function getTitleSeparator(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         $separator = (string) Mage::getStoreConfig('catalog/seo/title_separator', $store);
         return ' ' . $separator . ' ';

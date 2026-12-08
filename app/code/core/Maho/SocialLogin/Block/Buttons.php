@@ -23,7 +23,7 @@ class Maho_SocialLogin_Block_Buttons extends Mage_Core_Block_Template
 
     public function hasProvider(string $code): bool
     {
-        return array_any($this->getProviders(), fn(array $provider) => $provider['code'] === $code);
+        return array_any($this->getProviders(), fn(array $provider): bool => $provider['code'] === $code);
     }
 
     public function getConfigJson(): string

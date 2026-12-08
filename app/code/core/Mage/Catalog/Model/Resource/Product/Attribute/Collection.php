@@ -55,11 +55,10 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
      * Specify attribute entity type filter.
      * Entity type is defined.
      *
-     * @param  Mage_Eav_Model_Entity_Type|int $typeId
      * @return $this
      */
     #[\Override]
-    public function setEntityTypeFilter($typeId): static
+    public function setEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $typeId): static
     {
         return $this;
     }

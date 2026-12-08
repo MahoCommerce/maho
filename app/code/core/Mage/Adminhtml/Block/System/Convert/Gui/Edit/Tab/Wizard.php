@@ -82,7 +82,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return (string) $this->escapeHtml($value !== null && (string) $value !== '' ? (string) $value : $default);
     }
 
-    public function getSelected(string $key, bool|int|string|null $value): string
+    public function getSelected(string $key, string $value): string
     {
         return $this->getData($key) == $value ? 'selected="selected"' : '';
     }

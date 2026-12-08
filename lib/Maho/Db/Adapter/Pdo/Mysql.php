@@ -734,7 +734,7 @@ class Mysql extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn(array $column) => $column['COLUMN_NAME'] == $columnName);
+        return array_any($describe, fn(array $column): bool => $column['COLUMN_NAME'] == $columnName);
     }
 
     /**
@@ -992,7 +992,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         return array_map(
-            fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name) => $name->getUnqualifiedName()->getValue(),
+            fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name): string => $name->getUnqualifiedName()->getValue(),
             $tableNames,
         );
     }
@@ -1194,7 +1194,7 @@ class Mysql extends AbstractPdoAdapter
      * Logging debug information (MySQL-specific format with PID and row count)
      */
     #[\Override]
-    protected function _debugStat(int $type, string $sql, array $bind = [], mixed $result = null): static
+    protected function _debugStat(int $type, string $sql, array $bind = [], ?\Maho\Db\Statement\StatementInterface $result = null): static
     {
         if (!$this->_debug) {
             return $this;
@@ -1798,7 +1798,7 @@ class Mysql extends AbstractPdoAdapter
      * Change table comment
      */
     #[\Override]
-    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed
+    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql   = sprintf("ALTER TABLE %s COMMENT='%s'", $table, $comment);
@@ -2897,7 +2897,7 @@ class Mysql extends AbstractPdoAdapter
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings
      */
-    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {

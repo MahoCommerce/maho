@@ -23,11 +23,10 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
     protected int $_lastNum         = 1;
 
     /**
-     * @param int $displacement
      * @throws Exception
      */
     #[\Override]
-    public function getCurrentPage($displacement = 0): int
+    public function getCurrentPage(int $displacement = 0): int
     {
         if ($page = (int) $this->getRequest()->getParam($this->getPageVarName()) + $displacement) {
             if ($page > $this->getLastPageNum()) {
@@ -47,11 +46,10 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
     }
 
     /**
-     * @param Maho\Data\Collection|null $collection
      * @return $this
      */
     #[\Override]
-    public function setCollection($collection): static
+    public function setCollection(?Maho\Data\Collection $collection): static
     {
         $this->_collection = $collection;
         return $this;

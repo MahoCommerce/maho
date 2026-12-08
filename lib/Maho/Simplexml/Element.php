@@ -348,7 +348,7 @@ class Element extends SimpleXMLElement
         return $this;
     }
 
-    public function setNode(string $path, mixed $value, bool $overwrite = true): static
+    public function setNode(string $path, string|int|float|bool|null $value, bool $overwrite = true): static
     {
         $arr1 = explode('/', $path);
         $arr = [];

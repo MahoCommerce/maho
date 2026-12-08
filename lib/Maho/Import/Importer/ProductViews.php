@@ -44,7 +44,7 @@ class ProductViews extends AbstractImporter
             if ($row['product_id'] === 0) {
                 $this->fail($file, $line, "unknown sku '{$row['sku']}'");
             }
-            $row['store_id'] = $this->at($file, $line, fn() => $this->resolver->storeId($row['store_code']));
+            $row['store_id'] = $this->at($file, $line, fn(): int => $this->resolver->storeId($row['store_code']));
             $row['days'] = ($row['days'] ?? '') !== '' ? $row['days'] : '30';
             if (!ctype_digit($row['views'])) {
                 $this->fail($file, $line, 'views must be a whole number');

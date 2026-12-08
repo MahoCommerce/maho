@@ -488,10 +488,7 @@ abstract class Mage_Core_Controller_Varien_Action
         return $this;
     }
 
-    /**
-     * @param mixed|null $coreRoute
-     */
-    public function norouteAction(mixed $coreRoute = null): void
+    public function norouteAction(?bool $coreRoute = null): void
     {
         $status = $this->getRequest()->getParam('__status__') ?: new \Maho\DataObject();
 

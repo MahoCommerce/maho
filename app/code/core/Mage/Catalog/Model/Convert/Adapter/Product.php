@@ -373,11 +373,10 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     /**
      * Retrieve not loaded collection
      *
-     * @param string|null $entityType
      * @throws \RuntimeException
      */
     #[\Override]
-    protected function _getCollectionForLoad($entityType): \Mage_Catalog_Model_Resource_Product_Collection
+    protected function _getCollectionForLoad(?string $entityType): \Mage_Catalog_Model_Resource_Product_Collection
     {
         $collection = parent::_getCollectionForLoad($entityType);
         if (!$collection instanceof Mage_Catalog_Model_Resource_Product_Collection) {

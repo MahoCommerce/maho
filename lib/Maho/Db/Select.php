@@ -13,6 +13,7 @@ namespace Maho\Db;
 
 /**
  * @phpstan-import-type BindValue from Adapter\AdapterInterface
+ * @phpstan-import-type QuoteValue from Adapter\AdapterInterface
  * @phpstan-type SelectColumn array{0: string, 1: string|Expr, 2: string|null}
  * @phpstan-type SelectFrom array{joinType: 'from'|'inner join'|'left join'|'right join', schema: string|null, tableName: string|Expr|Select|array{string, string|Expr|Select}, joinCondition: string|null, useInCond?: bool, joinInTables?: list<string>}
  * @phpstan-type SelectUnion array{target: Select|Expr|string, type: string|null}
@@ -347,8 +348,10 @@ class Select implements \Stringable
 
     /**
      * Adds a WHERE condition to the query by AND
+     *
+     * @param QuoteValue $value
      */
-    public function where(string $cond, mixed $value = null, mixed $type = null): self
+    public function where(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         $this->_parts[self::WHERE][] = $this->_where($cond, $value, $type, true);
         return $this;
@@ -356,8 +359,10 @@ class Select implements \Stringable
 
     /**
      * Adds a WHERE condition to the query by OR
+     *
+     * @param QuoteValue $value
      */
-    public function orWhere(string $cond, mixed $value = null, mixed $type = null): self
+    public function orWhere(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         $this->_parts[self::WHERE][] = $this->_where($cond, $value, $type, false);
         return $this;
@@ -366,9 +371,10 @@ class Select implements \Stringable
     /**
      * Internal function for creating WHERE conditions
      *
+     * @param QuoteValue $value
      * @return array<string, string>
      */
-    protected function _where(string $cond, mixed $value = null, mixed $type = null, bool $bool = true): array
+    protected function _where(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null, bool $bool = true): array
     {
         if (is_null($value) && is_null($type)) {
             $value = '';
@@ -417,11 +423,9 @@ class Select implements \Stringable
     /**
      * Adds a HAVING condition to the query by AND.
      *
-     * @param string $cond The HAVING condition.
-     * @param mixed $value OPTIONAL A single value to quote into the condition.
-     * @param int $type OPTIONAL The type of the given value
+     * @param QuoteValue $value
      */
-    public function having(string $cond, mixed $value = null, mixed $type = null): self
+    public function having(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         if ($value !== null) {
             $cond = $this->_adapter->quoteInto($cond, $value, $type);
@@ -439,11 +443,9 @@ class Select implements \Stringable
     /**
      * Adds a HAVING condition to the query by OR.
      *
-     * @param string $cond The HAVING condition.
-     * @param mixed $value OPTIONAL A single value to quote into the condition.
-     * @param int $type OPTIONAL The type of the given value
+     * @param QuoteValue $value
      */
-    public function orHaving(string $cond, mixed $value = null, mixed $type = null): self
+    public function orHaving(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         if ($value !== null) {
             $cond = $this->_adapter->quoteInto($cond, $value, $type);
@@ -952,7 +954,7 @@ class Select implements \Stringable
                 // Convert table name to string
                 $tableNameStr = $table['tableName'];
                 if (is_array($tableNameStr)) {
-                    $tableNameStr = implode('.', array_map(fn(string|\Maho\Db\Expr|\Maho\Db\Select $part) => $this->_adapter->quoteIdentifier($part), $tableNameStr));
+                    $tableNameStr = implode('.', array_map(fn(string|\Maho\Db\Expr $part): string => $this->_adapter->quoteIdentifier($part), $tableNameStr));
                 } elseif ($tableNameStr instanceof Expr) {
                     $tableNameStr = (string) $tableNameStr;
                 } elseif ($tableNameStr instanceof Select) {

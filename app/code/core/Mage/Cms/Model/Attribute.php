@@ -88,7 +88,7 @@ class Mage_Cms_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
     }
 
     #[\Override]
-    public function getBackendTypeByInput($type): string
+    public function getBackendTypeByInput(string $type): string
     {
         return 'static';
     }

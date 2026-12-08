@@ -19,7 +19,7 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      * @param array $data input data
      */
     #[\Override]
-    public function create($data): int
+    public function create(mixed $data): int
     {
         $helper = Mage::helper('api');
         $helper->v2AssociativeArrayUnpacker($data);
@@ -34,7 +34,7 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      * @param array $data
      */
     #[\Override]
-    public function update($attribute, $data): bool
+    public function update(string|int $attribute, mixed $data): bool
     {
         $helper = Mage::helper('api');
         $helper->v2AssociativeArrayUnpacker($data);
@@ -46,10 +46,9 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      * Add option to select or multiselect attribute
      *
      * @param  int|string $attribute attribute ID or code
-     * @param  array $data
      */
     #[\Override]
-    public function addOption($attribute, $data): bool
+    public function addOption(string|int $attribute, array $data): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::addOption($attribute, $data);
@@ -61,7 +60,7 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      * @param int|string $attribute attribute ID or code
      */
     #[\Override]
-    public function info($attribute): array
+    public function info(string|int $attribute): array
     {
         $result = parent::info($attribute);
         if (!empty($result['additional_fields'])) {

@@ -176,12 +176,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Retrieve select object for loading base entity row
-     *
-     * @param Mage_Core_Model_Abstract $object
-     * @param mixed $rowId
      */
     #[\Override]
-    protected function _getLoadRowSelect($object, $rowId): Maho\Db\Select
+    protected function _getLoadRowSelect(Mage_Core_Model_Abstract $object, string|int|null $rowId): Maho\Db\Select
     {
         $select = parent::_getLoadRowSelect($object, $rowId);
         if ($object->getWebsiteId() && $object->getSharingConfig()->isWebsiteScope()) {

@@ -133,7 +133,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * @param array<mixed>|int|string|false|null $key
      */
     #[\Override]
-    public function setData($key, mixed $value = null): static
+    public function setData(array|string|int|false|null $key, mixed $value = null): static
     {
         if ($this->hasLockedAttributes()) {
             if (is_array($key)) {
@@ -158,10 +158,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * $key can be a string only. Array will be ignored.
      *
      * $isChanged will specify if the object needs to be saved after an update.
-     * @param string|false|null $key
      */
     #[\Override]
-    public function unsetData($key = null): static
+    public function unsetData(string|false|null $key = null): static
     {
         if ((!is_null($key) && $this->isLockedAttribute($key))
             || $this->isReadonly()

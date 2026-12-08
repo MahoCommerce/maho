@@ -18,10 +18,8 @@ class Mage_Api_Model_Server_V2_Handler extends Mage_Api_Model_Server_Handler_Abs
 
     /**
      * Interceptor for all interfaces
-     *
-     * @return mixed
      */
-    public function __call(string $function, array $args)
+    public function __call(string $function, array $args): mixed
     {
         $sessionId = array_shift($args);
         $apiKey = '';

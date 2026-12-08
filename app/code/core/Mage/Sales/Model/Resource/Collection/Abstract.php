@@ -104,12 +104,10 @@ abstract class Mage_Sales_Model_Resource_Collection_Abstract extends Mage_Core_M
      * Retrieve all ids for collection
      * Backward compatibility with EAV collection
      *
-     * @param int $limit
-     * @param int $offset
      * @return list<int|string>
      */
     #[\Override]
-    public function getAllIds($limit = null, $offset = null): array
+    public function getAllIds(?int $limit = null, ?int $offset = null): array
     {
         return $this->getConnection()->fetchIds(
             $this->_getAllIdsSelect($limit, $offset),

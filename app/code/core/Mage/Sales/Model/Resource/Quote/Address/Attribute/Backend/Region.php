@@ -13,11 +13,10 @@ class Mage_Sales_Model_Resource_Quote_Address_Attribute_Backend_Region extends M
     /**
      * Set region to the attribute
      *
-     * @param \Maho\DataObject|Mage_Sales_Model_Quote_Address $object
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         if (is_numeric($object->getRegion())) {
             $region = Mage::getModel('directory/region')->load((int) $object->getRegion());

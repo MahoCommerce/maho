@@ -41,13 +41,11 @@ class Date implements FilterInterface
 
     /**
      * Returns the result of filtering $value
-     *
-     * @param string|null $value
      */
     #[\Override]
-    public function inputFilter($value): ?string
+    public function inputFilter(string $value): ?string
     {
-        if ($value === null || $value === '') {
+        if ($value === '') {
             return $value;
         }
 
@@ -68,14 +66,11 @@ class Date implements FilterInterface
 
     /**
      * Returns the result of filtering $value
-     *
-     * @param string|null $value
-     * @return string
      */
     #[\Override]
-    public function outputFilter($value): ?string
+    public function outputFilter(string $value): ?string
     {
-        if ($value === null || $value === '') {
+        if ($value === '') {
             return $value;
         }
 

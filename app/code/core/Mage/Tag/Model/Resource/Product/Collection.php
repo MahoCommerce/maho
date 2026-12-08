@@ -101,11 +101,9 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Add Store ID filter
-     *
-     * @param Mage_Core_Model_Store|int|string|bool|null $store
      */
     #[\Override]
-    public function addStoreFilter($store = null): static
+    public function addStoreFilter(Mage_Core_Model_Store|string|int|bool|null $store = null): static
     {
         if ($store instanceof Mage_Core_Model_Store) {
             $store = $store->getId();

@@ -186,11 +186,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Check method for processing with base currency
-     *
-     * @param string $currencyCode
      */
     #[\Override]
-    public function canUseForCurrency($currencyCode): bool
+    public function canUseForCurrency(string $currencyCode): bool
     {
         if (!in_array($currencyCode, $this->getAcceptedCurrencyCodes())) {
             return false;
@@ -312,11 +310,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send authorize request to gateway
      *
      * @param  Mage_Sales_Model_Order_Payment $payment
-     * @param  float|string $amount
      * @return $this
      */
     #[\Override]
-    public function authorize(\Maho\DataObject $payment, $amount): static
+    public function authorize(\Maho\DataObject $payment, float $amount): static
     {
         if ($amount <= 0) {
             Mage::throwException(Mage::helper('paygate')->__('Invalid amount for authorization.'));
@@ -339,11 +336,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send capture request to gateway
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float|string $amount
      * @return $this
      */
     #[\Override]
-    public function capture(\Maho\DataObject $payment, $amount): static
+    public function capture(\Maho\DataObject $payment, float $amount): static
     {
         if ($amount <= 0) {
             Mage::throwException(Mage::helper('paygate')->__('Invalid amount for capture.'));
@@ -411,12 +407,11 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Refund the amount with transaction id
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float|string $requestedAmount
      * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function refund(\Maho\DataObject $payment, $requestedAmount): static
+    public function refund(\Maho\DataObject $payment, float $requestedAmount): static
     {
         $cardsStorage = $this->getCardsStorage($payment);
 

@@ -51,11 +51,10 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
     /**
      * Save uploaded file and set its name to product attribute
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         $name  = $this->getAttribute()->getName();
         $value = $object->getData($name);
@@ -131,11 +130,10 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
     /**
      * After load method - no special handling needed for files
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         return $this;
     }
@@ -143,11 +141,10 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
     /**
      * Before delete - remove the physical file
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function beforeDelete($object): static
+    public function beforeDelete(Maho\DataObject $object): static
     {
         $fileName = $object->getData($this->getAttribute()->getName());
         if ($fileName) {

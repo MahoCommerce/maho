@@ -38,7 +38,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value): true|array
+    public function validateValue(array|string|int|float|bool|null $value): true|array
     {
         $errors     = [];
         $attribute  = $this->getAttribute();
@@ -82,7 +82,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
      * Export attribute value to entity model
      */
     #[\Override]
-    public function compactValue($value): static
+    public function compactValue(array|string|int|float|bool|null $value): static
     {
         if (is_array($value)) {
             $value = trim(implode("\n", $value));
@@ -93,12 +93,11 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
      * @return array<int|string, int|string>|string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
+    public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
     {
         $values = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         if (!is_array($values)) {

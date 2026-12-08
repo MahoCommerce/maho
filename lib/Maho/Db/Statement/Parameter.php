@@ -39,12 +39,12 @@ class Parameter implements \Stringable
     /**
      * Data type to set to DB driver during parameter bind
      */
-    protected mixed $_dataType = null;
+    protected ?int $_dataType = null;
 
     /**
      * Length to set to DB driver during parameter bind
      */
-    protected mixed $_length = null;
+    protected ?int $_length = null;
 
     /**
      * Specific driver options to set to DB driver during parameter bind
@@ -104,7 +104,7 @@ class Parameter implements \Stringable
     /**
      * Sets data type option to be used during binding parameter value.
      */
-    public function setDataType(mixed $dataType): self
+    public function setDataType(?int $dataType): self
     {
         $this->_dataType = $dataType;
         return $this;
@@ -113,7 +113,7 @@ class Parameter implements \Stringable
     /**
      * Gets data type option to be used during binding parameter value.
      */
-    public function getDataType(): mixed
+    public function getDataType(): ?int
     {
         return $this->_dataType;
     }
@@ -121,7 +121,7 @@ class Parameter implements \Stringable
     /**
      * Sets length option to be used during binding parameter value.
      */
-    public function setLength(mixed $length): self
+    public function setLength(?int $length): self
     {
         $this->_length = $length;
         return $this;
@@ -130,7 +130,7 @@ class Parameter implements \Stringable
     /**
      * Gets length option to be used during binding parameter value.
      */
-    public function getLength(): mixed
+    public function getLength(): ?int
     {
         return $this->_length;
     }

@@ -63,7 +63,7 @@ class CustomerQueryHandler
             websiteIds: $this->customerProvider->allowedWebsiteIdsForCaller(),
         );
         $customers = $result['customers'] ?? [];
-        $edges = array_map(fn(\Mage_Customer_Model_Customer $c) => ['node' => $this->mapCustomer($c)], $customers);
+        $edges = array_map(fn(\Mage_Customer_Model_Customer $c): array => ['node' => $this->mapCustomer($c)], $customers);
         return ['customers' => [
             'edges' => $edges,
             'items' => array_map($this->mapCustomer(...), $customers),

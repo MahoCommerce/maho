@@ -235,7 +235,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     #[Maho\Config\Route('/admin/sales_order_shipment/addTrack')]
     public function addTrackAction(): void
     {
-        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment) => Mage::getService('sales/order_document')->addTrack(
+        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment): Mage_Sales_Model_Order_Shipment => Mage::getService('sales/order_document')->addTrack(
             $shipment,
             Mage::getModel('sales/order_shipment_track')
                 ->setNumber((string) $this->getRequest()->getPost('number'))
@@ -250,7 +250,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     #[Maho\Config\Route('/admin/sales_order_shipment/removeTrack')]
     public function removeTrackAction(): void
     {
-        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment) => Mage::getService('sales/order_document')->removeTrack(
+        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment): Mage_Sales_Model_Order_Shipment => Mage::getService('sales/order_document')->removeTrack(
             $shipment,
             (int) $this->getRequest()->getParam('track_id'),
         ), $this->__('Cannot delete tracking number.'));
@@ -463,7 +463,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
             case 'shipment_ids':
                 $ids = $request->getParam('shipment_ids');
                 // Keep only values that are non-zero when cast to int
-                $ids = array_filter($ids, fn(mixed $o) => (int) $o !== 0);
+                $ids = array_filter($ids, fn(mixed $o): bool => (int) $o !== 0);
                 if (!empty($ids)) {
                     $shipments = Mage::getResourceModel('sales/order_shipment_collection')
                         ->addFieldToFilter('entity_id', ['in' => $ids]);
@@ -472,7 +472,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
             case 'order_ids':
                 $ids = $request->getParam('order_ids');
                 // Keep only values that are non-zero when cast to int
-                $ids = array_filter($ids, fn(mixed $o) => (int) $o !== 0);
+                $ids = array_filter($ids, fn(mixed $o): bool => (int) $o !== 0);
                 if (!empty($ids)) {
                     $shipments = Mage::getResourceModel('sales/order_shipment_collection')
                         ->setOrderFilter(['in' => $ids]);

@@ -275,7 +275,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
         $errors->throwIfErrors();
     }
 
-    protected function isCustomAttributeValueUsed(string $code, mixed $value, int $pageId): bool
+    protected function isCustomAttributeValueUsed(string $code, float|int|string $value, int $pageId): bool
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()

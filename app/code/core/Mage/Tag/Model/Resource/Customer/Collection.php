@@ -344,7 +344,7 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
     }
 
     #[\Override]
-    public function addFieldToFilter($attribute, $condition = null): static
+    public function addFieldToFilter(array|string|null $attribute, array|string|int|null $condition = null): static
     {
         if ($attribute == 'name') {
             $where = $this->_getConditionSql('t.name', $condition);

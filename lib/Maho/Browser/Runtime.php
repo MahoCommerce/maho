@@ -280,7 +280,7 @@ final class Runtime
                 file_put_contents($packageJson, $manifest);
             }
 
-            $missing = array_filter(array_keys($dependencies), fn(string $name) => !is_dir($modules . DS . $name));
+            $missing = array_filter(array_keys($dependencies), fn(string $name): bool => !is_dir($modules . DS . $name));
             if ($force || $changed || $missing !== []) {
                 $this->run([$this->getNpmPath(), 'install', '--no-audit', '--no-fund'], self::INSTALL_TIMEOUT, $dir);
             }

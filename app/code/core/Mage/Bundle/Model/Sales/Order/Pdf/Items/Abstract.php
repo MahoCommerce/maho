@@ -228,7 +228,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     /**
      * Can show price info for item
      */
-    public function canShowPriceInfo(Mage_Sales_Model_Order_Invoice_Item $item): bool
+    public function canShowPriceInfo(Mage_Sales_Model_Order_DocumentItemInterface $item): bool
     {
         if (($item->getOrderItem()->getParentItem() && $this->isChildCalculated())
             || (!$item->getOrderItem()->getParentItem() && !$this->isChildCalculated())

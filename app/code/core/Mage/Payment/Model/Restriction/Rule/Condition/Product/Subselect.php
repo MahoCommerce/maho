@@ -24,10 +24,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
      * Load array
      *
      * @param array<string, mixed> $arr
-     * @param string $key
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         $this->setAttribute($arr['attribute']);
         $this->setOperator($arr['operator']);
@@ -56,7 +55,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
      * Get XML string
      */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
+    public function asXml(string $containerKey = 'conditions', string $itemKey = 'condition'): string
     {
         $xml = '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'

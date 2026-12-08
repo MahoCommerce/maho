@@ -151,11 +151,10 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
     /**
      * Retrieve url for direct adding product to cart
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param array<mixed> $additional
      */
     #[\Override]
-    public function getAddToCartUrl($product, $additional = []): string
+    public function getAddToCartUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -205,12 +204,10 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
     /**
      * Retrieve url for direct adding product to cart with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @param array<mixed> $additional
-     * @param bool $addFormKey
      */
     #[\Override]
-    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true): string
+    public function getAddToCartUrlCustom(?Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
         /** @var Mage_Checkout_Helper_Cart $helper */
         $helper = $this->helper('checkout/cart');

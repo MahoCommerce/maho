@@ -49,7 +49,7 @@ class Maho_PrivacyCenter_Model_Export_Carts extends Maho_PrivacyCenter_Model_Exp
                 ];
             }
             foreach (['billing_address' => $quote->getBillingAddress(), 'shipping_address' => $quote->getShippingAddress()] as $key => $address) {
-                $fields = array_filter(array_intersect_key($address->getData(), array_flip(self::ADDRESS_FIELDS)), fn(mixed $value) => $value !== null && $value !== '');
+                $fields = array_filter(array_intersect_key($address->getData(), array_flip(self::ADDRESS_FIELDS)), fn(mixed $value): bool => $value !== null && $value !== '');
                 $row[$key] = $fields === [] ? null : $fields;
             }
             $data[] = $this->clean($row);

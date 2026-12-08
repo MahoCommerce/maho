@@ -8,6 +8,8 @@
  * @package Mage_Api
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -15,12 +17,7 @@ class Mage_Api_Exception extends Mage_Core_Exception
 {
     protected ?string $_customMessage = null;
 
-    /**
-     * Mage_Api_Exception constructor.
-     * @param string $faultCode
-     * @param string|null $customMessage
-     */
-    public function __construct($faultCode, $customMessage = null)
+    public function __construct(string $faultCode, ?string $customMessage = null)
     {
         parent::__construct($faultCode);
         $this->_customMessage = $customMessage;
@@ -29,7 +26,7 @@ class Mage_Api_Exception extends Mage_Core_Exception
     /**
      * Custom error message, if error is not in api.
      */
-    public function getCustomMessage(): string
+    public function getCustomMessage(): ?string
     {
         return $this->_customMessage;
     }

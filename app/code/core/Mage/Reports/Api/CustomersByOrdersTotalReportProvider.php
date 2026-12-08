@@ -23,7 +23,7 @@ final class CustomersByOrdersTotalReportProvider extends ReportProviderBase
             $filters,
             $user,
             'customers-by-orders-total',
-            static fn(\Mage_Reports_Model_Resource_Order_Collection $collection) => $collection->orderByTotalAmount(),
+            static fn(\Mage_Reports_Model_Resource_Order_Collection $collection): \Mage_Reports_Model_Resource_Order_Collection => $collection->orderByTotalAmount(),
         );
     }
 }

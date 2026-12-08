@@ -179,7 +179,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Items extends Maho
         };
     }
 
-    protected function buildProductAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $productResource = Mage::getResourceSingleton('catalog/product');
         $attribute = Mage::getSingleton('eav/config')->getAttribute(Mage_Catalog_Model_Product::ENTITY, $attributeCode);
@@ -215,7 +218,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Items extends Maho
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildOrderItemFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildOrderItemFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['oi' => $this->getOrderItemTable()], [])
@@ -241,11 +247,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Items extends Maho
         return Mage::helper('customersegmentation')->__('Order Items') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $this->loadAttributeOptions();

@@ -107,7 +107,7 @@ abstract class AbstractElement extends AbstractForm
      * AbstractElement constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->_renderer = Form::getElementRenderer();
@@ -116,11 +116,10 @@ abstract class AbstractElement extends AbstractForm
     /**
      * Add form element
      *
-     * @param string|false|null $after
      * @return  $this
      */
     #[\Override]
-    public function addElement(AbstractElement $element, $after = false): static
+    public function addElement(AbstractElement $element, string|false $after = false): static
     {
         if ($this->getForm()) {
             $this->getForm()->checkElementId((string) $element->getId());
@@ -251,7 +250,7 @@ abstract class AbstractElement extends AbstractForm
     /**
      * Escape a value for a quoted HTML attribute. Existing entities are not encoded again.
      */
-    protected function _escapeAttribute(mixed $value): string
+    protected function _escapeAttribute(string|int|float|bool|null $value): string
     {
         return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
     }
@@ -362,7 +361,7 @@ abstract class AbstractElement extends AbstractForm
      * @param list<string> $attributes
      */
     #[\Override]
-    public function serialize($attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"'): string
+    public function serialize(array $attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"'): string
     {
         if (in_array('disabled', $attributes) && !empty($this->_data['disabled'])) {
             $this->_data['disabled'] = 'disabled';

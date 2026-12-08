@@ -214,12 +214,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $out;
     }
 
-    /**
-     * @param string $containerKey
-     * @param string $itemKey
-     */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
+    public function asXml(string $containerKey = 'conditions', string $itemKey = 'condition'): string
     {
         $xml = '<aggregator>' . $this->getAggregator() . '</aggregator>'
             . '<value>' . $this->getValue() . '</value>'
@@ -233,11 +229,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
 
     /**
      * @param array<string, mixed> $arr
-     * @param string $key
-     * @return $this
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         $this->setAggregator($arr['aggregator'] ?? $arr['attribute'] ?? null)
             ->setValue($arr['value'] ?? $arr['operator'] ?? null);

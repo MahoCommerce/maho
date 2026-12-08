@@ -124,7 +124,7 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
         $store = Mage::app()->getStore();
         // The cart rounds the price to cents before it adds the tax, as the price template does. A bundle
         // calculates in the base currency, like its selections, and converts at the end.
-        $toCurrentCurrency = static fn(?float $price) => $isBundle ? Mage::helper('core')->currency($price, false, false) : $price;
+        $toCurrentCurrency = static fn(?float $price): ?float => $isBundle ? (float) Mage::helper('core')->currency($price, false, false) : $price;
         if ($isBundle) {
             $_shownFinalPrice = $product->getStore()->roundPrice($_finalPrice);
             $_shownRegularPrice = $product->getStore()->roundPrice($_regularPrice);

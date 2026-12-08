@@ -58,11 +58,9 @@ abstract class Mage_Catalog_Model_Api2_Product_Category_Rest extends Mage_Catalo
 
     /**
      * Load category by id
-     *
-     * @param int $categoryId
      */
     #[\Override]
-    protected function _getCategoryById($categoryId): Mage_Catalog_Model_Category
+    protected function _getCategoryById(int $categoryId): Mage_Catalog_Model_Category
     {
         /** @var Mage_Catalog_Model_Category $category */
         $category = Mage::getModel('catalog/category')->setStoreId(0)->load($categoryId);

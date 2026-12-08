@@ -220,7 +220,7 @@ abstract class AbstractThemeBuild extends BaseMahoCommand
             }
             $label = "{$entry['theme']}:{$entry['bundle']}";
             $process = new Process($args, MAHO_ROOT_DIR, null, null, null);
-            $process->start(function (string $type, string $buffer) use ($output, $label) {
+            $process->start(function (string $type, string $buffer) use ($output, $label): void {
                 foreach (preg_split('/\R/', trim($buffer)) ?: [] as $line) {
                     if ($line !== '') {
                         $output->writeln("[{$label}] {$line}");
@@ -236,7 +236,7 @@ abstract class AbstractThemeBuild extends BaseMahoCommand
         $watcher?->markChanged(microtime(true));
         do {
             usleep(200_000);
-            $running = array_filter($processes, fn(Process $process) => $process->isRunning());
+            $running = array_filter($processes, fn(Process $process): bool => $process->isRunning());
             if ($watcher?->poll(microtime(true))) {
                 $this->buildContentQuietly($output);
             }

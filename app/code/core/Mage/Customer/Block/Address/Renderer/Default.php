@@ -54,11 +54,10 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
     /**
      * Render address
      *
-     * @param string|null $format
      * @throws Exception
      */
     #[\Override]
-    public function render(Mage_Customer_Model_Address_Abstract $address, $format = null): string
+    public function render(Mage_Customer_Model_Address_Abstract $address, ?string $format = null): string
     {
         $dataFormat = match ($this->getType()->getCode()) {
             'html' => Mage_Customer_Model_Attribute_Data::OUTPUT_FORMAT_HTML,
@@ -141,7 +140,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
                 || !isset($data[$code])
                 || $data[$code] === ''
                 || preg_match('/\{\{(?:var|depend|if)\s+' . preg_quote($code, '/') . '\b/', $format)
-                || !array_filter($attribute->getUsedInForms(), fn(mixed $form) => !str_starts_with($form, 'adminhtml_'))
+                || !array_filter($attribute->getUsedInForms(), fn(string $form): bool => !str_starts_with($form, 'adminhtml_'))
             ) {
                 continue;
             }

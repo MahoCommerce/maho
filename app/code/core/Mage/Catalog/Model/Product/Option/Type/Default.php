@@ -153,9 +153,10 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
      * Validate user input for option. $values holds the options of the buy request, by option ID, as the client
      * sent them.
      *
+     * @param array<int|string, mixed> $values
      * @throws Mage_Core_Exception
      */
-    public function validateUserValue(mixed $values): static
+    public function validateUserValue(array $values): static
     {
         Mage::getSingleton('checkout/session')->setUseNotice(false);
 

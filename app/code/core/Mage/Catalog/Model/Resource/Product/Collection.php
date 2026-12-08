@@ -685,7 +685,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     #[\Override]
-    public function getAllIds($limit = null, $offset = null): array
+    public function getAllIds(?int $limit = null, ?int $offset = null): array
     {
         $idsSelect = $this->_getClearSelect();
         $idsSelect->columns('e.' . $this->getEntity()->getIdFieldName());
@@ -1007,7 +1007,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param array<string>|int|string|false|null $attribute
      */
     #[\Override]
-    public function addAttributeToSelect($attribute, $joinType = false): static
+    public function addAttributeToSelect(array|string|int|false|null $attribute, string|bool $joinType = false): static
     {
         $attribute = is_array($attribute)
             ? array_map(Mage_Catalog_Helper_Image::mapDeprecatedAttribute(...), $attribute)
@@ -1019,7 +1019,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
      */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, string $joinType = 'inner'): static
+    public function addAttributeToFilter(Mage_Eav_Model_Entity_Attribute_Interface|array|string|int|null $attribute, array|string|int|float|bool|null $condition = null, string $joinType = 'inner'): static
     {
         $this->_allIdsCache = null;
         $attribute = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($attribute);
@@ -1123,11 +1123,8 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * @param string|null $attribute
-     */
     #[\Override]
-    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC): static
+    public function addAttributeToSort(?string $attribute, string $dir = self::SORT_ORDER_ASC): static
     {
         $attribute = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($attribute);
         if ($attribute == 'position') {
@@ -1722,13 +1719,9 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Set Order field
-     *
-     * @param array<mixed>|string|null $attribute
-     * @param string $dir
-     * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = 'desc'): static
+    public function setOrder(array|string|null $attribute, string $dir = 'desc'): static
     {
         if ($attribute == 'price') {
             $this->addAttributeToSort($attribute, $dir);

@@ -187,12 +187,11 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Check the products that the grouped link data adds: each must exist and have an allowed type.
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    public function beforeSave($product = null): static
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::beforeSave($product);
         $product = $this->getProduct($product);
@@ -241,11 +240,9 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Check is product available for sale
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function isSalable($product = null): bool
+    public function isSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
         $salable = parent::isSalable($product);
         if (!is_null($salable)) {
@@ -262,11 +259,10 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Save type related data
      *
-     * @param Mage_Catalog_Model_Product|null $product
      * @return $this
      */
     #[\Override]
-    public function save($product = null): static
+    public function save(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::save($product);
         $this->getProduct($product)->getLinkInstance()->saveGroupedLinks($this->getProduct($product));
@@ -366,7 +362,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     {
         $superGroup = $buyRequest->getSuperGroup();
         // Keep only values that are non-zero when cast to int
-        $superGroup = (is_array($superGroup)) ? array_filter($superGroup, fn(mixed $o) => (int) $o !== 0) : [];
+        $superGroup = (is_array($superGroup)) ? array_filter($superGroup, fn(mixed $o): bool => (int) $o !== 0) : [];
 
         return ['super_group' => $superGroup];
     }

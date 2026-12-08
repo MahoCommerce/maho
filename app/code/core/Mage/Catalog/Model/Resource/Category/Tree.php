@@ -357,13 +357,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Executing parents move method and cleaning cache after it
-     *
-     * @param \Maho\DataObject $category
-     * @param \Maho\Data\Tree\Node $newParent
-     * @param Maho\Data\Tree\Node|null $prevNode
      */
     #[\Override]
-    public function move($category, $newParent, $prevNode = null): void
+    public function move(Maho\Data\Tree\Node|Maho\DataObject $category, Maho\Data\Tree\Node $newParent, ?Maho\Data\Tree\Node $prevNode = null): void
     {
         $this->_beforeMove($category, $newParent, $prevNode);
         $this->_conn->update(

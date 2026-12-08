@@ -50,7 +50,7 @@ class Collection implements IteratorAggregate, Countable
      *
      * @var array<int, DataObject|array{field: string, value: mixed, is_and: bool, callback: callable, is_inverted: bool}>
      */
-    protected $_filters = [];
+    protected array $_filters = [];
 
     /**
      * Filter rendered flag

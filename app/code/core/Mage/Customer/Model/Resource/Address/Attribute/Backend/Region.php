@@ -13,11 +13,10 @@ class Mage_Customer_Model_Resource_Address_Attribute_Backend_Region extends Mage
     /**
      * Prepare object for save
      *
-     * @param \Maho\DataObject|Mage_Customer_Model_Address $object
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $region = $object->getData('region');
         if (is_numeric($region)) {

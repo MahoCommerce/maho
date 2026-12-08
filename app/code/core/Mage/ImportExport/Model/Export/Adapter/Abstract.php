@@ -14,9 +14,9 @@
 abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 {
     /**
-     * @var resource
+     * @var resource|null
      */
-    protected $_fileHandler;
+    protected mixed $_fileHandler = null;
 
     protected ?string $_delimiter = null;
 

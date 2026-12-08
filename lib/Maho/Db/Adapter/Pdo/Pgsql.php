@@ -762,7 +762,7 @@ class Pgsql extends AbstractPdoAdapter
             ));
         }
 
-        $escapedKeys = array_map(fn(?string $k) => str_replace("'", "''", $k), $keys);
+        $escapedKeys = array_map(fn(string $k): string => str_replace("'", "''", $k), $keys);
         $pgPath = '{' . implode(',', $escapedKeys) . '}';
         return new \Maho\Db\Expr(sprintf(
             "%s::jsonb #>> '%s'",
@@ -809,7 +809,7 @@ class Pgsql extends AbstractPdoAdapter
             if (count($keys) === 1) {
                 $extract = sprintf('%s::jsonb -> %s', $column, $this->quote($keys[0]));
             } else {
-                $escapedKeys = array_map(fn(string $k) => str_replace("'", "''", $k), $keys);
+                $escapedKeys = array_map(fn(string $k): string => str_replace("'", "''", $k), $keys);
                 $pgPath = '{' . implode(',', $escapedKeys) . '}';
                 $extract = sprintf("%s::jsonb #> '%s'", $column, $pgPath);
             }
@@ -1610,7 +1610,7 @@ class Pgsql extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn(array $column) => $column['COLUMN_NAME'] == $columnName);
+        return array_any($describe, fn(array $column): bool => $column['COLUMN_NAME'] == $columnName);
     }
 
     /**
@@ -3048,7 +3048,7 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Transform string sql condition
      */
-    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
@@ -3221,7 +3221,7 @@ class Pgsql extends AbstractPdoAdapter
      * Change table comment (PostgreSQL uses COMMENT ON syntax)
      */
     #[\Override]
-    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed
+    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Pgsql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql = sprintf('COMMENT ON TABLE %s IS %s', $table, $this->quote($comment));

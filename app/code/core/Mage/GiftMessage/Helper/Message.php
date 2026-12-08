@@ -186,7 +186,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      */
     public function getAvailableForQuoteItems(Mage_Sales_Model_Quote $quote, Mage_Core_Model_Store|int|null $store = null): bool
     {
-        return array_any($quote->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item) => $this->isMessagesAvailable('item', $item, $store));
+        return array_any($quote->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item): bool => $this->isMessagesAvailable('item', $item, $store));
     }
 
     /**

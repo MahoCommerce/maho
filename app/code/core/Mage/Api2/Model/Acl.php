@@ -120,7 +120,7 @@ class Mage_Api2_Model_Acl extends \Laminas\Permissions\Acl\Acl
      * @param \Laminas\Permissions\Acl\Role\RoleInterface|string|array|null $parents
      */
     #[\Override]
-    public function addRole($roleId, $parents = null): Laminas\Permissions\Acl\Acl
+    public function addRole(mixed $roleId, mixed $parents = null): Laminas\Permissions\Acl\Acl
     {
         if (!is_numeric($roleId)) {
             throw new Exception('Invalid role identifier');

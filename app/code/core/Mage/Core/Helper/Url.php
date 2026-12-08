@@ -139,7 +139,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
     /**
      * Add or update varien route param in URL
      */
-    public function addRouteParam(string $url, string $paramKey, mixed $value): string
+    public function addRouteParam(string $url, string $paramKey, string|int|float|bool|null $value): string
     {
         return $this->setRouteParams($url, [$paramKey => $value]);
     }

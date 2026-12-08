@@ -174,7 +174,10 @@ class Mage_Sales_Model_Observer_CustomerAttributes
         }
     }
 
-    protected static function asText(mixed $value): string
+    /**
+     * @param array<int|string>|float|int|string|null $value a multiselect value is a list of option IDs
+     */
+    protected static function asText(array|float|int|string|null $value): string
     {
         return is_array($value) ? implode(',', $value) : (string) $value;
     }
@@ -231,10 +234,9 @@ class Mage_Sales_Model_Observer_CustomerAttributes
         return $this->attributes;
     }
 
-    protected function isUserCustomerAttribute(mixed $attribute): bool
+    protected function isUserCustomerAttribute(Mage_Eav_Model_Entity_Attribute $attribute): bool
     {
-        return $attribute instanceof Mage_Eav_Model_Entity_Attribute
-            && $attribute->getIsUserDefined()
+        return $attribute->getIsUserDefined()
             && $attribute->getEntityType()->getEntityTypeCode() === 'customer';
     }
 }

@@ -40,7 +40,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      *
      * @var resource|null
      */
-    protected $_handle          = null;
+    protected mixed $_handle = null;
 
     /**
      * Remote server headers, by lowercase name
@@ -325,7 +325,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      *
      * @return list<string>
      */
-    public function getLinkUrlAllowedPrefixes(mixed $store = null): array
+    public function getLinkUrlAllowedPrefixes(Mage_Core_Model_Store|int|string|null $store = null): array
     {
         $prefixes = preg_split('/\R/', (string) Mage::getStoreConfig(self::XML_PATH_LINK_URL_ALLOWED_PREFIXES, $store)) ?: [];
         return array_values(array_filter(array_map(trim(...), $prefixes), boolval(...)));

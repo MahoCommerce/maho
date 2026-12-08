@@ -193,7 +193,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @return $this
      */
     #[\Override]
-    public function unsetData($key = null): static
+    public function unsetData(string|false|null $key = null): static
     {
         parent::unsetData($key);
         if (is_null($key)) {
@@ -1580,11 +1580,10 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @param array<mixed>|int|string|false|null $key
-     * @param bool|int|string|null $index
      * @return float|mixed
      */
     #[\Override]
-    public function getData($key = '', $index = null): mixed
+    public function getData(array|string|int|false|null $key = '', string|int|bool|null $index = null): mixed
     {
         if ($key == 'total_due') {
             return $this->getTotalDue();

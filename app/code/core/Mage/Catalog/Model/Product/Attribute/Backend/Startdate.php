@@ -31,11 +31,10 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
      * Before save hook.
      * Prepare attribute value for save
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $startDate = $this->_getValueForSave($object);
         if ($startDate === false) {
@@ -53,7 +52,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
     #[\Override]
-    public function validate($object): bool
+    public function validate(Maho\DataObject $object): bool
     {
         $attr      = $this->getAttribute();
         $maxDate   = $attr->getMaxValue();

@@ -55,7 +55,9 @@ class Maho_MediaCleaner_Adminhtml_MediacleanerController extends Mage_Adminhtml_
         $start = microtime(true);
         try {
             $progress->startStep($type);
-            $count = $scanner->scan($type, fn(int $done, int $total) => $progress->reportProgress($type, $done, $total, $this->__('%d of %d folders read', $done, $total)));
+            $count = $scanner->scan($type, function (int $done, int $total) use ($progress, $type): void {
+                $progress->reportProgress($type, $done, $total, $this->__('%d of %d folders read', $done, $total));
+            });
             $progress->finishStepWithMessage($type, microtime(true) - $start, $this->__('%d unused files found', $count));
         } catch (Throwable $e) {
             Mage::logException($e);

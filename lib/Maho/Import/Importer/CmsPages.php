@@ -47,8 +47,8 @@ class CmsPages extends AbstractCmsImporter
                 $this->fail($file, $line, "identifier '$identifier': $error");
             }
             $row['store_ids'] = $this->storeIds($file, $line, $row);
-            $row['is_active'] = $this->at($file, $line, fn() => CsvFile::bool($row['is_active'] ?? '', true));
-            $row['is_home'] = $this->at($file, $line, fn() => CsvFile::bool($row['is_home'] ?? '', false));
+            $row['is_active'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['is_active'] ?? '', true));
+            $row['is_home'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['is_home'] ?? '', false));
             $row['page_id'] = $this->find($identifier, $row['store_ids']);
             $row['body'] = $this->content($file, $line, $row, $options, $row['page_id'] === null);
             if ($row['page_id'] === null && ($row['title'] ?? '') === '') {
@@ -68,7 +68,7 @@ class CmsPages extends AbstractCmsImporter
             if ($row['page_id'] === null) {
                 // The save checks the attributes of a new page with the same call, so a row fails here and not in the write
                 $page = Mage::getService('cms/page')->newPage()->setIsActive((bool) $row['is_active'])
-                    ->addData(array_filter(array_intersect_key($row, array_flip(self::TEXT_COLUMNS)), fn(array|bool|int|string|null $value) => $value !== ''))
+                    ->addData(array_filter(array_intersect_key($row, array_flip(self::TEXT_COLUMNS)), fn(string $value): bool => $value !== ''))
                     ->addData($row['custom']);
                 try {
                     Mage::getResourceSingleton('cms/page')->prepareCustomAttributes($page);

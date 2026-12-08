@@ -75,12 +75,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
         return $root;
     }
 
-    /**
-     * @param int|Mage_Catalog_Model_Category|string|null $parentNodeCategory
-     * @param int|null $recursionLevel
-     */
     #[\Override]
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null): ?Maho\Data\Tree\Node
+    public function getRoot(Mage_Catalog_Model_Category|string|int|null $parentNodeCategory = null, ?int $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if ($parentNodeCategory === null && $this->getCategoryIds()) {
             return $this->getRootByIds($this->getCategoryIds(), $recursionLevel);
@@ -133,7 +129,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
      * @param ?bool $expanded deprecated
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null): string
+    public function getLoadTreeUrl(?bool $expanded = null): string
     {
         return $this->getUrl('*/*/categoriesJson', ['_current' => ['id', 'store']]);
     }

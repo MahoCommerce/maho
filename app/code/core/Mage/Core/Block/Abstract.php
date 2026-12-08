@@ -433,13 +433,11 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * It is no difference anyway, because they will be transformed in appropriate way.
      *
-     * @param string $alias
-     * @param string $callback
      * @param list<string>|string $params the arguments for $callback, or only the first argument when the
      *                                    layout puts each argument in its own element
      * @return $this
      */
-    public function unsetCallChild(?string $alias, ?string $callback, mixed $result, array|string|null $params): static
+    public function unsetCallChild(?string $alias, ?string $callback, string $result, array|string|null $params): static
     {
         $args = func_get_args();
         $child = $this->getChild($alias);

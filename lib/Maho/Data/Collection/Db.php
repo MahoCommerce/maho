@@ -217,7 +217,7 @@ class Db extends Collection
             $countSelect->reset(Select::GROUP);
             $countSelect->distinct(true);
             $group = $this->getSelect()->getPart(Select::GROUP);
-            $group = array_map(fn(Expr|string $identifier) => $this->getSelect()->getAdapter()->quoteIdentifier($identifier, true), $group);
+            $group = array_map(fn(Expr|string $identifier): string => $this->getSelect()->getAdapter()->quoteIdentifier($identifier, true), $group);
             $countSelect->columns('COUNT(DISTINCT ' . implode(', ', $group) . ')');
         } else {
             $countSelect->columns('COUNT(*)');
@@ -243,11 +243,10 @@ class Db extends Collection
      * Add select order
      *
      * @param   array<mixed>|string|null $field
-     * @param   string $direction
      * @return  $this
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction);
     }
@@ -495,12 +494,10 @@ class Db extends Collection
     /**
      * Set select distinct
      *
-     * @param   bool $flag
-     *
      * @return  $this
      */
     #[\Override]
-    public function distinct($flag): static
+    public function distinct(bool $flag): static
     {
         $this->_select->distinct($flag);
         return $this;
@@ -519,13 +516,10 @@ class Db extends Collection
     /**
      * Load data
      *
-     * @param   bool $printQuery
-     * @param   bool $logQuery
-     *
      * @return  $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -648,12 +642,10 @@ class Db extends Collection
     }
 
     /**
-     * @param bool $printQuery
-     * @param bool $logQuery
      * @return $this
      */
     #[\Override]
-    public function loadData($printQuery = false, $logQuery = false): static
+    public function loadData(bool $printQuery = false, bool $logQuery = false): static
     {
         return $this->load($printQuery, $logQuery);
     }

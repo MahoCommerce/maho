@@ -562,8 +562,10 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Log debug data to file
+     *
+     * @param array<mixed>|string $debugData
      */
-    protected function _debug(mixed $debugData): void
+    protected function _debug(array|string $debugData): void
     {
         if ($this->getDebugFlag()) {
             Mage::getModel('core/log_adapter', 'shipping_' . $this->getCarrierCode() . '.log')

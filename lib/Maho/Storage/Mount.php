@@ -74,10 +74,12 @@ final class Mount extends Filesystem
     }
 
     /**
+     * Write the stream $contents, a resource, to $location
+     *
      * @param array<mixed> $config
      */
     #[\Override]
-    public function writeStream(string $location, $contents, array $config = []): void
+    public function writeStream(string $location, mixed $contents, array $config = []): void
     {
         parent::writeStream($location, $contents, $config);
         $this->dispatchChange([$location]);

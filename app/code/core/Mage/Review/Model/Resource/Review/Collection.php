@@ -227,13 +227,9 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
 
     /**
      * Load data
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;

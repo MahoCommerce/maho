@@ -25,7 +25,7 @@ class Mage_Api2_Model_Request_Interpreter_Query implements Mage_Api2_Model_Reque
      * @throws Exception|Mage_Api2_Exception
      */
     #[\Override]
-    public function interpret($body): array
+    public function interpret(string $body): array
     {
         if (!is_string($body)) {
             throw new Exception(sprintf('Invalid data type "%s". String expected.', gettype($body)));

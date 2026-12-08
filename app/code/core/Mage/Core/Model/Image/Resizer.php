@@ -167,19 +167,21 @@ class Mage_Core_Model_Image_Resizer
         }
 
         $run = $this->fileCreationDeferred
-            ? fn() => $this->queue($entity, $files)
-            : function () use ($entity, $files): void {
-                $failed = [];
-                try {
-                    $this->createFiles($entity, $files, onFailure: function (string $file) use (&$failed): void {
-                        $failed[] = $file;
-                    });
-                } catch (\Throwable $e) {
-                    Mage::logException($e);
-                    $failed = $files;
-                }
-                $this->queue($entity, $failed);
-            };
+            ? function () use ($entity, $files): void {
+                $this->queue($entity, $files);
+            }
+        : function () use ($entity, $files): void {
+            $failed = [];
+            try {
+                $this->createFiles($entity, $files, onFailure: function (string $file) use (&$failed): void {
+                    $failed[] = $file;
+                });
+            } catch (\Throwable $e) {
+                Mage::logException($e);
+                $failed = $files;
+            }
+            $this->queue($entity, $failed);
+        };
 
         if (Mage::getSingleton('core/resource')->getConnection('core_write')->getTransactionLevel() > 0) {
             Mage::getResourceSingleton('core/config')->addCommitCallback($run);

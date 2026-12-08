@@ -273,6 +273,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
         if (!is_array($result)) {
             return [];
         }
-        return array_filter($result, fn(mixed $value, int|string $key) => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
+        return array_filter($result, fn(mixed $value, int|string $key): bool => is_string($key) && is_string($value), ARRAY_FILTER_USE_BOTH);
     }
 }

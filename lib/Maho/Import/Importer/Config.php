@@ -49,8 +49,8 @@ class Config extends AbstractImporter
                 $this->fail($file, $line, "scope_code is required for the $scope scope");
             }
             $row['scope'] = $scope;
-            $row['scope_id'] = $this->at($file, $line, fn() => $this->resolver->scopeId($scope, $scopeCode));
-            $this->at($file, $line, fn() => $this->resolver->expand($row['value']));
+            $row['scope_id'] = $this->at($file, $line, fn(): int => $this->resolver->scopeId($scope, $scopeCode));
+            $this->at($file, $line, fn(): string => $this->resolver->expand($row['value']));
             try {
                 self::service()->assertWritable($path, $scope, $row['scope_id'], empty($options['strict']));
             } catch (\Mage_Core_Exception_NoSuchEntity) {

@@ -176,9 +176,10 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      * Create filter item object
      *
      * @param   string $label
+     * @param   list<string>|string|int|float|null $value
      * @param   int $count
      */
-    protected function _createItem(?string $label, mixed $value, ?int $count = 0): Mage_Catalog_Model_Layer_Filter_Item
+    protected function _createItem(?string $label, array|string|int|float|null $value, ?int $count = 0): Mage_Catalog_Model_Layer_Filter_Item
     {
         return Mage::getModel('catalog/layer_filter_item')
             ->setFilter($this)

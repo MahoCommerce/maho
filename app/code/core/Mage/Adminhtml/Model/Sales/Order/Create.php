@@ -767,11 +767,10 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * $product can be either product id or product model
      * $config can be either buyRequest config, or just qty
      *
-     * @param   int|Mage_Catalog_Model_Product $product
      * @param \Maho\DataObject|array<mixed>|int|float|string|null $config
      */
     #[\Override]
-    public function addProduct($product, $config = 1): static
+    public function addProduct(Mage_Catalog_Model_Product|int $product, Maho\DataObject|array|string|int|float|null $config = 1): static
     {
         if (!is_array($config) && !($config instanceof \Maho\DataObject)) {
             $config = ['qty' => $config];
@@ -1099,11 +1098,11 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         return $newInfoOptions;
     }
 
-    protected function _parseCustomPrice(mixed $price): float
+    protected function _parseCustomPrice(string|float|int $price): float
     {
         $price = Mage::app()->getLocale()->getNumber($price);
-        $price = $price > 0 ? $price : 0;
-        return $price;
+        return $price > 0 ? $price : 0.0;
+
     }
 
     /**

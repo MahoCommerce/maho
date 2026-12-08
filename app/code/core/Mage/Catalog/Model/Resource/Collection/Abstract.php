@@ -138,13 +138,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
         return $select;
     }
 
-    /**
-     * @param Maho\Db\Select $select
-     * @param string $table
-     * @param string|null $type
-     */
     #[\Override]
-    protected function _addLoadAttributesSelectValues($select, $table, $type): Maho\Db\Select
+    protected function _addLoadAttributesSelectValues(Maho\Db\Select $select, string $table, ?string $type): Maho\Db\Select
     {
         $storeId = $this->getStoreId();
         if ($storeId) {
@@ -177,7 +172,7 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * @return $this
      */
     #[\Override]
-    protected function _setItemAttributeValue($valueInfo): static
+    protected function _setItemAttributeValue(array $valueInfo): static
     {
         parent::_setItemAttributeValue($valueInfo);
 
@@ -201,22 +196,17 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     /**
      * Adding join statement to collection select instance
      *
-     * @param string $method
-     * @param object $attribute
-     * @param string $tableAlias
      * @param list<string> $condition the SQL conditions of the join
-     * @param int|string|null $fieldCode
-     * @param Maho\Db\Expr|string $fieldAlias
      * @return $this
      */
     #[\Override]
-    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, $fieldCode, $fieldAlias): static
+    protected function _joinAttributeToSelect(string $method, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, string $tableAlias, array $condition, string|int|null $fieldCode, Maho\Db\Expr|string $fieldAlias): static
     {
         $storeId = $this->_joinAttributes[$fieldCode]['store_id'] ?? $this->getStoreId();
 
         $adapter = $this->getConnection();
 
-        if ($storeId != $this->getDefaultStoreId() && !$attribute->isScopeGlobal()) {
+        if ($storeId != $this->getDefaultStoreId() && !($attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute && $attribute->isScopeGlobal())) {
             /**
              * Add joining default value for not default store
              * if value for store is null - we use default value

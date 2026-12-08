@@ -161,18 +161,16 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
     /**
      * Declare headers and content file in response for file download
      *
-     * @param string $fileName
      * @param array{type: 'filename', value: string, rm?: bool}|array{type: 'stream', value: resource}|string|null $content
-     * @param string|true $contentType
      * @param int|null $contentLength    explicit content length, if strlen($content) isn't applicable
      * @return $this
      */
     #[\Override]
     protected function _prepareDownloadResponse(
-        $fileName,
-        $content,
-        $contentType = 'application/octet-stream',
-        $contentLength = null,
+        string $fileName,
+        array|string|null $content,
+        string|true $contentType = 'application/octet-stream',
+        ?int $contentLength = null,
     ): static {
         $session = Mage::getSingleton('admin/session');
         if ($session->isFirstPageAfterLogin()) {

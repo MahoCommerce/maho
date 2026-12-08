@@ -34,7 +34,7 @@ class Mage_Sales_Model_Api2_Order_Rest_Customer_V1 extends Mage_Sales_Model_Api2
      * @return Mage_Sales_Model_Resource_Order_Collection
      */
     #[\Override]
-    protected function _getCollectionForSingleRetrieve($orderId): \Mage_Sales_Model_Resource_Collection_Abstract
+    protected function _getCollectionForSingleRetrieve(int $orderId): \Mage_Sales_Model_Resource_Collection_Abstract
     {
         return parent::_getCollectionForSingleRetrieve($orderId)->addAttributeToFilter(
             'customer_id',

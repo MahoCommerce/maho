@@ -140,8 +140,10 @@ class Mage_Core_Model_App_Emulation
 
     /**
      * Retrieve config value for store by path
+     *
+     * @return array<string, mixed>|false|string|null
      */
-    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null): mixed
+    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|int|string|null $store = null): array|false|string|null
     {
         return Mage::getStoreConfig($path, $store);
     }

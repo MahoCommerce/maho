@@ -22,7 +22,7 @@ class Gallery extends AbstractElement
      * Gallery constructor.
      * @param ElementConfig $data
      */
-    public function __construct($data)
+    public function __construct(array $data)
     {
         parent::__construct($data);
         $this->setType('file');

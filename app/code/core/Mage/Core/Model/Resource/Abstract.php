@@ -26,7 +26,7 @@ abstract class Mage_Core_Model_Resource_Abstract
      *
      * @var array<int, list<callable>> the callbacks of each write connection, by the object ID of the connection
      */
-    protected static $_commitCallbacks = [];
+    protected static array $_commitCallbacks = [];
 
     abstract protected function _construct(): void;
 

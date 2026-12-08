@@ -20,7 +20,7 @@ class Mage_Customer_Model_Customer_Api_V2 extends Mage_Customer_Model_Customer_A
      * @param stdClass $data
      */
     #[\Override]
-    protected function _prepareData($data): array
+    protected function _prepareData(array $data): array
     {
         return parent::_prepareData(get_object_vars($data));
     }

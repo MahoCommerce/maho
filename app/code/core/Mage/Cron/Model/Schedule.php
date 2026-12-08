@@ -97,7 +97,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
 
         // handle multiple options
         if (str_contains($expr, ',')) {
-            return array_any(explode(',', $expr), fn(string $e) => $this->matchCronExpression($e, $num));
+            return array_any(explode(',', $expr), fn(string $e): bool => $this->matchCronExpression($e, $num));
         }
 
         // handle modulus

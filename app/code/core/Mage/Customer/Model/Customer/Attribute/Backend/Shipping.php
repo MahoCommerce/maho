@@ -18,7 +18,7 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Shipping extends Mage_Eav_M
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $defaultShipping = $object->getDefaultShipping();
         if (is_null($defaultShipping)) {
@@ -32,7 +32,7 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Shipping extends Mage_Eav_M
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         if ($defaultShipping = $object->getDefaultShipping()) {
             $addressId = false;

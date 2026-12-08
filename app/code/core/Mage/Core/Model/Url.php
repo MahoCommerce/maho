@@ -837,10 +837,9 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set query param
      *
-     * @param string $key
      * @return $this
      */
-    public function setQueryParam(int|string|null $key, mixed $data): static
+    public function setQueryParam(int|string|null $key, string|int|float|bool|null $data): static
     {
         $params = $this->getQueryParams();
         if (isset($params[$key]) && $params[$key] == $data) {

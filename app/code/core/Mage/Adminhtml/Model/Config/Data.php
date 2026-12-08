@@ -257,7 +257,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
         $fieldConfig = count($parts) === 3 ? $sections->descend("{$parts[0]}/groups/{$parts[1]}/fields/{$parts[2]}") : false;
         $fieldConfig = $fieldConfig ?: current(array_filter(
             $sections->xpath('*/groups/*/fields/*[config_path]') ?: [],
-            static fn(Maho\Simplexml\Element $node) => (string) $node->config_path === $path,
+            static fn(Maho\Simplexml\Element $node): bool => (string) $node->config_path === $path,
         ));
         $backendClass = $fieldConfig ? Mage::helper('adminhtml/config')->getBackendModelByFieldConfig($fieldConfig) : null;
         $dataObject = $backendClass ? Mage::getModel($backendClass) : false;
@@ -287,7 +287,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 
         return $dataObject
             ->setField($field)
-            ->setGroups([$group => ['fields' => array_map(static fn(string|array|null $fieldValue) => ['value' => $fieldValue], $fields)]])
+            ->setGroups([$group => ['fields' => array_map(static fn(string|array|null $fieldValue): array => ['value' => $fieldValue], $fields)]])
             ->setGroupId($group)
             ->setStoreCode($store?->getCode())
             ->setWebsiteCode($website?->getCode())

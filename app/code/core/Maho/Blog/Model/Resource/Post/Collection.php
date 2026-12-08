@@ -61,7 +61,7 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
      * Active posts with a publish date of today or earlier. The date is entered in the admin as
      * store-local, so today is computed in the timezone of the given store.
      */
-    public function addPublishedFilter(mixed $store = null): self
+    public function addPublishedFilter(Mage_Core_Model_Store|int|string|null $store = null): self
     {
         $today = Mage::app()->getLocale()->utcToStore($store)->format(Mage_Core_Model_Locale::DATE_FORMAT);
 
@@ -122,7 +122,7 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
         if (!Mage::app()->getStore()->isAdmin()) {
             Mage::getSingleton('core/image_size')->preload(
                 Maho_Blog_Model_Post_Image::ENTITY,
-                array_map(fn(Maho_Blog_Model_Post $post): mixed => $post->getData('image'), $this->_items),
+                array_map(fn(Maho_Blog_Model_Post $post): array|string|null => $post->getImage(), $this->_items),
             );
         }
 
@@ -143,11 +143,10 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
      *
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
      * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
-     * @param string $joinType
      * @return $this
      */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner'): static
+    public function addAttributeToFilter(Mage_Eav_Model_Entity_Attribute_Interface|array|string|int|null $attribute, array|string|int|float|bool|null $condition = null, string $joinType = 'inner'): static
     {
         // For static attributes, we need to ensure they're treated as fields in the main table
         // But we need to be careful not to create infinite loops. An array is the EAV
@@ -168,11 +167,10 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
      * Override addAttributeToSelect to avoid unnecessary JOINs for static attributes
      *
      * @param array<string>|int|string|false|null $attribute
-     * @param bool|string $joinType
      * @return $this
      */
     #[\Override]
-    public function addAttributeToSelect($attribute, $joinType = false): static
+    public function addAttributeToSelect(array|string|int|false|null $attribute, string|bool $joinType = false): static
     {
         // The main table holds the static attributes, so the select reads them without a join
         if (is_string($attribute) && $this->isStaticAttribute($attribute)) {

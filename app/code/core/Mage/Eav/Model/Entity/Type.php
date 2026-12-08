@@ -143,7 +143,7 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
         // read view of that save, and MariaDB innodb_snapshot_isolation would abort
         // the save with ER_CHECKREAD (1020).
         return Mage::getSingleton('core/resource')->runOutsideTransaction(
-            fn(Maho\Db\Adapter\AdapterInterface $connection) => $this->_allocateIncrementId($connection, (int) $storeId),
+            fn(Maho\Db\Adapter\AdapterInterface $connection): string => $this->_allocateIncrementId($connection, (int) $storeId),
         );
     }
 

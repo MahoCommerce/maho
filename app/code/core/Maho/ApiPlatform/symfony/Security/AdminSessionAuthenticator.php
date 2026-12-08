@@ -60,7 +60,7 @@ class AdminSessionAuthenticator extends AbstractAuthenticator
         }
 
         return new SelfValidatingPassport(
-            new UserBadge('admin_' . $adminId, function (string $identifier) {
+            new UserBadge('admin_' . $adminId, function (string $identifier): ApiUser {
                 $adminId = (int) substr($identifier, strlen('admin_'));
                 return $this->loadAdminUser($adminId);
             }),

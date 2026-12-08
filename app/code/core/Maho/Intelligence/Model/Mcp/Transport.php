@@ -26,11 +26,11 @@ class Maho_Intelligence_Model_Mcp_Transport
     private WritableResourceStream $stdout;
     private string $buffer = '';
 
-    /** @var callable(array<string, mixed>): void */
-    private $onMessage;
+    /** @var \Closure(array<string, mixed>): void */
+    private \Closure $onMessage;
 
-    /** @var callable(): void */
-    private $onClose;
+    /** @var \Closure(): void */
+    private \Closure $onClose;
 
     public function __construct(LoopInterface $loop)
     {
@@ -44,8 +44,8 @@ class Maho_Intelligence_Model_Mcp_Transport
      */
     public function listen(callable $onMessage, callable $onClose): void
     {
-        $this->onMessage = $onMessage;
-        $this->onClose = $onClose;
+        $this->onMessage = $onMessage(...);
+        $this->onClose = $onClose(...);
 
         $this->stdin->on('data', function (string $chunk): void {
             $this->buffer .= $chunk;

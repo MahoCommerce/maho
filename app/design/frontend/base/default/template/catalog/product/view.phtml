@@ -173,7 +173,7 @@
               // one more accordion row so the invitation stays without the empty band?>
         <?php $detailedInfoGroup = $this->getChildGroup('detailed_info', 'getChildHtml'); ?>
         <?php unset($detailedInfoGroup['reviews']); ?>
-        <?php $detailedInfoGroup = array_filter($detailedInfoGroup, fn(mixed $html) => trim((string) $html) !== ''); ?>
+        <?php $detailedInfoGroup = array_filter($detailedInfoGroup, fn(mixed $html): bool => trim((string) $html) !== ''); ?>
         <?php $reviewsHtml = trim((string) $this->getChildHtml('reviews')); ?>
         <?php $hasReviews = $reviewsHtml !== ''
             && Mage::getModel('review/review')->getTotalReviews($_product->getId(), true, Mage::app()->getStore()->getId()) > 0; ?>

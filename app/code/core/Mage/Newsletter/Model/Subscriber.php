@@ -75,11 +75,9 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for setSubscriberId()
-     *
-     * @return $this
      */
     #[\Override]
-    public function setId($value): static
+    public function setId(mixed $value): static
     {
         $this->setSubscriberId($value);
         return $this;

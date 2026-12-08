@@ -193,7 +193,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      */
     public function getItemsHasMesssages(): bool
     {
-        return array_any($this->getItems(), fn(\Mage_Sales_Model_Quote_Item_Abstract $item) => $item->getGiftMessageId());
+        return array_any($this->getItems(), fn(\Mage_Sales_Model_Quote_Item_Abstract $item): bool => (bool) $item->getGiftMessageId());
     }
 
     /**

@@ -356,6 +356,6 @@ class Maho_MediaCleaner_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function isBlacklisted(string $path, array $blacklistedPatterns): bool
     {
-        return array_any($blacklistedPatterns, fn(string $blacklistedPattern) => fnmatch('*/' . $blacklistedPattern, $path));
+        return array_any($blacklistedPatterns, fn(string $blacklistedPattern): bool => fnmatch('*/' . $blacklistedPattern, $path));
     }
 }

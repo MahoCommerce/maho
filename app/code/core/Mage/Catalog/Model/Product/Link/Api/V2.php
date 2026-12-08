@@ -24,7 +24,7 @@ class Mage_Catalog_Model_Product_Link_Api_V2 extends Mage_Catalog_Model_Product_
      * @throws Mage_Api_Exception
      */
     #[\Override]
-    public function assign($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
+    public function assign(mixed $type, mixed $productId, mixed $linkedProductId, mixed $data = [], mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -82,7 +82,7 @@ class Mage_Catalog_Model_Product_Link_Api_V2 extends Mage_Catalog_Model_Product_
      * @throws Mage_Api_Exception
      */
     #[\Override]
-    public function update($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
+    public function update(mixed $type, mixed $productId, mixed $linkedProductId, mixed $data = [], mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 

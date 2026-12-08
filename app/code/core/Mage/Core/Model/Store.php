@@ -318,7 +318,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      *
      * @return $this
      */
-    public function setConfig(string $path, mixed $value): static
+    public function setConfig(string $path, string|int|float|false|null $value): static
     {
         if (isset($this->_configCache[$path])) {
             $this->_configCache[$path] = is_int($value) || is_float($value) ? (string) $value : $value;

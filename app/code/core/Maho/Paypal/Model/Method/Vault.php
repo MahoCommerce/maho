@@ -42,7 +42,7 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
     }
 
     #[\Override]
-    public function initialize($paymentAction, object $stateObject): static
+    public function initialize(?string $paymentAction, object $stateObject): static
     {
         $payment = $this->getInfoInstance();
         $vaultTokenId = $payment->getAdditionalInformation('vault_token_id');
@@ -57,7 +57,7 @@ class Maho_Paypal_Model_Method_Vault extends Maho_Paypal_Model_Method_Abstract
 
     protected function _processAdminVaultOrder(
         Mage_Sales_Model_Order_Payment $payment,
-        string $paymentAction,
+        ?string $paymentAction,
         \Maho\DataObject $stateObject,
     ): void {
         $token = $this->_getCustomerToken(

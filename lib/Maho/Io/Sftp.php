@@ -16,10 +16,8 @@ class Sftp extends \Maho\Io
     public const int REMOTE_TIMEOUT = 10;
     public const int SSH2_PORT = 22;
 
-    /**
-     * @var PhpSecLibSftp|null $_connection
-     */
-    protected mixed $_connection = null; // @phpstan-ignore class.notFound
+    protected ?PhpSecLibSftp $_connection = null; // @phpstan-ignore class.notFound
+
 
     /**
      * Open a SFTP connection to a remote site. $args takes the keys host, username, password and timeout.

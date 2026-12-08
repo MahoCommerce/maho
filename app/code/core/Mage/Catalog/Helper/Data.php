@@ -321,7 +321,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
             }
         }
         $websiteCurrencies = array_map(
-            fn(Mage_Core_Model_Website $website) => $website->getBaseCurrencyCode(),
+            fn(Mage_Core_Model_Website $website): string => $website->getBaseCurrencyCode(),
             Mage::app()->getWebsites(),
         );
 

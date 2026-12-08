@@ -24,7 +24,7 @@ class Mage_Api2_Model_Renderer_Json implements Mage_Api2_Model_Renderer_Interfac
      * @param array|object $data
      */
     #[\Override]
-    public function render($data): string
+    public function render(mixed $data): string
     {
         return Mage::helper('core')->jsonEncode($data);
     }

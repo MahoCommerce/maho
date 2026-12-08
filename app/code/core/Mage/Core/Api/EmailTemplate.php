@@ -148,7 +148,7 @@ class EmailTemplate extends CrudResource
         $dto->templateType = self::typeToString($model->getData('template_type'));
     }
 
-    public static function typeToString(mixed $type): string
+    public static function typeToString(int|string|null $type): string
     {
         return (int) $type === \Mage_Core_Model_Email_Template::TYPE_TEXT ? self::TYPE_TEXT : self::TYPE_HTML;
     }

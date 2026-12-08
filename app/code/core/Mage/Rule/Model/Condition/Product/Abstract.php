@@ -300,11 +300,10 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
     /**
      * Collect validated attributes
      *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
      * @return $this
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection): static
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         $attribute = $this->getAttribute();
         if ($attribute != 'category_ids') {
@@ -415,7 +414,7 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * @param array<string, mixed> $arr
      */
     #[\Override]
-    public function loadArray($arr): static
+    public function loadArray(array $arr): static
     {
         $this->setAttribute($arr['attribute'] ?? false);
         $attribute = $this->getAttributeObject();

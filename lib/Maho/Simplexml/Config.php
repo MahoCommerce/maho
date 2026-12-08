@@ -425,7 +425,7 @@ class Config
      *
      * @param string $path separated by slashes
      */
-    public function setNode(string $path, mixed $value, bool $overwrite = true): static
+    public function setNode(string $path, string|int|float|bool|null $value, bool $overwrite = true): static
     {
         $this->_xml->setNode($path, $value, $overwrite);
         return $this;

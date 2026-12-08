@@ -26,20 +26,20 @@ class Maho_Revocation_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Maho_Revocation';
 
-    public function isEnabled(mixed $store = null): bool
+    public function isEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         return $this->isModuleEnabled()
             && $this->isModuleOutputEnabled()
             && Mage::getStoreConfigFlag(self::XML_PATH_ENABLED, $store);
     }
 
-    public function getButtonLabel(mixed $store = null): string
+    public function getButtonLabel(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         $label = trim((string) Mage::getStoreConfig(self::XML_PATH_BUTTON_LABEL, $store));
         return $label !== '' ? $label : $this->__('Revoke contract');
     }
 
-    public function getCoolingOffDays(mixed $store = null): int
+    public function getCoolingOffDays(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return max(0, (int) Mage::getStoreConfig(self::XML_PATH_COOLING_OFF_DAYS, $store));
     }
@@ -82,7 +82,7 @@ class Maho_Revocation_Helper_Data extends Mage_Core_Helper_Abstract
         return Mage::helper('core')->normalizeEmail($email);
     }
 
-    public function isIpRateLimited(mixed $store = null): bool
+    public function isIpRateLimited(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         $limit = (int) Mage::getStoreConfig(self::XML_PATH_IP_RATE_LIMIT, $store);
         return !Mage::helper('core')
@@ -91,7 +91,7 @@ class Maho_Revocation_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     public function isRecipientRateLimited(#[\SensitiveParameter]
-        string $email, mixed $store = null): bool
+        string $email, Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         $limit = (int) Mage::getStoreConfig(self::XML_PATH_RECIPIENT_RATE_LIMIT, $store);
         return !Mage::helper('core')
@@ -99,7 +99,7 @@ class Maho_Revocation_Helper_Data extends Mage_Core_Helper_Abstract
             ->attempt();
     }
 
-    public function isMerchantNotificationRateLimited(?int $storeId, mixed $store = null): bool
+    public function isMerchantNotificationRateLimited(?int $storeId, Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         $limit = (int) Mage::getStoreConfig(self::XML_PATH_MERCHANT_RATE_LIMIT, $store);
         return !Mage::helper('core')

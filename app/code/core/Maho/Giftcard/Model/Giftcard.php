@@ -134,7 +134,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
         if ($limits === []) {
             $limits[] = (float) Mage::getStoreConfig(self::XML_PATH_MAX_BALANCE, Mage_Core_Model_App::ADMIN_STORE_ID);
         }
-        $limits = array_filter($limits, fn(float $limit) => $limit > 0);
+        $limits = array_filter($limits, fn(float $limit): bool => $limit > 0);
         return $limits === [] ? null : min($limits);
     }
 

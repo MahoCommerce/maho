@@ -188,7 +188,7 @@ abstract class Mage_Core_Helper_Abstract
             $previous = $html;
             $html = (string) preg_replace_callback(
                 "# <(?![/a-z]) | (?<=\s)>(?![a-z]) #xi",
-                fn(array $matches) => htmlentities($matches[0]),
+                fn(array $matches): string => htmlentities($matches[0]),
                 $html,
             );
             $html = htmlspecialchars_decode(strip_tags($html));

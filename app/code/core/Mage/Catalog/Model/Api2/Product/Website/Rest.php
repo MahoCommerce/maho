@@ -206,7 +206,7 @@ abstract class Mage_Catalog_Model_Api2_Product_Website_Rest extends Mage_Catalog
      * @return string URL
      */
     #[\Override]
-    protected function _getLocation($website): string
+    protected function _getLocation(Mage_Core_Model_Abstract $website): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

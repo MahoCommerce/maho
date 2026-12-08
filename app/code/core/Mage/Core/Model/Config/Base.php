@@ -7,6 +7,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * Abstract configuration class
  *
@@ -15,9 +17,9 @@
 class Mage_Core_Model_Config_Base extends \Maho\Simplexml\Config
 {
     /**
-     * @param string|null $sourceData
+     * @param Maho\Simplexml\Element|array<mixed>|string|null $sourceData
      */
-    public function __construct($sourceData = null)
+    public function __construct(Maho\Simplexml\Element|array|string|null $sourceData = null)
     {
         $this->_elementClass = 'Mage_Core_Model_Config_Element';
         parent::__construct($sourceData);

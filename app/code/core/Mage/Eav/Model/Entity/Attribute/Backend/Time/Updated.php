@@ -13,11 +13,10 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Updated extends Mage_Eav_Mode
     /**
      * Set modified date
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $object->setData($this->getAttribute()->getAttributeCode(), Mage::app()->getLocale()->formatDateForDb('now'));
         return $this;
@@ -26,11 +25,10 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Updated extends Mage_Eav_Mode
     /**
      * Convert update date after load
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         $attributeCode = $this->getAttribute()->getAttributeCode();
         $date = $object->getData($attributeCode);

@@ -26,10 +26,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
 
     /**
      * @param array<string, mixed> $arr
-     * @param string $key
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         $this->setAttribute($arr['attribute']);
         $this->setOperator($arr['operator']);
@@ -37,12 +36,8 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
         return $this;
     }
 
-    /**
-     * @param string $containerKey
-     * @param string $itemKey
-     */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
+    public function asXml(string $containerKey = 'conditions', string $itemKey = 'condition'): string
     {
         return '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'

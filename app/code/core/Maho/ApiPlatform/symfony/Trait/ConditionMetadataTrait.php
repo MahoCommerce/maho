@@ -65,7 +65,7 @@ trait ConditionMetadataTrait
      */
     protected function readRuleTrees(\Mage_Rule_Model_Abstract $rule, array $body, array $keys, string $locale, \Mage_Core_Exception_Input $errors): void
     {
-        $keys = array_values(array_filter($keys, fn(string $key) => array_key_exists($key, $body)));
+        $keys = array_values(array_filter($keys, fn(string $key): bool => array_key_exists($key, $body)));
         if ($keys === []) {
             return;
         }

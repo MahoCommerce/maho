@@ -30,7 +30,7 @@ class Mage_Core_Model_Design_Breakpoints
     /**
      * Read a width in pixels: a whole number from MIN_WIDTH to MAX_WIDTH, or null.
      */
-    public static function toWidth(mixed $value): ?int
+    public static function toWidth(?string $value): ?int
     {
         $value = trim((string) $value);
         if (!preg_match('/^\d{1,4}$/', $value)) {

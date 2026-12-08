@@ -40,7 +40,7 @@ abstract class AbstractForm extends \Maho\DataObject
     /**
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
     }

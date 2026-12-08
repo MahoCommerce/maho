@@ -603,11 +603,9 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Load cached data for select
-     *
-     * @param Maho\Db\Select|string $select
      */
     #[\Override]
-    protected function _loadCache($select): string|false
+    protected function _loadCache(Maho\Db\Select|string $select): string|false
     {
         return Mage::app()->loadCache($this->_getSelectCacheId($select));
     }
@@ -616,11 +614,10 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Save collection data to cache
      *
      * @param list<array<string, DbValue>> $data
-     * @param Maho\Db\Select|string $select
      * @return $this
      */
     #[\Override]
-    protected function _saveCache($data, $select): static
+    protected function _saveCache(array $data, Maho\Db\Select|string $select): static
     {
         Mage::app()->saveCache(serialize($data), $this->_getSelectCacheId($select), $this->_getCacheTags());
         return $this;

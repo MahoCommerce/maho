@@ -24,7 +24,7 @@ function dhlShipmentRequestXml(array $data): string
         }
 
         #[\Override]
-        protected function _debug(mixed $debugData): void
+        protected function _debug(array|string $debugData): void
         {
             $this->debugData = $debugData;
         }

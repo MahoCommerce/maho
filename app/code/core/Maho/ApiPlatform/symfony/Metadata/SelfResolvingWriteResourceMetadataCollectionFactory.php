@@ -108,7 +108,7 @@ final class SelfResolvingWriteResourceMetadataCollectionFactory implements Resou
     {
         return array_any(
             [$operation->getSecurity(), $operation->getSecurityPostDenormalize(), $operation->getSecurityPostValidation()],
-            fn(?string $expression) => $expression !== null && str_contains($expression, 'object'),
+            fn(?string $expression): bool => $expression !== null && str_contains($expression, 'object'),
         );
     }
 }

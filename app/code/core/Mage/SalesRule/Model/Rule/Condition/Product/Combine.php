@@ -166,11 +166,10 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Collect all validated attributes
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
      * @return $this
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection): static
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         foreach ($this->getConditions() as $condition) {
             $condition->collectValidatedAttributes($productCollection);

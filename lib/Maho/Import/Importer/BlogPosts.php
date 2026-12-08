@@ -50,7 +50,7 @@ class BlogPosts extends AbstractCmsImporter
                 $this->fail($file, $line, "url_key '$urlKey' must be lowercase letters, digits and dashes");
             }
             $row['store_ids'] = $this->storeIds($file, $line, $row);
-            $row['is_active'] = $this->at($file, $line, fn() => CsvFile::bool($row['is_active'] ?? '', true));
+            $row['is_active'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['is_active'] ?? '', true));
             if (($row['publish_date'] ?? '') !== '' && !Mage::helper('core')->isValidDate($row['publish_date'])) {
                 $this->fail($file, $line, "publish_date '{$row['publish_date']}' is not a date");
             }

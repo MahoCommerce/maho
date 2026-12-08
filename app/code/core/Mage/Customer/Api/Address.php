@@ -211,22 +211,16 @@ class Address extends CrudResource
     public ?string $company = null;
 
     /** @var string[]|string Street lines (accepts string or array, normalized to array in processor) */
-    public mixed $street = [];
+    public array|string $street = [];
 
     public string $city = '';
     public ?string $region = null;
 
     /**
-     * Region ID. The native type is `mixed` so API Platform's serializer
-     * accepts BOTH int (e.g. from the backend itself) and string (which is
-     * what HTML <select> elements / JSON-encoded form values normally send).
-     * The processor normalises to int before persisting. Don't narrow the
-     * docblock to `int|null`, the serializer reads that and rejects the
-     * stringly-encoded form values.
-     *
-     * @var int|string|null
+     * Region ID. The serializer accepts an int and the string that an HTML select sends.
+     * The processor turns it into an int before it saves the address.
      */
-    public mixed $regionId = null;
+    public int|string|null $regionId = null;
 
     public string $postcode = '';
 

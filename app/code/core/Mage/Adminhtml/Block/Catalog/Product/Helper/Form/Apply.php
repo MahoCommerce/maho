@@ -35,12 +35,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Apply extends \Maho\Data\
     /**
      * Duplicate interface of \Maho\Data\Form\Element\AbstractElement::setReadonly
      *
-     * @param bool $readonly
-     * @param bool $useDisabled
      * @return $this
      */
     #[\Override]
-    public function setReadonly($readonly, $useDisabled = false): static
+    public function setReadonly(bool $readonly, bool $useDisabled = false): static
     {
         $this->setData('readonly', $readonly);
         $this->setData('disabled', $useDisabled);

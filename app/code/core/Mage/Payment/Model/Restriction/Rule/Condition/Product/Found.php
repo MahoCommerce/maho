@@ -23,10 +23,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
      * Load array
      *
      * @param array<string, mixed> $arr
-     * @param string $key
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         $this->setAttribute($arr['attribute'] ?? null);
         $this->setOperator($arr['operator'] ?? null);
@@ -53,7 +52,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
      * Get XML string
      */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
+    public function asXml(string $containerKey = 'conditions', string $itemKey = 'condition'): string
     {
         $xml = '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'

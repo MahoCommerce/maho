@@ -107,7 +107,7 @@ class Mage_Tax_Model_Config
     /**
      * Retrieve config value for store by path
      */
-    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|int|string|null $store): mixed
+    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|int|string|null $store): ?string
     {
         return Mage::getStoreConfig($path, $store);
     }

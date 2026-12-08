@@ -62,19 +62,16 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Adds store filter into array
      *
-     * @param mixed $storeId
      * @return $this
      */
     #[\Override]
-    public function addStoreFilter($storeId = null): static
+    public function addStoreFilter(Mage_Core_Model_Store|string|int|bool|null $storeId = null): static
     {
         $storeId ??= $this->getStoreId();
 
         parent::addStoreFilter($storeId);
 
-        if (!is_array($storeId)) {
-            $storeId = [$storeId];
-        }
+        $storeId = [$storeId];
 
         if (!empty($this->_storesIds)) {
             $this->_storesIds = array_intersect($this->_storesIds, $storeId);
@@ -268,7 +265,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     }
 
     #[\Override]
-    public function getAllIds($limit = null, $offset = null): array
+    public function getAllIds(?int $limit = null, ?int $offset = null): array
     {
         $idsSelect = clone $this->getSelect();
         $idsSelect->reset(Maho\Db\Select::ORDER);
@@ -297,11 +294,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      * Set order to attribute
      *
      * @param array<mixed>|string|null $attribute
-     * @param string $dir
-     * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = 'DESC'): static
+    public function setOrder(array|string|null $attribute, string $dir = 'DESC'): static
     {
         switch ($attribute) {
             case 'rt.review_id':
@@ -329,11 +324,9 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
      *
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
      * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
-     * @param string $joinType
-     * @return $this
      */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner'): static
+    public function addAttributeToFilter(Mage_Eav_Model_Entity_Attribute_Interface|array|string|int|null $attribute, array|string|int|float|bool|null $condition = null, string $joinType = 'inner'): static
     {
         switch ($attribute) {
             case 'rt.review_id':
@@ -377,11 +370,10 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Retrieves column values
      *
-     * @param string $colName
      * @return list<mixed>
      */
     #[\Override]
-    public function getColumnValues($colName): array
+    public function getColumnValues(string $colName): array
     {
         $col = [];
         foreach ($this->getItems() as $item) {

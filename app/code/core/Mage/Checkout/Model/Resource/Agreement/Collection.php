@@ -41,19 +41,14 @@ class Mage_Checkout_Model_Resource_Agreement_Collection extends Mage_Core_Model_
      */
     public function addStoreFilter(int|Mage_Core_Model_Store $store): static
     {
-        // check and prepare data
-        if ($store instanceof Mage_Core_Model_Store) {
-            $store = [$store->getId()];
-        } elseif (is_numeric($store)) {
-            $store = [$store];
-        }
+        $storeId = $store instanceof Mage_Core_Model_Store ? (int) $store->getId() : $store;
 
-        $alias = 'store_table_' . implode('_', $store);
+        $alias = 'store_table_' . $storeId;
         if ($this->getFlag($alias)) {
             return $this;
         }
 
-        $storeFilter = [$store];
+        $storeFilter = [$storeId];
         if ($this->_isStoreFilterWithAdmin) {
             $storeFilter[] = 0;
         }

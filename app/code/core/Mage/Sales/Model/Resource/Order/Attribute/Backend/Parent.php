@@ -13,11 +13,10 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Parent extends Mage_Eav_
     /**
      * Perform operation after save
      *
-     * @param \Maho\DataObject|Mage_Sales_Model_Order $object
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         parent::afterSave($object);
 

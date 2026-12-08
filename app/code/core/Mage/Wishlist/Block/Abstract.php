@@ -134,17 +134,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
     }
 
     /**
-     * Retrieve URL for adding Product to wishlist
-     *
-     * @param Mage_Catalog_Model_Product $product
-     */
-    #[\Override]
-    public function getAddToWishlistUrl($product): string
-    {
-        return $this->getAddToWishlistUrlCustom($product);
-    }
-
-    /**
      * Returns item configure url in wishlist
      */
     public function getItemConfigureUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product): string
@@ -266,13 +255,9 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Returns product price block html
      * Overwrites parent price html return to be ready to show configured, partially configured and
      * non-configured products
-     *
-     * @param Mage_Catalog_Model_Product|null $product
-     * @param bool $displayMinimalPrice
-     * @param string $idSuffix
      */
     #[\Override]
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = ''): string
+    public function getPriceHtml(?Mage_Catalog_Model_Product $product, bool $displayMinimalPrice = false, string $idSuffix = ''): string
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {
@@ -297,11 +282,10 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
     /**
      * Retrieve URL to item Product
      *
-     * @param  Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $item
      * @param  array<mixed> $additional
      */
     #[\Override]
-    public function getProductUrl($item, $additional = []): string
+    public function getProductUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, array $additional = []): string
     {
         if ($item instanceof Mage_Catalog_Model_Product) {
             $product = $item;
@@ -323,12 +307,10 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
     /**
      * Retrieve URL for adding Product to wishlist with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product|null $product
-     * @param bool $addFormKey
      * @return string
      */
     #[\Override]
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true): false|string
+    public function getAddToWishlistUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): false|string
     {
         if (!$addFormKey) {
             return $this->_getHelper()->getAddUrlWithCustomParams($product, [], false);

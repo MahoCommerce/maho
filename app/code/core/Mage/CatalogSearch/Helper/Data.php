@@ -131,9 +131,11 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return the text $text without the characters that a search cannot use, and not longer than the maximum
-     * length.
+     * length. A request parameter can be an array: the result is then an empty string.
+     *
+     * @param array<mixed>|string|null $text
      */
-    protected function _cleanQueryText(mixed $text): string
+    protected function _cleanQueryText(array|string|null $text): string
     {
         if ($text === null || is_array($text)) {
             return '';
@@ -291,7 +293,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
             $minWordLength = (int) $this->getMinQueryLength();
             $wordsFull = array_filter(
                 $stringHelper->splitWords($this->getQueryText(), true),
-                fn(string $word) => mb_strlen($word) >= $minWordLength,
+                fn(string $word): bool => mb_strlen($word) >= $minWordLength,
             );
             $wordsLike = array_slice($wordsFull, 0, (int) $this->getMaxQueryWords() ?: null);
             if (count($wordsFull) > count($wordsLike)) {

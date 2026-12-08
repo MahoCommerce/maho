@@ -22,7 +22,7 @@ class Mage_Api2_Model_Route_ApiType extends Mage_Api2_Model_Route_Abstract imple
      * @return array<string, mixed>|false An array of assigned values or false on a mismatch
      */
     #[\Override]
-    public function match($path, bool $partial = false): array|false
+    public function match(Mage_Api2_Model_Request|string $path, bool $partial = false): array|false
     {
         // First try normal PATH_INFO matching
         $result = parent::match($path, $partial);

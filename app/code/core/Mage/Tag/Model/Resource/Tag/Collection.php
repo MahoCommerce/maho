@@ -41,13 +41,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Loads collection
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -199,7 +195,7 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * @param int|string|SqlCondition|null $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null): static
+    public function addFieldToFilter(array|string|null $field, array|string|int|null $condition = null): static
     {
         if ($this->getFlag('relation') && $field == 'popularity') {
             // TOFIX
@@ -220,24 +216,20 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
      * Add select order
      *
      * @param array<mixed>|string|null $field
-     * @param string $direction
-     * @return $this
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
     {
-        return parent::setOrder($this->_getSummaryOrderExpression($field), $direction);
+        return parent::setOrder(is_string($field) ? $this->_getSummaryOrderExpression($field) : $field, $direction);
     }
 
     /**
      * Add select order
      *
-     * @param string $field
-     * @param string $direction
      * @return $this
      */
     #[\Override]
-    public function addOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function addOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
     {
         return parent::addOrder($this->_getSummaryOrderExpression($field), $direction);
     }

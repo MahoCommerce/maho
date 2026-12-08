@@ -310,7 +310,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Return false when $field is an integer column of the main table and $value is out of its range. No row has
      * such a value, and PostgreSQL refuses the query. The check uses the value as _getLoadSelect() converts it.
      */
-    protected function _canFieldHoldValue(string $field, mixed $value): bool
+    protected function _canFieldHoldValue(string $field, int|string $value): bool
     {
         $read = $this->_getReadAdapter();
         $column = $read->describeTable($this->getMainTable())[$field] ?? null;
@@ -503,7 +503,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
         }
 
         $fields = $this->_getReadAdapter()->describeTable($this->getMainTable());
-        return array_any(array_keys($fields), fn(string $field) => $object->getOrigData($field) != $object->getData($field));
+        return array_any(array_keys($fields), fn(string $field): bool => $object->getOrigData($field) != $object->getData($field));
     }
 
     /**
@@ -520,7 +520,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @param array<string, mixed> $column the description of the column, from describeTable()
      */
-    protected function _getUniqueCheckValue(array $column, mixed $value): ?string
+    protected function _getUniqueCheckValue(array $column, bool|float|int|string|null $value): ?string
     {
         $value = trim((string) $value);
         $adapter = $this->_getWriteAdapter();

@@ -66,7 +66,7 @@ class Mage_Adminhtml_Block_Sales_Order_Comments_View extends Mage_Adminhtml_Bloc
      * @return ($data is array ? array<?string> : ?string)
      */
     #[\Override]
-    public function escapeHtml($data, $allowedTags = null): array|string|null
+    public function escapeHtml(array|string|int|float|false|null $data, ?array $allowedTags = null): array|string|null
     {
         return Mage::helper('adminhtml/sales')->escapeHtmlWithLinks($data, $allowedTags);
     }

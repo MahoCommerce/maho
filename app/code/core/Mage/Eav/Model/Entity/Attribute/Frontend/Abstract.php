@@ -188,12 +188,12 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
     /**
      * Retrieve option by option id
      *
-     * @param int $optionId
-     * @return string|bool|array<mixed>
+     * @return string|list<string>|false
      */
-    public function getOption(mixed $optionId): array|bool|string
+    public function getOption(int|string|null $optionId): array|string|false
     {
-        return $this->getAttribute()->getSource()->getOptionText($optionId);
+        return $this->getAttribute()->getSource()->getOptionText((string) $optionId);
+
     }
 
     /**

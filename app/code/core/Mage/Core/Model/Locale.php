@@ -645,7 +645,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      *
      * @see utcToStore()
      *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store Information about store
+     * @param   null|string|int|Mage_Core_Model_Store $store Information about store
      * @param   string|int|DateTime|DateTimeImmutable|null $date date in UTC
      * @param   bool $includeTime flag for including time to date
      * @param   string|null $format Format for date parsing/output:
@@ -656,7 +656,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      *                              - PHP format strings: 'Y-m-d H:i:s', etc. (returns DateTime)
      */
     #[\Deprecated(message: 'since 26.5 Use utcToStore() instead. Callers should format the result themselves.')]
-    public function storeDate(mixed $store = null, string|int|DateTime|DateTimeImmutable|null $date = null, bool $includeTime = false, ?string $format = null): DateTime|string|null
+    public function storeDate(Mage_Core_Model_Store|int|string|null $store = null, string|int|DateTime|DateTimeImmutable|null $date = null, bool $includeTime = false, ?string $format = null): DateTime|string|null
     {
         // Special handling for HTML5 format output when format is 'html5'
         if ($format === 'html5') {
@@ -716,7 +716,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      *
      * @see storeToUtc()
      *
-     * @param mixed $store Information about store
+     * @param Mage_Core_Model_Store|int|string|null $store Information about store
      * @param string|int|DateTime|DateTimeImmutable|null $date date in store's timezone
      * @param bool $includeTime flag for including time to date
      * @param null|string $format Format for date parsing/output:
@@ -727,7 +727,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      *                             - PHP format strings: 'Y-m-d H:i:s', etc. (returns DateTime)
      */
     #[\Deprecated(message: 'since 26.5 Use storeToUtc() instead. Callers should format the result themselves.')]
-    public function utcDate(mixed $store, string|int|DateTime|DateTimeImmutable|null $date = null, bool $includeTime = false, ?string $format = null): DateTime|string|null
+    public function utcDate(Mage_Core_Model_Store|int|string|null $store, string|int|DateTime|DateTimeImmutable|null $date = null, bool $includeTime = false, ?string $format = null): DateTime|string|null
     {
         // Special handling for HTML5 native input formats
         if ($format === 'html5' && is_string($date)) {
@@ -816,7 +816,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     /**
      * The weight unit a store declares, as a WEIGHT_* alias, or '' when unset or unknown.
      */
-    public static function getStoreWeightUnit(mixed $store = null): string
+    public static function getStoreWeightUnit(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         return self::normalizeWeightUnit((string) Mage::getStoreConfig(self::XML_PATH_WEIGHT_UNIT, $store));
     }
@@ -829,7 +829,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * @see utcToStore()
      */
     #[\Deprecated(message: 'since 26.5 Use utcToStore($store) for store-local dates, or time() for real timestamps')]
-    public function storeTimeStamp(mixed $store = null): int
+    public function storeTimeStamp(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return $this->utcToStore($store)->getTimestamp();
     }
@@ -845,10 +845,10 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * source timezone (i.e. setTimezone converts from the object's current TZ, not necessarily UTC).
      * For correct results, pass DateTime objects that are already in UTC.
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store Store (null = current store)
+     * @param Mage_Core_Model_Store|int|string|null $store Store (null = current store)
      * @param string|int|DateTime|DateTimeImmutable|null $date Date in UTC (null or 'now' = current time)
      */
-    public function utcToStore(mixed $store = null, string|int|DateTime|DateTimeImmutable|null $date = null): DateTimeImmutable
+    public function utcToStore(Mage_Core_Model_Store|int|string|null $store = null, string|int|DateTime|DateTimeImmutable|null $date = null): DateTimeImmutable
     {
         $timezone = Mage::app()->getStore($store)->getConfig(self::XML_PATH_DEFAULT_TIMEZONE) ?: self::DEFAULT_TIMEZONE;
         return $this->parseDate($date, new DateTimeZone(self::DEFAULT_TIMEZONE))
@@ -866,10 +866,10 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * source timezone (i.e. setTimezone converts from the object's current TZ, not necessarily the
      * store's timezone). For correct results, pass DateTime objects that are already in store TZ.
      *
-     * @param null|string|bool|int|Mage_Core_Model_Store $store Store (null = current store)
+     * @param Mage_Core_Model_Store|int|string|null $store Store (null = current store)
      * @param string|int|DateTime|DateTimeImmutable|null $date Date in store timezone (null or 'now' = current time)
      */
-    public function storeToUtc(mixed $store = null, string|int|DateTime|DateTimeImmutable|null $date = null): DateTimeImmutable
+    public function storeToUtc(Mage_Core_Model_Store|int|string|null $store = null, string|int|DateTime|DateTimeImmutable|null $date = null): DateTimeImmutable
     {
         $timezone = Mage::app()->getStore($store)->getConfig(self::XML_PATH_DEFAULT_TIMEZONE) ?: self::DEFAULT_TIMEZONE;
         return $this->parseDate($date, new DateTimeZone($timezone))
@@ -1066,10 +1066,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * '2 054,10' = 2054.1
      * '2'054.52' = 2054.52
      * '2,46 GB' = 2.46
-     *
-     * @param string|float|int|null $value
      */
-    public function getNumber(mixed $value): ?float
+    public function getNumber(string|float|int|null $value): ?float
     {
         if (is_null($value)) {
             return null;
@@ -1212,7 +1210,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      *                     ? MonthNames
      *                     : ($path is 'dateformat'|'date'|'timeformat'|'time' ? FormatPatterns : array{}))))))
      */
-    public function getTranslationList(?string $path = null, mixed $value = null): array
+    public function getTranslationList(?string $path = null, ?string $value = null): array
     {
         if ($path === 'country' || $path === 'territory') {
             return $this->getCountryTranslationList();
@@ -1420,7 +1418,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      * @param  string             $path   (Optional) Type of information to return
      * @return string|false The wished information in the given language
      */
-    public function getTranslation(mixed $value = null, ?string $path = null, ?string $locale = null): string|false
+    public function getTranslation(string $value, ?string $path = null, ?string $locale = null): string|false
     {
         if ($path === 'country' || $path === 'territory') {
             // If no locale specified, use this locale model's locale
@@ -1433,7 +1431,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             'language' => Locale::getDisplayLanguage($value, $useLocale),
             'script' => Locale::getDisplayScript($value, $useLocale),
             'territory', 'country' => Locale::getDisplayRegion('-' . $value, $useLocale),
-            'currency', 'currencytoname' => (function () use ($useLocale, $value) {
+            'currency', 'currencytoname' => (function () use ($useLocale, $value): string {
                 $bundle = ResourceBundle::create($useLocale, 'ICUDATA-curr');
                 if ($bundle !== null) {
                     $currencyData = $bundle->get('Currencies');
@@ -1449,7 +1447,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
                 }
                 return $value; // Fallback
             })(),
-            'currencysymbol' => (function () use ($useLocale, $value) {
+            'currencysymbol' => (function () use ($useLocale, $value): string {
                 $bundle = ResourceBundle::create($useLocale, 'ICUDATA-curr');
                 if ($bundle !== null) {
                     $currencyData = $bundle->get('Currencies');
@@ -1567,10 +1565,9 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
     /**
      * Checks if current date of the given store (in the store timezone) is within the range
-     *
-     * @param int|string|Mage_Core_Model_Store|null $store
      */
-    public function isStoreDateInInterval(mixed $store, ?string $dateFrom = null, ?string $dateTo = null): bool
+
+    public function isStoreDateInInterval(Mage_Core_Model_Store|int|string|null $store, ?string $dateFrom = null, ?string $dateTo = null): bool
     {
         if (!$store instanceof Mage_Core_Model_Store) {
             $store = Mage::app()->getStore($store);

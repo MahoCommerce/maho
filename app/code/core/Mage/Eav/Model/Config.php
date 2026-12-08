@@ -444,7 +444,7 @@ class Mage_Eav_Model_Config
      * @throws Mage_Core_Exception
      * @throws Exception
      */
-    public function getAttribute(Mage_Eav_Model_Entity_Type|int|string|null $entityType, mixed $code, ?int $storeId = null): Mage_Eav_Model_Entity_Attribute_Abstract|false
+    public function getAttribute(Mage_Eav_Model_Entity_Type|int|string|null $entityType, Mage_Eav_Model_Entity_Attribute_Abstract|int|string|false|null $code, ?int $storeId = null): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         if ($code instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             return $code;

@@ -132,7 +132,7 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
             return $category->getUrlKey();
         }
 
-        $ancestorIds = array_filter($pathIds, fn(?int $id) => (int) $id !== (int) $category->getId());
+        $ancestorIds = array_filter($pathIds, fn(int $id): bool => $id !== (int) $category->getId());
         if ($urlKeys !== null) {
             // Use pre-loaded url keys
         } elseif (!empty($ancestorIds)) {
@@ -264,7 +264,7 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
             // Walk up the path to add all parent categories
             $pathIds = explode('/', $category->getPath());
             $rootId = Maho_Blog_Model_Category::ROOT_PARENT_ID;
-            $parentIds = array_filter($pathIds, fn(?string $id) => (int) $id !== $rootId && (int) $id !== (int) $category->getId());
+            $parentIds = array_filter($pathIds, fn(string $id): bool => (int) $id !== $rootId && (int) $id !== (int) $category->getId());
 
             if (!empty($parentIds)) {
                 $parentCollection = Mage::getResourceModel('blog/category_collection')

@@ -56,11 +56,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Image extends Mage_Eav_Mo
     /**
      * Save the uploaded file of the attribute, or delete the image when the form asks for it.
      *
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         $name = $this->getAttribute()->getName();
         $value = $object->getData($name);
@@ -151,11 +150,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Image extends Mage_Eav_Mo
     }
 
     /**
-     * @param \Maho\DataObject $object
      * @return $this
      */
     #[\Override]
-    public function beforeDelete($object): static
+    public function beforeDelete(Maho\DataObject $object): static
     {
         $fileName = $object->getData($this->getAttribute()->getName());
         if (is_string($fileName) && $fileName !== '') {

@@ -108,7 +108,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Attributes extends 
         };
     }
 
-    protected function buildCartFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildCartFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['q' => $this->getQuoteTable()], ['customer_id'])
@@ -126,7 +129,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Attributes extends 
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildAppliedRulesCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildAppliedRulesCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['q' => $this->getQuoteTable()], ['customer_id'])
@@ -146,11 +152,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Attributes extends 
         return Mage::helper('customersegmentation')->__('Shopping Cart') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $this->loadAttributeOptions();

@@ -37,7 +37,7 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * @return  $this
      */
     #[\Override]
-    public function validate($object): static
+    public function validate(Maho\DataObject $object): static
     {
         $taxes = $object->getData($this->getAttribute()->getName());
         if (empty($taxes)) {
@@ -70,7 +70,7 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * @return  $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         $data = $this->_getResource()->loadProductData($object, $this->getAttribute());
 
@@ -103,7 +103,7 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         $orig = $object->getOrigData($this->getAttribute()->getName());
         $current = $object->getData($this->getAttribute()->getName());
@@ -146,7 +146,7 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * @param Mage_Catalog_Model_Product $object
      */
     #[\Override]
-    public function afterDelete($object): static
+    public function afterDelete(Maho\DataObject $object): static
     {
         $this->_getResource()->deleteProductData($object, $this->getAttribute());
         return $this;

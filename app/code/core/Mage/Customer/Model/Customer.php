@@ -1727,9 +1727,9 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Return whether $token is the current reset password link token of the customer and is not expired. Compare
      * the hash of $token with the stored hash.
      */
-    public function validateResetPasswordLinkToken(#[\SensitiveParameter] mixed $token): bool
+    public function validateResetPasswordLinkToken(#[\SensitiveParameter] string $token): bool
     {
-        return is_string($token) && !$this->isResetPasswordLinkTokenExpired() && $this->validateMagicLinkToken($token);
+        return !$this->isResetPasswordLinkTokenExpired() && $this->validateMagicLinkToken($token);
     }
 
     /**

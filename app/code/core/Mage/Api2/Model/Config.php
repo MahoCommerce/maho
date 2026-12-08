@@ -31,7 +31,7 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
      *
      * @param string|\Maho\Simplexml\Element|null $sourceData
      */
-    public function __construct($sourceData = null)
+    public function __construct(Maho\Simplexml\Element|array|string|null $sourceData = null)
     {
         parent::__construct($sourceData);
 

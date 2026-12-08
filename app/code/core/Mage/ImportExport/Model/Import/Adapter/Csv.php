@@ -28,9 +28,9 @@ class Mage_ImportExport_Model_Import_Adapter_Csv extends Mage_ImportExport_Model
     /**
      * Source file handler.
      *
-     * @var resource
+     * @var resource|null
      */
-    protected $_fileHandler;
+    protected mixed $_fileHandler = null;
 
     /**
      * Close file handler

@@ -74,8 +74,8 @@ class Maho_Intelligence_Model_Lsp_Server
         );
 
         $this->transport->listen(
-            onMessage: fn(array $msg) => $this->handleMessage($msg),
-            onClose: fn() => $loop->stop(),
+            onMessage: $this->handleMessage(...),
+            onClose: $loop->stop(...),
         );
 
         $loop->run();

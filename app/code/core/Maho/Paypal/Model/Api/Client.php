@@ -322,7 +322,7 @@ class Maho_Paypal_Model_Api_Client
     {
         $body = [
             'url' => $url,
-            'event_types' => array_map(fn(string $type) => ['name' => $type], $eventTypes),
+            'event_types' => array_map(fn(string $type): array => ['name' => $type], $eventTypes),
         ];
 
         $client = $this->_createHttpClient();
@@ -337,8 +337,8 @@ class Maho_Paypal_Model_Api_Client
             $errorData = Mage::helper('core')->jsonDecode($errorBody);
             $message = $errorData['message'] ?? $errorBody;
             if (!empty($errorData['details'])) {
-                $details = array_map(fn(array $d) => $d['description'] ?? $d['issue'] ?? '', $errorData['details']);
-                $message .= ': ' . implode('; ', array_filter($details, static fn(mixed $detail): bool => $detail !== ''));
+                $details = array_map(fn(array $d): string => (string) ($d['description'] ?? $d['issue'] ?? ''), $errorData['details']);
+                $message .= ': ' . implode('; ', array_filter($details, static fn(string $detail): bool => $detail !== ''));
             }
             $this->_log('Webhook registration failed', ['url' => $url, 'status' => $statusCode, 'response' => $errorData]);
             throw new \RuntimeException($message);
@@ -424,9 +424,9 @@ class Maho_Paypal_Model_Api_Client
      * @return array<mixed>
      * @throws Maho_Paypal_Model_Api_Exception When PayPal answers with an error status
      */
-    protected function _decodeResponse(mixed $response, string $operation): array
+    protected function _decodeResponse(ApiResponse $response, string $operation): array
     {
-        if ($response instanceof ApiResponse && $response->isError()) {
+        if ($response->isError()) {
             $body = $response->getBody();
             $error = is_string($body) && json_validate($body) ? json_decode($body, true) : null;
             $exception = new Maho_Paypal_Model_Api_Exception($operation, (int) $response->getStatusCode(), is_array($error) ? $error : []);
@@ -441,26 +441,20 @@ class Maho_Paypal_Model_Api_Client
             throw $exception;
         }
 
-        if (is_object($response) && method_exists($response, 'getResult')) {
-            $result = $response->getResult();
-            if (is_object($result)) {
-                return Mage::helper('core')->jsonDecode(
-                    Mage::helper('core')->jsonEncode($result),
-                );
-            }
-            if (is_array($result)) {
-                return $result;
-            }
+        $result = $response->getResult();
+        if (is_object($result)) {
+            return Mage::helper('core')->jsonDecode(
+                Mage::helper('core')->jsonEncode($result),
+            );
+        }
+        if (is_array($result)) {
+            return $result;
         }
 
-        if (is_object($response) && method_exists($response, 'getBody')) {
-            // Empty body (HTTP 204) decodes to "", not an array.
-            $body = (string) $response->getBody();
-            $decoded = $body === '' ? [] : Mage::helper('core')->jsonDecode($body);
-            return is_array($decoded) ? $decoded : [];
-        }
-
-        return [];
+        // Empty body (HTTP 204) decodes to "", not an array.
+        $body = (string) $response->getBody();
+        $decoded = $body === '' ? [] : Mage::helper('core')->jsonDecode($body);
+        return is_array($decoded) ? $decoded : [];
     }
 
     protected function _getClientId(): string

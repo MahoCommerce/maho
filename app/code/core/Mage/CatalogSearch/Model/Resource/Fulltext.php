@@ -395,7 +395,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             $helper = Mage::getResourceHelper('core');
             $words = array_filter(
                 Mage::helper('core/string')->splitWords($queryText, true),
-                fn(string $word) => mb_strlen($word) >= $minWordLength,
+                fn(string $word): bool => mb_strlen($word) >= $minWordLength,
             );
             foreach (array_slice($words, 0, (int) $query->getMaxQueryWords() ?: null) as $word) {
                 $like[] = $helper->getCILike('s.data_index', $word, ['position' => 'any']);
@@ -804,7 +804,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         foreach ($indexData as $entityId => $attributeData) {
             foreach ($attributeData as $attributeId => $attributeValue) {
                 $value = $this->_getAttributeValue($attributeId, $attributeValue, $storeId);
-                if (!is_null($value) && $value !== false) {
+                if (!is_null($value)) {
                     $attributeCode = $this->_getSearchableAttribute($attributeId)->getAttributeCode();
 
                     if (isset($index[$attributeCode])) {
@@ -840,10 +840,8 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Retrieve attribute source value for search
-     *
-     * @param int $attributeId
      */
-    protected function _getAttributeValue(int|string|null $attributeId, mixed $value, int $storeId): mixed
+    protected function _getAttributeValue(int|string|null $attributeId, string|int|float|null $value, int $storeId): string|int|float|null
     {
         $attribute = $this->_getSearchableAttribute($attributeId);
         if (!$attribute->getIsSearchable()) {

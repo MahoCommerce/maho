@@ -40,7 +40,7 @@ class Form extends AbstractForm
     /**
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->_allElements = new ElementCollection($this);
@@ -97,12 +97,11 @@ class Form extends AbstractForm
     /**
      * Add form element
      *
-     * @param string|false|null $after
      * @return $this
      * @throws \Exception
      */
     #[\Override]
-    public function addElement(Form\Element\AbstractElement $element, $after = false): static
+    public function addElement(Form\Element\AbstractElement $element, string|false $after = false): static
     {
         $this->checkElementId((string) $element->getId());
         parent::addElement($element, $after);

@@ -19,15 +19,17 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
     /**
      * Retrieve fixed qty value
      */
-    protected function _fixQty(mixed $qty): ?float
+    protected function _fixQty(bool|float|int|string|null $qty): ?float
     {
         return (empty($qty) ? null : (float) $qty);
     }
 
     /**
      * Generate a storable representation of a value
+     *
+     * @param array<int|string, scalar|null>|float|int|string|null $value the quantities by customer group ID
      */
-    protected function _serializeValue(mixed $value): string
+    protected function _serializeValue(array|float|int|string|null $value): string
     {
         if (is_numeric($value)) {
             $data = (float) $value;
@@ -74,19 +76,21 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
         if ($this->_isEncodedArrayFieldValue($result)) {
             return $this->_decodeArrayFieldValue($result);
         }
-        return array_filter($result, fn(mixed $qty) => $qty === null || is_scalar($qty));
+        return array_filter($result, fn(mixed $qty): bool => $qty === null || is_scalar($qty));
     }
 
     /**
      * Check whether value is in form retrieved by _encodeArrayFieldValue()
+     *
+     * @param array<mixed>|float|int|string|null $value
      */
-    protected function _isEncodedArrayFieldValue(mixed $value): bool
+    protected function _isEncodedArrayFieldValue(array|float|int|string|null $value): bool
     {
         if (!is_array($value)) {
             return false;
         }
         unset($value['__empty']);
-        return array_all($value, fn(mixed $row) => is_array($row)
+        return array_all($value, fn(mixed $row): bool => is_array($row)
             && array_key_exists('customer_group_id', $row) && (is_int($row['customer_group_id']) || is_string($row['customer_group_id']))
             && array_key_exists('min_sale_qty', $row) && ($row['min_sale_qty'] === null || is_scalar($row['min_sale_qty'])));
     }
@@ -150,8 +154,10 @@ class Mage_CatalogInventory_Helper_Minsaleqty extends Mage_Core_Helper_Abstract
 
     /**
      * Make value ready for store
+     *
+     * @param array<mixed>|float|int|string|null $value the rows of the admin form or the quantities by customer group ID
      */
-    public function makeStorableArrayFieldValue(mixed $value): string
+    public function makeStorableArrayFieldValue(array|float|int|string|null $value): string
     {
         if ($this->_isEncodedArrayFieldValue($value)) {
             $value = $this->_decodeArrayFieldValue($value);

@@ -35,7 +35,7 @@ class Mage_Customer_Model_Customer_Attribute_Source_Store extends Mage_Eav_Model
      * @return list<string>|string|false
      */
     #[\Override]
-    public function getOptionText($value): array|string|false
+    public function getOptionText(string $value): array|string|false
     {
         if (!$value) {
             $value = '0';

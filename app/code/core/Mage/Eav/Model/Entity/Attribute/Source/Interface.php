@@ -32,6 +32,9 @@ interface Mage_Eav_Model_Entity_Attribute_Source_Interface
 
     /**
      * Retrieve Option value text
+     *
+     * @return string|list<string>|false
      */
-    public function getOptionText(string $value): mixed;
+    public function getOptionText(string $value): array|string|false;
+
 }

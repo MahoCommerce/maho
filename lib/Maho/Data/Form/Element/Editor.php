@@ -22,7 +22,7 @@ class Editor extends Textarea
      * Editor constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
 

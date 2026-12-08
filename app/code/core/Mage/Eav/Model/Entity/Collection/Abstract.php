@@ -274,7 +274,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param list<string>|string|null $attribute
      */
     #[\Override]
-    public function addFieldToFilter($attribute, $condition = null): static
+    public function addFieldToFilter(array|string|null $attribute, array|string|int|null $condition = null): static
     {
         return $this->addAttributeToFilter($attribute, $condition);
     }
@@ -780,14 +780,11 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     /**
      * Load collection data into object items
      *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      * @throws Mage_Core_Exception
      * @throws Mage_Eav_Exception
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -843,12 +840,10 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     /**
      * Retrieve all ids for collection
      *
-     * @param int $limit
-     * @param int $offset
      * @return list<int|string>
      */
     #[\Override]
-    public function getAllIds($limit = null, $offset = null): array
+    public function getAllIds(?int $limit = null, ?int $offset = null): array
     {
         return $this->getConnection()->fetchIds($this->_getAllIdsSelect($limit, $offset), $this->_bindParams);
     }
@@ -1289,7 +1284,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * $attribute can also be an array of attributes
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_ASC): static
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_ASC): static
     {
         if (is_array($attribute)) {
             foreach ($attribute as $attr) {

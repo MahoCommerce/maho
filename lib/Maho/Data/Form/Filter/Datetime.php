@@ -23,7 +23,7 @@ class Datetime extends Date
      * @param string $format    DateTime input/output format (now defaults to PHP datetime format)
      * @param string $locale
      */
-    public function __construct($format = null, $locale = null)
+    public function __construct(?string $format = null, ?string $locale = null)
     {
         $format ??= \Mage_Core_Model_Locale::DATETIME_FORMAT;
         parent::__construct($format, $locale);
@@ -31,13 +31,11 @@ class Datetime extends Date
 
     /**
      * Returns the result of filtering $value
-     *
-     * @param string|null $value
      */
     #[\Override]
-    public function inputFilter($value): ?string
+    public function inputFilter(string $value): ?string
     {
-        if ($value === null || $value === '') {
+        if ($value === '') {
             return $value;
         }
 
@@ -58,14 +56,11 @@ class Datetime extends Date
 
     /**
      * Returns the result of filtering $value
-     *
-     * @param string|null $value
-     * @return string
      */
     #[\Override]
-    public function outputFilter($value): ?string
+    public function outputFilter(string $value): ?string
     {
-        if ($value === null || $value === '') {
+        if ($value === '') {
             return $value;
         }
 

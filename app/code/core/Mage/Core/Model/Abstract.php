@@ -180,11 +180,10 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     /**
      * Declare model object identifier value
      *
-     * @param   mixed $id
      * @return  $this
      */
     #[\Override]
-    public function setId($id): static
+    public function setId(mixed $id): static
     {
         if ($this->getIdFieldName()) {
             $this->setData($this->getIdFieldName(), $id);

@@ -74,12 +74,12 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Form extends Mage_Adminhtm
         ) {
             return false;
         }
-        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item) => $item->getOrderItem()->getQtyToShip() > 0);
+        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item): bool => $item->getOrderItem()->getQtyToShip() > 0);
     }
 
     public function hasInvoiceShipmentTypeMismatch(): bool
     {
-        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item) => $item->getOrderItem()->isChildrenCalculated() && !$item->getOrderItem()->isShipSeparately());
+        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item): bool => $item->getOrderItem()->isChildrenCalculated() && !$item->getOrderItem()->isShipSeparately());
     }
 
     public function canShipPartiallyItem(): bool

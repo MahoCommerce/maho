@@ -189,7 +189,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isStateProvinceRequired(): bool
     {
-        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier) => $carrier->isStateProvinceRequired());
+        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier): bool => $carrier->isStateProvinceRequired());
     }
 
     /**
@@ -197,7 +197,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isCityRequired(): bool
     {
-        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier) => $carrier->isCityRequired());
+        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier): bool => $carrier->isCityRequired());
     }
 
     /**
@@ -205,7 +205,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
      */
     public function isZipCodeRequired(): bool
     {
-        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier) => $carrier->isZipCodeRequired($this->getEstimateCountryId()));
+        return array_any($this->getCarriers(), fn(\Mage_Shipping_Model_Carrier_Abstract $carrier): bool => $carrier->isZipCodeRequired($this->getEstimateCountryId()));
     }
 
     /**

@@ -16,7 +16,7 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
      * @var string[]
      */
     #[\Override]
-    protected mixed $_publicActions = ['view', 'index'];
+    protected array $_publicActions = ['view', 'index'];
 
     /**
      * Additional initialization

@@ -134,12 +134,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
             JS;
     }
 
-    /**
-     * @param int|Mage_Catalog_Model_Category|string|null $parentNodeCategory
-     * @param int|null $recursionLevel
-     */
     #[\Override]
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null): ?Maho\Data\Tree\Node
+    public function getRoot(Mage_Catalog_Model_Category|string|int|null $parentNodeCategory = null, ?int $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if ($parentNodeCategory === null && $this->getSelectedCategories()) {
             return $this->getRootByIds($this->getSelectedCategories(), $recursionLevel);
@@ -185,7 +181,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * @param ?bool $expanded deprecated
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null): string
+    public function getLoadTreeUrl(?bool $expanded = null): string
     {
         return $this->getUrl('*/catalog_category_widget/categoriesJson', [
             'uniq_id' => $this->getId(),

@@ -20,12 +20,11 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Datetime extends Mage_Eav_Model_En
      * Should set (bool, string) correct type for empty value from html form,
      * necessary for farther process, else date string
      *
-     * @param \Maho\DataObject $object
      * @throws Mage_Eav_Exception
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $attributeName = $this->getAttribute()->getName();
         $_formated     = $object->getData($attributeName . '_is_formated');

@@ -60,7 +60,9 @@ abstract class BaseMahoCommand extends Command
                 'maho.area' => 'cli',
                 'process.title' => 'maho',
             ], null);
-            register_shutdown_function(static fn() => Mage::getTracer()?->flush());
+            register_shutdown_function(static function (): void {
+                Mage::getTracer()?->flush();
+            });
         }
 
         if ($this->warnOnPendingSchemaUpdates && Mage::app()->isSchemaUpdatePending()) {

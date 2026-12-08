@@ -20,11 +20,11 @@ class Mage_Payment_Model_Method_Checkmo extends Mage_Payment_Model_Method_Abstra
     /**
      * Assign data to info model instance
      *
-     * @param   mixed $data
+     * @param \Maho\DataObject|array<string, mixed> $data
      * @return $this
      */
     #[\Override]
-    public function assignData($data): static
+    public function assignData(Maho\DataObject|array $data): static
     {
         $details = [];
         if ($this->getPayableTo()) {

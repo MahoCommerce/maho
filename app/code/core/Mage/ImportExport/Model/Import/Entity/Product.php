@@ -2092,7 +2092,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                         $productIds[] = $productId;
                     }
                 }
-                if ($withImagesOnly && $productId !== null && array_any([...$this->_imagesArrayKeys, ...self::DEPRECATED_IMAGE_COLUMNS], fn(?string $col) => !empty($rowData[$col]))) {
+                if ($withImagesOnly && $productId !== null && array_any([...$this->_imagesArrayKeys, ...self::DEPRECATED_IMAGE_COLUMNS], fn(?string $col): bool => !empty($rowData[$col]))) {
                     $productIds[$productId] = $productId;
                 }
             }

@@ -55,7 +55,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions extends Mage_
         return parent::render($row);
     }
 
-    protected function _getOptionLabel(mixed $value): string
+    protected function _getOptionLabel(int|string $value): string
     {
         $options = $this->getColumn()->getOptions();
         if (is_array($options) && isset($options[$value])) {

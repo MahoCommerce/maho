@@ -65,12 +65,11 @@ class Mage_Downloadable_Model_Link_Api_Validator
 
     /**
      * Validate resourceType, it should be one of (links|samples|link_samples)
-     *
-     * @param string $type
      */
-    public function validateType(mixed $type): bool
+    public function validateType(string $type): bool
     {
-        if (!in_array($type, $this->getResourceTypes())) {
+        if (!in_array($type, $this->getResourceTypes(), true)) {
+
             throw new Exception('unknown_resource_type');
         }
         return true;

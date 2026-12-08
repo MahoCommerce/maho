@@ -1375,7 +1375,7 @@ class Mage_Core_Model_App
                     continue;
                 }
 
-                uasort($observers, fn(array $a, array $b)
+                uasort($observers, fn(array $a, array $b): int
                     => $this->_getObserverModulePosition($a) <=> $this->_getObserverModulePosition($b));
                 $events[$eventName]['observers'] = $observers;
                 $this->_events[$area][$eventName]['observers'] = $observers;

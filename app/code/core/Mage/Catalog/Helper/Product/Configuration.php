@@ -169,7 +169,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
         }
 
         $options = array_merge($options, $this->getCustomOptions($item));
-        $isUnConfigured = array_all($options, fn(array $option) => !$option['value']);
+        $isUnConfigured = array_all($options, fn(array $option): bool => !$option['value']);
         return $isUnConfigured ? [] : $options;
     }
 

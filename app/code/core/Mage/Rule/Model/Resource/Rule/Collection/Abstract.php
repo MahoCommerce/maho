@@ -102,7 +102,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * @return $this
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null): static
+    public function addFieldToFilter(array|string|null $field, array|string|int|null $condition = null): static
     {
         if ($field == 'website_ids') {
             return $this->addWebsiteFilter($condition);

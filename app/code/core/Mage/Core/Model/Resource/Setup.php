@@ -759,13 +759,9 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Retrieve row or field from table by id or string and parent id
      *
-     * @param string|int $id
-     * @param string $field
-     * @param string $parentField
-     * @param string|int $parentId
-     * @return mixed|boolean
+     * @return array<string, mixed>|string|int|float|false the row, or the value of $field, or false when there is none
      */
-    public function getTableRow(string $table, string $idField, int|string|null $id, ?string $field = null, ?string $parentField = null, string|int|float $parentId = 0): mixed
+    public function getTableRow(string $table, string $idField, int|string|null $id, ?string $field = null, ?string $parentField = null, string|int|float $parentId = 0): array|string|int|float|false
     {
         if (str_contains($table, '/')) {
             $table = $this->getTable($table);

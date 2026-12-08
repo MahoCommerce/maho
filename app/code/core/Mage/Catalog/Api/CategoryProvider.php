@@ -353,7 +353,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
             $dto->storeOverrides = StoreOverrides::forModel($category);
             $dto->customAttributes = CustomAttributes::read(
                 $category,
-                array_filter($category->getAttributes(), fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute) => $attribute->getIsUserDefined()),
+                array_filter($category->getAttributes(), fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool => (bool) $attribute->getIsUserDefined()),
             );
         }
 

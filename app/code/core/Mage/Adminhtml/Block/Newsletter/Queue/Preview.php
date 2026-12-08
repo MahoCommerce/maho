@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Preview extends Mage_Adminhtml_Block
 
         $vars['subscriber'] = Mage::getModel('newsletter/subscriber');
 
-        $templateProcessed = Mage::app()->emulate((int) $storeId, fn() => $template->getProcessedTemplate($vars, true));
+        $templateProcessed = Mage::app()->emulate((int) $storeId, fn(): string => $template->getProcessedTemplate($vars, true));
 
         if ($template->isPlain()) {
             $templateProcessed = '<pre>' . htmlspecialchars($templateProcessed) . '</pre>';

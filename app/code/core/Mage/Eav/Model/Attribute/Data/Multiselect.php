@@ -29,7 +29,7 @@ class Mage_Eav_Model_Attribute_Data_Multiselect extends Mage_Eav_Model_Attribute
      * Export attribute value to entity model
      */
     #[\Override]
-    public function compactValue($value): static
+    public function compactValue(array|string|int|float|bool|null $value): static
     {
         if (is_array($value)) {
             $value = implode(',', $value);
@@ -40,12 +40,11 @@ class Mage_Eav_Model_Attribute_Data_Multiselect extends Mage_Eav_Model_Attribute
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
      * @return array<int|string, int|string>|string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
+    public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
     {
         $values = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         if (!is_array($values)) {

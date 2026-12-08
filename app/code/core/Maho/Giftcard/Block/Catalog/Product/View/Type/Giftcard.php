@@ -67,7 +67,7 @@ class Maho_Giftcard_Block_Catalog_Product_View_Type_Giftcard extends Mage_Catalo
         }
 
         $amountsArray = array_map(trim(...), explode(',', $amounts));
-        $amountsArray = array_filter($amountsArray, fn(?string $amount) => is_numeric($amount) && $amount > 0);
+        $amountsArray = array_filter($amountsArray, fn(string $amount): bool => is_numeric($amount) && $amount > 0);
 
         sort($amountsArray, SORT_NUMERIC);
         return $amountsArray;

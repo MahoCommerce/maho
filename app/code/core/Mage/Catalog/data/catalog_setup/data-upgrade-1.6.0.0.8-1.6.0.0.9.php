@@ -13,7 +13,7 @@ declare(strict_types=1);
 /** @var Mage_Catalog_Model_Resource_Setup $this */
 $installer = $this;
 
-/** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
+/** @var array<string, mixed>|false $attribute */
 $attribute = $installer->getAttribute('catalog_product', 'weight');
 
 if ($attribute) {

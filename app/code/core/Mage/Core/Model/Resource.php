@@ -433,7 +433,7 @@ class Mage_Core_Model_Resource
     /**
      * @return $this
      */
-    public function setAutoUpdate(mixed $value): static
+    public function setAutoUpdate(int $value): static
     {
         #Mage::app()->saveCache($value, self::AUTO_UPDATE_CACHE_KEY);
         return $this;

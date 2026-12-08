@@ -21,12 +21,8 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Composite_Fieldset_Options_Typ
         $this->setTemplate('bundle/product/composite/fieldset/options/type/multi.phtml');
     }
 
-    /**
-     * @param  string $elementId
-     * @param  string $containerId
-     */
     #[\Override]
-    public function setValidationContainer($elementId, $containerId): string
+    public function setValidationContainer(string $elementId, string $containerId): string
     {
         return '<script>
             document.getElementById(\'' . $elementId . '\').advaiceContainer = \'' . $containerId . '\';

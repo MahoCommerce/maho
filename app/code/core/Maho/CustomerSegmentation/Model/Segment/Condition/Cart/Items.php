@@ -135,7 +135,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Items extends Maho_
         };
     }
 
-    protected function buildCartItemFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildCartItemFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['qi' => $this->getQuoteItemTable()], [])
@@ -149,7 +152,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Items extends Maho_
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildProductAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, mixed $value, ?int $websiteId = null): string|false
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string|false
     {
         $productResource = Mage::getResourceSingleton('catalog/product');
         $attribute = $productResource->getAttribute($attributeCode);
@@ -186,7 +192,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Items extends Maho_
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildProductTypeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductTypeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['qi' => $this->getQuoteItemTable()], [])
@@ -213,11 +222,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Cart_Items extends Maho_
         return Mage::helper('customersegmentation')->__('Cart Items') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $this->loadAttributeOptions();

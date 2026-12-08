@@ -108,7 +108,7 @@ class Mage_Core_Model_Email_LoggingTransport implements TransportInterface
     private function formatAddresses(array $addresses): string
     {
         return implode(', ', array_map(
-            fn(Address $addr) => $addr->getName()
+            fn(Address $addr): string => $addr->getName()
                 ? $addr->getName() . ' <' . $addr->getAddress() . '>'
                 : $addr->getAddress(),
             $addresses,

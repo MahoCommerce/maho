@@ -291,7 +291,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
             if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node['backend_model'])) {
                 continue;
             }
-            $names = array_map(static fn(mixed $ancestor) => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
+            $names = array_map(static fn(\Maho\Simplexml\Element $ancestor): string => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
             array_shift($names);
             $scope = array_shift($names);
             if ($scope === 'websites' || $scope === 'stores') {

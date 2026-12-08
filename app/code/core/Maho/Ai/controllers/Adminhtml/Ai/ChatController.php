@@ -16,7 +16,7 @@ class Maho_Ai_Adminhtml_Ai_ChatController extends Mage_Adminhtml_Controller_Acti
 
     /** A notification link comes from cron, which has no session to sign it with: open only redirects. */
     #[\Override]
-    protected mixed $_publicActions = ['open'];
+    protected array $_publicActions = ['open'];
 
     /** The audit trail has its own ACL entry: it shows what every administrator did. */
     #[\Override]

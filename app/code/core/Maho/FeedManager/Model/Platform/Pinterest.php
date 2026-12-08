@@ -363,7 +363,7 @@ class Maho_FeedManager_Model_Platform_Pinterest extends Maho_FeedManager_Model_P
     }
 
     #[\Override]
-    protected function _transformAvailability(mixed $value, bool $useUnderscore = false): string
+    protected function _transformAvailability(bool|float|int|string|null $value, bool $useUnderscore = false): string
     {
         if (is_numeric($value)) {
             return (int) $value > 0 ? 'in stock' : 'out of stock';

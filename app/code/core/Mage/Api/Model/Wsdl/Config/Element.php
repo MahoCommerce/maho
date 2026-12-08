@@ -14,12 +14,10 @@
 class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
 {
     /**
-     * @param \Maho\Simplexml\Element $source
-     * @param bool $overwrite
      * @return $this|\Maho\Simplexml\Element
      */
     #[\Override]
-    public function extend($source, $overwrite = false): static
+    public function extend(Maho\Simplexml\Element $source, bool $overwrite = false): static
     {
         if (!$source instanceof \Maho\Simplexml\Element) {
             return $this;
@@ -36,14 +34,9 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
 
     /**
      * Extends one node
-     *
-     * @param \Maho\Simplexml\Element $source
-     * @param bool $overwrite
-     * @param string $elmNamespace
-     * @return \Maho\Simplexml\Element
      */
     #[\Override]
-    public function extendChild($source, $overwrite = false, $elmNamespace = ''): static
+    public function extendChild(Maho\Simplexml\Element $source, bool $overwrite = false, ?string $elmNamespace = ''): static
     {
         // this will be our new target node
         $targetChild = null;

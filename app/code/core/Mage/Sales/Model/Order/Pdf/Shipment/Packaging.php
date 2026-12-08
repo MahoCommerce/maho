@@ -91,7 +91,7 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
      *
      * @return $this
      */
-    public function setPackageShippingBlock(mixed $block): self
+    public function setPackageShippingBlock(Mage_Core_Block_Abstract $block): self
     {
         $this->setData('package_shipping_block', $block);
         return $this;
@@ -100,8 +100,9 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
     /**
      * Get packaging block
      */
-    public function getPackageShippingBlock(): mixed
+    public function getPackageShippingBlock(): ?Mage_Core_Block_Abstract
     {
-        return $this->getData('package_shipping_block');
+        $block = $this->getData('package_shipping_block');
+        return $block instanceof Mage_Core_Block_Abstract ? $block : null;
     }
 }

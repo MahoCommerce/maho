@@ -205,7 +205,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
                 }
             }
         }
-        uasort($attributes, fn(Mage_Catalog_Model_Resource_Eav_Attribute $a, Mage_Catalog_Model_Resource_Eav_Attribute $b) => $a->getPosition() - $b->getPosition());
+        uasort($attributes, fn(Mage_Catalog_Model_Resource_Eav_Attribute $a, Mage_Catalog_Model_Resource_Eav_Attribute $b): int => $a->getPosition() - $b->getPosition());
 
         return $attributes;
     }

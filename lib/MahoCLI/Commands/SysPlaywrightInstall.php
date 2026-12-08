@@ -62,7 +62,7 @@ class SysPlaywrightInstall extends BaseMahoCommand
         $output->writeln('Runtime directory: <comment>' . $runtime->getRuntimeDir() . '</comment>');
         $output->writeln('Browsers directory: <comment>' . $runtime->getBrowsersDir() . '</comment>');
 
-        $pending = $force ? $browsers : array_filter($browsers, fn(Browser $b) => !$runtime->isInstalled($b, $packages));
+        $pending = $force ? $browsers : array_filter($browsers, fn(Browser $b): bool => !$runtime->isInstalled($b, $packages));
         if ($pending === []) {
             $output->writeln('<info>The browser runtime is already installed. Use --force to reinstall.</info>');
             return Command::SUCCESS;

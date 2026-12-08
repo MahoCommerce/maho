@@ -25,14 +25,12 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
 
     /**
      * Check whether method is available
-     *
-     * @param Mage_Sales_Model_Quote|null $quote
      */
     #[\Override]
-    public function isAvailable($quote = null): bool
+    public function isAvailable(?Mage_Sales_Model_Quote $quote = null): bool
     {
         if (is_null($this->_isAvailable)) {
-            if (is_object($quote) && $quote->getCustomer()) {
+            if ($quote !== null) {
                 $availableBA = Mage::getModel('sales/billing_agreement')->getAvailableCustomerBillingAgreements(
                     $quote->getCustomer()->getId(),
                 );
@@ -49,12 +47,12 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
     /**
      * Assign data to info model instance
      *
-     * @param mixed $data
+     * @param \Maho\DataObject|array<string, mixed> $data
      * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function assignData($data): static
+    public function assignData(Maho\DataObject|array $data): static
     {
         $result = parent::assignData($data);
 

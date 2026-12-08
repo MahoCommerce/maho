@@ -219,7 +219,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), ['store_id', 'label'])
             ->where('rule_id = :rule_id');
-        $labels = array_filter($this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]), fn(mixed $label) => $label !== null);
+        $labels = array_filter($this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]), fn(?string $label): bool => $label !== null);
         return array_map(strval(...), $labels);
     }
 
@@ -270,7 +270,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
         $attributeIds = [];
         $select = $this->_getReadAdapter()->select()
             ->from(['a' => $this->getTable('eav/attribute')], ['a.attribute_id'])
-            ->where('a.attribute_code IN (?)', [$attributes]);
+            ->where('a.attribute_code IN (?)', $attributes);
         $attributesFound = $this->_getReadAdapter()->fetchAll($select);
         if ($attributesFound) {
             foreach ($attributesFound as $attribute) {

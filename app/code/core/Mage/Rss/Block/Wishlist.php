@@ -23,11 +23,9 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
 
     /**
      * Flag price renderers as feed output so shared templates degrade to static markup
-     *
-     * @param string|null $productType
      */
     #[\Override]
-    public function _preparePriceRenderer($productType): Mage_Core_Block_Template
+    public function _preparePriceRenderer(?string $productType): Mage_Core_Block_Template
     {
         return parent::_preparePriceRenderer($productType)->setIsRssFeed(true);
     }
@@ -176,11 +174,10 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Product View URL
      *
-     * @param Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $product
      * @param array<mixed> $additional
      */
     #[\Override]
-    public function getProductUrl($product, $additional = []): string
+    public function getProductUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product, array $additional = []): string
     {
         $additional['_rss'] = true;
         return parent::getProductUrl($product, $additional);
@@ -194,7 +191,7 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
      * @param string $template Template
      */
     #[\Override]
-    public function addPriceBlockType($type, $block = '', $template = ''): void
+    public function addPriceBlockType(string $type, string $block = '', string $template = ''): void
     {
         if ($type) {
             $this->_priceBlockTypes[$type] = [

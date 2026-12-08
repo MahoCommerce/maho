@@ -102,13 +102,11 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Get product final price
      *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getFinalPrice($qty, $product): ?float
+    public function getFinalPrice(?float $qty, Mage_Catalog_Model_Product $product): ?float
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -627,27 +625,20 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Calculate product price based on special price data and price rules
      *
-     * @param float|null $basePrice
-     * @param float|null $specialPrice
-     * @param string|null $specialPriceFrom
-     * @param string|null $specialPriceTo
      * @param float|null|false $rulePrice
-     * @param mixed $wId
-     * @param mixed $gId
-     * @param int|string|null $productId
      * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
     public static function calculatePrice(
-        $basePrice,
-        $specialPrice,
-        $specialPriceFrom,
-        $specialPriceTo,
-        $rulePrice = false,
-        $wId = null,
-        $gId = null,
-        $productId = null,
+        ?float $basePrice,
+        ?float $specialPrice,
+        ?string $specialPriceFrom,
+        ?string $specialPriceTo,
+        float|bool|null $rulePrice = false,
+        ?Mage_Core_Model_Store $wId = null,
+        ?Mage_Customer_Model_Group $gId = null,
+        string|int|null $productId = null,
     ): float|true {
         $resource = Mage::getResourceSingleton('bundle/bundle');
         $selectionResource = Mage::getResourceSingleton('bundle/selection');
@@ -664,7 +655,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
             $wId = Mage::app()->getStore($wId)->getWebsiteId();
         }
 
-        if ($gId === null || $gId === '') {
+        if ($gId === null) {
             $gId = Mage::helper('customer')->getCurrentGroupId();
         } elseif ($gId instanceof Mage_Customer_Model_Group) {
             $gId = $gId->getId();
@@ -790,21 +781,16 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     /**
      * Calculate and apply special price
      *
-     * @param float|int|string|null $finalPrice
-     * @param float|int|string|null $specialPrice
-     * @param string|null $specialPriceFrom
-     * @param string|null $specialPriceTo
-     * @param mixed $store
      * @throws Mage_Core_Model_Store_Exception
      * @return float
      */
     #[\Override]
     public static function calculateSpecialPrice(
-        $finalPrice,
-        $specialPrice,
-        $specialPriceFrom,
-        $specialPriceTo,
-        $store = null,
+        float $finalPrice,
+        ?float $specialPrice,
+        ?string $specialPriceFrom,
+        ?string $specialPriceTo,
+        Mage_Core_Model_Store|int|null $store = null,
     ): float|string|null {
         if (!is_null($specialPrice) && $specialPrice != false) {
             if (Mage::app()->getLocale()->isStoreDateInInterval($store, $specialPriceFrom, $specialPriceTo)) {

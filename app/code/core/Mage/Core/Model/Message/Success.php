@@ -7,12 +7,11 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Message_Success extends Mage_Core_Model_Message_Abstract
 {
-    /**
-     * @param string $code
-     */
-    public function __construct($code)
+    public function __construct(string $code)
     {
         parent::__construct(Mage_Core_Model_Message::SUCCESS, $code);
     }

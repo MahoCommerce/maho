@@ -98,7 +98,7 @@ final class ShipmentProvider extends CrudProvider
         // Shipment::afterLoad() would otherwise lazy-load them per shipment.
         $models = $list['models'];
         if ($models !== []) {
-            $shipmentIds = array_map(static fn(\Mage_Sales_Model_Order_Shipment $s) => (int) $s->getId(), $models);
+            $shipmentIds = array_map(static fn(\Mage_Sales_Model_Order_Shipment $s): int => (int) $s->getId(), $models);
 
             $tracksByShipment = [];
             $trackCollection = \Mage::getResourceModel('sales/order_shipment_track_collection')

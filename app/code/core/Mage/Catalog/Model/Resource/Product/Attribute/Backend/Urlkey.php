@@ -20,7 +20,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Urlkey extends Mage_
      * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $attributeName = $this->getAttribute()->getName();
 
@@ -42,7 +42,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Urlkey extends Mage_
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         if ($object->dataHasChangedFor($this->getAttribute()->getName())) {
             Mage::getSingleton('catalog/url')->refreshProductRewrite((int) $object->getId());

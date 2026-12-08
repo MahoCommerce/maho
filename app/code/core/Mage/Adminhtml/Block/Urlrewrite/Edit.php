@@ -170,11 +170,9 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
      *
      * Since buttons are set as children, we remove them as children after generating them
      * not to duplicate them in future
-     *
-     * @param string|null $area
      */
     #[\Override]
-    public function getButtonsHtml($area = null): string
+    public function getButtonsHtml(?string $area = null): string
     {
         if ($this->_buttonsHtml === null) {
             $this->_buttonsHtml = parent::getButtonsHtml();

@@ -110,7 +110,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validate($object): bool
+    public function validate(Maho\DataObject $object): bool
     {
         $attribute = $this->getAttribute();
         $priceRows = $object->getData($attribute->getName());
@@ -247,7 +247,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * @return $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         $storeId   = $object->getStoreId();
         $websiteId = null;
@@ -287,7 +287,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         $websiteId  = Mage::app()->getStore($object->getStoreId())->getWebsiteId();
         $isGlobal   = $this->getAttribute()->isScopeGlobal() || $websiteId == 0;
@@ -322,7 +322,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
 
         // prepare data for save
         foreach ($priceRows as $data) {
-            $hasEmptyData = array_any($this->_getAdditionalUniqueFields($data), fn(?float $field) => empty($field));
+            $hasEmptyData = array_any($this->_getAdditionalUniqueFields($data), fn(?float $field): bool => empty($field));
             if ($hasEmptyData || !isset($data['cust_group']) || !empty($data['delete'])) {
                 continue;
             }

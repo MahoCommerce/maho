@@ -14,7 +14,7 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
 
     /** The link of a notice from the message queue has no secret key: the grid only reads. */
     #[\Override]
-    protected mixed $_publicActions = ['index'];
+    protected array $_publicActions = ['index'];
 
     /**
      * Dirty rules notice message

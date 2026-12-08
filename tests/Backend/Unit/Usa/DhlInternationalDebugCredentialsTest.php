@@ -25,7 +25,7 @@ it('keeps the DHL site ID and password out of the debug data of a tracking reque
         }
 
         #[\Override]
-        protected function _debug(mixed $debugData): void
+        protected function _debug(array|string $debugData): void
         {
             $this->debugData = $debugData;
         }
@@ -55,7 +55,7 @@ it('keeps the DHL site ID and password out of the debug data of a rate request',
         }
 
         #[\Override]
-        protected function _debug(mixed $debugData): void
+        protected function _debug(array|string $debugData): void
         {
             $this->debugData = $debugData;
         }

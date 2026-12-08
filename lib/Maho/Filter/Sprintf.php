@@ -24,7 +24,7 @@ class Sprintf
         $this->_thousandsSep = $thousandsSep;
     }
 
-    public function filter(mixed $value): string
+    public function filter(float|int|string|null $value): string
     {
         if (!is_null($this->_decimals)) {
             $value = number_format($value, $this->_decimals, $this->_decPoint, $this->_thousandsSep);

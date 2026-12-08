@@ -19,11 +19,10 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
     protected ?Mage_Adminhtml_Block_Widget_Grid_Column $_column = null;
 
     /**
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
      * @return $this
      */
     #[\Override]
-    public function setColumn($column): static
+    public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
         $this->_column = $column;
         return $this;

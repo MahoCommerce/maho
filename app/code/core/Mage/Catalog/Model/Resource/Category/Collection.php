@@ -86,7 +86,7 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
                 $this->getSelect()->where('1 = 0');
                 return $this;
             }
-            $ids = array_filter(explode(',', $categoryIds), fn(string $id) => $id !== '');
+            $ids = array_filter(explode(',', $categoryIds), fn(string $id): bool => $id !== '');
             if (empty($ids)) {
                 // No IDs - use impossible condition to return no results
                 $this->getSelect()->where('1 = 0');
@@ -153,13 +153,9 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
 
     /**
      * Load collection
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;

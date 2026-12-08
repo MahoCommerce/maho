@@ -210,9 +210,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Class construct
      *
-     * @param mixed $sourceData
+     * @param array<string, mixed>|null $sourceData
      */
-    public function __construct($sourceData = null)
+    public function __construct(?array $sourceData = null)
     {
         $this->setCacheId('config_global');
         $this->_options         = new Mage_Core_Model_Config_Options($sourceData);
@@ -626,11 +626,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Load cached data by identifier
      *
-     * @param   string $id
      * @return  string|false
      */
     #[\Override]
-    protected function _loadCache($id): mixed
+    protected function _loadCache(string $id): mixed
     {
         return Mage::app()->loadCache($id);
     }
@@ -638,13 +637,10 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     /**
      * Save cache data
      *
-     * @param   string $data
-     * @param   string $id
      * @param   list<string> $tags
-     * @param   int|null $lifetime
      */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
+    protected function _saveCache(string $data, string $id, array $tags = [], ?int $lifetime = null): bool
     {
         Mage::app()->saveCache($data, $id, $tags, $lifetime);
         return true;
@@ -652,11 +648,9 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Clear cache data by id
-     *
-     * @param   string $id
      */
     #[\Override]
-    protected function _removeCache($id): bool
+    protected function _removeCache(string $id): bool
     {
         Mage::app()->removeCache($id);
         return true;
@@ -722,7 +716,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param array<mixed>|string|null $path
      */
     #[\Override]
-    public function getNode($path = null, ?string $scope = '', int|string|null $scopeCode = null): \Maho\Simplexml\Element|false
+    public function getNode(array|string|null $path = null, ?string $scope = '', int|string|null $scopeCode = null): \Maho\Simplexml\Element|false
     {
         if ($scope !== '') {
             if (($scope === 'store') || ($scope === 'website')) {
@@ -762,7 +756,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * @param string $path separated by slashes
      */
     #[\Override]
-    public function setNode(string $path, mixed $value, bool $overwrite = true): static
+    public function setNode(string $path, string|int|float|bool|null $value, bool $overwrite = true): static
     {
         if ($this->_useCache) {
             $sectionPath = explode('/', $path);

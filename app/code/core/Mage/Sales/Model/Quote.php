@@ -1651,7 +1651,7 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
             // the totals-collected flag set here makes later reads trust them
             $storeId = (int) $this->getStoreId();
             if ($storeId) {
-                Mage::app()->withStore($storeId, fn() => $this->collectTotals()->save());
+                Mage::app()->withStore($storeId, fn(): static => $this->collectTotals()->save());
             } else {
                 $this->collectTotals()->save();
             }

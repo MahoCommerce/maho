@@ -83,7 +83,7 @@ class Maho_Blog_Model_Api2_Post extends Mage_Api2_Model_Resource
     }
 
     #[\Override]
-    protected function _getLocation($resource): string
+    protected function _getLocation(Mage_Core_Model_Abstract $resource): string
     {
         return parent::_getLocation($resource);
     }

@@ -1831,7 +1831,7 @@ class HealthCheck extends BaseMahoCommand
         // Check if it starts with any known Varien class prefix
         // Sort by length descending to match most specific first
         $keys = array_keys(self::VARIEN_TO_MAHO_MAP);
-        usort($keys, fn(string $a, string $b) => strlen($b) - strlen($a));
+        usort($keys, fn(string $a, string $b): int => strlen($b) - strlen($a));
 
         foreach ($keys as $key) {
             if (str_starts_with($className, $key . '_') || $className === $key) {

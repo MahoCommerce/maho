@@ -171,7 +171,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
     {
         if (is_array($mixed)) {
             $arrKeys = array_keys($mixed);
-            $isDigit = array_any($arrKeys, fn(int|string $key) => is_int($key));
+            $isDigit = array_any($arrKeys, fn(int|string $key): bool => is_int($key));
             if ($isDigit) {
                 $mixed = $this->packArrayToObject($mixed);
             } else {

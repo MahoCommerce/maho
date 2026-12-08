@@ -142,7 +142,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
 
     public function hasUseDefault(): bool
     {
-        return array_any($this->getMediaAttributes(), fn(\Mage_Catalog_Model_Resource_Eav_Attribute $attribute) => $this->getElement()->canDisplayUseDefault($attribute));
+        return array_any($this->getMediaAttributes(), fn(\Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool => $this->getElement()->canDisplayUseDefault($attribute));
     }
 
     /**

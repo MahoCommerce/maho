@@ -543,7 +543,7 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
         $isForceSetQuantity = !array_any(
             $this->getItemsCollection()->getItems(),
-            fn(\Mage_Wishlist_Model_Item $wishlistItem) => $wishlistItem->getProductId() == $product->getId()
+            fn(\Mage_Wishlist_Model_Item $wishlistItem): bool => $wishlistItem->getProductId() == $product->getId()
                 && $wishlistItem->representProduct($product)
                 && $wishlistItem->getId() != $item->getId(),
         );

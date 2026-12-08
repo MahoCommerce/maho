@@ -33,7 +33,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      *
      * @var string[]
      */
-    protected mixed $_publicActions = [];
+    protected array $_publicActions = [];
 
     /**
      * Used module name in current adminhtml controller
@@ -197,11 +197,11 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * @param array<string>|string|bool|null $ids
+     * @param array<string>|string|false|null $ids
      * @return $this
      */
     #[\Override]
-    public function loadLayout($ids = null, bool $generateBlocks = true, bool $generateXml = true): static
+    public function loadLayout(array|string|false|null $ids = null, bool $generateBlocks = true, bool $generateXml = true): static
     {
         parent::loadLayout($ids, $generateBlocks, $generateXml);
         $this->_initLayoutMessages('adminhtml/session');
@@ -209,7 +209,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     #[\Override]
-    public function norouteAction($coreRoute = null): void
+    public function norouteAction(?bool $coreRoute = null): void
     {
         $this->getResponse()->setHttpResponseCode(404);
         $this->loadLayout(['default', 'adminhtml_noroute']);
@@ -251,11 +251,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      *
      * Is overridden here to set defaultUrl to admin url
      *
-     * @param   string|null $defaultUrl
      * @return $this
      */
     #[\Override]
-    protected function _redirectReferer($defaultUrl = null): static
+    protected function _redirectReferer(?string $defaultUrl = null): static
     {
         $defaultUrl = empty($defaultUrl) ? $this->getUrl('*') : $defaultUrl;
         parent::_redirectReferer($defaultUrl);
@@ -265,12 +264,11 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Set redirect into response
      *
-     * @param string $path
-     * @param array<string, array<array<mixed>|bool|float|int|string|null>|bool|float|int|Mage_Core_Model_Store|string|null>|string|null $arguments
+     * @param RouteParams $arguments
      * @return $this
      */
     #[\Override]
-    protected function _redirect($path, $arguments = []): static
+    protected function _redirect(string $path, array $arguments = []): static
     {
         $this->_getSession()->setIsUrlNotice($this->getFlag('', self::FLAG_IS_URLS_CHECKED));
         $this->getResponse()->setRedirect($this->getUrl($path, $arguments));
@@ -278,12 +276,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * @param string|null $action
-     * @param array<mixed>|string|null $controller
      * @param array<string, string>|null $params
      */
     #[\Override]
-    protected function _forward($action, $controller = null, ?string $module = null, ?array $params = null): void
+    protected function _forward(?string $action, ?string $controller = null, ?string $module = null, ?array $params = null): void
     {
         $this->_getSession()->setIsUrlNotice($this->getFlag('', self::FLAG_IS_URLS_CHECKED));
         parent::_forward($action, $controller, $module, $params);
@@ -304,7 +300,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      */
     protected function _validateSecretKey(): bool
     {
-        if (is_array($this->_publicActions) && in_array($this->getRequest()->getActionName(), $this->_publicActions)) {
+        if (in_array($this->getRequest()->getActionName(), $this->_publicActions)) {
             return true;
         }
 
@@ -351,6 +347,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      */
     protected function _validateRequestParams(array $params, string $pattern = ''): bool
     {
-        return array_all($params, fn(mixed $param) => $this->_validateRequestParam($param, $pattern));
+        return array_all($params, fn(mixed $param): bool => $this->_validateRequestParam($param, $pattern));
     }
 }

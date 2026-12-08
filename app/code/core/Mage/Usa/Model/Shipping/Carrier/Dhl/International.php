@@ -1624,13 +1624,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Get final price for shipping method with handling fee per package
-     *
-     * @param float|int|string|null $cost
-     * @param string $handlingType
-     * @param float|int|string|null $handlingFee
      */
     #[\Override]
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
+    protected function _getPerpackagePrice(float $cost, string $handlingType, float $handlingFee): float
     {
         if ($handlingType == Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
             return $cost + ($cost * $this->_numBoxes * $handlingFee / 100);

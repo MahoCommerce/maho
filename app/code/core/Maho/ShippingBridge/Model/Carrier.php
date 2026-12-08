@@ -359,7 +359,10 @@ class Maho_ShippingBridge_Model_Carrier extends Mage_Shipping_Model_Carrier_Abst
         return $products;
     }
 
-    protected function _formatAttributeValue(Mage_Catalog_Model_Product $product, string $code): mixed
+    /**
+     * @return array<string, mixed>|float|int|string|null the value, or the value and its admin label for a select
+     */
+    protected function _formatAttributeValue(Mage_Catalog_Model_Product $product, string $code): array|float|int|string|null
     {
         $attribute = $product->getResource()->getAttribute($code);
         if (!$attribute) {

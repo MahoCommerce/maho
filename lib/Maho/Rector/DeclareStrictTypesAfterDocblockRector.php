@@ -97,7 +97,7 @@ CODE_SAMPLE,
 
     private function declaresStrictTypes(Declare_ $declare): bool
     {
-        return array_any($declare->declares, fn(\PhpParser\Node\DeclareItem $declareItem) => $this->isName($declareItem->key, 'strict_types'));
+        return array_any($declare->declares, fn(\PhpParser\Node\DeclareItem $declareItem): bool => $this->isName($declareItem->key, 'strict_types'));
     }
 
     private function isFileDocblock(Comment $comment): bool

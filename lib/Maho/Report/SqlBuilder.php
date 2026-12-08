@@ -308,9 +308,13 @@ final class SqlBuilder
         return null;
     }
 
-    private function addCondition(Select $select, Field $field, string $sql, Operator $operator, mixed $value): void
+    /**
+     * @param string|int|float|bool|list<string|int|float>|null $value
+     */
+    private function addCondition(Select $select, Field $field, string $sql, Operator $operator, string|int|float|bool|array|null $value): void
     {
-        $cast = static fn(mixed $v): mixed => match ($field->type) {
+        $cast = static fn(string|int|float|bool|array|null $v): string|int|float|array|null => match ($field->type) {
+
             FieldType::Boolean => (int) (bool) $v,
             FieldType::Integer, FieldType::Id => is_numeric($v) ? (int) $v : $v,
             FieldType::Money, FieldType::Decimal => is_numeric($v) ? (float) $v : $v,

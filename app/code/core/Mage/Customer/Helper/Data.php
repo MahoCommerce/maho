@@ -606,7 +606,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Return whether the confirmation is pending. The key itself lets the holder confirm the account and log in as
      * the customer, so an API read never returns it.
      */
-    public function prepareApiConfirmationForRead(mixed $confirmation): bool
+    public function prepareApiConfirmationForRead(?string $confirmation): bool
     {
         return (bool) $confirmation;
     }

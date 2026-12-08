@@ -230,7 +230,7 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * @param  string $identifierType
      */
     #[\Override]
-    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
+    protected function _getProduct(mixed $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = parent::_getProduct($productId, $store, $identifierType);
 

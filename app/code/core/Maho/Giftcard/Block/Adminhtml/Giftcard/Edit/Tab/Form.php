@@ -100,7 +100,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit_Tab_Form extends Mage_Adminhtm
             'title'    => Mage::helper('giftcard')->__('Websites'),
             'required' => true,
             'values'   => array_map(
-                static fn(int|string|null $id, ?string $name) => ['value' => (int) $id, 'label' => $name],
+                static fn(int $id, ?string $name): array => ['value' => $id, 'label' => $name],
                 array_keys($websiteValues),
                 $websiteValues,
             ),

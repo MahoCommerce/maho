@@ -95,11 +95,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
 
     /**
      * Check whether the price can be shown for the specified product
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function getCanShowProductPrice($product): bool
+    public function getCanShowProductPrice(?Mage_Catalog_Model_Product $product): bool
     {
         return true;
     }

@@ -63,11 +63,9 @@ class Dbp extends Tree
      *      self::LEVEL_FIELD    => string
      * )
      *
-     * @param AdapterInterface $connection
-     * @param string $table
      * @param array<string, string> $fields
      */
-    public function __construct($connection, $table, $fields)
+    public function __construct(AdapterInterface|false $connection, string $table, array $fields)
     {
         parent::__construct();
 
@@ -91,7 +89,6 @@ class Dbp extends Tree
         $this->_orderField  = $fields[self::ORDER_FIELD];
         $this->_levelField  = $fields[self::LEVEL_FIELD];
 
-        /** @var Select $select */
         $select = $this->_conn->select();
         $this->_select = $select;
         $this->_select->from($this->_table);
@@ -117,12 +114,9 @@ class Dbp extends Tree
 
     /**
      * Load tree
-     *
-     * @param \Maho\Data\Tree\Node|null $parentNode
-     * @param int|null $recursionLevel
      */
     #[\Override]
-    public function load($parentNode = null, $recursionLevel = 0): static
+    public function load(?\Maho\Data\Tree\Node $parentNode = null, ?int $recursionLevel = 0): static
     {
         if (!$this->_loaded) {
             $startLevel = 1;
@@ -131,19 +125,6 @@ class Dbp extends Tree
             if ($parentNode instanceof Node) {
                 $parentPath = $parentNode->getData($this->_pathField);
                 $startLevel = $parentNode->getData($this->_levelField);
-            } elseif (is_numeric($parentNode)) {
-                $select = $this->_conn->select()
-                    ->from($this->_table, [$this->_pathField, $this->_levelField])
-                    ->where("{$this->_idField} = ?", $parentNode);
-                $parent = $this->_conn->fetchRow($select);
-
-                $startLevel = $parent[$this->_levelField];
-                $parentPath = $parent[$this->_pathField];
-                $parentNode = null;
-            } elseif (is_string($parentNode)) {
-                $parentPath = $parentNode;
-                $startLevel = count(explode('/', $parentPath)) - 1;
-                $parentNode = null;
             }
 
             $select = clone $this->_select;
@@ -210,42 +191,26 @@ class Dbp extends Tree
         }
     }
 
-    /**
-     * @param int|string $nodeId
-     */
     #[\Override]
-    public function loadNode($nodeId): Node
+    public function loadNode(int $nodeId): Node
     {
         $select = clone $this->_select;
-        if (is_numeric($nodeId)) {
-            $condField = $this->_conn->quoteIdentifier([$this->_table, $this->_idField]);
-        } else {
-            $condField = $this->_conn->quoteIdentifier([$this->_table, $this->_pathField]);
-        }
+        $condField = $this->_conn->quoteIdentifier([$this->_table, $this->_idField]);
 
         $select->where("{$condField} = ?", $nodeId);
 
-        $node = new Node($this->_conn->fetchRow($select), $this->_idField, $this);
+        $node = new Node($this->_conn->fetchRow($select) ?: [], $this->_idField, $this);
         $this->addNode($node);
         return $node;
     }
 
     /**
-     * @param Node $node
-     * @param bool $recursive
-     * @param list<mixed> $result
-     * @return list<mixed>
+     * @param list<int|string|null> $result
+     * @return list<int|string|null>
      */
     #[\Override]
-    public function getChildren($node, $recursive = true, $result = []): array
+    public function getChildren(\Maho\Data\Tree\Node $node, bool $recursive = true, array $result = []): array
     {
-        if (is_numeric($node)) {
-            $node = $this->getNodeById($node);
-        }
-        if (!$node) {
-            return $result;
-        }
-
         foreach ($node->getChildren() as $child) {
             if ($recursive) {
                 if ($child->getChildren()) {

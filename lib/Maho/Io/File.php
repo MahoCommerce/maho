@@ -49,7 +49,7 @@ class File extends \Maho\Io
      *
      * @var resource|null
      */
-    protected $_streamHandler;
+    protected mixed $_streamHandler = null;
 
     /**
      * Stream mode filename

@@ -203,7 +203,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * locale files has its string code.
      */
     #[\Override]
-    public function setId($value): static
+    public function setId(mixed $value): static
     {
         $this->setTemplateId($value);
         return $this;
@@ -248,7 +248,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
         }
 
         // Run in the store of the design config, so that all the code below reads the correct store
-        return $this->withDesignConfig(function () use ($processor, $variables) {
+        return $this->withDesignConfig(function () use ($processor, $variables): string {
             // Populate the variables array with store, store info, logo, etc. variables
             $variables = $this->_addEmailVariables($variables, $processor->getStoreId());
 
@@ -349,10 +349,9 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
         $text = $this->getProcessedTemplate($variables);
         $subject = $this->getProcessedTemplateSubject($variables);
 
-        $setReturnPath = Mage::getStoreConfig(self::XML_PATH_SENDING_SET_RETURN_PATH);
-        $returnPathEmail = match ($setReturnPath) {
+        $returnPathEmail = match ((int) Mage::getStoreConfig(self::XML_PATH_SENDING_SET_RETURN_PATH)) {
             1 => $this->getSenderEmail(),
-            2 => Mage::getStoreConfig(self::XML_PATH_SENDING_RETURN_PATH_EMAIL),
+            2 => (string) Mage::getStoreConfig(self::XML_PATH_SENDING_RETURN_PATH_EMAIL),
             default => null,
         };
 
@@ -387,7 +386,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
             recipients: $recipients,
             replyTo: $this->_replyToEmail,
             returnPath: $this->_returnPathEmail ?? $returnPathEmail,
-            attachments: array_map(fn(\Mage_Core_Model_Email_Attachment $a) => $a->toArray(), $this->_attachments),
+            attachments: array_map(fn(\Mage_Core_Model_Email_Attachment $a): array => $a->toArray(), $this->_attachments),
             headers: $headers->getData(),
             entityId: $queueMeta?->getData('entity_id') !== null ? (int) $queueMeta->getData('entity_id') : null,
             entityType: $queueMeta?->getData('entity_type'),
@@ -491,7 +490,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
         $processor->setVariables($variables);
 
-        return $this->withDesignConfig(fn() => $processor->filter($this->getTemplateSubject()));
+        return $this->withDesignConfig(fn(): string => $processor->filter($this->getTemplateSubject()));
     }
 
     /**

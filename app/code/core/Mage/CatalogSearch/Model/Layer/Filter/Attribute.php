@@ -20,11 +20,9 @@ class Mage_CatalogSearch_Model_Layer_Filter_Attribute extends Mage_Catalog_Model
 {
     /**
      * Check whether specified attribute can be used in LN
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      */
     #[\Override]
-    protected function _getIsFilterableAttribute($attribute): int
+    protected function _getIsFilterableAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): int
     {
         return (int) $attribute->getIsFilterableInSearch();
     }

@@ -85,7 +85,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Newsletter exte
         };
     }
 
-    protected function buildSubscriberStatusCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildSubscriberStatusCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['ns' => $this->getNewsletterSubscriberTable()], ['customer_id'])
@@ -95,7 +98,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Newsletter exte
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildStatusChangeDateCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildStatusChangeDateCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['ns' => $this->getNewsletterSubscriberTable()], ['customer_id'])
@@ -117,11 +123,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Newsletter exte
         return Mage::helper('customersegmentation')->__('Newsletter') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $this->loadAttributeOptions();

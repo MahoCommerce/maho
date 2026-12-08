@@ -122,7 +122,7 @@ class Shell extends BaseMahoCommand
 
         $shell = new \Psy\Shell($config);
         $shell->setScopeVariables([
-            'db' => function () use ($resource) {
+            'db' => function () use ($resource): \Maho\Db\Adapter\AdapterInterface {
                 // Get database connection
                 $conn = $resource->getConnection('core_read');
                 if (!$conn) {
@@ -131,13 +131,13 @@ class Shell extends BaseMahoCommand
                 return $conn;
             },
             // Add some helpful shortcuts
-            'getModel' => fn(mixed $modelClass) => Mage::getModel($modelClass),
+            'getModel' => fn(string $modelClass): object|false => Mage::getModel($modelClass),
             'getCollection' => function (string $modelClass): \Maho\Data\Collection {
                 /** @var \Mage_Core_Model_Abstract $model */
                 $model = Mage::getModel($modelClass);
                 return $model->getCollection();
             },
-            'reconnect' => function () {
+            'reconnect' => function (): void {
                 // Note: Connection management is handled automatically by Doctrine DBAL
                 echo "Note: Connection lifecycle is managed automatically by Doctrine DBAL.\n";
             },

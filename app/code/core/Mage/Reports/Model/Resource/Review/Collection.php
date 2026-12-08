@@ -44,13 +44,9 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
 
     /**
      * Set order
-     *
-     * @param array<mixed>|string|null $attribute
-     * @param string $dir
-     * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {
         if (in_array($attribute, ['nickname', 'title', 'detail', 'created_at'])) {
             $this->_select->order($attribute . ' ' . $dir);

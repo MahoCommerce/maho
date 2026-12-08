@@ -551,7 +551,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
     {
         $row = preg_replace_callback(
             '/[^\x{0009}\x{000a}\x{000d}\x{0020}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u',
-            fn(array $matches) => '&#' . Mage::helper('core/string')->uniOrd($matches[0]) . ';',
+            fn(array $matches): string => '&#' . Mage::helper('core/string')->uniOrd($matches[0]) . ';',
             $row,
         );
         return $row;

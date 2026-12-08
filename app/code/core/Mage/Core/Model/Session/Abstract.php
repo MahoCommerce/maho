@@ -617,10 +617,10 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
      * Additional get data with clear mode
      *
      * @param array<mixed>|int|string|false|null $key
-     * @param mixed $index For compatibility with parent; when bool, acts as clear flag
+     * @param string|int|bool|null $index For compatibility with parent; when bool, acts as clear flag
      */
     #[\Override]
-    public function getData($key = '', $index = null): mixed
+    public function getData(array|string|int|false|null $key = '', string|int|bool|null $index = null): mixed
     {
         // If $index is a boolean, treat it as the clear flag for backward compatibility
         if (is_bool($index) && $index && isset($this->_data[$key])) {
@@ -865,35 +865,21 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
 
         $messagesAlready = [];
         foreach ($this->getMessages()->getItems() as $item) {
-            $text = $this->getMessageText($item);
-            if ($text !== null) {
-                $messagesAlready[$text] = true;
-            }
+            $messagesAlready[$item->getText()] = true;
         }
 
         foreach ($messages as $message) {
-            $text = $this->getMessageText($message);
-            if ($text !== null) {
-                if (isset($messagesAlready[$text])) {
-                    continue;
-                }
-                $messagesAlready[$text] = true;
+            $text = $message->getText();
+            if (isset($messagesAlready[$text])) {
+                continue;
             }
+            $messagesAlready[$text] = true;
             $this->addMessage($message);
         }
 
         return $this;
     }
 
-    /** Get the text of a message. Return null for an unknown type: it is never a duplicate. */
-    private function getMessageText(mixed $message): ?string
-    {
-        return match (true) {
-            is_string($message) => $message,
-            $message instanceof Mage_Core_Model_Message_Abstract => $message->getText(),
-            default => null,
-        };
-    }
 
     /**
      * Set custom session id
@@ -1056,7 +1042,7 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
             && $sessionData[self::VALIDATOR_HTTP_USER_AGENT_KEY] != $validatorData[self::VALIDATOR_HTTP_USER_AGENT_KEY]
         ) {
             $userAgentValidated = $this->getValidateHttpUserAgentSkip();
-            return array_any($userAgentValidated, fn(string $agent) => preg_match('/' . $agent . '/iu', $validatorData[self::VALIDATOR_HTTP_USER_AGENT_KEY]));
+            return array_any($userAgentValidated, fn(string $agent): bool => (bool) preg_match('/' . $agent . '/iu', $validatorData[self::VALIDATOR_HTTP_USER_AGENT_KEY]));
         }
 
         // A deferred session has no metadata yet, and it began in this request

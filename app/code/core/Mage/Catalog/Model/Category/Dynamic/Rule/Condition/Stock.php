@@ -78,7 +78,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule_Condition_Stock extends Mage_Rule
     }
 
     #[\Override]
-    public function loadArray($arr): static
+    public function loadArray(array $arr): static
     {
         parent::loadArray($arr);
 

@@ -23,7 +23,7 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Password extends Mage_Eav_M
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $password = trim($object->getPassword());
         $len = Mage::helper('core/string')->strlen($password);
@@ -47,7 +47,7 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Password extends Mage_Eav_M
      * @throws Mage_Eav_Exception
      */
     #[\Override]
-    public function validate($object): bool
+    public function validate(Maho\DataObject $object): bool
     {
         if (!$password = $object->getPassword()) {
             return (bool) parent::validate($object);

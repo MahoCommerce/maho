@@ -118,13 +118,10 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
     /**
      * Load data
      *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;

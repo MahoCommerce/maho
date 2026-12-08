@@ -291,13 +291,9 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Set order
-     *
-     * @param array<mixed>|string|null $attribute
-     * @param string $dir
-     * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {
         if (in_array($attribute, ['carts', 'orders', 'ordered_qty'])) {
             $this->getSelect()->order($attribute . ' ' . $dir);

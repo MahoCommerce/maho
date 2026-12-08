@@ -142,7 +142,7 @@ final class LayeredFilterProvider extends \Maho\ApiPlatform\Provider
             }
         }
 
-        usort($filters, fn(LayeredFilter $a, LayeredFilter $b) => $a->position <=> $b->position);
+        usort($filters, fn(LayeredFilter $a, LayeredFilter $b): int => $a->position <=> $b->position);
 
         return $filters;
     }

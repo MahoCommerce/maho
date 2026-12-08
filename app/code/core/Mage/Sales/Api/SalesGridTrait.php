@@ -64,7 +64,7 @@ trait SalesGridTrait
         foreach ($this->searchWords($this->stringFilter($filters, 'search')) as $word) {
             $like = '%' . $word . '%';
             $collection->getSelect()->where(implode(' OR ', array_map(
-                fn(string $column) => $adapter->prepareSqlCondition($column, ['like' => $like]),
+                fn(string $column): string => $adapter->prepareSqlCondition($column, ['like' => $like]),
                 ['main_table.increment_id', 'grid.order_increment_id', "grid.{$nameColumn}"],
             )), null, \Maho\Db\Select::TYPE_CONDITION);
         }
@@ -74,7 +74,7 @@ trait SalesGridTrait
         $collection->setPageSize($pageSize)->setCurPage($page);
 
         return [
-            'models' => array_values(array_filter($collection->getItems(), fn(mixed $model) => $model instanceof $modelClass)),
+            'models' => array_values(array_filter($collection->getItems(), fn(\Maho\DataObject $model): bool => $model instanceof $modelClass)),
             'total' => (int) $collection->getSize(),
             'page' => $page,
             'pageSize' => $pageSize,
