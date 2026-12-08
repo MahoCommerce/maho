@@ -35,8 +35,6 @@ beforeEach(function () {
     $this->attributes = [];
 
     deleteCustomerAttributesCustomer();
-    $config = Mage::getModel('core/config');
-    $config->saveConfig('customer/create_account/confirm', '0');
 
     $customerType = Mage::getSingleton('eav/config')->getEntityType('customer');
     // A run that stopped early can leave its group behind
@@ -117,7 +115,6 @@ afterEach(function () {
         $this->connection->resetDdlCache($table);
     }
 
-    Mage::getModel('core/config')->deleteConfig('customer/create_account/confirm');
     Mage::getModel('core/config')->deleteConfig('checkout/options/onestep_checkout_enabled');
     Mage::getSingleton('eav/config')->clear();
     Mage::app()->getStore()->resetConfig();
@@ -285,6 +282,9 @@ it('saves the custom fields of the registration, the account page and the addres
     expect($customer)->not->toBeNull()
         ->and((string) $customer->getData($this->businessCode))->toBe($this->wholesaler)
         ->and($customer->getData($this->numberCode))->toBe('IT-12345');
+
+    // The link of the confirmation email confirms the account and logs the customer in
+    $page->navigate(MahoServer::baseUrl() . '/customer/account/confirm?' . http_build_query(['id' => $customer->getId(), 'key' => $customer->getConfirmation()]));
 
     // The account page shows the saved values, and saves a change
     $page->navigate(MahoServer::baseUrl() . '/customer/account/edit');

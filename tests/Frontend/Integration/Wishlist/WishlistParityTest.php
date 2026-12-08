@@ -110,6 +110,7 @@ function wishlistParityItems(int $customerId): array
 function wishlistParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
         ->setEmail('wishlist-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')
@@ -130,7 +131,6 @@ beforeEach(function () {
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     // The customer of the test logs in without the confirmation email
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '1');
 
     $this->product = Mage::getResourceModel('catalog/product_collection')

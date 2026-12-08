@@ -36,7 +36,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public const string XML_PATH_FORGOT_EMAIL_TEMPLATE = 'customer/password/forgot_email_template';
     public const string XML_PATH_FORGOT_EMAIL_IDENTITY = 'customer/password/forgot_email_identity';
     public const string XML_PATH_DEFAULT_EMAIL_DOMAIN         = 'customer/create_account/email_domain';
-    public const string XML_PATH_IS_CONFIRM                   = 'customer/create_account/confirm';
     public const string XML_PATH_CONFIRM_EMAIL_TEMPLATE       = 'customer/create_account/email_confirmation_template';
     public const string XML_PATH_CONFIRMED_EMAIL_TEMPLATE     = 'customer/create_account/email_confirmed_template';
     public const string XML_PATH_GENERATE_HUMAN_FRIENDLY_ID   = 'customer/create_account/generate_human_friendly_id';
@@ -667,14 +666,13 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Check if accounts confirmation is required in config
+     * Return true when the customer must open the link of the confirmation email before the first login. The link is
+     * the proof that the customer owns the email, and other flows trust the email of the account. A customer that
+     * staff or a sign-in provider creates is confirmed at the save, with setForceConfirmed().
      */
     public function isConfirmationRequired(): bool
     {
-        if ($this->canSkipConfirmation()) {
-            return false;
-        }
-        return Mage::getStoreConfigFlag(self::XML_PATH_IS_CONFIRM, $this->getStoreId() ?: null);
+        return !$this->canSkipConfirmation();
     }
 
     /**

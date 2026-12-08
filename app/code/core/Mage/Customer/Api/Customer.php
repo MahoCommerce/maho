@@ -332,7 +332,7 @@ class Customer extends CrudResource
     #[ApiProperty(description: 'Exclude from automatic (VAT) group changes; admin or service token only', securityPostDenormalize: "is_granted('ROLE_ADMIN') or is_granted('customers/create') or is_granted('customers/write')")]
     public ?bool $disableAutoGroupChange = null;
 
-    #[ApiProperty(description: 'The new email that waits for the link of its confirmation email, when the store requires the confirmation of emails. Only GET and PUT /customers/me return it', writable: false, security: "is_granted('ROLE_CUSTOMER')", extraProperties: ['computed' => true])]
+    #[ApiProperty(description: 'The new email that waits for the link of its confirmation email. Only GET and PUT /customers/me return it', writable: false, security: "is_granted('ROLE_CUSTOMER')", extraProperties: ['computed' => true])]
     public ?string $pendingEmail = null;
 
     /** True when the account needs no (or has completed) email confirmation */

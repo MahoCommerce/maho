@@ -435,7 +435,6 @@
         "Tests\\Backend\\Integration\\Customer\\DobWidgetTest": 0.0451,
         "Tests\\Backend\\Integration\\Customer\\Model\\AddressFormatValidationTest": 0.095,
         "Tests\\Backend\\Integration\\Customer\\Model\\AddressImportTest": 0.045,
-        "Tests\\Backend\\Integration\\Customer\\Model\\ConfirmationRequiredTest": 0.0112,
         "Tests\\Backend\\Integration\\Customer\\Model\\Convert\\Adapter\\CustomerTest": 0.0171,
         "Tests\\Backend\\Integration\\Customer\\Model\\CustomerApiSecretsTest": 5.952,
         "Tests\\Backend\\Integration\\Customer\\Model\\FormDateTest": 0.0338,

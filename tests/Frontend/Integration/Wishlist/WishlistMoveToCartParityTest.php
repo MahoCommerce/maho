@@ -74,7 +74,6 @@ beforeEach(function () {
     Mage::register(Mage_Core_Model_Session_Abstract::REGISTRY_KEY, $session);
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     // The customer of the test logs in without the confirmation email
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '1');
 
     $this->product = Mage::getModel('catalog/product')->setStoreId(0)
@@ -92,6 +91,7 @@ beforeEach(function () {
         ->addFieldToFilter('product_id', $this->product->getId())->getFirstItem()->getId();
 
     $this->customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId(1)
         ->setEmail('wishlist-move-' . uniqid() . '@example.com')
         ->setFirstname('Jane')

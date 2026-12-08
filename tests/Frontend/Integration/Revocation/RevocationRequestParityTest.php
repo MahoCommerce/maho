@@ -52,7 +52,7 @@ function revocationParitySecurity(int $customerId): Security
 function revocationParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer');
-    $customer->setWebsiteId(1)
+    $customer->setForceConfirmed()->setWebsiteId(1)
         ->setEmail('revoke-' . uniqid() . '@example.com')
         ->setFirstname('Max')
         ->setLastname('Mustermann')
@@ -160,7 +160,6 @@ beforeEach(function () {
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     // The customer of the test logs in without the confirmation email
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
     $store = Mage::app()->getStore();
     $store->setConfig(Maho_Revocation_Helper_Data::XML_PATH_ENABLED, '1');
     $store->setConfig(Maho_Revocation_Helper_Data::XML_PATH_COOLING_OFF_DAYS, '14');

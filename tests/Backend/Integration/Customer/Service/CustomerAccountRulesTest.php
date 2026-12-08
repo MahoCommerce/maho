@@ -83,6 +83,7 @@ function accountRulesEmail(): string
 function accountRulesCustomer(array $data = []): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId(1)
         ->setStoreId(1)
         ->setGroupId(1)
@@ -90,9 +91,16 @@ function accountRulesCustomer(array $data = []): Mage_Customer_Model_Customer
         ->setFirstname('Account')
         ->setLastname('Rules')
         ->setPassword(ACCOUNT_RULES_PASSWORD);
+    $confirmation = $data['confirmation'] ?? null;
+    unset($data['confirmation']);
     $customer->addData($data)->save();
 
-    return Mage::getModel('customer/customer')->load($customer->getId());
+    // A new customer gets a random confirmation key, so a pending key goes in with a second save
+    $customer = Mage::getModel('customer/customer')->load($customer->getId());
+    if ($confirmation !== null) {
+        $customer->setConfirmation($confirmation)->save();
+    }
+    return $customer;
 }
 
 function accountRulesNewCustomer(): Mage_Customer_Model_Customer
@@ -145,7 +153,6 @@ beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $store = Mage::app()->getStore();
     $store->setConfig('system/smtp/enabled', '');
-    $store->setConfig('customer/create_account/confirm', '0');
     foreach (['customer_register', 'confirmation_link', 'change_password', 'customer_login', 'auth_token_ip', 'reset_password'] as $key) {
         $store->setConfig('system/rate_limit/' . $key, '0');
     }
