@@ -43,7 +43,7 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      * Add new values to select option
      */
     #[\Override]
-    public function add(string $optionId, array $data, string|int|null $store = null): bool
+    public function add(string $optionId, array|\stdClass $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::add($optionId, $data, $store);

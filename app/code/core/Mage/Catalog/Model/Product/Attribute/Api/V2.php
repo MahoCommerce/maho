@@ -48,7 +48,7 @@ class Mage_Catalog_Model_Product_Attribute_Api_V2 extends Mage_Catalog_Model_Pro
      * @param  int|string $attribute attribute ID or code
      */
     #[\Override]
-    public function addOption(string|int $attribute, array $data): bool
+    public function addOption(string|int $attribute, array|\stdClass $data): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::addOption($attribute, $data);

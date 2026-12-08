@@ -68,8 +68,8 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
      * Get a text for option value
      */
     #[\Override]
-    public function getOptionText(string $value): string
+    public function getOptionText(int|string|null $value): string
     {
-        return $value;
+        return (string) $value;
     }
 }

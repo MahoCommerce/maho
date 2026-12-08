@@ -13,7 +13,7 @@
  */
 class Mage_Sales_Model_Order_Shipment_Api_V2 extends Mage_Sales_Model_Order_Shipment_Api
 {
-    protected function _prepareItemQtyData(array $data): array
+    protected function _prepareItemQtyData(array|\stdClass $data): array
     {
         $_data = [];
         foreach ($data ?? [] as $item) {

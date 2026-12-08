@@ -144,7 +144,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function update(string|int $productId, array $productData, string|int|null $store = null, ?string $identifierType = null): bool
+    public function update(string|int $productId, array|\stdClass $productData, string|int|null $store = null, ?string $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -179,7 +179,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @param string     $identifierType
      * @return true|void
      */
-    public function multiUpdate(array $productIds, array $productData, mixed $store = null, mixed $identifierType = null): bool
+    public function multiUpdate(array|\stdClass $productIds, array|\stdClass $productData, mixed $store = null, mixed $identifierType = null): bool
     {
         if (count($productIds) != count($productData)) {
             $this->_fault('multi_update_not_match');
@@ -211,7 +211,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array $productData): void
+    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array|\stdClass $productData): void
     {
         if (!is_object($productData)) {
             $this->_fault('data_invalid');

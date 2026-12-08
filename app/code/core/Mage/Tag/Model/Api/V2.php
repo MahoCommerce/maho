@@ -33,7 +33,7 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * Return array of objects
      */
     #[\Override]
-    public function add(array $data): array
+    public function add(array|\stdClass $data): array
     {
         $result = [];
         foreach (parent::add($data) as $key => $value) {
@@ -65,7 +65,7 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * @param array|object $data
      */
     #[\Override]
-    protected function _prepareDataForAdd(array $data): array
+    protected function _prepareDataForAdd(array|\stdClass $data): array
     {
         Mage::helper('api')->toArray($data);
         return parent::_prepareDataForAdd($data);
@@ -77,7 +77,7 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
      * @param array|object $data
      */
     #[\Override]
-    protected function _prepareDataForUpdate(array $data): array
+    protected function _prepareDataForUpdate(array|\stdClass $data): array
     {
         Mage::helper('api')->toArray($data);
         return parent::_prepareDataForUpdate($data);

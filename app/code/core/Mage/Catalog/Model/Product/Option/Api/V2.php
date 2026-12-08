@@ -17,7 +17,7 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
      * Add custom option to product
      */
     #[\Override]
-    public function add(string $productId, array $data, string|int|null $store = null): bool
+    public function add(string $productId, array|\stdClass $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::add($productId, $data, $store);
@@ -27,7 +27,7 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
      * Update product custom option data
      */
     #[\Override]
-    public function update(string $optionId, array $data, string|int|null $store = null): bool
+    public function update(string $optionId, array|\stdClass $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::update($optionId, $data, $store);

@@ -19,7 +19,7 @@ class Mage_GiftMessage_Model_Api_V2 extends Mage_GiftMessage_Model_Api
      * @param object|array $data
      */
     #[\Override]
-    protected function _prepareData(array $data): array
+    protected function _prepareData(array|\stdClass $data): array
     {
         if (is_object($data)) {
             $arr = get_object_vars($data);

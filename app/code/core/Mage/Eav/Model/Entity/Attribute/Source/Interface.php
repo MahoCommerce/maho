@@ -35,6 +35,6 @@ interface Mage_Eav_Model_Entity_Attribute_Source_Interface
      *
      * @return string|list<string>|false
      */
-    public function getOptionText(string $value): array|string|false;
+    public function getOptionText(int|string|null $value): array|string|false;
 
 }

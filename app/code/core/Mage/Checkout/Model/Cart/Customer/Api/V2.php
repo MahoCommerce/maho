@@ -19,7 +19,7 @@ class Mage_Checkout_Model_Cart_Customer_Api_V2 extends Mage_Checkout_Model_Cart_
      * @param  object $data
      */
     #[\Override]
-    protected function _prepareCustomerData(array $data): array
+    protected function _prepareCustomerData(array|\stdClass $data): array
     {
         return parent::_prepareCustomerData(get_object_vars($data));
     }
@@ -30,7 +30,7 @@ class Mage_Checkout_Model_Cart_Customer_Api_V2 extends Mage_Checkout_Model_Cart_
      * @param  object $data
      */
     #[\Override]
-    protected function _prepareCustomerAddressData(array $data): ?array
+    protected function _prepareCustomerAddressData(array|\stdClass $data): ?array
     {
         if (is_array($data)) {
             $dataAddresses = [];

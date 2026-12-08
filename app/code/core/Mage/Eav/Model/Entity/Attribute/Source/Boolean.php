@@ -58,7 +58,7 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
      * Get a text for option value
      */
     #[\Override]
-    public function getOptionText(string $value): string|false
+    public function getOptionText(int|string|null $value): string|false
     {
         $options = $this->getAllOptions();
         foreach ($options as $option) {

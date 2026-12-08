@@ -242,7 +242,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         $qty = $this->_getData('qty');
 
         try {
-            $this->setQty($qty);
+            $this->setQty($qty === null ? null : (float) $qty);
         } catch (Mage_Core_Exception $e) {
             $this->setHasError();
             $this->setMessage($e->getMessage());

@@ -70,7 +70,7 @@ class Mage_Sales_Model_Order_Invoice_Api_V2 extends Mage_Sales_Model_Order_Invoi
     /**
      * Prepare items quantity data
      */
-    protected function _prepareItemQtyData(array $data): array
+    protected function _prepareItemQtyData(array|\stdClass $data): array
     {
         $quantity = [];
         foreach ($data ?? [] as $item) {
