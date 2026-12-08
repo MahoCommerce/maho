@@ -158,6 +158,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
                 $requestParams = $session->getBeforeWishlistRequest();
                 $session->unsBeforeWishlistRequest();
             }
+            if (isset($requestParams['qty']) && is_string($requestParams['qty'])) {
+                $requestParams['qty'] = Mage::app()->getLocale()->normalizeNumber($requestParams['qty']);
+            }
             $item = $this->wishlistService()->addProduct(
                 $wishlist,
                 $productId,
