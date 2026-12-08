@@ -60,7 +60,7 @@ class Mage_Api2_Model_Route_Chain extends Mage_Api2_Model_Route_Base
      * @return array<string, mixed>|false
      */
     #[\Override]
-    public function match(string $path, bool $partial = false): array|false
+    public function match(Mage_Api2_Model_Request|string $path, bool $partial = false): array|false
     {
         // Handle both string paths and Request objects
         if ($path instanceof Mage_Api2_Model_Request) {
