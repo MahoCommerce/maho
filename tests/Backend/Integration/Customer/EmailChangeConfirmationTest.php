@@ -22,8 +22,7 @@ function emailChangeAddress(): string
     return 'email-change-' . bin2hex(random_bytes(4)) . '@example.com';
 }
 
-function emailChangeCustomer(#[\SensitiveParameter]
-?string $email = null): Mage_Customer_Model_Customer
+function emailChangeCustomer(?string $email = null): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
         ->setForceConfirmed()
