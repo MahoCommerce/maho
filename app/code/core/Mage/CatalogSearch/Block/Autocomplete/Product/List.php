@@ -6,6 +6,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogSearch_Block_Autocomplete_Product_List extends Mage_Catalog_Block_Product_List
 {
     #[\Override]

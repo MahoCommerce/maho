@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @template TModel of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract

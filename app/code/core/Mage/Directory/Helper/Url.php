@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Helper_Url extends Mage_Core_Helper_Url
 {
     #[\Override]

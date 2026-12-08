@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 /** @var Mage_Checkout_Model_Resource_Setup $this */
 $installer = $this;
 $installer->startSetup();

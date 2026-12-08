@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Source_Catalog_GridPerPage
 {
     /**
@@ -17,7 +19,7 @@ class Mage_Adminhtml_Model_System_Config_Source_Catalog_GridPerPage
     {
         $result = [];
         $perPageValues = Mage::getConfig()->getNode('frontend/catalog/per_page_values/grid');
-        $perPageValues = explode(',', $perPageValues);
+        $perPageValues = explode(',', (string) $perPageValues);
         foreach ($perPageValues as $option) {
             $result[] = ['value' => $option, 'label' => $option];
         }

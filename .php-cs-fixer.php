@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 /*
 * This document has been generated with
 * https://mlocati.github.io/php-cs-fixer-configurator/#version:3.4.0|configurator

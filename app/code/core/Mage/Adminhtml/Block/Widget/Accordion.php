@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * The settings of one item of an accordion, with these keys and the other settings of the item block.
  * - content: the HTML of the item, or a block that gives it

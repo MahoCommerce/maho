@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_ProductAlert_Model_Resource_Abstract<Mage_ProductAlert_Model_Price>
  */

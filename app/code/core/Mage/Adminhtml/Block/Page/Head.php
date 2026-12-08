@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Page_Head extends Mage_Page_Block_Html_Head
 {
     #[\Override]

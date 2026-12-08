@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 /**
  * @extends \Maho\Data\Collection<Mage_Adminhtml_Model_Report_Item>
  */

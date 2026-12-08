@@ -6,6 +6,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 class Mage_ImportExport_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Helper_Sqlite
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Block_Adminhtml_Frontend_Region_Updater extends Mage_Adminhtml_Block_System_Config_Form_Field
 {
     #[\Override]

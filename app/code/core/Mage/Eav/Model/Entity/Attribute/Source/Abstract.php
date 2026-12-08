@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
  * @template TCollection of Mage_Eav_Model_Entity_Collection_Abstract = Mage_Eav_Model_Entity_Collection_Abstract

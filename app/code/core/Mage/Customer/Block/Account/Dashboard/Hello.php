@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 class Mage_Customer_Block_Account_Dashboard_Hello extends Mage_Core_Block_Template
 {
     public function getCustomerName(): string

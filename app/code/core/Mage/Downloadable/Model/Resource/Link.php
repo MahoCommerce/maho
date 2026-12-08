@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Model_Resource_Link extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]

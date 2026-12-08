@@ -8,6 +8,8 @@
  * @package Mage_Newsletter
  */
 
+declare(strict_types=1);
+
 class Mage_Newsletter_Model_Template_Filter extends Mage_Widget_Model_Template_Filter
 {
     /**

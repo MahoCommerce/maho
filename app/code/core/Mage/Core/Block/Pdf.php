@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Block_Pdf extends Mage_Core_Block_Template
 {
     use Mage_Core_Model_Pdf_Trait;

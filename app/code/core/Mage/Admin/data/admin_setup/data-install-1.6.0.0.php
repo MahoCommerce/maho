@@ -7,6 +7,8 @@
  * @package Mage_Admin
  */
 
+declare(strict_types=1);
+
 /**
  * Save administrators group role and rules
  */

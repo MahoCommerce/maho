@@ -6,6 +6,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 class Mage_Eav_Model_Resource_Helper_Sqlite extends Mage_Core_Model_Resource_Helper_Sqlite
 {
     /**

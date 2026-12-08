@@ -6,6 +6,8 @@
  * @package Mage_Contacts
  */
 
+declare(strict_types=1);
+
 /**
  * Move contact-form API settings out of Maho_ApiPlatform and into Mage_Contacts.
  *

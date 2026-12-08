@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Block_Payment_Info_Billing_Agreement extends Mage_Payment_Block_Info
 {
     /**

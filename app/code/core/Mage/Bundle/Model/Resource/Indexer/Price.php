@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resource_Product_Indexer_Price_Default
 {
     /**
@@ -410,9 +412,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
                 ) . ' * bs.selection_qty',
                 'NULL',
             );
-            $priceExpr = new Maho\Db\Expr(
-                $write->getCheckSql("{$groupExpr} < {$priceExpr}", $groupExpr, $priceExpr),
-            );
+            $priceExpr = $write->getCheckSql("{$groupExpr} < {$priceExpr}", $groupExpr, $priceExpr);
         } else {
             $priceExpr = new Maho\Db\Expr(
                 $write->getCheckSql(
@@ -438,9 +438,7 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
                     'idx.min_price',
                 ) . ' * bs.selection_qty',
             );
-            $priceExpr = new Maho\Db\Expr(
-                $write->getCheckSql("{$groupPriceExpr} < {$priceExpr}", $groupPriceExpr, $priceExpr),
-            );
+            $priceExpr = $write->getCheckSql("{$groupPriceExpr} < {$priceExpr}", $groupPriceExpr, $priceExpr);
         }
 
         $select = $write->select()

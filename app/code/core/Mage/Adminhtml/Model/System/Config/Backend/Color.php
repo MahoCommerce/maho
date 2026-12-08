@@ -7,6 +7,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Backend_Color extends Mage_Core_Model_Config_Data
 {
     /**
@@ -20,7 +22,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Color extends Mage_Core_Model_C
 
         $validate = [];
         if (isset($config->validate)) {
-            $validate = array_map(trim(...), explode(' ', $config->validate));
+            $validate = array_map(trim(...), explode(' ', (string) $config->validate));
         }
 
         if (!(string) $this->getValue() && !in_array('required-entry', $validate)) {

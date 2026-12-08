@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 /** @var Mage_Customer_Model_Resource_Setup $this */
 $installer = $this;
 $datetimeType = 'datetime';

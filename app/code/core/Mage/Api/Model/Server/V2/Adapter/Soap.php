@@ -8,6 +8,8 @@
  * @package Mage_Api
  */
 
+declare(strict_types=1);
+
 use Laminas\Soap\Exception\ExceptionInterface as LaminasSoapException;
 
 /**

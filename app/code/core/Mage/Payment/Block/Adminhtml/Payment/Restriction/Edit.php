@@ -6,6 +6,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 class Mage_Payment_Block_Adminhtml_Payment_Restriction_Edit extends Mage_Adminhtml_Block_Widget_Form_Container
 {
     public function __construct()

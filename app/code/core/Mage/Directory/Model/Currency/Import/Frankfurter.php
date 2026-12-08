@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Model_Currency_Import_Frankfurter extends Mage_Directory_Model_Currency_Import_Eurbased
 {
     public const string XML_PATH_FRANKFURTER_TIMEOUT = 'currency/frankfurter/timeout';

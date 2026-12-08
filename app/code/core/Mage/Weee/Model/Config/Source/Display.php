@@ -8,6 +8,8 @@
  * @package Mage_Weee
  */
 
+declare(strict_types=1);
+
 class Mage_Weee_Model_Config_Source_Display
 {
     /**

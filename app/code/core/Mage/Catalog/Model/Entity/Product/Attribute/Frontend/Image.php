@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.11 no attribute uses it, use Mage_Catalog_Model_Product_Attribute_Frontend_Image
  */

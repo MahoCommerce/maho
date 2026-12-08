@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 {
     public const string XML_PATH_REDIRECT_TO_CART = 'checkout/cart/redirect_to_cart';

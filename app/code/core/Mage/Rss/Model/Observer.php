@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_Model_Observer
 {
     protected Mage_Core_Model_App $_app;

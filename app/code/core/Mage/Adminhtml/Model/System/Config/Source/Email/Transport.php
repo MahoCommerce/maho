@@ -6,6 +6,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Source_Email_Transport
 {
     private const array SCHEME_TO_PACKAGE_MAP = [

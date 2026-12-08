@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Model_Link_Api_Uploader extends \Maho\ApiPlatform\Service\LocalFileUploader
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Newsletter
  */
 
+declare(strict_types=1);
+
 class Mage_Newsletter_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string XML_PATH_TEMPLATE_FILTER = 'global/newsletter/tempate_filter';

@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.5 Replaced by the cohesive locale date API (Mage_Core_Model_Locale + native PHP).
  *             Per-method replacements are documented on each public method below.

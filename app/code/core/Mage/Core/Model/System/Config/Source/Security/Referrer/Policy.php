@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_System_Config_Source_Security_Referrer_Policy
 {
     /**

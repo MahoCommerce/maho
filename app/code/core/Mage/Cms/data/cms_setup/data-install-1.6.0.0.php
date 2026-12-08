@@ -8,6 +8,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 $cmsBlocks = [
     [
         'title'         => 'Footer Links',

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Helper_Guest extends Mage_Core_Helper_Data
 {
     #[\Override]

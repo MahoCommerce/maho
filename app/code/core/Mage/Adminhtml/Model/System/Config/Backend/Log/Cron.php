@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Backend_Log_Cron extends Mage_Core_Model_Config_Data
 {
     public const string CRON_STRING_PATH  = 'crontab/jobs/log_clean/schedule/cron_expr';
