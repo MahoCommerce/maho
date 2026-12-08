@@ -157,7 +157,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
         $select = $read->select()->from($this->getTable('rule_customer'), ['cnt' => 'count(*)'])
             ->where('rule_id = :rule_id')
             ->where('customer_id = :customer_id');
-        return $read->fetchOne($select, [':rule_id' => $rule->getRuleId(), ':customer_id' => $customerId]);
+        return (string) $read->fetchOne($select, [':rule_id' => $rule->getRuleId(), ':customer_id' => $customerId]);
     }
 
     /**
@@ -229,7 +229,8 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
             ->where('rule_id = :rule_id')
             ->where('store_id IN(0, :store_id)')
             ->order('store_id DESC');
-        return $this->_getReadAdapter()->fetchOne($select, [':rule_id' => $ruleId, ':store_id' => $storeId]);
+        $label = $this->_getReadAdapter()->fetchOne($select, [':rule_id' => $ruleId, ':store_id' => $storeId]);
+        return $label === null ? null : (string) $label;
     }
 
     /**

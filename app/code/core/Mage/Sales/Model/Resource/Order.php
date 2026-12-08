@@ -118,6 +118,7 @@ class Mage_Sales_Model_Resource_Order extends Mage_Sales_Model_Resource_Order_Ab
         $select  = $adapter->select()
             ->from($this->getMainTable(), ['increment_id'])
             ->where('entity_id = :entity_id');
-        return $adapter->fetchOne($select, $bind);
+        $incrementId = $adapter->fetchOne($select, $bind);
+        return $incrementId === null ? null : (string) $incrementId;
     }
 }

@@ -249,7 +249,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             $select->where("{$this->_reviewTable}.status_id = :status_id");
             $bind[':status_id'] = Mage_Review_Model_Review::STATUS_APPROVED;
         }
-        return $adapter->fetchOne($select, $bind);
+        return (string) $adapter->fetchOne($select, $bind);
     }
 
     public function aggregate(Mage_Core_Model_Abstract $object): void

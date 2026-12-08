@@ -96,8 +96,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     #[\Override]
     protected function _isParentSelectedCategory(\Maho\DataObject $node): bool
     {
-        return array_any($this->_getSelectedNodes(), fn(\Maho\Data\Tree\Node $selected): bool => in_array($node->getId(), explode('/', (string) $selected->getPathId())
-));
+        return array_any($this->_getSelectedNodes(), fn(\Maho\Data\Tree\Node $selected): bool => in_array(
+            $node->getId(),
+            explode('/', (string) $selected->getPathId()),
+        ));
     }
 
     /**

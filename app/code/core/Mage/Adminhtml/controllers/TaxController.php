@@ -22,7 +22,7 @@ class Mage_Adminhtml_TaxController extends Mage_Adminhtml_Controller_Action
     {
         $section = $this->getRequest()->getParam('section');
         if ($section && preg_match('/^[a-zA-Z0-9_]+$/', (string) $section)
-) {
+        ) {
             Mage::helper('tax')->setIsIgnored('tax/ignore_notification/' . $section, true);
         }
         $this->_redirectReferer();

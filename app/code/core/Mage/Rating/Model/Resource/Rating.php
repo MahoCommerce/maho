@@ -400,7 +400,8 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
             ->from($this->getTable('rating/rating_entity'), ['entity_id'])
             ->where('entity_code = :entity_code');
 
-        return $this->_getReadAdapter()->fetchOne($select, [':entity_code' => $entityCode]);
+        $entityId = $this->_getReadAdapter()->fetchOne($select, [':entity_code' => $entityCode]);
+        return $entityId === null ? null : (string) $entityId;
     }
 
     public function deleteAggregatedRatingsByProductId(int $productId): static

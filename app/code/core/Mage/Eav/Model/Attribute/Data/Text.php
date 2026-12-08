@@ -72,7 +72,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
             $errors[] = Mage::helper('eav')->__('"%s" length must be equal or less than %s characters.', $label, $v);
         }
 
-        $result = $this->_validateInputRule($value);
+        $result = $this->_validateInputRule($value === null ? null : (string) $value);
         if ($result !== true) {
             $errors = array_merge($errors, $result);
         }
@@ -121,7 +121,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
     public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $value = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
-        $value = $this->_applyOutputFilter($value);
+        $value = $this->_applyOutputFilter(is_scalar($value) ? (string) $value : $value);
 
         return $value;
     }

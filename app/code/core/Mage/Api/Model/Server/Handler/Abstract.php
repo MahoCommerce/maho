@@ -253,9 +253,9 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
                 if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) == 'array') {
                     $result = $model->$method((is_array($args) ? $args : [$args]));
                 } elseif (!is_array($args)) {
-                    $result = $model->$method($args);
+                    $result = $model->$method(...\Maho\ArgumentCoercer::coerce([$model, $method], [$args]));
                 } else {
-                    $result = call_user_func_array([&$model, $method], $args);
+                    $result = call_user_func_array([&$model, $method], \Maho\ArgumentCoercer::coerce([$model, $method], $args));
                 }
                 return $this->processingMethodResult($result);
             }
@@ -371,9 +371,9 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
                     if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) == 'array') {
                         $callResult = $model->$method((is_array($args) ? $args : [$args]));
                     } elseif (!is_array($args)) {
-                        $callResult = $model->$method($args);
+                        $callResult = $model->$method(...\Maho\ArgumentCoercer::coerce([$model, $method], [$args]));
                     } else {
-                        $callResult = call_user_func_array([&$model, $method], $args);
+                        $callResult = call_user_func_array([&$model, $method], \Maho\ArgumentCoercer::coerce([$model, $method], $args));
                     }
                     $result[] = $this->processingMethodResult($callResult);
                 } else {

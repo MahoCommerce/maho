@@ -395,7 +395,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
             ->where('t.entity_type_code = :entity_type_code')
             ->where('a.attribute_code = :attribute_code');
 
-        return $adapter->fetchOne($select, $bind);
+        $attributeId = $adapter->fetchOne($select, $bind);
+        return $attributeId === null ? null : (string) $attributeId;
     }
 
     /**

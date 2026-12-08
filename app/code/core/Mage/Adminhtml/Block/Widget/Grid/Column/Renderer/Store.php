@@ -98,8 +98,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Store extends Mage_Adminh
         if (is_null($origStores) && $row->getStoreName()) {
             $scopes = [];
             foreach (explode("\n", (string) $row->getStoreName()) as $k => $label) {
-                $scopes[] = str_repeat(' '
-, $k * 3) . $label;
+                $scopes[] = str_repeat(' ', $k * 3) . $label;
             }
             $out .= implode("\r\n", $scopes) . $this->__(' [deleted]');
             return $out;

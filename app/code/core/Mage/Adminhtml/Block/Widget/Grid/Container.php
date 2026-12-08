@@ -77,7 +77,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Container extends Mage_Adminhtml_Block_Wi
         $this->_addButton('back', [
             'label'     => $this->getBackButtonLabel(),
             'onclick'   => Mage::helper('core/js')->getSetLocationJs((string) $this->getBackUrl())
-,
+            ,
             'class'     => 'back',
         ]);
     }

@@ -236,7 +236,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         if (!$position) {
             $position = 0;
         }
-        return $position;
+        return (int) $position;
     }
 
     /**
@@ -473,7 +473,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('entity_id = :entity_id');
         $bind = ['entity_id' => $categoryId];
 
-        return $this->_getReadAdapter()->fetchOne($select, $bind);
+        $count = $this->_getReadAdapter()->fetchOne($select, $bind);
+        return $count === null ? null : (string) $count;
     }
 
     /**
@@ -486,7 +487,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('entity_id = :entity_id');
         $bind =  ['entity_id' => $entityId];
 
-        return $this->_getReadAdapter()->fetchOne($select, $bind);
+        $id = $this->_getReadAdapter()->fetchOne($select, $bind);
+        return $id === null ? null : (string) $id;
     }
 
     /**
@@ -539,7 +541,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('m.path LIKE :c_path')
             ->where($checkSql . ' = ?', (int) $isActiveFlag);
 
-        return $this->_getReadAdapter()->fetchOne($select, $bind);
+        $amount = $this->_getReadAdapter()->fetchOne($select, $bind);
+        return $amount === null ? null : (string) $amount;
     }
 
     /**
@@ -907,7 +910,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('entity_id = :entity_id');
         $bind = ['entity_id' => (int) $categoryId];
 
-        return $this->getReadConnection()->fetchOne($select, $bind);
+        $path = $this->getReadConnection()->fetchOne($select, $bind);
+        return $path === null ? null : (string) $path;
     }
 
     /**

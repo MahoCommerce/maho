@@ -502,7 +502,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             IntlDateFormatter::NONE,
         );
 
-        return $formatter->getPattern();
+        return (string) $formatter->getPattern();
     }
 
 
@@ -549,7 +549,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             $timeStyle,
         );
 
-        return $formatter->getPattern();
+        return (string) $formatter->getPattern();
     }
 
 
@@ -985,7 +985,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      */
     public function formatCurrency(float|int|string|null $value, string $currencyCode): string
     {
-        return $this->currency($currencyCode)->format((float) $value);
+        return (string) $this->currency($currencyCode)->format((float) $value);
     }
 
     /**

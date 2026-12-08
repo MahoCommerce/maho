@@ -418,7 +418,7 @@ class Db extends Collection
      */
     protected function _getConditionSql(Expr|string|null $fieldName, array|int|string|null $condition): string
     {
-        return $this->getConnection()->prepareSqlCondition($fieldName, $condition);
+        return $this->getConnection()->prepareSqlCondition($fieldName instanceof Expr ? (string) $fieldName : $fieldName, $condition);
     }
 
     protected function _getConditionFieldName(string $fieldName): string

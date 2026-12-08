@@ -29,8 +29,7 @@ class Sprintf
     public function filter(float|int|string|null $value): string
     {
         if (!is_null($this->_decimals)) {
-            $value = number_format((float) $value, $this->_decimals
-, $this->_decPoint, $this->_thousandsSep);
+            $value = number_format((float) $value, $this->_decimals, $this->_decPoint, $this->_thousandsSep);
         }
         $value = sprintf($this->_format, $value);
         return $value;

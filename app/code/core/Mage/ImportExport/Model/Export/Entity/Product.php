@@ -927,7 +927,7 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
                 unset($storeId, $dataRow);
             }
         }
-        return $writer->getContents();
+        return (string) $writer->getContents();
     }
 
     /**

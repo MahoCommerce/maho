@@ -158,7 +158,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
         $maxQueryLength = $this->getMaxQueryLength();
         if ($maxQueryLength !== null && $stringHelper->strlen($text) > $maxQueryLength) {
-            $text = $stringHelper->substr($text, 0, $maxQueryLength);
+            $text = (string) $stringHelper->substr($text, 0, $maxQueryLength);
             $this->_isMaxLength = true;
         }
         return $text;

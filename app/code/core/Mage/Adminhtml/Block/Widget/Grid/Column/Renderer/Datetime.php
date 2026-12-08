@@ -21,7 +21,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Datetime extends Mage_Adm
             IntlDateFormatter::MEDIUM,
             IntlDateFormatter::MEDIUM,
             (string) Mage::app()->getStore()->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE) ?: null,
-
         );
     }
 
@@ -39,7 +38,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Datetime extends Mage_Adm
                     ? Mage::app()->getLocale()->utcToStore(null, $data)
                     : new DateTime((string) $data);
 
-                return $this->_getFormatter($locale)->format($dateObj);
+                return (string) $this->_getFormatter($locale)->format($dateObj);
             } catch (Exception) {
                 // Fallback to simple format
                 try {

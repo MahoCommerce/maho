@@ -253,7 +253,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function getCode(): ?string
     {
-        return $this->_getData('code');
+        $value = $this->_getData('code');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -897,7 +898,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     public function formatPrice(float|int|string|null $price, bool $includeContainer = true): string
     {
         if ($this->getCurrentCurrency()) {
-            return $this->getCurrentCurrency()->format($price, [], $includeContainer);
+            return $this->getCurrentCurrency()->format($price === null ? null : (float) $price, [], $includeContainer);
         }
         return (string) $price;
     }

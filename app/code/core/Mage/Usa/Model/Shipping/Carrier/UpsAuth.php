@@ -65,7 +65,7 @@ class Mage_Usa_Model_Shipping_Carrier_UpsAuth extends Mage_Usa_Model_Shipping_Ca
         }
 
         $result = $responseData->access_token;
-        $expiresIn = $responseData->expires_in ?? 10000;
+        $expiresIn = (int) ($responseData->expires_in ?? 10000);
         $cache->save($result, $cacheKey, [], $expiresIn);
         return $result;
     }

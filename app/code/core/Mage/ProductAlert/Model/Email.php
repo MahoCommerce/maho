@@ -203,7 +203,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
                 $templateId,
                 $sender === null ? null : (string) $sender,
                 $this->_customer->getEmail(),
-
                 $this->_customer->getName(),
                 [
                     'customerName'  => $this->_customer->getName(),

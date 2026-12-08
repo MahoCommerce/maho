@@ -280,7 +280,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
                         $helperName = implode('/', $helperName);
                         $arg = $arg->asArray();
                         unset($arg['@']);
-                        $args[$key] = call_user_func_array([Mage::helper($helperName), $helperMethod], $arg);
+                        $helperCallback = [Mage::helper($helperName), $helperMethod];
+                        $args[$key] = call_user_func_array($helperCallback, \Maho\ArgumentCoercer::coerce($helperCallback, $arg));
                     } else {
                         /**
                          * if there is no helper we hope that this is assoc array
@@ -310,7 +311,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
             Mage::helper('core/security')->ensureBlockMethodAllowed($block, $method, $args);
 
             $this->_translateLayoutNode($node, $args);
-            call_user_func_array([$block, $method], array_values($args));
+            call_user_func_array([$block, $method], \Maho\ArgumentCoercer::coerce([$block, $method], array_values($args)));
         }
 
         \Maho\Profiler::stop($profilerKey);

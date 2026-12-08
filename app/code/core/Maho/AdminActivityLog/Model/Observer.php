@@ -298,7 +298,7 @@ class Maho_AdminActivityLog_Model_Observer
 
             // Remove query parameters and fragments
             $relativePath = strtok($relativePath, '?');
-            $relativePath = strtok((string) $relativePath, '#');
+            $relativePath = (string) strtok((string) $relativePath, '#');
 
             // Split by slash and keep only the first parameter (if any)
             $parts = explode('/', $relativePath);

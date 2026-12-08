@@ -61,7 +61,8 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     public function hasLinks(?Mage_Catalog_Model_Product $product = null): ?bool
     {
         if ($this->getProduct($product)->hasData('links_exist')) {
-            return $this->getProduct($product)->getData('links_exist');
+            $linksExist = $this->getProduct($product)->getData('links_exist');
+            return $linksExist === null ? null : (bool) $linksExist;
         }
         return count($this->getLinks($product)) > 0;
     }

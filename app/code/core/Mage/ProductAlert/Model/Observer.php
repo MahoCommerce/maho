@@ -256,7 +256,6 @@ class Mage_ProductAlert_Model_Observer
                     Mage::getStoreConfig(self::XML_PATH_ERROR_TEMPLATE),
                     $sender === null ? null : (string) $sender,
                     $recipient === null ? null : (string) $recipient,
-
                     null,
                     ['warnings' => implode("\n", $this->_errors)],
                 );

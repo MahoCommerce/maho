@@ -456,7 +456,8 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
             ->order(['default_id ' . Maho\Db\Select::SQL_DESC, 'sort_order'])
             ->limit(1);
 
-        return $this->getConnection()->fetchOne($select, $bind);
+        $groupId = $this->getConnection()->fetchOne($select, $bind);
+        return $groupId === null ? null : (string) $groupId;
     }
 
     /******************* ATTRIBUTES *****************/

@@ -181,7 +181,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
             ->where('attribute_set_id = :attribute_set_id')
             ->where('default_id = 1')
             ->limit(1);
-        return $adapter->fetchOne($select, $bind);
+        $groupId = $adapter->fetchOne($select, $bind);
+        return $groupId === null ? null : (string) $groupId;
     }
 
     /**

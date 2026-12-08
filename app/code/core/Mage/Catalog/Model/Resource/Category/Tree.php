@@ -226,7 +226,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
                 ->where('entity_type_code = :entity_type_code')
                 ->where('attribute_code = :attribute_code');
 
-            $this->_isActiveAttributeId = $this->_conn->fetchOne($select, $bind);
+            $attributeId = $this->_conn->fetchOne($select, $bind);
+            $this->_isActiveAttributeId = $attributeId === null ? null : (string) $attributeId;
         }
         return $this->_isActiveAttributeId;
     }

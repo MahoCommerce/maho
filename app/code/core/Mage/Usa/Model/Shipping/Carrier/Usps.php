@@ -1552,9 +1552,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         $weightInPounds = Mage::helper('usa')->convertMeasureWeight($weight, $weightUnit, 'lb');
 
         // Get dimensions in inches using helper for conversion
-        $length = $this->convertDimensionToInches($packageParams->getLength() ?: 12);
-        $width = $this->convertDimensionToInches($packageParams->getWidth() ?: 8);
-        $height = $this->convertDimensionToInches($packageParams->getHeight() ?: 6);
+        $length = $this->convertDimensionToInches((float) ($packageParams->getLength() ?: 12));
+        $width = $this->convertDimensionToInches((float) ($packageParams->getWidth() ?: 8));
+        $height = $this->convertDimensionToInches((float) ($packageParams->getHeight() ?: 6));
 
         // Map service type
         $serviceCode = $request->getShippingMethod();
@@ -1637,9 +1637,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         $weightInPounds = Mage::helper('usa')->convertMeasureWeight($weight, $weightUnit, 'lb');
 
         // Get dimensions in inches using helper for conversion
-        $length = $this->convertDimensionToInches($packageParams->getLength() ?: 12);
-        $width = $this->convertDimensionToInches($packageParams->getWidth() ?: 8);
-        $height = $this->convertDimensionToInches($packageParams->getHeight() ?: 6);
+        $length = $this->convertDimensionToInches((float) ($packageParams->getLength() ?: 12));
+        $width = $this->convertDimensionToInches((float) ($packageParams->getWidth() ?: 8));
+        $height = $this->convertDimensionToInches((float) ($packageParams->getHeight() ?: 6));
 
         // Map service type
         $serviceCode = $request->getShippingMethod();

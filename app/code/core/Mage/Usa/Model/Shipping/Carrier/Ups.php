@@ -1145,7 +1145,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         $labelPart = &$shipParams['ShipmentRequest']['LabelSpecification'];
         $labelPart['LabelImageFormat']['Code'] = 'GIF';
 
-        return json_encode($shipParams);
+        return (string) json_encode($shipParams);
     }
 
     /**

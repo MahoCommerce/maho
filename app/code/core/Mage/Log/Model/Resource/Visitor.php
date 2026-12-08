@@ -61,7 +61,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
         $adapter->insert($this->getTable('log/url_info_table'), $bind);
 
-        $visitor->setLastUrlId($adapter->lastInsertId($this->getTable('log/url_info_table')));
+        $visitor->setLastUrlId((int) $adapter->lastInsertId($this->getTable('log/url_info_table')));
 
         return $this;
     }
@@ -199,7 +199,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
             $bind = $this->_prepareDataForTable($data, $this->getTable('log/customer'));
 
             $adapter->insert($this->getTable('log/customer'), $bind);
-            $visitor->setCustomerLogId($adapter->lastInsertId($this->getTable('log/customer')));
+            $visitor->setCustomerLogId((int) $adapter->lastInsertId($this->getTable('log/customer')));
             $visitor->setDoCustomerLogin(false);
         }
 

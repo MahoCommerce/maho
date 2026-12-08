@@ -90,14 +90,4 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
         $id = $item->getId();
         return $id === null ? null : (int) $id;
     }
-
-    /**
-     * Retrieve product identifier of block item
-     */
-    #[\Override]
-    public function getProductId(Maho\DataObject $item): ?int
-    {
-        $id = $item->getId();
-        return $id === null ? null : (int) $id;
-    }
 }

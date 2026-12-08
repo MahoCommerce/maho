@@ -404,7 +404,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     public function getCode(): ?string
     {
-        return $this->_getData('code');
+        $value = $this->_getData('code');
+        return $value === null ? null : (string) $value;
     }
 
     #[\Override]

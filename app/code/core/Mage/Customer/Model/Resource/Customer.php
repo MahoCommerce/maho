@@ -280,7 +280,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
             ->from($this->getTable('customer/entity'), 'website_id')
             ->where('entity_id = :entity_id');
 
-        return $adapter->fetchOne($select, $bind);
+        $websiteId = $adapter->fetchOne($select, $bind);
+        return $websiteId === null ? null : (string) $websiteId;
     }
 
     /**

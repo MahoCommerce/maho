@@ -159,7 +159,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
             ['options' => $options],
         );
 
-        return $options->getIsMoveable();
+        $isMoveable = $options->getIsMoveable();
+        return $isMoveable === null ? null : (bool) $isMoveable;
     }
 
     /**

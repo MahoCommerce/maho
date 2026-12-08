@@ -268,7 +268,8 @@ abstract class AbstractElement extends AbstractForm
 
     public function getAfterElementHtml(): ?string
     {
-        return $this->getData('after_element_html');
+        $value = $this->getData('after_element_html');
+        return $value === null ? null : (string) $value;
     }
 
     /**

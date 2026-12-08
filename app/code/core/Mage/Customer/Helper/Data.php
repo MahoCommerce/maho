@@ -468,7 +468,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     {
         $result = new \Maho\DataObject(['is_allowed' => true]);
         Mage::dispatchEvent('customer_registration_is_allowed', ['result' => $result]);
-        return $result->getIsAllowed();
+        $isAllowed = $result->getIsAllowed();
+        return $isAllowed === null ? null : (bool) $isAllowed;
     }
 
     /**

@@ -462,7 +462,8 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->where('product_id = ?', (int) $product->getId())
             ->where('category_id = ?', (int) $categoryId);
 
-        return $this->_getReadAdapter()->fetchOne($select);
+        $productId = $this->_getReadAdapter()->fetchOne($select);
+        return $productId === null ? null : (string) $productId;
     }
 
     /**

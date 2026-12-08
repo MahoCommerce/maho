@@ -414,7 +414,8 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      */
     public function getRealProductType(): ?string
     {
-        return $this->_getData('product_type');
+        $value = $this->_getData('product_type');
+        return $value === null ? null : (string) $value;
     }
 
     /**

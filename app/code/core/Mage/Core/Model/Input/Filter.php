@@ -236,7 +236,8 @@ class Mage_Core_Model_Input_Filter
         }
         $filterData['args'] = [-100 => $value] + $filterData['args'];
         // apply filter
-        $value = call_user_func_array([$helper, $filterData['method']], $filterData['args']);
+        $callback = [$helper, $filterData['method']];
+        $value = call_user_func_array($callback, \Maho\ArgumentCoercer::coerce($callback, $filterData['args']));
         return $value;
     }
 

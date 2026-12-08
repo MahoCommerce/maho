@@ -63,7 +63,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      */
     public function getFileWidth(\Maho\DataObject $file): ?string
     {
-        return $file->getWidth();
+        $width = $file->getWidth();
+        return $width === null ? null : (string) $width;
     }
 
     /**
@@ -71,7 +72,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
      */
     public function getFileHeight(\Maho\DataObject $file): ?string
     {
-        return $file->getHeight();
+        $height = $file->getHeight();
+        return $height === null ? null : (string) $height;
     }
 
     public function getFileShortName(\Maho\DataObject $file): ?string

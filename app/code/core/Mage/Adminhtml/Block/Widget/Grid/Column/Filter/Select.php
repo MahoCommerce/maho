@@ -60,8 +60,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
         $html = '<select name="' . $this->_getHtmlName() . '" id="' . $this->_getHtmlId() . '" class="no-changes"' . $this->_getUnboundFormAttribute() . '>';
         $value = $this->getValue();
         $value = $value === null ? null : (string) $value;
-        foreach
- ($this->_getOptions() as $option) {
+        foreach ($this->_getOptions() as $option) {
             if (is_array($option['value'])) {
                 $html .= '<optgroup label="' . $this->escapeHtml($option['label']) . '">';
                 foreach ($option['value'] as $subOption) {
