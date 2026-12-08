@@ -49,9 +49,6 @@ class Mage_Api_Model_Server
 
     /**
      * Initialize server components
-     *
-     * @param string $adapter Adapter name
-     * @param string $handler Handler name
      */
     public function init(Mage_Api_Controller_Action $controller, string $adapter = 'default', string $handler = 'default'): static
     {

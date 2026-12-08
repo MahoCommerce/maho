@@ -911,7 +911,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Notice: this routine is not identical to clearCategoryProduct(), because after checking all categories this one removes rewrites
      * for product still contained within categories.
      *
-     * @param int $productId Product entity Id
      * @param int $storeId Store Id for rewrites
      * @param list<int> $excludeCategoryIds Array of category Ids that should be skipped
      */

@@ -31,19 +31,11 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      */
     protected array $_fieldOptions = [];
 
-    /**
-     * @param ?string $fieldId Field id
-     * @param ?bool $visibility Field visibility
-     */
     public function setFieldVisibility(?string $fieldId, ?bool $visibility): void
     {
         $this->_fieldVisibility[$fieldId] = (bool) $visibility;
     }
 
-    /**
-     * @param string $fieldId Field id
-     * @param bool $defaultVisibility Default field visibility
-     */
     public function getFieldVisibility(string $fieldId, bool $defaultVisibility = true): bool
     {
         if (!array_key_exists($fieldId, $this->_fieldVisibility)) {

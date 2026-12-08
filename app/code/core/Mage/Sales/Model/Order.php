@@ -188,8 +188,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Clear order object data
-     *
-     * @param string|false|null $key data key
      */
     #[\Override]
     public function unsetData(string|false|null $key = null): static

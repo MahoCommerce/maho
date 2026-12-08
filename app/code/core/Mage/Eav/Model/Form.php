@@ -280,7 +280,6 @@ abstract class Mage_Eav_Model_Form
     /**
      * Extract data from request and return associative data array
      *
-     * @param ?string $scope the request scope
      * @param bool $scopeOnly search value only in scope or search value in global too
      * @return array<string, InputValue>
      */

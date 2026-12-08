@@ -2983,9 +2983,6 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Generate fragment of SQL, that check condition and return true or false value
-     *
-     * @param \Maho\Db\Expr|string $true  true value
-     * @param \Maho\Db\Expr|string $false false value
      */
     #[\Override]
     public function getCheckSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, \Maho\Db\Expr|string $true, \Maho\Db\Expr|string $false): \Maho\Db\Expr
@@ -3673,7 +3670,6 @@ class Mysql extends AbstractPdoAdapter
      * Calculate checksum for table or for group of tables
      *
      * @param list<string>|string $tableNames array of tables names | table name
-     * @param ?string $schemaName schema name
      */
     #[\Override]
     public function getTablesChecksum(array|string $tableNames, ?string $schemaName = null): array
@@ -3747,7 +3743,6 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Try to find installed primary key name, if not - format new one.
      *
-     * @param string $tableName Table name
      * @param ?string $schemaName OPTIONAL
      * @return string Primary Key name
      */

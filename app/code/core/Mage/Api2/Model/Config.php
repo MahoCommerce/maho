@@ -333,7 +333,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     /**
      * Get latest version of resource model. If second arg is specified - use it as a limiter
      *
-     * @param string $resourceType Resource type
      * @param int $lowerOrEqualsTo OPTIONAL If specified - return version equal or lower to
      */
     public function getResourceLastVersion(string $resourceType, mixed $lowerOrEqualsTo = null): int

@@ -378,8 +378,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
      *
      * @param array $item Tree node
      * @param \Maho\Simplexml\Element $node XML node
-     * @param string $name Node name
-     * @param string $privilege Privilege name
      */
     protected function _addAttribute(array &$item, \Maho\Simplexml\Element $node, string $name, string $privilege): bool
     {

@@ -535,7 +535,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Return variable value for var construction
      *
      * @param string $value raw parameters
-     * @param string|null $default default value
      * @return mixed The value of the variable: a scalar, an array or an object
      */
     #[\Override]

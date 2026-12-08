@@ -553,7 +553,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *   ...
      * ]
      *
-     * @param string|false|null $attribute attribute code
      * @return array<int, array<int, DbValue>>
      */
     public function getAllAttributeValues(string|false|null $attribute): array

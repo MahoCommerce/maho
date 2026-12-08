@@ -1656,7 +1656,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     }
 
     /**
-     * @param string $tableName Table name
      * @param array<string> $columns Column names
      * @param array<string> $values Value strings
      * @return string SQL query

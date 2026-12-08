@@ -528,7 +528,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * Create ZIP archive containing multiple shipping labels
      *
      * @param list<string> $labelsContent Array of label content (PDF binary data)
-     * @param Mage_Sales_Model_Resource_Order_Shipment_Collection $shipments Shipment collection
      * @return string ZIP file binary content
      * @throws Mage_Core_Exception
      */

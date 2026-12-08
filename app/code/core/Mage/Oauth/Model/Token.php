@@ -118,9 +118,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Generate and save request token
-     *
-     * @param int|string|null $consumerId Consumer identifier
-     * @param string $callbackUrl Callback URL
      */
     public function createRequestToken(int|string|null $consumerId, string $callbackUrl): static
     {

@@ -399,7 +399,6 @@ class Mage_Oauth_Model_Server
     /**
      * Validate nonce request data
      *
-     * @param string $nonce Nonce string
      * @param string|int $timestamp UNIX Timestamp
      */
     protected function _validateNonce(string $nonce, string|int $timestamp): void
@@ -484,10 +483,8 @@ class Mage_Oauth_Model_Server
      *
      * @param array $params All request parameters (including oauth_* parameters)
      * @param string $signatureMethod Signature method (HMAC-SHA1, RSA-SHA1, or PLAINTEXT)
-     * @param string $consumerSecret Consumer secret key
      * @param string|null $tokenSecret Token secret key (optional)
      * @param string|null $method HTTP method (GET, POST, etc.)
-     * @param string|null $url Request URL
      * @return string Generated signature
      */
     protected function _sign(
@@ -514,10 +511,7 @@ class Mage_Oauth_Model_Server
      * Sign using HMAC-SHA1 method
      *
      * @param array $params Request parameters
-     * @param string $consumerSecret Consumer secret
-     * @param string|null $tokenSecret Token secret
      * @param string|null $method HTTP method
-     * @param string|null $url Request URL
      * @param string|null $hashAlgo Hash algorithm (e.g., 'SHA1')
      * @return string Base64-encoded signature
      */
@@ -543,7 +537,6 @@ class Mage_Oauth_Model_Server
      * @param array $params Request parameters
      * @param string $privateKey PEM-encoded private key
      * @param string|null $method HTTP method
-     * @param string|null $url Request URL
      * @param string|null $hashAlgo Hash algorithm (e.g., 'SHA1')
      * @return string Base64-encoded signature
      */
@@ -570,8 +563,6 @@ class Mage_Oauth_Model_Server
     /**
      * Sign using PLAINTEXT method
      *
-     * @param string $consumerSecret Consumer secret
-     * @param string|null $tokenSecret Token secret
      * @return string Signature (consumer_secret&token_secret)
      */
     protected function _signPlaintext(string $consumerSecret, ?string $tokenSecret): string
@@ -586,8 +577,6 @@ class Mage_Oauth_Model_Server
     /**
      * Assemble signing key from consumer and token secrets
      *
-     * @param string $consumerSecret Consumer secret
-     * @param string|null $tokenSecret Token secret
      * @return string Encoded key (consumer_secret&token_secret)
      */
     protected function _assembleSignatureKey(string $consumerSecret, ?string $tokenSecret): string
@@ -605,7 +594,6 @@ class Mage_Oauth_Model_Server
      *
      * @param array $params Request parameters
      * @param string|null $method HTTP method
-     * @param string|null $url Request URL
      * @return string Base signature string (METHOD&URL&PARAMS)
      */
     protected function _getBaseSignatureString(array $params, ?string $method, ?string $url): string

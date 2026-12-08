@@ -47,8 +47,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
 
     /**
      * Prepare chooser element HTML
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
      */
     public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
@@ -82,11 +80,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
         return $element;
     }
 
-    /**
-     * @param string $modelType Model Type
-     * @param string $attributeName Attribute Name
-     * @param string $entityId Form Entity ID
-     */
     protected function _getModelAttributeByEntityId(string $modelType, string $attributeName, string $entityId): ?string
     {
         $result = '';

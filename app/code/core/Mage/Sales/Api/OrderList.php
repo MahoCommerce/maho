@@ -75,9 +75,6 @@ final class OrderList
      * Get every order of a customer with billing address joined (no N+1 queries), for the admin.
      * getListVisibleToCustomer() gets the orders that the customer sees.
      *
-     * @param int $customerId Customer ID
-     * @param int $page Page number
-     * @param int $pageSize Page size
      * @param string|null $status Filter by status
      * @param string|null $since Filter by updated_at >= value (ISO datetime)
      * @return array{orders: list<\Mage_Sales_Model_Order>, total: int}

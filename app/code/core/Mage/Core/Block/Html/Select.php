@@ -66,8 +66,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Set element's HTML title
-     *
-     * @param string $title Title
      */
     public function setTitle(string $title): static
     {
@@ -209,8 +207,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Calculate CRC32 hash for option value
-     *
-     * @param int|string|null $optionValue Value of the option
      */
     public function calcOptionHash(int|string|null $optionValue): string
     {

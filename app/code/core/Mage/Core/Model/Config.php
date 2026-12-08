@@ -1515,7 +1515,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Get events configuration
      *
      * @param   string $area event area
-     * @param   string $eventName event name
      */
     public function getEventConfig(string $area, string $eventName): ?Mage_Core_Model_Config_Element
     {

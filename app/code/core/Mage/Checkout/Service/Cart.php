@@ -870,8 +870,6 @@ class Mage_Checkout_Service_Cart
 
     /**
      * Remove coupon code
-     *
-     * @param \Mage_Sales_Model_Quote $quote Quote
      */
     public function removeCoupon(\Mage_Sales_Model_Quote $quote): \Mage_Sales_Model_Quote
     {

@@ -279,7 +279,6 @@ class Template
      * Return variable value for var construction
      *
      * @param string $value raw parameters
-     * @param string|null $default default value
      * @return mixed The value of the variable: a scalar, an array or an object
      */
     protected function _getVariable(string $value, ?string $default = '{no_value_defined}'): mixed

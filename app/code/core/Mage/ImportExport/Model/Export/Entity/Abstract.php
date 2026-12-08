@@ -292,7 +292,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * Add error with corresponding current data source row number.
      *
      * @param string $errorCode Error code or simply column name
-     * @param int $errorRowNum Row number.
      */
     public function addRowError(string $errorCode, int $errorRowNum): static
     {
@@ -306,7 +305,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Add message template for specific error code from outside.
      *
-     * @param string $errorCode Error code
      * @param string $message Message template
      */
     public function addMessageTemplate(string $errorCode, string $message): static

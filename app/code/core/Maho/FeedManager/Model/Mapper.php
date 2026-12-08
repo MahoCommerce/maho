@@ -1584,7 +1584,6 @@ class Maho_FeedManager_Model_Mapper
      * If the child value is empty and use_parent_fallback is true,
      * returns the parent value instead.
      *
-     * @param string $attribute Attribute code
      * @param array<string, mixed> $productData Product data array (should contain both attribute and parent_attribute)
      * @param bool $useParentFallback Whether to fall back to parent value if empty
      * @return mixed The attribute value (child or parent)
@@ -1616,7 +1615,6 @@ class Maho_FeedManager_Model_Mapper
      * - "if_empty": Use child value if present, fall back to parent if empty
      * - "always": Always use parent value
      *
-     * @param string $attribute Attribute code
      * @param array<string, mixed> $productData Product data array (should contain both attribute and parent_attribute)
      * @param string $useParentMode The parent mode: "", "if_empty", or "always"
      * @return mixed The attribute value

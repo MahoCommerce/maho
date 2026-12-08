@@ -147,9 +147,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
      * Add a new case
      *
      * @param array<string, mixed>|null $conditions Conditions array (null for default case)
-     * @param string $outputType Output type
      * @param string|null $outputValue Static value or prefix/suffix
-     * @param string|null $outputAttribute Attribute code
      * @param string $combinedPosition 'prefix' or 'suffix'
      * @param bool $isDefault Whether this is the default case
      */

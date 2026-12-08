@@ -34,8 +34,6 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
 
     /**
      * Set header appropriate to specified MIME type
-     *
-     * @param string $mimeType MIME type
      */
     public function setMimeType(string $mimeType): \Mage_Core_Controller_Response_Http
     {

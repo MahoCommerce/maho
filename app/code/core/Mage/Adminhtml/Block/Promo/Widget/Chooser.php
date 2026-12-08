@@ -25,8 +25,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare chooser element HTML
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
      */
     public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {

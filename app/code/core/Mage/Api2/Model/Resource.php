@@ -668,7 +668,6 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Create model of specified resource and configure it with current object attributes
      *
-     * @param string $resourceId Resource identifier
      * @param array $requestParams Parameters to be set to request
      */
     protected function _getSubModel(string $resourceId, array $requestParams): Mage_Api2_Model_Resource
@@ -699,7 +698,6 @@ abstract class Mage_Api2_Model_Resource
     /**
      * Check ACL permission for specified resource with current other conditions
      *
-     * @param string $resourceId Resource identifier
      * @throws Exception
      */
     protected function _isSubCallAllowed(string $resourceId): bool

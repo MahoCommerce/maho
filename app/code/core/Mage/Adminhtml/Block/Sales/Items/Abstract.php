@@ -140,7 +140,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * Retrieve rendered column html content
      *
-     * @param string $column the column key
      * @param ?string $field the custom item field
      */
     public function getColumnHtml(\Maho\DataObject $item, string $column, ?string $field = null): string

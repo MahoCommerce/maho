@@ -308,7 +308,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     /**
      * Return final chargable price for option
      *
-     * @param float $price Price of option
      * @param bool $isPercent Price type - percent or fixed
      * @param float $basePrice For percent price type
      */

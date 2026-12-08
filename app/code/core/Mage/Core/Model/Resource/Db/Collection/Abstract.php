@@ -295,9 +295,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
         return $this;
     }
 
-    /**
-     * @param bool $isAlias Alias identifier
-     */
     public function removeFieldFromSelect(?string $field, bool $isAlias = false): static
     {
         if ($isAlias) {

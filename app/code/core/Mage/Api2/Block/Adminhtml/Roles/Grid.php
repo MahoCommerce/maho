@@ -79,8 +79,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Grid extends Mage_Adminhtml_Block_Widget_G
 
     /**
      * Decorate 'User Type' column
-     *
-     * @param string $renderedValue Rendered value
      */
     public function decorateUserType(string $renderedValue, Mage_Api2_Model_Acl_Global_Role $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {

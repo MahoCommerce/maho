@@ -452,7 +452,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Set type instance for external
      *
-     * @param Mage_Catalog_Model_Product_Type_Abstract $instance  Product type instance
      * @param bool                                     $singleton Whether instance is singleton
      */
     public function setTypeInstance(Mage_Catalog_Model_Product_Type_Abstract $instance, bool $singleton = false): static
@@ -1433,7 +1432,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get attribute text by its code
      *
-     * @param ?string $attributeCode of the attribute
      * @return string|array<mixed>
      */
     public function getAttributeText(?string $attributeCode): array|false|string
@@ -1489,7 +1487,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @param string $code  Attribute code
      * @param mixed  $value New attribute value
-     * @param int    $store Store ID
      */
     public function addAttributeUpdate(string $code, mixed $value, int $store): void
     {

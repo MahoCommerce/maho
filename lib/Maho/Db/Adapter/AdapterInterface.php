@@ -87,7 +87,6 @@ interface AdapterInterface
     /**
      * Retrieve DDL object for new table
      *
-     * @param string|null $tableName the table name
      * @param string|null $schemaName the database or schema name
      */
     public function newTable(?string $tableName = null, ?string $schemaName = null): \Maho\Db\Ddl\Table;
@@ -587,7 +586,6 @@ interface AdapterInterface
      * Load DDL data from cache
      * Return false if cache does not exists
      *
-     * @param string $tableCacheKey the table cache key
      * @param int $ddlType          the DDL constant
      * @return DdlCacheValue|int|false
      */
@@ -647,9 +645,6 @@ interface AdapterInterface
 
     /**
      * Generate fragment of SQL, that check condition and return true or false value
-     *
-     * @param string|\Maho\Db\Expr $true          true value
-     * @param string|\Maho\Db\Expr $false         false value
      */
     public function getCheckSql(string $condition, string|\Maho\Db\Expr $true, string|\Maho\Db\Expr $false): \Maho\Db\Expr;
 
@@ -913,7 +908,6 @@ interface AdapterInterface
     /**
      * Try to find installed primary key name, if not - format new one.
      *
-     * @param string $tableName Table name
      * @return string Primary Key name
      */
     public function getPrimaryKeyName(string $tableName, ?string $schemaName = null): string;
@@ -979,7 +973,6 @@ interface AdapterInterface
      * Acquire a named lock. The lock belongs to the database of the connection, so a store on another
      * database of the same server can hold a lock with the same name.
      *
-     * @param string $lockName The name of the lock
      * @param int $timeout Timeout in seconds to wait for the lock
      * @return bool True if lock was acquired, false otherwise
      */
@@ -988,7 +981,6 @@ interface AdapterInterface
     /**
      * Release a named lock
      *
-     * @param string $lockName The name of the lock
      * @return bool True if lock was released, false otherwise
      */
     public function releaseLock(string $lockName): bool;
@@ -996,7 +988,6 @@ interface AdapterInterface
     /**
      * Check if a named lock is currently held
      *
-     * @param string $lockName The name of the lock
      * @return bool True if lock is held, false otherwise
      */
     public function isLocked(string $lockName): bool;
