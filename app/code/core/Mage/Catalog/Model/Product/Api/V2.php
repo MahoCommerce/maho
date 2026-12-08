@@ -138,7 +138,6 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Update product data
      *
-     * @param array|stdClass $productData
      * @param string|int $store
      * @throws Mage_Api_Exception
      * @throws Mage_Core_Model_Store_Exception
@@ -206,7 +205,6 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      *  Set additional data before product saved
      *
-     * @param array|stdClass $productData
      * @throws Mage_Api_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
