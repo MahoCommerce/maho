@@ -6,6 +6,8 @@
  * @package Mage_Cron
  */
 
+declare(strict_types=1);
+
 use Maho\Job\StepState;
 
 class Mage_Cron_Adminhtml_System_Tools_CronjobsController extends Mage_Adminhtml_Controller_Action

@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @template TAttribute of Mage_Eav_Model_Attribute = Mage_Eav_Model_Attribute
  *

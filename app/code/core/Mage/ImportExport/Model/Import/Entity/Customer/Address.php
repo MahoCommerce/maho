@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  * @phpstan-type AddressAttributeParams array{id: int, code: string, table: string, is_required: ?bool, rules: array<string, int|string>|null, type: string, options: array<int|string, int|string>}

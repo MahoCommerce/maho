@@ -8,6 +8,8 @@
  * @package Mage_GiftMessage
  */
 
+declare(strict_types=1);
+
 class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Giftoptions extends Mage_Adminhtml_Block_Template
 {
     /**

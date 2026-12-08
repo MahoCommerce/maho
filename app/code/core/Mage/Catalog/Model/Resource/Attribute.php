@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Eav_Model_Resource_Entity_Attribute<Mage_Catalog_Model_Resource_Eav_Attribute>
  */

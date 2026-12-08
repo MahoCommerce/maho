@@ -660,9 +660,9 @@ interface AdapterInterface
     /**
      * Returns valid IFNULL expression
      *
-     * @param string|int $value Applies when $expression is NULL
+     * @param \Maho\Db\Expr|string|int $value Applies when $expression is NULL
      */
-    public function getIfNullSql(string $expression, string|int $value = '0'): \Maho\Db\Expr;
+    public function getIfNullSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, \Maho\Db\Expr|string|int $value = '0'): \Maho\Db\Expr;
 
     /**
      * Returns an expression that is true when $left equals $right, and also when both are NULL

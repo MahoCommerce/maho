@@ -6,6 +6,8 @@
  * @package Maho_Giftcard
  */
 
+declare(strict_types=1);
+
 class Maho_Giftcard_Block_Sales_Order_Creditmemo_Totals extends Mage_Sales_Block_Order_Creditmemo_Totals
 {
     /**

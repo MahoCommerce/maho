@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @template TTotal of object
  * @phpstan-import-type TotalConfig from Mage_Sales_Model_Quote_Address_Total_Abstract

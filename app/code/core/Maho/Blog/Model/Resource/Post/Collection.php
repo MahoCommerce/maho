@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 /**
  * @method Maho_Blog_Model_Resource_Post getEntity()
  * @extends Mage_Eav_Model_Entity_Collection_Abstract<Maho_Blog_Model_Post>

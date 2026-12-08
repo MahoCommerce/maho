@@ -8,6 +8,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 /**
  * The configuration of a payment method under payment/<code>, with these keys and the other fields of the method.
  * - model: the model alias of the method

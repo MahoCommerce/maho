@@ -8,6 +8,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 class Mage_Cms_PageController extends Mage_Core_Controller_Front_Action
 {
     #[Maho\Config\Route('/cms/page/view/{page_id}', name: 'cms.page.view', requirements: ['page_id' => '\d+'])]

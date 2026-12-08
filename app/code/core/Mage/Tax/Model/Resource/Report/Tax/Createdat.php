@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 class Mage_Tax_Model_Resource_Report_Tax_Createdat extends Mage_Reports_Model_Resource_Report_Abstract
 {
     #[\Override]

@@ -8,6 +8,8 @@
  * @package Mage_CurrencySymbol
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type SymbolRow array{currencyCode: string, localeCode: string, parentSymbol: string, displayName: string, localeName: string, displaySymbol: string, inherited: bool}
  */

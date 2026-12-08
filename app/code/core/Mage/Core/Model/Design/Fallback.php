@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type FallbackScheme list<array{_package?: string, _theme?: string}>
  */

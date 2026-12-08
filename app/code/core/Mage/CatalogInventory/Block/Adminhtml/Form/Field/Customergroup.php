@@ -8,6 +8,8 @@
  * @package Mage_CatalogInventory
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Customergroup extends Mage_Core_Block_Html_Select
 {
     /**

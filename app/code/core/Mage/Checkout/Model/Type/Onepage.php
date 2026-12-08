@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type StepResult array{}|array{error: int, message: string|list<string>}
  * The fields of one step of the onepage checkout form, as the browser posts them. An array is a field with several

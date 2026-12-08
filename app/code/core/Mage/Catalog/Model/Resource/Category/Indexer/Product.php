@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * A store view with its website and the root category of its store group. root_path is the path of the root
  * category, such as 1/2.

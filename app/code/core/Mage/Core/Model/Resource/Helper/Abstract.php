@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * The options of a LIKE value, with these keys.
  * - allow_symbol_mask: true to keep _ as a wildcard

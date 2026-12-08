@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ColumnDescription from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type AttributeDefinition array{option?: AttributeOption, ...<string, scalar|null>}

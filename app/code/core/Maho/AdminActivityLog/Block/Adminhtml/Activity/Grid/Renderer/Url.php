@@ -6,6 +6,8 @@
  * @package Maho_AdminActivityLog
  */
 
+declare(strict_types=1);
+
 class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_Url extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     #[\Override]

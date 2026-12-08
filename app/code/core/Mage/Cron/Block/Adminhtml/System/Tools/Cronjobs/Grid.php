@@ -6,6 +6,8 @@
  * @package Mage_Cron
  */
 
+declare(strict_types=1);
+
 class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
     public function __construct()

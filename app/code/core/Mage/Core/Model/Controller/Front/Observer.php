@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Controller_Front_Observer
 {
     /**

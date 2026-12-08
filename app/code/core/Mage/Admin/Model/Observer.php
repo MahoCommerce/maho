@@ -8,6 +8,8 @@
  * @package Mage_Admin
  */
 
+declare(strict_types=1);
+
 class Mage_Admin_Model_Observer
 {
     public const string FLAG_NO_LOGIN = 'no-login';

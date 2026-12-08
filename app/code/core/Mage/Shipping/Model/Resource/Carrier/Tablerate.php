@@ -8,6 +8,8 @@
  * @package Mage_Shipping
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type TablerateRow array{pk: int|string, website_id: int|string, dest_country_id: string, dest_region_id: int|string, dest_zip: string, condition_name: string, condition_value: float|string, price: float|string, cost: float|string}
  * @phpstan-type TablerateImportRow array{int, string, int, string, string, float, float}

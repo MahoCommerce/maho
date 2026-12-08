@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type AttributeSetInfo from Mage_Eav_Model_Entity_Attribute_Abstract

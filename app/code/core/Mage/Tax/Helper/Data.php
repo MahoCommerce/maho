@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation

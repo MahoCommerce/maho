@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * One part of the breadcrumb of a config path that uses the email template.
  * - url: the URL of the config section, only on the parts that link to it

@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 /**
  * @template TCollection of \Maho\Data\Collection = \Maho\Data\Collection
  */

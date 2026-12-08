@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 class Mage_ImportExport_Adminhtml_ImportController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/convert/import';

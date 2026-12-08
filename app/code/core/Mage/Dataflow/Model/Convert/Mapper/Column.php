@@ -8,6 +8,8 @@
  * @package Mage_Dataflow
  */
 
+declare(strict_types=1);
+
 class Mage_Dataflow_Model_Convert_Mapper_Column extends Mage_Dataflow_Model_Convert_Mapper_Abstract
 {
     /**

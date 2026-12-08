@@ -8,6 +8,8 @@
  * @package Mage_Admin
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Admin_Model_Rules>
  */
@@ -31,7 +33,7 @@ class Mage_Admin_Model_Resource_Rules_Collection extends Mage_Core_Model_Resourc
     public function addSortByLength(): static
     {
         $length = $this->getConnection()->getLengthSql('{{resource_id}}');
-        $this->addExpressionFieldToSelect('length', $length, 'resource_id');
+        $this->addExpressionFieldToSelect('length', (string) $length, 'resource_id');
         $this->getSelect()->order('length ' . Maho\Db\Select::SQL_DESC);
 
         return $this;

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * Catalog EAV collection resource abstract model
  * Implement using different stores for retrieve attribute values

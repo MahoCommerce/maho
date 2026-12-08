@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Simplexml;
 
 use InvalidArgumentException;
@@ -321,7 +323,7 @@ class Config
      */
     public function loadFile(string|false $filePath): bool|static
     {
-        if (!strlen($filePath)) {
+        if ($filePath === false || $filePath === '') {
             return false;
         }
 

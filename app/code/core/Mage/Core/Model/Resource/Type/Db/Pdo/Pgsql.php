@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * PostgreSQL PDO DB adapter resource connection type
  *

@@ -6,6 +6,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 use lbuchs\WebAuthn\WebAuthn;
 use lbuchs\WebAuthn\Attestation\AuthenticatorData;
 

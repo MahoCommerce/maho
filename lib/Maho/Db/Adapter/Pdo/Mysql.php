@@ -3012,10 +3012,10 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Returns valid IFNULL expression
      *
-     * @param string|int $value OPTIONAL. Applies when $expression is NULL
+     * @param \Maho\Db\Expr|string|int $value OPTIONAL. Applies when $expression is NULL
      */
     #[\Override]
-    public function getIfNullSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, string|int $value = '0'): \Maho\Db\Expr
+    public function getIfNullSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, \Maho\Db\Expr|string|int $value = '0'): \Maho\Db\Expr
     {
         if ($expression instanceof \Maho\Db\Expr || $expression instanceof \Maho\Db\Select) {
             $expression = sprintf('IFNULL((%s), %s)', $expression, $value);

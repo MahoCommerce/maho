@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 use Symfony\Component\HttpFoundation\Request as SymfonyRequest;
 
 /**

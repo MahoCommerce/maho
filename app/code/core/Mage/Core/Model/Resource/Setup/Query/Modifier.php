@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * Modifier of queries, developed for backwards compatibility on MySQL,
  * while creating foreign keys

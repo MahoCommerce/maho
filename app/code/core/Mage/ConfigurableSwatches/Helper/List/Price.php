@@ -8,6 +8,8 @@
  * @package Mage_ConfigurableSwatches
  */
 
+declare(strict_types=1);
+
 class Mage_ConfigurableSwatches_Helper_List_Price extends Mage_Core_Helper_Abstract
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * The scope of the translator: the area, the locale, the store ID, and the package and the theme of the
  * translate.csv of the theme. Each value is also a part of the cache ID.

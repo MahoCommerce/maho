@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type ItemOption array{label: string, value: string|list<string>, print_value?: string, option_id?: int|string, option_type?: string, option_value?: string, custom_view?: bool}
  */

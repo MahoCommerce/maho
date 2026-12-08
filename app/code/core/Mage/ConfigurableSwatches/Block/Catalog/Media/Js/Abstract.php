@@ -8,6 +8,8 @@
  * @package Mage_ConfigurableSwatches
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ImagesFallback from Mage_ConfigurableSwatches_Helper_Mediafallback
  */

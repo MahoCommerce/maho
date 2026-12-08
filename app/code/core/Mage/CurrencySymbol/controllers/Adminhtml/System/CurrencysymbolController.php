@@ -8,6 +8,8 @@
  * @package Mage_CurrencySymbol
  */
 
+declare(strict_types=1);
+
 class Mage_CurrencySymbol_Adminhtml_System_CurrencysymbolController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/currency/symbols';

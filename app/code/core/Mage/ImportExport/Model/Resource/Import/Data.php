@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @implements IteratorAggregate<int, array{string}>
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract

@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Core_Helper_Abstract
 {
     /**

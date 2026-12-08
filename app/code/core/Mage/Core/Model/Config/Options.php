@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Config_Options extends \Maho\DataObject
 {
     public const string VAR_DIRECTORY = 'var';

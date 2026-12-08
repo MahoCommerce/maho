@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type SourceRow array<string, scalar|null>
  * @phpstan-type ArraySource array<int|string, array<int|string, scalar|null>>

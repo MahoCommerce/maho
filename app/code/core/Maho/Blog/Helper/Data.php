@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]

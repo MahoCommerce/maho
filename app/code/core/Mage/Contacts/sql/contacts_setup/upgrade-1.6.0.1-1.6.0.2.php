@@ -6,6 +6,8 @@
  * @package Mage_Contacts
  */
 
+declare(strict_types=1);
+
 /**
  * The contact-form rate limit moved into the centralized
  * `system/rate_limit/contact` so every endpoint with rate limiting lives

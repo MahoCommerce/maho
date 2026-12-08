@@ -8,6 +8,8 @@
  * @package Mage_Dataflow
  */
 
+declare(strict_types=1);
+
 class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert_Parser_Abstract
 {
     /**

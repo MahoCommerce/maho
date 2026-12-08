@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 class Mage_ImportExport_Helper_Data extends Mage_Core_Helper_Data
 {
     /**

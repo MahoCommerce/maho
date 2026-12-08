@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * The parameters of a design file or a skin URL, with these keys. The `{{skin}}` directive of the email and
  * catalog template filters passes its parameters as strings, with the url and the other keys that the template

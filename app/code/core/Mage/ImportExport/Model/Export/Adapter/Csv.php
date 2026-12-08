@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ExportRow from Mage_ImportExport_Model_Export_Adapter_Abstract
  */

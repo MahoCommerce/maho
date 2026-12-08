@@ -8,6 +8,8 @@
  * @package Mage_Tag
  */
 
+declare(strict_types=1);
+
 class Mage_Tag_Block_Popular extends Mage_Core_Block_Template
 {
     /**

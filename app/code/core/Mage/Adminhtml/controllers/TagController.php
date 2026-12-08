@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
 {
     protected function _initAction(): static

@@ -8,6 +8,8 @@
  * @package Mage_AdminNotification
  */
 
+declare(strict_types=1);
+
 class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 {
     public const string XML_FEED_URL_PATH     = 'system/adminnotification/feed_url';
@@ -116,13 +118,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     public function getFeedXml(): SimpleXMLElement
     {
-        try {
-            $data = $this->getFeedData();
-            $xml  = new SimpleXMLElement($data);
-        } catch (Exception) {
-            $xml  = new SimpleXMLElement('<?xml version="1.0" encoding="utf-8" ?><feed />');
-        }
-
-        return $xml;
+        return $this->getFeedData() ?: new SimpleXMLElement('<?xml version="1.0" encoding="utf-8" ?><feed />');
     }
 }

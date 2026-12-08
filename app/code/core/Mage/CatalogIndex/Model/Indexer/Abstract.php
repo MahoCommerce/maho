@@ -8,6 +8,8 @@
  * @package Mage_CatalogIndex
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
  */

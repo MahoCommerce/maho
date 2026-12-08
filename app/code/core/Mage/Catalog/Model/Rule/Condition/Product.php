@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Rule_Condition_Product extends Mage_Rule_Model_Condition_Product_Abstract
 {
     /**

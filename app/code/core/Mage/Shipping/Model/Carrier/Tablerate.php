@@ -8,6 +8,8 @@
  * @package Mage_Shipping
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type TablerateRow from Mage_Shipping_Model_Resource_Carrier_Tablerate
  */

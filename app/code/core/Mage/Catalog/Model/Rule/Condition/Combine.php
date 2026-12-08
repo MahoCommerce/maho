@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Rule_Condition_Combine extends Mage_Rule_Model_Condition_Combine
 {
     public function __construct()

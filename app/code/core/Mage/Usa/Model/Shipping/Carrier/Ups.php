@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type TrackingData from Mage_Usa_Model_Shipping_Carrier_Abstract
  * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract

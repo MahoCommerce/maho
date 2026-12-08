@@ -8,6 +8,8 @@
  * @package Mage_Index
  */
 
+declare(strict_types=1);
+
 use Maho\Job\StepState;
 
 /**

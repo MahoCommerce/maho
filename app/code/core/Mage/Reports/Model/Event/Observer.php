@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 class Mage_Reports_Model_Event_Observer
 {
     protected bool $_enabledReports = true;

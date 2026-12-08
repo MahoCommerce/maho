@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Child Of Mage_Adminhtml_Block_Tag_Product
  *

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const int PRICE_SCOPE_GLOBAL               = 0;

@@ -8,6 +8,8 @@
  * @package Mage_Admin
  */
 
+declare(strict_types=1);
+
 class Mage_Admin_Model_Redirectpolicy
 {
     protected ?Mage_Adminhtml_Model_Url $_urlModel = null;

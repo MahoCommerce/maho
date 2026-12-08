@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * A product that the search index reads, with the product ID, the product type code, in_stock, and the values
@@ -591,7 +593,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
                                 . ' AND t_store.store_id=?',
                             $storeId,
                         ),
-                        ['value' => $this->_unifyField($ifStoreValue, $backendType)],
+                        ['value' => $this->_unifyField((string) $ifStoreValue, $backendType)],
                     )
                     ->where('t_default.store_id=?', 0)
                     ->where('t_default.attribute_id IN (?)', $attributeIds)

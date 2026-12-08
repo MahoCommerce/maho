@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 $codes = [
     'method' => [
         'EUROPEFIRSTINTERNATIONALPRIORITY'  => 'EUROPE_FIRST_INTERNATIONAL_PRIORITY',

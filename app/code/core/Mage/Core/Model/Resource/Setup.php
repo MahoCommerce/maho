@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * An install or upgrade script of the module, with the version that it brings the module to and its path.
  * @phpstan-type SqlFile array{toVersion: string, fileName: string}

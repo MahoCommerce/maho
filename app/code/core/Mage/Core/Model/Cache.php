@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * The options of the cache, from the <global><cache> node of local.xml, with these keys. The cache ignores the
  * other keys.

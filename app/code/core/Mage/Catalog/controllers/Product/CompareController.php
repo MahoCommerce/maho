@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_Action
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  * @phpstan-type ProductAttributeParams array{id: int, code: string, for_configurable: ?bool, is_global: ?int, is_required: ?bool, is_unique: ?bool, frontend_label: array<int|string, string>|string|null, is_static: bool, apply_to: list<string>, type: string, default_value: ?string, options: array<int|string, int|string>}

@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 /**
  * One step of the progress of a shipment, as the tracking popup shows it
  * @phpstan-type TrackingEvent array{activity: string, deliverydate?: string, deliverytime?: string, deliverylocation?: string}

@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
 {
     public const string XML_NODE_REMOTE_ADDR_HEADERS  = 'global/remote_addr_headers';

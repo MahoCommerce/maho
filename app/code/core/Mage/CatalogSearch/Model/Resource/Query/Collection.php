@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -79,8 +81,8 @@ class Mage_CatalogSearch_Model_Resource_Query_Collection extends Mage_Core_Model
      */
     public function setPopularQueryFilter(array|string|null $storeIds = null): static
     {
-        $ifSynonymFor = new Maho\Db\Expr($this->getConnection()
-            ->getCheckSql("synonym_for IS NOT NULL AND synonym_for != ''", 'synonym_for', 'query_text'));
+        $ifSynonymFor = $this->getConnection()
+            ->getCheckSql("synonym_for IS NOT NULL AND synonym_for != ''", 'synonym_for', 'query_text');
 
         $this->getSelect()
             ->reset(Maho\Db\Select::FROM)

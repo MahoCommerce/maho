@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_DownloadController extends Mage_Core_Controller_Front_Action
 {
     protected bool $_downloadSent = false;

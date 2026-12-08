@@ -7,6 +7,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 $pageContent = <<<EOD
 <p style="color: #ff0000; font-weight: bold; font-size: 13px">
     Please replace this text with you Privacy Policy.

@@ -8,6 +8,8 @@
  * @package Mage_Widget
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type WidgetParameters from Mage_Widget_Model_Widget_Instance
  * @phpstan-import-type PageGroupPost from Mage_Widget_Model_Widget_Instance

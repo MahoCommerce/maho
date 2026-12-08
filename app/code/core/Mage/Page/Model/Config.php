@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 class Mage_Page_Model_Config
 {
     public const string XML_PATH_PAGE_LAYOUTS = 'global/page/layouts';

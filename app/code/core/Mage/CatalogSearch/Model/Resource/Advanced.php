@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SearchValue from Mage_CatalogSearch_Model_Advanced
  * The condition that the advanced search applies to an attribute: a value, a range with the keys from and to,

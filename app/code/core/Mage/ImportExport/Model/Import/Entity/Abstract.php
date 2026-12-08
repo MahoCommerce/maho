@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  * The parameters of an import, with these keys. The others are the fields of the import form.

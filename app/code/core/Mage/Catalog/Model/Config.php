@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 {
     public const string XML_PATH_LIST_DEFAULT_SORT_BY     = 'catalog/frontend/default_sort_by';

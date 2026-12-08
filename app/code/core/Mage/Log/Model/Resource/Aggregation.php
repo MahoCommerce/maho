@@ -8,6 +8,8 @@
  * @package Mage_Log
  */
 
+declare(strict_types=1);
+
 /**
  * The number of customers and of visitors of a store in a period.
  * @phpstan-type VisitorCounts array{customers: int, visitors: int}

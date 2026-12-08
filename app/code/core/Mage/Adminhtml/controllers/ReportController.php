@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_ReportController extends Mage_Adminhtml_Controller_Action
 {
     #[Maho\Config\Route('/admin/report/_init')]

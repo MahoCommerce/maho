@@ -7,6 +7,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
 {
     protected const string ENV_STARTS_WITH = 'MAHO_CONFIG';

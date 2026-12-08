@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Collection\Db
 {
     protected ?string $_summaryTable = null;

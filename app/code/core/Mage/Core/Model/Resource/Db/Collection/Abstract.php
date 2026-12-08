@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @template TItem of \Maho\DataObject = Mage_Core_Model_Abstract
  * @extends \Maho\Data\Collection\Db<TItem>

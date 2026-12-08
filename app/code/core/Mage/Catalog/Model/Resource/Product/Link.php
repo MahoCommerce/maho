@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * One attribute of a link type, such as position or qty.
  * - id: the link attribute ID

@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 {
     public const string LINK_TYPE_URL         = 'url';

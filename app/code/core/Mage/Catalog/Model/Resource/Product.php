@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Catalog_Model_Resource_Abstract<Mage_Catalog_Model_Product>
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface

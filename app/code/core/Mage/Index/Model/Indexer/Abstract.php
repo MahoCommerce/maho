@@ -8,6 +8,8 @@
  * @package Mage_Index
  */
 
+declare(strict_types=1);
+
 /**
  * Abstract index process class
  * Predefine list of methods required by indexer

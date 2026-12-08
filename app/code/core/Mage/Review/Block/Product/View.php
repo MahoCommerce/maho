@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
 {
     protected ?Mage_Review_Model_Resource_Review_Collection $_reviewsCollection = null;

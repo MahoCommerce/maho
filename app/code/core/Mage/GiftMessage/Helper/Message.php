@@ -8,6 +8,8 @@
  * @package Mage_GiftMessage
  */
 
+declare(strict_types=1);
+
 class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 {
     /**

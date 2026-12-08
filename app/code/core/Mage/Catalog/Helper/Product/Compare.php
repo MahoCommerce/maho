@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * The parameters of a URL that adds a product to the compare list, with these keys.
  * - product: the product ID

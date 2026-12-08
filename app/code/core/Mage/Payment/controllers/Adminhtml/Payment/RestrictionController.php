@@ -6,6 +6,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 /**
  * Payment restrictions admin controller
  */

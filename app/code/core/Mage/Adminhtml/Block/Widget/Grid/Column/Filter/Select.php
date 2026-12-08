@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * One option in a group of options of a select filter: the value, the label and an optional title
  * @phpstan-type FilterSubOption array{value: int|string|null, label: string, title?: string|null}

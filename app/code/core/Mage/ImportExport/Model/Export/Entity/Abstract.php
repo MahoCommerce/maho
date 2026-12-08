@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type ExportResult array{rows: int, value: string, type?: string}
  * The filter of an export: the value by attribute code. A date or a number attribute takes a list of the lowest and

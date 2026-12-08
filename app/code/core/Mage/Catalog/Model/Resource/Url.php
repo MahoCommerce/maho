@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * The data of a product attribute that the URL rewrite index reads.
@@ -152,7 +154,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->getCastToIntExpression($adapter->getSubstringSql(
                 $requestPathField,
                 strlen($prefix) + 1,
-                $adapter->getLengthSql($requestPathField) . ' - ' . strlen($prefix) . ' - ' . strlen($suffix),
+                $adapter->getLengthSql((string) $requestPathField) . ' - ' . strlen($prefix) . ' - ' . strlen($suffix),
             ));
         $select = $adapter->select()
             ->from($this->getMainTable(), new Maho\Db\Expr('MAX(' . $urlIncrementPartExpression . ')'))

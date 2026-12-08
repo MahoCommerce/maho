@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type OptionRender array{block: string, template: string, renderer: Mage_Core_Block_Abstract|null}
  */

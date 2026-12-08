@@ -8,6 +8,8 @@
  * @package Mage_Install
  */
 
+declare(strict_types=1);
+
 class Mage_Install_Model_Observer
 {
     #[Maho\Config\Observer('core_locale_set_locale', area: 'install')]

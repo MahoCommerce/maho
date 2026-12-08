@@ -8,6 +8,8 @@
  * @package Mage_Cron
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type CompiledJob from Mage_Cron_Helper_Data
  */

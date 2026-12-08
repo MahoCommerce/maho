@@ -6,6 +6,8 @@
  * @package Maho_Captcha
  */
 
+declare(strict_types=1);
+
 class Maho_Captcha_Model_Observer
 {
     #[Maho\Config\Observer('controller_action_predispatch_checkout_onepage_savebilling', area: 'frontend')]

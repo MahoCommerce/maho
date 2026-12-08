@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type TaxRateRow array{
  *     code: string,
@@ -456,7 +458,7 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
                 ? $this->_getWriteAdapter()->quoteInto('? BETWEEN rate.zip_from AND rate.zip_to', $rangePostcode)
                 : '1 = 0',
         );
-        $select->where($expr);
+        $select->where((string) $expr);
         $select->order('tax_calculation_rate_id');
         return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }

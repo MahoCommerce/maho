@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @template TItem of Mage_Catalog_Model_Abstract
  */

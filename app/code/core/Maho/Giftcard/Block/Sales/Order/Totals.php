@@ -6,6 +6,8 @@
  * @package Maho_Giftcard
  */
 
+declare(strict_types=1);
+
 class Maho_Giftcard_Block_Sales_Order_Totals extends Mage_Core_Block_Template
 {
     /**

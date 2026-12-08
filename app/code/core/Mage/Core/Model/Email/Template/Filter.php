@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 {
     /** Config node that lists the layout handles that the {{layout}} directive can render. */

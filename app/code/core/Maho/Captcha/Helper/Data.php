@@ -6,6 +6,8 @@
  * @package Maho_Captcha
  */
 
+declare(strict_types=1);
+
 use AltchaOrg\Altcha\Algorithm\Pbkdf2;
 use AltchaOrg\Altcha\Altcha;
 use AltchaOrg\Altcha\Challenge;

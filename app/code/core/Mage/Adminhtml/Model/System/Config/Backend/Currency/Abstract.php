@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Directory currency abstract backend model
  *
@@ -25,7 +27,7 @@ abstract class Mage_Adminhtml_Model_System_Config_Backend_Currency_Abstract exte
     protected function _getAllowedCurrencies(): ?array
     {
         if ($this->getData('groups/options/fields/allow/inherit')) {
-            return explode(',', Mage::getConfig()->getNode('currency/options/allow', $this->getScope(), $this->getScopeId()));
+            return explode(',', (string) Mage::getConfig()->getNode('currency/options/allow', $this->getScope(), $this->getScopeId()));
         }
         $allowed = $this->getData('groups/options/fields/allow/value');
         return is_array($allowed) ? $allowed : null;

@@ -6,6 +6,8 @@
  * @package Maho_Giftcard
  */
 
+declare(strict_types=1);
+
 class Maho_Giftcard_Block_Adminhtml_Sales_Order_Invoice_Totals extends Mage_Adminhtml_Block_Sales_Order_Invoice_Totals
 {
     /**

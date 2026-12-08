@@ -8,6 +8,8 @@
  * @package Mage_CatalogRule
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogRule_Model_Action_Index_Refresh
 {
     protected const int INDEX_INSERT_BATCH = 1000;
@@ -506,10 +508,10 @@ class Mage_CatalogRule_Model_Action_Index_Refresh
                 $this->_resource->getTable('catalogrule/rule_product'),
                 ['rule_id', 'customer_group_id', 'website_id'],
             )
-            ->where(new Maho\Db\Expr(((int) $timestamp) . ' >= from_time'))
+            ->where(((int) $timestamp) . ' >= from_time')
             // A CASE returning either 1 or a comparison mixes integer and boolean, which PostgreSQL
             // rejects outright; the open-ended window is a plain disjunction anyway.
-            ->where(new Maho\Db\Expr('to_time = 0 OR ' . ((int) $timestamp) . ' <= to_time'));
+            ->where('to_time = 0 OR ' . ((int) $timestamp) . ' <= to_time');
         $query = $select->insertFromSelect($this->_resource->getTable('catalogrule/rule_group_website'));
         $this->_connection->query($query);
     }

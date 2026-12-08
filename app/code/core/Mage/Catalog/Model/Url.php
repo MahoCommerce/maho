@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type RewriteData from Mage_Catalog_Model_Resource_Url
  */

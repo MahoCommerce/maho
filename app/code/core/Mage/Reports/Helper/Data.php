@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 class Mage_Reports_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string REPORT_PERIOD_TYPE_DAY    = 'day';

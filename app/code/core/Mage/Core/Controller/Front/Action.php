@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DownloadContent from Mage_Core_Controller_Varien_Action
  */

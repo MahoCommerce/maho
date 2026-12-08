@@ -8,6 +8,8 @@
  * @package Mage_Tag
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
  */

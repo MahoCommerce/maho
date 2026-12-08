@@ -8,6 +8,8 @@
  * @package Mage_Contacts
  */
 
+declare(strict_types=1);
+
 class Mage_Contacts_IndexController extends Mage_Core_Controller_Front_Action
 {
     public const string XML_PATH_ENABLED                    = Mage_Contacts_Helper_Data::XML_PATH_ENABLED;

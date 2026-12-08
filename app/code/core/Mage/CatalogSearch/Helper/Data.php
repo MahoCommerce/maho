@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 /**
  * The data that the search index keeps for a product: the values of each attribute by attribute code. A value
  * is one value, or the values of the product and of its children by product ID.

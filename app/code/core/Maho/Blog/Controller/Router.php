@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 class Maho_Blog_Controller_Router extends Mage_Core_Controller_Varien_Router_Abstract
 {
     #[Maho\Config\Observer('controller_front_init_routers')]

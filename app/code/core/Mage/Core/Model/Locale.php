@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * The names of the days of the week in the locale, in three widths. The key is the English day name in lowercase,
  * such as monday. A value is false when the formatter fails.

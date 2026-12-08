@@ -6,6 +6,8 @@
  * @package Maho_AdminActivityLog
  */
 
+declare(strict_types=1);
+
 class Maho_AdminActivityLog_Adminhtml_Adminactivitylog_LoginController extends Mage_Adminhtml_Controller_Action
 {
     #[Maho\Config\Route('/admin/adminactivitylog_login/index')]

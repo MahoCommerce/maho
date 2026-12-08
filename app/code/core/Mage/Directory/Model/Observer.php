@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Model_Observer
 {
     public const string CRON_STRING_PATH = 'crontab/jobs/currency_rates_update/schedule/cron_expr';

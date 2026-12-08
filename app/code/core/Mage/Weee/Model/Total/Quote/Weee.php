@@ -8,6 +8,8 @@
  * @package Mage_Weee
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type TotalConfig from Mage_Sales_Model_Quote_Address_Total_Abstract
  */

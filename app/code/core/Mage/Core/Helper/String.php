@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * PHPStan cannot declare a recursive alias, so the values of a nested array are mixed.
  *

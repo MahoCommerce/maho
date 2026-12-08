@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @template TItem of Mage_Catalog_Model_Product = Mage_Catalog_Model_Product
  * @extends Mage_Catalog_Model_Resource_Collection_Abstract<TItem>

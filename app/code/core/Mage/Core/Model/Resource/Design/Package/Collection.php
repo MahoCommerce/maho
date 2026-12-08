@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Resource_Design_Package_Collection extends \Maho\DataObject
 {
     /**

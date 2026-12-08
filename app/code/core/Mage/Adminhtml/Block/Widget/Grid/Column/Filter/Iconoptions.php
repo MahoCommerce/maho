@@ -11,6 +11,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type FilterSubOption from Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select
  * @phpstan-import-type IconDefinition from Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Iconoptions

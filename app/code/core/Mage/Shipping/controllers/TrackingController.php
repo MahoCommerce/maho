@@ -8,6 +8,8 @@
  * @package Mage_Shipping
  */
 
+declare(strict_types=1);
+
 class Mage_Shipping_TrackingController extends Mage_Core_Controller_Front_Action
 {
     #[Maho\Config\Route('/shipping/tracking/ajax', name: 'shipping.tracking.ajax')]

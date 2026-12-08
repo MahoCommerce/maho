@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_Model_Resource_Product_Collection
 {
     /**
@@ -26,7 +28,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
     public function addSearchFilter(?string $query): static
     {
         $this->_searchQuery = $query;
-        $this->addFieldToFilter('entity_id', ['in' => new Maho\Db\Expr($this->_getSearchEntityIdsSql($query))]);
+        $this->addFieldToFilter('entity_id', ['in' => new Maho\Db\Expr((string) $this->_getSearchEntityIdsSql($query))]);
         return $this;
     }
 
@@ -91,7 +93,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
                 if ($attribute->getBackendType() == 'static') {
                     $selects[] = $this->getConnection()->select()
                         ->from($table, 'entity_id')
-                        ->where($resHelper->getCILike($attributeCode, $this->_searchQuery, $likeOptions));
+                        ->where((string) $resHelper->getCILike($attributeCode, $this->_searchQuery, $likeOptions));
                 } else {
                     $tables[$table][] = $attribute->getId();
                 }
@@ -112,7 +114,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
                 )
                 ->where('t1.attribute_id IN (?)', $attributeIds)
                 ->where('t1.store_id = ?', 0)
-                ->where($resHelper->getCILike($ifValueId, $this->_searchQuery, $likeOptions));
+                ->where((string) $resHelper->getCILike($ifValueId, $this->_searchQuery, $likeOptions));
         }
 
         $sql = $this->_getSearchInOptionSql($query);
@@ -178,7 +180,7 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
             ->join(['a' => $attributesTable], 'o.attribute_id=a.attribute_id', [])
             ->where('d.store_id=0')
             ->where('o.attribute_id IN (?)', $attributeIds)
-            ->where($resHelper->getCILike($ifValue, $this->_searchQuery, ['position' => 'any']));
+            ->where((string) $resHelper->getCILike($ifValue, $this->_searchQuery, ['position' => 'any']));
 
         $options = $this->getConnection()->fetchAll($select);
         if (empty($options)) {

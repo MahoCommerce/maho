@@ -8,6 +8,8 @@
  * @package Mage_Wishlist
  */
 
+declare(strict_types=1);
+
 class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
 {
     /**

@@ -6,6 +6,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 class Mage_Payment_Model_Restriction extends Mage_Core_Model_Abstract
 {
     public const int STATUS_ENABLED = 1;

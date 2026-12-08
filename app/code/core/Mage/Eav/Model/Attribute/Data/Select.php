@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type InputValue from Mage_Eav_Model_Attribute_Data_Abstract
  * @phpstan-import-type OutputValue from Mage_Eav_Model_Attribute_Data_Abstract

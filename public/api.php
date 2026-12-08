@@ -8,6 +8,8 @@
  * @package Mage
  */
 
+declare(strict_types=1);
+
 define('MAHO_ROOT_DIR', dirname(__DIR__));
 define('MAHO_PUBLIC_DIR', __DIR__);
 

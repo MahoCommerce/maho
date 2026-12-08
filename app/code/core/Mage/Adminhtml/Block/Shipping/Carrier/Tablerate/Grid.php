@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Shipping carrier table rate grid block
  * WARNING: This grid used for export table rates

@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_CatalogController extends Mage_Rss_Controller_Abstract
 {
     #[Maho\Config\Route('/rss/catalog/new', name: 'rss.catalog.new', methods: ['GET'])]

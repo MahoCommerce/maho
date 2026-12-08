@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract<Mage_Catalog_Model_Product>
  */

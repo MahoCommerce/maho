@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Order_Total_Config_Base<Mage_Sales_Model_Order_Invoice_Total_Abstract>
  */

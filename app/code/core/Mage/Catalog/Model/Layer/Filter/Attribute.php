@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type FilterItemData from Mage_Catalog_Model_Layer_Filter_Abstract
  */

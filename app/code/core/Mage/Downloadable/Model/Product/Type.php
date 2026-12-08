@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ProductOptions from Mage_Sales_Model_Order_Item
  */

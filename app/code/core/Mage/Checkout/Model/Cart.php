@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 /**
  * The fields of one item of the cart form, as the browser posts them, with these keys.
  * - qty: the quantity that the customer typed. suggestItemsQty() replaces it with the quantity that the stock allows.

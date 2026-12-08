@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type AdditionalField from Mage_Adminhtml_Block_Widget_Grid_Massaction_Item_Additional_Interface
  * One action of the mass action select of a grid, with these keys.

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Block_Order_Invoice_Items extends Mage_Sales_Block_Items_Abstract
 {
     /**

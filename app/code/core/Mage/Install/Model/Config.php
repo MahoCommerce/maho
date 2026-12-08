@@ -8,6 +8,8 @@
  * @package Mage_Install
  */
 
+declare(strict_types=1);
+
 class Mage_Install_Model_Config extends Maho\Simplexml\Config
 {
     public const string XML_PATH_WIZARD_STEPS     = 'wizard/steps';

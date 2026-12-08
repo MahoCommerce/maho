@@ -8,6 +8,8 @@
  * @package Mage_Rating
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Rating_Model_Rating>

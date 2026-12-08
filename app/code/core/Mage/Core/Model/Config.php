@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * A module of the configuration. depends holds the names of the modules that it depends on, as keys.
  * @phpstan-type ModuleDepends array{module: string, depends: array<string, true>, active: bool}

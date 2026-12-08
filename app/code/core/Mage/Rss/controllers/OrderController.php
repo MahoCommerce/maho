@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_OrderController extends Mage_Rss_Controller_Abstract
 {
     #[Maho\Config\Route('/rss/order/new', name: 'rss.order.new', methods: ['GET'])]

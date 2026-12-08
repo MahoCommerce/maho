@@ -8,6 +8,8 @@
  * @package Mage_CatalogInventory
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ProductQty from Mage_CatalogInventory_Model_Stock
  */

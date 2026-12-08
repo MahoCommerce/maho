@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 {
     public const string CUSTOMER_ID_SESSION_NAME = 'customerId';

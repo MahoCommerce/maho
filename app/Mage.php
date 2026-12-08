@@ -8,6 +8,8 @@
  * @package Mage
  */
 
+declare(strict_types=1);
+
 use Monolog\Level;
 
 /**

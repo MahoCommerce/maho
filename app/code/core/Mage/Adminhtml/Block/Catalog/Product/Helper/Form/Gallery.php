@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Data\Form\Element\AbstractElement
 {
     #[\Override]

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Form element dependencies mapper
  * Assumes that one element may depend on other element values with the ability to create complex conditions

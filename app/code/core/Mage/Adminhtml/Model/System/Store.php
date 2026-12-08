@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * An option of a store view select: the empty option (''), the "All Store Views" option (0), a website with an
  * empty list, or a store group with the list of its store views. The value of a store view is its ID.

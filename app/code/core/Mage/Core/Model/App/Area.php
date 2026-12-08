@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_App_Area
 {
     public const string AREA_GLOBAL   = 'global';

@@ -8,6 +8,8 @@
  * @package Mage_Tag
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Tag_Model_Tag>
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface

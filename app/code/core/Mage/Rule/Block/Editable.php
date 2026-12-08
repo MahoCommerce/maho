@@ -8,6 +8,8 @@
  * @package Mage_Rule
  */
 
+declare(strict_types=1);
+
 class Mage_Rule_Block_Editable extends Mage_Core_Block_Abstract implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**

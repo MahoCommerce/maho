@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
 {
     protected ?Mage_Review_Model_Resource_Review_Product_Collection $_collection = null;

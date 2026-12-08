@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 /**
  * A bundle option of an order item, as Mage_Bundle_Model_Product_Type::getOrderOptions() stores it in the product
  * options, with these keys. The order keeps the values in the type that they had when the customer placed it.

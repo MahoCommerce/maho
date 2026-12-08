@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
 {
     #[\Override]

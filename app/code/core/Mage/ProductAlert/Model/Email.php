@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 {
     public const string XML_PATH_EMAIL_PRICE_TEMPLATE = 'catalog/productalert/email_price_template';

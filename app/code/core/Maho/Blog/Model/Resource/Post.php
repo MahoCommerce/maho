@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
 {
     protected string $_storeTable;

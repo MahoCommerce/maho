@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  * @phpstan-type NewSku array{entity_id: ?int, type_id: string, attr_set_id: int, attr_set_code: string}

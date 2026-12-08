@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Catalog_Model_Resource_Abstract<Mage_Catalog_Model_Category>
  * @phpstan-import-type BindValue from \Maho\Db\Adapter\AdapterInterface

@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
  *
