@@ -162,9 +162,15 @@ it('uses the item store to display fixed tax when an extension supplies no quote
         $admin->setConfig($path, '1');
         $app->setCurrentStore($admin);
 
-        $item = new class extends Mage_Sales_Model_Quote_Item {
+        $item = new class extends Mage_Sales_Model_Quote_Item_Abstract {
             #[\Override]
             public function getQuote(): ?Mage_Sales_Model_Quote
+            {
+                return null;
+            }
+
+            #[\Override]
+            public function getOptionByCode(string $code): ?Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
             {
                 return null;
             }
