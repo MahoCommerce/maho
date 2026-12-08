@@ -200,13 +200,13 @@ abstract class CrudResource extends Resource
      * Filter CMS content directives ({{media}}, {{block}}, {{config}}, etc.)
      * using the core CMS template filter.
      */
-    public static function filterContent(string $content): string
+    public static function filterContent(string $content, ?int $storeId = null): string
     {
         if ($content === '') {
             return '';
         }
 
-        $storeId = Service\StoreContext::getStoreId();
+        $storeId ??= Service\StoreContext::getStoreId();
 
         // Strip {{widget}} directives, they instantiate theme blocks that
         // typically need layout/session context (wishlist, minicart, viewed

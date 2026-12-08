@@ -177,7 +177,10 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
 
         $agreements = [];
         foreach (Mage::getService('checkout/agreement')->getActive((int) $storeId, Mage_Checkout_Model_Agreement::LOCATION_CHECKOUT) as $_a) {
-            $agreements[] = $this->_getAttributes($_a, 'quote_agreement');
+            $agreements[] = Mage::app()->withStore((int) $storeId, fn(): array => $this->_getAttributes(
+                \Mage\Checkout\Api\CheckoutAgreementProvider::resolveDirectives($_a, (int) $storeId),
+                'quote_agreement',
+            ));
         }
 
         return $agreements;
