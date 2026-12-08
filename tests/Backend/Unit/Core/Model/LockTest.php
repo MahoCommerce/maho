@@ -10,6 +10,36 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
+it('forgets a database lock after its server connection closes', function (): void {
+    $first = $this->createMock(Doctrine\DBAL\Connection::class);
+    $first->method('isConnected')->willReturn(false);
+    $second = $this->createMock(Doctrine\DBAL\Connection::class);
+    $second->method('isConnected')->willReturn(true);
+    $adapter = $this->createMock(Maho\Db\Adapter\Pdo\Mysql::class);
+    $adapter->expects($this->exactly(2))->method('getLock')->willReturn(true);
+    $adapter->method('getConnection')->willReturnOnConsecutiveCalls($first, $second);
+    $adapter->expects($this->once())->method('releaseLock')->willReturn(true);
+    $manager = new class ($adapter) extends Mage_Core_Model_Lock {
+        public function __construct(private readonly Maho\Db\Adapter\AdapterInterface $adapter) {}
+
+        #[\Override]
+        protected function _useDbBackend(): bool
+        {
+            return true;
+        }
+
+        #[\Override]
+        protected function _getConnection(): Maho\Db\Adapter\AdapterInterface
+        {
+            return $this->adapter;
+        }
+    };
+
+    expect($manager->acquire('core_lock_closed_session'))->toBeTrue()
+        ->and($manager->acquire('core_lock_closed_session'))->toBeTrue()
+        ->and($manager->release('core_lock_closed_session'))->toBeTrue();
+});
+
 afterEach(function () {
     Mage::getConfig()->setNode(Mage_Core_Model_Lock::XML_PATH_BACKEND, 'file');
 });

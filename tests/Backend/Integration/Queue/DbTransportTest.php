@@ -89,6 +89,52 @@ it('claims a message atomically so a second consumer gets nothing', function () 
     expect([...$transport->get()])->toHaveCount(0);
 });
 
+it('keeps worker acknowledgements outside business transactions', function (): void {
+    QueueManager::dispatch(makeEmailMessage());
+    $transport = QueueManager::dbTransport();
+    $envelope = [...$transport->get()][0];
+
+    $adapter = queueAdapter();
+    $adapter->beginTransaction();
+    try {
+        expect(fn() => $transport->ack($envelope))->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
+    } finally {
+        $adapter->rollBack();
+    }
+    expect(fetchQueueRows()[0]['status'])->toBe(DbTransport::STATUS_PROCESSING);
+    $transport->ack($envelope);
+    expect(fetchQueueRows())->toBe([]);
+});
+
+it('keeps worker claims outside business transactions', function (): void {
+    QueueManager::dispatch(makeEmailMessage());
+    $transport = QueueManager::dbTransport();
+
+    $adapter = queueAdapter();
+    $adapter->beginTransaction();
+    try {
+        expect(fn() => [...$transport->get()])->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
+    } finally {
+        $adapter->rollBack();
+    }
+    expect(fetchQueueRows()[0]['status'])->toBe(DbTransport::STATUS_PENDING);
+});
+
+it('keeps worker rejections outside business transactions', function (): void {
+    QueueManager::dispatch(makeEmailMessage());
+    $transport = QueueManager::dbTransport();
+    $envelope = [...$transport->get()][0];
+
+    $adapter = queueAdapter();
+    $adapter->beginTransaction();
+    try {
+        expect(fn() => $transport->reject($envelope))->toThrow(\Symfony\Component\Messenger\Exception\TransportException::class);
+    } finally {
+        $adapter->rollBack();
+    }
+    expect(fetchQueueRows()[0]['status'])->toBe(DbTransport::STATUS_PROCESSING);
+});
+
 it('honors the dispatch delay via available_at', function () {
     QueueManager::dispatch(makeEmailMessage(), delaySeconds: 3600);
 
@@ -168,7 +214,7 @@ it('lets a dedupe key be dispatched again once its claim is abandoned', function
 it('never dedupes a failure-transport send against a live chain of the same key', function () {
     QueueManager::dispatch(makeEmailMessage(), dedupeKey: 'abc');
 
-    $envelope = (new Envelope(makeEmailMessage()))->with(
+    $envelope = new Envelope(makeEmailMessage())->with(
         new TransportMessageIdStamp('1712345678901-0'),
         new RedeliveryStamp(0),
         new SentToFailureTransportStamp('origin'),
@@ -183,7 +229,7 @@ it('never dedupes a failure-transport send against a live chain of the same key'
 });
 
 it('inserts a failure-transport send as a failed row instead of updating by the foreign message id', function () {
-    $envelope = (new Envelope(makeEmailMessage()))->with(
+    $envelope = new Envelope(makeEmailMessage())->with(
         new TransportMessageIdStamp('1712345678901-0'),
         new RedeliveryStamp(0),
         new SentToFailureTransportStamp('origin'),

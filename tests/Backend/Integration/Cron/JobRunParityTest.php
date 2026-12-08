@@ -109,6 +109,7 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
+    Maho\Db\TransactionCleanup::rollBackOpenTransactions(Mage::getSingleton('core/resource'));
     Mage::getModel('cron/schedule')->getCollection()->addFieldToFilter('job_code', CRON_PARITY_JOB)->walk('delete');
 });
 
@@ -205,6 +206,25 @@ it('records the error of a job and frees the lock after it', function (): void {
         ->and($schedules[0]->getMessages())->toBe('cron parity failure')
         ->and(Mage::getSingleton('core/lock')->isHeld('cron.job.' . CRON_PARITY_JOB))->toBeFalse();
 });
+
+it('records a failure and restores transactions when the started callback fails', function (bool $throws): void {
+    $service = Mage::getService('cron/job');
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+
+    expect(fn() => $service->run(CRON_PARITY_JOB, function () use ($connection, $throws): void {
+        $connection->beginTransaction();
+        if ($throws) {
+            throw new RuntimeException('Started callback failed');
+        }
+    }))->toThrow($throws ? RuntimeException::class : LogicException::class);
+
+    $schedules = cronParitySchedules();
+    expect($connection->getTransactionLevel())->toBe(0)
+        ->and(CronParity_Model_Job::$runs)->toBe(0)
+        ->and($schedules)->toHaveCount(1)
+        ->and($schedules[0]->getStatus())->toBe(Mage_Cron_Model_Schedule::STATUS_ERROR)
+        ->and(Mage::getSingleton('core/lock')->isHeld('cron.job.' . CRON_PARITY_JOB))->toBeFalse();
+})->with([false, true]);
 
 it('does not start a second run of a job while the first one runs', function (): void {
     /** @var Mage_Cron_Service_Job $service */

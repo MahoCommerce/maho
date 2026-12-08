@@ -15,23 +15,38 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::linkFilter', function () {
     });
 
     it('preserves UTF-8 multi-byte characters when content contains a link', function () {
-        // Regression: loadHTML() without an encoding hint defaulted to ISO-8859-1
-        // and mangled UTF-8 (e.g. "ö" -> "&Atilde;&para;"), corrupting stored
-        // content via _beforeSave(). The bug only triggered when an <a> tag was
-        // present, since the no-link early return skips the DOMDocument round-trip.
+        // Regression: DOMDocument::loadHTML() read the input as ISO-8859-1 and wrote "ö" as "&Atilde;&para;"
         $result = $this->filter->linkFilter('<div>Grüße ö</div><a href="x">l</a>');
 
-        // An older libxml writes "ü" as &uuml;, a newer one as the character itself
-        expect(html_entity_decode($result, ENT_QUOTES | ENT_HTML5, 'UTF-8'))->toContain('<div>Grüße ö</div>')
-            ->and($result)->not->toContain('&Atilde;')
-            ->and($result)->not->toContain('Ã');
+        expect($result)->toBe('<div>Grüße ö</div><a href="x" rel="noopener noreferrer" target="_blank">l</a>');
     });
 
-    it('does not leave the injected XML processing instruction in the output', function () {
-        $result = $this->filter->linkFilter('<div>ö</div><a href="x">l</a>');
+    it('removes the document wrapper and keeps the head content', function () {
+        $result = $this->filter->linkFilter(
+            '<!DOCTYPE html><html><head><style>p{color:red}</style></head><body><p><a href="x">l</a></p></body></html>',
+        );
 
-        // A newer libxml keeps the instruction as the comment <!--?xml ...-->
-        expect($result)->not->toContain('?xml');
+        expect($result)->toBe('<style>p{color:red}</style><p><a href="x" rel="noopener noreferrer" target="_blank">l</a></p>');
+    });
+
+    it('returns a full document when the wrapper stays', function () {
+        $result = $this->filter->linkFilter('<p>ö <a href="x">l</a></p>', false);
+
+        expect($result)->toBe(
+            '<html><head></head><body><p>ö <a href="x" rel="noopener noreferrer" target="_blank">l</a></p></body></html>',
+        );
+    });
+
+    it('reads a full document as UTF-8 when a meta tag declares another charset', function () {
+        $result = $this->filter->linkFilter('<meta charset="shift_jis"><a href="x">Grüße €</a>', false);
+
+        expect($result)->toContain('<a href="x" rel="noopener noreferrer" target="_blank">Grüße €</a>');
+    });
+
+    it('keeps the rel values that a link already has', function () {
+        $result = $this->filter->linkFilter('<a href="x" rel="nofollow noopener">l</a>');
+
+        expect($result)->toContain('rel="nofollow noopener noreferrer"');
     });
 
     it('adds safe rel and target attributes to links', function () {
@@ -276,7 +291,7 @@ describe('Mage_Core_Model_Input_Filter_MaliciousCode::filterPreservingDirectives
     });
 
     it('preserves a directive even when the link filter runs', function () {
-        // linkFilter() round-trips through DOMDocument, so the mask token has to survive that too.
+        // linkFilter() parses and serializes the HTML, so the mask token has to survive that too.
         $result = $this->filter->filterPreservingDirectives(
             '<p><img src="{{media url="wysiwyg/a.webp"}}" alt=""></p><a href="/x">l</a>',
             true,

@@ -220,7 +220,6 @@
 "How long browsers should remember to use HTTPS. Default: 31536000 (1 year)","How long browsers should remember to use HTTPS. Default: 31536000 (1 year)"
 "How many links to display at once.","How many links to display at once."
 "HSTS Max Age (seconds)","HSTS Max Age (seconds)"
-"HTML filtration has failed.","HTML filtration has failed."
 "HTML Head","HTML Head"
 "HTML tags are not allowed","HTML tags are not allowed"
 "ID","ID"
