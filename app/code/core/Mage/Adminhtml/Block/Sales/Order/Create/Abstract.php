@@ -66,7 +66,7 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Abstract extends Mage_Adm
     /**
      * Retrieve formatted price
      */
-    public function formatPrice(?float $value): float|string
+    public function formatPrice(?float $value): string
     {
         return $this->getStore()->formatPrice($value);
     }

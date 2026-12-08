@@ -87,7 +87,7 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getStore(): ?Mage_Core_Model_Store
+    public function getStore(): Mage_Core_Model_Store
     {
         if ($this->getOrder()) {
             return $this->getOrder()->getStore();

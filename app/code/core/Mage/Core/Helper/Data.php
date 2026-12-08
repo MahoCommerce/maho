@@ -125,7 +125,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
         return self::currency($value, true, $includeContainer);
     }
 
-    public function formatPrice(float $price, bool $includeContainer = true): float|string
+    public function formatPrice(float $price, bool $includeContainer = true): string
     {
         return Mage::app()->getStore()->formatPrice($price, $includeContainer);
     }

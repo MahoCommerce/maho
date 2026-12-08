@@ -894,12 +894,12 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     /**
      * Format price with currency filter (taking rate into consideration)
      */
-    public function formatPrice(float|int|string|null $price, bool $includeContainer = true): float|string
+    public function formatPrice(float|int|string|null $price, bool $includeContainer = true): string
     {
         if ($this->getCurrentCurrency()) {
             return $this->getCurrentCurrency()->format($price, [], $includeContainer);
         }
-        return $price;
+        return (string) $price;
     }
 
     /**

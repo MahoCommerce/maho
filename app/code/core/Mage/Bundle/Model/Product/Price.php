@@ -633,7 +633,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         ?Mage_Core_Model_Store $wId = null,
         ?Mage_Customer_Model_Group $gId = null,
         string|int|null $productId = null,
-    ): float|true {
+    ): float {
         $resource = Mage::getResourceSingleton('bundle/bundle');
         $selectionResource = Mage::getResourceSingleton('bundle/selection');
         $productPriceTypeId = Mage::getSingleton('eav/entity_attribute')->getIdByCode(
@@ -784,7 +784,7 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         ?string $specialPriceFrom,
         ?string $specialPriceTo,
         Mage_Core_Model_Store|int|null $store = null,
-    ): ?float {
+    ): float {
         if (!is_null($specialPrice) && $specialPrice != false) {
             if (Mage::app()->getLocale()->isStoreDateInInterval($store, $specialPriceFrom, $specialPriceTo)) {
                 $specialPrice = Mage::app()->getStore()->roundPrice($finalPrice * $specialPrice / 100);

@@ -72,6 +72,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_History extends Mage_Adminhtml_Block
     #[\Override]
     public function escapeHtml(array|string|int|float|false|null $data, ?array $allowedTags = null): array|string|null
     {
-        return Mage::helper('adminhtml/sales')->escapeHtmlWithLinks($data, $allowedTags);
+        if (is_array($data)) {
+            return parent::escapeHtml($data, $allowedTags);
+        }
+        return Mage::helper('adminhtml/sales')->escapeHtmlWithLinks(is_scalar($data) ? (string) $data : null, $allowedTags);
     }
 }
