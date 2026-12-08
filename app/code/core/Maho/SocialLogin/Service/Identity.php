@@ -216,7 +216,7 @@ class Maho_SocialLogin_Service_Identity
             ->setForceConfirmed()
             // The customer fills the required profile fields after the sign-up, see finish()
             ->setDeferRequiredProfile();
-        $customer->setPassword(Mage::helper('core')->getRandomString(32));
+        $customer->setPassword($customer->generatePassword(32));
 
         return Mage::getService('customer/customer')->registerFromProvider($customer, $storeId);
     }

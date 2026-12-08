@@ -349,7 +349,7 @@ class Mage_Customer_Service_Customer
 
         $isPasswordless = $customer->getPassword() === '' && $this->isPasswordless();
         if ($isPasswordless) {
-            $password = Mage::helper('core')->getRandomString(32);
+            $password = $customer->generatePassword(32);
             $customer->setPassword($password)->setPasswordConfirmation($password);
         }
         $this->validateNew($customer, $storeId);
