@@ -215,7 +215,7 @@ abstract class CrudResource extends Resource
         // rendering at the storefront layer.
         $content = preg_replace('/\{\{widget\b[^}]*\}\}/', '', (string) $content);
 
-        // Resolve {{block type="cms/block" block_id="..."}} directives inline
+        // Resolve {{block type="cms/block" block_id="..."}} and {{block id="..."}} inline
         // by loading the referenced CMS block directly, NOT via Maho's block
         // rendering pipeline, which calls Mage_Core_Block_Abstract::_saveCache()
         // → $session->getSessionName() → null deref in the API context
@@ -247,7 +247,7 @@ abstract class CrudResource extends Resource
     }
 
     /**
-     * Recursively inline {{block type="cms/block" block_id="..."}} directives
+     * Recursively inline the {{block}} directives that name a CMS block
      * by loading the referenced CMS block content from the database. Avoids
      * Maho's block rendering pipeline (which crashes in no-session contexts).
      *
@@ -265,26 +265,21 @@ abstract class CrudResource extends Resource
         if ($depth >= 5 || !str_contains($content, '{{block')) {
             return $content;
         }
-        // Match {{block type="cms/block" block_id="foo"}} with attrs in any order,
-        // single- or double-quoted, with optional whitespace.
-        $pattern = '/\{\{block\s+(?:[^}]*?\btype=(["\'])cms\/block\1[^}]*?\bblock_id=(["\'])([^"\']+)\2'
-                 . '|[^}]*?\bblock_id=(["\'])([^"\']+)\4[^}]*?\btype=(["\'])cms\/block\5)[^}]*\}\}/';
         return preg_replace_callback(
-            $pattern,
+            '/\{\{block(\s[^}]*)\}\}/',
             static function (array $m) use ($storeId, $seen, $depth): string {
-                // PHP truncates trailing unmatched captures, so $m[3] always
-                // exists (empty when the second alternation matched) while
-                // $m[5] is only set for the second one. Whichever alternation
-                // matched, its block_id capture is non-empty.
-                $identifier = $m[3] !== '' ? $m[3] : ($m[5] ?? '');
-                if (isset($seen[$identifier])) {
+                $blockId = self::getCmsBlockId($m[1]);
+                if ($blockId === null) {
+                    return $m[0];
+                }
+                if (isset($seen[$blockId])) {
                     return '';
                 }
-                $seen[$identifier] = true;
+                $seen[$blockId] = true;
                 try {
                     $block = \Mage::getModel('cms/block')
                         ->setStoreId((int) $storeId)
-                        ->load($identifier, 'identifier');
+                        ->load($blockId);
                     if (!$block->getIsActive() || !$block->getContent()) {
                         return '';
                     }
@@ -302,6 +297,23 @@ abstract class CrudResource extends Resource
             },
             $content,
         ) ?? $content;
+    }
+
+    /**
+     * Return the CMS block that the parameters of a {{block}} directive name, as an identifier or a numeric ID.
+     * Return null for another block type. As on the storefront, type="cms/block" takes block_id, and no type takes id.
+     */
+    private static function getCmsBlockId(string $parameters): ?string
+    {
+        $tokenizer = new \Maho\Filter\Template\Tokenizer\Parameter();
+        $tokenizer->setString($parameters);
+        $values = $tokenizer->tokenize();
+        if (isset($values['type'])) {
+            $blockId = $values['type'] === 'cms/block' ? ($values['block_id'] ?? '') : '';
+        } else {
+            $blockId = $values['id'] ?? '';
+        }
+        return $blockId === '' ? null : $blockId;
     }
 
     /**

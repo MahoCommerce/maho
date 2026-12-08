@@ -136,7 +136,9 @@ A customer who asks by letter or by phone gets a request from the **Privacy** ta
 
 Each save of **Sales > Terms and Conditions** that changes the name, the checkbox text or the content makes a new version. The store keeps the text of each version, also after you delete the terms. The edit page lists the versions with the number of acceptances of each.
 
-An HTML text can hold the directives of CMS pages. For example, `{{store url="privacy-policy"}}` links the page of the store view that shows the text. A directive that loads a static block or a widget shows the current content of that block. A change to that content does not make a new version.
+An HTML text can hold the directives of CMS pages. For example, `<a href="{{store url="privacy-policy"}}">privacy policy</a>` links the page of the store view that shows the text. A directive that loads a static block or a widget shows the current content of that block. A change to that content does not make a new version.
+
+The version keeps the directive, not the content of the block or the widget. After a change to that content, the store cannot show the text that the customer accepted. Put the text that must stay as proof in the terms and conditions, not in a block.
 
 The **Placement and Consent** box of the edit page has three settings:
 
