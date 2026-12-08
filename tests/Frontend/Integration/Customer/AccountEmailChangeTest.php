@@ -56,7 +56,8 @@ beforeEach(function () {
         ->setLastname('Change')
         ->setPassword('Password123!');
     $this->customer->save();
-    Mage::getSingleton('customer/session')->setCustomerAsLoggedIn($this->customer);
+    // A request loads the customer of the session: the password check reads the hash from the loaded data
+    Mage::getSingleton('customer/session')->setCustomerAsLoggedIn(Mage::getModel('customer/customer')->load($this->customer->getId()));
 });
 
 afterEach(function () {
