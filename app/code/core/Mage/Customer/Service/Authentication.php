@@ -489,6 +489,19 @@ class Mage_Customer_Service_Authentication
     }
 
     /**
+     * Confirm the account of $customer, whose email a sign-in proved without the password: a magic link or a social
+     * sign-in. The person who chose the password of a pending account did not prove the email, so the password of a
+     * pending account changes to a random one.
+     */
+    public function confirmBySignIn(Customer $customer): Customer
+    {
+        if ($customer->getConfirmation()) {
+            $customer->setPassword($customer->generatePassword(32));
+        }
+        return $this->confirmVerified($customer);
+    }
+
+    /**
      * Return the customer of the magic login link $token to log in, and invalidate the link, for a client with a
      * session. A customer who uses 2FA gets Mage_Customer_Exception_SecondFactorRequired after the link is invalid:
      * the client keeps the customer ID of the exception in its session and asks for the code.
@@ -504,7 +517,7 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         string $token,
     ): Customer {
-        $customer = $this->findByMagicLinkToken($token);
+        $customer = $this->confirmBySignIn($this->findByMagicLinkToken($token));
         $customer->clearMagicLinkToken()->save();
         return $this->authenticateVerified($customer);
     }
@@ -528,7 +541,7 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         ?string $twofaCode = null,
     ): Customer {
-        $customer = $this->authenticateVerified($this->findByMagicLinkToken($token), $twofaCode);
+        $customer = $this->authenticateVerified($this->confirmBySignIn($this->findByMagicLinkToken($token)), $twofaCode);
         $customer->clearMagicLinkToken()->save();
         return $customer;
     }

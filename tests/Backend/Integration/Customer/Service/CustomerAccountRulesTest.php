@@ -530,6 +530,20 @@ it('logs in with a magic link one time, and keeps the link when the 2FA code is 
         ->and(fn() => $this->auth->authenticateByMagicLink($token, \OTPHP\TOTP::createFromSecret($secret, new \Maho\UtcClock())->now()))->toThrow(Mage_Core_Exception::class);
 });
 
+it('confirms a pending account that logs in with a magic link, and replaces the password that nobody proved', function () {
+    Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
+    $customer = accountRulesCustomer(['confirmation' => 'key-123']);
+    $token = Mage::helper('core')->getRandomString(32);
+    $customer->setRpToken(hash('sha256', $token))->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->save();
+
+    $loggedIn = $this->auth->authenticateByMagicLink($token);
+
+    $saved = Mage::getModel('customer/customer')->load($customer->getId());
+    expect((int) $loggedIn->getId())->toBe((int) $customer->getId())
+        ->and($saved->getConfirmation())->toBeNull()
+        ->and($saved->validatePassword(ACCOUNT_RULES_PASSWORD))->toBeFalse();
+});
+
 it('confirms an account and turns 2FA on through the API operations', function () {
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Authentication::XML_PATH_ALLOW_2FA, '1');
     $pending = accountRulesCustomer(['confirmation' => 'key-123']);
