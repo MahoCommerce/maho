@@ -497,7 +497,7 @@ class Mage_Checkout_Model_Type_Onepage
     protected function _involveNewCustomer(): static
     {
         $customer = $this->getQuote()->getCustomer();
-        if ($customer->isConfirmationRequired() && $customer->getConfirmation()) {
+        if ($customer->getConfirmation()) {
             $url = Mage::helper('customer')->getEmailConfirmationUrl($customer->getEmail());
             $this->getCustomerSession()->addSuccess(
                 Mage::helper('customer')->__('Account confirmation is required. Please, check your e-mail for confirmation link. To resend confirmation email please %s.'),

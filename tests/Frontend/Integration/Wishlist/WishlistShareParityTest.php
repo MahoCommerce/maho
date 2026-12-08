@@ -102,7 +102,6 @@ beforeEach(function () {
     Mage::register(Mage_Core_Model_Session_Abstract::REGISTRY_KEY, $session);
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $store = Mage::app()->getStore();
-    $store->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
     $store->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '1');
     $store->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_SHARE_RATE_LIMIT, '10');
     // The test sends no email
@@ -112,6 +111,7 @@ beforeEach(function () {
     Mage::getSingleton('wishlist/session')->getMessages(true);
 
     $this->customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) $store->getWebsiteId())
         ->setEmail('wishlist-share-' . uniqid() . '@example.com')
         ->setFirstname('Jane')

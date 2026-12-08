@@ -166,7 +166,6 @@ beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '1');
     Mage::app()->getStore()->setConfig(Mage_Checkout_Helper_Cart::XML_PATH_REDIRECT_TO_CART, '0');
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
 
     $this->products = [];
     $this->useProduct = function (bool $inStock = true): void {
@@ -177,6 +176,7 @@ beforeEach(function () {
     ($this->useProduct)();
 
     $this->customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId(1)
         ->setEmail('wishlist-item-' . uniqid() . '@example.com')
         ->setFirstname('Jane')

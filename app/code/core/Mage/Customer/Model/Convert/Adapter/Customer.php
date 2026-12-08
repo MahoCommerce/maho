@@ -378,7 +378,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
                     // if customer is new, create default values first
                     if (!$model->getId()) {
                         $new = true;
-                        $model->save();
+                        $model->setForceConfirmed()->save();
                     }
                     if (!$new || $storeId !== 0) {
                         $model->save();
@@ -671,6 +671,9 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
         }
 
         $customer->setImportMode(true);
+        // The import sends no confirmation link, so a new customer needs none.
+        // The model of the previous row keeps its flag, so set it on each row.
+        $customer->setForceConfirmed(!$customer->getId());
         $customer->save();
         $saveCustomer = false;
 

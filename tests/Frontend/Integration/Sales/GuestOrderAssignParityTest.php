@@ -54,6 +54,7 @@ function guestOrderAssignOrder(string $email): Mage_Sales_Model_Order
 function guestOrderAssignCustomer(string $email, int $groupId): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail($email)
@@ -114,7 +115,6 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 
     $store = Mage::app()->getStore();
-    $store->setConfig('customer/create_account/confirm', '0');
     $store->setConfig('system/smtp/enabled', '');
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
     $this->orders = [];
@@ -175,21 +175,20 @@ it('refuses an order that has a customer, and an order with another email', func
         ->and(guestOrderAssignReload($other)->getCustomerId())->toBeNull();
 });
 
-describe('a store that requires a confirmed email', function () {
+describe('a customer who has not confirmed the email', function () {
     it('refuses an unconfirmed customer on the storefront, because the email is the only proof', function () {
+        // A store can keep the removed setting at No in the database, and the code must ignore it
+        Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
         $customer = guestOrderAssignCustomer($email = guestOrderAssignEmail(), 1);
         $this->orders = [$order = guestOrderAssignOrder($email)];
-        // A customer who logged in before the store required a confirmed email
         Mage::getSingleton('customer/session')->setCustomerAsLoggedIn($customer);
         $customer->setConfirmation('pending-key');
-        Mage::app()->getStore()->setConfig('customer/create_account/confirm', '1');
 
         expect(guestOrderAssignViaWeb())->toBe(['Please confirm your email address before associating guest orders.'])
             ->and(guestOrderAssignReload($order)->getCustomerId())->toBeNull();
     });
 
     it('gives the order of the account token to the new account on the API, because the token proves the order', function () {
-        Mage::app()->getStore()->setConfig('customer/create_account/confirm', '1');
         $this->orders = [$order = guestOrderAssignOrder(guestOrderAssignEmail())];
 
         $api = guestOrderAssignViaApi($order);

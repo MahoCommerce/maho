@@ -242,7 +242,7 @@ class Mage_Customer_Service_Customer
      * Register $customer, who signs up on the store $storeId through a form or the API. The transport puts the
      * input into the customer and its new addresses first, and sets the password and its confirmation. In the
      * passwordless registration mode a missing password becomes a random one. Send the confirmation link when the
-     * store requires a confirmation, the magic login link in the passwordless mode, and the welcome email otherwise.
+     * customer must confirm the email, and the welcome email otherwise.
      * $backUrl goes into the confirmation link.
      * $captchaFields is what the client sent, the form POST or the API body: the CAPTCHA module finds its token in
      * it.
@@ -349,7 +349,7 @@ class Mage_Customer_Service_Customer
 
         $isPasswordless = $customer->getPassword() === '' && $this->isPasswordless();
         if ($isPasswordless) {
-            $password = Mage::helper('core')->getRandomString(32);
+            $password = $customer->generatePassword(32);
             $customer->setPassword($password)->setPasswordConfirmation($password);
         }
         $this->validateNew($customer, $storeId);
@@ -358,10 +358,8 @@ class Mage_Customer_Service_Customer
         Mage::dispatchEvent('customer_register_success', ['customer' => $customer] + $eventData);
 
         try {
-            if ($customer->isConfirmationRequired() && $customer->getConfirmation()) {
+            if ($customer->getConfirmation()) {
                 $this->sendNewAccountEmail($customer, 'confirmation', $storeId, $backUrl);
-            } elseif ($isPasswordless) {
-                $customer->sendMagicLinkEmail();
             } else {
                 $this->sendNewAccountEmail($customer, 'registered', $storeId);
             }
@@ -536,10 +534,11 @@ class Mage_Customer_Service_Customer
      * Save the changes that the customer made to their own account. Check $currentPassword first when
      * $requirePassword is true, when the customer changes the email, or when the transport gives a password. The
      * storefront form requires the password for each change. The API requires it for a new email only. A store that
-     * registers customers without a password does not check it.
-     * When the store requires the confirmation of emails, a new email does not change the account: the customer
-     * keeps the old email, and the new email gets a link. confirmEmailChange() changes the email when the customer
-     * opens the link. The other changes of the save apply at once.
+     * registers customers without a password does not check it, and refuses a new password.
+     * A new email does not change the account: the customer keeps the old email, and the new email gets a link.
+     * confirmEmailChange() changes the email when the customer opens the link. The other changes of the save apply
+     * at once. The link is the only proof that the customer owns the new email: other flows, such as a magic link
+     * or the guest orders of the email, trust the email of the account.
      * A new email or a new password, set with its confirmation,
      * ends the other sessions of the customer and invalidates the password reset link, and the customer gets an
      * email about the change at the old address.
@@ -547,8 +546,8 @@ class Mage_Customer_Service_Customer
      * @throws Mage_Core_Exception_TooManyRequests when the client or the customer is over the password change limit,
      *                                              or the client or the new email is over the confirmation link limit
      * @throws Mage_Core_Exception when $currentPassword is wrong
-     * @throws Mage_Core_Exception_Input with one error for each problem of the customer, or when a new email has
-     *                                    no $currentPassword
+     * @throws Mage_Core_Exception_Input with one error for each problem of the customer, when a new email has
+     *                                    no $currentPassword, or when a store without passwords gets a new password
      * @throws Mage_Core_Exception_Conflict when another customer has the email
      */
     public function updateAccount(
@@ -569,11 +568,16 @@ class Mage_Customer_Service_Customer
             }
         }
         $isChangePassword = $customer->getPassword() !== '';
+        // The customer proves the session with a link to the mailbox only, so a password must not replace that proof
+        if ($isChangePassword && $this->isPasswordless()) {
+            throw new Mage_Core_Exception_Input()
+                ->addError('password', Mage::helper('customer')->__('This store does not use passwords.'));
+        }
 
         $this->assertValid($customer, true);
 
         $newEmail = (string) $customer->getEmail();
-        $isPendingEmail = $isChangeEmail && strcasecmp($oldEmail, $newEmail) !== 0 && $customer->isConfirmationRequired();
+        $isPendingEmail = $isChangeEmail && strcasecmp($oldEmail, $newEmail) !== 0;
         if ($isPendingEmail) {
             $this->assertEmailNotInUse($customer);
             Mage::getService('customer/authentication')->throwIfTooManyConfirmationLinks($newEmail);

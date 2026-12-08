@@ -55,6 +55,10 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
         if ($customer->getId() !== null) {
             $this->_fault('data_invalid', $this->_getCustomerIdOnCreateMessage());
         }
+        // Staff creates the customer, so the account waits for a confirmation link only when the client asks for it
+        if (!$customer->getConfirmation()) {
+            $customer->setForceConfirmed();
+        }
 
         try {
             $customer->save();

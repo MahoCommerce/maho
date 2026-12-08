@@ -787,14 +787,14 @@ class Mage_Sales_Service_Order
 
     /**
      * Give $customer each guest order of the store $storeId that has the email of the customer, and return the number
-     * of orders. The email is the only proof that the orders are of the customer, so a store that requires a
-     * confirmed email refuses a customer who has not confirmed it.
+     * of orders. The email is the only proof that the orders are of the customer, so a customer who has not confirmed
+     * the email gets no order.
      *
      * @throws Mage_Core_Exception_Forbidden when the customer must confirm the email first
      */
     public function assignGuestOrders(\Mage_Customer_Model_Customer $customer, int $storeId): int
     {
-        if (!Mage::helper('customer')->isCustomerEligibleForGuestOrderAssociation($customer, $storeId)) {
+        if (!Mage::helper('customer')->isCustomerEligibleForGuestOrderAssociation($customer)) {
             throw new Mage_Core_Exception_Forbidden(Mage::helper('sales')->__('Please confirm your email address before associating guest orders.'));
         }
         $orders = Mage::getResourceModel('sales/order_collection')

@@ -145,8 +145,6 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
-    // The customer of the test logs in without the confirmation email
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
     $this->storeId = (int) Mage::app()->getStore()->getId();
     Mage::app()->getStore()->setConfig(Mage_Review_Service_Review::XML_PATH_GUEST_ALLOWED, '1');
     Mage::app()->getStore()->setConfig(Mage_Review_Service_Review::XML_PATH_RATE_LIMIT, '10');
@@ -177,6 +175,7 @@ beforeEach(function () {
     }
 
     $this->customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
         ->setEmail('review-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')

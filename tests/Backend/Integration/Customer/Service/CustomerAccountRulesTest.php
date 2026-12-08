@@ -83,6 +83,7 @@ function accountRulesEmail(): string
 function accountRulesCustomer(array $data = []): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId(1)
         ->setStoreId(1)
         ->setGroupId(1)
@@ -90,8 +91,14 @@ function accountRulesCustomer(array $data = []): Mage_Customer_Model_Customer
         ->setFirstname('Account')
         ->setLastname('Rules')
         ->setPassword(ACCOUNT_RULES_PASSWORD);
+    $confirmation = $data['confirmation'] ?? null;
+    unset($data['confirmation']);
     $customer->addData($data)->save();
 
+    // A new customer gets a random confirmation key, so a pending key goes in with a second save
+    if ($confirmation !== null) {
+        $customer->setForceConfirmed(false)->setConfirmation($confirmation)->save();
+    }
     return Mage::getModel('customer/customer')->load($customer->getId());
 }
 
@@ -145,7 +152,6 @@ beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $store = Mage::app()->getStore();
     $store->setConfig('system/smtp/enabled', '');
-    $store->setConfig('customer/create_account/confirm', '0');
     foreach (['customer_register', 'confirmation_link', 'change_password', 'customer_login', 'auth_token_ip', 'reset_password'] as $key) {
         $store->setConfig('system/rate_limit/' . $key, '0');
     }
@@ -310,6 +316,41 @@ it('changes the group of a customer whose stored profile is not valid when the c
     $this->spy->save($customer->setGroupId(2), validateProfile: false);
 
     expect((int) Mage::getModel('customer/customer')->load($customer->getId())->getGroupId())->toBe(2);
+});
+
+it('sends the confirmation link to a new customer on a store that saved No for the removed setting', function () {
+    // A store can keep the removed setting at No in the database, and the code must ignore it
+    Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
+
+    $customer = $this->spy->register(accountRulesNewCustomer(), 1, []);
+
+    expect((string) Mage::getModel('customer/customer')->load($customer->getId())->getConfirmation())->not->toBe('')
+        ->and($this->spy->emails)->toBe([['confirmation', (string) $customer->getEmail()]]);
+});
+
+it('registers a customer with no password on a store whose minimum password length is above 32', function () {
+    $store = Mage::app()->getStore();
+    $paths = [
+        'customer/login/magic_link_enabled' => '1',
+        'customer/login/magic_link_registration_mode' => Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD,
+        Mage_Customer_Model_Customer::XML_PATH_MIN_PASSWORD_LENGTH => '40',
+    ];
+    $previous = [];
+    foreach ($paths as $path => $value) {
+        $previous[$path] = (string) $store->getConfig($path);
+        $store->setConfig($path, $value);
+    }
+
+    try {
+        $customer = $this->spy->register(Mage::getModel('customer/customer')->setEmail(accountRulesEmail())->setFirstname('Account')->setLastname('Rules'), 1, []);
+    } finally {
+        foreach ($previous as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+    }
+
+    expect($customer->getId())->not->toBeNull()
+        ->and($customer->getPasswordHash())->not->toBeEmpty();
 });
 
 it('applies the switch of the customer accounts to a registration and a login, and not to staff', function () {
@@ -513,6 +554,23 @@ it('logs in with a magic link one time, and keeps the link when the 2FA code is 
         ->and((int) $loggedIn->getId())->toBe((int) $customer->getId())
         ->and(fn() => $this->auth->authenticateByMagicLink($token, \OTPHP\TOTP::createFromSecret($secret, new \Maho\UtcClock())->now()))->toThrow(Mage_Core_Exception::class);
 });
+
+it('confirms a pending account that logs in with a magic link, and replaces the password that nobody proved', function (string $method) {
+    Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
+    $customer = accountRulesCustomer(['confirmation' => 'key-123']);
+    $token = Mage::helper('core')->getRandomString(32);
+    $customer->setRpToken(hash('sha256', $token))->setRpTokenCreatedAt(Mage_Core_Model_Locale::nowUtc())->save();
+
+    $loggedIn = $this->auth->{$method}($token);
+
+    $saved = Mage::getModel('customer/customer')->load($customer->getId());
+    expect((int) $loggedIn->getId())->toBe((int) $customer->getId())
+        ->and($saved->getConfirmation())->toBeNull()
+        ->and($saved->validatePassword(ACCOUNT_RULES_PASSWORD))->toBeFalse();
+})->with([
+    'storefront session' => ['getByMagicLinkToken'],
+    'API token' => ['authenticateByMagicLink'],
+]);
 
 it('confirms an account and turns 2FA on through the API operations', function () {
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Authentication::XML_PATH_ALLOW_2FA, '1');

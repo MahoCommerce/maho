@@ -18,3 +18,26 @@ it('saves a customer collection that has no store', function () {
 
     expect($adapter->save())->toBe($adapter);
 });
+
+it('imports a new customer as confirmed, and keeps the key of a pending customer in a later row', function () {
+    $pending = Mage::getModel('customer/customer')->setWebsiteId(1)
+        ->addData(['email' => 'import-' . uniqid() . '@example.com', 'firstname' => 'Import', 'lastname' => 'Pending']);
+    $pending->save();
+    $newEmail = 'import-' . uniqid() . '@example.com';
+    $website = Mage::app()->getWebsite(1)->getCode();
+    $adapter = Mage::getModel('customer/convert_adapter_customer');
+
+    try {
+        $adapter->saveRow(['website' => $website, 'email' => $newEmail, 'group' => 'General', 'firstname' => 'Import', 'lastname' => 'New']);
+        $adapter->saveRow(['website' => $website, 'email' => $pending->getEmail(), 'group' => 'General', 'firstname' => 'Import', 'lastname' => 'Pending']);
+        $new = Mage::getModel('customer/customer')->setWebsiteId(1)->loadByEmail($newEmail);
+
+        expect($new->getId())->not->toBeNull()
+            ->and($new->getConfirmation())->toBeNull()
+            ->and(Mage::getModel('customer/customer')->load($pending->getId())->getConfirmation())->toBe($pending->getConfirmation());
+    } finally {
+        foreach (Mage::getResourceModel('customer/customer_collection')->addAttributeToFilter('email', ['like' => 'import-%@example.com']) as $customer) {
+            $customer->delete();
+        }
+    }
+});

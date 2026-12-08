@@ -474,8 +474,8 @@ class Mage_Customer_Service_Authentication
     }
 
     /**
-     * Confirm the account of $customer, whose email another step proved: the key of the confirmation link, or
-     * a social sign-in with this email. An account that waited for the confirmation gets getIsJustConfirmed() true
+     * Confirm the account of $customer, whose email the key of the confirmation link proved. A sign-in that proves the
+     * email calls confirmBySignIn(). An account that waited for the confirmation gets getIsJustConfirmed() true
      * and the "confirmed" welcome email.
      */
     public function confirmVerified(Customer $customer): Customer
@@ -486,6 +486,19 @@ class Mage_Customer_Service_Authentication
             $this->getCustomerService()->sendConfirmedEmail($customer, (int) $customer->getStoreId());
         }
         return $customer;
+    }
+
+    /**
+     * Confirm the account of $customer, whose email a sign-in proved without the password: a magic link or a social
+     * sign-in. The person who chose the password of a pending account did not prove the email. So the password of a
+     * pending account changes to a random one.
+     */
+    public function confirmBySignIn(Customer $customer): Customer
+    {
+        if ($customer->getConfirmation()) {
+            $customer->setPassword($customer->generatePassword(32));
+        }
+        return $this->confirmVerified($customer);
     }
 
     /**
@@ -504,7 +517,7 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         string $token,
     ): Customer {
-        $customer = $this->findByMagicLinkToken($token);
+        $customer = $this->confirmBySignIn($this->findByMagicLinkToken($token));
         $customer->clearMagicLinkToken()->save();
         return $this->authenticateVerified($customer);
     }
@@ -528,7 +541,7 @@ class Mage_Customer_Service_Authentication
         #[\SensitiveParameter]
         ?string $twofaCode = null,
     ): Customer {
-        $customer = $this->authenticateVerified($this->findByMagicLinkToken($token), $twofaCode);
+        $customer = $this->authenticateVerified($this->confirmBySignIn($this->findByMagicLinkToken($token)), $twofaCode);
         $customer->clearMagicLinkToken()->save();
         return $customer;
     }

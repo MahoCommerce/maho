@@ -176,26 +176,24 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Account extends Mage_Adminhtml_Bloc
 
                 // Prepare customer confirmation control (only for existing customers)
                 $confirmationKey = $customer->getConfirmation();
-                if ($confirmationKey || $customer->isConfirmationRequired()) {
-                    $confirmationAttribute = $customer->getAttribute('confirmation');
-                    if (!$confirmationKey) {
-                        $confirmationKey = $customer->getRandomConfirmationKey();
-                    }
-                    $fieldset->addField('confirmation', 'select', [
-                        'name'  => 'confirmation',
-                        'label' => Mage::helper('customer')->__($confirmationAttribute->getFrontendLabel()),
-                    ])->setEntityAttribute($confirmationAttribute)
-                        ->setValues(['' => 'Confirmed', $confirmationKey => 'Not confirmed']);
+                $confirmationAttribute = $customer->getAttribute('confirmation');
+                if (!$confirmationKey) {
+                    $confirmationKey = $customer->getRandomConfirmationKey();
+                }
+                $fieldset->addField('confirmation', 'select', [
+                    'name'  => 'confirmation',
+                    'label' => Mage::helper('customer')->__($confirmationAttribute->getFrontendLabel()),
+                ])->setEntityAttribute($confirmationAttribute)
+                    ->setValues(['' => 'Confirmed', $confirmationKey => 'Not confirmed']);
 
-                    // Prepare send welcome email checkbox if customer is not confirmed
-                    // no need to add it, if website ID is empty
-                    if ($customer->getConfirmation() && $customer->getWebsiteId()) {
-                        $fieldset->addField('sendemail', 'checkbox', [
-                            'name'  => 'sendemail',
-                            'label' => Mage::helper('customer')->__('Send Welcome Email after Confirmation'),
-                        ]);
-                        $customer->setData('sendemail', '1');
-                    }
+                // Prepare send welcome email checkbox if customer is not confirmed
+                // no need to add it, if website ID is empty
+                if ($customer->getConfirmation() && $customer->getWebsiteId()) {
+                    $fieldset->addField('sendemail', 'checkbox', [
+                        'name'  => 'sendemail',
+                        'label' => Mage::helper('customer')->__('Send Welcome Email after Confirmation'),
+                    ]);
+                    $customer->setData('sendemail', '1');
                 }
 
                 if (Mage::helper('customer')->getIsRequireAdminUserToChangeUserPassword()) {

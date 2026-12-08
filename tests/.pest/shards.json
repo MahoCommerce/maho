@@ -457,7 +457,6 @@
         "Tests\\Backend\\Integration\\Customer\\EmailChangeConfirmationTest": 5.6951,
         "Tests\\Backend\\Integration\\Customer\\Model\\AddressFormatValidationTest": 0.0995,
         "Tests\\Backend\\Integration\\Customer\\Model\\AddressImportTest": 0.0415,
-        "Tests\\Backend\\Integration\\Customer\\Model\\ConfirmationRequiredTest": 0.012,
         "Tests\\Backend\\Integration\\Customer\\Model\\Convert\\Adapter\\CustomerTest": 0.0182,
         "Tests\\Backend\\Integration\\Customer\\Model\\Convert\\Parser\\CustomerTest": 0.0298,
         "Tests\\Backend\\Integration\\Customer\\Model\\CustomerApiSecretsTest": 6.4593,

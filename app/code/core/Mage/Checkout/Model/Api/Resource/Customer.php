@@ -177,7 +177,7 @@ class Mage_Checkout_Model_Api_Resource_Customer extends Mage_Checkout_Model_Api_
     public function involveNewCustomer(Mage_Sales_Model_Quote $quote): static
     {
         $customer = $quote->getCustomer();
-        if ($customer->isConfirmationRequired()) {
+        if ($customer->getConfirmation()) {
             $customer->sendNewAccountEmail('confirmation');
         } else {
             $customer->sendNewAccountEmail();

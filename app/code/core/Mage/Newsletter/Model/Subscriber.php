@@ -363,7 +363,7 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
          * Logical mismatch between customer registration confirmation code and customer password confirmation
          */
         $confirmation = null;
-        if ($customer->isConfirmationRequired() && ($customer->getConfirmation() != $customer->getPassword())) {
+        if ($customer->getConfirmation() != $customer->getPassword()) {
             $confirmation = $customer->getConfirmation();
         }
 
