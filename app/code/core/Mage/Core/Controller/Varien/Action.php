@@ -655,7 +655,7 @@ abstract class Mage_Core_Controller_Varien_Action
             $this->_realModuleName = substr(
                 $class,
                 0,
-                strpos(strtolower($class), '_' . strtolower($this->getRequest()->getControllerName() . 'Controller')),
+                (int) strpos(strtolower($class), '_' . strtolower($this->getRequest()->getControllerName() . 'Controller')),
             );
         }
         return $this->_realModuleName;

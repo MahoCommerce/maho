@@ -34,7 +34,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text extends Mage_Adminht
             // If no format and it column not filtered specified return data as is.
             $data = parent::_getValue($row);
             $string = $data ?? $defaultValue ?? '';
-            return $this->escapeHtml($string);
+            return $this->escapeHtml(is_bool($string) ? (string) $string : $string);
         }
         $format = (string) $format;
         if (preg_match_all($this->_variablePattern, $format, $matches)) {

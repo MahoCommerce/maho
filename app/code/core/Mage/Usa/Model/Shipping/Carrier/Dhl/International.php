@@ -593,7 +593,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 foreach ($decimalItems as $decimalItem) {
                     $fullItems = array_merge(
                         $fullItems,
-                        array_fill(0, $decimalItem['qty'] * $qty, $decimalItem['weight']),
+                        array_fill(0, (int) ($decimalItem['qty'] * $qty), $decimalItem['weight']),
                     );
                 }
             } else {
@@ -601,7 +601,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 if ($convertedWeight - $maxWeight > $roundingTolerance) {
                     return [];
                 }
-                $fullItems = array_merge($fullItems, array_fill(0, $qty, min($convertedWeight, $maxWeight)));
+                $fullItems = array_merge($fullItems, array_fill(0, (int) $qty, min($convertedWeight, $maxWeight)));
             }
         }
         sort($fullItems);

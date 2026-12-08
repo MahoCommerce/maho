@@ -25,7 +25,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
     public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
     {
         $value = $this->_getRequestValue($request);
-        return $this->_applyInputFilter($value);
+        return $this->_applyInputFilter(is_int($value) || is_float($value) ? (string) $value : $value);
     }
 
     /**

@@ -96,7 +96,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public static function currency(float|int|string|null $value, bool $format = true, bool $includeContainer = true): float|string
     {
-        return self::currencyByStore($value, null, $format, $includeContainer);
+        return self::currencyByStore(is_string($value) ? (float) $value : $value, null, $format, $includeContainer);
     }
 
     /**

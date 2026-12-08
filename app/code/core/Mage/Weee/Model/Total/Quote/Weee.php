@@ -119,7 +119,7 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
                         = $this->_getCalculator()->round(($baseValue * 100) / (100 + $customerRatePercentage));
             }
 
-            $value = $this->_store->convertPrice($baseValue);
+            $value = $this->_store->convertPrice((float) $baseValue);
             $rowValue = $value * $item->getTotalQty();
             $baseRowValue = $baseValue * $item->getTotalQty();
 

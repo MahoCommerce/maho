@@ -30,7 +30,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
 
     public function isComplianceWSI(): bool
     {
-        return Mage::getStoreConfig(self::XML_PATH_API_WSI);
+        return (bool) Mage::getStoreConfig(self::XML_PATH_API_WSI);
     }
 
     /**

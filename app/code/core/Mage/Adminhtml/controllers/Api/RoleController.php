@@ -139,13 +139,13 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
             return;
         }
 
-        $resource   = explode(',', $this->getRequest()->getParam('resource', false));
+        $resource   = explode(',', (string) $this->getRequest()->getParam('resource', ''));
         $roleUsers  = $this->getRequest()->getParam('in_role_user');
-        parse_str($roleUsers, $roleUsers);
+        parse_str(is_string($roleUsers) ? $roleUsers : '', $roleUsers);
         $roleUsers = array_keys($roleUsers);
 
         $oldRoleUsers = $this->getRequest()->getParam('in_role_user_old');
-        parse_str($oldRoleUsers, $oldRoleUsers);
+        parse_str(is_string($oldRoleUsers) ? $oldRoleUsers : '', $oldRoleUsers);
         $oldRoleUsers = array_keys($oldRoleUsers);
 
         $isAll = $this->getRequest()->getParam('all');
@@ -155,7 +155,7 @@ class Mage_Adminhtml_Api_RoleController extends Mage_Adminhtml_Controller_Action
 
         try {
             $role = $role
-                    ->setName($this->getRequest()->getParam('rolename', false))
+                    ->setName($this->getRequest()->getParam('rolename', ''))
                     ->setPid($this->getRequest()->getParam('parent_id', false))
                     ->setRoleType('G')
                     ->save();

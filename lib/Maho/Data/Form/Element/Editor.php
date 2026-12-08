@@ -304,7 +304,8 @@ class Editor extends Textarea
      */
     public function isHidden(): ?bool
     {
-        return $this->getConfig('hidden');
+        $value = $this->getConfig('hidden');
+        return $value === null ? null : (bool) $value;
     }
 
     public function getForceLoad(): ?bool

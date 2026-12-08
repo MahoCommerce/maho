@@ -69,7 +69,7 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
         $this->loadLayout();
         /** @var Mage_Api2_Block_Adminhtml_Roles_Tab_Users $grid */
         $grid = $this->getLayout()->getBlock('adminhtml.role.edit.tab.users');
-        $grid->setUsers($this->_getUsers($id));
+        $grid->setUsers($this->_getUsers((int) $id));
 
         $this->renderLayout();
     }
@@ -192,7 +192,7 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
         $session = $this->_getSession();
 
         try {
-            $role->setRoleName($this->getRequest()->getParam('role_name', false))
+            $role->setRoleName($this->getRequest()->getParam('role_name', ''))
                     ->save();
 
             foreach ($oldRoleUsers as $oUid) {
