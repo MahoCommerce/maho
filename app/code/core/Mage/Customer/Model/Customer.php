@@ -22,7 +22,6 @@ declare(strict_types=1);
  * @method $this unsetDefaultBilling()
  * @method $this unsetDefaultShipping()
  * @method bool hasIsSubscribed()
- * @method bool hasSkipConfirmationIfEmail()
  * @method bool hasStoreId()
  */
 class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
@@ -166,7 +165,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function authenticate(?string $login, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
     {
         $this->loadByEmail($login);
-        if ($this->getConfirmation() && $this->isConfirmationRequired()) {
+        if ($this->getConfirmation()) {
             throw Mage::exception(
                 'Mage_Core',
                 Mage::helper('customer')->__('This account is not confirmed.'),
@@ -663,16 +662,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $this->cleanPasswordsValidationData();
 
         return $this;
-    }
-
-    /**
-     * Return true when the customer must open the link of the confirmation email before the first login. The link is
-     * the proof that the customer owns the email, and other flows trust the email of the account. A customer that
-     * staff or a sign-in provider creates is confirmed at the save, with setForceConfirmed().
-     */
-    public function isConfirmationRequired(): bool
-    {
-        return !$this->canSkipConfirmation();
     }
 
     /**
@@ -1626,15 +1615,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Check whether confirmation may be skipped when registering using certain email address
-     */
-    public function canSkipConfirmation(): bool
-    {
-        return $this->getId() && $this->hasSkipConfirmationIfEmail()
-            && strtolower($this->getSkipConfirmationIfEmail()) === strtolower($this->getEmail());
-    }
-
-    /**
      * Clone current object
      */
     public function __clone()
@@ -2114,12 +2094,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function setSendemailStoreId(?int $value): static
     {
         return $this->setData('sendemail_store_id', $value);
-    }
-
-    public function getSkipConfirmationIfEmail(): ?string
-    {
-        $value = $this->getData('skip_confirmation_if_email');
-        return $value === null ? null : (string) $value;
     }
 
     public function getStoreId(): ?int

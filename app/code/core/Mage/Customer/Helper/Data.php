@@ -465,14 +465,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Check is confirmation required
-     */
-    public function isConfirmationRequired(): bool
-    {
-        return $this->getCustomer()->isConfirmationRequired();
-    }
-
-    /**
      * Retrieve confirmation URL for Email
      *
      * @param string $email

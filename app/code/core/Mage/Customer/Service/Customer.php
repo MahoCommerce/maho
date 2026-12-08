@@ -358,7 +358,7 @@ class Mage_Customer_Service_Customer
         Mage::dispatchEvent('customer_register_success', ['customer' => $customer] + $eventData);
 
         try {
-            if ($customer->isConfirmationRequired() && $customer->getConfirmation()) {
+            if ($customer->getConfirmation()) {
                 $this->sendNewAccountEmail($customer, 'confirmation', $storeId, $backUrl);
             } else {
                 $this->sendNewAccountEmail($customer, 'registered', $storeId);

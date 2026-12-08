@@ -60,7 +60,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
         // set confirmation key logic
         if ($customer->getForceConfirmed()) {
             $customer->setConfirmation(null);
-        } elseif (!$customer->getId() && $customer->isConfirmationRequired()) {
+        } elseif (!$customer->getId()) {
+            // The link proves the email, which other flows trust. Staff and sign-in providers confirm with setForceConfirmed().
             $customer->setConfirmation($customer->getRandomConfirmationKey());
         }
         // remove customer confirmation key from database, if empty

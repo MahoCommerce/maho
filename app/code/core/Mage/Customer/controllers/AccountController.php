@@ -382,9 +382,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer): static
     {
         $session = $this->_getSession();
-        $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
 
-        if ($customer->isConfirmationRequired()) {
+        if ($customer->getConfirmation()) {
             /** @var Mage_Customer_Helper_Data $customerHelper */
             $customerHelper = Mage::helper('customer');
             $session->addSuccess(
@@ -394,12 +393,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                     $customerHelper->getEmailConfirmationUrl($customer->getEmail()),
                 ),
             );
-            $url = $this->_getUrl('*/*/index', ['_secure' => true]);
-        } elseif ($magicLinkMode === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD) {
-            $session->addSuccess($this->__(
-                'Thank you for registering! We have sent you an email with a login link to %s.',
-                $customer->getEmail(),
-            ));
             $url = $this->_getUrl('*/*/index', ['_secure' => true]);
         } else {
             $session->setRememberMe((bool) $this->getRequest()->getPost('remember_me'))
