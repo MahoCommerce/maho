@@ -328,6 +328,31 @@ it('sends the confirmation link to a new customer on a store that saved No for t
         ->and($this->spy->emails)->toBe([['confirmation', (string) $customer->getEmail()]]);
 });
 
+it('registers a customer with no password on a store whose minimum password length is above 32', function () {
+    $store = Mage::app()->getStore();
+    $paths = [
+        'customer/login/magic_link_enabled' => '1',
+        'customer/login/magic_link_registration_mode' => Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD,
+        Mage_Customer_Model_Customer::XML_PATH_MIN_PASSWORD_LENGTH => '40',
+    ];
+    $previous = [];
+    foreach ($paths as $path => $value) {
+        $previous[$path] = (string) $store->getConfig($path);
+        $store->setConfig($path, $value);
+    }
+
+    try {
+        $customer = $this->spy->register(Mage::getModel('customer/customer')->setEmail(accountRulesEmail())->setFirstname('Account')->setLastname('Rules'), 1, []);
+    } finally {
+        foreach ($previous as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+    }
+
+    expect($customer->getId())->not->toBeNull()
+        ->and($customer->getPasswordHash())->not->toBeEmpty();
+});
+
 it('applies the switch of the customer accounts to a registration and a login, and not to staff', function () {
     $customer = accountRulesCustomer();
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Customer::XML_PATH_ACCOUNTS_ENABLED, '0');

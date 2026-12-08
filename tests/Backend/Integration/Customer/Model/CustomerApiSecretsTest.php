@@ -88,3 +88,17 @@ it('never saves a written boolean as the confirmation key', function (): void {
     $this->api->update($this->customer->getId(), ['confirmation' => 'false']);
     expect(Mage::getModel('customer/customer')->load($this->customer->getId())->getConfirmation())->toBeNull();
 });
+
+it('creates a confirmed customer through customer.create, unless the client asks for a pending confirmation', function (): void {
+    $input = fn(): array => ['email' => 'api-secrets-' . uniqid() . '@example.com', 'firstname' => 'Api', 'lastname' => 'Create', 'website_id' => 1, 'group_id' => 1, 'password' => 'Secret-Pass-123'];
+    $confirmed = Mage::getModel('customer/customer')->load($this->api->create($input()));
+    $pending = Mage::getModel('customer/customer')->load($this->api->create($input() + ['confirmation' => true]));
+
+    try {
+        expect($confirmed->getConfirmation())->toBeNull()
+            ->and($pending->getConfirmation())->not->toBeNull();
+    } finally {
+        $confirmed->delete();
+        $pending->delete();
+    }
+});

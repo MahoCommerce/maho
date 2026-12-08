@@ -195,7 +195,7 @@ it('auto-links to an existing customer with the same verified email', function (
     expect($session->getCustomer()->getFirstname())->toBe('Existing');
 });
 
-it('stops the password of a pending account that a social sign-in confirms, because nobody proved the email for it', function () {
+it('replaces the password of a pending account that a social sign-in confirms, because nobody proved the email for it', function () {
     $email = 'social-pending-' . uniqid() . '@example.com';
     $customer = Mage::getModel('customer/customer')
         ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
@@ -220,6 +220,29 @@ it('stops the password of a pending account that a social sign-in confirms, beca
         ->and($customer->getConfirmation())->not->toBeNull()
         ->and($saved->getConfirmation())->toBeNull()
         ->and($saved->validatePassword('ChosenByAnother123!'))->toBeFalse();
+});
+
+it('creates the customer of a social sign-up on a store whose minimum password length is above 32', function () {
+    $store = Mage::app()->getStore();
+    $previous = (string) $store->getConfig(Mage_Customer_Model_Customer::XML_PATH_MIN_PASSWORD_LENGTH);
+    $store->setConfig(Mage_Customer_Model_Customer::XML_PATH_MIN_PASSWORD_LENGTH, '40');
+
+    try {
+        $nonce = Mage::getModel('sociallogin/nonce')->issue();
+        $response = slfDispatchLogin([
+            'form_key' => $this->formKey,
+            'provider' => 'google',
+            'token' => slfGoogleToken('social-long-' . uniqid() . '@example.com', 'front-sub-' . uniqid(), $nonce),
+            'nonce' => $nonce,
+        ]);
+        if (Mage::getSingleton('customer/session')->isLoggedIn()) {
+            $this->createdCustomerIds[] = (int) Mage::getSingleton('customer/session')->getCustomerId();
+        }
+    } finally {
+        $store->setConfig(Mage_Customer_Model_Customer::XML_PATH_MIN_PASSWORD_LENGTH, $previous);
+    }
+
+    expect(slfResponseJson($response)['success'] ?? false)->toBeTrue();
 });
 
 it('redirects a new customer to the account edit page when a required profile field is empty', function () {
