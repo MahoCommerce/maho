@@ -474,8 +474,8 @@ class Mage_Customer_Service_Authentication
     }
 
     /**
-     * Confirm the account of $customer, whose email another step proved: the key of the confirmation link, or
-     * a social sign-in with this email. An account that waited for the confirmation gets getIsJustConfirmed() true
+     * Confirm the account of $customer, whose email the key of the confirmation link proved. A sign-in that proves the
+     * email calls confirmBySignIn(). An account that waited for the confirmation gets getIsJustConfirmed() true
      * and the "confirmed" welcome email.
      */
     public function confirmVerified(Customer $customer): Customer
@@ -490,7 +490,7 @@ class Mage_Customer_Service_Authentication
 
     /**
      * Confirm the account of $customer, whose email a sign-in proved without the password: a magic link or a social
-     * sign-in. The person who chose the password of a pending account did not prove the email, so the password of a
+     * sign-in. The person who chose the password of a pending account did not prove the email. So the password of a
      * pending account changes to a random one.
      */
     public function confirmBySignIn(Customer $customer): Customer

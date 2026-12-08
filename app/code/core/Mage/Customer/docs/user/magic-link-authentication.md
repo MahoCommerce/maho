@@ -83,6 +83,8 @@ Pure passwordless authentication:
     3. If using magic link, receives email with login link
     4. Clicks link and is automatically logged in
 
+A magic link also confirms an account that waits for its confirmation email. The password of that account changes to a random one. In Hybrid Mode, the customer sets a new password with the **Forgot Your Password?** link of the login page.
+
 ### Registration Flow
 
 === "Passwordless Mode"
