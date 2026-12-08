@@ -130,7 +130,6 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
-    // The customer of the test logs in without the confirmation email
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '1');
 
     $this->product = Mage::getResourceModel('catalog/product_collection')

@@ -73,7 +73,6 @@ beforeEach(function () {
     $session->start();
     Mage::register(Mage_Core_Model_Session_Abstract::REGISTRY_KEY, $session);
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
-    // The customer of the test logs in without the confirmation email
     Mage::app()->getStore()->setConfig(Mage_Wishlist_Service_Wishlist::XML_PATH_ENABLED, '1');
 
     $this->product = Mage::getModel('catalog/product')->setStoreId(0)

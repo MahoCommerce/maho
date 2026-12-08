@@ -145,7 +145,6 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
-    // The customer of the test logs in without the confirmation email
     $this->storeId = (int) Mage::app()->getStore()->getId();
     Mage::app()->getStore()->setConfig(Mage_Review_Service_Review::XML_PATH_GUEST_ALLOWED, '1');
     Mage::app()->getStore()->setConfig(Mage_Review_Service_Review::XML_PATH_RATE_LIMIT, '10');

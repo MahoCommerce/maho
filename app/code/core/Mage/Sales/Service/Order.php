@@ -794,7 +794,7 @@ class Mage_Sales_Service_Order
      */
     public function assignGuestOrders(\Mage_Customer_Model_Customer $customer, int $storeId): int
     {
-        if (!Mage::helper('customer')->isCustomerEligibleForGuestOrderAssociation($customer, $storeId)) {
+        if (!Mage::helper('customer')->isCustomerEligibleForGuestOrderAssociation($customer)) {
             throw new Mage_Core_Exception_Forbidden(Mage::helper('sales')->__('Please confirm your email address before associating guest orders.'));
         }
         $orders = Mage::getResourceModel('sales/order_collection')

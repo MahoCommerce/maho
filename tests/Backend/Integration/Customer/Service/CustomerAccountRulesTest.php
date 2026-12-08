@@ -319,6 +319,16 @@ it('changes the group of a customer whose stored profile is not valid when the c
     expect((int) Mage::getModel('customer/customer')->load($customer->getId())->getGroupId())->toBe(2);
 });
 
+it('sends the confirmation link to a new customer on a store that saved No for the removed setting', function () {
+    // A store can keep the removed setting at No in the database, and the code must ignore it
+    Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
+
+    $customer = $this->spy->register(accountRulesNewCustomer(), 1, []);
+
+    expect((string) Mage::getModel('customer/customer')->load($customer->getId())->getConfirmation())->not->toBe('')
+        ->and($this->spy->emails)->toBe([['confirmation', (string) $customer->getEmail()]]);
+});
+
 it('applies the switch of the customer accounts to a registration and a login, and not to staff', function () {
     $customer = accountRulesCustomer();
     Mage::app()->getStore()->setConfig(Mage_Customer_Service_Customer::XML_PATH_ACCOUNTS_ENABLED, '0');

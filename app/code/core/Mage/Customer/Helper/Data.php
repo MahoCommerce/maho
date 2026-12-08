@@ -1037,7 +1037,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check if customer is eligible for guest order association
      */
-    public function isCustomerEligibleForGuestOrderAssociation(?Mage_Customer_Model_Customer $customer = null, ?int $storeId = null): bool
+    public function isCustomerEligibleForGuestOrderAssociation(?Mage_Customer_Model_Customer $customer = null): bool
     {
         if (!$customer) {
             $customer = Mage::getSingleton('customer/session')->getCustomer();

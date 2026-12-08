@@ -271,7 +271,6 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
-    // The customer of the test logs in without the confirmation email
     Mage::getSingleton('customer/session')->logout();
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_Newsletter_Model_Subscriber::XML_PATH_ALLOW_GUEST_SUBSCRIBE_FLAG, '1');

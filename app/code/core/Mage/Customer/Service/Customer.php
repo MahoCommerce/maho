@@ -242,7 +242,7 @@ class Mage_Customer_Service_Customer
      * Register $customer, who signs up on the store $storeId through a form or the API. The transport puts the
      * input into the customer and its new addresses first, and sets the password and its confirmation. In the
      * passwordless registration mode a missing password becomes a random one. Send the confirmation link when the
-     * customer must confirm the email, the magic login link in the passwordless mode, and the welcome email otherwise.
+     * customer must confirm the email, and the welcome email otherwise.
      * $backUrl goes into the confirmation link.
      * $captchaFields is what the client sent, the form POST or the API body: the CAPTCHA module finds its token in
      * it.
@@ -360,8 +360,6 @@ class Mage_Customer_Service_Customer
         try {
             if ($customer->isConfirmationRequired() && $customer->getConfirmation()) {
                 $this->sendNewAccountEmail($customer, 'confirmation', $storeId, $backUrl);
-            } elseif ($isPasswordless) {
-                $customer->sendMagicLinkEmail();
             } else {
                 $this->sendNewAccountEmail($customer, 'registered', $storeId);
             }

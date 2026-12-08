@@ -177,6 +177,8 @@ it('refuses an order that has a customer, and an order with another email', func
 
 describe('a customer who has not confirmed the email', function () {
     it('refuses an unconfirmed customer on the storefront, because the email is the only proof', function () {
+        // A store can keep the removed setting at No in the database, and the code must ignore it
+        Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
         $customer = guestOrderAssignCustomer($email = guestOrderAssignEmail(), 1);
         $this->orders = [$order = guestOrderAssignOrder($email)];
         Mage::getSingleton('customer/session')->setCustomerAsLoggedIn($customer);

@@ -97,6 +97,20 @@ it('keeps the old email until the link confirms the new one, and takes the link 
         ->and(fn() => $this->service->confirmEmailChange($token))->toThrow(Mage_Core_Exception::class, 'This link is not valid or has expired.');
 });
 
+it('keeps the old email on a store that saved No for the removed setting', function () {
+    // A store can keep the removed setting at No in the database, and the code must ignore it
+    Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
+    $customer = emailChangeCustomer();
+    $oldEmail = (string) $customer->getEmail();
+    $newEmail = emailChangeAddress();
+
+    $this->service->updateAccount($customer->setEmail($newEmail), EMAIL_CHANGE_PASSWORD, requirePassword: true);
+
+    expect(emailChangeReload($customer)->getEmail())->toBe($oldEmail)
+        ->and($this->service->links)->toHaveCount(1)
+        ->and($this->service->links[0][0])->toBe($newEmail);
+});
+
 it('refuses an expired link', function () {
     $customer = emailChangeCustomer();
     $oldEmail = (string) $customer->getEmail();

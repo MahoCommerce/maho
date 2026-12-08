@@ -159,7 +159,6 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
-    // The customer of the test logs in without the confirmation email
     $store = Mage::app()->getStore();
     $store->setConfig(Maho_Revocation_Helper_Data::XML_PATH_ENABLED, '1');
     $store->setConfig(Maho_Revocation_Helper_Data::XML_PATH_COOLING_OFF_DAYS, '14');
