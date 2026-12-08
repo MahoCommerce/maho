@@ -96,11 +96,10 @@ function accountRulesCustomer(array $data = []): Mage_Customer_Model_Customer
     $customer->addData($data)->save();
 
     // A new customer gets a random confirmation key, so a pending key goes in with a second save
-    $customer = Mage::getModel('customer/customer')->load($customer->getId());
     if ($confirmation !== null) {
-        $customer->setConfirmation($confirmation)->save();
+        $customer->setForceConfirmed(false)->setConfirmation($confirmation)->save();
     }
-    return $customer;
+    return Mage::getModel('customer/customer')->load($customer->getId());
 }
 
 function accountRulesNewCustomer(): Mage_Customer_Model_Customer
