@@ -62,19 +62,16 @@ class Mage_Checkout_Block_Agreements extends Mage_Core_Block_Template
     public function getProcessedContent(Mage_Checkout_Model_Agreement $agreement): string
     {
         $content = $agreement->getContent();
-        return $content === null ? '' : $this->process($content, $agreement);
+        return $content === null ? '' : $this->resolveDirectives($content, $agreement);
     }
 
     public function getProcessedCheckboxText(Mage_Checkout_Model_Agreement $agreement): string
     {
         $text = $agreement->getCheckboxText();
-        return $text === null ? '' : $this->process($text, $agreement);
+        return $text === null ? '' : $this->resolveDirectives($text, $agreement);
     }
 
-    /**
-     * The CMS page processor resolves {{store}}, {{block}} and {{widget}}.
-     */
-    private function process(string $text, Mage_Checkout_Model_Agreement $agreement): string
+    private function resolveDirectives(string $text, Mage_Checkout_Model_Agreement $agreement): string
     {
         if ($agreement->getIsHtml() !== true || $text === '') {
             return $text;

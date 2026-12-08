@@ -26,21 +26,6 @@ function agreementProbeAgreement(bool $isHtml, string $content, string $checkbox
         ->setCheckboxText($checkboxText);
 }
 
-/**
- * Remove the agreement and the store rows its delete leaves behind.
- */
-function agreementProbeDelete(Mage_Checkout_Model_Agreement $agreement): void
-{
-    $agreementId = (int) $agreement->getId();
-    $agreement->delete();
-
-    $resource = Mage::getSingleton('core/resource');
-    $resource->getConnection('core_write')->delete(
-        $resource->getTableName('checkout/agreement_store'),
-        ['agreement_id = ?' => $agreementId],
-    );
-}
-
 beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
 });
@@ -58,15 +43,27 @@ it('keeps the directives an HTML agreement resolves and resolves them per store'
         ->and((string) $agreement->getCheckboxText())->toContain('{{store');
 
     $block = Mage::app()->getLayout()->createBlock('checkout/agreements');
+    $html = $block->setTemplate('checkout/agreements/form.phtml')->setAgreements([$agreement])->toHtml();
 
-    expect($block->getProcessedContent($agreement))
+    expect($html)
         ->toContain('/privacy-policy/')
-        ->not->toContain('{{store')
-        ->and($block->getProcessedCheckboxText($agreement))
         ->toContain('/terms-and-conditions/')
         ->not->toContain('{{store');
 
-    agreementProbeDelete($agreement);
+    $agreement->delete();
+});
+
+it('sends no directive to an API client', function () {
+    $agreement = agreementProbeAgreement(
+        true,
+        '<p>Read the <a href="{{store url="privacy-policy"}}">privacy policy</a>.</p>',
+        'I accept the {{store url="terms-and-conditions"}}',
+    );
+
+    $resolved = Mage\Checkout\Api\CheckoutAgreementProvider::resolveDirectives($agreement);
+
+    expect($resolved->getContent())->toContain('/privacy-policy/')->not->toContain('{{store')
+        ->and($resolved->getCheckboxText())->toContain('/terms-and-conditions/')->not->toContain('{{store');
 });
 
 it('leaves the text of a text agreement literal', function () {
@@ -77,19 +74,16 @@ it('leaves the text of a text agreement literal', function () {
 
     expect($block->getProcessedContent($agreement))->toBe('{{store url="privacy-policy"}}');
 
-    agreementProbeDelete($agreement);
+    $agreement->delete();
 });
 
 it('shows the agreements in the registration tab of the login page', function () {
-    $update = Mage::getSingleton('core/layout')->getUpdate();
-    $update->resetHandles();
-    $update->resetUpdates();
-    $update->addHandle('customer_account_login')->load();
+    $layout = Mage::app()->getLayout();
+    $layout->getUpdate()->addHandle(['default', 'customer_account_login'])->load();
+    $layout->generateXml()->generateBlocks();
 
-    $nodes = $update->asSimplexml()->xpath(
-        '//block[@name="customer.form.register.agreements.embedded"]/action/location',
-    );
+    $child = $layout->getBlock('customer_form_register_embedded')->getChild('agreements');
 
-    expect($nodes)->not->toBeEmpty()
-        ->and(trim((string) $nodes[0]))->toBe('registration');
+    expect($child)->toBeInstanceOf(Mage_Checkout_Block_Agreements::class)
+        ->and($child->getLocation())->toBe('registration');
 });

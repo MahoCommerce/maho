@@ -37,8 +37,8 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
 
         // The checkout escapes an agreement that is not HTML, so a filter would damage it
         if ($object->getIsHtml()) {
-            // The block renders the value through the CMS page processor, so the directives it
-            // resolves are kept. The link filter opens links in a new tab.
+            // The block resolves directives with the CMS page processor, so the save keeps them.
+            // Links open in a new tab, so the customer stays in the checkout.
             Mage::getSingleton('core/input_filter_maliciousCode')->sanitizeFields(
                 $object,
                 ['content', 'checkbox_text'],
