@@ -29,8 +29,6 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Set Billing Agreement instance
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -46,10 +44,8 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Retrieve billing agreements collection
-     *
-     * @return Mage_Sales_Model_Resource_Billing_Agreement_Collection
      */
-    public function getBillingAgreements()
+    public function getBillingAgreements(): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $this->_billingAgreements ??= Mage::getResourceModel('sales/billing_agreement_collection')
             ->addFieldToFilter('customer_id', Mage::getSingleton('customer/session')->getCustomerId())
@@ -59,11 +55,8 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Retrieve item value by key
-     *
-     * @param string $key
-     * @return string
      */
-    public function getItemValue(Mage_Sales_Model_Billing_Agreement $item, $key)
+    public function getItemValue(Mage_Sales_Model_Billing_Agreement $item, string $key): string
     {
         switch ($key) {
             case 'created_at':
@@ -84,7 +77,7 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
             default:
                 $value = $item->getData($key) ?: $this->__('N/A');
         }
-        return $this->escapeHtml($value);
+        return (string) $this->escapeHtml($value);
     }
 
     /**
@@ -122,11 +115,9 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Set data to block
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->setCreateUrl($this->getUrl('*/billing_agreement/startWizard', ['_secure' => $this->_isSecure()]));
         return parent::_toHtml();

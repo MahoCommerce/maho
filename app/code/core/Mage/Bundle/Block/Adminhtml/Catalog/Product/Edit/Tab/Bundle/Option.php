@@ -54,12 +54,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return 'bundle_options';
     }
 
-    /**
-     * Retrieve Product object
-     *
-     * @return Mage_Catalog_Model_Product
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->getData('product')) {
             $this->setData('product', Mage::registry('product'));
@@ -67,18 +62,12 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this->getData('product');
     }
 
-    /**
-     * @return string
-     */
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         return $this->toHtml();
     }
 
-    /**
-     * @return $this
-     */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
@@ -95,9 +84,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return !Mage::app()->isSingleStoreMode();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -197,10 +183,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this->_options;
     }
 
-    /**
-     * @return int
-     */
-    public function getAddButtonId()
+    public function getAddButtonId(): ?int
     {
         return $this->getLayout()
                 ->getBlock('admin.product.bundle.items')

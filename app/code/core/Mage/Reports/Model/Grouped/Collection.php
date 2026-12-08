@@ -26,14 +26,8 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      *
      * @var \Maho\Data\Collection\Db<Mage_Adminhtml_Model_Report_Item>|null
      */
-    protected $_resourceCollection  = null;
+    protected ?Maho\Data\Collection\Db $_resourceCollection  = null;
 
-    /**
-     * Set column to group by
-     *
-     * @param string $column
-     * @return $this
-     */
     public function setColumnGroupBy(?string $column): static
     {
         $this->_columnGroupBy = (string) $column;
@@ -42,13 +36,9 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
 
     /**
      * Load collection
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -66,8 +56,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
     }
 
     /**
-     * Setter for resource collection
-     *
      * @param \Maho\Data\Collection\Db<Mage_Adminhtml_Model_Report_Item> $collection
      */
     public function setResourceCollection(\Maho\Data\Collection\Db $collection): static
@@ -78,8 +66,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
 
     /**
      * Merge empty data collection with resource collection
-     *
-     * @return $this
      */
     protected function _mergeWithEmptyData(): static
     {
@@ -104,8 +90,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
 
     /**
      * Group data in resource collection
-     *
-     * @return $this
      */
     protected function _groupResourceData(): static
     {

@@ -14,19 +14,16 @@ interface Mage_Widget_Block_Interface
 {
     /**
      * Produce and return widget's html output
-     *
-     * @return string
      */
-    public function toHtml();
+    public function toHtml(): ?string;
 
     /**
      * Add data to the widget.
      * Retains previous data in the widget.
      *
      * @param array<array-key, mixed> $arr
-     * @return Mage_Widget_Block_Interface
      */
-    public function addData(array $arr);
+    public function addData(array $arr): static;
 
     /**
      * Overwrite data in the widget.
@@ -36,8 +33,6 @@ interface Mage_Widget_Block_Interface
      * If $key is an array, it will overwrite all the data in the widget.
      *
      * @param array-key|array<array-key, mixed> $key
-     * @param mixed $value
-     * @return \Maho\DataObject
      */
-    public function setData($key, $value = null);
+    public function setData(array|int|string|null $key, mixed $value = null): static;
 }

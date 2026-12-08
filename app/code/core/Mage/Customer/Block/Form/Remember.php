@@ -14,11 +14,9 @@ class Mage_Customer_Block_Form_Remember extends Mage_Core_Block_Template
 {
     /**
      * Prevent rendering if Remember me is disabled
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (Mage::getStoreConfigFlag('web/cookie/remember_enabled')) {
             return parent::_toHtml();

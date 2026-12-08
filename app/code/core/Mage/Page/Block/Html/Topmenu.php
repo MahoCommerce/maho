@@ -17,10 +17,8 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
 
     /**
      * Current entity key
-     *
-     * @var string|int
      */
-    protected $_currentEntityKey;
+    protected ?string $_currentEntityKey = null;
 
     /**
      * Init top menu tree structure and cache
@@ -38,12 +36,8 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
 
     /**
      * Get top menu html
-     *
-     * @param string $outermostClass
-     * @param string $childrenWrapClass
-     * @return string
      */
-    public function getHtml($outermostClass = '', $childrenWrapClass = '')
+    public function getHtml(string $outermostClass = '', string $childrenWrapClass = ''): ?string
     {
         Mage::dispatchEvent('page_block_html_topmenu_gethtml_before', [
             'menu' => $this->_menu,
@@ -70,10 +64,8 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
 
     /**
      * Internal method to recursively generates top menu html from data that is specified in $menuTree
-     *
-     * @param string $childrenWrapClass
      */
-    protected function _getHtml(\Maho\Data\Tree\Node $menuTree, $childrenWrapClass): string
+    protected function _getHtml(\Maho\Data\Tree\Node $menuTree, string $childrenWrapClass): string
     {
         $html = '';
 
@@ -196,8 +188,6 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve cache key data
-     *
      * @return array<int|string, scalar|null>
      */
     #[\Override]
@@ -225,16 +215,9 @@ class Mage_Page_Block_Html_Topmenu extends Mage_Core_Block_Template
         return $cacheId;
     }
 
-    /**
-     * Retrieve current entity key
-     *
-     * @return int|string
-     */
-    public function getCurrentEntityKey()
+    public function getCurrentEntityKey(): string
     {
-        if ($this->_currentEntityKey === null) {
-            $this->_currentEntityKey = Mage::registry('current_entity_key') ?: Mage::app()->getStore()->getRootCategoryId();
-        }
+        $this->_currentEntityKey ??= (string) (Mage::registry('current_entity_key') ?: Mage::app()->getStore()->getRootCategoryId());
         return $this->_currentEntityKey;
     }
 }

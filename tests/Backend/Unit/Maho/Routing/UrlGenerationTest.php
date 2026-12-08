@@ -23,7 +23,7 @@ uses(Tests\MahoBackendTestCase::class);
 
 function urlPath(string $route, ?array $params = null): string
 {
-    $url = Mage::getUrl($route, $params);
+    $url = Mage::getUrl($route, $params ?? []);
     $base = Mage::getBaseUrl();
     return substr($url, strlen(rtrim($base, '/')));
 }

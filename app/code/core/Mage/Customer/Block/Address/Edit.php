@@ -55,10 +55,8 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
 
     /**
      * Generate name block html
-     *
-     * @return string
      */
-    public function getNameBlockHtml()
+    public function getNameBlockHtml(): string
     {
         $nameBlock = $this->getLayout()
             ->createBlock('customer/widget_name')
@@ -67,10 +65,7 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $nameBlock->toHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         if ($title = $this->getData('title')) {
             return $title;
@@ -83,13 +78,10 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return $title;
     }
 
-    /**
-     * @return mixed|string
-     */
-    public function getBackUrl()
+    public function getBackUrl(): string
     {
         if ($this->getData('back_url')) {
-            return $this->getData('back_url');
+            return (string) $this->getData('back_url');
         }
 
         if ($this->getCustomerAddressCount()) {
@@ -103,19 +95,13 @@ class Mage_Customer_Block_Address_Edit extends Mage_Directory_Block_Data
         return Mage::getUrl('customer/address/formPost', ['_secure' => true, 'id' => $this->getAddress()->getId()]);
     }
 
-    /**
-     * @return Mage_Customer_Model_Address
-     */
     public function getAddress(): ?\Mage_Customer_Model_Address
     {
         return $this->_address;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getCountryId()
+    public function getCountryId(): ?string
     {
         if ($countryId = $this->getAddress()->getCountryId()) {
             return $countryId;

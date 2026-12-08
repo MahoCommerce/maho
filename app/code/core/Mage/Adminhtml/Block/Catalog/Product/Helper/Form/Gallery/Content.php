@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'uploader',
@@ -56,12 +56,14 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
 
     /**
      * Retrieve uploader block
-     *
-     * @return Mage_Adminhtml_Block_Uploader_Multiple
      */
-    public function getUploader()
+    public function getUploader(): Mage_Adminhtml_Block_Uploader_Abstract
     {
-        return $this->getChild('uploader');
+        $uploader = $this->getChild('uploader');
+        if (!$uploader instanceof Mage_Adminhtml_Block_Uploader_Abstract) {
+            throw new \RuntimeException('The gallery block has no uploader child block.');
+        }
+        return $uploader;
     }
 
     /**
@@ -140,7 +142,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content extends M
 
     public function hasUseDefault(): bool
     {
-        return array_any($this->getMediaAttributes(), fn(\Mage_Catalog_Model_Resource_Eav_Attribute $attribute) => $this->getElement()->canDisplayUseDefault($attribute));
+        return array_any($this->getMediaAttributes(), fn(\Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool => $this->getElement()->canDisplayUseDefault($attribute));
     }
 
     /**

@@ -51,7 +51,7 @@ final class BlogPostImageProcessor extends Processor
     }
 
     /**
-     * @param array<mixed> $body
+     * @param array<string, mixed> $body
      */
     private function uploadImage(\Maho_Blog_Model_Post $post, array $body): void
     {

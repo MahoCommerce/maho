@@ -12,12 +12,9 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Shipping extends Mage_Ea
 {
     /**
      * Perform operation before save
-     *
-     * @param \Maho\DataObject|Mage_Sales_Model_Order $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $shippingAddressId = $object->getShippingAddressId();
         if (is_null($shippingAddressId)) {
@@ -28,12 +25,9 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Shipping extends Mage_Ea
 
     /**
      * Perform operation after save
-     *
-     * @param \Maho\DataObject|Mage_Sales_Model_Order $object
-     * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         $shippingAddressId = false;
         foreach ($object->getAddressesCollection() as $address) {

@@ -46,20 +46,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
 
     /**
      * Return current product instance
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
     }
 
     /**
      * Retrieve Catalog Inventory  Stock Item Model
-     *
-     * @return Mage_CatalogInventory_Model_Stock_Item
      */
-    public function getStockItem()
+    public function getStockItem(): ?Mage_CatalogInventory_Model_Stock_Item
     {
         return $this->getProduct()->getStockItem();
     }
@@ -103,8 +99,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
 
     /**
      * Is readonly stock
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -134,10 +128,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Inventory extends Mage_Admin
 
     /**
      * Check if product type is virtual
-     *
-     * @return bool
      */
-    public function isVirtual()
+    public function isVirtual(): bool
     {
         return $this->getProduct()->getTypeInstance()->isVirtual();
     }

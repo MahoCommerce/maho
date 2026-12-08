@@ -37,10 +37,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Whether load only active quote
-     *
-     * @var bool
      */
-    protected $_loadInactive = false;
+    protected bool $_loadInactive = false;
 
     /**
      * Loaded order instance
@@ -76,11 +74,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set customer instance
-     *
-     * @param Mage_Customer_Model_Customer|null $customer
-     * @return $this
      */
-    public function setCustomer($customer): static
+    public function setCustomer(?Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         return $this;
@@ -96,11 +91,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set quote to be loaded even if inactive
-     *
-     * @param bool $load
-     * @return $this
      */
-    public function setLoadInactive($load = true): static
+    public function setLoadInactive(bool $load = true): static
     {
         $this->_loadInactive = $load;
         return $this;
@@ -108,10 +100,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Get checkout quote instance by current session
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         Mage::dispatchEvent('custom_quote_process', ['checkout_session' => $this]);
 
@@ -186,26 +176,18 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return 'quote_id_' . Mage::app()->getStore()->getWebsiteId();
     }
 
-    /**
-     * @param int|null $quoteId
-     */
-    public function setQuoteId($quoteId): void
+    public function setQuoteId(int|string|null $quoteId): void
     {
         $this->setData($this->_getQuoteIdKey(), $quoteId);
     }
 
-    /**
-     * @return int
-     */
-    public function getQuoteId()
+    public function getQuoteId(): ?int
     {
         return $this->getData($this->_getQuoteIdKey());
     }
 
     /**
      * Load data for customer quote and merge with current quote
-     *
-     * @return $this
      */
     public function loadCustomerQuote(): static
     {
@@ -250,7 +232,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * By providing an associative array [data => value, ...] the existing step data will be replaced.
      *
      * @param StepData|string $data
-     * @return $this
      */
     public function setStepData(string $step, array|string $data, ?bool $value = null): static
     {
@@ -316,11 +297,8 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Retrieves list of item additional messages
      * itemKey is a unique hash (e.g 'quote_item17') to distinguish item messages among message collections
-     *
-     * @param string $itemKey
-     * @param bool $clear
      */
-    public function getItemAdditionalMessages($itemKey, $clear = false): ?Mage_Core_Model_Message_Collection
+    public function getItemAdditionalMessages(string $itemKey, bool $clear = false): ?Mage_Core_Model_Message_Collection
     {
         $allMessages = $this->getAdditionalMessages();
         if (!isset($allMessages[$itemKey])) {
@@ -338,8 +316,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Adds new message in this session to a list of additional messages for some item
      * itemKey is a unique hash (e.g 'quote_item17') to distinguish item messages among message collections
-     *
-     * @return $this
      */
     public function addItemAdditionalMessage(string $itemKey, Mage_Core_Model_Message_Abstract $message): static
     {
@@ -353,18 +329,14 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Retrieves list of quote item messages
-     * @param int $itemId
-     * @param bool $clear
      */
-    public function getQuoteItemMessages($itemId, $clear = false): ?Mage_Core_Model_Message_Collection
+    public function getQuoteItemMessages(int|string|null $itemId, bool $clear = false): ?Mage_Core_Model_Message_Collection
     {
         return $this->getItemAdditionalMessages('quote_item' . $itemId, $clear);
     }
 
     /**
      * Adds new message to a list of quote item messages, saved in this session
-     *
-     * @return $this
      */
     public function addQuoteItemMessage(int $itemId, Mage_Core_Model_Message_Abstract $message): static
     {
@@ -394,18 +366,12 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         ;
     }
 
-    /**
-     * @return $this
-     */
     public function resetCheckout(): static
     {
         $this->setCheckoutState(self::CHECKOUT_STATE_BEGIN);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function replaceQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;
@@ -429,9 +395,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->_order;
     }
 
-    /**
-     * Get order model
-     */
     protected function _getOrderModel(): Mage_Sales_Model_Order
     {
         return Mage::getModel('sales/order');

@@ -24,10 +24,7 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
 {
     protected ?Mage_Directory_Model_Currency $_currencyModel = null;
 
-    /**
-     * @var Mage_Customer_Model_Resource_Group_Collection
-     */
-    protected $_customerGroups;
+    protected ?Mage_Customer_Model_Resource_Group_Collection $_customerGroups = null;
 
     #[\Override]
     protected bool $_runOnce = true;
@@ -45,10 +42,9 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     }
 
     /**
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|mixed
      * @throws Mage_Core_Exception
      */
-    public function getTierPriceAttribute()
+    public function getTierPriceAttribute(): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $data = $this->getData('tier_price_attribute');
         if (is_null($data)) {
@@ -59,10 +55,9 @@ class Mage_CatalogIndex_Model_Indexer_Minimalprice extends Mage_CatalogIndex_Mod
     }
 
     /**
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|mixed
      * @throws Mage_Core_Exception
      */
-    public function getPriceAttribute()
+    public function getPriceAttribute(): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         $data = $this->getData('price_attribute');
         if (is_null($data)) {

@@ -15,10 +15,8 @@ class Mage_Sales_Block_Order_Email_Items_Order_Default extends Mage_Core_Block_T
 {
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->getItem()->getOrder();
     }
@@ -55,9 +53,6 @@ class Mage_Sales_Block_Order_Email_Items_Order_Default extends Mage_Core_Block_T
         return $item->getSku();
     }
 
-    /**
-     * Return product additional information block
-     */
     public function getProductAdditionalInformationBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getLayout()->getBlock('additional.product.info');

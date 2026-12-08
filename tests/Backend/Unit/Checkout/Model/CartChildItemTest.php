@@ -33,7 +33,12 @@ beforeEach(function (): void {
 
     $items = [1 => $this->parent, 2 => $this->child];
     $this->quote->method('getItemById')->willReturnCallback(fn(?int $id) => $items[(int) $id] ?? null);
-    $this->quote->method('getItemsCollection')->willReturn(array_values($items));
+    $collection = Mage::getResourceModel('sales/quote_item_collection');
+    (fn() => $this->_setIsLoaded())->call($collection);
+    foreach ($items as $quoteItem) {
+        $collection->addItem($quoteItem);
+    }
+    $this->quote->method('getItemsCollection')->willReturn($collection);
 
     $this->cart = Mage::getModel('checkout/cart')->setQuote($this->quote);
 });

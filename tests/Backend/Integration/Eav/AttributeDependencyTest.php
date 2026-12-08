@@ -243,7 +243,7 @@ it('does not require a field that a condition can hide in the admin order addres
     ]);
     $block = new class extends Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract {
         #[\Override]
-        protected function _prepareForm()
+        protected function _prepareForm(): static
         {
             return $this;
         }

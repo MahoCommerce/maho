@@ -19,9 +19,8 @@ class Mage_Page_Model_Source_Layout
 
     /**
      * Default option
-     * @var string
      */
-    protected $_defaultValue = null;
+    protected ?string $_defaultValue = null;
 
     /**
      * Retrieve page layout options
@@ -68,9 +67,8 @@ class Mage_Page_Model_Source_Layout
 
     /**
      * Default options value getter
-     * @return string
      */
-    public function getDefaultValue()
+    public function getDefaultValue(): string
     {
         $this->getOptions();
         return $this->_defaultValue;

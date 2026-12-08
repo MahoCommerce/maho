@@ -93,7 +93,7 @@ class SysDirectoryRegionsImport extends BaseMahoCommand
             sort($allLocales);
 
             // Only show non-English locales in separate columns
-            $nonEnglishLocales = array_filter($allLocales, fn(string $locale) => $locale !== 'en_US');
+            $nonEnglishLocales = array_filter($allLocales, fn(string $locale): bool => $locale !== 'en_US');
 
             foreach ($nonEnglishLocales as $locale) {
                 $headers[] = $locale . ' (translation)';
@@ -140,7 +140,7 @@ class SysDirectoryRegionsImport extends BaseMahoCommand
             sort($allLocales);
 
             // Only show non-English locales in separate columns
-            $nonEnglishLocales = array_filter($allLocales, fn(string $locale) => $locale !== 'en_US');
+            $nonEnglishLocales = array_filter($allLocales, fn(string $locale): bool => $locale !== 'en_US');
 
             foreach ($nonEnglishLocales as $locale) {
                 $headers[] = $locale . ' (translation)';

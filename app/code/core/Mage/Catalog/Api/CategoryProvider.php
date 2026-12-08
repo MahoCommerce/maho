@@ -80,9 +80,6 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         return $this->mapToDto($mahoCategory, true, withStoreOverrides: true);
     }
 
-    /**
-     * Get a category by URL key
-     */
     private function getCategoryByUrlKey(string $urlKey): ?Category
     {
         // url_key is not unique across store trees. Constrain the lookup to the
@@ -353,7 +350,7 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
             $dto->storeOverrides = StoreOverrides::forModel($category);
             $dto->customAttributes = CustomAttributes::read(
                 $category,
-                array_filter($category->getAttributes(), fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute) => $attribute->getIsUserDefined()),
+                array_filter($category->getAttributes(), fn(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute): bool => (bool) $attribute->getIsUserDefined()),
             );
         }
 

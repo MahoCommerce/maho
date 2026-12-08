@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_System_Config_Edit extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'save_button',
@@ -58,7 +58,6 @@ class Mage_Adminhtml_Block_System_Config_Edit extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * @return $this
      * @throws \RuntimeException
      */
     public function initForm(): static

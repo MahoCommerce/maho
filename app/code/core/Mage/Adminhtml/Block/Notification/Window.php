@@ -83,17 +83,11 @@ class Mage_Adminhtml_Block_Notification_Window extends Mage_Adminhtml_Block_Noti
         return $this->_available;
     }
 
-    /**
-     * Retrieve Last Notice object
-     */
     public function getLastNotice(): Mage_AdminNotification_Model_Inbox
     {
         return $this->_getHelper()->getLatestNotice();
     }
 
-    /**
-     * Retrieve severity text
-     */
     public function getSeverityText(): string
     {
         return strtolower(str_replace('SEVERITY_', '', $this->getNoticeSeverity()));

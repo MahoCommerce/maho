@@ -56,7 +56,7 @@ class Maho_AdminActivityLog_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * @return list<string>|null
      */
-    public function getDbFields(mixed $object): ?array
+    public function getDbFields(Mage_Core_Model_Abstract $object): ?array
     {
         try {
             $resource = $object->getResource();

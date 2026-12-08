@@ -113,11 +113,7 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
         return $node;
     }
 
-    /**
-     * @param Node $node
-     * @return $this
-     */
-    public function delete($node): static
+    public function delete(?Node $node): static
     {
         $id = $node->getId();
         if (isset($this->_nodes[$id])) {
@@ -135,18 +131,12 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
         return count($this->_nodes);
     }
 
-    /**
-     * @return Node|null
-     */
-    public function lastNode()
+    public function lastNode(): ?Node
     {
         return empty($this->_nodes) ? null : $this->_nodes[count($this->_nodes) - 1];
     }
 
-    /**
-     * @return Node|null
-     */
-    public function searchById(int|string|null $nodeId)
+    public function searchById(int|string|null $nodeId): ?Node
     {
         return $this->_nodes[$nodeId] ?? null;
     }

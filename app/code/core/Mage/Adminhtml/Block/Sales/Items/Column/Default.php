@@ -43,9 +43,9 @@ class Mage_Adminhtml_Block_Sales_Items_Column_Default extends Mage_Adminhtml_Blo
      * Return custom option html
      *
      * @param ItemOption $optionInfo
-     * @return string
+     * @return string|array<mixed>
      */
-    public function getCustomizedOptionValue(array $optionInfo)
+    public function getCustomizedOptionValue(array $optionInfo): array|string
     {
         // render customized option view
         $default = $optionInfo['value'];

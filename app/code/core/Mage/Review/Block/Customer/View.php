@@ -21,7 +21,6 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getProductData(): ?\Mage_Catalog_Model_Product
@@ -35,9 +34,6 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
         return $this->getProductCacheData();
     }
 
-    /**
-     * @return Mage_Review_Model_Review
-     */
     public function getReviewData(): ?\Mage_Review_Model_Review
     {
         if ($this->getReviewId() && !$this->getReviewCachedData()) {
@@ -52,7 +48,7 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @return Mage_Rating_Model_Resource_Rating_Option_Vote_Collection|false false when the review has no vote, or when Mage_Rating is disabled
+     * @return false|Mage_Rating_Model_Resource_Rating_Option_Vote_Collection|null false when the review has no vote, or when Mage_Rating is disabled
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getRating(): false|\Mage_Rating_Model_Resource_Rating_Option_Vote_Collection|null
@@ -77,20 +73,19 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
     public function getRatingSummary(): Mage_Rating_Model_Rating
     {
         if (!$this->getRatingSummaryCache()) {
-            $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getEntitySummary($this->getProductData()->getId()));
+            $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getEntitySummary((int) $this->getProductData()->getId()));
         }
         return $this->getRatingSummaryCache();
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getTotalReviews(): ?int
     {
         if (!$this->getTotalReviewsCache()) {
-            $this->setTotalReviewsCache((int) Mage::getModel('review/review')->getTotalReviews(
-                $this->getProductData()->getId(),
+            $this->setTotalReviewsCache(Mage::getModel('review/review')->getTotalReviews(
+                (int) $this->getProductData()->getId(),
                 false,
                 Mage::app()->getStore()->getId(),
             ));
@@ -98,9 +93,6 @@ class Mage_Review_Block_Customer_View extends Mage_Catalog_Block_Product_Abstrac
         return $this->getTotalReviewsCache();
     }
 
-    /**
-     * @param string $date
-     */
     public function dateFormat(?string $date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_LONG);

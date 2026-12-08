@@ -23,8 +23,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
 
     /**
      * Prepare collection for grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -41,8 +39,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
 
     /**
      * Add columns to grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -67,8 +63,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail_Grid extends Mage_Adminhtml
     }
 
     /**
-     * Retrieve Transaction additional info
-     *
      * @return array<string, mixed> the raw details of the transaction that the payment gateway sent, by name
      */
     public function getTransactionAdditionalInfo(): array

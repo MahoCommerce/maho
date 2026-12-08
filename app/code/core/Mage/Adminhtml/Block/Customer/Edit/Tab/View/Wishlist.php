@@ -20,11 +20,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
         $this->setEmptyText(Mage::helper('customer')->__("There are no items in customer's wishlist at the moment"));
     }
 
-    /**
-     * Prepare collection
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -53,11 +48,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
         return parent::_prepareCollection();
     }
 
-    /**
-     * Prepare columns
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _prepareColumns(): static
     {
@@ -97,9 +87,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
         return parent::_prepareColumns();
     }
 
-    /**
-     * Get headers visibility
-     */
     #[\Override]
     public function getHeadersVisibility(): bool
     {

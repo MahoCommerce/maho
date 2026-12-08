@@ -100,11 +100,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve url for add product to cart
      * Will return product view page URL if product has required options
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
-     * @return string
      */
-    public function getAddToCartUrl($product, array $additional = [])
+    public function getAddToCartUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -116,7 +114,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * @return Mage_Core_Model_Abstract|false
      */
     #[\Deprecated(message: 'use Mage::getSingleton()')]
-    protected function _getSingletonModel(string $className, array $arguments = [])
+    protected function _getSingletonModel(string $className, array $arguments = []): false|object
     {
         return Mage::getSingleton($className, $arguments);
     }
@@ -126,52 +124,41 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * some objects can use setSubmitRouteData() to set route and params for form submitting,
      * otherwise default url will be used
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
      */
-    public function getSubmitUrl($product, array $additional = []): string
+    public function getSubmitUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         return $this->getSubmitUrlCustom($product, $additional);
     }
 
     /**
      * Return link to Add to Wishlist
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getAddToWishlistUrl($product)
+    public function getAddToWishlistUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
 
     /**
      * Retrieve Add Product to Compare Products List URL
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getAddToCompareUrl($product): string
+    public function getAddToCompareUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToCompareUrlCustom($product);
     }
 
     /**
      * Gets minimal sales quantity
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getMinimalQty($product): ?float
+    public function getMinimalQty(Mage_Catalog_Model_Product $product): ?float
     {
         return $this->getProductHelper()->getMinimalQty($product);
     }
 
     /**
-     * Return price block
-     *
-     * @param string $productTypeId
-     * @return mixed
+     * @return Mage_Catalog_Block_Product_Abstract|false
      */
-    protected function _getPriceBlock(?string $productTypeId)
+    protected function _getPriceBlock(?string $productTypeId): Mage_Core_Block_Abstract|false
     {
         if (!isset($this->_priceBlock[$productTypeId])) {
             $block = $this->_block;
@@ -185,13 +172,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
         return $this->_priceBlock[$productTypeId];
     }
 
-    /**
-     * Return Block template
-     *
-     * @param string $productTypeId
-     * @return string
-     */
-    protected function _getPriceBlockTemplate(?string $productTypeId)
+    protected function _getPriceBlockTemplate(?string $productTypeId): string
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -207,10 +188,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Prepares and returns block to render some product type
      *
-     * @param string $productType
-     * @return Mage_Core_Block_Template
+     * @return Mage_Catalog_Block_Product_Abstract|null
      */
-    public function _preparePriceRenderer($productType)
+    public function _preparePriceRenderer(?string $productType): ?Mage_Core_Block_Abstract
     {
         return $this->_getPriceBlock($productType)
             ->setTemplate($this->_getPriceBlockTemplate($productType))
@@ -219,13 +199,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Returns product price block html
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $displayMinimalPrice
-     * @param string $idSuffix
-     * @return string
      */
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
+    public function getPriceHtml(?Mage_Catalog_Model_Product $product, bool $displayMinimalPrice = false, string $idSuffix = ''): string
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {
@@ -263,13 +238,12 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Get product reviews summary
      *
      * @param string|false $templateType
-     * @param bool $displayIfNoReviews
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getReviewsSummaryHtml(
         Mage_Catalog_Model_Product $product,
-        $templateType = false,
-        $displayIfNoReviews = false,
+        bool|string $templateType = false,
+        bool $displayIfNoReviews = false,
     ): string {
         if ($this->_initReviewsHelperBlock()) {
             return $this->_reviewsHelperBlock->getSummaryHtml($product, $templateType, $displayIfNoReviews);
@@ -310,10 +284,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve currently viewed product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->hasData('product')) {
             $this->setData('product', Mage::registry('product'));
@@ -321,28 +293,19 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
         return $this->getData('product');
     }
 
-    /**
-     * Return tier price template
-     *
-     * @return mixed|string
-     */
-    public function getTierPriceTemplate()
+    public function getTierPriceTemplate(): string
     {
         if (!$this->hasData('tier_price_template')) {
             return $this->_tierPriceDefaultTemplate;
         }
 
-        return $this->getData('tier_price_template');
+        return (string) $this->getData('tier_price_template');
     }
 
     /**
      * Returns product tier price block html
-     *
-     * @param null|Mage_Catalog_Model_Product $product
-     * @param null|Mage_Catalog_Model_Product $parent
-     * @return string
      */
-    public function getTierPriceHtml($product = null, $parent = null)
+    public function getTierPriceHtml(?Mage_Catalog_Model_Product $product = null, ?Mage_Catalog_Model_Product $parent = null): ?string
     {
         $product ??= $this->getProduct();
         return $this->_getPriceBlock($product->getTypeId())
@@ -358,10 +321,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * This method exists to make the code more testable.
      * By having a protected wrapper for the final method toHtml, we can 'mock' out this method
      * when unit testing
-     *
-     * @return string
      */
-    protected function callParentToHtml()
+    protected function callParentToHtml(): ?string
     {
         return $this->toHtml();
     }
@@ -442,13 +403,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve given media attribute label or product name if no label
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param string $mediaAttributeCode
-     *
-     * @return string
      */
-    public function getImageLabel($product = null, $mediaAttributeCode = 'image')
+    public function getImageLabel(?Mage_Catalog_Model_Product $product = null, string $mediaAttributeCode = 'image'): ?string
     {
         $product ??= $this->getProduct();
         $mediaAttributeCode = Mage_Catalog_Helper_Image::mapDeprecatedAttribute($mediaAttributeCode);
@@ -464,10 +420,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Retrieve Product URL using UrlDataObject
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional the route params
      */
-    public function getProductUrl($product, array $additional = []): string
+    public function getProductUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         if ($this->hasProductUrl($product)) {
             $additional['_escape'] ??= true;
@@ -476,12 +431,7 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
         return '#';
     }
 
-    /**
-     * Check Product has URL
-     *
-     * @param Mage_Catalog_Model_Product $product
-     */
-    public function hasProductUrl($product): bool
+    public function hasProductUrl(Mage_Catalog_Model_Product $product): bool
     {
         if ($product->getVisibleInSiteVisibilities()) {
             return true;
@@ -513,9 +463,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Add row size depends on page layout
      *
      * @param int|string $columnCount a string when a layout XML action sets it
-     * @return $this
      */
-    public function addColumnCountLayoutDepend(string $pageLayout, $columnCount): static
+    public function addColumnCountLayoutDepend(string $pageLayout, int|string $columnCount): static
     {
         $this->_columnCountLayoutDepend[$pageLayout] = (int) $columnCount;
         return $this;
@@ -523,8 +472,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Remove row size depends on page layout
-     *
-     * @return $this
      */
     public function removeColumnCountLayoutDepend(string $pageLayout): static
     {
@@ -537,21 +484,13 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve row size depends on page layout
-     *
-     * @param string $pageLayout
-     * @return int|null
      */
-    public function getColumnCountLayoutDepend($pageLayout)
+    public function getColumnCountLayoutDepend(?string $pageLayout): ?int
     {
         return $this->_columnCountLayoutDepend[$pageLayout] ?? null;
     }
 
-    /**
-     * Retrieve current page layout
-     *
-     * @return \Maho\DataObject
-     */
-    public function getPageLayout()
+    public function getPageLayout(): false|Maho\DataObject
     {
         /** @var Mage_Page_Helper_Layout $helper */
         $helper = $this->helper('page/layout');
@@ -560,10 +499,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Check whether the price can be shown for the specified product
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function getCanShowProductPrice($product): bool
+    public function getCanShowProductPrice(?Mage_Catalog_Model_Product $product): bool
     {
         return $product->getCanShowPrice() !== false;
     }
@@ -580,12 +517,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Return link to Add to Wishlist with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
-     * @return string
      */
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true)
+    public function getAddToWishlistUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): false|string
     {
         /** @var Mage_Wishlist_Helper_Data $helper */
         $helper = $this->helper('wishlist');
@@ -598,11 +531,8 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Retrieve Add Product to Compare Products List URL with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
      */
-    public function getAddToCompareUrlCustom($product, $addFormKey = true): string
+    public function getAddToCompareUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
         /** @var Mage_Catalog_Helper_Product_Compare $helper */
         $helper = $this->helper('catalog/product_compare');
@@ -615,11 +545,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * If exists price template block, retrieve price blocks from it
-     *
-     * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
 
@@ -638,12 +566,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Retrieve url for add product to cart with or without Form Key
      * Will return product view page URL if product has required options
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
-     * @param bool $addFormKey
-     * @return string
      */
-    public function getAddToCartUrlCustom($product, array $additional = [], $addFormKey = true)
+    public function getAddToCartUrlCustom(?Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
         /** @var Mage_Checkout_Helper_Cart $helper */
         $helper = $this->helper('checkout/cart');
@@ -672,12 +597,9 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * some objects can use setSubmitRouteData() to set route and params for form submitting,
      * otherwise default url will be used with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param RouteParams $additional
-     * @param bool $addFormKey
-     * @return string
      */
-    public function getSubmitUrlCustom($product, array $additional = [], $addFormKey = true)
+    public function getSubmitUrlCustom(Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
         $submitRouteData = $this->getData('submit_route_data');
         if ($submitRouteData) {

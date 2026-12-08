@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Preview_Form extends Mage_Adminhtml_
 {
     /**
      * Preparing from for revision page
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

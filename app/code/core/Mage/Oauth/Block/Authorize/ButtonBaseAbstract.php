@@ -15,14 +15,8 @@ declare(strict_types=1);
  */
 abstract class Mage_Oauth_Block_Authorize_ButtonBaseAbstract extends Mage_Oauth_Block_Authorize_Abstract
 {
-    /**
-     * Get confirm url path
-     */
     abstract public function getConfirmUrlPath(): string;
 
-    /**
-     * Get reject url path
-     */
     abstract public function getRejectUrlPath(): string;
 
     /**

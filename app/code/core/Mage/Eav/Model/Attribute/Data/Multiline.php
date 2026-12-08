@@ -10,17 +10,16 @@
 
 /**
  * @phpstan-import-type InputValue from Mage_Eav_Model_Attribute_Data_Abstract
- * @phpstan-import-type OutputValue from Mage_Eav_Model_Attribute_Data_Abstract
  */
 class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_Data_Text
 {
     /**
      * Extract data from request and return value
      *
-     * @return InputValue
+     * @return array<int|string, scalar|null>|false
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request)
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|false
     {
         $value = $this->_getRequestValue($request);
         if (!is_array($value)) {
@@ -39,7 +38,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value): true|array
+    public function validateValue(array|string|int|float|bool|null $value): true|array
     {
         $errors     = [];
         $attribute  = $this->getAttribute();
@@ -83,7 +82,7 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
      * Export attribute value to entity model
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue(array|string|int|float|bool|null $value): static
     {
         if (is_array($value)) {
             $value = trim(implode("\n", $value));
@@ -94,12 +93,11 @@ class Mage_Eav_Model_Attribute_Data_Multiline extends Mage_Eav_Model_Attribute_D
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
-     * @return OutputValue
+     * @return array<int|string, int|string>|string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT)
+    public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
     {
         $values = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         if (!is_array($values)) {

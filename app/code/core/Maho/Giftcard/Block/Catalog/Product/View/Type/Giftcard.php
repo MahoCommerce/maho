@@ -67,7 +67,7 @@ class Maho_Giftcard_Block_Catalog_Product_View_Type_Giftcard extends Mage_Catalo
         }
 
         $amountsArray = array_map(trim(...), explode(',', $amounts));
-        $amountsArray = array_filter($amountsArray, fn($amount) => is_numeric($amount) && $amount > 0);
+        $amountsArray = array_filter($amountsArray, fn(string $amount): bool => is_numeric($amount) && $amount > 0);
 
         sort($amountsArray, SORT_NUMERIC);
         return $amountsArray;
@@ -93,9 +93,6 @@ class Maho_Giftcard_Block_Catalog_Product_View_Type_Giftcard extends Mage_Catalo
         return $max ? (float) $max : null;
     }
 
-    /**
-     * Is message allowed
-     */
     public function isMessageAllowed(): bool
     {
         $this->_loadGiftcardAttributes();
@@ -111,9 +108,6 @@ class Maho_Giftcard_Block_Catalog_Product_View_Type_Giftcard extends Mage_Catalo
         return (int) ($this->getProduct()->getData('giftcard_lifetime') ?: 365);
     }
 
-    /**
-     * Format price
-     */
     public function formatPrice(float $price): string
     {
         return Mage::helper('core')->currency($price, true, false);

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Maho\Db\Adapter\Pdo;
 
-use Doctrine\DBAL\Exception\DeadlockException;
+use Doctrine\DBAL\Exception\DriverException;
 use Maho\Db\Adapter\AbstractPdoAdapter;
 use Maho\Db\Helper;
 
@@ -212,7 +212,6 @@ class Pgsql extends AbstractPdoAdapter
      *
      * @throws \PDOException
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_query(string $sql): \Maho\Db\Statement\Pdo\Pgsql
     {
         $tries = 0;
@@ -245,10 +244,8 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Run RAW query and Fetch First row
      *
-     * @param string|int $field
      * @return array<string, DbValue>|string|int|false
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_fetchRow(string $sql, string|int|null $field = null): array|string|int|false
     {
         $result = $this->raw_query($sql);
@@ -273,9 +270,11 @@ class Pgsql extends AbstractPdoAdapter
     {
         $this->_debugTimer();
         $span = null;
+        $executing = false;
         try {
             $this->_checkDdlTransaction($sql);
             $this->_prepareQuery($sql, $bind);
+            $this->_assertTransactionUsable();
 
             $span = $this->_startQuerySpan($sql, $bind);
 
@@ -283,27 +282,36 @@ class Pgsql extends AbstractPdoAdapter
             $this->_connect();
 
             // Execute query using Doctrine DBAL
+            $executing = true;
             if (!empty($bind)) {
                 $result = $this->_connection->executeQuery($sql, $bind);
             } else {
                 $result = $this->_connection->executeQuery($sql);
             }
+            $executing = false;
 
             // Wrap the result in statement class for compatibility
             $result = new \Maho\Db\Statement\Pdo\Pgsql($this, $result);
 
             $span?->setStatus('ok');
         } catch (\Exception $e) {
-            $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            if (is_string($sql) && is_array($bind)) {
+                $this->_debugStat(self::DEBUG_QUERY, $sql, $bind);
+            }
 
             $span?->setStatus('error', $e::class . ': ' . ($e->getCode() ?: 'unknown'));
 
-            if ($this->_transactionLevel > 0 && $e instanceof DeadlockException) {
-                if ($this->_debug) {
-                    $this->_debugWriteToFile('IMPLICIT ROLLBACK AFTER DEADLOCK');
+            // PDO raises HY093 (wrong number of bound values) itself, before the statement reaches the server.
+            if ($executing && $this->_transactionLevel > 0 && $e instanceof DriverException && $e->getSQLState() !== 'HY093'
+                && $this->_transactionRollbackCause === null
+            ) {
+                // PostgreSQL leaves an errored transaction aborted. Release it before named locks are released.
+                $this->_transactionRollbackCause = $e;
+                try {
+                    $this->_rollBackInvalidatedConnection();
+                } catch (\Throwable) {
+                    // Preserve the original error while callers unwind their transaction levels.
                 }
-                $this->_transactionLevel = 1;
-                $this->rollBack();
             }
 
             $this->_debugException($e);
@@ -317,12 +325,10 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Prepares SQL query by normalizing bind parameters
      *
-     * @param \Maho\Db\Select|string $sql
-     * @param mixed $bind
+     * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
-     * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -373,11 +379,9 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Normalizes mixed positional-named bind to positional bind
      *
-     * @param string $sql
      * @param array<int|string, BindValue> $bind
-     * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind): static
+    protected function _convertMixedBind(string &$sql, array &$bind): static
     {
         $positions = [];
         $offset = 0;
@@ -764,7 +768,7 @@ class Pgsql extends AbstractPdoAdapter
             ));
         }
 
-        $escapedKeys = array_map(fn($k) => str_replace("'", "''", $k), $keys);
+        $escapedKeys = array_map(fn(string $k): string => str_replace("'", "''", $k), $keys);
         $pgPath = '{' . implode(',', $escapedKeys) . '}';
         return new \Maho\Db\Expr(sprintf(
             "%s::jsonb #>> '%s'",
@@ -811,7 +815,7 @@ class Pgsql extends AbstractPdoAdapter
             if (count($keys) === 1) {
                 $extract = sprintf('%s::jsonb -> %s', $column, $this->quote($keys[0]));
             } else {
-                $escapedKeys = array_map(fn(string $k) => str_replace("'", "''", $k), $keys);
+                $escapedKeys = array_map(fn(string $k): string => str_replace("'", "''", $k), $keys);
                 $pgPath = '{' . implode(',', $escapedKeys) . '}';
                 $extract = sprintf("%s::jsonb #> '%s'", $column, $pgPath);
             }
@@ -1509,7 +1513,8 @@ class Pgsql extends AbstractPdoAdapter
     {
         $this->_connect();
         $lockKey = crc32($lockName);
-        return (bool) $this->fetchOne('SELECT pg_advisory_unlock(?)', [$lockKey]);
+        // Not through query(): the lock must be released also after the server rolls back the transaction.
+        return (bool) $this->_connection->fetchOne('SELECT pg_advisory_unlock(?)', [$lockKey]);
     }
 
     /**
@@ -1612,7 +1617,7 @@ class Pgsql extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn(array $column) => $column['COLUMN_NAME'] == $columnName);
+        return array_any($describe, fn(array $column): bool => $column['COLUMN_NAME'] == $columnName);
     }
 
     /**
@@ -2232,8 +2237,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Drop trigger
-     *
      * PostgreSQL requires the table name to drop a trigger. This implementation
      * queries the system catalog to find the table associated with the trigger.
      */
@@ -2722,8 +2725,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Truncate a table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2741,8 +2742,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Rename table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2778,6 +2777,7 @@ class Pgsql extends AbstractPdoAdapter
     #[\Override]
     public function renameTablesBatch(array $tablePairs): bool
     {
+        $this->_assertTransactionUsable();
         if (count($tablePairs) == 0) {
             throw new \Maho\Db\Exception('Please provide tables for rename');
         }
@@ -3047,10 +3047,7 @@ class Pgsql extends AbstractPdoAdapter
         return $query;
     }
 
-    /**
-     * Transform string sql condition
-     */
-    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
@@ -3223,7 +3220,7 @@ class Pgsql extends AbstractPdoAdapter
      * Change table comment (PostgreSQL uses COMMENT ON syntax)
      */
     #[\Override]
-    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed
+    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Pgsql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql = sprintf('COMMENT ON TABLE %s IS %s', $table, $this->quote($comment));

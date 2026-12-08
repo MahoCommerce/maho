@@ -18,11 +18,6 @@ class Mage_Api2_Model_Router
      */
     protected array $_routes = [];
 
-    /**
-     * Set routes
-     *
-     * @return $this
-     */
     public function setRoutes(array $routes): static
     {
         $this->_routes = $routes;
@@ -30,9 +25,6 @@ class Mage_Api2_Model_Router
         return $this;
     }
 
-    /**
-     * Get routes
-     */
     public function getRoutes(): array
     {
         return $this->_routes;
@@ -72,10 +64,9 @@ class Mage_Api2_Model_Router
      * Set API type to request as a result of one pass route
      *
      * @param bool $trimApiTypePath OPTIONAL If TRUE - /api/:api_type part of request path info will be trimmed
-     * @return $this
      * @throws Mage_Api2_Exception
      */
-    public function routeApiType(Mage_Api2_Model_Request $request, $trimApiTypePath = true): static
+    public function routeApiType(Mage_Api2_Model_Request $request, bool $trimApiTypePath = true): static
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

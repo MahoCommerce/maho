@@ -23,12 +23,9 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     }
 
     /**
-     * Add customer filter
-     *
-     * @param mixed $customer
-     * @return $this
+     * @param array<int>|int|Mage_Customer_Model_Customer $customer
      */
-    public function addCustomerFilter($customer): static
+    public function addCustomerFilter(array|int|Mage_Customer_Model_Customer $customer): static
     {
         $adapter = $this->getConnection();
         if (is_array($customer)) {
@@ -43,12 +40,9 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     }
 
     /**
-     * Add website filter
-     *
-     * @param mixed $website
-     * @return $this
+     * @param array<int|string>|int|Mage_Core_Model_Website|string|null $website
      */
-    public function addWebsiteFilter($website): static
+    public function addWebsiteFilter(array|int|Mage_Core_Model_Website|string|null $website): static
     {
         $adapter = $this->getConnection();
         if (is_null($website) || $website == 0) {
@@ -65,11 +59,6 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
         return $this;
     }
 
-    /**
-     * Add status filter
-     *
-     * @return $this
-     */
     public function addStatusFilter(int $status): static
     {
         $condition = $this->getConnection()->quoteInto('status=?', $status);
@@ -77,11 +66,6 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
         return $this;
     }
 
-    /**
-     * Set order by customer
-     *
-     * @return $this
-     */
     public function setCustomerOrder(string $sort = 'ASC'): static
     {
         $this->getSelect()->order('customer_id ' . $sort);

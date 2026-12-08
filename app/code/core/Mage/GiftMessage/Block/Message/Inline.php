@@ -28,43 +28,23 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         $this->setTemplate('giftmessage/inline.phtml');
     }
 
-    /**
-     * Set entity
-     *
-     * @param mixed $entity
-     * @return $this
-     */
-    public function setEntity($entity): static
+    public function setEntity(Maho\DataObject $entity): static
     {
         $this->_entity = $entity;
         return $this;
     }
 
-    /**
-     * Get entity
-     */
     public function getEntity(): ?\Maho\DataObject
     {
         return $this->_entity;
     }
 
-    /**
-     * Set type
-     *
-     * @param string $type
-     * @return $this
-     */
-    public function setType($type): static
+    public function setType(string $type): static
     {
         $this->_type = $type;
         return $this;
     }
 
-    /**
-     * Get type
-     *
-     * @return string
-     */
     public function getType(): ?string
     {
         return $this->_type;
@@ -78,11 +58,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getEntity()->getGiftMessageId() > 0;
     }
 
-    /**
-     * Init message
-     *
-     * @return $this
-     */
     protected function _initMessage(): static
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
@@ -93,10 +68,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get default value for From field
-     *
-     * @return string
      */
-    public function getDefaultFrom()
+    public function getDefaultFrom(): ?string
     {
         if (Mage::getSingleton('customer/session')->isLoggedIn()) {
             return Mage::getSingleton('customer/session')->getCustomer()->getName();
@@ -106,10 +79,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Get default value for To field
-     *
-     * @return string
      */
-    public function getDefaultTo()
+    public function getDefaultTo(): ?string
     {
         if ($this->getEntity()->getShippingAddress()) {
             return $this->getEntity()->getShippingAddress()->getName();
@@ -117,13 +88,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getEntity()->getName();
     }
 
-    /**
-     * Retrieve message
-     *
-     * @param mixed $entity
-     * @return Mage_GiftMessage_Model_Message
-     */
-    public function getMessage($entity = null)
+    public function getMessage(?Mage_Sales_Model_Quote_Item_Abstract $entity = null): ?Mage_GiftMessage_Model_Message
     {
         if (is_null($this->_giftMessage)) {
             $this->_initMessage();
@@ -142,8 +107,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve items
-     *
      * @return list<Mage_Sales_Model_Quote_Item_Abstract>
      */
     public function getItems(): array
@@ -167,9 +130,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getData('items');
     }
 
-    /**
-     * Retrieve additional url
-     */
     public function getAdditionalUrl(): string
     {
         return $this->getUrl('*/*/getAdditional');
@@ -196,7 +156,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
      */
     public function getItemsHasMesssages(): bool
     {
-        return array_any($this->getItems(), fn(\Mage_Sales_Model_Quote_Item_Abstract $item) => $item->getGiftMessageId());
+        return array_any($this->getItems(), fn(\Mage_Sales_Model_Quote_Item_Abstract $item): bool => (bool) $item->getGiftMessageId());
     }
 
     /**
@@ -207,14 +167,7 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getEntity()->getGiftMessageId() > 0;
     }
 
-    /**
-     * Return escaped value
-     *
-     * @param string $value
-     * @param string $defaultValue
-     * @return string
-     */
-    public function getEscaped($value, $defaultValue = '')
+    public function getEscaped(?string $value, string $defaultValue = ''): ?string
     {
         if ($value === null || strlen($value) == 0) {
             return $this->escapeHtml((string) $defaultValue);
@@ -234,10 +187,8 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Check availability of giftmessages for specified entity item
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function isItemMessagesAvailable($item): bool|int
+    public function isItemMessagesAvailable(Mage_Sales_Model_Quote_Item_Abstract $item): bool
     {
         return Mage::helper('giftmessage/message')->isMessagesAvailable('item', $item);
     }

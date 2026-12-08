@@ -8,6 +8,8 @@
  * @package Mage_Wishlist
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Wishlist_Model_Item_Option>
  */
@@ -38,8 +40,6 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
 
     /**
      * Fill array of options by item and product
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -97,8 +97,6 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
     }
 
     /**
-     * Get all option for item
-     *
      * @return list<Mage_Wishlist_Model_Item_Option>
      */
     public function getOptionsByItem(Mage_Wishlist_Model_Item $item): array

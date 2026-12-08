@@ -73,7 +73,7 @@ class Maho_AdminActivityLog_Model_Login extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getId()) {
             $this->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));

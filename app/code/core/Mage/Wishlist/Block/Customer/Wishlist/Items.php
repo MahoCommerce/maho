@@ -20,7 +20,7 @@ class Mage_Wishlist_Block_Customer_Wishlist_Items extends Mage_Core_Block_Templa
         $columns = [];
         foreach ($this->getSortedChildren() as $code) {
             $child = $this->getChild($code);
-            if ($child->isEnabled()) {
+            if ($child instanceof Mage_Wishlist_Block_Customer_Wishlist_Item_Column && $child->isEnabled()) {
                 $columns[] = $child;
             }
         }

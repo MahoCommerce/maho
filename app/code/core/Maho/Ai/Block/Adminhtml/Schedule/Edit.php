@@ -30,7 +30,7 @@ class Maho_Ai_Block_Adminhtml_Schedule_Edit extends Mage_Adminhtml_Block_Widget_
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         $schedule = Mage::registry('ai_task_schedule');
         if ($schedule instanceof Maho_Ai_Model_Task_Schedule && $schedule->getId()) {

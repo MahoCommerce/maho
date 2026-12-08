@@ -40,13 +40,13 @@ final class PackageCarrierStub extends \Mage_Shipping_Model_Carrier_Abstract
     }
 
     #[\Override]
-    public function getConfigData($field): float|int
+    public function getConfigData(string $field): string
     {
         return match ($field) {
-            'shipment_requesttype' => 1,
-            'max_package_weight' => $this->maxWeight,
-            'showmethod' => (int) $this->showErrors,
-            default => 0,
+            'shipment_requesttype' => '1',
+            'max_package_weight' => (string) $this->maxWeight,
+            'showmethod' => $this->showErrors ? '1' : '0',
+            default => '0',
         };
     }
 

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Renderer for URL key input
  * Allows to manage and overwrite URL Rewrites History save settings
@@ -17,7 +19,7 @@
 class Mage_Adminhtml_Block_Catalog_Form_Renderer_Attribute_Urlkey extends Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element
 {
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         $element = $this->getElement();
         if (!$element->getValue()) {

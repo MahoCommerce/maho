@@ -21,18 +21,14 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      * Renders CMS page on front end
      *
      * Call from controller action
-     *
-     * @param string $pageId
      */
-    public function renderPage(Mage_Core_Controller_Front_Action $action, $pageId = null): bool
+    public function renderPage(Mage_Core_Controller_Front_Action $action, int|string|null $pageId = null): bool
     {
         return $this->_renderPage($action, $pageId);
     }
 
     /**
      * Renders CMS page
-     *
-     * @param string $pageId
      */
     protected function _renderPage(Mage_Core_Controller_Varien_Action  $action, ?string $pageId = null, bool $renderLayout = true): bool
     {
@@ -162,10 +158,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve page direct URL
-     *
-     * @param string $pageId
      */
-    public function getPageUrl($pageId = null): ?string
+    public function getPageUrl(?string $pageId = null): ?string
     {
         $page = Mage::getModel('cms/page');
         if (!is_null($pageId) && $pageId !== $page->getId()) {

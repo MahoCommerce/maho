@@ -43,8 +43,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
 
     /**
      * Clean cache for front-end menu
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -75,10 +73,6 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         return $this;
     }
 
-    /**
-     * @param string $path
-     * @return $this
-     */
     public function loadByIdPath(?string $path): static
     {
         $this->setId(null)->load($path, 'id_path');
@@ -118,12 +112,10 @@ class Mage_Core_Model_Url_Rewrite extends Mage_Core_Model_Abstract implements Ma
         return in_array($key, $optArr);
     }
 
-    /**
-     * @return int|null
-     */
-    public function getStoreId()
+    public function getStoreId(): ?int
     {
-        return $this->_getData('store_id');
+        $value = $this->getData('store_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function getCategoryId(): ?int

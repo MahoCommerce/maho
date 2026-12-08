@@ -25,39 +25,23 @@ class Mage_Core_Model_Cookie
      */
     protected ?Mage_Core_Model_Store $_store = null;
 
-    /**
-     * Set Store object
-     *
-     * @return $this
-     */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
     }
 
-    /**
-     * Retrieve Store object
-     *
-     * @return Mage_Core_Model_Store
-     */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();
         return $this->_store;
     }
 
-    /**
-     * Retrieve Request object
-     */
     protected function _getRequest(): Mage_Core_Controller_Request_Http
     {
         return Mage::app()->getRequest();
     }
 
-    /**
-     * Retrieve Response object
-     */
     protected function _getResponse(): Mage_Core_Controller_Response_Http
     {
         return Mage::app()->getResponse();
@@ -65,10 +49,8 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Domain for cookie
-     *
-     * @return string
      */
-    public function getDomain()
+    public function getDomain(): false|string
     {
         $domain = $this->getConfigDomain();
         if (empty($domain)) {
@@ -87,10 +69,8 @@ class Mage_Core_Model_Cookie
 
     /**
      * Retrieve Path for cookie
-     *
-     * @return string
      */
-    public function getPath()
+    public function getPath(): ?string
     {
         $path = Mage::getStoreConfig(self::XML_PATH_COOKIE_PATH, $this->getStore());
         if (empty($path)) {
@@ -109,8 +89,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Set cookie lifetime
-     *
-     * @return $this
      */
     public function setLifetime(int $lifetime): static
     {
@@ -162,16 +140,10 @@ class Mage_Core_Model_Cookie
      * Set cookie
      *
      * @param string $name The cookie name
-     * @param string $value The cookie value
-     * @param int|bool $period Lifetime period
-     * @param string $path
-     * @param string $domain
-     * @param int|bool $secure
-     * @param bool $httponly
-     * @param string $sameSite
-     * @return $this
+     * @param false|string|null $value The cookie value
+     * @param bool|int|null $period Lifetime period
      */
-    public function set($name, $value, $period = null, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
+    public function set(string $name, false|string|null $value, bool|int|null $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static
     {
         /**
          * Check headers sent
@@ -210,8 +182,7 @@ class Mage_Core_Model_Cookie
      * Postpone cookie expiration time if cookie value defined
      *
      * @param string $name The cookie name
-     * @param int $period Lifetime period
-     * @return $this
+     * @param ?int $period Lifetime period
      */
     public function renew(string $name, ?int $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, ?bool $httponly = null, ?string $sameSite = null): static
     {
@@ -225,26 +196,17 @@ class Mage_Core_Model_Cookie
     /**
      * Retrieve cookie or false if not exists
      *
-     * @param string $name The cookie name
-     * @return mixed
+     * @return ($name is null ? array<string, string> : string|false)
      */
-    public function get($name = null)
+    public function get(?string $name = null): array|string|false
     {
         return $this->_getRequest()->getCookie($name, false);
     }
 
     /**
      * Delete cookie
-     *
-     * @param string $name
-     * @param string $path
-     * @param string $domain
-     * @param int|bool $secure
-     * @param int|bool $httponly
-     * @param string $sameSite
-     * @return $this
      */
-    public function delete($name, $path = null, $domain = null, $secure = null, $httponly = null, $sameSite = null): static
+    public function delete(string $name, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static
     {
         return $this->set($name, '', null, $path, $domain, $secure, $httponly, $sameSite);
     }

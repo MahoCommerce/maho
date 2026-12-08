@@ -40,9 +40,6 @@ class Mage_Downloadable_Model_Resource_Sample_Collection extends Mage_Core_Model
 
     /**
      * Add title column to select
-     *
-     * @param int $storeId
-     * @return $this
      */
     public function addTitleToResult(?int $storeId = 0): static
     {

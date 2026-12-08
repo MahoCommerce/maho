@@ -47,9 +47,8 @@ class Maho_OpenTelemetry_Model_Span
      *
      * @param bool $activate False for a span ended after this call returns, so the
      *        unrelated work done meanwhile is not nested under it
-     * @return $this
      */
-    public function setSdkSpan(SpanInterface $span, bool $activate = true): self
+    public function setSdkSpan(SpanInterface $span, bool $activate = true): static
     {
         $this->_sdkSpan = $span;
 
@@ -78,10 +77,8 @@ class Maho_OpenTelemetry_Model_Span
 
     /**
      * Set the tracer that created this span
-     *
-     * @return $this
      */
-    public function setTracer(Maho_OpenTelemetry_Model_Tracer $tracer): self
+    public function setTracer(Maho_OpenTelemetry_Model_Tracer $tracer): static
     {
         $this->_tracer = $tracer;
         return $this;
@@ -90,9 +87,9 @@ class Maho_OpenTelemetry_Model_Span
     /**
      * Set a single attribute on the span
      *
-     * @return $this
+     * @param array<bool|float|int|string>|bool|float|int|string|null $value an array holds values of one type
      */
-    public function setAttribute(string $key, mixed $value): self
+    public function setAttribute(string $key, array|bool|float|int|string|null $value): static
     {
         if ($this->_sdkSpan) {
             try {
@@ -108,9 +105,8 @@ class Maho_OpenTelemetry_Model_Span
      * Set multiple attributes on the span
      *
      * @param SpanAttributes $attributes
-     * @return $this
      */
-    public function setAttributes(array $attributes): self
+    public function setAttributes(array $attributes): static
     {
         foreach ($attributes as $key => $value) {
             $this->setAttribute($key, $value);
@@ -120,10 +116,8 @@ class Maho_OpenTelemetry_Model_Span
 
     /**
      * Update the span name (e.g. once the route is resolved after dispatch)
-     *
-     * @return $this
      */
-    public function updateName(string $name): self
+    public function updateName(string $name): static
     {
         if ($this->_sdkSpan) {
             try {
@@ -137,10 +131,8 @@ class Maho_OpenTelemetry_Model_Span
 
     /**
      * Record an exception event on the span
-     *
-     * @return $this
      */
-    public function recordException(\Throwable $e): self
+    public function recordException(\Throwable $e): static
     {
         if ($this->_sdkSpan) {
             try {
@@ -156,10 +148,8 @@ class Maho_OpenTelemetry_Model_Span
 
     /**
      * Set the span status
-     *
-     * @return $this
      */
-    public function setStatus(string $status, ?string $description = null): self
+    public function setStatus(string $status, ?string $description = null): static
     {
         if ($this->_sdkSpan) {
             try {
@@ -180,9 +170,8 @@ class Maho_OpenTelemetry_Model_Span
      * Add an event to the span
      *
      * @param SpanAttributes $attributes
-     * @return $this
      */
-    public function addEvent(string $name, array $attributes = []): self
+    public function addEvent(string $name, array $attributes = []): static
     {
         if ($this->_sdkSpan) {
             try {
@@ -238,9 +227,6 @@ class Maho_OpenTelemetry_Model_Span
         $this->_tracer?->popSpan($this);
     }
 
-    /**
-     * Get the trace ID
-     */
     public function getTraceId(): string
     {
         if ($this->_sdkSpan) {
@@ -254,9 +240,6 @@ class Maho_OpenTelemetry_Model_Span
         return '';
     }
 
-    /**
-     * Get the span ID
-     */
     public function getSpanId(): string
     {
         if ($this->_sdkSpan) {

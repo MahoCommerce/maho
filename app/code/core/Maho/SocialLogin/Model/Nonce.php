@@ -49,7 +49,7 @@ class Maho_SocialLogin_Model_Nonce
             return [];
         }
         $now = time();
-        return array_filter($nonces, fn($expiresAt) => (int) $expiresAt >= $now);
+        return array_filter($nonces, fn(mixed $expiresAt): bool => (int) $expiresAt >= $now);
     }
 
     /**

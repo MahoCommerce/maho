@@ -474,7 +474,7 @@ class PartialFptHistoricInvoiceCollector extends Mage_Sales_Model_Order_Invoice_
     public function __construct(private readonly bool $included) {}
 
     #[\Override]
-    public function collect(Mage_Sales_Model_Order_Invoice $invoice)
+    public function collect(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $order = $invoice->getOrder();
         $amount = $baseAmount = 0.0;

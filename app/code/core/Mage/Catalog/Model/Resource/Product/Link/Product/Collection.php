@@ -53,8 +53,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Declare link model and initialize type attributes join
-     *
-     * @return $this
      */
     public function setLinkModel(Mage_Catalog_Model_Product_Link $linkModel): static
     {
@@ -67,8 +65,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Enable strong mode for inner join of linked products
-     *
-     * @return $this
      */
     public function setIsStrongMode(): static
     {
@@ -78,18 +74,14 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Retrieve collection link model
-     *
-     * @return Mage_Catalog_Model_Product_Link
      */
-    public function getLinkModel()
+    public function getLinkModel(): ?Mage_Catalog_Model_Product_Link
     {
         return $this->_linkModel;
     }
 
     /**
      * Initialize collection parent product and add limitation join
-     *
-     * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {
@@ -103,17 +95,13 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Retrieve collection base product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->_product;
     }
 
     /**
-     * Exclude products from filter
-     *
      * @param array<int> $products the IDs of the products to exclude
      */
     public function addExcludeProductFilter(array $products): static
@@ -126,8 +114,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     }
 
     /**
-     * Add products to filter
-     *
      * @param int|array<int> $products the product ID or a list of product IDs
      */
     public function addProductFilter(int|array $products): static
@@ -145,8 +131,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Add random sorting order
-     *
-     * @return $this
      */
     public function setRandomOrder(): static
     {
@@ -158,7 +142,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * Setting distinct to exclude duplications in collection
      *
      * @param string $groupBy Kept for backward compatibility, now ignored
-     * @return $this
      */
     public function setGroupBy(string $groupBy = 'e.entity_id'): static
     {
@@ -170,7 +153,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * Join linked products when specified link model
      */
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         if ($this->getLinkModel()) {
             $this->_joinLinks();
@@ -180,8 +163,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
 
     /**
      * Join linked products and their attributes
-     *
-     * @return $this
      */
     protected function _joinLinks(): static
     {
@@ -220,7 +201,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * Enable sorting products by its position
      *
      * @param string $dir sort type asc|desc
-     * @return $this
      */
     public function setPositionOrder(string $dir = self::SORT_ORDER_ASC): static
     {
@@ -234,7 +214,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * Enable sorting products by its attribute set name
      *
      * @param string $dir sort type asc|desc
-     * @return $this
      */
     public function setAttributeSetIdOrder(string $dir = self::SORT_ORDER_ASC): static
     {
@@ -256,11 +235,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
         return sprintf('link_attribute_%s_%s', $attributeCode, $attributeType);
     }
 
-    /**
-     * Join attributes
-     *
-     * @return $this
-     */
     public function joinAttributes(): static
     {
         if (!$this->getLinkModel()) {
@@ -292,7 +266,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
      * $attribute can also be an array of attributes
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_ASC)
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_ASC): static
     {
         if ($attribute == 'position') {
             return $this->setPositionOrder($dir);
@@ -313,14 +287,7 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
         if (!$this->getProduct() || !$this->getProduct()->getId()) {
             return $this;
         }
-
-        $attribute = null;
-        foreach ($this->getLinkModel()->getAttributes() as $attributeData) {
-            if ($attributeData['code'] == $attributeCode) {
-                $attribute = $attributeData;
-                break;
-            }
-        }
+        $attribute = array_find($this->getLinkModel()->getAttributes(), fn(array $attributeData): bool => $attributeData['code'] == $attributeCode);
 
         if (!$attribute) {
             return $this;

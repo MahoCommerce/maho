@@ -23,8 +23,6 @@ class Mage_Admin_Model_Resource_Role_Collection extends Mage_Core_Model_Resource
 
     /**
      * Add user filter
-     *
-     * @return $this
      */
     public function setUserFilter(int $userId): static
     {
@@ -33,11 +31,6 @@ class Mage_Admin_Model_Resource_Role_Collection extends Mage_Core_Model_Resource
         return $this;
     }
 
-    /**
-     * Set roles filter
-     *
-     * @return $this
-     */
     public function setRolesFilter(): static
     {
         $this->addFieldToFilter('role_type', 'G');

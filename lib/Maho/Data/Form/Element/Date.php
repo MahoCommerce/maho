@@ -29,7 +29,7 @@ class Date extends AbstractElement
      * Date constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('text');
@@ -57,13 +57,8 @@ class Date extends AbstractElement
      * Set date value
      * If DateTime instance is provided instead of value, other params will be ignored.
      * Format must be compatible with PHP DateTime
-     *
-     * @param mixed $value
-     * @param string $format
-     * @param string $locale
-     * @return $this
      */
-    public function setValue($value, $format = null, $locale = null): static
+    public function setValue(mixed $value, ?string $format = null, ?string $locale = null): static
     {
         if (empty($value)) {
             $this->_value = '';
@@ -127,9 +122,9 @@ class Date extends AbstractElement
      * Get date value as string.
      * Format can be specified, or it will be taken from $this->getFormat()
      *
-     * @param string $format (compatible with PHP DateTime)
+     * @param ?string $format (compatible with PHP DateTime)
      */
-    public function getValue($format = null): string
+    public function getValue(?string $format = null): string
     {
         if (empty($this->_value)) {
             return '';

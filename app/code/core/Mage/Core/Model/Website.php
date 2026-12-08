@@ -89,17 +89,13 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Website default group
-     *
-     * @var Mage_Core_Model_Store_Group
      */
-    protected $_defaultGroup;
+    protected ?Mage_Core_Model_Store_Group $_defaultGroup = null;
 
     /**
      * Website default store
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_defaultStore;
+    protected ?Mage_Core_Model_Store $_defaultStore = null;
 
     /**
      * is can delete website
@@ -156,10 +152,9 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
     /**
      * Get website config data
      *
-     * @param string $path
-     * @return mixed
+     * @return array<mixed>|string|false
      */
-    public function getConfig($path)
+    public function getConfig(string $path): array|string|false
     {
         if (!isset($this->_configCache[$path])) {
             $config = Mage::getConfig()->getNode('websites/' . $this->getCode() . '/' . $path);
@@ -221,10 +216,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Group collection object with website filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Group_Collection
      */
-    public function getGroupCollection()
+    public function getGroupCollection(): Mage_Core_Model_Resource_Store_Group_Collection
     {
         return Mage::getModel('core/store_group')
             ->getCollection()
@@ -259,10 +252,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve number groups in a website
-     *
-     * @return int
      */
-    public function getGroupsCount()
+    public function getGroupsCount(): ?int
     {
         if (is_null($this->_groups)) {
             $this->_loadGroups();
@@ -272,10 +263,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve default group model
-     *
-     * @return Mage_Core_Model_Store_Group|false
      */
-    public function getDefaultGroup()
+    public function getDefaultGroup(): Mage_Core_Model_Store_Group|false
     {
         if (!$this->hasDefaultGroupId()) {
             return false;
@@ -283,7 +272,7 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
         if (is_null($this->_groups)) {
             $this->_loadGroups();
         }
-        return $this->_defaultGroup;
+        return $this->_defaultGroup ?? false;
     }
 
     /**
@@ -328,10 +317,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve new (not loaded) Store collection object with website filter
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStoreCollection()
+    public function getStoreCollection(): Mage_Core_Model_Resource_Store_Collection
     {
         return Mage::getModel('core/store')
             ->getCollection()
@@ -409,24 +396,19 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
         return implode('-', [$this->getWebsiteId(), $this->getGroupId(), $this->getStoreId()]);
     }
 
-    /**
-     * @return int
-     */
-    public function getDefaultGroupId()
+    public function getDefaultGroupId(): ?int
     {
-        return $this->_getData('default_group_id');
+        $value = $this->getData('default_group_id');
+        return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return string
-     */
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->_getData('code');
     }
 
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         return parent::_beforeDelete();
@@ -434,8 +416,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * rewrite in order to clear configuration cache
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(): static
@@ -466,10 +446,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve website base currency
-     *
-     * @return Mage_Directory_Model_Currency
      */
-    public function getBaseCurrency()
+    public function getBaseCurrency(): ?Mage_Directory_Model_Currency
     {
         $currency = $this->getData('base_currency');
         if (is_null($currency)) {
@@ -481,10 +459,8 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Default Website Store or null
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getDefaultStore()
+    public function getDefaultStore(): ?Mage_Core_Model_Store
     {
         // init stores if not loaded
         $this->getStores();
@@ -496,19 +472,16 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
      * Select fields website_id, store_id
      *
      * @param bool $withDefault include/exclude default admin website
-     * @return Maho\Db\Select
      */
-    public function getDefaultStoresSelect($withDefault = false)
+    public function getDefaultStoresSelect(bool $withDefault = false): Maho\Db\Select
     {
         return $this->getResource()->getDefaultStoresSelect($withDefault);
     }
 
     /**
      * Get/Set isReadOnly flag
-     *
-     * @param bool $value
      */
-    public function isReadOnly($value = null): bool
+    public function isReadOnly(?bool $value = null): bool
     {
         if ($value !== null) {
             $this->_isReadOnly = (bool) $value;

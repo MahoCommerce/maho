@@ -31,13 +31,7 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
         return $this->_getProductAttribute($attributeCode);
     }
 
-    /**
-     * Retrieve product attribute
-     *
-     * @param string|int|Mage_Core_Model_Config_Element $attribute
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
-     */
-    protected function _getProductAttribute($attribute)
+    protected function _getProductAttribute(string $attribute): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         if (empty($this->_productAttributes[$attribute])) {
             $this->_productAttributes[$attribute]
@@ -65,7 +59,6 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
     /**
      * Update product status for store
      *
-     * @return $this
      * @throws Mage_Core_Exception
      * @throws Doctrine\DBAL\Exception
      */

@@ -11,7 +11,7 @@
 /**
  * @phpstan-type SourceRow array<string, scalar|null>
  * @phpstan-type ArraySource array<int|string, array<int|string, scalar|null>>
- * @implements SeekableIterator<int, SourceRow>
+ * @implements SeekableIterator<int|null, SourceRow>
  */
 abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements SeekableIterator
 {
@@ -41,10 +41,8 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
 
     /**
      * Source file path.
-     *
-     * @var string
      */
-    protected $_source;
+    protected ?string $_source = null;
 
     /**
      * Adapter object constructor.
@@ -115,7 +113,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function current()
+    public function current(): array
     {
         return array_combine(
             $this->_colNames,
@@ -136,13 +134,11 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
     }
 
     /**
-     * Return the key of the current element.
-     *
-     * @return int More than 0 integer on success, integer 0 on failure.
+     * Return the position of the current row, or null when there is no current row.
      */
     #[\ReturnTypeWillChange]
     #[\Override]
-    public function key()
+    public function key(): ?int
     {
         return $this->_currentKey;
     }
@@ -181,10 +177,8 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
 
     /**
      * Get the source path
-     *
-     * @return string
      */
-    public function getSource()
+    public function getSource(): ?string
     {
         return $this->_source;
     }

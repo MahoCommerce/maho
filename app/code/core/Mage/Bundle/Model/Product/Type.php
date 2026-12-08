@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 /**
  * The attributes of one bundle selection in an order item, which _prepareProduct() stores as JSON (older orders
  * hold a PHP serialized array) in the bundle_selection_attributes product option.
@@ -105,11 +107,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Return product sku based on sku_type attribute
-     *
-     * @return string
      */
     #[\Override]
-    public function getSku(?Mage_Catalog_Model_Product $product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null): string
     {
         $sku = parent::getSku($product);
 
@@ -132,14 +132,12 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Return product weight based on weight_type attribute
-     *
-     * @return float
      */
     #[\Override]
-    public function getWeight(?Mage_Catalog_Model_Product $product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
     {
         if ($this->getProduct($product)->getData('weight_type')) {
-            return $this->getProduct($product)->getData('weight');
+            return parent::getWeight($product);
         }
         $weight = 0;
         if ($this->getProduct($product)->hasCustomOptions()) {
@@ -161,11 +159,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Check is virtual product
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     #[\Override]
-    public function isVirtual($product = null): bool
+    public function isVirtual(?Mage_Catalog_Model_Product $product = null): bool
     {
         if ($this->getProduct($product)->hasCustomOptions()) {
             $customOption = $this->getProduct($product)->getCustomOption('bundle_selection_ids');
@@ -186,11 +182,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * A bundle with a dynamic price takes its price from its children, so it has no custom options.
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function allowsCustomOptions($product = null): bool
+    public function allowsCustomOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         $priceType = $this->getProduct($product)->getPriceType();
         return $priceType === null || (int) $priceType !== Mage_Bundle_Model_Product_Price::PRICE_TYPE_DYNAMIC;
@@ -234,12 +228,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Before save type related data
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($product = null): static
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::beforeSave($product);
         $product = $this->getProduct($product);
@@ -288,12 +279,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Save type related data
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return $this
      */
     #[\Override]
-    public function save($product = null): static
+    public function save(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::save($product);
 
@@ -456,11 +444,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Retrieve bundle option collection
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Bundle_Model_Resource_Option_Collection
      */
-    public function getOptionsCollection($product = null)
+    public function getOptionsCollection(?Mage_Catalog_Model_Product $product = null): ?Mage_Bundle_Model_Resource_Option_Collection
     {
         if (!$this->getProduct($product)->hasData($this->_keyOptionsCollection)) {
             $optionsCollection = Mage::getModel('bundle/option')->getResourceCollection()
@@ -544,23 +529,18 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Prepare Quote Item Quantity
-     *
-     * @param mixed $qty
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function prepareQuoteItemQty($qty, $product = null): float
+    public function prepareQuoteItemQty(?float $qty, ?Mage_Catalog_Model_Product $product = null): float
     {
         return (int) $qty;
     }
 
     /**
      * Checking if we can sale this bundle
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function isSalable($product = null): bool
+    public function isSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
         $salable = parent::isSalable($product);
         if (!is_null($salable)) {
@@ -622,7 +602,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         $options = $buyRequest->getBundleOption();
         if (is_array($options)) {
             // Keep only values that are non-zero when cast to int
-            $options = array_filter($options, fn(mixed $o) => (int) $o !== 0);
+            $options = array_filter($options, fn(mixed $o): bool => (int) $o !== 0);
             $qtys = $buyRequest->getBundleOptionQty();
             foreach ($options as $_optionId => $_selections) {
                 if (empty($_selections)) {
@@ -657,7 +637,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                 $selections = $this->getSelectionsByIds($selectionIds, $product);
 
                 if ($this->hasManySelectionsInSingleChoiceOption(
-                    array_map(fn(Mage_Catalog_Model_Product $selection) => $selection->getOptionId(), array_values($selections->getItems())),
+                    array_map(fn(Mage_Catalog_Model_Product $selection): ?int => $selection->getOptionId(), array_values($selections->getItems())),
                     $optionsCollection,
                 )) {
                     return $this->getSpecifyOptionMessage();
@@ -688,7 +668,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
             }
 
             // The request can post a selection under any option, so the options come from the loaded selections
-            $selectedOptionIds = array_values(array_unique(array_map(fn(Mage_Catalog_Model_Product $selection) => (int) $selection->getOptionId(), $selections)));
+            $selectedOptionIds = array_values(array_unique(array_map(fn(Mage_Catalog_Model_Product $selection): int => (int) $selection->getOptionId(), $selections)));
             if (!$this->getProduct($product)->getSkipCheckRequiredOption() && $isStrictProcessMode) {
                 foreach ($optionsCollection->getItems() as $option) {
                     if ($option->getRequired() && !in_array((int) $option->getId(), $selectedOptionIds, true)) {
@@ -811,7 +791,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      */
     protected function hasManySelectionsInSingleChoiceOption(array $selectionOptionIds, Mage_Bundle_Model_Resource_Option_Collection $optionsCollection): bool
     {
-        return array_any(array_count_values($selectionOptionIds), fn(int $count, int|string $optionId) => $count > 1 && !$optionsCollection->getItemById($optionId)?->isMultiSelection());
+        return array_any(array_count_values($selectionOptionIds), fn(int $count, int|string $optionId): bool => $count > 1 && !$optionsCollection->getItemById($optionId)?->isMultiSelection());
     }
 
     /**
@@ -903,7 +883,7 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
                             $product,
                             $selection,
                             0,
-                            $selectionQty->getValue(),
+                            (float) $selectionQty->getValue(),
                         );
 
                         $option = $options->getItemById($selection->getOptionId());
@@ -942,11 +922,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Sort selections method for usort function
      * Sort selections by option position, selection position and selection id
-     *
-     * @param  Mage_Catalog_Model_Product $a
-     * @param  Mage_Catalog_Model_Product $b
      */
-    public function shakeSelections($a, $b): int
+    public function shakeSelections(Mage_Catalog_Model_Product $a, Mage_Catalog_Model_Product $b): int
     {
         $aPosition = [
             $a->getOption()->getPosition(),
@@ -965,11 +942,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Return true if product has options
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function hasOptions($product = null): bool
+    public function hasOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
         $product    = $this->getProduct($product);
         $this->setStoreFilter($product->getStoreId(), $product);
@@ -1017,7 +992,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
     /**
      * Check if product can be bought
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -1110,8 +1084,8 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
         $optionQty  = $buyRequest->getBundleOptionQty();
 
         // Keep only values that are non-zero when cast to int/float
-        $option     = (is_array($option)) ? array_filter($option, fn(mixed $o) => (int) $o !== 0) : [];
-        $optionQty  = (is_array($optionQty)) ? array_filter($optionQty, fn(mixed $o) => (float) $o !== 0.0) : [];
+        $option     = (is_array($option)) ? array_filter($option, fn(mixed $o): bool => (int) $o !== 0) : [];
+        $optionQty  = (is_array($optionQty)) ? array_filter($optionQty, fn(mixed $o): bool => (float) $o !== 0.0) : [];
 
         return [
             'bundle_option'     => $option,
@@ -1121,11 +1095,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Check if product can be configured
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function canConfigure($product = null): bool
+    public function canConfigure(?Mage_Catalog_Model_Product $product = null): bool
     {
         return $product instanceof Mage_Catalog_Model_Product
             && $product->isAvailable()
@@ -1134,12 +1106,9 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Check if Minimum Advertise Price is enabled at least in one option
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param int|string|null $visibility
      */
     #[\Override]
-    public function isMapEnabledInOptions($product, $visibility = null): null
+    public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, string|int|null $visibility = null): null
     {
         return null;
     }

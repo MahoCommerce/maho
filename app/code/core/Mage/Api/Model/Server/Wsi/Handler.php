@@ -14,15 +14,12 @@
 class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Abstract
 {
     #[\Override]
-    protected $_resourceSuffix = '_v2';
+    protected ?string $_resourceSuffix = '_v2';
 
     /**
      * Interceptor for all interfaces
-     *
-     * @param string $function
-     * @param array $args
      */
-    public function __call($function, $args): stdClass
+    public function __call(string $function, array $args): stdClass
     {
         $args = $args[0];
 
@@ -71,7 +68,7 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      * @param string|null $apiKey
      */
     #[\Override]
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey = null): \stdClass
+    public function login(#[\SensitiveParameter] mixed $username, #[\SensitiveParameter] mixed $apiKey = null): \stdClass
     {
         if (is_object($username)) {
             $apiKey = $username->apiKey;
@@ -85,16 +82,14 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
 
     /**
      * Return called class and method names
-     *
-     * @return array|void
      */
-    protected function _getResourceName(string $apiPath)
+    protected function _getResourceName(string $apiPath): ?array
     {
         [$resourceName, $methodName] = explode('.', $apiPath);
 
         if (empty($resourceName) || empty($methodName)) {
             $this->_fault('resource_path_invalid');
-            return;
+            return null;
         }
 
         $resourcesAlias = $this->_getConfig()->getResourcesAlias();
@@ -118,7 +113,7 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      * @param String $methodName
      * @return array of ReflectionParameter
      */
-    public function getMethodParams($modelName, $methodName): array
+    public function getMethodParams(mixed $modelName, mixed $methodName): array
     {
         $method = new ReflectionMethod($modelName, $methodName);
 
@@ -127,11 +122,8 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
 
     /**
      * Prepares arguments for the method calling. Sort in correct order, set default values for omitted parameters.
-     *
-     * @param array $params
-     * @param array $args
      */
-    public function prepareArgs($params, $args): array
+    public function prepareArgs(array $params, array $args): array
     {
         $callArgs = [];
 
@@ -158,7 +150,7 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
      * @param stdClass|string $sessionId
      */
     #[\Override]
-    public function endSession($sessionId): \stdClass
+    public function endSession(mixed $sessionId): \stdClass
     {
         $stdObject = new stdClass();
         $stdObject->result = parent::endSession($sessionId->sessionId);

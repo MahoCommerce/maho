@@ -23,7 +23,7 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -47,17 +47,12 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
 
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
-    /**
-     * @return $this
-     */
     public function addLink(string $name, string $path, string $label): static
     {
         $this->_links[$name] = new \Maho\DataObject([
@@ -69,10 +64,7 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
     }
 
     /**
-     * Remove a link
-     *
      * @param string $name of the link
-     * @return $this
      */
     public function removeLink(string $name): static
     {

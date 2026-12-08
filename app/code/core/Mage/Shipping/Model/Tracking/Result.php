@@ -18,7 +18,6 @@ class Mage_Shipping_Model_Tracking_Result
 
     /**
      * Reset tracking
-     * @return $this
      */
     public function reset(): static
     {
@@ -31,9 +30,6 @@ class Mage_Shipping_Model_Tracking_Result
         $this->_error = $error;
     }
 
-    /**
-     * @return string
-     */
     public function getError(): ?string
     {
         return $this->_error;
@@ -41,10 +37,8 @@ class Mage_Shipping_Model_Tracking_Result
 
     /**
      * Add a tracking to the result
-     * @param Mage_Shipping_Model_Tracking_Result_Abstract|Mage_Shipping_Model_Tracking_Result $result
-     * @return $this
      */
-    public function append($result): static
+    public function append(Mage_Shipping_Model_Tracking_Result|Mage_Shipping_Model_Tracking_Result_Abstract $result): static
     {
         if ($result instanceof Mage_Shipping_Model_Tracking_Result_Abstract) {
             $this->_trackings[] = $result;

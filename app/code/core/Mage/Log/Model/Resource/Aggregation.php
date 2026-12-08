@@ -24,10 +24,8 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Retrieve last added record
-     *
-     * @return string
      */
-    public function getLastRecordDate()
+    public function getLastRecordDate(): ?string
     {
         $adapter    = $this->_getReadAdapter();
         $select     = $adapter->select()
@@ -76,8 +74,6 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
     }
 
     /**
-     * Save log
-     *
      * @param SummaryRow $data
      * @param ?int $id the ID of the summary row to update, or null to insert a row
      */
@@ -106,12 +102,7 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
         $adapter->delete($this->getTable('log/summary_table'), $condition);
     }
 
-    /**
-     * Retrieve log id
-     *
-     * @return string
-     */
-    public function getLogId(string $from, string $to)
+    public function getLogId(string $from, string $to): ?string
     {
         $adapter    = $this->_getReadAdapter();
         $select     = $adapter->select()

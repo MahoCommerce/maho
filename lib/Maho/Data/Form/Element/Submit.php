@@ -22,18 +22,15 @@ class Submit extends AbstractElement
      * Submit constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setExtType('submit');
         $this->setType('submit');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHtml()
+    public function getHtml(): string
     {
         $this->addClass('submit');
         return parent::getHtml();

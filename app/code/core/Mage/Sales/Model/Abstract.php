@@ -18,12 +18,7 @@ declare(strict_types=1);
  */
 abstract class Mage_Sales_Model_Abstract extends Mage_Core_Model_Abstract
 {
-    /**
-     * Get object store identifier
-     *
-     * @return int|string|Mage_Core_Model_Store
-     */
-    abstract public function getStore();
+    abstract public function getStore(): ?Mage_Core_Model_Store;
 
     /**
      * Descriptor for attaching this document as a PDF to an email, or null when the
@@ -56,8 +51,6 @@ abstract class Mage_Sales_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Processing object after save data
      * Updates relevant grid table records.
-     *
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

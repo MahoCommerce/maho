@@ -30,10 +30,8 @@ class Maho_OpenTelemetry_Model_Http_TracedClient implements HttpClientInterface
 
     /**
      * Set the wrapped HTTP client
-     *
-     * @return $this
      */
-    public function setClient(HttpClientInterface $client): self
+    public function setClient(HttpClientInterface $client): static
     {
         $this->_client = $client;
         return $this;
@@ -41,10 +39,8 @@ class Maho_OpenTelemetry_Model_Http_TracedClient implements HttpClientInterface
 
     /**
      * Set the tracer instance
-     *
-     * @return $this
      */
-    public function setTracer(Maho_OpenTelemetry_Model_Tracer $tracer): self
+    public function setTracer(Maho_OpenTelemetry_Model_Tracer $tracer): static
     {
         $this->_tracer = $tracer;
         return $this;

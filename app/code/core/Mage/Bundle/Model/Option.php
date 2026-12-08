@@ -64,9 +64,6 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
         return false;
     }
 
-    /**
-     * Retrieve default Selection object
-     */
     public function getDefaultSelection(): ?Mage_Catalog_Model_Product
     {
         if (!$this->_defaultSelection && $this->getSelections()) {
@@ -104,11 +101,8 @@ class Mage_Bundle_Model_Option extends Mage_Core_Model_Abstract
 
     /**
      * Return selection by it's id
-     *
-     * @param int $selectionId
-     * @return Mage_Catalog_Model_Product|false
      */
-    public function getSelectionById($selectionId): Mage_Catalog_Model_Product|false
+    public function getSelectionById(int $selectionId): Mage_Catalog_Model_Product|false
     {
         $selections = $this->getSelections();
         $i = count($selections);

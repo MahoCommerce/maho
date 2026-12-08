@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Samples extends Mage_Adminhtml_Block_Uploader_Single
 {
     /**
@@ -21,30 +23,21 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
 
     /**
      * Get model of the product that is being edited
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
     /**
      * Check block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
         return $this->getProduct()->getDownloadableReadonly();
     }
 
-    /**
-     * Retrieve Add Button HTML
-     *
-     * @return string
-     */
-    public function getAddButtonHtml()
+    public function getAddButtonHtml(): string
     {
         $addButton = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([
@@ -113,17 +106,12 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
 
     /**
      * Retrieve Default samples title
-     *
-     * @return string
      */
-    public function getSamplesTitle()
+    public function getSamplesTitle(): ?string
     {
         return Mage::getStoreConfig(Mage_Downloadable_Model_Sample::XML_PATH_SAMPLES_TITLE);
     }
 
-    /**
-     * Prepare layout
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {

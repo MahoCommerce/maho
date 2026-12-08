@@ -46,19 +46,16 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product view page url
-     *
-     * @param   Mage_Catalog_Model_Product|string|int $product
-     * @return  string|false
      */
-    public function getProductUrl($product): string|false
+    public function getProductUrl(Mage_Catalog_Model_Product|int|string $product): ?string
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             return $product->getProductUrl();
         }
         if (is_numeric($product)) {
-            return Mage::getModel('catalog/product')->load($product)->getProductUrl();
+            return Mage::getModel('catalog/product')->load((int) $product)->getProductUrl();
         }
-        return false;
+        return null;
     }
 
     /**
@@ -76,33 +73,26 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product price
-     *
-     * @return  float
      */
-    public function getPrice(Mage_Catalog_Model_Product $product)
+    public function getPrice(Mage_Catalog_Model_Product $product): ?float
     {
         return $product->getPrice();
     }
 
     /**
      * Retrieve product final price
-     *
-     * @return  float
      */
-    public function getFinalPrice(Mage_Catalog_Model_Product $product)
+    public function getFinalPrice(Mage_Catalog_Model_Product $product): float
     {
         return $product->getFinalPrice();
     }
 
     /**
      * Retrieve base image url
-     *
-     * @param  Mage_Catalog_Model_Product $product
-     * @return string
      */
-    public function getImageUrl($product)
+    public function getImageUrl(Mage_Catalog_Model_Product $product): ?string
     {
-        $url = false;
+        $url = null;
         if (!$product->getImage()) {
             $url = Mage::getDesign()->getSkinUrl('images/no_image.jpg');
         } else {
@@ -115,20 +105,14 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
         return $url;
     }
 
-    /**
-     * @return string
-     */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getSmallImageUrl(Mage_Catalog_Model_Product $product)
+    public function getSmallImageUrl(Mage_Catalog_Model_Product $product): ?string
     {
         return $this->getImageUrl($product);
     }
 
-    /**
-     * @return string
-     */
     #[\Deprecated(message: 'a product has one image, use getImageUrl()', since: '26.11')]
-    public function getThumbnailUrl(Mage_Catalog_Model_Product $product)
+    public function getThumbnailUrl(Mage_Catalog_Model_Product $product): ?string
     {
         return $this->getImageUrl($product);
     }
@@ -174,8 +158,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Retrieve product rewrite sufix for store
-     *
-     * @param int $storeId
      */
     public function getProductUrlSuffix(?int $storeId = null): string
     {
@@ -338,11 +320,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Prepares product options by buyRequest: retrieves values and assigns them as default.
      * Also parses and adds product management related values - e.g. qty
-     *
-     * @param \Maho\DataObject $buyRequest
-     * @return $this
      */
-    public function prepareProductOptions(Mage_Catalog_Model_Product $product, $buyRequest): static
+    public function prepareProductOptions(Mage_Catalog_Model_Product $product, ?Maho\DataObject $buyRequest): static
     {
         $optionValues = $product->processBuyRequest($buyRequest);
         $optionValues->setQty($buyRequest->getQty());
@@ -400,11 +379,9 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Return loaded product instance
      *
-     * @param  int|string $productId (SKU or ID)
-     * @param  int|null $store
-     * @param  string $identifierType
+     * @param  int|string|null $productId (SKU or ID)
      */
-    public function getProduct($productId, $store, $identifierType = null): Mage_Catalog_Model_Product
+    public function getProduct(int|string|null $productId, ?int $store, ?string $identifierType = null): Mage_Catalog_Model_Product
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = Mage::getModel('catalog/product')->setStoreId(Mage::app()->getStore($store)->getId());
@@ -437,8 +414,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Set flag that shows if Maho has to check product to be saleable (enabled and/or inStock)
      *
      * For instance, during order creation in the backend admin has ability to add any products to order
-     *
-     * @return $this
      */
     public function setSkipSaleableCheck(bool $skipSaleableCheck = false): static
     {
@@ -456,14 +431,12 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
     /**
      * Gets minimal sales quantity
-     *
-     * @return float|null
      */
-    public function getMinimalQty(Mage_Catalog_Model_Product $product): int|float|null
+    public function getMinimalQty(Mage_Catalog_Model_Product $product): ?float
     {
         $stockItem = $product->getStockItem();
         if ($stockItem && $stockItem->getMinSaleQty()) {
-            return $stockItem->getMinSaleQty() * 1;
+            return $stockItem->getMinSaleQty();
         }
         return null;
     }
@@ -471,11 +444,8 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Get default qty - either as preconfigured, or as 1.
      * Also restricts it by minimal qty.
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return int|float
      */
-    public function getDefaultQty($product)
+    public function getDefaultQty(Mage_Catalog_Model_Product $product): float
     {
         $qty = $this->getMinimalQty($product);
         $configQty = $product->getPreconfiguredValues()->getQty();
@@ -486,17 +456,13 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
 
         $qty ??= self::DEFAULT_QTY;
 
-        return $qty;
+        return (float) $qty;
     }
 
     /**
      * Get default product value by field name
-     *
-     * @param string $fieldName
-     * @param string $productType
-     * @return int
      */
-    public function getDefaultProductValue($fieldName, $productType)
+    public function getDefaultProductValue(string $fieldName, ?string $productType): ?int
     {
         $fieldData = $this->getFieldset($fieldName) ? (array) $this->getFieldset($fieldName) : null;
         if (!empty($fieldData)

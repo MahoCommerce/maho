@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Type_Select extends Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Type_Abstract
 {
     /**
@@ -22,7 +24,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Type_Select extends 
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'add_select_row_button',
@@ -59,7 +61,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Type_Select extends 
     }
 
     #[\Override]
-    public function getPriceTypeSelectHtml()
+    public function getPriceTypeSelectHtml(): string
     {
         $this->getChild('option_price_type')
             ->setData('id', 'product_option_{{id}}_select_{{select_id}}_price_type')

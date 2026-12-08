@@ -65,10 +65,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Available resources flag
-     *
-     * @var bool
      */
-    protected $_hasAvailableResources = true;
+    protected bool $_hasAvailableResources = true;
 
     /**
      * The reset password link token that this instance issued. The store keeps only its hash in rp_token, so this
@@ -86,7 +84,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $data = [
             'firstname' => $this->getFirstname(),
@@ -141,7 +139,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         if (!$this->getPasswordEnabled() && !($this->getPasskeyPublicKey() || $this->getPasskeyCredentialIdHash())) {
             // Forcing password-enabled if there's no passkey
@@ -164,7 +162,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Save user roles
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     public function saveRelations(): static
@@ -200,8 +197,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Unassign user from his current role
-     *
-     * @return $this
      */
     public function deleteFromRole(): static
     {
@@ -219,8 +214,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Assign user to role
-     *
-     * @return $this
      */
     public function add(): static
     {
@@ -247,8 +240,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * The link carries the token that changeResetPasswordLinkToken() issued on this instance. The store keeps only
      * its hash, so issue the token on the same instance before you send the email.
-     *
-     * @return $this
      */
     public function sendPasswordResetConfirmationEmail(): static
     {
@@ -280,10 +271,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve user name
-     *
-     * @param string $separator
      */
-    public function getName($separator = ' '): string
+    public function getName(string $separator = ' '): string
     {
         return $this->getFirstname() . $separator . $this->getLastname();
     }
@@ -394,7 +383,7 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
                 );
             }
 
-            if (!$this->hasAssigned2Role($this->getId())) {
+            if (!$this->hasAssigned2Role($this)) {
                 throw new Mage_Core_Exception(
                     Mage::helper('adminhtml')->__('Access denied.'),
                     self::AUTH_ERR_ACCESS_DENIED,
@@ -547,8 +536,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Reload current user
-     *
-     * @return $this
      */
     public function reload(): static
     {
@@ -589,9 +576,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
         return $this->getResource()->hasAssigned2Role($user);
     }
 
-    /**
-     * Retrieve encoded password
-     */
     protected function _getEncodedPassword(#[\SensitiveParameter] string $password): string
     {
         return Mage::helper('core')->getHashPassword($password);
@@ -599,8 +583,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Find first menu item that user is able to access
-     *
-     * @param Mage_Core_Model_Config_Element|\Maho\Simplexml\Element $parent
      */
     public function findFirstAvailableMenu(Mage_Core_Model_Config_Element|\Maho\Simplexml\Element|null $parent = null, string $path = '', int $level = 0): string
     {
@@ -623,10 +605,8 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Check if user has available resources
-     *
-     * @return bool
      */
-    public function hasAvailableResources()
+    public function hasAvailableResources(): bool
     {
         return $this->_hasAvailableResources;
     }
@@ -735,12 +715,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Change reset password link token
-     *
      * Sets the hash of a new reset password link token and its creation time, which save() stores. This instance
      * keeps the token itself for sendPasswordResetConfirmationEmail().
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     public function changeResetPasswordLinkToken(string $newResetPasswordLinkToken): static
@@ -760,9 +737,9 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Return whether $token is the current reset password link token of the user and is not expired. Compare the
      * hash of $token with the stored hash.
      */
-    public function validateResetPasswordLinkToken(#[\SensitiveParameter] mixed $token): bool
+    public function validateResetPasswordLinkToken(#[\SensitiveParameter] string $token): bool
     {
-        if (!is_string($token) || $token === '' || $this->isResetPasswordLinkTokenExpired()) {
+        if ($token === '' || $this->isResetPasswordLinkTokenExpired()) {
             return false;
         }
 
@@ -803,8 +780,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Clean password's validation data (password, current_password, new_password, password_confirmation)
-     *
-     * @return $this
      */
     public function cleanPasswordsValidationData(): static
     {
@@ -818,8 +793,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Send notification to general Contact and additional emails when new admin user created.
      * You can declare additional emails in Mage_Core general/additional_notification_emails/admin_user_create node.
-     *
-     * @return $this
      */
     public function sendAdminNotification(Mage_Admin_Model_User $user): static
     {

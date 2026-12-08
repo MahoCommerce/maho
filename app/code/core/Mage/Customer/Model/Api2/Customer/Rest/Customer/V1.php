@@ -30,18 +30,18 @@ class Mage_Customer_Model_Api2_Customer_Rest_Customer_V1 extends Mage_Customer_M
      * Retrieve information about customer
      *
      * @throws Mage_Api2_Exception
-     * @return array|void
      */
     #[\Override]
-    protected function _retrieve()
+    protected function _retrieve(): ?array
     {
         if ($this->_isOwner($this->getRequest()->getParam('id'))) {
             return parent::_retrieve();
         }
+        return null;
     }
 
     #[\Override]
-    protected function _getCollectionForRetrieve()
+    protected function _getCollectionForRetrieve(): Mage_Customer_Model_Resource_Customer_Collection
     {
         return parent::_getCollectionForRetrieve()->addAttributeToFilter('entity_id', $this->getApiUser()->getUserId());
     }
@@ -52,7 +52,7 @@ class Mage_Customer_Model_Api2_Customer_Rest_Customer_V1 extends Mage_Customer_M
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         if ($this->_isOwner($this->getRequest()->getParam('id'))) {
             parent::_update($data);
@@ -64,7 +64,7 @@ class Mage_Customer_Model_Api2_Customer_Rest_Customer_V1 extends Mage_Customer_M
      *
      * @throws Mage_Api2_Exception
      */
-    protected function _multiUpdate(array $data)
+    protected function _multiUpdate(array $data): void
     {
         $this->_critical(self::RESOURCE_METHOD_NOT_ALLOWED, Mage_Api2_Model_Server::HTTP_FORBIDDEN);
     }

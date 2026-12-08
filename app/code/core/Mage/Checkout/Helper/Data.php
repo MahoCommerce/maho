@@ -30,27 +30,18 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve checkout quote model object
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->getCheckout()->getQuote();
     }
 
-    /**
-     * @param float $price
-     * @return string
-     */
-    public function formatPrice($price)
+    public function formatPrice(?float $price): string
     {
-        return $this->getQuote()->getStore()->formatPrice($price);
+        return (string) $this->getQuote()->getStore()->formatPrice($price);
     }
 
-    /**
-     * @return float
-     */
-    public function convertPrice(float $price, bool $format = true)
+    public function convertPrice(float $price, bool $format = true): float|string
     {
         return $this->getQuote()->getStore()->convertPrice($price, $format);
     }
@@ -94,9 +85,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * excluding weee tax
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return  float
      */
-    public function getPriceInclTax($item)
+    public function getPriceInclTax(?Maho\DataObject $item): ?float
     {
         if ($item->getPriceInclTax()) {
             return $item->getPriceInclTax();
@@ -111,9 +101,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * Get sales item (quote item, order item etc) row total price including tax
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return  float
      */
-    public function getSubtotalInclTax($item)
+    public function getSubtotalInclTax(?Maho\DataObject $item): ?float
     {
         if ($item->getRowTotalInclTax()) {
             return $item->getRowTotalInclTax();
@@ -125,9 +114,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
         return $item->getRowTotal() + $tax;
     }
 
-    /**
-     * Returns the helper for weee
-     */
     protected function _getWeeeHelper(): Mage_Weee_Helper_Data
     {
         return Mage::helper('weee');
@@ -137,7 +123,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * Get the base price of the item including tax , excluding weee
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return float
      */
     public function getBasePriceInclTax(?\Maho\DataObject $item): int|float
     {
@@ -150,7 +135,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
      * Get sales item (quote item, order item etc) row total price including tax excluding wee
      *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
-     * @return float
      */
     public function getBaseSubtotalInclTax(?\Maho\DataObject $item): int|float
     {
@@ -161,8 +145,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Send email id payment was failed
-     *
-     * @return $this
      */
     public function sendPaymentFailedEmail(Mage_Sales_Model_Quote $checkout, string $message, string $checkoutType = 'onepage'): static
     {
@@ -277,11 +259,8 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check is allowed Guest Checkout
      * Use config settings and observer
-     *
-     * @param int|Mage_Core_Model_Store $store
-     * @return bool
      */
-    public function isAllowedGuestCheckout(Mage_Sales_Model_Quote $quote, $store = null)
+    public function isAllowedGuestCheckout(Mage_Sales_Model_Quote $quote, int|Mage_Core_Model_Store|null $store = null): bool
     {
         $store ??= $quote->getStoreId();
         $guestCheckout = Mage::getStoreConfigFlag(self::XML_PATH_GUEST_CHECKOUT, $store);
@@ -295,7 +274,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
                 'result' => $result,
             ]);
 
-            $guestCheckout = $result->getIsAllowed();
+            $guestCheckout = (bool) $result->getIsAllowed();
         }
 
         return $guestCheckout;

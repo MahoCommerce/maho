@@ -65,7 +65,6 @@ trait StoreAccessTrait
         $storeIds = [];
         foreach ($stores as $storeCode) {
             try {
-                /** @var \Mage_Core_Model_Store $store */
                 $store = \Mage::app()->getStore($storeCode);
             } catch (\Mage_Core_Model_Store_Exception) {
                 throw new UnprocessableEntityHttpException("Unknown store: {$storeCode}");

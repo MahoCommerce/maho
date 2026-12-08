@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Tax_Rate_Form extends Mage_Adminhtml_Block_Widget_For
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $rateObject = new \Maho\DataObject(Mage::getSingleton('tax/calculation_rate')->getData());
         $form = new \Maho\Data\Form();

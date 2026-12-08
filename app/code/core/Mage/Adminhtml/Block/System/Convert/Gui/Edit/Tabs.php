@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tabs extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $profile = Mage::registry('current_convert_profile');
 

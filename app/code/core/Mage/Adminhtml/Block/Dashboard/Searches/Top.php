@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Dashboard_Searches_Top extends Mage_Adminhtml_Block_D
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         if (!$this->isModuleEnabled('Mage_CatalogSearch')) {
             return parent::_prepareCollection();
@@ -47,7 +47,7 @@ class Mage_Adminhtml_Block_Dashboard_Searches_Top extends Mage_Adminhtml_Block_D
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('search_query', [
             'header'    => $this->__('Search Term'),

@@ -14,8 +14,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Reviews extends Mage_Adminhtml_Bloc
 {
     /**
      * Hide grid mass action elements
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static

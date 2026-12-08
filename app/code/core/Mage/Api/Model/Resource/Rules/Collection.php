@@ -28,19 +28,13 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
      * Retrieve rules by role
      *
      * @param string $id
-     * @return $this
      */
-    public function getByRoles($id): static
+    public function getByRoles(mixed $id): static
     {
         $this->getSelect()->where('role_id = ?', (int) $id);
         return $this;
     }
 
-    /**
-     * Add sort by length
-     *
-     * @return $this
-     */
     public function addSortByLength(): static
     {
         $this->getSelect()->columns(['length' => $this->getConnection()->getLengthSql('resource_id')])

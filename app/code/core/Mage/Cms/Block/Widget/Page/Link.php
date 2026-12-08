@@ -1,42 +1,39 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implements Mage_Widget_Block_Interface
 {
     /**
      * Prepared href attribute
-     *
-     * @var string|null
      */
-    protected $_href;
+    protected ?string $_href = null;
 
     /**
      * Prepared title attribute
-     *
-     * @var string
      */
-    protected $_title;
+    protected ?string $_title = null;
 
     /**
      * Prepared anchor text
      *
-     * @var string
+     * @var string|array<mixed>
      */
-    protected $_anchorText;
+    protected array|false|float|int|string|null $_anchorText = null;
 
     /**
      * Prepare page url. Use passed identifier
      * or retrieve such using passed page id.
-     *
-     * @return string
      */
-    public function getHref()
+    public function getHref(): ?string
     {
         if (!$this->_href) {
             $this->_href = '';
@@ -53,10 +50,8 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
     /**
      * Prepare anchor title attribute using passed title
      * as parameter or retrieve page title from DB using passed identifier or page id.
-     *
-     * @return string
      */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         if (!$this->_title) {
             $this->_title = '';
@@ -78,10 +73,8 @@ class Mage_Cms_Block_Widget_Page_Link extends Mage_Core_Block_Html_Link implemen
      * Prepare anchor text using passed text as parameter.
      * If anchor text was not specified use title instead and
      * if title will be blank string, page identifier will be used.
-     *
-     * @return string
      */
-    public function getAnchorText()
+    public function getAnchorText(): ?string
     {
         if ($this->getData('anchor_text')) {
             $this->_anchorText = $this->getData('anchor_text');

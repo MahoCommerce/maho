@@ -18,7 +18,7 @@ class Maho_Paypal_CheckoutController extends Mage_Core_Controller_Front_Action
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['shippingCallback', 'clientToken'];
+    protected ?array $_publicActions = ['shippingCallback', 'clientToken'];
 
     /**
      * Parse JSON request body params into the request object.

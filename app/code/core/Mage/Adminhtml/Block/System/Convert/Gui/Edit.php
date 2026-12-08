@@ -30,14 +30,11 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit extends Mage_Adminhtml_Block_
         return $id === null ? null : (int) $id;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('current_convert_profile')->getId()) {
-            return $this->escapeHtml(Mage::registry('current_convert_profile')->getName());
+            return (string) $this->escapeHtml(Mage::registry('current_convert_profile')->getName());
         }
         return Mage::helper('adminhtml')->__('New Profile');
     }

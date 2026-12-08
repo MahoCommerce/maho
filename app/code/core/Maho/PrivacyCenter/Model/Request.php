@@ -103,7 +103,7 @@ class Maho_PrivacyCenter_Model_Request extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $errors = new Mage_Core_Exception_Input();
         $helper = Mage::helper('privacycenter');

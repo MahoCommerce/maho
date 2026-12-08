@@ -27,15 +27,13 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Collection extends Mage_Sales_M
     protected string $_orderField     = 'order_id';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_creditmemo');
     }
 
     /**
      * Used to emulate after load functionality for each item without loading them
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static

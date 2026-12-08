@@ -22,9 +22,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
         $this->setDefaultSort('created_at');
     }
 
-    /**
-     * Retrieve collection class
-     */
     protected function _getCollectionClass(): string
     {
         return 'sales/order_shipment_grid_collection';
@@ -32,8 +29,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
 
     /**
      * Prepare and set collection of grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -44,7 +39,7 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('increment_id', [
             'header' => Mage::helper('sales')->__('Shipment #'),
@@ -130,8 +125,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
 
     /**
      * Prepare and set options for massaction
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static
@@ -153,9 +146,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
         return $this;
     }
 
-    /**
-     * Get url of grid
-     */
     #[\Override]
     public function getGridUrl(): string
     {

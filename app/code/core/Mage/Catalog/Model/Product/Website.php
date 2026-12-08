@@ -30,7 +30,6 @@ class Mage_Catalog_Model_Product_Website extends Mage_Core_Model_Abstract
      *
      * @param array<int|string> $websiteIds
      * @param list<int> $productIds
-     * @return $this
      */
     public function removeProducts(array $websiteIds, array $productIds): static
     {
@@ -49,7 +48,6 @@ class Mage_Catalog_Model_Product_Website extends Mage_Core_Model_Abstract
      *
      * @param array<int|string> $websiteIds
      * @param list<int> $productIds
-     * @return $this
      */
     public function addProducts(array $websiteIds, array $productIds): static
     {

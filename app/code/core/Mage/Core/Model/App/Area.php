@@ -29,22 +29,15 @@ class Mage_Core_Model_App_Area
 
     /**
      * Area code
-     *
-     * @var string
      */
-    protected $_code;
+    protected ?string $_code = null;
 
     /**
      * Area application
      */
     protected ?Mage_Core_Model_App $_application = null;
 
-    /**
-     * Mage_Core_Model_App_Area constructor.
-     * @param string $areaCode
-     * @param Mage_Core_Model_App $application
-     */
-    public function __construct($areaCode, $application)
+    public function __construct(string $areaCode, Mage_Core_Model_App $application)
     {
         $this->_code = $areaCode;
         $this->_application = $application;
@@ -52,20 +45,16 @@ class Mage_Core_Model_App_Area
 
     /**
      * Retrieve area application
-     *
-     * @return Mage_Core_Model_App
      */
-    public function getApplication()
+    public function getApplication(): ?Mage_Core_Model_App
     {
         return $this->_application;
     }
 
     /**
      * Load area data
-     *
-     * @param   string|null $part
      */
-    public function load($part = null): static
+    public function load(?string $part = null): static
     {
         if (is_null($part)) {
             $this->_loadPart(self::PART_CONFIG)
@@ -112,9 +101,6 @@ class Mage_Core_Model_App_Area
 
     protected function _initConfig(): void {}
 
-    /**
-     * @return $this
-     */
     protected function _initEvents(): static
     {
         Mage::app()->addEventArea($this->_code);
@@ -122,9 +108,6 @@ class Mage_Core_Model_App_Area
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _initTranslate(): static
     {
         Mage::app()->getTranslator()->init($this->_code);
@@ -132,18 +115,17 @@ class Mage_Core_Model_App_Area
     }
 
     /**
-     * @return $this|void
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _initDesign()
+    protected function _initDesign(): ?static
     {
         if (Mage::app()->getRequest()->isStraight()) {
             return $this;
         }
         $designPackage = Mage::getSingleton('core/design_package');
         if ($designPackage->getArea() != self::AREA_FRONTEND) {
-            return;
+            return null;
         }
 
         $currentStore = Mage::app()->getStore()->getStoreId();
@@ -155,5 +137,6 @@ class Mage_Core_Model_App_Area
             $designPackage->setPackageName($designChange->getPackage())
                 ->setTheme($designChange->getTheme());
         }
+        return null;
     }
 }

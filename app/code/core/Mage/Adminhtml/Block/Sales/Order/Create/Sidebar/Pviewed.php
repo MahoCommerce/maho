@@ -24,12 +24,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pviewed extends Mage_Admin
     }
 
     /**
-     * Retrieve item collection
-     *
-     * @return mixed
+     * @return \Maho\Data\Collection<\Maho\DataObject>|false
      */
     #[\Override]
-    public function getItemCollection()
+    public function getItemCollection(): \Maho\Data\Collection|false
     {
         $productCollection = $this->getData('item_collection');
         if (is_null($productCollection)) {
@@ -48,6 +46,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pviewed extends Mage_Admin
                 $productIds[] = $event->getObjectId();
             }
 
+            $productCollection = false;
             if ($productIds) {
                 $productCollection = Mage::getModel('catalog/product')
                     ->getCollection()

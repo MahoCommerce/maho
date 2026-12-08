@@ -18,12 +18,12 @@ class Mage_Directory_Model_Currency_Import_Testgood extends Mage_Directory_Model
 {
     public static int $calls = 0;
 
-    protected function _convert($currencyFrom, $currencyTo)
+    protected function _convert($currencyFrom, $currencyTo): float
     {
         return 1;
     }
 
-    public function fetchRates()
+    public function fetchRates(): array
     {
         self::$calls++;
         $this->_messages = [];
@@ -35,12 +35,12 @@ class Mage_Directory_Model_Currency_Import_Testbad extends Mage_Directory_Model_
 {
     public static int $calls = 0;
 
-    protected function _convert($currencyFrom, $currencyTo)
+    protected function _convert($currencyFrom, $currencyTo): float
     {
         return 1;
     }
 
-    public function fetchRates()
+    public function fetchRates(): array
     {
         self::$calls++;
         $this->_messages = ['service is down'];

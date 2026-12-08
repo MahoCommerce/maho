@@ -32,8 +32,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Add not allowed layout handle pattern
-     *
-     * @return $this
      */
     public function addLayoutHandlePattern(string $pattern): static
     {
@@ -42,8 +40,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
     }
 
     /**
-     * Getter
-     *
      * @return list<string>
      */
     public function getLayoutHandlePatterns(): array
@@ -51,13 +47,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
         return $this->_layoutHandlePatterns;
     }
 
-    /**
-     * Getter
-     *
-     * @return string
-     */
     #[\Override]
-    public function getArea()
+    public function getArea(): string
     {
         if (!$this->_getData('area')) {
             return Mage_Core_Model_Design_Package::DEFAULT_AREA;
@@ -65,12 +56,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
         return $this->_getData('area');
     }
 
-    /**
-     * Getter
-     *
-     * @return string
-     */
-    public function getPackage()
+    public function getPackage(): ?string
     {
         if (!$this->_getData('package')) {
             return Mage_Core_Model_Design_Package::DEFAULT_PACKAGE;
@@ -78,12 +64,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
         return $this->_getData('package');
     }
 
-    /**
-     * Getter
-     *
-     * @return string
-     */
-    public function getTheme()
+    public function getTheme(): ?string
     {
         if (!$this->_getData('theme')) {
             return Mage_Core_Model_Design_Package::DEFAULT_THEME;
@@ -112,8 +93,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
     }
 
     /**
-     * Retrieve layout handles
-     *
      * @return array<string, string>
      */
     public function getLayoutHandles(string $area, string $package, string $theme): array
@@ -129,8 +108,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Filter and collect layout handles into array
-     *
-     * @param SimpleXMLElement $layoutHandles
      */
     protected function _collectLayoutHandles(\SimpleXMLElement|false $layoutHandles): void
     {

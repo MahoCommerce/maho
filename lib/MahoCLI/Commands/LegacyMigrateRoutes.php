@@ -151,7 +151,7 @@ class LegacyMigrateRoutes extends BaseMahoCommand
                     foreach ($actions as $action) {
                         $routes = $this->buildRoutes($pathPrefix, $frontName, $controllerPath, $action);
                         $attributeLines = array_map(
-                            fn(array $r) => $this->formatAttributeLine($r['path'], $r['name']),
+                            fn(array $r): string => $this->formatAttributeLine($r['path'], $r['name']),
                             $routes,
                         );
 
@@ -561,7 +561,7 @@ class LegacyMigrateRoutes extends BaseMahoCommand
         $classes = array_values(array_unique($classes));
         $maximal = 0;
         foreach ($classes as $candidate) {
-            $isMaximal = array_all($classes, fn($other) => !($other !== $candidate && is_subclass_of($other, $candidate)));
+            $isMaximal = array_all($classes, fn(string $other): bool => !($other !== $candidate && is_subclass_of($other, $candidate)));
             if ($isMaximal) {
                 $maximal++;
             }

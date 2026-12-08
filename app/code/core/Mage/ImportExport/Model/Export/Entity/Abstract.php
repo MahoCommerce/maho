@@ -39,17 +39,15 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * DB connection.
-     *
-     * @var Maho\Db\Adapter\Pdo\Mysql
      */
-    protected $_connection;
+    protected ?Maho\Db\Adapter\AdapterInterface $_connection = null;
 
     /**
      * Array of attributes codes which are disabled for export.
      *
      * @var list<string>
      */
-    protected $_disabledAttrs = [];
+    protected array $_disabledAttrs = [];
 
     /**
      * Entity type id.
@@ -83,7 +81,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @var list<string>
      */
-    protected $_indexValueAttributes = [];
+    protected array $_indexValueAttributes = [];
 
     /**
      * Validation failure message template definitions.
@@ -159,11 +157,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
         $this->_connection   = $_connection;
     }
 
-    /**
-     * Initialize website values.
-     *
-     * @return $this
-     */
     protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites(true) as $website) {
@@ -174,8 +167,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Initialize stores hash.
-     *
-     * @return $this
      */
     protected function _initStores(): static
     {
@@ -301,8 +292,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * Add error with corresponding current data source row number.
      *
      * @param string $errorCode Error code or simply column name
-     * @param int $errorRowNum Row number.
-     * @return $this
      */
     public function addRowError(string $errorCode, int $errorRowNum): static
     {
@@ -316,9 +305,7 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     /**
      * Add message template for specific error code from outside.
      *
-     * @param string $errorCode Error code
      * @param string $message Message template
-     * @return $this
      */
     public function addMessageTemplate(string $errorCode, string $message): static
     {
@@ -402,9 +389,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      */
     abstract public function getEntityTypeCode(): string;
 
-    /**
-     * Entity type ID getter.
-     */
     public function getEntityTypeId(): ?int
     {
         return $this->_entityTypeId;
@@ -435,9 +419,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
         return $this->_errorsCount;
     }
 
-    /**
-     * Returns invalid rows count.
-     */
     public function getInvalidRowsCount(): int
     {
         return count($this->_invalidRows);
@@ -463,9 +444,8 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      * Inner writer object getter.
      *
      * @throws Exception
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    public function getWriter()
+    public function getWriter(): Mage_ImportExport_Model_Export_Adapter_Abstract
     {
         if (!$this->_writer) {
             Mage::throwException(Mage::helper('importexport')->__('No writer specified'));
@@ -474,8 +454,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     }
 
     /**
-     * Set parameters.
-     *
      * @param ExportParameters $parameters
      */
     public function setParameters(array $parameters): static

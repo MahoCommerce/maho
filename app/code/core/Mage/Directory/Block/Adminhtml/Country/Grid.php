@@ -20,7 +20,7 @@ class Mage_Directory_Block_Adminhtml_Country_Grid extends Mage_Adminhtml_Block_W
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('directory/country_collection');
         $this->setCollection($collection);
@@ -28,7 +28,7 @@ class Mage_Directory_Block_Adminhtml_Country_Grid extends Mage_Adminhtml_Block_W
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('country_id', [
             'header' => Mage::helper('directory')->__('Country ID'),
@@ -90,7 +90,7 @@ class Mage_Directory_Block_Adminhtml_Country_Grid extends Mage_Adminhtml_Block_W
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('country_id');
         $this->getMassactionBlock()->setFormFieldName('countries');

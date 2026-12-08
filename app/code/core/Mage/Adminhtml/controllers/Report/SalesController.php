@@ -12,8 +12,6 @@ class Mage_Adminhtml_Report_SalesController extends Mage_Adminhtml_Controller_Re
 {
     /**
      * Add report/sales breadcrumbs
-     *
-     * @return $this
      */
     #[\Override]
     #[Maho\Config\Route('/admin/report_sales/_init')]
@@ -333,7 +331,7 @@ class Mage_Adminhtml_Report_SalesController extends Mage_Adminhtml_Controller_Re
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         $action = strtolower($this->getRequest()->getActionName());
         return match ($action) {

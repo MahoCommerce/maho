@@ -205,8 +205,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Add item to cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */
@@ -329,8 +327,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Remove item from cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */
@@ -378,8 +374,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Set shipping address on cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */
@@ -399,8 +393,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Set billing address on cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */
@@ -461,8 +453,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Set shipping method on cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */
@@ -479,8 +469,6 @@ final class CartProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Set payment method on cart
-     *
      * @param CartContext $context
      * @param CartUriVariables $uriVariables
      */

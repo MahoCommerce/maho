@@ -13,8 +13,6 @@ class Mage_Adminhtml_Block_Catalog_Helper_Form_Wysiwyg_Content extends Mage_Admi
     /**
      * Prepare form.
      * Adding editor field to render
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

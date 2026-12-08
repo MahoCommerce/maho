@@ -37,8 +37,6 @@ class Mage_Log_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Return last login at in Unix time format
-     *
-     * @return int|null
      */
     public function getLoginAtTimestamp(): int|false|null
     {

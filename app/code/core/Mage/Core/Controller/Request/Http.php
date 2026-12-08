@@ -671,8 +671,6 @@ class Mage_Core_Controller_Request_Http
     }
 
     /**
-     * Get all headers
-     *
      * @return array<string, list<string|null>> the values of each header, by header name in lowercase
      */
     public function getHeaders(): array
@@ -724,9 +722,6 @@ class Mage_Core_Controller_Request_Http
 
     // ========== Maho-specific Methods ==========
 
-    /**
-     * Set original path info
-     */
     public function setOriginalPathInfo(string $pathInfo): self
     {
         $this->_originalPathInfo = $pathInfo;
@@ -751,9 +746,6 @@ class Mage_Core_Controller_Request_Http
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     */
-    /**
-     * Set store code from path
      */
     public function setStoreCodeFromPath(string $storeCode): self
     {
@@ -926,8 +918,6 @@ class Mage_Core_Controller_Request_Http
     }
 
     /**
-     * Set routing info data
-     *
      * @param RoutingInfo $data
      */
     public function setRoutingInfo(array $data): self
@@ -937,8 +927,6 @@ class Mage_Core_Controller_Request_Http
     }
 
     /**
-     * Get routing info
-     *
      * @return RoutingInfo
      */
     public function getRoutingInfo(): array
@@ -965,8 +953,6 @@ class Mage_Core_Controller_Request_Http
     }
 
     /**
-     * Set before forward info
-     *
      * @param BeforeForwardInfo $info
      */
     public function setBeforeForwardInfo(array $info): self

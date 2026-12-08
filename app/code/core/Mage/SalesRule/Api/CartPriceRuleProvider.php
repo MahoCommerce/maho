@@ -65,8 +65,8 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
         ['page' => $page, 'pageSize' => $pageSize] = $this->extractPagination($context, $this->defaultPageSize, $this->maxPageSize);
         $collection->setPageSize($pageSize)->setCurPage($page);
 
-        $rules = array_values(array_filter($collection->getItems(), fn($rule) => $rule instanceof \Mage_SalesRule_Model_Rule));
-        $couponCounts = $this->countCoupons(array_map(fn(\Mage_SalesRule_Model_Rule $rule) => (int) $rule->getId(), $rules));
+        $rules = array_values(array_filter($collection->getItems(), fn(\Maho\DataObject $rule): bool => $rule instanceof \Mage_SalesRule_Model_Rule));
+        $couponCounts = $this->countCoupons(array_map(fn(\Mage_SalesRule_Model_Rule $rule): int => (int) $rule->getId(), $rules));
 
         $items = [];
         foreach ($rules as $rule) {
@@ -88,7 +88,7 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
         foreach ($this->searchWords($this->stringFilter($filters, 'search')) as $word) {
             $like = '%' . $word . '%';
             $select->where(implode(' OR ', array_map(
-                fn(string $column) => $adapter->prepareSqlCondition($column, ['like' => $like]),
+                fn(string $column): string => $adapter->prepareSqlCondition($column, ['like' => $like]),
                 ['main_table.name', 'main_table.description', 'rule_coupons.code'],
             )), null, \Maho\Db\Select::TYPE_CONDITION);
         }
@@ -211,7 +211,7 @@ final class CartPriceRuleProvider extends \Maho\ApiPlatform\Provider
         if ($withTrees) {
             $locale = $this->adminLocale();
             $writer = new \Mage_Rule_Model_Condition_TreeWriter($this->conditionMetadata($locale));
-            [$dto->conditions, $dto->actions] = \Mage_Rule_Model_Condition_Metadata::runInLocale($locale, fn() => [
+            [$dto->conditions, $dto->actions] = \Mage_Rule_Model_Condition_Metadata::runInLocale($locale, fn(): array => [
                 $writer->readTree($rule, 'conditions'),
                 $writer->readTree($rule, 'actions'),
             ]);

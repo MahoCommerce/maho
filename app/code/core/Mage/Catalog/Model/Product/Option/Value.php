@@ -62,62 +62,42 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function unsetValues(): static
     {
         $this->_values = [];
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setOption(Mage_Catalog_Model_Product_Option $option): static
     {
         $this->_option = $option;
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function unsetOption(): static
     {
         $this->_option = null;
         return $this;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Product_Option
-     */
     public function getOption(): ?\Mage_Catalog_Model_Product_Option
     {
         return $this->_option;
     }
 
-    /**
-     * @param Mage_Catalog_Model_Product $product
-     * @return $this
-     */
-    public function setProduct($product): static
+    public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         return $this;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Product
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $this->_product ??= $this->getOption()->getProduct();
         return $this->_product;
     }
 
     /**
-     * @return $this
      * @throws Exception
      */
     public function saveValues(): static
@@ -151,11 +131,8 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
     /**
      * Return price. If $flag is true and price is percent
      *  return converted percent to price
-     *
-     * @param bool $flag
-     * @return float|int
      */
-    public function getPrice($flag = false)
+    public function getPrice(bool $flag = false): ?float
     {
         $price = Mage::helper('catalog')->deriveOptionPrice($this, $this->getPriceStoreId() ?? $this->getStoreId());
         if ($flag && $this->getPriceType() == 'percent') {
@@ -182,20 +159,12 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
             ->getValuesByOption($optionIds, $storeId);
     }
 
-    /**
-     * @param int|string $optionId
-     * @return $this
-     */
     public function deleteValue(int|string|null $optionId): static
     {
         $this->getResource()->deleteValue($optionId);
         return $this;
     }
 
-    /**
-     * @param int $optionTypeId
-     * @return $this
-     */
     public function deleteValues(int|string $optionTypeId): static
     {
         $this->getResource()->deleteValues($optionTypeId);
@@ -217,9 +186,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
 
     /**
      * Duplicate product options value
-     *
-     * @param int $newOptionId
-     * @return $this
      */
     public function duplicate(int $oldOptionId, int|string $newOptionId): static
     {

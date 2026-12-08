@@ -17,10 +17,8 @@ class Mage_Catalog_Block_Product_View_Options_Type_Select extends Mage_Catalog_B
 {
     /**
      * Return html for control element
-     *
-     * @return string|void
      */
-    public function getValuesHtml()
+    public function getValuesHtml(): ?string
     {
         $option = $this->getOption();
         $configValue = $this->getProduct()->getPreconfiguredValues()->getData('options/' . $option->getId());
@@ -137,6 +135,7 @@ class Mage_Catalog_Block_Product_View_Options_Type_Select extends Mage_Catalog_B
 
             return $selectHtml;
         }
+        return null;
     }
 
     public function getSkipJsReloadPrice(): ?bool

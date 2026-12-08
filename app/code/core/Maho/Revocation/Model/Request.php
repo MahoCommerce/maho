@@ -223,7 +223,7 @@ class Maho_Revocation_Model_Request extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         $status = $this->getProcessedStatus();
         if ($status !== null && $this->dataHasChangedFor('processed_status')) {

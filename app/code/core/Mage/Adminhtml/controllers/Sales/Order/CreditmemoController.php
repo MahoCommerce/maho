@@ -98,7 +98,6 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
 
     /**
      * Save creditmemo and related order, invoice in one transaction
-     * @return $this
      * @throws Exception
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order_Document::cancelCreditmemo().', since: '27.1')]

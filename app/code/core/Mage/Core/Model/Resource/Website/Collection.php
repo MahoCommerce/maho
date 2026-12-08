@@ -33,8 +33,6 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
 
     /**
      * Set flag for load default (admin) website
-     *
-     * @return $this
      */
     public function setLoadDefault(bool $loadDefault): static
     {
@@ -44,10 +42,8 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
 
     /**
      * Is load default (admin) website
-     *
-     * @return bool
      */
-    public function getLoadDefault()
+    public function getLoadDefault(): ?bool
     {
         return $this->getFlag('load_default_website');
     }
@@ -72,10 +68,9 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     /**
      * Add website filter to collection
      *
-     * @param int $ids|array
-     * @return $this
+     * @param int|array<int|string> $ids
      */
-    public function addIdFilter($ids): static
+    public function addIdFilter(array|int|null $ids): static
     {
         if (is_array($ids)) {
             if (empty($ids)) {
@@ -90,7 +85,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     }
 
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if (!$this->getLoadDefault()) {
             $this->getSelect()->where('main_table.website_id > ?', 0);
@@ -107,8 +102,6 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      * one website can be more then one row in collection.
      * Sets extra combined ordering by group's name, defined
      * sort ordering and store's name.
-     *
-     * @return $this
      */
     public function joinGroupAndStore(): static
     {

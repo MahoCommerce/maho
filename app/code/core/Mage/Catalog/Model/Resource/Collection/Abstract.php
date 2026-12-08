@@ -26,9 +26,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Set store scope
-     *
-     * @param int|string|Mage_Core_Model_Store $store
-     * @return $this
      */
     public function setStore(int|string|\Mage_Core_Model_Store|null $store): static
     {
@@ -38,11 +35,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Set store scope
-     *
-     * @param int|string|Mage_Core_Model_Store $storeId
-     * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
         if ($storeId instanceof Mage_Core_Model_Store) {
             $storeId = $storeId->getId();
@@ -51,30 +45,20 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
         return $this;
     }
 
-    /**
-     * Return current store id
-     *
-     * @return int
-     */
-    public function getStoreId()
+    public function getStoreId(): int
     {
         if (is_null($this->_storeId)) {
             $this->setStoreId(Mage::app()->getStore()->getId());
         }
-        return $this->_storeId;
+        return (int) $this->_storeId;
     }
 
-    /**
-     * Retrieve default store id
-     */
     public function getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }
 
     /**
-     * Retrieve attributes load select
-     *
      * @param array<int|string|null> $attributeIds the attribute IDs, as the parent method declares them
      * @throws Mage_Core_Exception
      */
@@ -140,13 +124,8 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
         return $select;
     }
 
-    /**
-     * @param Maho\Db\Select $select
-     * @param string $table
-     * @param string $type
-     */
     #[\Override]
-    protected function _addLoadAttributesSelectValues($select, $table, $type): Maho\Db\Select
+    protected function _addLoadAttributesSelectValues(Maho\Db\Select $select, string $table, ?string $type): Maho\Db\Select
     {
         $storeId = $this->getStoreId();
         if ($storeId) {
@@ -176,10 +155,9 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     /**
      * @param array<string, DbValue> $valueInfo a row of the attribute values select, with the entity ID, the
      *     attribute ID, the value and the store_value of the store, which is null when the store has no value
-     * @return $this
      */
     #[\Override]
-    protected function _setItemAttributeValue($valueInfo): static
+    protected function _setItemAttributeValue(array $valueInfo): static
     {
         parent::_setItemAttributeValue($valueInfo);
 
@@ -203,22 +181,16 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     /**
      * Adding join statement to collection select instance
      *
-     * @param string $method
-     * @param object $attribute
-     * @param string $tableAlias
      * @param list<string> $condition the SQL conditions of the join
-     * @param int|string|null $fieldCode
-     * @param string $fieldAlias
-     * @return $this
      */
     #[\Override]
-    protected function _joinAttributeToSelect($method, $attribute, $tableAlias, $condition, $fieldCode, $fieldAlias): static
+    protected function _joinAttributeToSelect(string $method, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, string $tableAlias, array $condition, string|int|null $fieldCode, Maho\Db\Expr|string $fieldAlias): static
     {
         $storeId = $this->_joinAttributes[$fieldCode]['store_id'] ?? $this->getStoreId();
 
         $adapter = $this->getConnection();
 
-        if ($storeId != $this->getDefaultStoreId() && !$attribute->isScopeGlobal()) {
+        if ($storeId != $this->getDefaultStoreId() && !($attribute instanceof Mage_Catalog_Model_Resource_Eav_Attribute && $attribute->isScopeGlobal())) {
             /**
              * Add joining default value for not default store
              * if value for store is null - we use default value

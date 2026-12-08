@@ -20,7 +20,7 @@ class Mage_Dataflow_Model_Resource_Profile extends Mage_Core_Model_Resource_Db_A
      * Setting up created_at and updarted_at
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getCreatedAt()) {
             $object->setCreatedAt(Mage::app()->getLocale()->formatDateForDb('now'));
@@ -31,11 +31,8 @@ class Mage_Dataflow_Model_Resource_Profile extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Returns true if profile with name exists
-     *
-     * @param string $name
-     * @param int $id
      */
-    public function isProfileExists($name, $id = null): bool
+    public function isProfileExists(?string $name, ?int $id = null): bool
     {
         $bind = ['name' => $name];
         $select = $this->_getReadAdapter()->select();

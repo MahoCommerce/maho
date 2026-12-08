@@ -36,11 +36,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
         $this->_init('sales/order_status_history');
     }
 
-    /**
-     * Set order object
-     *
-     * @return  $this
-     */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
@@ -48,8 +43,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Get store id
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getStoreId(): int
@@ -60,19 +53,15 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
     /**
      * Notification flag
      *
-     * @param  mixed $flag OPTIONAL (notification is not applicable by default)
-     * @return $this
+     * @param bool|int|null $flag OPTIONAL (notification is not applicable by default)
      */
-    public function setIsCustomerNotified($flag = null): static
+    public function setIsCustomerNotified(bool|int|null $flag = null): static
     {
         $flag ??= self::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
 
         return $this->setData('is_customer_notified', $flag);
     }
 
-    /**
-     * Customer Notification Applicable check method
-     */
     public function isCustomerNotificationNotApplicable(): bool
     {
         return $this->getIsCustomerNotified() == self::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
@@ -80,17 +69,12 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve order instance
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
 
-    /**
-     * Retrieve status label
-     */
     public function getStatusLabel(): string
     {
         if ($this->getOrder()) {
@@ -100,13 +84,10 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Get store object
-     *
-     * @return Mage_Core_Model_Store
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         if ($this->getOrder()) {
             return $this->getOrder()->getStore();
@@ -116,8 +97,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Set order again if required
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

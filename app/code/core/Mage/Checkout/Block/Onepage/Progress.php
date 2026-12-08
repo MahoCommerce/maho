@@ -20,25 +20,16 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
         return $this->getQuote()->getShippingAddress();
     }
 
-    /**
-     * @return string
-     */
     public function getShippingMethod(): ?string
     {
         return $this->getQuote()->getShippingAddress()->getShippingMethod();
     }
 
-    /**
-     * @return string
-     */
     public function getShippingDescription(): ?string
     {
         return $this->getQuote()->getShippingAddress()->getShippingDescription();
     }
 
-    /**
-     * @return float
-     */
     public function getShippingAmount(): ?float
     {
         /*$amount = $this->getQuote()->getShippingAddress()->getShippingAmount();
@@ -59,49 +50,40 @@ class Mage_Checkout_Block_Onepage_Progress extends Mage_Checkout_Block_Onepage_A
      * Get is step completed. if is set 'toStep' then all steps after him is not completed.
      *
      *  @see: Mage_Checkout_Block_Onepage_Abstract::_getStepCodes() for allowed values
-     * @return bool
      */
-    public function isStepComplete(string $currentStep)
+    public function isStepComplete(string $currentStep): bool
     {
         $stepsRevertIndex = array_flip($this->_getStepCodes());
 
         $toStep = $this->getRequest()->getParam('toStep');
 
         if (empty($toStep) || !isset($stepsRevertIndex[$currentStep])) {
-            return $this->getCheckout()->getStepData($currentStep, 'complete');
+            return (bool) $this->getCheckout()->getStepData($currentStep, 'complete');
         }
 
         if ($stepsRevertIndex[$currentStep] > $stepsRevertIndex[$toStep]) {
             return false;
         }
 
-        return $this->getCheckout()->getStepData($currentStep, 'complete');
+        return (bool) $this->getCheckout()->getStepData($currentStep, 'complete');
     }
 
     /**
      * Get quote shipping price including tax
-     * @return string|float
      */
-    public function getShippingPriceInclTax()
+    public function getShippingPriceInclTax(): string
     {
         $inclTax = $this->getQuote()->getShippingAddress()->getShippingInclTax();
         return $this->formatPrice($inclTax);
     }
 
-    /**
-     * @return string|float
-     */
-    public function getShippingPriceExclTax()
+    public function getShippingPriceExclTax(): string
     {
         return $this->formatPrice($this->getQuote()->getShippingAddress()->getShippingAmount());
     }
 
-    /**
-     * @param float $price
-     * @return string|float
-     */
-    public function formatPrice(?float $price)
+    public function formatPrice(?float $price): string
     {
-        return $this->getQuote()->getStore()->formatPrice($price);
+        return (string) $this->getQuote()->getStore()->formatPrice($price);
     }
 }

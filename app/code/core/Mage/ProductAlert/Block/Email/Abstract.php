@@ -24,29 +24,15 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
 
     /**
      * Set Store scope
-     *
-     * @param int|string|Mage_Core_Model_Website|Mage_Core_Model_Store $store
      */
-    public function setStore($store): Mage_ProductAlert_Block_Email_Abstract
+    public function setStore(Mage_Core_Model_Store $store): static
     {
-        if ($store instanceof Mage_Core_Model_Website) {
-            $store = $store->getDefaultStore();
-        }
-        if (!$store instanceof Mage_Core_Model_Store) {
-            $store = Mage::app()->getStore($store);
-        }
-
         $this->_store = $store;
 
         return $this;
     }
 
-    /**
-     * Retrieve current store object
-     *
-     * @return Mage_Core_Model_Store
-     */
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();
         return $this->_store;
@@ -57,9 +43,8 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
      *
      * @param bool $format             Format price to currency format
      * @param bool $includeContainer   Enclose into <span class="price"><span>
-     * @return double
      */
-    public function formatPrice(float $price, bool $format = true, bool $includeContainer = true)
+    public function formatPrice(float $price, bool $format = true, bool $includeContainer = true): float|string
     {
         return $this->getStore()->convertPrice($price, $format, $includeContainer);
     }

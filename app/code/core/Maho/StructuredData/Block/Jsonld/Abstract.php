@@ -16,7 +16,7 @@ abstract class Maho_StructuredData_Block_Jsonld_Abstract extends Mage_Core_Block
     protected string $_eventObject = '';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('structureddata/jsonld.phtml');

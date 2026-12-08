@@ -37,8 +37,8 @@ class Maho_ApiPlatform_Model_Observer
         $request = $app->getRequest();
         $response = $app->getResponse();
 
-        $path = $request->getPathInfo() ?? '';
-        $isLegacyApi = array_any(self::LEGACY_API_PATHS, fn(string $pattern) => str_starts_with($path, $pattern));
+        $path = $request->getPathInfo();
+        $isLegacyApi = array_any(self::LEGACY_API_PATHS, fn(string $pattern): bool => str_starts_with($path, $pattern));
 
         if (!$isLegacyApi) {
             return;
@@ -74,7 +74,7 @@ class Maho_ApiPlatform_Model_Observer
         $request = $app->getRequest();
         $response = $app->getResponse();
 
-        if (str_starts_with($request->getPathInfo() ?? '', '/api')) {
+        if (str_starts_with($request->getPathInfo(), '/api')) {
             return;
         }
 

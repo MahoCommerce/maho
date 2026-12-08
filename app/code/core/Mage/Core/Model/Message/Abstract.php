@@ -21,21 +21,13 @@ abstract class Mage_Core_Model_Message_Abstract
     /** @var list<string|\Maho\Message\Link|null>|null */
     protected ?array $_textArgs = null;
 
-    /**
-     * Mage_Core_Model_Message_Abstract constructor.
-     * @param string $type
-     * @param string $code
-     */
-    public function __construct($type, $code = '')
+    public function __construct(string $type, string $code = '')
     {
         $this->_type = $type;
         $this->_code = $code;
     }
 
-    /**
-     * @return string
-     */
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->_code;
     }
@@ -80,26 +72,17 @@ abstract class Mage_Core_Model_Message_Abstract
         }
     }
 
-    /**
-     * @return string
-     */
-    public function getType()
+    public function getType(): ?string
     {
         return $this->_type;
     }
 
-    /**
-     * @return $this
-     */
     public function setClass(string $class): static
     {
         $this->_class = $class;
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setMethod(string $method): static
     {
         $this->_method = $method;
@@ -122,10 +105,8 @@ abstract class Mage_Core_Model_Message_Abstract
 
     /**
      * Get message identifier
-     *
-     *  @return string
      */
-    public function getIdentifier()
+    public function getIdentifier(): ?string
     {
         return $this->_identifier;
     }
@@ -169,9 +150,6 @@ abstract class Mage_Core_Model_Message_Abstract
         return $this->_textArgs;
     }
 
-    /**
-     * Set code
-     */
     public function setCode(string $code): Mage_Core_Model_Message_Abstract
     {
         $this->_code = $code;

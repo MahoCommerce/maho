@@ -23,12 +23,9 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
 
     /**
      * Unserialize \Maho\DataObject field in an object
-     *
-     * @param string $field
-     * @param mixed $defaultValue
      */
     #[\Override]
-    protected function _unserializeField(\Maho\DataObject $object, $field, $defaultValue = null): void
+    protected function _unserializeField(\Maho\DataObject $object, string $field, mixed $defaultValue = null): void
     {
         $value = $object->getData($field);
         if (empty($value)) {
@@ -85,9 +82,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
 
     /**
      * Load the transaction object by specified txn_id
-     *
-     * @param int $orderId
-     * @param int $paymentId
      */
     public function loadObjectByTxnId(
         Mage_Sales_Model_Order_Payment_Transaction $transaction,
@@ -102,12 +96,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
         $this->_afterLoad($transaction);
     }
 
-    /**
-     * Retrieve order website id
-     *
-     * @return string
-     */
-    public function getOrderWebsiteId(int $orderId)
+    public function getOrderWebsiteId(int $orderId): ?string
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':entity_id' => $orderId];
@@ -125,7 +114,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $transaction)
+    protected function _beforeSave(Mage_Core_Model_Abstract $transaction): static
     {
         $parentTxnId = $transaction->getData('parent_txn_id');
         $txnId       = $transaction->getData('txn_id');

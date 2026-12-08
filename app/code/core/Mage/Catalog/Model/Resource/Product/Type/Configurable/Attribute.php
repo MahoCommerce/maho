@@ -12,17 +12,13 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 {
     /**
      * Label table name cache
-     *
-     * @var string
      */
-    protected $_labelTable;
+    protected ?string $_labelTable = null;
 
     /**
      * Price table name cache
-     *
-     * @var string
      */
-    protected $_priceTable;
+    protected ?string $_priceTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -32,9 +28,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
         $this->_priceTable = $this->getTable('catalog/product_super_attribute_pricing');
     }
 
-    /**
-     * Retrieve Catalog Helper
-     */
     public function getCatalogHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');
@@ -42,8 +35,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 
     /**
      * Save Custom labels for Attribute name
-     *
-     * @return $this
      */
     public function saveLabel(Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute): static
     {
@@ -83,8 +74,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 
     /**
      * Save Options prices (Depends from price save scope)
-     *
-     * @return $this
      */
     public function savePrices(Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute): static
     {

@@ -12,17 +12,13 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 {
     /**
      * Users table
-     *
-     * @var string
      */
-    protected $_usersTable;
+    protected ?string $_usersTable = null;
 
     /**
      * Rule table
-     *
-     * @var string
      */
-    protected $_ruleTable;
+    protected ?string $_ruleTable = null;
 
     #[\Override]
     protected function _construct(): void
@@ -35,8 +31,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Process role before saving
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $role): static
@@ -71,8 +65,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Process role after saving
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $role): static
@@ -86,8 +78,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Process role after deleting
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(Mage_Core_Model_Abstract $role): static
@@ -106,8 +96,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Get role users
-     *
      * @return list<int>
      */
     public function getRoleUsers(Mage_Admin_Model_Roles $role): array

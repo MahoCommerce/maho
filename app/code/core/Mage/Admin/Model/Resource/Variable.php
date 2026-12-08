@@ -59,14 +59,14 @@ class Mage_Admin_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abs
     }
 
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $this->_generateCache();
         return parent::_afterSave($object);
     }
 
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $object)
+    protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {
         $this->_generateCache();
         return parent::_afterDelete($object);

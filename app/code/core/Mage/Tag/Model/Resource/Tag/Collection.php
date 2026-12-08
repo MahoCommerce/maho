@@ -41,13 +41,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Loads collection
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -61,11 +57,8 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Sett
-     *
-     * @param int $limit
-     * @return $this
      */
-    public function limit($limit): static
+    public function limit(int $limit): static
     {
         $this->getSelect()->limit($limit);
         return $this;
@@ -73,8 +66,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Replacing popularity by sum of popularity and base_popularity
-     *
-     * @return $this
      */
     public function addPopularity(?int $limit = null): static
     {
@@ -107,12 +98,9 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     }
 
     /**
-     * Adds summary
-     *
-     * @param int $storeId
-     * @return $this
+     * @param int|list<int>|null $storeId
      */
-    public function addSummary($storeId): static
+    public function addSummary(array|int|null $storeId): static
     {
         if (!$this->getFlag('summary')) {
             $tableAlias = 'summary';
@@ -148,22 +136,12 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
         return $this;
     }
 
-    /**
-     * Adds store visibility
-     *
-     * @return $this
-     */
     public function addStoresVisibility(): static
     {
         $this->setFlag('add_stores_after', true);
         return $this;
     }
 
-    /**
-     * Adds store visibility
-     *
-     * @return $this
-     */
     protected function _addStoresVisibility(): static
     {
         $tagIds = $this->getColumnValues('tag_id');
@@ -194,13 +172,11 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     }
 
     /**
-     * Adds field to filter
-     *
      * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null): static
+    public function addFieldToFilter(array|string|null $field, array|string|int|null $condition = null): static
     {
         if ($this->getFlag('relation') && $field == 'popularity') {
             // TOFIX
@@ -220,25 +196,19 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Add select order
      *
-     * @param string $field
-     * @param string $direction
-     * @return $this
+     * @param array<string>|string|null $field
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
     {
-        return parent::setOrder($this->_getSummaryOrderExpression($field), $direction);
+        return parent::setOrder(is_string($field) ? $this->_getSummaryOrderExpression($field) : $field, $direction);
     }
 
     /**
      * Add select order
-     *
-     * @param string $field
-     * @param string $direction
-     * @return $this
      */
     #[\Override]
-    public function addOrder($field, $direction = self::SORT_ORDER_DESC): static
+    public function addOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
     {
         return parent::addOrder($this->_getSummaryOrderExpression($field), $direction);
     }
@@ -246,10 +216,8 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     /**
      * Ordering by summary columns must use the aggregate expression because
      * addSummary() groups the select by main_table.tag_id
-     *
-     * @return string
      */
-    protected function _getSummaryOrderExpression(string $field)
+    protected function _getSummaryOrderExpression(string $field): string
     {
         if ($this->getFlag('summary')
             && in_array($field, ['store_id', 'popularity', 'customers', 'products'])
@@ -274,9 +242,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
         return $select;
     }
 
-    /**
-     * Add filter by store
-     */
     public function addStoreFilter(int $storeId, bool $allFilter = true): static
     {
         if (!$this->getFlag('store_filter')) {
@@ -312,8 +277,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds filtering by active
-     *
-     * @return $this
      */
     public function setActiveFilter(): static
     {
@@ -325,11 +288,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
         return $this;
     }
 
-    /**
-     * Adds filter by status
-     *
-     * @return $this
-     */
     public function addStatusFilter(int $status): static
     {
         $this->getSelect()->where('main_table.status = ?', $status);
@@ -338,11 +296,8 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds filter by product id
-     *
-     * @param int $productId
-     * @return $this
      */
-    public function addProductFilter($productId): static
+    public function addProductFilter(?int $productId): static
     {
         $this->addFieldToFilter('relation.product_id', ['eq' => $productId]);
         if ($this->getFlag('prelation')) {
@@ -353,8 +308,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds filter by customer id
-     *
-     * @return $this
      */
     public function addCustomerFilter(int $customerId): static
     {
@@ -369,8 +322,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Adds grouping by tag id
-     *
-     * @return $this
      */
     public function addTagGroup(): static
     {
@@ -381,8 +332,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
 
     /**
      * Joins tag/relation table
-     *
-     * @return $this
      */
     public function joinRel(): static
     {

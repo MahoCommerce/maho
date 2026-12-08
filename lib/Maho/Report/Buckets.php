@@ -25,7 +25,7 @@ final class Buckets
     }
 
     /** Turn a raw SQL value into the key of its bucket. */
-    public static function normalize(Granularity $granularity, mixed $raw): string|int|null
+    public static function normalize(Granularity $granularity, string|int|float|null $raw): string|int|null
     {
         if ($raw === null || $raw === '') {
             return null;

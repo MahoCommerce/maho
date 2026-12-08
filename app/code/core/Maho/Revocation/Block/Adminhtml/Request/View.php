@@ -17,7 +17,7 @@ class Maho_Revocation_Block_Adminhtml_Request_View extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $helper = Mage::helper('revocation');
         $request = $this->getRevocationRequest();

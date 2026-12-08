@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Meta extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model = Mage::registry('blog_post');
 
@@ -61,13 +61,13 @@ class Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Meta extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('blog')->__('Meta Data');
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('blog')->__('Meta Data');
     }

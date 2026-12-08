@@ -39,11 +39,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Retrieve inline giftmessage edit form for specified entity
-     *
-     * @param bool $dontDisplayContainer
-     * @return string
      */
-    public function getInline(string $type, \Maho\DataObject $entity, $dontDisplayContainer = false)
+    public function getInline(string $type, \Maho\DataObject $entity, ?bool $dontDisplayContainer = false): string
     {
         if ($type !== 'onepage_checkout'
             && !$this->isMessagesAvailable($type, $entity)
@@ -63,7 +60,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @param self::TYPE_* $type $type
      */
-    public function isMessagesAvailable($type, \Maho\DataObject $entity, bool|int|Mage_Core_Model_Store|string|null $store = null): bool
+    public function isMessagesAvailable(string $type, \Maho\DataObject $entity, int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         switch ($type) {
             case self::TYPE_ITEMS:
@@ -101,26 +98,22 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Check availability of gift messages from store config if flag eq 2.
-     *
-     * @param bool $productGiftMessageAllow
-     * @return bool
      */
-    protected function _getDependenceFromStoreConfig($productGiftMessageAllow, bool|int|Mage_Core_Model_Store|string|null $store = null)
+    protected function _getDependenceFromStoreConfig(bool|int|null $productGiftMessageAllow, int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         $result = Mage::getStoreConfigFlag(self::XPATH_CONFIG_GIFT_MESSAGE_ALLOW_ITEMS, $store);
-        if ($productGiftMessageAllow === '' || is_null($productGiftMessageAllow)) {
+        if (is_null($productGiftMessageAllow)) {
             return $result;
         }
-        return $productGiftMessageAllow;
+        return (bool) $productGiftMessageAllow;
     }
 
     /**
      * Alias for isMessagesAvailable(...)
      *
      * @param self::TYPE_* $type
-     * @param bool|int|Mage_Core_Model_Store|null|string $store
      */
-    public function getIsMessagesAvailable($type, \Maho\DataObject $entity, $store = null): bool
+    public function getIsMessagesAvailable(string $type, \Maho\DataObject $entity, int|Mage_Core_Model_Store|string|null $store = null): bool
     {
         return $this->isMessagesAvailable($type, $entity, $store);
     }
@@ -139,10 +132,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Retrieve gift message for entity. If message not exists return null
-     *
-     * @return Mage_GiftMessage_Model_Message
      */
-    public function getGiftMessageForEntity(\Maho\DataObject $entity)
+    public function getGiftMessageForEntity(\Maho\DataObject $entity): ?Mage_GiftMessage_Model_Message
     {
         if ($entity->getGiftMessageId() && !$entity->getGiftMessage()) {
             $message = $this->getGiftMessage((int) $entity->getGiftMessageId());
@@ -158,7 +149,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      *
      * @return mixed|null
      */
-    public function getCached(string $key)
+    public function getCached(string $key): mixed
     {
         if ($this->isCached($key)) {
             return $this->_innerCache[$key];
@@ -177,11 +168,8 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Set internal cache data with specified key
-     *
-     * @param mixed $value
-     * @return $this
      */
-    public function setCached(string $key, $value): static
+    public function setCached(string $key, mixed $value): static
     {
         $this->_innerCache[$key] = $value;
         return $this;
@@ -192,7 +180,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
      */
     public function getAvailableForQuoteItems(Mage_Sales_Model_Quote $quote, Mage_Core_Model_Store|int|null $store = null): bool
     {
-        return array_any($quote->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item) => $this->isMessagesAvailable('item', $item, $store));
+        return array_any($quote->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item): bool => $this->isMessagesAvailable('item', $item, $store));
     }
 
     /**

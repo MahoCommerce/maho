@@ -31,7 +31,7 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
     protected ?Mage_Catalog_Block_Product_Widget_Html_Pager $_pager = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
 
@@ -70,7 +70,7 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->setProductCollection($this->_getProductCollection());
         return parent::_beforeToHtml();

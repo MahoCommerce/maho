@@ -32,9 +32,6 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
         $this->setTagId(Mage::registry('tagId'));
     }
 
-    /**
-     * Retrieve current Tag object
-     */
     public function getTagInfo(): Mage_Tag_Model_Tag
     {
         $this->_tagInfo ??= Mage::getModel('tag/tag')
@@ -62,16 +59,14 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * Retrieve Product Info URL
-     *
-     * @param int $productId
      */
-    public function getReviewUrl($productId): string
+    public function getReviewUrl(int $productId): string
     {
         return Mage::getUrl('catalog/product/view', ['id' => $productId]) . '#customer-reviews';
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $toolbar = $this->getLayout()
             ->createBlock('page/html_pager', 'customer_tag_list.toolbar')
@@ -89,22 +84,15 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
         return $this->getChildHtml('toolbar');
     }
 
-    /**
-     * Retrieve Current Mode
-     *
-     * @return string
-     */
-    public function getMode()
+    public function getMode(): ?string
     {
         return $this->getChild('toolbar')->getCurrentMode();
     }
 
     /**
      * Retrieve Tagged product(s) collection
-     *
-     * @return Mage_Tag_Model_Resource_Product_Collection
      */
-    protected function _getCollection()
+    protected function _getCollection(): Mage_Tag_Model_Resource_Product_Collection
     {
         $this->_collection ??= Mage::getModel('tag/tag')
             ->getEntityCollection()

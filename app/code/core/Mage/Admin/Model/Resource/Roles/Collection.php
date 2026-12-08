@@ -18,9 +18,6 @@ class Mage_Admin_Model_Resource_Roles_Collection extends Mage_Core_Model_Resourc
         $this->_init('admin/role');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _initSelect(): static
     {

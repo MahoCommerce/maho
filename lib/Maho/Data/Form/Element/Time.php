@@ -22,17 +22,14 @@ class Time extends AbstractElement
      * Time constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('time');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if (!str_contains((string) $name, '[]')) {

@@ -20,7 +20,6 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     protected ?Mage_Dataflow_Model_Batch $_batchModel = null;
     /**
      * Preparing batch model (initialization)
-     * @return $this
      */
     protected function _prepareBatchModel(): static
     {
@@ -83,9 +82,8 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     }
     /**
      * Return a batch model instance
-     * @return Mage_Dataflow_Model_Batch
      */
-    protected function _getBatchModel()
+    protected function _getBatchModel(): ?Mage_Dataflow_Model_Batch
     {
         return $this->_batchModel;
     }
@@ -98,21 +96,9 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
             $this->getBatchConfig(),
         );
     }
-    /**
-     * Get a profile
-     * @return object
-     */
-    public function getProfile()
+    public function getProfile(): ?object
     {
         return Mage::registry('current_convert_profile');
-    }
-    /**
-     * Generating form key
-     */
-    #[\Override]
-    public function getFormKey(): string
-    {
-        return Mage::getSingleton('core/session')->getFormKey();
     }
     /**
      * Return batch model and initialize it if need

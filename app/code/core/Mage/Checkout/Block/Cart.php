@@ -27,26 +27,17 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
         }
     }
 
-    /**
-     * @return bool
-     */
     public function hasError(): ?bool
     {
         return $this->getQuote()->getHasError();
     }
 
-    /**
-     * @return float|int|mixed
-     */
-    public function getItemsSummaryQty()
+    public function getItemsSummaryQty(): float
     {
         return $this->getQuote()->getItemsSummaryQty();
     }
 
-    /**
-     * @return bool|mixed
-     */
-    public function isWishlistActive()
+    public function isWishlistActive(): bool
     {
         $isActive = $this->_getData('is_wishlist_active');
         if ($isActive === null) {
@@ -54,7 +45,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
                 && Mage::getSingleton('customer/session')->isLoggedIn();
             $this->setIsWishlistActive($isActive);
         }
-        return $isActive;
+        return (bool) $isActive;
     }
 
     public function getCheckoutUrl(): string
@@ -70,10 +61,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
         return $this->getUrl('checkout/cart/updatePost', ['_secure' => $this->_isSecure()]);
     }
 
-    /**
-     * @return mixed|string
-     */
-    public function getContinueShoppingUrl()
+    public function getContinueShoppingUrl(): string
     {
         $url = $this->getData('continue_shopping_url');
         if (is_null($url)) {
@@ -83,7 +71,7 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
             }
             $this->setData('continue_shopping_url', $url);
         }
-        return $url;
+        return (string) $url;
     }
 
     public function getIsVirtual(): bool
@@ -111,10 +99,9 @@ class Mage_Checkout_Block_Cart extends Mage_Checkout_Block_Cart_Abstract
      * Return HTML of checkout method (link, button etc.)
      *
      * @param string $name Block name in layout
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getMethodHtml($name)
+    public function getMethodHtml(string $name): string
     {
         $block = $this->getLayout()->getBlock($name);
         if (!$block) {

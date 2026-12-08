@@ -11,7 +11,7 @@
 class Mage_Sales_Block_Order_Email_Creditmemo_Items extends Mage_Sales_Block_Items_Abstract
 {
     #[\Override]
-    protected function _prepareItem(Mage_Core_Block_Abstract $renderer)
+    protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
     {
         $renderer->getItem()->setOrder($this->getOrder());
         $renderer->getItem()->setSource($this->getCreditmemo());

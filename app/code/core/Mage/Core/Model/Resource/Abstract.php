@@ -24,28 +24,24 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Array of callbacks subscribed to commit transaction commit
      *
-     * @var array<int, list<callable>> the callbacks of each write connection, by the object ID of the connection
+     * @var array<int, list<callable>> the callbacks of adapters without transaction callback support
      */
-    protected static $_commitCallbacks = [];
+    protected static array $_commitCallbacks = [];
 
     abstract protected function _construct(): void;
 
     /**
      * Retrieve connection for read data
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    abstract protected function _getReadAdapter();
+    abstract protected function _getReadAdapter(): false|Maho\Db\Adapter\AdapterInterface;
 
     /**
      * Retrieve connection for write data
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    abstract protected function _getWriteAdapter();
+    abstract protected function _getWriteAdapter(): false|Maho\Db\Adapter\AdapterInterface;
 
     /**
      * Start resource transaction
-     *
-     * @return $this
      */
     public function beginTransaction(): static
     {
@@ -55,35 +51,34 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Subscribe some callback to transaction commit
-     *
-     * @return $this
      */
     public function addCommitCallback(callable $callback): static
     {
-        $adapterKey = spl_object_id($this->_getWriteAdapter());
-        self::$_commitCallbacks[$adapterKey][] = $callback;
+        $adapter = $this->_getWriteAdapter();
+        if ($adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface) {
+            $adapter->addCommitCallback($callback);
+        } else {
+            self::$_commitCallbacks[spl_object_id($adapter)][] = $callback;
+        }
         return $this;
     }
 
     /**
      * Commit resource transaction
-     *
-     * @return $this
      */
     public function commit(): static
     {
-        $this->_getWriteAdapter()->commit();
+        $adapter = $this->_getWriteAdapter();
+        $adapter->commit();
         /**
          * Process after commit callbacks
          */
-        if ($this->_getWriteAdapter()->getTransactionLevel() === 0) {
-            $adapterKey = spl_object_id($this->_getWriteAdapter());
-            if (isset(self::$_commitCallbacks[$adapterKey])) {
-                $callbacks = self::$_commitCallbacks[$adapterKey];
-                self::$_commitCallbacks[$adapterKey] = [];
-                foreach ($callbacks as $callback) {
-                    call_user_func($callback);
-                }
+        if (!$adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface && $adapter->getTransactionLevel() === 0) {
+            $adapterKey = spl_object_id($adapter);
+            $callbacks = self::$_commitCallbacks[$adapterKey] ?? [];
+            unset(self::$_commitCallbacks[$adapterKey]);
+            foreach ($callbacks as $callback) {
+                $callback();
             }
         }
         return $this;
@@ -91,17 +86,13 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Roll back resource transaction
-     *
-     * @return $this
      */
     public function rollBack(): static
     {
-        $this->_getWriteAdapter()->rollBack();
-        if ($this->_getWriteAdapter()->getTransactionLevel() === 0) {
-            $adapterKey = spl_object_id($this->_getWriteAdapter());
-            if (isset(self::$_commitCallbacks[$adapterKey])) {
-                self::$_commitCallbacks[$adapterKey] = [];
-            }
+        $adapter = $this->_getWriteAdapter();
+        $adapter->rollBack();
+        if (!$adapter instanceof \Maho\Db\Adapter\CommitCallbacksInterface && $adapter->getTransactionLevel() === 0) {
+            unset(self::$_commitCallbacks[spl_object_id($adapter)]);
         }
         return $this;
     }
@@ -122,21 +113,13 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Convert internal date to UNIX timestamp
-     *
-     * @return int
      */
-    public function mktime(string $str)
+    public function mktime(string $str): false|int
     {
         return strtotime($str);
     }
 
-    /**
-     * Serialize specified field in an object
-     *
-     * @param mixed $defaultValue
-     * @return $this
-     */
-    protected function _serializeField(\Maho\DataObject $object, string $field, $defaultValue = null, bool $unsetEmpty = false): static
+    protected function _serializeField(\Maho\DataObject $object, string $field, mixed $defaultValue = null, bool $unsetEmpty = false): static
     {
         $value = $object->getData($field);
         if (empty($value)) {
@@ -157,10 +140,8 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Unserialize \Maho\DataObject field in an object
-     *
-     * @param mixed $defaultValue
      */
-    protected function _unserializeField(\Maho\DataObject $object, string $field, $defaultValue = null): void
+    protected function _unserializeField(\Maho\DataObject $object, string $field, mixed $defaultValue = null): void
     {
         $value = $object->getData($field);
         if (empty($value)) {
@@ -194,7 +175,6 @@ abstract class Mage_Core_Model_Resource_Abstract
     /**
      * Prepare data for passed table
      *
-     * @param string $table
      * @return array<string, mixed> the value of each column, as prepareColumnValue() of the adapter returns it
      */
     protected function _prepareDataForTable(\Maho\DataObject $object, ?string $table): array
@@ -219,13 +199,7 @@ abstract class Mage_Core_Model_Resource_Abstract
         return $data;
     }
 
-    /**
-     * Prepare value for save
-     *
-     * @param mixed $value
-     * @return mixed
-     */
-    protected function _prepareTableValueForSave($value, string $type)
+    protected function _prepareTableValueForSave(mixed $value, string $type): mixed
     {
         if ($type == 'decimal' || $type == 'numeric' || $type == 'float') {
             return Mage::app()->getLocale()->getNumber($value);

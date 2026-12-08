@@ -78,7 +78,7 @@ class Maho_Test_Reentrancy_Resource_Helper extends Mage_Core_Model_Resource_Help
     }
 
     #[\Override]
-    public function castField($field)
+    public function castField($field): \Maho\Db\Expr
     {
         return $field;
     }

@@ -24,7 +24,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getModel('oauth/consumer')->getCollection();
         $this->setCollection($collection);
@@ -40,7 +40,7 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('entity_id', [
             'header' => Mage::helper('oauth')->__('ID'),
@@ -120,9 +120,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Grid extends Mage_Adminhtml_Bloc
         return '<span style="color:#9ca3af">None</span>';
     }
 
-    /**
-     * Get grid URL
-     */
     #[\Override]
     public function getGridUrl(): string
     {

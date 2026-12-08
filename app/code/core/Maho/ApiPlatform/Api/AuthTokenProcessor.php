@@ -127,7 +127,7 @@ class AuthTokenProcessor extends \Maho\ApiPlatform\Processor
             $token = $this->jwtService->generateCustomerToken($customer);
 
             $customerCart = $this->cartService->mergeAtLogin(
-                $data['maskedId'] ?? $data['cartId'] ?? $data['guestCartId'] ?? null,
+                RequestInput::toString($data['maskedId'] ?? $data['cartId'] ?? $data['guestCartId'] ?? null),
                 (int) $customer->getId(),
             );
 

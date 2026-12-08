@@ -27,8 +27,6 @@ abstract class Io implements IoInterface
 
     /**
      * Allow automatically create non-existent directories
-     *
-     * @return $this
      */
     public function setAllowCreateFolders(bool $flag): static
     {
@@ -177,11 +175,8 @@ abstract class Io implements IoInterface
 
     /**
      * Replace full path to relative
-     *
-     * @param string $path
-     * @return string
      */
-    public function getFilteredPath($path)
+    public function getFilteredPath(string $path): string
     {
         $dir = pathinfo($_SERVER['SCRIPT_FILENAME'], PATHINFO_DIRNAME);
         $position = strpos($path, $dir);

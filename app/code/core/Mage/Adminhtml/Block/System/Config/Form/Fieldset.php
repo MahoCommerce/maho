@@ -53,9 +53,6 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
         return $html;
     }
 
-    /**
-     * Get frontend class
-     */
     protected function _getFrontendClass(Maho\Data\Form\Element\AbstractElement $element): string
     {
         $frontendClass = (string) $this->getGroup($element)->frontend_class;
@@ -64,10 +61,8 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Get group xml data of the element
-     *
-     * @param null|\Maho\Data\Form\Element\AbstractElement $element
      */
-    public function getGroup($element = null): Mage_Core_Model_Config_Element
+    public function getGroup(?Maho\Data\Form\Element\AbstractElement $element = null): Mage_Core_Model_Config_Element
     {
         $element ??= $this->getElement();
         if ($element && $element->getGroup() instanceof Mage_Core_Model_Config_Element) {
@@ -149,15 +144,13 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
 
     /**
      * Collapsed or expanded fieldset when page loaded?
-     *
-     * @return int|false
      */
-    protected function _getCollapseState(Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getCollapseState(Maho\Data\Form\Element\AbstractElement $element): bool
     {
         if ($element->getExpanded() !== null) {
-            return 1;
+            return true;
         }
         $extra = Mage::getSingleton('admin/session')->getUser()->getExtra();
-        return $extra['configState'][$element->getId()] ?? false;
+        return (bool) ($extra['configState'][$element->getId()] ?? false);
     }
 }

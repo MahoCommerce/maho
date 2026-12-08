@@ -20,8 +20,6 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Sales_Model_Quote $object
      */
     #[\Override]
@@ -101,12 +99,7 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
         return $this;
     }
 
-    /**
-     * Get reserved order id
-     *
-     * @return string
-     */
-    public function getReservedOrderId(Mage_Sales_Model_Quote $quote)
+    public function getReservedOrderId(Mage_Sales_Model_Quote $quote): false|string
     {
         $storeId = (int) $quote->getStoreId();
         return Mage::getSingleton('eav/config')->getEntityType(Mage_Sales_Model_Order::ENTITY)
@@ -180,8 +173,6 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
 
     /**
      * Subtract product from all quotes quantities
-     *
-     * @return $this
      */
     public function substractProductFromQuotes(Mage_Catalog_Model_Product $product): static
     {

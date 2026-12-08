@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_System_Currency_Rate_Matrix extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $newRates = Mage::getSingleton('adminhtml/session')->getRates();
         Mage::getSingleton('adminhtml/session')->unsetData('rates');

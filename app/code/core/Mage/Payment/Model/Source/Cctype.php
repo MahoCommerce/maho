@@ -28,8 +28,6 @@ class Mage_Payment_Model_Source_Cctype
     }
 
     /**
-     * Setter for allowed types
-     *
      * @param list<string> $values
      */
     public function setAllowedTypes(array $values): static

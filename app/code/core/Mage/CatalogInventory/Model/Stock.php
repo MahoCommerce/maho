@@ -17,7 +17,7 @@ declare(strict_types=1);
  *
  * @method Mage_CatalogInventory_Model_Resource_Stock _getResource()
  * @method Mage_CatalogInventory_Model_Resource_Stock getResource()
- * @phpstan-type ProductQty array{qty: float|int, item: Mage_CatalogInventory_Model_Stock_Item|null}
+ * @phpstan-type ProductQty array{qty: float|int|null, item: Mage_CatalogInventory_Model_Stock_Item|null}
  */
 class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 {
@@ -47,10 +47,8 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 
     /**
      * Add stock item objects to products
-     *
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
      */
-    public function addItemsToProducts($productCollection): static
+    public function addItemsToProducts(?Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         $items = $this->getItemCollection()
             ->addProductsFilter($productCollection)
@@ -199,8 +197,6 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 
     /**
      * Adds filtering for collection to return only in stock products
-     *
-     * @return $this $this
      */
     public function addInStockFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {

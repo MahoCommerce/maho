@@ -48,7 +48,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Combine extends Mage_Rul
                 'value' => 'customersegmentation/segment_condition_customer_clv|' . $code,
             ];
         }
-        usort($orderConditions, fn(array $a, array $b) => strcasecmp($a['label'], $b['label']));
+        usort($orderConditions, fn(array $a, array $b): int => strcasecmp($a['label'], $b['label']));
 
         // Generate order items conditions from condition class
         $orderItemsConditions = [];
@@ -252,22 +252,5 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Combine extends Mage_Rul
         }
 
         return $sql;
-    }
-
-    #[\Override]
-    public function asHtml(): string
-    {
-        $html = $this->getTypeElement()->getHtml()
-                . Mage::helper('rule')->__(
-                    'If %s of these conditions are %s:',
-                    $this->getAggregatorElement()->getHtml(),
-                    $this->getValueElement()->getHtml(),
-                );
-
-        if ($this->getId() != '1') {
-            $html .= $this->getRemoveLinkHtml();
-        }
-
-        return $html;
     }
 }

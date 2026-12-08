@@ -132,7 +132,7 @@ final class McpDispatchProvider implements ProviderInterface
         return $this->denormalizeBody($operation, $uriVariables, $context['request'] ?? null, $arguments, $data);
     }
 
-    private function enforce(Operation $operation, mixed $request): void
+    private function enforce(Operation $operation, ?Request $request): void
     {
         $resourceClass = $operation->getClass();
         if (!is_string($resourceClass) || $resourceClass === '') {
@@ -144,7 +144,7 @@ final class McpDispatchProvider implements ProviderInterface
             // would say "send a token" with nothing a client can act on.
             // McpAuthChallengeListener reads this and turns the reply into the
             // 401 challenge that starts discovery.
-            if ($request instanceof Request) {
+            if ($request !== null) {
                 $request->attributes->set(McpAuthChallengeListener::ATTRIBUTE_AUTH_REQUIRED, true);
             }
 

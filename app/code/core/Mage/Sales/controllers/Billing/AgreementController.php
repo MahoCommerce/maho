@@ -27,8 +27,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
      * Action predispatch
      *
      * Check customer authentication
-     *
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -77,13 +75,8 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
         $this->renderLayout();
     }
 
-    /**
-     * Wizard start action
-     *
-     * @return $this|void
-     */
     #[Maho\Config\Route('/sales/billing_agreement/startWizard', name: 'sales.billing_agreement.startWizard', methods: ['POST'])]
-    public function startWizardAction()
+    public function startWizardAction(): ?static
     {
         $agreement = Mage::getModel('sales/billing_agreement');
         $paymentCode = $this->getRequest()->getParam('payment_method');
@@ -104,11 +97,9 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
             }
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
-    /**
-     * Wizard return action
-     */
     #[Maho\Config\Route('/sales/billing_agreement/returnWizard', name: 'sales.billing_agreement.returnWizard', methods: ['GET'])]
     public function returnWizardAction(): void
     {
@@ -137,9 +128,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
         }
     }
 
-    /**
-     * Wizard cancel action
-     */
     #[Maho\Config\Route('/sales/billing_agreement/cancelWizard', name: 'sales.billing_agreement.cancelWizard', methods: ['GET'])]
     public function cancelWizardAction(): void
     {
@@ -181,8 +169,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
 
     /**
      * Init billing agreement model from request
-     *
-     * @return Mage_Sales_Model_Billing_Agreement|false
      */
     protected function _initAgreement(): Mage_Sales_Model_Billing_Agreement|false
     {

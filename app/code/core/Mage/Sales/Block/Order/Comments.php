@@ -22,11 +22,8 @@ class Mage_Sales_Block_Order_Comments extends Mage_Core_Block_Template
 
     /**
      * Sets comments parent model instance
-     *
-     * @param Mage_Sales_Model_Abstract $entity
-     * @return $this
      */
-    public function setEntity($entity): static
+    public function setEntity(Mage_Sales_Model_Abstract $entity): static
     {
         $this->_entity = $entity;
         $this->_commentCollection = null; // Changing model and resource model can lead to change of comment collection
@@ -35,10 +32,8 @@ class Mage_Sales_Block_Order_Comments extends Mage_Core_Block_Template
 
     /**
      * Gets comments parent model instance
-     *
-     * @return Mage_Sales_Model_Abstract
      */
-    public function getEntity()
+    public function getEntity(): ?Mage_Sales_Model_Abstract
     {
         return $this->_entity;
     }

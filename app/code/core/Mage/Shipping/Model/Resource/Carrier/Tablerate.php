@@ -61,10 +61,8 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
 
     /**
      * Import Table Rate condition name
-     *
-     * @var string
      */
-    protected $_importConditionName;
+    protected ?string $_importConditionName = null;
 
     /**
      * The full names of the conditions, keyed by the condition name
@@ -151,7 +149,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
      * Upload table rate file and import data from it
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function uploadAndImport(\Maho\DataObject $object): static
     {
@@ -242,11 +239,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
         return $this;
     }
 
-    /**
-     * Load directory countries
-     *
-     * @return $this
-     */
     protected function _loadDirectoryCountries(): static
     {
         if (!is_null($this->_importIso2Countries) && !is_null($this->_importIso3Countries)) {
@@ -266,11 +258,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
         return $this;
     }
 
-    /**
-     * Load directory regions
-     *
-     * @return $this
-     */
     protected function _loadDirectoryRegions(): static
     {
         if (!is_null($this->_importRegions)) {
@@ -305,6 +292,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
      *
      * @param list<string|null> $row The cells of one line of the CSV file
      * @return TablerateImportRow|false
+     * @phpstan-impure
      */
     protected function _getImportRow(array $row, int $rowNumber = 0): array|false
     {

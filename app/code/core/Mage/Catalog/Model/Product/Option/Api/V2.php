@@ -15,13 +15,9 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
 {
     /**
      * Add custom option to product
-     *
-     * @param string $productId
-     * @param array $data
-     * @param int|string|null $store
      */
     #[\Override]
-    public function add($productId, $data, $store = null): bool
+    public function add(string $productId, array|\stdClass $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::add($productId, $data, $store);
@@ -29,13 +25,9 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
 
     /**
      * Update product custom option data
-     *
-     * @param string $optionId
-     * @param array $data
-     * @param int|string|null $store
      */
     #[\Override]
-    public function update($optionId, $data, $store = null): bool
+    public function update(string $optionId, array|\stdClass $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::update($optionId, $data, $store);
@@ -43,12 +35,9 @@ class Mage_Catalog_Model_Product_Option_Api_V2 extends Mage_Catalog_Model_Produc
 
     /**
      * Retrieve list of product custom options
-     *
-     * @param string $productId
-     * @param int|string|null $store
      */
     #[\Override]
-    public function items($productId, $store = null): array
+    public function items(string $productId, string|int|null $store = null): array
     {
         $result = parent::items($productId, $store);
         foreach ($result as $key => $option) {

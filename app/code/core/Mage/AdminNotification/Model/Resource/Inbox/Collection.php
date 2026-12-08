@@ -21,11 +21,6 @@ class Mage_AdminNotification_Model_Resource_Inbox_Collection extends Mage_Core_M
         $this->_init('adminnotification/inbox');
     }
 
-    /**
-     * Add remove filter
-     *
-     * @return $this
-     */
     public function addRemoveFilter(): static
     {
         $this->getSelect()

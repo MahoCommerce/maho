@@ -57,14 +57,14 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * @var Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection|Mage_Sales_Model_Order_Creditmemo_Item[]|null
      */
-    protected $_items;
+    protected ?Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection $_items = null;
 
     protected ?Mage_Sales_Model_Order $_order = null;
 
     /**
      * @var Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection|Mage_Sales_Model_Order_Creditmemo_Comment[]|null
      */
-    protected $_comments;
+    protected ?Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection $_comments = null;
 
     /**
      * Calculator instances for delta rounding of prices
@@ -106,8 +106,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Declare order for creditmemo
-     *
-     * @return  $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -128,28 +126,19 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         return $this->_order->setHistoryEntityName(self::HISTORY_ENTITY_NAME);
     }
 
-    /**
-     * Retrieve billing address
-     */
     #[\Override]
     public function getBillingAddress(): ?Mage_Sales_Model_Order_Address
     {
         return $this->getOrder()->getBillingAddress();
     }
 
-    /**
-     * Retrieve shipping address
-     */
     #[\Override]
     public function getShippingAddress(): ?Mage_Sales_Model_Order_Address
     {
         return $this->getOrder()->getShippingAddress();
     }
 
-    /**
-     * @return Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection
-     */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Sales_Model_Resource_Order_Creditmemo_Item_Collection
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_creditmemo_item_collection')
@@ -190,11 +179,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Returns credit memo item by its order id
-     *
-     * @param int $orderId
-     * @return Mage_Sales_Model_Order_Creditmemo_Item|bool
      */
-    public function getItemByOrderId($orderId)
+    public function getItemByOrderId(int|string|null $orderId): Mage_Sales_Model_Order_Creditmemo_Item|false
     {
         foreach ($this->getItemsCollection() as $item) {
             if ($item->getOrderItemId() == $orderId) {
@@ -205,7 +191,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Exception
      */
     public function addItem(Mage_Sales_Model_Order_Creditmemo_Item $item): static
@@ -221,8 +206,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Creditmemo totals collecting
-     *
-     * @return $this
      */
     public function collectTotals(): static
     {
@@ -236,9 +219,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Round price considering delta
      *
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
-     * @return float
      */
-    public function roundPrice(float $price, string $type = 'regular', bool $negative = false)
+    public function roundPrice(float $price, string $type = 'regular', bool $negative = false): float
     {
         if ($price) {
             $this->_calculators[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -277,7 +259,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
@@ -339,8 +320,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Cancel Creditmemo action
-     *
-     * @return $this
      */
     public function cancel(): static
     {
@@ -387,8 +366,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Register creditmemo
      *
      * Apply to order, order items etc.
-     *
-     * @return $this
      */
     public function register(): static
     {
@@ -467,11 +444,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve Creditmemo state name by state identifier
-     *
-     * @param   int $stateId
-     * @return  string
      */
-    public function getStateName($stateId = null)
+    public function getStateName(?int $stateId = null): string
     {
         $stateId ??= $this->getState();
 
@@ -481,21 +455,16 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         return self::$_states[$stateId] ?? Mage::helper('sales')->__('Unknown State');
     }
 
-    /**
-     * @param float $amount
-     * @return $this
-     */
-    public function setShippingAmount($amount): static
+    public function setShippingAmount(float $amount): static
     {
         $this->setData('shipping_amount', $amount);
         return $this;
     }
 
     /**
-     * @param float $amount
-     * @return $this
+     * @param float|string|null $amount A value that ends with % is a percent of the grand total
      */
-    public function setAdjustmentPositive($amount): static
+    public function setAdjustmentPositive(float|string|null $amount): static
     {
         $amount = trim((string) $amount);
         if (str_ends_with($amount, '%')) {
@@ -511,10 +480,9 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @param float $amount
-     * @return $this
+     * @param float|string|null $amount A value that ends with % is a percent of the grand total
      */
-    public function setAdjustmentNegative($amount): static
+    public function setAdjustmentNegative(float|string|null $amount): static
     {
         $amount = trim((string) $amount);
         if (str_ends_with($amount, '%')) {
@@ -558,12 +526,8 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Adds comment to credit memo with additional possibility to send it to customer via email
      * and show it in customer account
-     *
-     * @param string $comment
-     *
-     * @return $this
      */
-    public function addComment($comment, bool $notify = false, bool $visibleOnFront = false): static
+    public function addComment(Mage_Sales_Model_Order_Creditmemo_Comment|string $comment, bool $notify = false, bool $visibleOnFront = false): static
     {
         if (!($comment instanceof Mage_Sales_Model_Order_Creditmemo_Comment)) {
             $comment = Mage::getModel('sales/order_creditmemo_comment')
@@ -581,11 +545,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @param bool $reload
-     * @return Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
-     */
-    public function getCommentsCollection($reload = false)
+    public function getCommentsCollection(bool $reload = false): Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_creditmemo_comment_collection')
@@ -608,8 +568,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with creditmemo data
-     *
-     * @return $this
      */
     public function sendEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -690,7 +648,7 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     #[\Override]
-    protected function _getPdfAttachmentInfo(): ?array
+    protected function _getPdfAttachmentInfo(): array
     {
         return [
             'source_model'    => 'sales/order_pdf_creditmemo',
@@ -701,8 +659,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with creditmemo update information
-     *
-     * @return $this
      */
     public function sendUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -779,7 +735,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -812,8 +767,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Before object save manipulations
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

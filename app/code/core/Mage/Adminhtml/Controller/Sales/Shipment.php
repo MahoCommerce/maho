@@ -23,8 +23,6 @@ class Mage_Adminhtml_Controller_Sales_Shipment extends Mage_Adminhtml_Controller
 
     /**
      * Init layout, menu and breadcrumb
-     *
-     * @return $this
      */
     protected function _initAction(): static
     {

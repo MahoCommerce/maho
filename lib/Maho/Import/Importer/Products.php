@@ -63,7 +63,7 @@ class Products extends AbstractImportExportImporter
                 $this->fail($file, $line, "_type '$type' is not one of " . implode(', ', $types));
             }
             if (($row['_attribute_set'] ?? '') !== '') {
-                $this->at($file, $line, fn() => $this->resolver->attributeSetId($row['_attribute_set']));
+                $this->at($file, $line, fn(): int => $this->resolver->attributeSetId($row['_attribute_set']));
             }
         }
         if (($row['_category'] ?? '') !== '' && ($row['_root_category'] ?? '') === '') {
@@ -73,10 +73,10 @@ class Products extends AbstractImportExportImporter
             $this->fail($file, $line, "unknown root category '{$row['_root_category']}'");
         }
         if (($row['_product_websites'] ?? '') !== '') {
-            $this->at($file, $line, fn() => $this->resolver->websiteId($row['_product_websites']));
+            $this->at($file, $line, fn(): int => $this->resolver->websiteId($row['_product_websites']));
         }
         if (($row['_store'] ?? '') !== '') {
-            $this->at($file, $line, fn() => $this->resolver->storeId($row['_store']));
+            $this->at($file, $line, fn(): int => $this->resolver->storeId($row['_store']));
         }
         foreach (self::IMAGE_COLUMNS as $column) {
             $image = $row[$column] ?? '';

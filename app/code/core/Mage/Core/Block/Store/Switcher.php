@@ -27,7 +27,6 @@ class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     protected function _loadData(): static
@@ -101,19 +100,17 @@ class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreId()
+    public function getCurrentStoreId(): ?int
     {
         return Mage::app()->getStore()->getId();
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreCode()
+    public function getCurrentStoreCode(): string
     {
         return Mage::app()->getStore()->getCode();
     }

@@ -35,11 +35,9 @@ class Mage_Adminhtml_Block_Cache_Notifications extends Mage_Adminhtml_Block_Temp
 
     /**
      * ACL validation before html generation
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (Mage::getSingleton('admin/session')->isAllowed('system/cache')) {
             return parent::_toHtml();

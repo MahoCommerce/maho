@@ -12,11 +12,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage extends Mage_Adminhtml
 {
     /**
      * Generate form for editing of gift message for entity
-     *
-     * @param string        $entityType
-     * @return string
      */
-    public function getFormHtml(\Maho\DataObject $entity, $entityType = 'quote')
+    public function getFormHtml(\Maho\DataObject $entity, string $entityType = 'quote'): string
     {
         return $this->getLayout()->createBlock(
             'adminhtml/sales_order_create_giftmessage_form',

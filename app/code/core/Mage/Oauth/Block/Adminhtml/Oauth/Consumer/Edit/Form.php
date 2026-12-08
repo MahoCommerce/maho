@@ -20,17 +20,15 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit_Form extends Mage_Adminhtml
 
     /**
      * Get consumer model
-     *
-     * @return Mage_Oauth_Model_Consumer
      */
-    public function getModel()
+    public function getModel(): ?Mage_Oauth_Model_Consumer
     {
         $this->_model ??= Mage::registry('current_consumer');
         return $this->_model;
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model = $this->getModel();
         $form = new \Maho\Data\Form([

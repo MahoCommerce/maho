@@ -17,7 +17,7 @@ class Maho_Paypal_Model_Resource_Vault_Token extends Mage_Core_Model_Resource_Db
     }
 
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object): self
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $paypalTokenId = $object->getData('paypal_token_id');
         if ($paypalTokenId !== null && $paypalTokenId !== '') {
@@ -30,7 +30,7 @@ class Maho_Paypal_Model_Resource_Vault_Token extends Mage_Core_Model_Resource_Db
     }
 
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object): self
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $encrypted = $object->getData('paypal_token_id');
         if ($encrypted !== null && $encrypted !== '') {

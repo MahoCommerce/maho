@@ -90,7 +90,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Combine extends Mage_Rule_Mo
      * Override to ensure rule is properly set on conditions
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         parent::loadArray($arr, $key);
 
@@ -106,7 +106,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Combine extends Mage_Rule_Mo
      * Override getForm to provide fallback when rule is not available
      */
     #[\Override]
-    public function getForm()
+    public function getForm(): ?Maho\Data\Form
     {
         if ($this->getRule()) {
             return $this->getRule()->getForm();
@@ -123,7 +123,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Combine extends Mage_Rule_Mo
      * Override asHtml to ensure proper DOM structure
      */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         // Ensure we have the basic structure even when empty
         if (!$this->getConditions()) {

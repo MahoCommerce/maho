@@ -35,13 +35,13 @@ class Mage_Core_Model_Input_Filter_SvgAnimation implements AttributeSanitizerInt
     public const array FILL_MODES = ['freeze', 'remove'];
 
     #[\Override]
-    public function getSupportedElements(): ?array
+    public function getSupportedElements(): array
     {
         return array_map(strtolower(...), SvgAllowlist::ANIMATION_ELEMENTS);
     }
 
     #[\Override]
-    public function getSupportedAttributes(): ?array
+    public function getSupportedAttributes(): array
     {
         return array_map(strtolower(...), [
             'attributeName',

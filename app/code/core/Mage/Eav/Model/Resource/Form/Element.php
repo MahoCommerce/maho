@@ -24,8 +24,6 @@ class Mage_Eav_Model_Resource_Form_Element extends Mage_Core_Model_Resource_Db_A
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Eav_Model_Form_Element $object
      */
     #[\Override]

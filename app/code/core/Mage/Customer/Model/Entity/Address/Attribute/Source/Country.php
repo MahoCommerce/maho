@@ -26,8 +26,10 @@ class Mage_Customer_Model_Entity_Address_Attribute_Source_Country extends Mage_C
     public function getAllOptions(bool $withEmpty = true, bool $defaultValues = false): array
     {
         if (!$this->_options) {
-            $this->_options = $this->_factory->getResourceModel('directory/country_collection')
-                ->loadByStore($this->getAttribute()->getStoreId())->toOptionArray();
+            $collection = $this->_factory->getResourceModel('directory/country_collection');
+            $this->_options = $collection
+                ? $collection->loadByStore($this->getAttribute()->getStoreId())->toOptionArray()
+                : [];
         }
         return $this->_options;
     }

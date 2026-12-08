@@ -69,7 +69,7 @@ class Attributes extends AbstractImporter
                 $this->fail($file, $line, "code '$code' must be lowercase letters, digits and underscores");
             }
             if (($row['store_code'] ?? '') !== '') {
-                $this->at($file, $line, fn() => $this->resolver->storeId($row['store_code']));
+                $this->at($file, $line, fn(): int => $this->resolver->storeId($row['store_code']));
                 $this->requireValue($file, $line, $row, 'label');
                 $rows[$line] = ['code' => $code, 'store_code' => $row['store_code'], 'label' => $row['label']];
                 continue;
@@ -87,25 +87,25 @@ class Attributes extends AbstractImporter
             $row['scope'] = $scope;
             foreach (self::FLAGS as $flag) {
                 if (($row[$flag] ?? '') !== '') {
-                    $row[$flag] = $this->at($file, $line, fn() => CsvFile::bool($row[$flag], false));
+                    $row[$flag] = $this->at($file, $line, fn(): bool => CsvFile::bool($row[$flag], false));
                 } else {
                     unset($row[$flag]);
                 }
             }
-            $row['swatch_attribute'] = $this->at($file, $line, fn() => CsvFile::bool($row['swatch_attribute'] ?? '', false));
+            $row['swatch_attribute'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['swatch_attribute'] ?? '', false));
             $row['sets'] = CsvFile::list($row['sets'] ?? '');
             foreach ($row['sets'] as $set) {
                 if ($set !== '*') {
-                    $this->at($file, $line, fn() => $this->resolver->attributeSetId($set));
+                    $this->at($file, $line, fn(): int => $this->resolver->attributeSetId($set));
                 }
             }
             $rows[$line] = $row;
         }
         // A store label may name an attribute the file defines further down, or one already in the store
-        $defined = array_column(array_filter($rows, static fn(array $row) => ($row['store_code'] ?? '') === ''), 'code');
+        $defined = array_column(array_filter($rows, static fn(array $row): bool => ($row['store_code'] ?? '') === ''), 'code');
         foreach ($rows as $line => $row) {
             if (($row['store_code'] ?? '') !== '' && !in_array($row['code'], $defined, true)) {
-                $this->at($file, $line, fn() => $this->resolver->attributeId($row['code']));
+                $this->at($file, $line, fn(): int => $this->resolver->attributeId($row['code']));
             }
         }
         if (isset($options[self::OPTION_OPTIONS_CSV])) {
@@ -133,12 +133,12 @@ class Attributes extends AbstractImporter
                 $attribute = $service->getByCode($row['code'], self::ENTITY_TYPE);
                 $update = $this->attributeUpdate($row);
                 if ($update !== []) {
-                    $this->saveAt($file, $line, fn() => $service->save($attribute->addData($update)));
+                    $this->saveAt($file, $line, fn(): \Mage_Eav_Model_Entity_Attribute => $service->save($attribute->addData($update)));
                 }
                 $result->updated++;
             } catch (\Mage_Core_Exception_NoSuchEntity) {
                 $attribute = $service->newAttribute(self::ENTITY_TYPE)->addData($this->attributeData($row));
-                $this->saveAt($file, $line, fn() => $service->save($attribute));
+                $this->saveAt($file, $line, fn(): \Mage_Eav_Model_Entity_Attribute => $service->save($attribute));
                 $result->created++;
             }
             $this->assignToSets($setup, $entityTypeId, $row);
@@ -268,7 +268,7 @@ class Attributes extends AbstractImporter
         $sets = $row['sets'];
         if (in_array('*', $sets, true)) {
             $sets = array_map(
-                static fn($set) => $set->getAttributeSetName(),
+                static fn(\Mage_Core_Model_Abstract $set): string => (string) $set->getData('attribute_set_name'),
                 iterator_to_array(Mage::getResourceModel('eav/entity_attribute_set_collection')->setEntityTypeFilter($entityTypeId)),
             );
         }
@@ -288,10 +288,10 @@ class Attributes extends AbstractImporter
             $code = $this->requireValue($file, $line, $row, 'attribute_code');
             $this->requireValue($file, $line, $row, 'label');
             if (!in_array($code, $codesInFile, true)) {
-                $this->at($file, $line, fn() => $this->resolver->attributeId($code));
+                $this->at($file, $line, fn(): int => $this->resolver->attributeId($code));
             }
             if (($row['store_code'] ?? '') !== '') {
-                $this->at($file, $line, fn() => $this->resolver->storeId($row['store_code']));
+                $this->at($file, $line, fn(): int => $this->resolver->storeId($row['store_code']));
                 $this->requireValue($file, $line, $row, 'label_admin');
             }
             $swatch = $row['swatch'] ?? '';
@@ -348,7 +348,7 @@ class Attributes extends AbstractImporter
             if ($hasSwatches && !Mage::helper('core')->isModuleEnabled('Mage_ConfigurableSwatches')) {
                 $result->notices[] = "$code: the Configurable Swatches module is disabled, its swatches were skipped";
             }
-            $this->saveAt($file, (int) array_key_first($rows), fn() => $service->saveOptions($attribute, $changes));
+            $this->saveAt($file, (int) array_key_first($rows), fn(): \Mage_Eav_Model_Entity_Attribute => $service->saveOptions($attribute, $changes));
             $reporter->info("$code: " . count($rows) . ' option rows');
         }
         $this->clearEavCache();

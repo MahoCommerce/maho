@@ -25,9 +25,6 @@ class Mage_Sales_Model_Quote_Address_Rate extends Mage_Shipping_Model_Rate_Abstr
         $this->_init('sales/quote_address_rate');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _beforeSave(): static
     {
@@ -38,9 +35,6 @@ class Mage_Sales_Model_Quote_Address_Rate extends Mage_Shipping_Model_Rate_Abstr
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setAddress(Mage_Sales_Model_Quote_Address $address): static
     {
         $this->_address = $address;
@@ -62,9 +56,6 @@ class Mage_Sales_Model_Quote_Address_Rate extends Mage_Shipping_Model_Rate_Abstr
         return (string) $this->getErrorMessage() === '' && (string) $this->getMethod() !== '';
     }
 
-    /**
-     * @return $this
-     */
     public function importShippingRate(Mage_Shipping_Model_Rate_Result_Abstract $rate): static
     {
         if ($rate instanceof Mage_Shipping_Model_Rate_Result_Error) {

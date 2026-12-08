@@ -36,17 +36,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Retrieve currently edited product model
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
-    /**
-     * Add filter
-     */
     #[\Override]
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
@@ -69,19 +64,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Checks when this block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
         return $this->_getProduct()->getUpsellReadonly();
     }
 
-    /**
-     * Prepare collection
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -104,8 +92,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Add columns to grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -194,11 +180,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
 
     /**
      * Rerieve grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->_getData('grid_url') ?: $this->getUrl('*/*/upsellGrid', ['_current' => true]);
     }
@@ -218,8 +202,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
     }
 
     /**
-     * Retrieve upsell products
-     *
      * @return array<int, array{position: ?int}> the link data of each selected product, by product ID
      */
     public function getSelectedUpsellProducts(): array

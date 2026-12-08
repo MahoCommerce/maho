@@ -25,8 +25,11 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
      */
     protected ?array $_additionalInformation = null;
 
+    /**
+     * @param array<mixed>|int|string|false|null $key
+     */
     #[\Override]
-    public function getData($key = '', $index = null)
+    public function getData(array|string|int|false|null $key = '', string|int|bool|null $index = null): mixed
     {
         // An earlier read keeps the decrypted value in _data, so the guard in decrypt() does not run again
         if (($key === 'cc_number' || $key === 'cc_cid') && \Maho\Filter\Template::isProcessingVariable()) {
@@ -47,10 +50,8 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve payment method model object
-     *
-     * @return Mage_Payment_Model_Method_Abstract
      */
-    public function getMethodInstance()
+    public function getMethodInstance(): ?Mage_Payment_Model_Method_Abstract
     {
         if (!$this->hasMethodInstance()) {
             if ($this->getMethod()) {
@@ -70,13 +71,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
         return $this->_getData('method_instance');
     }
 
-    /**
-     * Encrypt data
-     *
-     * @param   string $data
-     * @return  string
-     */
-    public function encrypt($data)
+    public function encrypt(?string $data): string
     {
         if ($data) {
             return Mage::helper('core')->encrypt($data);
@@ -84,13 +79,7 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
         return $data;
     }
 
-    /**
-     * Decrypt data
-     *
-     * @param   string $data
-     * @return  string
-     */
-    public function decrypt($data)
+    public function decrypt(?string $data): string
     {
         if ($data) {
             return Mage::helper('core')->decrypt($data);
@@ -123,10 +112,9 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
     /**
      * Getter for entire additional_information value or one of its element by key
      *
-     * @param string $key
      * @return array|null|mixed
      */
-    public function getAdditionalInformation($key = null)
+    public function getAdditionalInformation(?string $key = null): mixed
     {
         $this->_initAdditionalInformation();
         if ($key === null) {
@@ -137,8 +125,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Unsetter for entire additional_information value or one of its element by key
-     *
-     * @return $this
      */
     public function unsAdditionalInformation(?string $key = null): static
     {

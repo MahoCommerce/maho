@@ -10,9 +10,6 @@
 
 class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 {
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -39,24 +36,15 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
         return $this->getModel()->getAttributes();
     }
 
-    /**
-     * Retrieve attribute label
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return string
-     */
-    public function getAttributeLabel($attribute): ?string
+    public function getAttributeLabel(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
         return $attribute->getStoreLabel();
     }
 
     /**
      * Retrieve attribute input validation class
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return string
      */
-    public function getAttributeValidationClass($attribute): ?string
+    public function getAttributeValidationClass(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
         return $attribute->getFrontendClass();
     }
@@ -64,11 +52,9 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
     /**
      * Retrieve search string for given field from request
      *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param string|null $part
-     * @return mixed|string
+     * @return array<mixed>|string|null
      */
-    public function getAttributeValue($attribute, $part = null)
+    public function getAttributeValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?string $part = null): array|string|null
     {
         $value = $this->getRequest()->getQuery($attribute->getAttributeCode());
         if ($part && $value) {
@@ -105,20 +91,13 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve currency code for attribute
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
      */
-    public function getCurrency($attribute): string
+    public function getCurrency(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): string
     {
         return Mage::app()->getStore()->getCurrentCurrencyCode();
     }
 
-    /**
-     * Retrieve attribute input type
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     */
-    public function getAttributeInputType($attribute): string
+    public function getAttributeInputType(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): string
     {
         $dataType   = $attribute->getBackend()->getType();
         $imputType  = $attribute->getFrontend()->getInputType();
@@ -147,11 +126,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Build attribute select element html string
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return string
      */
-    public function getAttributeSelectElement($attribute)
+    public function getAttributeSelectElement(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
         $extra = '';
         $options = $attribute->getSource()->getAllOptions(false);
@@ -159,7 +135,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
         $name = $attribute->getAttributeCode();
 
         // 2 - avoid yes/no selects to be multiselects
-        if (is_array($options) && count($options) > 2) {
+        if (count($options) > 2) {
             $extra = 'multiple="multiple" size="4"';
             $name .= '[]';
         } else {
@@ -179,11 +155,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve yes/no element html for provided attribute
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @return string
      */
-    public function getAttributeYesNoElement($attribute)
+    public function getAttributeYesNoElement(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
         $options = [
             ['value' => '',  'label' => Mage::helper('catalogsearch')->__('All')],
@@ -205,7 +178,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
     /**
      * @return Mage_Core_Block_Abstract|Mage_Core_Block_Html_Select
      */
-    protected function _getSelectBlock()
+    protected function _getSelectBlock(): ?Mage_Core_Block_Abstract
     {
         $block = $this->getData('_select_block');
         if (is_null($block)) {
@@ -218,7 +191,7 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
     /**
      * @return Mage_Core_Block_Abstract|Mage_Core_Block_Html_Date
      */
-    protected function _getDateBlock()
+    protected function _getDateBlock(): ?Mage_Core_Block_Abstract
     {
         $block = $this->getData('_date_block');
         if (is_null($block)) {
@@ -246,12 +219,8 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 
     /**
      * Build date element html string for attribute
-     *
-     * @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute
-     * @param string $part
-     * @return string
      */
-    public function getDateInput($attribute, $part = 'from')
+    public function getDateInput(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, string $part = 'from'): ?string
     {
         $name = $attribute->getAttributeCode() . '[' . $part . ']';
         $value = $this->getAttributeValue($attribute, $part);

@@ -37,39 +37,39 @@ class Maho_PrivacyCenter_Helper_Data extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Maho_PrivacyCenter';
 
-    public function isEnabled(mixed $store = null): bool
+    public function isEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         return $this->isModuleEnabled()
             && $this->isModuleOutputEnabled()
             && Mage::getStoreConfigFlag(self::XML_PATH_ENABLED, $store);
     }
 
-    public function isGuestRequestAllowed(mixed $store = null): bool
+    public function isGuestRequestAllowed(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_ALLOW_GUESTS, $store);
     }
 
-    public function getConfirmHours(mixed $store = null): int
+    public function getConfirmHours(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return max(1, (int) Mage::getStoreConfig(self::XML_PATH_CONFIRM_HOURS, $store));
     }
 
-    public function getExportHours(mixed $store = null): int
+    public function getExportHours(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return max(1, (int) Mage::getStoreConfig(self::XML_PATH_EXPORT_HOURS, $store));
     }
 
-    public function getCoolingOffDays(mixed $store = null): int
+    public function getCoolingOffDays(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return max(0, (int) Mage::getStoreConfig(self::XML_PATH_COOLING_OFF_DAYS, $store));
     }
 
-    public function isErasureApprovalRequired(mixed $store = null): bool
+    public function isErasureApprovalRequired(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_ERASURE_APPROVAL, $store);
     }
 
-    public function getReviewAction(mixed $store = null): string
+    public function getReviewAction(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         return Mage::getStoreConfig(self::XML_PATH_REVIEW_ACTION, $store) === self::REVIEW_ACTION_DELETE
             ? self::REVIEW_ACTION_DELETE
@@ -110,7 +110,7 @@ class Maho_PrivacyCenter_Helper_Data extends Mage_Core_Helper_Abstract
      * @return bool true when the recipient is over the limit
      */
     public function isRecipientRateLimited(#[\SensitiveParameter]
-        string $email, mixed $store = null): bool
+        string $email, Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         $limit = (int) Mage::getStoreConfig(self::XML_PATH_RECIPIENT_RATE_LIMIT, $store);
         return !Mage::helper('core')

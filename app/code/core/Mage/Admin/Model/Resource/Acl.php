@@ -61,8 +61,6 @@ class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     /**
-     * Load roles
-     *
      * @param list<array<string, DbValue>> $rolesArr
      */
     public function loadRoles(Mage_Admin_Model_Acl $acl, array $rolesArr): static
@@ -90,8 +88,6 @@ class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     /**
-     * Load rules
-     *
      * @param list<array<string, DbValue>> $rulesArr
      * @throws \RuntimeException
      */

@@ -48,14 +48,11 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
         return $id === null ? null : (int) $id;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('current_customer')->getId()) {
-            return $this->escapeHtml(Mage::registry('current_customer')->getName());
+            return (string) $this->escapeHtml(Mage::registry('current_customer')->getName());
         }
         return Mage::helper('customer')->__('New Customer');
     }
@@ -77,7 +74,7 @@ class Mage_Adminhtml_Block_Customer_Edit extends Mage_Adminhtml_Block_Widget_For
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if (!Mage::registry('current_customer')->isReadonly()) {
             $this->_addButton('save_and_continue', [

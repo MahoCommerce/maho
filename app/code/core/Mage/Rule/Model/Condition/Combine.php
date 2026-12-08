@@ -22,7 +22,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      *
      * @var array<string, Mage_Rule_Model_Condition_Abstract|false>
      */
-    protected static $_conditionModels = [];
+    protected static array $_conditionModels = [];
 
     /**
      * Prepare sql where by condition
@@ -48,11 +48,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * If model is requested first time, store it at static array.
      *
      * It's made by performance reasons to avoid initialization of same models each time when rules are being processed.
-     *
-     * @param  string $modelClass
-     * @return Mage_Rule_Model_Condition_Abstract|bool
      */
-    protected function _getNewConditionModelInstance($modelClass)
+    protected function _getNewConditionModelInstance(?string $modelClass): Mage_Rule_Model_Condition_Abstract|false
     {
         if (!is_string($modelClass) || $modelClass === ''
             || !is_a(Mage::getConfig()->getModelClassName($modelClass), Mage_Rule_Model_Condition_Abstract::class, true)
@@ -67,7 +64,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
             $model = self::$_conditionModels[$modelClass];
         }
 
-        if (!$model) {
+        if (!$model instanceof Mage_Rule_Model_Condition_Abstract) {
             return false;
         }
 
@@ -92,9 +89,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         }
     }
     /* start aggregator methods */
-    /**
-     * @return $this
-     */
     public function loadAggregatorOptions(): static
     {
         $this->setAggregatorOption([
@@ -146,9 +140,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
     }
     /* end aggregator methods */
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadValueOptions(): static
     {
@@ -159,10 +150,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $this;
     }
 
-    /**
-     * @param Mage_Rule_Model_Condition_Abstract $condition
-     * @return $this
-     */
     public function addCondition(\Mage_Rule_Model_Condition_Abstract|true $condition): static
     {
         $condition->setRule($this->getRule());
@@ -205,7 +192,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * @return ConditionArray
      */
     #[\Override]
-    public function asArray(array $arrAttributes = [])
+    public function asArray(array $arrAttributes = []): array
     {
         $out = parent::asArray();
         $out['aggregator'] = $this->getAggregator();
@@ -217,12 +204,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $out;
     }
 
-    /**
-     * @param string $containerKey
-     * @param string $itemKey
-     */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
+    public function asXml(string $containerKey = 'conditions', string $itemKey = 'condition'): string
     {
         $xml = '<aggregator>' . $this->getAggregator() . '</aggregator>'
             . '<value>' . $this->getValue() . '</value>'
@@ -236,11 +219,9 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
 
     /**
      * @param array<string, mixed> $arr
-     * @param string $key
-     * @return $this
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         $this->setAggregator($arr['aggregator'] ?? $arr['attribute'] ?? null)
             ->setValue($arr['value'] ?? $arr['operator'] ?? null);
@@ -265,11 +246,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $this;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function asHtml()
+    public function asHtml(): string
     {
         $html = $this->getTypeElement()->getHtml()
                . Mage::helper('rule')->__('If %s of these conditions are %s:', $this->getAggregatorElement()->getHtml(), $this->getValueElement()->getHtml());
@@ -322,11 +300,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $str;
     }
 
-    /**
-     * @return bool
-     */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         if (!$this->getConditions()) {
             return true;
@@ -363,7 +338,7 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      *
      * @return array<int, Mage_Rule_Model_Condition_Abstract>
      */
-    public function getConditions()
+    public function getConditions(): ?array
     {
         $key = $this->getPrefix() ?: 'conditions';
         return $this->getData($key) ?? [];
@@ -373,9 +348,8 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * Set conditions, if current prefix is undefined use 'conditions' key
      *
      * @param array<int, Mage_Rule_Model_Condition_Abstract> $conditions
-     * @return $this
      */
-    public function setConditions($conditions): static
+    public function setConditions(?array $conditions): static
     {
         $key = $this->getPrefix() ?: 'conditions';
         return $this->setData($key, $conditions);

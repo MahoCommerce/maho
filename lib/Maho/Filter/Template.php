@@ -58,17 +58,13 @@ class Template
 
     /**
      * Template processor
-     *
-     * @var callable|null
      */
-    protected $_templateProcessor = null;
+    protected ?\Closure $_templateProcessor = null;
 
     /**
      * Include processor
-     *
-     * @var callable|null
      */
-    protected $_includeProcessor = null;
+    protected ?\Closure $_includeProcessor = null;
 
     /**
      * Sets template variables that's can be called through {var ...} statement
@@ -91,16 +87,16 @@ class Template
      */
     public function setTemplateProcessor(callable $callback): static
     {
-        $this->_templateProcessor = $callback;
+        $this->_templateProcessor = $callback(...);
         return $this;
     }
 
     /**
      * Sets the proccessor of templates.
      */
-    public function getTemplateProcessor(): ?callable
+    public function getTemplateProcessor(): ?\Closure
     {
-        return is_callable($this->_templateProcessor) ? $this->_templateProcessor : null;
+        return $this->_templateProcessor;
     }
 
     /**
@@ -110,24 +106,22 @@ class Template
      */
     public function setIncludeProcessor(callable $callback): static
     {
-        $this->_includeProcessor = $callback;
+        $this->_includeProcessor = $callback(...);
         return $this;
     }
 
     /**
      * Sets the proccessor of includes.
      */
-    public function getIncludeProcessor(): ?callable
+    public function getIncludeProcessor(): ?\Closure
     {
-        return is_callable($this->_includeProcessor) ? $this->_includeProcessor : null;
+        return $this->_includeProcessor;
     }
 
     /**
      * Filter the string as template.
-     *
-     * @param string $value
      */
-    public function filter($value): string
+    public function filter(?string $value): string
     {
         if ($value === null) {
             return '';
@@ -142,7 +136,7 @@ class Template
             $value = $this->replaceDirectives($pattern, $value, [$this, $directive]);
         }
 
-        return $this->replaceDirectives(self::CONSTRUCTION_PATTERN, $value, function (array $construction) {
+        return $this->replaceDirectives(self::CONSTRUCTION_PATTERN, $value, function (array $construction): string {
             $callback = [$this, $construction[1] . 'Directive'];
             return is_callable($callback) ? $callback($construction) : $construction[0];
         });
@@ -211,9 +205,8 @@ class Template
      * header/footer.
      *
      * @param array<int, string> $construction
-     * @return mixed|string
      */
-    public function templateDirective(array $construction)
+    public function templateDirective(array $construction): string
     {
         // Processing of {template config_path=... [...]} statement
         $templateParameters = $this->_getIncludeParameters($construction[2]);
@@ -224,7 +217,7 @@ class Template
             $configPath = $templateParameters['config_path'];
             unset($templateParameters['config_path']);
             $templateParameters = array_merge_recursive($templateParameters, $this->_templateVars);
-            $replacedValue = ($this->getTemplateProcessor())($configPath, $templateParameters);
+            $replacedValue = (string) ($this->getTemplateProcessor())($configPath, $templateParameters);
         }
         return $replacedValue;
     }
@@ -286,10 +279,9 @@ class Template
      * Return variable value for var construction
      *
      * @param string $value raw parameters
-     * @param string|null $default default value
-     * @return string
+     * @return mixed The value of the variable: a scalar, an array or an object
      */
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable(string $value, ?string $default = '{no_value_defined}'): mixed
     {
         \Maho\Profiler::start('email_template_proccessing_variables');
         $result = $default;

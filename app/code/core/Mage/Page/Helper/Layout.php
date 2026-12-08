@@ -15,8 +15,6 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
     /**
      * Apply page layout handle
-     *
-     * @return $this
      */
     public function applyHandle(string $pageLayout): static
     {
@@ -36,11 +34,8 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
     /**
      * Apply page layout template
      * (for old design packages)
-     *
-     * @param string $pageLayout
-     * @return $this
      */
-    public function applyTemplate($pageLayout = null): static
+    public function applyTemplate(?string $pageLayout = null): static
     {
         if ($pageLayout === null) {
             $pageLayout = $this->getCurrentPageLayout();
@@ -66,15 +61,13 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve current applied page layout
-     *
-     * @return \Maho\DataObject|false
      */
     public function getCurrentPageLayout(): \Maho\DataObject|false
     {
         if ($this->getLayout()->getBlock('root')
             && $this->getLayout()->getBlock('root')->getLayoutCode()
         ) {
-            return $this->_getConfig()->getPageLayout($this->getLayout()->getBlock('root')->getLayoutCode());
+            return $this->_getConfig()->getPageLayout((string) $this->getLayout()->getBlock('root')->getLayoutCode());
         }
 
         // All loaded handles
@@ -92,7 +85,7 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
         $layoutCode = array_search($currentHandle, $pageLayoutHandles, true);
 
-        return $this->_getConfig()->getPageLayout($layoutCode);
+        return $this->_getConfig()->getPageLayout((string) $layoutCode);
     }
 
     /**

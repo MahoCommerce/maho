@@ -51,9 +51,6 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
         $this->setItems($purchasedItems);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -70,12 +67,7 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
         return $this;
     }
 
-    /**
-     * Return order view url
-     *
-     * @param int $orderId
-     */
-    public function getOrderViewUrl($orderId): string
+    public function getOrderViewUrl(?int $orderId): string
     {
         return $this->getUrl('sales/order/view', ['order_id' => $orderId]);
     }
@@ -90,23 +82,19 @@ class Mage_Downloadable_Block_Customer_Products_List extends Mage_Core_Block_Tem
 
     /**
      * Return number of left downloads or unlimited
-     *
-     * @param Mage_Downloadable_Model_Link_Purchased_Item $item
      */
-    public function getRemainingDownloads($item): int|string
+    public function getRemainingDownloads(Mage_Downloadable_Model_Link_Purchased_Item $item): string
     {
         if ($item->getNumberOfDownloadsBought()) {
-            return $item->getNumberOfDownloadsBought() - $item->getNumberOfDownloadsUsed();
+            return (string) ($item->getNumberOfDownloadsBought() - $item->getNumberOfDownloadsUsed());
         }
         return Mage::helper('downloadable')->__('Unlimited');
     }
 
     /**
      * Return url to download link
-     *
-     * @param Mage_Downloadable_Model_Link_Purchased_Item $item
      */
-    public function getDownloadUrl($item): string
+    public function getDownloadUrl(Mage_Downloadable_Model_Link_Purchased_Item $item): string
     {
         return $this->getUrl('*/download/link', ['id' => $item->getLinkHash(), '_secure' => true]);
     }

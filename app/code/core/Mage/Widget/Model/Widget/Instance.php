@@ -108,7 +108,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->isTypeDeclared()) {
             Mage::log(
@@ -198,11 +198,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Setter
      * Prepare widget type
-     *
-     * @param string $type
-     * @return $this
      */
-    public function setType($type): static
+    public function setType(?string $type): static
     {
         $this->setData('type', $type);
         $this->_prepareType();
@@ -212,10 +209,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Getter
      * Prepare widget type
-     *
-     * @return string
      */
-    public function getType()
+    public function getType(): ?string
     {
         $this->_prepareType();
         return $this->_getData('type');
@@ -223,8 +218,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Replace '-' to '/', if was passed from request(GET request)
-     *
-     * @return $this
      */
     protected function _prepareType(): static
     {
@@ -237,11 +230,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Setter
      * Prepare widget package theme
-     *
-     * @param string $packageTheme
-     * @return $this
      */
-    public function setPackageTheme($packageTheme): static
+    public function setPackageTheme(?string $packageTheme): static
     {
         $this->setData('package_theme', $packageTheme);
         return $this;
@@ -250,10 +240,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Getter
      * Prepare widget package theme
-     *
-     * @return string
      */
-    public function getPackageTheme()
+    public function getPackageTheme(): ?string
     {
         return $this->_getData('package_theme');
     }
@@ -261,10 +249,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Getter.
      * If not set return default
-     *
-     * @return string
      */
-    public function getArea()
+    public function getArea(): ?string
     {
         if (!$this->_getData('area')) {
             return Mage_Core_Model_Design_Package::DEFAULT_AREA;
@@ -272,12 +258,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         return $this->_getData('area');
     }
 
-    /**
-     * Getter
-     *
-     * @return string
-     */
-    public function getPackage()
+    public function getPackage(): ?string
     {
         if (!$this->_getData('package')) {
             $this->_parsePackageTheme();
@@ -285,12 +266,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         return $this->_getData('package');
     }
 
-    /**
-     * Getter
-     *
-     * @return string
-     */
-    public function getTheme()
+    public function getTheme(): ?string
     {
         if (!$this->_getData('theme')) {
             $this->_parsePackageTheme();
@@ -300,8 +276,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Parse packageTheme and set parsed package and theme
-     *
-     * @return $this
      */
     protected function _parsePackageTheme(): static
     {
@@ -467,15 +441,10 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Generate layout update xml
-     *
      * The result is empty for an incomplete new instance, for a template that cannot be read,
      * and for a type that no widget.xml declares.
-     *
-     * @param string $blockReference
-     * @param string $templatePath
      */
-    public function generateLayoutUpdateXml($blockReference, $templatePath = ''): string
+    public function generateLayoutUpdateXml(?string $blockReference, ?string $templatePath = ''): string
     {
         $templatePath = (string) $templatePath;
         if (!$this->isValidTemplatePath($templatePath) || !$this->isValidBlockReference($blockReference)) {
@@ -527,7 +496,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * The admin form and _beforeSave() use this check, so that both skip or refuse the same entries.
      *
-     * @return array<mixed>|null the data of the page group, or null when the entry holds no data
+     * @return array<string, mixed>|null the data of the page group, or null when the entry holds no data
      * @throws Mage_Core_Exception when the entry is not valid
      */
     public function validatePageGroup(mixed $pageGroup): ?array
@@ -558,7 +527,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<mixed> $pageGroupData
+     * @param array<string, mixed> $pageGroupData
      * @throws Mage_Core_Exception
      */
     protected function _validatePageGroupData(string $code, array $pageGroupData): void
@@ -650,12 +619,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * That shape is one <reference> with one <block> of the type of this instance. The only children of the
      * block are <action method="setData"> elements, each with a <name> and a <value>.
      */
-    public function isGeneratedLayoutUpdateXml(mixed $xml): bool
+    public function isGeneratedLayoutUpdateXml(string $xml): bool
     {
-        if (!is_string($xml)) {
-            return false;
-        }
-
         // generateLayoutUpdateXml() gives an empty update for an incomplete instance, and it adds nothing
         if (trim($xml) === '') {
             return true;
@@ -669,7 +634,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * @return self::LAYOUT_UPDATE_UNDECLARED_TYPE|self::LAYOUT_UPDATE_UNEXPECTED_XML|null
      */
-    public function getLayoutUpdateRemovalReason(mixed $xml): ?string
+    public function getLayoutUpdateRemovalReason(string $xml): ?string
     {
         if ($this->isGeneratedLayoutUpdateXml($xml)) {
             return null;
@@ -683,9 +648,9 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * This method does not check the type. isGeneratedLayoutUpdateXml() compares it with the type of this instance.
      */
-    public function getGeneratedLayoutUpdateBlockType(mixed $xml): ?string
+    public function getGeneratedLayoutUpdateBlockType(string $xml): ?string
     {
-        if (!is_string($xml) || trim($xml) === '') {
+        if (trim($xml) === '') {
             return null;
         }
 
@@ -792,13 +757,13 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
                 return false;
             }
         }
-        return array_all($requiredAttributes, fn(string $attribute) => $element->getAttribute($attribute) !== '');
+        return array_all($requiredAttributes, fn(string $attribute): bool => $element->getAttribute($attribute) !== '');
     }
 
     /**
      * Escape a value for the text or a quoted attribute of layout update XML
      */
-    protected function escapeXml(mixed $value): string
+    protected function escapeXml(bool|float|int|string|null $value): string
     {
         $escaped = htmlspecialchars((string) $value, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
         // XML 1.0 does not allow control characters, not even escaped, so the layout would not load
@@ -813,8 +778,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Clean related cache types
-     *
-     * @return $this
      */
     protected function _cleanCache(): static
     {
@@ -831,7 +794,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * Clean related cache if instance contain layout updates
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->dataHasChangedFor('page_groups') || $this->dataHasChangedFor('widget_parameters')) {
             $this->_cleanCache();
@@ -843,7 +806,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      * Clean related cache if instance contain layout updates
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         if ($this->getPageGroups()) {
             $this->_cleanCache();

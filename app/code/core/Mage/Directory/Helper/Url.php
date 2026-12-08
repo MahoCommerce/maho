@@ -14,8 +14,6 @@ class Mage_Directory_Helper_Url extends Mage_Core_Helper_Url
     protected ?string $_moduleName = 'Mage_Directory';
 
     /**
-     * Retrieve switch currency url
-     *
      * @param array<string, string> $params Additional url params
      */
     public function getSwitchCurrencyUrl(array $params = []): string

@@ -21,10 +21,8 @@ class Maho_CatalogLinkRule_Model_Resource_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add date filter to only include active rules within date range
-     *
-     * @return $this
      */
-    public function addDateFilter(): self
+    public function addDateFilter(): static
     {
         // from_date/to_date are admin-entered as store-local — compare in store TZ
         $now = Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATETIME_FORMAT);

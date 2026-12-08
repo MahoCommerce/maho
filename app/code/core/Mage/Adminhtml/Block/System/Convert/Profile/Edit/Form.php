@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_System_Convert_Profile_Edit_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form(['id' => 'edit_form', 'action' => $this->getData('action'), 'method' => 'post']);
 

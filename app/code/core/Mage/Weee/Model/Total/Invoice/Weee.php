@@ -12,8 +12,6 @@ class Mage_Weee_Model_Total_Invoice_Weee extends Mage_Sales_Model_Order_Invoice_
 {
     /**
      * Weee tax collector
-     *
-     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Order_Invoice $invoice): static

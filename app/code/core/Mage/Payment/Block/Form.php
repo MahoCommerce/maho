@@ -8,6 +8,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 {
     /**
@@ -25,23 +27,18 @@ class Mage_Payment_Block_Form extends Mage_Core_Block_Template
 
     /**
      * Retrieve payment method code
-     *
-     * @return string
      */
-    public function getMethodCode()
+    public function getMethodCode(): string
     {
         return $this->getMethod()->getCode();
     }
 
     /**
      * Retrieve field value data from payment info object
-     *
-     * @param   string $field
-     * @return  string
      */
-    public function getInfoData($field)
+    public function getInfoData(string $field): string
     {
-        return $this->escapeHtml($this->getMethod()->getInfoInstance()->getData($field));
+        return (string) $this->escapeHtml((string) $this->getMethod()->getInfoInstance()->getData($field));
     }
 
     /**

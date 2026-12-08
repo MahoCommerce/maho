@@ -25,7 +25,7 @@ class Maho_Blog_Model_Post_Attribute_Backend_Image extends Mage_Eav_Model_Entity
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave(Maho\DataObject $object): static
     {
         $value = $object->getData($this->getAttribute()->getName());
         if (is_string($value) && $value !== '' && (

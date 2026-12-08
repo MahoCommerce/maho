@@ -12,25 +12,17 @@ class Mage_Sales_Model_Config
 {
     public const string XML_PATH_ORDER_STATES = 'global/sales/order/states';
 
-    /**
-     * @return Mage_Core_Model_Abstract|false
-     */
     public function getQuoteRuleConditionInstance(string $type): Mage_Core_Model_Abstract|false
     {
         return Mage::getConfig()->getNodeClassInstance("global/sales/quote/rule/conditions/$type");
     }
 
-    /**
-     * @return Mage_Core_Model_Abstract|false
-     */
     public function getQuoteRuleActionInstance(string $type): Mage_Core_Model_Abstract|false
     {
         return Mage::getConfig()->getNodeClassInstance("global/sales/quote/rule/actions/$type");
     }
 
     /**
-     * Retrieve order statuses for state
-     *
      * @return list<string>
      */
     public function getOrderStatusesForState(string $state): array

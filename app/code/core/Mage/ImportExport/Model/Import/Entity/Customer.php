@@ -97,10 +97,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Customer entity DB table name.
-     *
-     * @var string
      */
-    protected $_entityTable;
+    protected ?string $_entityTable = null;
 
     /**
      * Array of attribute codes which will be ignored in validation and import procedures.
@@ -209,11 +207,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         $this->_addressEntity = Mage::getModel('importexport/import_entity_customer_address', $this);
     }
 
-    /**
-     * Delete customers.
-     *
-     * @return $this
-     */
     protected function _deleteCustomers(): static
     {
         while (($bunch = $this->_dataSourceModel->getNextBunch()) !== null && $bunch !== []) {
@@ -256,8 +249,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize customer attributes.
-     *
-     * @return $this
      */
     protected function _initAttributes(): static
     {
@@ -280,11 +271,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         return $this;
     }
 
-    /**
-     * Initialize customer groups.
-     *
-     * @return $this
-     */
     protected function _initCustomerGroups(): static
     {
         foreach (Mage::getResourceModel('customer/group_collection') as $customerGroup) {
@@ -295,8 +281,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize existent customers data.
-     *
-     * @return $this
      */
     protected function _initCustomers(): static
     {
@@ -313,8 +297,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize stores hash.
-     *
-     * @return $this
      */
     protected function _initStores(): static
     {
@@ -324,11 +306,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         return $this;
     }
 
-    /**
-     * Initialize website values.
-     *
-     * @return $this
-     */
     protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites(true) as $website) {
@@ -340,8 +317,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Gather and save information about customer entities.
-     *
-     * @return $this
      */
     protected function _saveCustomers(): static
     {
@@ -451,8 +426,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
     }
 
     /**
-     * Save customer attributes.
-     *
      * @param array<string, array<int, array<int, scalar|null>>> $attributesData
      */
     protected function _saveCustomerAttributes(array $attributesData): static
@@ -546,18 +519,14 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Is attribute contains particular data (not plain entity attribute).
-     *
-     * @param string $attrCode
      */
     #[\Override]
-    public function isAttributeParticular($attrCode): bool
+    public function isAttributeParticular(string $attrCode): bool
     {
         return parent::isAttributeParticular($attrCode) || $this->_addressEntity->isAttributeParticular($attrCode);
     }
 
     /**
-     * Validate data row.
-     *
      * @param SourceRow $rowData
      */
     #[\Override]

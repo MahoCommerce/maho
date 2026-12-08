@@ -23,8 +23,6 @@ class Mage_Newsletter_Model_Resource_Template_Collection extends Mage_Core_Model
 
     /**
      * Load only actual template
-     *
-     * @return $this
      */
     public function useOnlyActual(): static
     {

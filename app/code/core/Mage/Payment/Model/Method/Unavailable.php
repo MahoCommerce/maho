@@ -57,13 +57,13 @@ class Mage_Payment_Model_Method_Unavailable extends Mage_Payment_Model_Method_Ab
     }
 
     #[\Override]
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->_originalCode ?: $this->_code;
     }
 
     #[\Override]
-    public function getTitle()
+    public function getTitle(): string
     {
         $code = $this->_originalCode ?: $this->_code;
         return Mage::helper('payment')->__('%s (unavailable)', $code);
@@ -76,7 +76,7 @@ class Mage_Payment_Model_Method_Unavailable extends Mage_Payment_Model_Method_Ab
     }
 
     #[\Override]
-    public function isAvailable($quote = null): bool
+    public function isAvailable(?\Mage_Sales_Model_Quote $quote = null): bool
     {
         return false;
     }

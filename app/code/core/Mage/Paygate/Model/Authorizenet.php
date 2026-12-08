@@ -8,6 +8,8 @@
  * @package Mage_Paygate
  */
 
+declare(strict_types=1);
+
 class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 {
     /**
@@ -184,11 +186,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Check method for processing with base currency
-     *
-     * @param string $currencyCode
      */
     #[\Override]
-    public function canUseForCurrency($currencyCode): bool
+    public function canUseForCurrency(string $currencyCode): bool
     {
         if (!in_array($currencyCode, $this->getAcceptedCurrencyCodes())) {
             return false;
@@ -276,11 +276,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Set partial authorization last action state into session
-     *
-     * @param string $state
-     * @return $this
      */
-    public function setPartialAuthorizationLastActionState($state): static
+    public function setPartialAuthorizationLastActionState(string $state): static
     {
         $this->_getSession()->setData($this->_partialAuthorizationLastActionStateSessionKey, $state);
         return $this;
@@ -288,18 +285,14 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Return partial authorization last action state from session
-     *
-     * @return string
      */
-    public function getPartialAuthorizationLastActionState()
+    public function getPartialAuthorizationLastActionState(): ?string
     {
         return $this->_getSession()->getData($this->_partialAuthorizationLastActionStateSessionKey);
     }
 
     /**
      * Unset partial authorization last action state in session
-     *
-     * @return $this
      */
     public function unsetPartialAuthorizationLastActionState(): static
     {
@@ -311,11 +304,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send authorize request to gateway
      *
      * @param  Mage_Sales_Model_Order_Payment $payment
-     * @param  float $amount
-     * @return $this
      */
     #[\Override]
-    public function authorize(\Maho\DataObject $payment, $amount): static
+    public function authorize(\Maho\DataObject $payment, float $amount): static
     {
         if ($amount <= 0) {
             Mage::throwException(Mage::helper('paygate')->__('Invalid amount for authorization.'));
@@ -338,11 +329,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send capture request to gateway
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float $amount
-     * @return $this
      */
     #[\Override]
-    public function capture(\Maho\DataObject $payment, $amount): static
+    public function capture(\Maho\DataObject $payment, float $amount): static
     {
         if ($amount <= 0) {
             Mage::throwException(Mage::helper('paygate')->__('Invalid amount for capture.'));
@@ -363,7 +352,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Void the payment through gateway
      *
      * @param  Mage_Sales_Model_Order_Payment $payment
-     * @return $this
      */
     #[\Override]
     public function void(\Maho\DataObject $payment): static
@@ -398,7 +386,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Cancel the payment through gateway
      *
      * @param  Mage_Sales_Model_Order_Payment $payment
-     * @return $this
      */
     #[\Override]
     public function cancel(\Maho\DataObject $payment): static
@@ -410,12 +397,10 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Refund the amount with transaction id
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float $requestedAmount
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function refund(\Maho\DataObject $payment, $requestedAmount): static
+    public function refund(\Maho\DataObject $payment, float $requestedAmount): static
     {
         $cardsStorage = $this->getCardsStorage($payment);
 
@@ -494,7 +479,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send request with new payment to gateway
      *
      * @param self::REQUEST_TYPE_AUTH_* $requestType
-     * @return $this
      * @throws Mage_Core_Exception
      */
     protected function _place(Mage_Sales_Model_Order_Payment $payment, float $amount, string $requestType): static
@@ -591,7 +575,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send request with new payment to gateway during partial authorization process
      *
      * @param self::REQUEST_TYPE_AUTH_* $requestType
-     * @return $this
      */
     protected function _partialAuthorization(Mage_Sales_Model_Order_Payment $payment, float $amount, string $requestType): static
     {
@@ -680,8 +663,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Send capture request to gateway for capture authorized transactions
-     *
-     * @return $this
      */
     protected function _preauthorizeCapture(Mage_Sales_Model_Order_Payment $payment, float $requestedAmount): static
     {
@@ -732,13 +713,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Send capture request to gateway for capture authorized transactions of card
-     *
-     * @param Mage_Sales_Model_Order_Payment $payment
-     * @param float $amount
-     * @param \Maho\DataObject $card
-     * @return Mage_Sales_Model_Order_Payment_Transaction
      */
-    protected function _preauthorizeCaptureCardTransaction($payment, $amount, $card)
+    protected function _preauthorizeCaptureCardTransaction(Mage_Sales_Model_Order_Payment $payment, ?float $amount, Maho\DataObject $card): ?Mage_Sales_Model_Order_Payment_Transaction
     {
         $authTransactionId = $card->getLastTransId();
         $authTransaction = $payment->getTransaction($authTransactionId);
@@ -799,12 +775,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Void the card transaction through gateway
-     *
-     * @param Mage_Sales_Model_Order_Payment $payment
-     * @param \Maho\DataObject $card
-     * @return Mage_Sales_Model_Order_Payment_Transaction
      */
-    protected function _voidCardTransaction($payment, $card)
+    protected function _voidCardTransaction(Mage_Sales_Model_Order_Payment $payment, Maho\DataObject $card): ?Mage_Sales_Model_Order_Payment_Transaction
     {
         $authTransactionId = $card->getLastTransId();
         $authTransaction = $payment->getTransaction($authTransactionId);
@@ -888,10 +860,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Check if transaction is expired
-     *
-     * @param  string $realAuthTransactionId
      */
-    protected function _isTransactionExpired($realAuthTransactionId): bool
+    protected function _isTransactionExpired(?string $realAuthTransactionId): bool
     {
         $transactionDetails = $this->_getTransactionDetails($realAuthTransactionId);
         return $transactionDetails->getTransactionStatus() == self::TRANSACTION_STATUS_EXPIRED;
@@ -899,12 +869,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Refund the card transaction through gateway
-     *
-     * @param Mage_Sales_Model_Order_Payment $payment
-     * @param \Maho\DataObject $card
-     * @return Mage_Sales_Model_Order_Payment_Transaction
      */
-    protected function _refundCardTransaction($payment, float $amount, $card)
+    protected function _refundCardTransaction(Mage_Sales_Model_Order_Payment $payment, float $amount, Maho\DataObject $card): ?Mage_Sales_Model_Order_Payment_Transaction
     {
         /**
          * Card has last transaction with type "refund" when all captured amount is refunded.
@@ -986,11 +952,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Return cards storage model
-     *
-     * @param Mage_Payment_Model_Info $payment
-     * @return Mage_Paygate_Model_Authorizenet_Cards
      */
-    public function getCardsStorage($payment = null)
+    public function getCardsStorage(?Mage_Payment_Model_Info $payment = null): ?Mage_Paygate_Model_Authorizenet_Cards
     {
         $payment ??= $this->getInfoInstance();
         if (is_null($this->_cardsStorage)) {
@@ -1001,11 +964,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * If partial authorization is started method will return true
-     *
-     * @param Mage_Payment_Model_Info $payment
-     * @return bool
      */
-    public function isPartialAuthorization($payment = null)
+    public function isPartialAuthorization(?Mage_Payment_Model_Info $payment = null): ?bool
     {
         $payment ??= $this->getInfoInstance();
         return $payment->getAdditionalInformation($this->_splitTenderIdKey);
@@ -1336,17 +1296,12 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Gateway response wrapper
-     *
-     * @param string $text
      */
-    protected function _wrapGatewayError($text): string
+    protected function _wrapGatewayError(?string $text): string
     {
         return Mage::helper('paygate')->__('Gateway error: %s', $text);
     }
 
-    /**
-     * Retrieve session object
-     */
     protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         if (Mage::app()->getStore()->isAdmin()) {
@@ -1385,8 +1340,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Reset assigned data in payment info model
-     *
-     * @return $this
      */
     private function _clearAssignedData(Mage_Payment_Model_Info $payment): static
     {
@@ -1443,9 +1396,9 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     /**
      * Round up and cast specified amount to float or string
      *
-     * @param string|float $amount
+     * @return ($asFloat is true ? float : string)
      */
-    protected function _formatAmount($amount, bool $asFloat = false): float|string
+    protected function _formatAmount(float $amount, bool $asFloat = false): float|string
     {
         $amount = sprintf('%.2F', $amount); // "f" depends on locale, "F" doesn't
         return $asFloat ? (float) $amount : $amount;
@@ -1453,10 +1406,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * If gateway actions are locked return true
-     *
-     * @return bool
      */
-    protected function _isGatewayActionsLocked(Mage_Payment_Model_Info $payment)
+    protected function _isGatewayActionsLocked(Mage_Payment_Model_Info $payment): ?bool
     {
         return $payment->getAdditionalInformation($this->_isGatewayActionsLockedKey);
     }
@@ -1488,8 +1439,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     }
 
     /**
-     * Generate checksum for object
-     *
      * @param list<string> $checkSumDataKeys
      */
     protected function _generateChecksum(\Maho\DataObject $object, array $checkSumDataKeys = []): string
@@ -1507,9 +1456,8 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      *
      * @link http://www.authorize.net/support/ReportingGuide_XML.pdf
      * @link http://developer.authorize.net/api/transaction_details/
-     * @param string $transactionId
      */
-    protected function _getTransactionDetails($transactionId): \Maho\DataObject
+    protected function _getTransactionDetails(?string $transactionId): \Maho\DataObject
     {
         $requestFormat = '<?xml version="1.0" encoding="utf-8"?>'
             . '<getTransactionDetailsRequest xmlns="AnetApi/xml/v1/schema/AnetApiSchema.xsd">'

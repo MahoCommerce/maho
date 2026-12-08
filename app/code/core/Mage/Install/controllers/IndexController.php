@@ -13,10 +13,12 @@ declare(strict_types=1);
 class Mage_Install_IndexController extends Mage_Install_Controller_Action
 {
     #[\Override]
-    public function preDispatch(): void
+    public function preDispatch(): static
     {
         $this->setFlag('', self::FLAG_NO_CHECK_INSTALLATION, true);
         parent::preDispatch();
+
+        return $this;
     }
 
     #[Maho\Config\Route('/install')]

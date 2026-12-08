@@ -11,7 +11,7 @@
 class Mage_Core_Block_Text_List extends Mage_Core_Block_Text
 {
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->setText('');
         foreach ($this->getSortedChildren() as $name) {

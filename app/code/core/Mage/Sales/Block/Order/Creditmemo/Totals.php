@@ -26,11 +26,7 @@ class Mage_Sales_Block_Order_Creditmemo_Totals extends Mage_Sales_Block_Order_To
         return $this->_creditmemo;
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Creditmemo $creditmemo
-     * @return $this
-     */
-    public function setCreditmemo($creditmemo): static
+    public function setCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
         $this->_creditmemo = $creditmemo;
         return $this;
@@ -47,8 +43,6 @@ class Mage_Sales_Block_Order_Creditmemo_Totals extends Mage_Sales_Block_Order_To
 
     /**
      * Initialize order totals array
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

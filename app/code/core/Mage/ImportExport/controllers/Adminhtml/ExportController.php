@@ -17,7 +17,7 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
      * a file with a random name. The ACL check above still applies.
      */
     #[\Override]
-    protected $_publicActions = ['download', 'index'];
+    protected array $_publicActions = ['download', 'index'];
 
     /**
      * Custom constructor.
@@ -31,8 +31,6 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
 
     /**
      * Initialize layout.
-     *
-     * @return $this
      */
     protected function _initAction(): static
     {
@@ -102,9 +100,6 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
         );
     }
 
-    /**
-     * Index action.
-     */
     #[Maho\Config\Route('/admin/export/index')]
     public function indexAction(): void
     {

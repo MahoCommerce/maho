@@ -107,11 +107,10 @@ class Mage_Catalog_Model_Api2_Product_Category_Rest_Admin_V1 extends Mage_Catalo
     /**
      * Get resource location
      *
-     * @param Mage_Core_Model_Abstract $resource
      * @return string URL
      */
     #[\Override]
-    protected function _getLocation($resource): string
+    protected function _getLocation(Mage_Core_Model_Abstract $resource): string
     {
         /** @var Mage_Api2_Model_Route_ApiType $apiTypeRoute */
         $apiTypeRoute = Mage::getModel('api2/route_apiType');

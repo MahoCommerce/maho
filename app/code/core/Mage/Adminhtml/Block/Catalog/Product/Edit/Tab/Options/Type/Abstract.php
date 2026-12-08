@@ -13,7 +13,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Type_Abstract extend
     protected string $_name = 'abstract';
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'option_price_type',
@@ -33,10 +33,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Type_Abstract extend
 
     /**
      * Get html of Price Type select element
-     *
-     * @return string
      */
-    public function getPriceTypeSelectHtml()
+    public function getPriceTypeSelectHtml(): string
     {
         if ($this->getCanEditPrice() === false) {
             $this->getChild('option_price_type')->setExtraParams('disabled="disabled"');

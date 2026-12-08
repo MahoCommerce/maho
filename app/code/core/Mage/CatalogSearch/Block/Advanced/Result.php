@@ -20,7 +20,7 @@ declare(strict_types=1);
 class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Breadcrumbs $breadcrumbs */
         $breadcrumbs = $this->getLayout()->getBlock('breadcrumbs');
@@ -69,10 +69,7 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
            ->setCollection($this->_getProductCollection());
     }
 
-    /**
-     * @return Mage_CatalogSearch_Model_Resource_Advanced_Collection
-     */
-    protected function _getProductCollection()
+    protected function _getProductCollection(): ?Mage_CatalogSearch_Model_Resource_Advanced_Collection
     {
         return $this->getSearchModel()->getProductCollection();
     }
@@ -82,16 +79,14 @@ class Mage_CatalogSearch_Block_Advanced_Result extends Mage_Core_Block_Template
         return Mage::getSingleton('catalogsearch/advanced');
     }
 
-    /**
-     * @return int
-     */
-    public function getResultCount()
+    public function getResultCount(): ?int
     {
         if (!$this->getData('result_count')) {
             $size = $this->getSearchModel()->getProductCollection()->getSize();
             $this->setResultCount($size);
         }
-        return $this->getData('result_count');
+        $value = $this->getData('result_count');
+        return $value === null ? null : (int) $value;
     }
 
     public function getProductListHtml(): string

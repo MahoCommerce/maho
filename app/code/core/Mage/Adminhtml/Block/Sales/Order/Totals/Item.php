@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 {
     /**
      * Determine display parameters before rendering HTML
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeToHtml(): static
@@ -27,11 +25,6 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
         return $this;
     }
 
-    /**
-     * Initialize totals object
-     *
-     * @return $this
-     */
     public function initTotals(): static
     {
         /** @var Mage_Sales_Block_Order_Totals $parent */
@@ -53,10 +46,8 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 
     /**
      * Price HTML getter
-     *
-     * @return string
      */
-    public function displayPrices(float $baseAmount, float $amount)
+    public function displayPrices(float $baseAmount, float $amount): string
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');
@@ -75,11 +66,9 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
 
     /**
      * Source order getter
-     *
-     * @return Mage_Sales_Model_Order
      */
     #[\Override]
-    public function getSource()
+    public function getSource(): ?Mage_Sales_Model_Order
     {
         return $this->getParentBlock()->getSource();
     }

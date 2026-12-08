@@ -18,12 +18,8 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate Invoiced data
-     *
-     * @param mixed $from
-     * @param mixed $to
-     * @return $this
      */
-    public function aggregate($from = null, $to = null): static
+    public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
     {
         // convert input dates to UTC to be comparable with DATETIME fields in DB
         $from = $this->_dateToUtc($from);
@@ -39,12 +35,8 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate Invoiced data by invoice created_at as period
-     *
-     * @param mixed $from
-     * @param mixed $to
-     * @return $this
      */
-    protected function _aggregateByInvoiceCreatedAt($from, $to): static
+    protected function _aggregateByInvoiceCreatedAt(?string $from, ?string $to): static
     {
         $table       = $this->getTable('sales/invoiced_aggregated');
         $sourceTable = $this->getTable('sales/invoice');
@@ -165,12 +157,8 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
     /**
      * Aggregate Invoiced data by order created_at as period
-     *
-     * @param mixed $from
-     * @param mixed $to
-     * @return $this
      */
-    protected function _aggregateByOrderCreatedAt($from, $to): static
+    protected function _aggregateByOrderCreatedAt(?string $from, ?string $to): static
     {
         $table       = $this->getTable('sales/invoiced_aggregated_order');
         $sourceTable = $this->getTable('sales/order');

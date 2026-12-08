@@ -22,17 +22,14 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
      * Only the entry pages are public: an external consumer redirects the admin's browser here
      * with an oauth_token and no key can exist yet. The state-changing confirm/reject actions are
      * reached from the in-session button form, which mints a valid secret key, so they validate it.
-     *
-     * @var array
      */
     #[\Override]
-    public $_publicActions = ['index', 'simple'];
+    public array $_publicActions = ['index', 'simple'];
 
     /**
      * Disable showing of login form
      *
      * @see Mage_Admin_Model_Observer::actionPreDispatchAdmin() method for explanation
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -58,9 +55,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
         return $this;
     }
 
-    /**
-     * Index action.
-     */
     #[Maho\Config\Route('/admin/oauth_authorize/index')]
     public function indexAction(): void
     {
@@ -83,8 +77,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
 
     /**
      * Init authorize page
-     *
-     * @return $this
      */
     protected function _initForm(bool $simple = false): static
     {
@@ -126,11 +118,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
         return $this;
     }
 
-    /**
-     * Init confirm page
-     *
-     * @return $this
-     */
     protected function _initConfirmPage(bool $simple = false): static
     {
         $helper = Mage::helper('oauth');
@@ -179,9 +166,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
         return $this;
     }
 
-    /**
-     * Init reject page
-     */
     protected function _initRejectPage(bool $simple = false): static
     {
         $server = Mage::getModel('oauth/server');

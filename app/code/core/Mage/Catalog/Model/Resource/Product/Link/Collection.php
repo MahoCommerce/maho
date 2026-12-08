@@ -33,8 +33,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
 
     /**
      * Declare link model and initialize type attributes join
-     *
-     * @return $this
      */
     public function setLinkModel(Mage_Catalog_Model_Product_Link $linkModel): static
     {
@@ -47,18 +45,14 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
 
     /**
      * Retrieve collection link model
-     *
-     * @return Mage_Catalog_Model_Product_Link
      */
-    public function getLinkModel()
+    public function getLinkModel(): ?Mage_Catalog_Model_Product_Link
     {
         return $this->_linkModel;
     }
 
     /**
      * Initialize collection parent product and add limitation join
-     *
-     * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {
@@ -68,18 +62,14 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
 
     /**
      * Retrieve collection base product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->_product;
     }
 
     /**
      * Add link's type to filter
-     *
-     * @return $this
      */
     public function addLinkTypeIdFilter(): static
     {
@@ -89,11 +79,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Add product to filter
-     *
-     * @return $this
-     */
     public function addProductIdFilter(): static
     {
         if ($this->getProduct() && $this->getProduct()->getId()) {
@@ -102,11 +87,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Join attributes
-     *
-     * @return $this
-     */
     public function joinAttributes(): static
     {
         if (!$this->getLinkModel()) {

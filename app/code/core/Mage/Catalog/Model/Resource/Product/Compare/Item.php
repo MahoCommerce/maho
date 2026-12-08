@@ -16,12 +16,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
         $this->_init('catalog/compare_item', 'catalog_compare_item_id');
     }
 
-    /**
-     * Load object by product
-     *
-     * @param mixed $product
-     */
-    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, $product): bool
+    public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, Mage_Catalog_Model_Product|int $product): bool
     {
         $read = $this->_getReadAdapter();
         if ($product instanceof Mage_Catalog_Model_Product) {
@@ -53,10 +48,8 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Resource retrieve count compare items
-     *
-     * @return false|string|null
      */
-    public function getCount(int $customerId, int $visitorId)
+    public function getCount(int $customerId, int $visitorId): int
     {
         $bind = ['visitore_id' => (int) $visitorId];
         $select = $this->_getReadAdapter()->select()->from($this->getMainTable(), 'COUNT(*)')
@@ -65,13 +58,11 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
             $bind['customer_id'] = (int) $customerId;
             $select->where('customer_id = :customer_id');
         }
-        return $this->_getReadAdapter()->fetchOne($select, $bind);
+        return (int) $this->_getReadAdapter()->fetchOne($select, $bind);
     }
 
     /**
      * Clean compare table
-     *
-     * @return $this
      */
     public function clean(): static
     {
@@ -103,8 +94,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Purge visitor data after customer logout
-     *
-     * @return $this
      */
     public function purgeVisitorByCustomer(Mage_Catalog_Model_Product_Compare_Item $object): static
     {
@@ -125,8 +114,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
     /**
      * Update (Merge) customer data from visitor
      * After Login process
-     *
-     * @return $this
      */
     public function updateCustomerFromVisitor(Mage_Catalog_Model_Product_Compare_Item $object): static
     {
@@ -195,8 +182,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
 
     /**
      * Clear compare items by visitor and/or customer
-     *
-     * @return $this
      */
     public function clearItems(?int $visitorId = null, ?int $customerId = null): static
     {

@@ -31,7 +31,6 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
      */
     public function loadByCode(string $code): static
@@ -59,10 +58,7 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
         return $collection;
     }
 
-    /**
-     * @return string
-     */
-    public function formatAddress(\Maho\DataObject $address, bool $html = false)
+    public function formatAddress(\Maho\DataObject $address, bool $html = false): ?string
     {
         // getRegion() of a customer address writes the region name that the template reads
         $address->getRegion();
@@ -97,12 +93,7 @@ T: {{telephone}}';
         return $addressText;
     }
 
-    /**
-     * Retrieve formats for
-     *
-     * @return Mage_Directory_Model_Resource_Country_Format_Collection|null
-     */
-    public function getFormats()
+    public function getFormats(): ?Mage_Directory_Model_Resource_Country_Format_Collection
     {
         $countryId = (string) $this->getId();
         if ($countryId === '') {
@@ -116,13 +107,7 @@ T: {{telephone}}';
         return self::$_format[$countryId];
     }
 
-    /**
-     * Retrieve format
-     *
-     * @param string $type
-     * @return Mage_Directory_Model_Country_Format|null
-     */
-    public function getFormat($type)
+    public function getFormat(?string $type): ?Mage_Directory_Model_Country_Format
     {
         if ($this->getFormats()) {
             foreach ($this->getFormats() as $format) {
@@ -134,10 +119,7 @@ T: {{telephone}}';
         return null;
     }
 
-    /**
-     * @return string
-     */
-    public function getName()
+    public function getName(): string
     {
         // Always use ICU data for country names to ensure proper localization
         $countryId = $this->getData('country_id');
@@ -152,7 +134,7 @@ T: {{telephone}}';
         // Fallback to database name or country_id
         $name = $this->getData('name');
         $name ??= $countryId ?: '';
-        return $name;
+        return (string) $name;
     }
 
     /**

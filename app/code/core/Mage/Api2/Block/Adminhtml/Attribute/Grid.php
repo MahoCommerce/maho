@@ -15,10 +15,8 @@ class Mage_Api2_Block_Adminhtml_Attribute_Grid extends Mage_Adminhtml_Block_Widg
 {
     /**
      * Set grid ID
-     *
-     * @param array $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setId('api2_attributes');
@@ -26,7 +24,6 @@ class Mage_Api2_Block_Adminhtml_Attribute_Grid extends Mage_Adminhtml_Block_Widg
 
     /**
      * Collection object set up
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -45,7 +42,7 @@ class Mage_Api2_Block_Adminhtml_Attribute_Grid extends Mage_Adminhtml_Block_Widg
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('user_type_name', [
             'header'    => $this->__('User Type'),
@@ -57,8 +54,6 @@ class Mage_Api2_Block_Adminhtml_Attribute_Grid extends Mage_Adminhtml_Block_Widg
 
     /**
      * Disable unnecessary functionality
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

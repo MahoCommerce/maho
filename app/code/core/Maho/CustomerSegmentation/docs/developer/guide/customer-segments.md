@@ -172,14 +172,14 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract
     public function getMappedSqlOperator(): string;
 
     // Normalize a value for SQL based on the operator (LIKE wildcards, IN arrays, ...)
-    public function prepareValueForSql(mixed $value, string $operator): mixed;
+    public function prepareValueForSql(array|bool|float|int|string|null $value, string $operator): array|bool|float|int|string|null;
 
     // Build a quoted "field operator value" SQL fragment
     protected function buildSqlCondition(
         \Maho\Db\Adapter\AdapterInterface $adapter,
         string $field,
         string $operator,
-        mixed $value
+        array|bool|float|int|string|null $value
     ): string;
 }
 ```
@@ -1136,10 +1136,10 @@ abstract public function getConditionsSql(\Maho\Db\Adapter\AdapterInterface $ada
 
 // Operator mapping / value preparation (defined on the base class)
 public function getMappedSqlOperator(): string
-public function prepareValueForSql(mixed $value, string $operator): mixed
+public function prepareValueForSql(array|bool|float|int|string|null $value, string $operator): array|bool|float|int|string|null
 
 // SQL helpers (defined on the base class)
-protected function buildSqlCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, mixed $value): string
+protected function buildSqlCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value): string
 
 // loadAttributeOptions() is implemented per concrete condition class, not on the base.
 // Value/input/operator option helpers (getValueSelectOptions, getInputType,

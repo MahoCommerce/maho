@@ -32,9 +32,6 @@ class ModuleInspector
         }
 
         foreach ($node->children() as $name => $moduleNode) {
-            if (!$moduleNode instanceof \Mage_Core_Model_Config_Element) {
-                continue;
-            }
             $modules[(string) $name] = (bool) $moduleNode->is('active');
         }
 

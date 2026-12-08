@@ -12,8 +12,6 @@ class Mage_Adminhtml_Report_ProductController extends Mage_Adminhtml_Controller_
 {
     /**
      * Add report/products breadcrumbs
-     *
-     * @return $this
      */
     #[\Override]
     #[Maho\Config\Route('/admin/report_product/_init')]
@@ -145,9 +143,6 @@ class Mage_Adminhtml_Report_ProductController extends Mage_Adminhtml_Controller_
         $this->_prepareDownloadResponse(...$grid->getExcelFile('products_lowstock.xml', -1));
     }
 
-    /**
-     * Downloads action
-     */
     #[Maho\Config\Route('/admin/report_product/downloads')]
     public function downloadsAction(): void
     {
@@ -183,7 +178,7 @@ class Mage_Adminhtml_Report_ProductController extends Mage_Adminhtml_Controller_
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         $action = strtolower($this->getRequest()->getActionName());
         return match ($action) {

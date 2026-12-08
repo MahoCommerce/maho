@@ -27,8 +27,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
      *
      * widget_type must be set in data before
      * widget_values may be set before to render element values
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static
@@ -99,11 +97,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
 
     /**
      * Add field to Options form based on parameter configuration
-     *
-     * @param \Maho\DataObject $parameter
-     * @return \Maho\Data\Form\Element\AbstractElement|false
      */
-    protected function _addField($parameter): \Maho\Data\Form\Element\AbstractElement|false
+    protected function _addField(\Maho\DataObject $parameter): \Maho\Data\Form\Element\AbstractElement|false
     {
         $form = $this->getForm();
         $fieldset = $this->getMainFieldset(); //$form->getElement('options_fieldset');
@@ -175,6 +170,9 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
 
         // dependencies from other fields
         $dependenceBlock = $this->getChild('form_after');
+        if (!$dependenceBlock instanceof Mage_Adminhtml_Block_Widget_Form_Element_Dependence) {
+            return $field;
+        }
         $dependenceBlock->addFieldMap($field->getId(), $fieldName);
         if ($parameter->getDepends()) {
             foreach ($parameter->getDepends() as $from => $row) {

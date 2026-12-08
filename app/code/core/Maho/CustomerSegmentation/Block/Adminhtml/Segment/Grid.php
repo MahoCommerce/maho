@@ -27,7 +27,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Grid extends Mage_Adminh
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getModel('customersegmentation/segment')->getCollection();
         $this->setCollection($collection);
@@ -35,7 +35,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Grid extends Mage_Adminh
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('segment_id', [
             'header'    => Mage::helper('customersegmentation')->__('ID'),
@@ -118,7 +118,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Grid extends Mage_Adminh
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('segment_id');
         $this->getMassactionBlock()->setFormFieldName('segment');

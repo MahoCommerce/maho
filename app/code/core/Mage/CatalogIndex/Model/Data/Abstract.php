@@ -76,7 +76,7 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
      * Initialize abstract resource model
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalogindex/data_abstract');
     }
@@ -211,12 +211,8 @@ class Mage_CatalogIndex_Model_Data_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Get tax class id for a product
-     *
-     * @param int $productId
-     * @param Mage_Core_Model_Store $store
-     * @return int
      */
-    public function getTaxClassId($productId, $store)
+    public function getTaxClassId(int $productId, Mage_Core_Model_Store $store): ?int
     {
         $attributeId = Mage::getSingleton('eav/entity_attribute')->getIdByCode(Mage_Catalog_Model_Product::ENTITY, 'tax_class_id');
         $taxClassId  = $this->getResource()->getAttributeData([$productId], [$attributeId], $store->getId());

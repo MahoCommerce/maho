@@ -106,9 +106,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return (int) $this->getIsRequire();
     }
 
-    /**
-     * Set value required
-     */
     public function setIsRequired(int $value): self
     {
         $this->setIsRequire((bool) $value);
@@ -117,8 +114,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Add value of option to values array
-     *
-     * @return $this
      */
     public function addValue(Mage_Catalog_Model_Product_Option_Value $value): static
     {
@@ -126,20 +121,12 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Get value by given id
-     *
-     * @param int|string $valueId
-     * @return Mage_Catalog_Model_Product_Option_Value
-     */
-    public function getValueById($valueId)
+    public function getValueById(int|string $valueId): ?Mage_Catalog_Model_Product_Option_Value
     {
         return $this->_values[$valueId] ?? null;
     }
 
     /**
-     * Get values
-     *
      * @return Mage_Catalog_Model_Product_Option_Value[]
      */
     public function getValues(): array
@@ -147,9 +134,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this->_values;
     }
 
-    /**
-     * Retrieve value instance
-     */
     public function getValueInstance(): Mage_Catalog_Model_Product_Option_Value
     {
         if (!$this->_valueInstance) {
@@ -170,8 +154,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get all options
-     *
      * @return list<OptionRow>
      */
     public function getOptions(): array
@@ -192,8 +174,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Set options to empty array
-     *
-     * @return $this
      */
     public function unsetOptions(): static
     {
@@ -203,18 +183,14 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve product instance
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->_product;
     }
 
     /**
      * Set product instance
-     *
-     * @return $this
      */
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -224,10 +200,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Get group name of option by given option type
-     *
-     * @param string $type
      */
-    public function getGroupByType($type = null): string
+    public function getGroupByType(?string $type = null): string
     {
         $type ??= $this->getType();
         $optionGroupsToTypes = [
@@ -248,10 +222,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Group model factory
-     *
-     * @param string $type Option type
      */
-    public function groupFactory($type): Mage_Catalog_Model_Product_Option_Type_Default
+    public function groupFactory(?string $type): Mage_Catalog_Model_Product_Option_Type_Default
     {
         $group = $this->getGroupByType($type);
         if (!empty($group)) {
@@ -262,11 +234,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         Mage::throwException(Mage::helper('catalog')->__('Wrong option type to get group instance.'));
     }
 
-    /**
-     * Save options.
-     *
-     * @return $this
-     */
     public function saveOptions(): static
     {
         // This model is a singleton, so a list that stays would go into the next product save of the process
@@ -350,7 +317,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
         $this->validateData();
@@ -414,11 +381,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * After save
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _afterSave(): static
     {
@@ -440,11 +402,8 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     /**
      * Return price. If $flag is true and price is percent
      *  return converted percent to price
-     *
-     * @param bool $flag
-     * @return float
      */
-    public function getPrice($flag = false)
+    public function getPrice(bool $flag = false): ?float
     {
         $price = Mage::helper('catalog')->deriveOptionPrice($this, $this->getPriceStoreId() ?? $this->getStoreId());
         if ($flag && $this->getPriceType() == 'percent') {
@@ -456,9 +415,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Delete prices of option
-     *
-     * @param int|string $optionId
-     * @return $this
      */
     public function deletePrices(int|string|null $optionId): static
     {
@@ -468,9 +424,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Delete titles of option
-     *
-     * @param int|string $optionId
-     * @return $this
      */
     public function deleteTitles(int|string|null $optionId): static
     {
@@ -478,12 +431,7 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * get Product Option Collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Option_Collection
-     */
-    public function getProductOptionCollection(Mage_Catalog_Model_Product $product)
+    public function getProductOptionCollection(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Resource_Product_Option_Collection
     {
         $storeId = $product->getPriceStoreId();
         $collection = $this->getCollection()
@@ -545,10 +493,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Duplicate options for product
-     *
-     * @param int $oldProductId
-     * @param int $newProductId
-     * @return $this
      */
     public function duplicate(int|string|null $oldProductId, int|string|null $newProductId): static
     {
@@ -569,8 +513,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Clearing object's data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _clearData(): static
@@ -582,8 +524,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Clearing cyclic references
-     *
-     * @return $this
      */
     #[\Override]
     protected function _clearReferences(): static

@@ -33,21 +33,16 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
 
     /**
      * Format given date and time in current locale without changing timezone
-     *
-     * @param string $date
-     * @param string $time
      */
-    public function formatDeliveryDateTime($date, $time): string
+    public function formatDeliveryDateTime(?string $date, ?string $time): string
     {
         return $this->formatDeliveryDate($date) . ' ' . $this->formatDeliveryTime($time);
     }
 
     /**
      * Format given date in current locale without changing timezone
-     *
-     * @param string $date
      */
-    public function formatDeliveryDate($date): string
+    public function formatDeliveryDate(?string $date): string
     {
         return Mage::helper('core')->formatTimezoneDate(
             new DateTimeImmutable('@' . strtotime($date)),
@@ -58,11 +53,8 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
 
     /**
      * Format given time [+ date] in current locale without changing timezone
-     *
-     * @param string $time
-     * @param string $date
      */
-    public function formatDeliveryTime($time, $date = null): string
+    public function formatDeliveryTime(?string $time, ?string $date = null): string
     {
         if (!empty($date)) {
             $time = $date . ' ' . $time;
@@ -79,10 +71,7 @@ class Mage_Shipping_Block_Tracking_Popup extends Mage_Core_Block_Template
         return Mage::helper('contacts')->isEnabled();
     }
 
-    /**
-     * @return string
-     */
-    public function getStoreSupportEmail()
+    public function getStoreSupportEmail(): ?string
     {
         return Mage::getStoreConfig('trans_email/ident_support/email');
     }

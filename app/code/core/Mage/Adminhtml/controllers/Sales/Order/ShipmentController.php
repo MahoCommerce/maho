@@ -54,7 +54,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     /**
      * Save shipment and order in one transaction
      *
-     * @return $this
      * @throws Exception
      */
     #[\Deprecated('No core code calls it. Use Mage_Sales_Service_Order_Document::cancelShipment().', since: '27.1')]
@@ -235,7 +234,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     #[Maho\Config\Route('/admin/sales_order_shipment/addTrack')]
     public function addTrackAction(): void
     {
-        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment) => Mage::getService('sales/order_document')->addTrack(
+        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment): Mage_Sales_Model_Order_Shipment => Mage::getService('sales/order_document')->addTrack(
             $shipment,
             Mage::getModel('sales/order_shipment_track')
                 ->setNumber((string) $this->getRequest()->getPost('number'))
@@ -250,7 +249,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
     #[Maho\Config\Route('/admin/sales_order_shipment/removeTrack')]
     public function removeTrackAction(): void
     {
-        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment) => Mage::getService('sales/order_document')->removeTrack(
+        $this->_changeTracks(fn(Mage_Sales_Model_Order_Shipment $shipment): Mage_Sales_Model_Order_Shipment => Mage::getService('sales/order_document')->removeTrack(
             $shipment,
             (int) $this->getRequest()->getParam('track_id'),
         ), $this->__('Cannot delete tracking number.'));
@@ -463,7 +462,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
             case 'shipment_ids':
                 $ids = $request->getParam('shipment_ids');
                 // Keep only values that are non-zero when cast to int
-                $ids = array_filter($ids, fn(mixed $o) => (int) $o !== 0);
+                $ids = array_filter($ids, fn(mixed $o): bool => (int) $o !== 0);
                 if (!empty($ids)) {
                     $shipments = Mage::getResourceModel('sales/order_shipment_collection')
                         ->addFieldToFilter('entity_id', ['in' => $ids]);
@@ -472,7 +471,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
             case 'order_ids':
                 $ids = $request->getParam('order_ids');
                 // Keep only values that are non-zero when cast to int
-                $ids = array_filter($ids, fn(mixed $o) => (int) $o !== 0);
+                $ids = array_filter($ids, fn(mixed $o): bool => (int) $o !== 0);
                 if (!empty($ids)) {
                     $shipments = Mage::getResourceModel('sales/order_shipment_collection')
                         ->setOrderFilter(['in' => $ids]);
@@ -529,7 +528,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
      * Create ZIP archive containing multiple shipping labels
      *
      * @param list<string> $labelsContent Array of label content (PDF binary data)
-     * @param Mage_Sales_Model_Resource_Order_Shipment_Collection $shipments Shipment collection
      * @return string ZIP file binary content
      * @throws Mage_Core_Exception
      */
@@ -550,9 +548,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
 
     /**
      * Create PDF from image string using HTML/CSS approach
-     *
-     * @param string $filename
-     * @return string|false
      */
     protected function createPdfFromImageString(string $imageString, ?string $filename = 'label'): string|false
     {
@@ -564,11 +559,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
         return $this->_generatePdfFromHtml($html);
     }
 
-    /**
-     * Create HTML from image string
-     *
-     * @return string|false
-     */
     protected function createHtmlFromImageString(string $imageString): false|string
     {
         $image = imagecreatefromstring($imageString);

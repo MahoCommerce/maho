@@ -13,7 +13,7 @@ use Maho\Data\Form;
 class Maho_CatalogLinkRule_Block_Adminhtml_Rule_Edit_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $form = new Form([
             'id'     => 'edit_form',

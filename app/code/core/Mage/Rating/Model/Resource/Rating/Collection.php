@@ -21,12 +21,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         $this->_init('rating/rating');
     }
 
-    /**
-     * Add entity filter
-     *
-     * @param   int|string $entity
-     */
-    public function addEntityFilter($entity): static
+    public function addEntityFilter(int|string|null $entity): static
     {
         $adapter = $this->getConnection();
 
@@ -63,8 +58,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * Set store filter
-     *
      * @param int|string|array<int, int|string>|null $storeId
      */
     public function setStoreFilter(int|string|array|null $storeId): static
@@ -97,8 +90,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add options to ratings in collection
-     *
-     * @return $this
      */
     public function addOptionToItems(): static
     {
@@ -118,14 +109,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add entity summary to item
-     *
-     * @param int $entityPkValue
-     * @param int $storeId
-     * @return $this
-     */
-    public function addEntitySummaryToItem($entityPkValue, ?int $storeId): static
+    public function addEntitySummaryToItem(?int $entityPkValue, ?int $storeId): static
     {
         $arrRatingId = $this->getColumnValues('rating_id');
         if (count($arrRatingId) == 0) {
@@ -182,12 +166,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add rating store name
-     *
-     * @param int $storeId
-     * @return $this
-     */
     public function addRatingPerStoreName(?int $storeId): static
     {
         $adapter = $this->getConnection();
@@ -201,11 +179,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add stores to collection
-     *
-     * @return $this
-     */
     public function addStoresToCollection(): static
     {
         if (!$this->_isCollectionLoaded) {
@@ -231,7 +204,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
             ->where($inCond);
 
         $data = $adapter->fetchAll($this->_select);
-        if (is_array($data) && count($data) > 0) {
+        if (count($data) > 0) {
             foreach ($data as $row) {
                 $item = $this->getItemById($row['rating_id']);
                 $item->setStores(array_merge($item->getStores(), [$row['store_id']]));

@@ -21,22 +21,18 @@ class Fieldset extends AbstractElement
 {
     /**
      * Sort child elements by specified data key
-     *
-     * @var string
      */
-    protected $_sortChildrenByKey = '';
+    protected string $_sortChildrenByKey = '';
 
     /**
      * Children sort direction
-     *
-     * @var int
      */
-    protected $_sortChildrenDirection = SORT_ASC;
+    protected int $_sortChildrenDirection = SORT_ASC;
 
     /**
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->_renderer = Form::getFieldsetRenderer();
@@ -56,10 +52,7 @@ class Fieldset extends AbstractElement
         return $html;
     }
 
-    /**
-     * @return string
-     */
-    public function getChildrenHtml()
+    public function getChildrenHtml(): string
     {
         $html = '';
         foreach ($this->getSortedElements() as $element) {
@@ -90,13 +83,10 @@ class Fieldset extends AbstractElement
     }
 
     /**
-     * @param string $elementId
-     * @param string $type
      * @param ElementConfig $config
-     * @param string|false $after
      */
     #[\Override]
-    public function addField($elementId, $type, $config, $after = false): AbstractElement
+    public function addField(?string $elementId, string $type, array $config, string|false $after = false): AbstractElement
     {
         $element = parent::addField($elementId, $type, $config, $after);
         if ($renderer = Form::getFieldsetElementRenderer()) {
@@ -107,11 +97,8 @@ class Fieldset extends AbstractElement
 
     /**
      * Commence sorting elements by values by specified data key
-     *
-     * @param string $key
-     * @param int $direction
      */
-    public function setSortElementsByAttribute($key, $direction = SORT_ASC): static
+    public function setSortElementsByAttribute(string $key, int $direction = SORT_ASC): static
     {
         $this->_sortChildrenByKey = $key;
         $this->_sortChildrenDirection = $direction;

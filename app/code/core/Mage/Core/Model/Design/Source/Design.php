@@ -15,8 +15,6 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
     /**
      * Setter
      * Add package name to label
-     *
-     * @return $this
      */
     public function setIsFullLabel(bool $isFullLabel): static
     {
@@ -24,9 +22,6 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
         return $this;
     }
 
-    /**
-     * Getter
-     */
     public function getIsFullLabel(): bool
     {
         return $this->_isFullLabel;
@@ -64,15 +59,9 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
         return $options;
     }
 
-    /**
-     * Get a text for option value
-     *
-     * @param string|int $value
-     * @return string
-     */
     #[\Override]
-    public function getOptionText($value)
+    public function getOptionText(int|string|null $value): string
     {
-        return $value;
+        return (string) $value;
     }
 }

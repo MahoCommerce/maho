@@ -29,9 +29,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
         $this->loadOperatorOptions();
     }
 
-    /**
-     * Get rule
-     */
     public function getRule(): ?Mage_Payment_Model_Restriction_Rule
     {
         return $this->_rule;
@@ -39,11 +36,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
 
     /**
      * Validate Product Rule Condition
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         if ($object->getProduct() instanceof Mage_Catalog_Model_Product) {
             $product = $object->getProduct();
@@ -66,7 +61,7 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
      * Override getForm to provide fallback when rule is not available
      */
     #[\Override]
-    public function getForm()
+    public function getForm(): Maho\Data\Form
     {
         if ($this->getRule()) {
             return $this->getRule()->getForm();

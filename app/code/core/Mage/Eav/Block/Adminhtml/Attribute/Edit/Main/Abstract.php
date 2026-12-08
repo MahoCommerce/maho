@@ -12,26 +12,19 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
 {
     protected ?Mage_Eav_Model_Entity_Attribute_Abstract $_attribute = null;
 
-    /**
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return $this
-     */
-    public function setAttributeObject($attribute): static
+    public function setAttributeObject(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
-     */
-    public function getAttributeObject()
+    public function getAttributeObject(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_attribute ?? Mage::registry('entity_attribute');
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $attributeObject = $this->getAttributeObject();
 
@@ -145,7 +138,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
     }
 
     #[\Override]
-    protected function _initFormValues()
+    protected function _initFormValues(): static
     {
         Mage::dispatchEvent('adminhtml_block_eav_attribute_edit_form_init', ['form' => $this->getForm()]);
         $this->getForm()
@@ -155,8 +148,6 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
 
     /**
      * This method is called before rendering HTML
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeToHtml(): static
@@ -182,11 +173,9 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
     /**
      * Processing block html after rendering
      * Adding js block to the end of this block
-     *
-     * @param   string $html
      */
     #[\Override]
-    protected function _afterToHtml($html): string
+    protected function _afterToHtml(string $html): string
     {
         $jsScripts = $this->getLayout()
             ->createBlock('eav/adminhtml_attribute_edit_js')->toHtml();

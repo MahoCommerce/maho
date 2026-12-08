@@ -21,11 +21,6 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
      */
     protected ?Maho\Db\Select $_linkSelect           = null;
 
-    /**
-     * Set link select
-     *
-     * @return $this
-     */
     protected function _setLinkSelect(Maho\Db\Select $select): static
     {
         $this->_linkSelect = $select;
@@ -33,11 +28,9 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
     }
 
     /**
-     * Get link select
-     *
-     * @return Maho\Db\Select $select
+     * @return ?Maho\Db\Select $select
      */
-    protected function _getLinkSelect()
+    protected function _getLinkSelect(): ?Maho\Db\Select
     {
         return $this->_linkSelect;
     }
@@ -83,9 +76,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Abstract extends Mage_Core_Model_Res
                 );
             $part = $this->_getReadAdapter()->fetchAll($select);
 
-            if (is_array($part)) {
-                $result = array_merge($result, $part);
-            }
+            $result = array_merge($result, $part);
         }
 
         return $result;

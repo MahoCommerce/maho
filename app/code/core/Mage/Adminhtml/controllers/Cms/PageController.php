@@ -10,11 +10,6 @@
 
 class Mage_Adminhtml_Cms_PageController extends Mage_Adminhtml_Controller_Action
 {
-    /**
-     * Init actions
-     *
-     * @return $this
-     */
     protected function _initAction(): static
     {
         // load layout, set active menu and breadcrumbs
@@ -26,9 +21,6 @@ class Mage_Adminhtml_Cms_PageController extends Mage_Adminhtml_Controller_Action
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/cms_page/index')]
     public function indexAction(): void
     {
@@ -179,7 +171,7 @@ class Mage_Adminhtml_Cms_PageController extends Mage_Adminhtml_Controller_Action
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         $action = strtolower($this->getRequest()->getActionName());
         return match ($action) {

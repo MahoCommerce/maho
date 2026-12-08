@@ -8,8 +8,9 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
- * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type TierPrice from Mage_Catalog_Model_Product
  * @phpstan-import-type TierPriceFormatted from Mage_Catalog_Model_Product
  * @phpstan-import-type AttributeValueRow from Mage_CatalogIndex_Model_Data_Abstract
@@ -48,12 +49,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Retrieve product final price
-     *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
-     * @return float
      */
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice(?float $qty, Mage_Catalog_Model_Product $product): ?float
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -83,10 +80,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Apply group price for product
-     *
-     * @return float
      */
-    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
+    protected function _applyGroupPrice(Mage_Catalog_Model_Product $product, float $finalPrice): float
     {
         $groupPrice = $product->getGroupPrice();
         if (is_numeric($groupPrice)) {
@@ -97,10 +92,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Get product group price
-     *
-     * @return float|null
      */
-    public function getGroupPrice(Mage_Catalog_Model_Product $product)
+    public function getGroupPrice(Mage_Catalog_Model_Product $product): ?float
     {
         $groupPrices = $product->getData('group_price');
 
@@ -121,7 +114,7 @@ class Mage_Catalog_Model_Product_Type_Price
         $matchedPrice = $product->getPrice();
         foreach ($groupPrices as $groupPrice) {
             if ($groupPrice['cust_group'] == $customerGroup && $groupPrice['website_price'] < $matchedPrice) {
-                $matchedPrice = $groupPrice['website_price'];
+                $matchedPrice = (float) $groupPrice['website_price'];
                 break;
             }
         }
@@ -131,10 +124,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Apply tier price for product if not return price that was before
-     *
-     * @return  float
      */
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice)
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice): float
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -142,7 +133,7 @@ class Mage_Catalog_Model_Product_Type_Price
 
         $tierPrice  = $product->getTierPrice($qty);
         if (is_numeric($tierPrice)) {
-            $finalPrice = min($finalPrice, $tierPrice);
+            $finalPrice = min($finalPrice, (float) $tierPrice);
         }
         return $finalPrice;
     }
@@ -150,9 +141,9 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get product tier price by qty
      *
-     * @return DbValue|array<int, TierPrice> the tier price for $qty, or the tiers of the customer group when $qty is empty
+     * @return float|array<int, TierPrice>|null the tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getTierPrice(?float $qty, Mage_Catalog_Model_Product $product)
+    public function getTierPrice(?float $qty, Mage_Catalog_Model_Product $product): float|array|null
     {
         $allGroups = Mage_Customer_Model_Group::CUST_GROUP_ALL;
         $prices = $product->getData('tier_price');
@@ -206,7 +197,7 @@ class Mage_Catalog_Model_Product_Type_Price
                     $prevGroup  = $price['cust_group'];
                 }
             }
-            return $prevPrice;
+            return $prevPrice === null ? null : (float) $prevPrice;
         }
         $qtyCache = [];
         foreach ($prices as $i => $price) {
@@ -236,10 +227,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Apply special price for product if not return price that was before
-     *
-     * @return  float
      */
-    protected function _applySpecialPrice(Mage_Catalog_Model_Product $product, float $finalPrice)
+    protected function _applySpecialPrice(Mage_Catalog_Model_Product $product, float $finalPrice): float
     {
         return static::calculateSpecialPrice(
             $finalPrice,
@@ -252,10 +241,8 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Count how many tier prices we have for the product
-     *
-     * @param   Mage_Catalog_Model_Product $product
      */
-    public function getTierPriceCount($product): int
+    public function getTierPriceCount(Mage_Catalog_Model_Product $product): int
     {
         $price = $product->getTierPrice();
         return count($price);
@@ -266,7 +253,7 @@ class Mage_Catalog_Model_Product_Type_Price
      *
      * @return array<int, TierPriceFormatted>|string the formatted tier price for $qty, or the tiers of the customer group when $qty is empty
      */
-    public function getFormatedTierPrice(?float $qty, Mage_Catalog_Model_Product $product)
+    public function getFormatedTierPrice(?float $qty, Mage_Catalog_Model_Product $product): array|string
     {
         $price = $product->getTierPrice($qty);
         if (is_array($price)) {
@@ -277,7 +264,7 @@ class Mage_Catalog_Model_Product_Type_Price
                 );
             }
         } else {
-            $price = Mage::app()->getStore()->formatPrice($price);
+            $price = (string) Mage::app()->getStore()->formatPrice($price);
         }
 
         return $price;
@@ -286,22 +273,14 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Get formatted by currency product price
      *
-     * @return string|float
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getFormatedPrice(Mage_Catalog_Model_Product $product)
+    public function getFormatedPrice(Mage_Catalog_Model_Product $product): string
     {
-        return Mage::app()->getStore()->formatPrice($product->getFinalPrice());
+        return (string) Mage::app()->getStore()->formatPrice($product->getFinalPrice());
     }
 
-    /**
-     * Apply options price
-     *
-     * @param float $qty
-     * @param float $finalPrice
-     * @return float
-     */
-    protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, ?float $qty, $finalPrice)
+    protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, ?float $qty, ?float $finalPrice): float
     {
         if ($optionIds = $product->getCustomOption('option_ids')) {
             $basePrice = $finalPrice;
@@ -323,26 +302,18 @@ class Mage_Catalog_Model_Product_Type_Price
     /**
      * Calculate product price based on special price data and price rules
      *
-     * @param   float $basePrice
-     * @param   float $specialPrice
-     * @param   string $specialPriceFrom
-     * @param   string $specialPriceTo
      * @param   float|null|false $rulePrice
-     * @param   mixed $wId
-     * @param   mixed $gId
-     * @param   null|int $productId
-     * @return  float
      */
     public static function calculatePrice(
-        $basePrice,
-        $specialPrice,
-        $specialPriceFrom,
-        $specialPriceTo,
-        $rulePrice = false,
-        $wId = null,
-        $gId = null,
-        $productId = null,
-    ) {
+        ?float $basePrice,
+        ?float $specialPrice,
+        ?string $specialPriceFrom,
+        ?string $specialPriceTo,
+        bool|float|null $rulePrice = false,
+        ?Mage_Core_Model_Store $wId = null,
+        ?Mage_Customer_Model_Group $gId = null,
+        int|string|null $productId = null,
+    ): float|true {
         \Maho\Profiler::start('__PRODUCT_CALCULATE_PRICE__');
         if ($wId instanceof Mage_Core_Model_Store) {
             $sId = $wId->getId();
@@ -377,19 +348,14 @@ class Mage_Catalog_Model_Product_Type_Price
 
     /**
      * Calculate and apply special price
-     *
-     * @param float $specialPrice
-     * @param string $specialPriceFrom
-     * @param string $specialPriceTo
-     * @return float
      */
     public static function calculateSpecialPrice(
         float $finalPrice,
         ?float $specialPrice,
-        $specialPriceFrom,
-        $specialPriceTo,
+        ?string $specialPriceFrom,
+        ?string $specialPriceTo,
         \Mage_Core_Model_Store|int|null $store = null,
-    ) {
+    ): float|string|null {
         if (!is_null($specialPrice) && $specialPrice != false) {
             if (Mage::app()->getLocale()->isStoreDateInInterval($store, $specialPriceFrom, $specialPriceTo)) {
                 $finalPrice     = min($finalPrice, $specialPrice);

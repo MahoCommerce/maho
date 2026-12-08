@@ -26,7 +26,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Attributes extends Mage_Admi
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $group = $this->getGroup();
         if ($group) {
@@ -92,9 +92,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Attributes extends Mage_Admi
         return parent::_prepareForm();
     }
 
-    /**
-     * Retrieve additional element types
-     */
     #[\Override]
     protected function _getAdditionalElementTypes(): array
     {

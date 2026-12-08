@@ -51,11 +51,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * Countries parameters data
@@ -138,11 +136,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Returns value of given variable
-     *
-     * @param mixed $origValue
-     * @return mixed
      */
-    protected function _getDefaultValue($origValue, string $pathToValue)
+    protected function _getDefaultValue(int|string|null $origValue, string $pathToValue): ?string
     {
         if (!$origValue) {
             $origValue = Mage::getStoreConfig(
@@ -151,16 +146,14 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             );
         }
 
-        return $origValue;
+        return $origValue === null ? null : (string) $origValue;
     }
 
     /**
      * Collect and get rates
-     *
-     * @return bool|Mage_Shipping_Model_Rate_Result|null
      */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request)
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|false|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -197,16 +190,13 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             ->setOrigPostal($origPostcode);
         $this->setRequest($requestDhl);
 
-        $this->_result = $this->_getQuotes();
+        $this->_result = $result = $this->_getQuotes();
 
         $this->_updateFreeMethodQuote($request);
 
-        return $this->_result;
+        return $result;
     }
 
-    /**
-     * Set Free Method Request
-     */
     #[\Override]
     protected function _setFreeMethodRequest(string $freeMethod): void
     {
@@ -220,10 +210,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Returns request result
-     *
-     * @return Mage_Shipping_Model_Rate_Result|null
      */
-    public function getResult()
+    public function getResult(): ?Mage_Shipping_Model_Rate_Result
     {
         return $this->_result;
     }
@@ -244,8 +232,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Prepare and set request in property of current instance
-     *
-     * @return $this
      */
     public function setRequest(\Maho\DataObject $request): static
     {
@@ -501,11 +487,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Convert item weight to needed weight based on config weight unit dimensions
-     *
-     * @param float $weight
-     * @param string|bool $configWeightUnit
      */
-    protected function _getWeight($weight, bool $maxWeight = false, $configWeightUnit = false): float
+    protected function _getWeight(?float $weight, bool $maxWeight = false, ?string $configWeightUnit = null): float
     {
         if ($maxWeight) {
             $configWeightUnit = Mage_Core_Model_Locale::WEIGHT_KILOGRAM;
@@ -624,9 +607,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         return $fullItems;
     }
 
-    /**
-     * Make pieces
-     */
     protected function _makePieces(SimpleXMLElement $nodeBkgDetails): void
     {
         $nodePieces = $nodeBkgDetails->addChild('Pieces', '', '');
@@ -666,11 +646,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Convert item dimension to needed dimension based on config dimension unit of measure
-     *
-     * @param float $dimension
-     * @param string|bool $configWeightUnit
      */
-    protected function _getDimension($dimension, $configWeightUnit = false): float
+    protected function _getDimension(?float $dimension, ?string $configWeightUnit = null): float
     {
         if (!$configWeightUnit) {
             $configWeightUnit = $this->getCodeValue('dimensions_variables', (string) $this->getConfigData('unit_of_measure'));
@@ -717,11 +694,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Get shipping quotes
-     *
-     * @return Mage_Shipping_Model_Rate_Result
      */
     #[\Override]
-    protected function _getQuotes()
+    protected function _getQuotes(): ?Mage_Shipping_Model_Rate_Result
     {
         $responseBody = '';
         try {
@@ -761,7 +736,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         } catch (Exception $e) {
             $this->_errors[$e->getCode()] = $e->getMessage();
         }
-        return $this->_parseResponse($responseBody);
+        $result = $this->_parseResponse($responseBody);
+        return $result instanceof Mage_Shipping_Model_Rate_Result ? $result : null;
     }
 
     /**
@@ -774,8 +750,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Get shipping quotes from DHL service
-     *
-     * @param string $request
      */
     protected function _getQuotesFromServer(string|false $request): string
     {
@@ -792,9 +766,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         return $response->getContent();
     }
 
-    /**
-     * Build quotes request XML object
-     */
     protected function _buildQuotesRequestXml(): \SimpleXMLElement
     {
         $rawRequest = $this->_rawRequest;
@@ -857,11 +828,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Parse response from DHL web service
-     *
-     * @param string $response
-     * @return Mage_Shipping_Model_Rate_Result|\Maho\DataObject
      */
-    protected function _parseResponse($response)
+    protected function _parseResponse(?string $response): false|Mage_Shipping_Model_Rate_Result|Maho\DataObject
     {
         $responseError =  Mage::helper('usa')->__('The response is in wrong format.');
 
@@ -944,8 +912,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Add rate to DHL rates array
-     *
-     * @return $this
      */
     protected function _addRate(SimpleXMLElement $shipmentDetails): static
     {
@@ -999,10 +965,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Returns dimension unit (cm or inch)
-     *
-     * @return string
      */
-    protected function _getDimensionUnit()
+    protected function _getDimensionUnit(): ?string
     {
         $countryId = $this->_rawRequest->getOrigCountryId();
         $measureUnit = $this->getCountryParams($countryId)->getMeasureUnit();
@@ -1014,10 +978,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Returns weight unit (kg or pound)
-     *
-     * @return string
      */
-    protected function _getWeightUnit()
+    protected function _getWeightUnit(): ?string
     {
         $countryId = $this->_rawRequest->getOrigCountryId();
         $weightUnit = $this->getCountryParams($countryId)->getWeightUnit();
@@ -1030,9 +992,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     /**
      * Get Country Params by Country Code
      *
-     * @param string $countryCode ISO 3166 Codes (Countries) A2
+     * @param ?string $countryCode ISO 3166 Codes (Countries) A2
      */
-    protected function getCountryParams($countryCode): \Maho\DataObject
+    protected function getCountryParams(?string $countryCode): \Maho\DataObject
     {
         if (empty($this->_countryParams)) {
             $moduleDirectory = Mage::getModuleDir('etc', 'Mage_Usa');
@@ -1048,11 +1010,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Do shipment request to carrier web service, obtain Print Shipping Labels and process errors in response
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    protected function _doShipmentRequest(\Maho\DataObject $request)
+    protected function _doShipmentRequest(\Maho\DataObject $request): Maho\DataObject
     {
         $this->_prepareShipmentRequest($request);
         $this->_mapRequestToShipment($request);
@@ -1063,11 +1023,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Processing additional validation to check is carrier applicable.
-     *
-     * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result_Error|false|static
     {
         //Skip by item validation if there is no items in request
         if (!count($this->getAllItems($request))) {
@@ -1090,8 +1048,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Show default error
-     *
-     * @return Mage_Shipping_Model_Rate_Result_Error|false
      */
     protected function _showError(): Mage_Shipping_Model_Rate_Result_Error|false
     {
@@ -1123,9 +1079,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         ];
     }
 
-    /**
-     * Map request to shipment
-     */
     protected function _mapRequestToShipment(\Maho\DataObject $request): void
     {
         $request->setOrigCountryId($request->getShipperAddressCountryCode());
@@ -1165,10 +1118,8 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Retrieve minimum allowed value for dimensions in given dimension unit
-     *
-     * @param string $dimensionUnit
      */
-    protected function _getMinDimension($dimensionUnit): int
+    protected function _getMinDimension(?string $dimensionUnit): int
     {
         return $dimensionUnit == 'CENTIMETER' ? self::DIMENSION_MIN_CM : self::DIMENSION_MIN_IN;
     }
@@ -1464,12 +1415,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     }
 
     /**
-     * Get tracking
-     *
-     * @param mixed $trackings
-     * @return Mage_Shipping_Model_Rate_Result|null
+     * @param array<string>|string|null $trackings
      */
-    public function getTracking($trackings)
+    public function getTracking(array|string|null $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];
@@ -1552,8 +1500,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     }
 
     /**
-     * Parse xml tracking response
-     *
      * @param array<string> $trackings
      */
     protected function _parseXmlTrackingResponse(array $trackings, string $response): void
@@ -1642,13 +1588,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Get final price for shipping method with handling fee per package
-     *
-     * @param float|int|string|null $cost
-     * @param string $handlingType
-     * @param float|int|string|null $handlingFee
      */
     #[\Override]
-    protected function _getPerpackagePrice($cost, $handlingType, $handlingFee): float
+    protected function _getPerpackagePrice(float $cost, string $handlingType, float $handlingFee): float
     {
         if ($handlingType == Mage_Shipping_Model_Carrier_Abstract::HANDLING_TYPE_PERCENT) {
             return $cost + ($cost * $this->_numBoxes * $handlingFee / 100);

@@ -34,10 +34,10 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array<mixed> $entityIds
+     * @param array<int> $entityIds the product IDs
      */
     #[\Override]
-    public function reindexEntity($entityIds): static
+    public function reindexEntity(array $entityIds): static
     {
         $this->_prepareFinalPriceData($entityIds);
         $this->_applyCustomOption();
@@ -51,9 +51,8 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
      * Retrieve downloadable links price temporary index table name
      *
      * @see _prepareDefaultFinalPriceTable()
-     * @return string
      */
-    protected function _getDownloadableLinkPriceTable()
+    protected function _getDownloadableLinkPriceTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('downloadable/product_price_indexer_idx');
@@ -63,8 +62,6 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
 
     /**
      * Prepare downloadable links price temporary index table
-     *
-     * @return $this
      */
     protected function _prepareDownloadableLinkPriceTable(): static
     {
@@ -74,8 +71,6 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
 
     /**
      * Calculate and apply Downloadable links price to index
-     *
-     * @return $this
      */
     protected function _applyDownloadableLink(): static
     {

@@ -25,9 +25,8 @@ class Mage_Catalog_Model_Layer_State extends \Maho\DataObject
      * Set layer state filter items
      *
      * @param list<Mage_Catalog_Model_Layer_Filter_Item> $filters
-     * @return $this
      */
-    public function setFilters($filters): static
+    public function setFilters(?array $filters): static
     {
         if (!is_array($filters)) {
             Mage::throwException(Mage::helper('catalog')->__('The filters must be an array.'));

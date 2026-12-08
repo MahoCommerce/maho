@@ -34,9 +34,6 @@ class Mage_ImportExport_Block_Adminhtml_Import_Edit extends Mage_Adminhtml_Block
         $this->_controller = 'adminhtml_import';
     }
 
-    /**
-     * Get header text
-     */
     #[\Override]
     public function getHeaderText(): string
     {

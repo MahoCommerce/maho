@@ -16,9 +16,6 @@ class Mage_Adminhtml_Block_Report_Customer_Orders_Grid extends Mage_Adminhtml_Bl
         $this->setId('gridOrdersCustomer');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -28,7 +25,7 @@ class Mage_Adminhtml_Block_Report_Customer_Orders_Grid extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('name', [
             'header'    => $this->__('Customer Name'),

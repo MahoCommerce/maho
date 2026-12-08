@@ -114,8 +114,6 @@ class Mage_Reports_Model_Resource_Event extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Clean report event table
-     *
-     * @return $this
      */
     public function clean(Mage_Reports_Model_Event $object): static
     {

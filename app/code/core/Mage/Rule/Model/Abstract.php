@@ -26,10 +26,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 {
     /**
      * Store rule combine conditions model
-     *
-     * @var Mage_Rule_Model_Condition_Combine|null
      */
-    protected $_conditions;
+    protected ?Mage_Rule_Model_Condition_Combine $_conditions = null;
 
     /**
      * Store rule actions model
@@ -60,10 +58,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Getter for rule actions collection instance
-     *
-     * @return Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
      */
-    abstract public function getActionsInstance();
+    abstract public function getActionsInstance(): Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine;
 
     /**
      * Decode a serialized column value, supporting both JSON and legacy PHP serialize format.
@@ -96,11 +92,9 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Prepare data before saving
-     *
-     * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         // Check if discount amount not negative
         if ($this->hasDiscountAmount()) {
@@ -121,15 +115,13 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
         }
 
         // Encode actions as JSON
-        if ($this->getActions()) {
-            try {
-                $this->setActionsSerialized(Mage::helper('core')->jsonEncode($this->getActions()->asArray()));
-            } catch (\JsonException $e) {
-                Mage::logException($e);
-                throw $e;
-            }
-            $this->unsActions();
+        try {
+            $this->setActionsSerialized(Mage::helper('core')->jsonEncode($this->getActions()->asArray()));
+        } catch (\JsonException $e) {
+            Mage::logException($e);
+            throw $e;
         }
+        $this->unsActions();
 
         /**
          * Prepare website Ids if applicable and if they were set as string in comma separated format.
@@ -156,10 +148,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set rule combine conditions model
-     *
-     * @param Mage_Rule_Model_Condition_Combine $conditions
      */
-    public function setConditions($conditions): Mage_Rule_Model_Abstract
+    public function setConditions(Mage_Rule_Model_Condition_Combine $conditions): Mage_Rule_Model_Abstract
     {
         $this->_conditions = $conditions;
         return $this;
@@ -167,10 +157,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve rule combine conditions model
-     *
-     * @return Mage_Rule_Model_Condition_Combine
      */
-    public function getConditions()
+    public function getConditions(): ?Mage_Rule_Model_Condition_Combine
     {
         if (empty($this->_conditions)) {
             $this->_resetConditions();
@@ -193,10 +181,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set rule actions model
-     *
-     * @param Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions
      */
-    public function setActions($actions): Mage_Rule_Model_Abstract
+    public function setActions(Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine $actions): static
     {
         $this->_actions = $actions;
         return $this;
@@ -204,28 +190,28 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve rule actions model
-     *
-     * @return Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
      */
-    public function getActions()
+    public function getActions(): Mage_Rule_Model_Action_Collection|Mage_Rule_Model_Condition_Combine
     {
-        if (!$this->_actions) {
-            $this->_resetActions();
+        $actions = $this->_actions;
+        if ($actions === null) {
+            $actions = $this->getActionsInstance();
+            $this->_resetActions($actions);
         }
 
         // Load rule actions if it is applicable
         if ($this->hasActionsSerialized()) {
-            $actions = $this->getActionsSerialized();
-            if (!empty($actions)) {
-                $actions = $this->_decodeRuleData($actions, 'actions_serialized');
-                if (is_array($actions) && !empty($actions)) {
-                    $this->_actions->loadArray($actions);
+            $serialized = $this->getActionsSerialized();
+            if (!empty($serialized)) {
+                $serialized = $this->_decodeRuleData($serialized, 'actions_serialized');
+                if (is_array($serialized) && !empty($serialized)) {
+                    $actions->loadArray($serialized);
                 }
             }
             $this->unsActionsSerialized();
         }
 
-        return $this->_actions;
+        return $actions;
     }
 
     /**
@@ -291,7 +277,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      * @param array<string, mixed> $data
      * @return array<string, mixed>
      */
-    protected function _convertFlatToRecursive(array $data)
+    protected function _convertFlatToRecursive(array $data): ?array
     {
         $arr = [];
         foreach ($data as $key => $value) {
@@ -481,10 +467,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set is rule can be deleted flag
-     *
-     * @param bool $value
      */
-    public function setIsDeleteable($value): Mage_Rule_Model_Abstract
+    public function setIsDeleteable(bool $value): Mage_Rule_Model_Abstract
     {
         $this->_isDeleteable = (bool) $value;
         return $this;
@@ -500,10 +484,8 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set is readonly flag to rule
-     *
-     * @param bool $value
      */
-    public function setIsReadonly($value): Mage_Rule_Model_Abstract
+    public function setIsReadonly(bool $value): Mage_Rule_Model_Abstract
     {
         $this->_isReadonly = (bool) $value;
         return $this;
@@ -517,7 +499,7 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
      *
      * @return list<int|string>
      */
-    public function getWebsiteIds()
+    public function getWebsiteIds(): array
     {
         if (!$this->hasWebsiteIds()) {
             $websiteIds = $this->_getResource()->getWebsiteIds((int) $this->getId());

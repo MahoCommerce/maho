@@ -97,18 +97,12 @@ class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->isRssEnabled() && Mage::getStoreConfigFlag(self::XML_PATH_RSS_ADMIN_CATALOG_REVIEW);
     }
 
-    /**
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     */
-    public function isRssAdminOrderNewEnabled($store = null): bool
+    public function isRssAdminOrderNewEnabled(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
         return $this->isRssEnabled() && Mage::getStoreConfigFlag(self::XML_PATH_RSS_ADMIN_ORDER_NEW, $store);
     }
 
-    /**
-     * @param null|string|bool|int|Mage_Core_Model_Store $store
-     */
-    public function getRssAdminOrderNewPeriod($store = null): int
+    public function getRssAdminOrderNewPeriod(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return (int) Mage::getStoreConfig(self::XML_PATH_RSS_ADMIN_ORDER_NEW_PERIOD, $store);
     }

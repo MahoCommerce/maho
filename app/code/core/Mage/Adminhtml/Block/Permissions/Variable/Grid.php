@@ -19,9 +19,6 @@ class Mage_Adminhtml_Block_Permissions_Variable_Grid extends Mage_Adminhtml_Bloc
         $this->setUseAjax();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -32,7 +29,7 @@ class Mage_Adminhtml_Block_Permissions_Variable_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('variable_id', [
             'header'    => Mage::helper('adminhtml')->__('ID'),

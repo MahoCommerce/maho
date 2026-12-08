@@ -16,10 +16,9 @@ class Mage_Adminhtml_Catalog_CategoryController extends Mage_Adminhtml_Controlle
      * Initialize requested category and put it into registry.
      * Root category can be returned, if inappropriate store/category is specified
      *
-     * @param bool $getRootInstead
      * @return ($getRootInstead is true ? Mage_Catalog_Model_Category : Mage_Catalog_Model_Category|false)
      */
-    protected function _initCategory($getRootInstead = false)
+    protected function _initCategory(bool $getRootInstead = false): Mage_Catalog_Model_Category|false
     {
         $storeId    = (int) $this->getRequest()->getParam('store');
         $categoryId = (int) $this->getRequest()->getParam('id', false);

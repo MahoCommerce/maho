@@ -69,7 +69,10 @@ final class Context
         return $this->now->modify("-{$amount} {$unit}")->format('Y-m-d H:i:s');
     }
 
-    public function quote(mixed $value): string
+    /**
+     * @param \Maho\Db\Select|\Maho\Db\Expr|array<int|string, \Maho\Db\Expr|int|string|float|bool|null>|int|string|float|bool|null $value
+     */
+    public function quote(\Maho\Db\Select|\Maho\Db\Expr|array|int|string|float|bool|null $value): string
     {
         return $this->adapter->quote($value);
     }

@@ -30,20 +30,12 @@ abstract class Mage_Core_Model_Resource_Type_Abstract
         return $this->_entityClass;
     }
 
-    /**
-     * Set name
-     */
     public function setName(string $name): void
     {
         $this->_name = $name;
     }
 
-    /**
-     * Retrieve name
-     *
-     * @return String
-     */
-    public function getName()
+    public function getName(): string
     {
         return $this->_name;
     }

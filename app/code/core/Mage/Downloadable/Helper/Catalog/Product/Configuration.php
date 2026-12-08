@@ -60,7 +60,7 @@ class Mage_Downloadable_Helper_Catalog_Product_Configuration extends Mage_Core_H
      * @return list<ItemOption>
      */
     #[\Override]
-    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item)
+    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array
     {
         $options = Mage::helper('catalog/product_configuration')->getOptions($item);
 

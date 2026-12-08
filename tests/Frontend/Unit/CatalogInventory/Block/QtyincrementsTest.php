@@ -22,7 +22,7 @@ it('escapes the product name in the qty increments notice', function () {
 
     $block = new class extends Mage_CatalogInventory_Block_Qtyincrements {
         #[\Override]
-        public function getProductQtyIncrements()
+        public function getProductQtyIncrements(): float|false
         {
             return 5.0;
         }

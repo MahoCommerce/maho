@@ -26,17 +26,13 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Id of 'is_active' category attribute
-     *
-     * @var int
      */
-    protected $_isActiveAttributeId      = null;
+    protected ?int $_isActiveAttributeId      = null;
 
     /**
      * Store id
-     *
-     * @var int|null
      */
-    protected $_storeId                  = null;
+    protected ?int $_storeId                  = null;
 
     /**
      * Class constructor
@@ -60,26 +56,15 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         return [...parent::_getDefaultAttributes(), 'path', 'position', 'level', 'children_count'];
     }
 
-    /**
-     * Set store Id
-     *
-     * @param int $storeId
-     * @return $this
-     */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
     }
 
-    /**
-     * Return store id
-     *
-     * @return int
-     */
-    public function getStoreId()
+    public function getStoreId(): int
     {
-        return $this->_storeId ?? Mage::app()->getStore()->getId();
+        return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
     }
 
     /**
@@ -98,8 +83,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Process category data before delete
      * update children count for parent category
      * delete child categories
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(\Maho\DataObject $object): static
@@ -122,8 +105,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Delete children categories of specific category
-     *
-     * @return $this
      */
     public function deleteChildren(\Maho\DataObject $object): static
     {
@@ -154,8 +135,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Process category data before saving
      * prepare path and increment children count for parent categories
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(\Maho\DataObject $object): static
@@ -179,7 +158,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             }
             $object->setPath($object->getPath() . '/');
 
-            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn(string $v) => $v !== '');
+            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn(string $v): bool => $v !== '');
 
             if (!empty($toUpdateChild)) {
                 $this->_getWriteAdapter()->update(
@@ -199,7 +178,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * @param Mage_Catalog_Model_Category $object
      */
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $object)
+    protected function _afterSave(\Maho\DataObject $object): static
     {
         /**
          * Add identifier for new category
@@ -221,8 +200,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Update path field
-     *
-     * @return $this
      */
     protected function _savePath(Mage_Catalog_Model_Category $object): static
     {
@@ -238,11 +215,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get maximum position of child categories by specific tree path
-     *
-     * @param string $path
-     * @return int
      */
-    protected function _getMaxPosition($path)
+    protected function _getMaxPosition(?string $path): ?int
     {
         $adapter = $this->getReadConnection();
         $positionField = $adapter->quoteIdentifier('position');
@@ -265,8 +239,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Save category products relation
-     *
-     * @return $this
      */
     protected function _saveCategoryProducts(Mage_Catalog_Model_Category $category): static
     {
@@ -491,10 +463,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get children categories count
-     *
-     * @return string
      */
-    public function getChildrenCount(int $categoryId)
+    public function getChildrenCount(int $categoryId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'children_count')
@@ -506,10 +476,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Check if category id exist
-     *
-     * @return string
      */
-    public function checkId(int $entityId)
+    public function checkId(int $entityId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'entity_id')
@@ -540,10 +508,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get count of active/not active children categories
-     *
-     * @return string
      */
-    public function getChildrenAmount(Mage_Catalog_Model_Category $category, bool $isActiveFlag = true)
+    public function getChildrenAmount(Mage_Catalog_Model_Category $category, bool $isActiveFlag = true): ?string
     {
         $storeId = Mage::app()->getStore()->getId();
         $attributeId = $this->_getIsActiveAttributeId();
@@ -576,10 +542,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Get "is_active" attribute identifier
-     *
-     * @return int
      */
-    protected function _getIsActiveAttributeId()
+    protected function _getIsActiveAttributeId(): int
     {
         if ($this->_isActiveAttributeId === null) {
             $attributeId = Mage::getSingleton('eav/config')
@@ -598,11 +562,10 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
      * Return entities where attribute value is
      *
      * @param array<int> $entityIdsFilter the category IDs to check
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
      * @param BindValue $expectedValue
      * @return list<int> the IDs of $entityIdsFilter whose attribute has the value $expectedValue
      */
-    public function findWhereAttributeIs(array $entityIdsFilter, $attribute, $expectedValue): array
+    public function findWhereAttributeIs(array $entityIdsFilter, ?Mage_Eav_Model_Entity_Attribute $attribute, DateTime|Maho\Db\Expr|bool|float|int|string|null $expectedValue): array
     {
         $bind = [
             'attribute_id' => $attribute->getId(),
@@ -635,11 +598,9 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     }
 
     /**
-     * Retrieve categories
-     *
      * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
-    public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true)
+    public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): Mage_Catalog_Model_Resource_Category_Collection|Maho\Data\Tree\Node\Collection
     {
         $tree = Mage::getResourceModel('catalog/category_tree');
         /** @var Mage_Catalog_Model_Resource_Category_Tree $tree */
@@ -699,10 +660,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Prepare base collection setup for get categories list
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category)
+    protected function _getChildrenCategoriesBase(Mage_Catalog_Model_Category $category): Mage_Catalog_Model_Resource_Category_Collection
     {
         $collection = $category->getCollection();
         $collection->addAttributeToSelect('url_key')
@@ -741,10 +700,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Returns select for category's children.
-     *
-     * @return Maho\Db\Select
      */
-    protected function _getChildrenIdSelect(Mage_Catalog_Model_Category $category, bool $recursive = true)
+    protected function _getChildrenIdSelect(Mage_Catalog_Model_Category $category, bool $recursive = true): Maho\Db\Select
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -919,7 +876,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     public function getRootIds(): array
     {
         return array_map(
-            fn(\Mage_Core_Model_Store_Group $store) => (int) $store->getRootCategoryId(),
+            fn(\Mage_Core_Model_Store_Group $store): int => (int) $store->getRootCategoryId(),
             Mage::app()->getGroups(),
         );
     }
@@ -941,12 +898,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         return false;
     }
 
-    /**
-     * Get category path value by its id
-     *
-     * @return string
-     */
-    public function getCategoryPathById(int $categoryId)
+    public function getCategoryPathById(int $categoryId): ?string
     {
         $select = $this->getReadConnection()->select()
             ->from($this->getEntityTable(), ['path'])
@@ -958,8 +910,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
     /**
      * Move category to another parent node
-     *
-     * @return $this
      */
     public function changeParent(
         Mage_Catalog_Model_Category $category,
@@ -1028,8 +978,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     /**
      * Process positions of old parent category children and new parent category children.
      * Get position for moved category
-     *
-     * @return int
      */
     protected function _processPositions(Mage_Catalog_Model_Category $category, Mage_Catalog_Model_Category $newParent, ?int $afterCategoryId): int|float
     {

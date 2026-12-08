@@ -463,7 +463,7 @@ class Maho_FeedManager_Model_Platform_Openai extends Maho_FeedManager_Model_Plat
     /**
      * Transform availability to OpenAI format
      */
-    protected function _transformAvailabilityOpenai(mixed $value): string
+    protected function _transformAvailabilityOpenai(bool|float|int|string|null $value): string
     {
         if (is_bool($value)) {
             return $value ? 'in_stock' : 'out_of_stock';
@@ -505,7 +505,7 @@ class Maho_FeedManager_Model_Platform_Openai extends Maho_FeedManager_Model_Plat
     /**
      * Convert value to actual boolean for JSONL output
      */
-    protected function _toBool(mixed $value): bool
+    protected function _toBool(bool|float|int|string|null $value): bool
     {
         if (is_bool($value)) {
             return $value;

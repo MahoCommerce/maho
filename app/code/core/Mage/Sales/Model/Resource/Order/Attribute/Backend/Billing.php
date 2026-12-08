@@ -12,12 +12,9 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Billing extends Mage_Eav
 {
     /**
      * Perform operation before save
-     *
-     * @param \Maho\DataObject $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $billingAddressId = $object->getBillingAddressId();
         if (is_null($billingAddressId)) {
@@ -28,12 +25,9 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Billing extends Mage_Eav
 
     /**
      * Perform operation after save
-     *
-     * @param \Maho\DataObject $object
-     * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         $billingAddressId = false;
         foreach ($object->getAddressesCollection() as $address) {

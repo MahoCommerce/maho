@@ -74,8 +74,6 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract extends 
     /**
      * Rebuild index data by attribute id
      * If attribute is not indexable remove data by attribute
-     *
-     * @param int $attributeId
      */
     public function reindexAttribute(?int $attributeId, bool $isIndexable = true): Mage_Catalog_Model_Resource_Product_Indexer_Eav_Abstract
     {

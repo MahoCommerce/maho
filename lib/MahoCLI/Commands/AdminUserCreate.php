@@ -66,7 +66,7 @@ class AdminUserCreate extends BaseMahoCommand
 
         return $this->runUserAction(
             $output,
-            fn(\Mage_Admin_Service_User $service) => $service->save($user, $roleId),
+            fn(\Mage_Admin_Service_User $service): \Mage_Admin_Model_User => $service->save($user, $roleId),
             "User {$user->getUsername()} created with {$role->getName()} role",
         );
     }

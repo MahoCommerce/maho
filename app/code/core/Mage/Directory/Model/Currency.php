@@ -50,20 +50,13 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Get currency code
-     *
-     * @return string
      */
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->_getData('currency_code');
     }
 
-    /**
-     * Get currency code
-     *
-     * @return string
-     */
-    public function getCurrencyCode()
+    public function getCurrencyCode(): ?string
     {
         return $this->_getData('currency_code');
     }
@@ -82,7 +75,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * Currency Rates setter
      *
      * @param array<string, mixed> $rates Currency Rates
-     * @return $this
      */
     public function setRates(array $rates): static
     {
@@ -107,11 +99,9 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
 
     /**
      * Caller-set rates belong to the currency being replaced, so they do not carry over.
-     *
-     * @return $this
      */
     #[\Override]
-    public function setId($id): static
+    public function setId(mixed $id): static
     {
         $this->_rates = [];
         return parent::setId($id);
@@ -122,11 +112,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * Null means there is no rate to convert with, never a rate of one.
      *
-     * @param string|Mage_Directory_Model_Currency $toCurrency
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::getRate(), which names both currencies')]
-    public function getRate($toCurrency): ?float
+    public function getRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
     {
         $code = $this->_currencyCode($toCurrency);
 
@@ -140,11 +129,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * Null means there is no rate to convert with, never a rate of one.
      *
-     * @param string|Mage_Directory_Model_Currency $toCurrency
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::getAnyRate(), which names both currencies')]
-    public function getAnyRate($toCurrency): ?float
+    public function getAnyRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
     {
         $code = $this->_currencyCode($toCurrency);
 
@@ -163,15 +151,10 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
         return is_numeric($rate) && (float) $rate > 0 ? (float) $rate : null;
     }
 
-    /**
-     * @throws Mage_Core_Exception
-     */
-    protected function _currencyCode(mixed $toCurrency): string
+    protected function _currencyCode(Mage_Directory_Model_Currency|string $toCurrency): string
     {
         if ($toCurrency instanceof self) {
-            $toCurrency = $toCurrency->getCurrencyCode();
-        } elseif (!is_string($toCurrency)) {
-            throw Mage::exception('Mage_Directory', Mage::helper('directory')->__('Invalid target currency.'));
+            $toCurrency = (string) $toCurrency->getCurrencyCode();
         }
 
         return Mage::helper('directory')->normalizeCurrencyCode($toCurrency);
@@ -180,7 +163,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Convert price to currency format
      *
-     * @param float $price
      * @throws Mage_Core_Exception
      */
     #[\Deprecated(message: 'use Mage_Directory_Helper_Data::convert(), which names both currencies')]
@@ -208,7 +190,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     public function getFilter(): Mage_Directory_Model_Currency_Filter
     {
         if (!$this->_filter) {
-            $this->_filter = new Mage_Directory_Model_Currency_Filter($this->getCode());
+            $this->_filter = new Mage_Directory_Model_Currency_Filter((string) $this->getCode());
         }
 
         return $this->_filter;
@@ -217,12 +199,9 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
     /**
      * Format price to currency format
      *
-     * @param float $price
      * @param array{precision?: int, currency?: string} $options
-     * @param bool $includeContainer
-     * @param bool $addBrackets
      */
-    public function format($price, $options = [], $includeContainer = true, $addBrackets = false): string
+    public function format(?float $price, array $options = [], bool $includeContainer = true, ?bool $addBrackets = false): string
     {
         return $this->formatPrecision($price, 2, $options, $includeContainer, $addBrackets);
     }
@@ -253,7 +232,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @param float|int|string|null $price a number, also a localized string
      * @param null|array{precision?: int, currency?: string} $options
      */
-    public function formatTxt($price, ?array $options = []): string
+    public function formatTxt(float|int|string|null $price, ?array $options = []): string
     {
         if (!is_numeric($price)) {
             $price = Mage::app()->getLocale()->getNumber($price);
@@ -283,7 +262,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @return array<int, string>
      */
-    public function getConfigAllowCurrencies()
+    public function getConfigAllowCurrencies(): array
     {
         $allowedCurrencies = $this->_getResource()->getConfigCurrencies($this, self::XML_PATH_CURRENCY_ALLOW);
         $appBaseCurrencyCode = Mage::app()->getBaseCurrencyCode();
@@ -327,7 +306,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * @param array<string>|string $toCurrencies
      * @return ($currency is array ? array<string, array<string, float>> : array<string, float>)
      */
-    public function getCurrencyRates($currency, array|string $toCurrencies): array
+    public function getCurrencyRates(Mage_Directory_Model_Currency|array|string $currency, array|string $toCurrencies): array
     {
         if ($currency instanceof Mage_Directory_Model_Currency) {
             $currency = $currency->getCode();

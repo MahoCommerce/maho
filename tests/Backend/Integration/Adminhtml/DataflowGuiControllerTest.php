@@ -72,7 +72,7 @@ function dataflowGuiController(string $action, array $params = [], ?array $post 
         }
 
         #[\Override]
-        public function renderLayout($output = '')
+        public function renderLayout($output = ''): ?static
         {
             $this->rendered = true;
             return $this;

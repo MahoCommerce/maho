@@ -27,7 +27,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'total_qty' => Mage::helper('customersegmentation')->__('Total Items Quantity'),
@@ -109,7 +109,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
 
             case 'currency_code':
                 $options = Mage::getSingleton('directory/currency')->getConfigAllowCurrencies();
-                $options = array_map(fn($code) => ['value' => $code, 'label' => $code], $options);
+                $options = array_map(fn(string $code): array => ['value' => $code, 'label' => $code], $options);
                 break;
 
             case 'payment_method':
@@ -180,11 +180,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         return Mage::helper('customersegmentation')->__('Order') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $attributeOptions = $this->loadAttributeOptions()->getAttributeOption();
@@ -217,7 +214,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         };
     }
 
-    protected function buildOrderFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildOrderFieldCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         // Map attribute names to correct database field names
         $fieldMapping = [
@@ -240,7 +240,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildPaymentMethodCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildPaymentMethodCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['o' => $this->getOrderTable()], ['customer_id'])
@@ -253,7 +256,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildShippingMethodCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildShippingMethodCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['o' => $this->getOrderTable()], ['customer_id'])
@@ -265,7 +271,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildCouponCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildCouponCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['o' => $this->getOrderTable()], ['customer_id'])
@@ -277,7 +286,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildDaysSinceLastOrderCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildDaysSinceLastOrderCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
         $dateDiff = $adapter->getDateDiffSql("'{$currentDate}'", 'MAX(o.created_at)');
@@ -293,7 +305,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
     }
 
 
-    protected function buildAverageOrderCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildAverageOrderCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['o' => $this->getOrderTable()], ['customer_id'])
@@ -307,7 +322,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Order_Attributes extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildTotalOrderedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value, ?int $websiteId = null): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildTotalOrderedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value, ?int $websiteId = null): string
     {
         $subselect = $adapter->select()
             ->from(['o' => $this->getOrderTable()], ['customer_id'])

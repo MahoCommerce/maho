@@ -33,29 +33,21 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Table name for this attribute
-     *
-     * @var string
      */
-    protected $_table;
+    protected ?string $_table = null;
 
     /**
      * Name of the entity_id field for the value table of this attribute
-     *
-     * @var string
      */
-    protected $_entityIdField;
+    protected ?string $_entityIdField = null;
 
     /**
      * Default value for the attribute
-     *
-     * @var mixed
      */
-    protected $_defaultValue = null;
+    protected ?string $_defaultValue = null;
 
     /**
      * Set attribute instance
-     *
-     * @return $this
      */
     public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
     {
@@ -65,10 +57,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttribute()
+    public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_attribute;
     }
@@ -93,8 +83,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Get table name for the values of the attribute
-     *
-     * @return string
      */
     #[\Override]
     public function getTable(): ?string
@@ -165,32 +153,18 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
         return $this->_valueIds[$entity->getId()];
     }
 
-    /**
-     * Retrieve default value
-     *
-     * @return mixed
-     */
-    public function getDefaultValue()
+    public function getDefaultValue(): string
     {
-        if ($this->_defaultValue === null) {
-            if ($this->getAttribute()->getDefaultValue()) {
-                $this->_defaultValue = $this->getAttribute()->getDefaultValue();
-            } else {
-                $this->_defaultValue = '';
-            }
-        }
+        $this->_defaultValue ??= $this->getAttribute()->getDefaultValue() ?: '';
 
         return $this->_defaultValue;
     }
 
     /**
-     * Validate object
-     *
      * @param TModel $object
-     * @return $this|bool
      * @throws Mage_Eav_Exception|Mage_Core_Exception
      */
-    public function validate($object)
+    public function validate(Maho\DataObject $object): bool|static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = $object->getData($attrCode);
@@ -199,7 +173,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
         }
 
         //Validate serialized data
-        if (!Mage::helper('core/string')->validateSerializedObject($value)) {
+        if (is_string($value) && !Mage::helper('core/string')->validateSerializedObject($value)) {
             $label = $this->getAttribute()->getFrontend()->getLabel();
             throw Mage::exception(
                 'Mage_Eav',
@@ -228,25 +202,20 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * After load method
-     *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         return $this;
     }
 
     /**
-     * Before save method
-     *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object)
+    public function beforeSave(Maho\DataObject $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         if (!$object->hasData($attrCode) && $this->getDefaultValue()) {
@@ -257,37 +226,29 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * After save method
-     *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         return $this;
     }
 
     /**
-     * Before delete method
-     *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
-    public function beforeDelete($object): static
+    public function beforeDelete(Maho\DataObject $object): static
     {
         return $this;
     }
 
     /**
-     * After delete method
-     *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
-    public function afterDelete($object): static
+    public function afterDelete(Maho\DataObject $object): static
     {
         return $this;
     }

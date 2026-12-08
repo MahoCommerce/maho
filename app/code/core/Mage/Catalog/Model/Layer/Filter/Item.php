@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      *
      * @return Mage_Catalog_Model_Layer_Filter_Abstract
      */
-    public function getFilter()
+    public function getFilter(): object
     {
         $filter = $this->getData('filter');
         if (!is_object($filter)) {
@@ -92,7 +92,7 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
      * Reset value for a normal filter; the remaining selected values for a
      * multi-select filter, or the reset value when this was the last one.
      */
-    protected function _getRemovedValue(): mixed
+    protected function _getRemovedValue(): int|string|null
     {
         $filter = $this->getFilter();
         if (!$filter->isMultipleSelect()) {
@@ -109,8 +109,6 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
 
     /**
      * Get url for "clear" link
-     *
-     * @return false|string
      */
     public function getClearLinkUrl(): false|string
     {
@@ -130,18 +128,14 @@ class Mage_Catalog_Model_Layer_Filter_Item extends \Maho\DataObject
 
     /**
      * Get item filter name
-     *
-     * @return string
      */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->getFilter()->getName();
     }
 
     /**
      * Get item value as string
-     *
-     * @return string
      */
     public function getValueString(): ?string
     {

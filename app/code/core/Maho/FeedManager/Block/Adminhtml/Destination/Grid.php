@@ -26,7 +26,7 @@ class Maho_FeedManager_Block_Adminhtml_Destination_Grid extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('feedmanager/destination_collection');
         $this->setCollection($collection);
@@ -34,7 +34,7 @@ class Maho_FeedManager_Block_Adminhtml_Destination_Grid extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('destination_id', [
             'header' => $this->__('ID'),

@@ -15,8 +15,8 @@ declare(strict_types=1);
  */
 class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
 {
-    public $sessionIds = [];
-    protected $_currentSessId = null;
+    public mixed $sessionIds = [];
+    protected ?string $_currentSessId = null;
 
     #[\Override]
     public function start(?string $sessionName = null): self
@@ -66,8 +66,6 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Flag login as HTTP Basic Auth.
-     *
-     * @return $this
      */
     public function setIsInstaLogin(bool $isInstaLogin = true): static
     {
@@ -84,12 +82,9 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
     }
 
     /**
-     * @param string $username
-     * @param string $apiKey
-     * @return mixed
      * @throws Mage_Core_Exception
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey)
+    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $apiKey): Mage_Api_Model_User
     {
         $user = Mage::getModel('api/user')
             ->setSessid($this->getSessionId());
@@ -118,11 +113,7 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
         return $user;
     }
 
-    /**
-     * @param Mage_Api_Model_User|null $user
-     * @return $this
-     */
-    public function refreshAcl($user = null): static
+    public function refreshAcl(?Mage_Api_Model_User $user = null): static
     {
         $user ??= $this->getUser();
         if (!$user) {
@@ -140,10 +131,9 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Check current user permission on resource and privilege
      *
-     * @param   string $resource
      * @param   string $privilege
      */
-    public function isAllowed($resource, $privilege = null): bool
+    public function isAllowed(string $resource, mixed $privilege = null): bool
     {
         $user = $this->getUser();
         $acl = $this->getAcl();
@@ -168,10 +158,8 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      *  Check session expiration
-     *
-     * @param Mage_Api_Model_User $user
      */
-    public function isSessionExpired($user): bool
+    public function isSessionExpired(Mage_Api_Model_User $user): bool
     {
         if (!$user->getId()) {
             return true;
@@ -184,7 +172,7 @@ class Mage_Api_Model_Session extends Mage_Core_Model_Session_Abstract
      * @param string|false $sessId
      * @throws Mage_Core_Exception
      */
-    public function isLoggedIn($sessId = false): bool
+    public function isLoggedIn(mixed $sessId = false): bool
     {
         $userExists = $this->getUser() && $this->getUser()->getId();
 

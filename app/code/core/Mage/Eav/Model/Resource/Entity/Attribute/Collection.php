@@ -25,13 +25,13 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      *
      * @var bool|int
      */
-    protected $_addedStoreLabelsFlag = false;
+    protected bool|int|null $_addedStoreLabelsFlag = false;
 
     /**
      * Resource model initialization
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('eav/entity_attribute');
     }
@@ -58,8 +58,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Specify select columns which are used for load attribute values
-     *
-     * @return $this
      */
     public function useLoadDataFields(): static
     {
@@ -71,8 +69,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Specify attribute entity type filter
-     *
-     * @return $this
      */
     public function setEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $type): static
     {
@@ -97,10 +93,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Specify attribute set filter
      *
-     * @param int $setId
-     * @return $this
+     * @param int|array<int|string> $setId
      */
-    public function setAttributeSetFilter($setId): static
+    public function setAttributeSetFilter(array|int|string|null $setId): static
     {
         if (is_array($setId)) {
             if (!empty($setId)) {
@@ -128,7 +123,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * Result will be ordered by sort_order
      *
      * @param array<int|string> $setIds
-     * @return $this
      */
     public function setAttributeSetsFilter(array $setIds): static
     {
@@ -148,7 +142,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * Filter for selecting of attributes that is in all sets
      *
      * @param array<int|string> $setIds
-     * @return $this
      */
     public function setInAllAttributeSetsFilter(array $setIds): static
     {
@@ -175,8 +168,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Add filter which exclude attributes assigned to attribute set
-     *
-     * @return $this
      */
     public function setAttributeSetExcludeFilter(int $setId): static
     {
@@ -191,20 +182,15 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     }
 
     /**
-     * Exclude attributes filter
-     *
      * @param array<int|string> $attributes The attribute IDs
-     * @return $this
      */
-    public function setAttributesExcludeFilter($attributes): static
+    public function setAttributesExcludeFilter(array $attributes): static
     {
         return $this->addFieldToFilter('main_table.attribute_id', ['nin' => $attributes]);
     }
 
     /**
      * Filter by attribute group id
-     *
-     * @return $this
      */
     public function setAttributeGroupFilter(int $groupId): static
     {
@@ -220,8 +206,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Declare group by attribute id condition for collection select
-     *
-     * @return $this
      */
     #[\Deprecated(message: 'grouping by a joined alias is not strict-GROUP-BY safe; filter with a subquery instead')]
     public function addAttributeGrouping(): static
@@ -232,8 +216,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Specify "is_unique" filter as true
-     *
-     * @return $this
      */
     public function addIsUniqueFilter(): static
     {
@@ -242,8 +224,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Specify "is_unique" filter as false
-     *
-     * @return $this
      */
     public function addIsNotUniqueFilter(): static
     {
@@ -252,8 +232,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Specify filter to select just attributes with options
-     *
-     * @return $this
      */
     public function addHasOptionsFilter(): static
     {
@@ -274,8 +252,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Apply filter by attribute frontend input type
-     *
-     * @return $this
      */
     public function setFrontendInputTypeFilter(string $frontendInputType): static
     {
@@ -284,8 +260,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Flag for adding information about attributes sets to result
-     *
-     * @return $this
      */
     public function addSetInfo(bool $flag = true): static
     {
@@ -295,8 +269,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Ad information about attribute sets to collection result data
-     *
-     * @return $this
      */
     protected function _addSetInfo(): static
     {
@@ -345,8 +317,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Ad information about attribute sets to collection result data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoadData(): static
@@ -360,7 +330,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
      * Specify collection attribute codes filter
      *
      * @param string|array<string> $code
-     * @return $this
      */
     public function setCodeFilter(array|string $code): static
     {
@@ -376,9 +345,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
 
     /**
      * Add store label to attribute by specified store id
-     *
-     * @param int $storeId
-     * @return $this
      */
     public function addStoreLabel(?int $storeId): static
     {

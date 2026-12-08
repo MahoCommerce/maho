@@ -191,15 +191,13 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
      * authored and resolved on output; constraining what content directives may do is a separate,
      * platform-wide concern.
      *
-     * @param string|null $content
      * @param bool $applyLinkFilter also run linkFilter(), forcing target="_blank" on every link —
      *                              appropriate for article-style content, not for content whose
      *                              links are internal navigation
      * @param \Maho\Filter\Template|null $renderer the processor that will render this content
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function filterPreservingDirectives($content, $applyLinkFilter = false, $renderer = null)
+    public function filterPreservingDirectives(?string $content, bool $applyLinkFilter = false, ?Maho\Filter\Template $renderer = null): string
     {
         $directives = [];
         $masked = (string) $content;
@@ -370,11 +368,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
         return $count;
     }
 
-    /**
-     * Add expression
-     *
-     * @return $this
-     */
     public function addExpression(string $expression): static
     {
         if (!in_array($expression, $this->_expressions)) {
@@ -384,8 +377,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
     }
 
     /**
-     * Set expressions
-     *
      * @param list<string> $expressions
      */
     public function setExpressions(array $expressions): static

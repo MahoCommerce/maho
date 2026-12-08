@@ -18,8 +18,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Load configuration values into xml config object
-     *
-     * @return $this
      */
     public function loadToXml(Mage_Core_Model_Config $xmlConfig, ?string $condition = null): static
     {
@@ -142,16 +140,7 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
         return $this;
     }
 
-    /**
-     * Save config value
-     *
-     * @param string $path
-     * @param string $value
-     * @param string $scope
-     * @param int $scopeId
-     * @return $this
-     */
-    public function saveConfig($path, $value, $scope, ?int $scopeId): static
+    public function saveConfig(string $path, string $value, string $scope, ?int $scopeId): static
     {
         $writeAdapter = $this->_getWriteAdapter();
         $select = $writeAdapter->select()
@@ -177,11 +166,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
         return $this;
     }
 
-    /**
-     * Delete config value
-     *
-     * @return $this
-     */
     public function deleteConfig(string $path, string $scope, int $scopeId): static
     {
         $adapter = $this->_getWriteAdapter();
@@ -193,12 +177,7 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
         return $this;
     }
 
-    /**
-     * Get config value
-     *
-     * @return string|false
-     */
-    public function getConfig(string $path, string $scope, int $scopeId)
+    public function getConfig(string $path, string $scope, int $scopeId): false|string|null
     {
         $readAdapter = $this->_getReadAdapter();
         $select = $readAdapter->select()

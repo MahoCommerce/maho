@@ -45,7 +45,7 @@ class Maho_ContentVersion_Helper_Data extends Mage_Core_Helper_Abstract
 
         // Skip if nothing meaningful has changed
         if ($hasOrigData) {
-            $changed = array_any($snapshot, fn($origValue, $field) => $model->getData($field) != $origValue);
+            $changed = array_any($snapshot, fn(mixed $origValue, string $field): bool => $model->getData($field) != $origValue);
             if (!$changed) {
                 return;
             }

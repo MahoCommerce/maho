@@ -17,7 +17,7 @@ $eavResource = Mage::getResourceModel('catalog/eav_attribute');
 $multiSelectAttributeCodes = $eavResource->getAttributeCodesByFrontendType('multiselect');
 
 foreach ($multiSelectAttributeCodes as $attributeCode) {
-    /** @var Mage_Catalog_Model_Resource_Eav_Attribute $attribute */
+    /** @var array<string, mixed>|false $attribute */
     $attribute = $installer->getAttribute('catalog_product', $attributeCode);
     if ($attribute) {
         $attributeTable = $installer->getAttributeTable('catalog_product', $attributeCode);

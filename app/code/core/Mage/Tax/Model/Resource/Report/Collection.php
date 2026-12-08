@@ -70,8 +70,6 @@ class Mage_Tax_Model_Resource_Report_Collection extends Mage_Sales_Model_Resourc
 
     /**
      * Add selected data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static

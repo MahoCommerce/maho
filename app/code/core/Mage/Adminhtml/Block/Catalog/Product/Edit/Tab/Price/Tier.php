@@ -34,8 +34,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Admi
     }
 
     /**
-     * Sort values
-     *
      * @param array<array-key, PriceRow> $data
      * @return list<PriceRow>
      */
@@ -70,8 +68,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Tier extends Mage_Admi
     /**
      * Prepare global layout
      * Add "Add tier" button to layout
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

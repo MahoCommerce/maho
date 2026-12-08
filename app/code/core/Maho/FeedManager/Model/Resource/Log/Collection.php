@@ -16,17 +16,11 @@ class Maho_FeedManager_Model_Resource_Log_Collection extends Mage_Core_Model_Res
         $this->_init('feedmanager/log');
     }
 
-    /**
-     * Filter by feed
-     */
     public function addFeedFilter(int $feedId): self
     {
         return $this->addFieldToFilter('feed_id', $feedId);
     }
 
-    /**
-     * Filter by status
-     */
     public function addStatusFilter(string $status): self
     {
         return $this->addFieldToFilter('status', $status);

@@ -68,7 +68,7 @@ class Mage_Adminhtml_Cms_WysiwygController extends Mage_Adminhtml_Controller_Act
                     continue;
                 }
                 $text = (string) ($msg['message'] ?? '');
-                $skip = array_any($ignoreList, fn(string $needle) => str_contains($text, $needle));
+                $skip = array_any($ignoreList, fn(string $needle): bool => str_contains($text, $needle));
                 if ($skip) {
                     $ignoredCount++;
                     continue;
@@ -171,7 +171,7 @@ class Mage_Adminhtml_Cms_WysiwygController extends Mage_Adminhtml_Controller_Act
      * the public stylesheets of the storefront.
      */
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         if (in_array($this->getRequest()->getActionName(), ['sanitizePreview', 'renderDirectives', 'classCheck'], true)) {
             return Mage::getSingleton('admin/session')->isLoggedIn();

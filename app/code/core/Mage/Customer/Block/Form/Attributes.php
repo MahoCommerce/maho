@@ -135,8 +135,11 @@ class Mage_Customer_Block_Form_Attributes extends Mage_Core_Block_Template
 
     /**
      * Return the value of an attribute: the posted value that the session kept, or the value of the entity.
+     * A multiselect value can be a list of option IDs.
+     *
+     * @return list<string>|bool|float|int|string|null
      */
-    public function getValue(Mage_Customer_Model_Attribute $attribute): mixed
+    public function getValue(Mage_Customer_Model_Attribute $attribute): array|bool|float|int|string|null
     {
         $code = $attribute->getAttributeCode();
         $values = $this->getData('values');

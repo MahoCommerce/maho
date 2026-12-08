@@ -16,7 +16,7 @@ declare(strict_types=1);
 class Maho_FeedManager_Model_Writer_Xml implements Maho_FeedManager_Model_Writer_WriterInterface
 {
     /** @var resource|null */
-    protected $_handle = null;
+    protected mixed $_handle = null;
     protected ?Maho_FeedManager_Model_Platform_AdapterInterface $_platform = null;
     protected string $_itemElement = 'item';
     /** @var array<string, string> */

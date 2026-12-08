@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Grid extends Mage_Adminh
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $priceRule = Mage::registry('current_promo_quote_rule');
 
@@ -39,8 +39,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Grid extends Mage_Adminh
 
     /**
      * Define grid columns
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -86,8 +84,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Grid extends Mage_Adminh
 
     /**
      * Configure grid mass actions
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static
@@ -107,9 +103,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Grid extends Mage_Adminh
         return $this;
     }
 
-    /**
-     * Get grid url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

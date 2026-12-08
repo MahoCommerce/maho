@@ -83,8 +83,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Calculate item price including/excluding tax, row total including/excluding tax
      * and subtotal including/excluding tax.
      * Determine discount price if needed
-     *
-     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address): static
@@ -151,8 +149,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Calculate item price and row total with configured rounding level
-     *
-     * @return $this
      */
     protected function _processItem(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $taxRequest): static
     {
@@ -174,8 +170,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Calculate item price and row total including/excluding tax based on unit price rounding level
-     *
-     * @return $this
      */
     protected function _unitBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): static
     {
@@ -307,8 +301,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Calculate item price and row total including/excluding tax based on row total price rounding level
-     *
-     * @return $this
      */
     protected function _rowBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): static
     {
@@ -449,8 +441,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
     /**
      * Calculate item price and row total including/excluding tax based on total price rounding level
-     *
-     * @return $this
      */
     protected function _totalBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): static
     {

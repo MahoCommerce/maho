@@ -57,19 +57,11 @@ class Mage_Wishlist_Model_Resource_Wishlist extends Mage_Core_Model_Resource_Db_
         return $this;
     }
 
-    /**
-     * Getter for customer ID field name
-     */
     public function getCustomerIdFieldName(): string
     {
         return $this->_customerIdFieldName;
     }
 
-    /**
-     * Setter for customer ID field name
-     *
-     * @return $this
-     */
     public function setCustomerIdFieldName(string $fieldName): static
     {
         $this->_customerIdFieldName = $fieldName;

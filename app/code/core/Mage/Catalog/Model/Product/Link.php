@@ -39,36 +39,24 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
         $this->_init('catalog/product_link');
     }
 
-    /**
-     * @return $this
-     */
     public function useRelatedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_RELATED);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function useGroupedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_GROUPED);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function useUpSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_UPSELL);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function useCrossSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_CROSSSELL);
@@ -77,11 +65,8 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve table name for attribute type
-     *
-     * @param   string $type
-     * @return  string
      */
-    public function getAttributeTypeTable($type)
+    public function getAttributeTypeTable(string $type): string
     {
         return $this->_getResource()->getAttributeTypeTable($type);
     }
@@ -95,9 +80,6 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
             ->setLinkModel($this);
     }
 
-    /**
-     * Retrieve link collection
-     */
     public function getLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         return Mage::getResourceModel('catalog/product_link_collection')
@@ -113,9 +95,6 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
         return $this->_getResource()->getAttributesByType($type);
     }
 
-    /**
-     * Save data for product relations
-     */
     public function saveProductRelations(Mage_Catalog_Model_Product $product): static
     {
         $data = $product->getRelatedLinkData();
@@ -135,8 +114,6 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Save grouped product relation links
-     *
-     * @return $this
      */
     public function saveGroupedLinks(Mage_Catalog_Model_Product $product): static
     {

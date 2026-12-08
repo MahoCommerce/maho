@@ -72,7 +72,6 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
      * Processing object before save data
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -88,9 +87,10 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
      *
      * @return integer
      */
-    public function getIsGlobal()
+    public function getIsGlobal(): ?int
     {
-        return $this->_getData('is_global');
+        $value = $this->getData('is_global');
+        return $value === null ? null : (int) $value;
     }
 
     /**

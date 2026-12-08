@@ -42,8 +42,6 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
 
     /**
      * Collect and get rates
-     *
-     * @return false|Mage_Shipping_Model_Rate_Result
      */
     #[\Override]
     public function collectRates(Mage_Shipping_Model_Rate_Request $request): false|Mage_Shipping_Model_Rate_Result

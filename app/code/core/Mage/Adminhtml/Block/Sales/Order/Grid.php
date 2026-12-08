@@ -27,16 +27,13 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
         $this->_enableEntityNavigation = true;
     }
 
-    /**
-     * Retrieve collection class
-     */
     protected function _getCollectionClass(): string
     {
         return 'sales/order_grid_collection';
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel($this->_getCollectionClass());
         $this->setCollection($collection);
@@ -47,7 +44,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('real_order_id', [
             'header' => Mage::helper('sales')->__('Order #'),
@@ -143,7 +140,6 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
     /**
      * Add link to RSS feed when enabled for filtered store-view
      *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     public function addRssFeedLink(): static
@@ -166,9 +162,6 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareMassaction(): static
     {

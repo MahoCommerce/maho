@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 interface Mage_Payment_Model_Billing_Agreement_MethodInterface
 {
-    /**
-     * Init billing agreement
-     */
     public function initBillingAgreementToken(Mage_Payment_Model_Billing_AgreementAbstract $agreement): static;
 
     /**
@@ -29,8 +26,5 @@ interface Mage_Payment_Model_Billing_Agreement_MethodInterface
      */
     public function placeBillingAgreement(Mage_Payment_Model_Billing_AgreementAbstract $agreement): static;
 
-    /**
-     * Update billing agreement status
-     */
     public function updateBillingAgreementStatus(Mage_Payment_Model_Billing_AgreementAbstract $agreement): static;
 }

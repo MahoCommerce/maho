@@ -101,6 +101,6 @@ class Mage_Sitemap_Model_Robots_Document
 
     public function hasAgent(string $agent): bool
     {
-        return array_any($this->groups, fn(\Mage_Sitemap_Model_Robots_Group $group) => $group->hasAgent($agent));
+        return array_any($this->groups, fn(\Mage_Sitemap_Model_Robots_Group $group): bool => $group->hasAgent($agent));
     }
 }

@@ -19,10 +19,8 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
 {
     /**
      * Flag code
-     *
-     * @var string
      */
-    protected $_flagCode;
+    protected ?string $_flagCode = null;
 
     /**
      * Init resource model
@@ -38,7 +36,7 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (is_null($this->_flagCode)) {
             Mage::throwException(Mage::helper('core')->__('Please define flag code.'));
@@ -50,12 +48,7 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
         return parent::_beforeSave();
     }
 
-    /**
-     * Retrieve flag data
-     *
-     * @return mixed
-     */
-    public function getFlagData()
+    public function getFlagData(): mixed
     {
         if ($this->hasFlagData()) {
             return Mage::helper('core/string')->unserialize($this->getData('flag_data'));
@@ -63,13 +56,7 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
         return null;
     }
 
-    /**
-     * Set flag data
-     *
-     * @param mixed $value
-     * @return $this
-     */
-    public function setFlagData($value): static
+    public function setFlagData(mixed $value): static
     {
         return $this->setData('flag_data', Mage::helper('core')->jsonEncode($value));
     }

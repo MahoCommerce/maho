@@ -124,9 +124,6 @@ class Mage_Adminhtml_Checkout_AgreementController extends Mage_Adminhtml_Control
         $this->_redirectReferer();
     }
 
-    /**
-     * Initialize action
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

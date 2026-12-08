@@ -17,7 +17,7 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
      *
      * @var Mage_Payment_Model_Method_Abstract|null
      */
-    protected $_paymentMethodInstance = null;
+    protected false|Mage_Payment_Model_Method_Abstract|null $_paymentMethodInstance = null;
 
     /**
      * Billing Agreement Errors
@@ -46,12 +46,7 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
      */
     abstract public function cancel(): static;
 
-    /**
-     * Retrieve payment method instance
-     *
-     * @return Mage_Payment_Model_Method_Abstract|null
-     */
-    public function getPaymentMethodInstance()
+    public function getPaymentMethodInstance(): Mage_Payment_Model_Method_Abstract|false
     {
         $this->_paymentMethodInstance ??= Mage::helper('payment')->getMethodInstance($this->getMethodCode());
         if ($this->_paymentMethodInstance) {
@@ -66,7 +61,7 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
     public function isValid(): bool
     {
         $this->_errors = [];
-        if (is_null($this->getPaymentMethodInstance()) || !$this->getPaymentMethodInstance()->getCode()) {
+        if (!$this->getPaymentMethodInstance() || !$this->getPaymentMethodInstance()->getCode()) {
             $this->_errors[] = Mage::helper('payment')->__('Payment method code is not set.');
         }
         if (!$this->getReferenceId()) {
@@ -79,10 +74,9 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
      * Before save, it's overridden just to make data validation on before save event
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->isValid()) {
             return parent::_beforeSave();

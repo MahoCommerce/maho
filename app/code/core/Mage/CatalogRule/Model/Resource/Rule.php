@@ -40,17 +40,13 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * App instance
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App} $args
@@ -73,7 +69,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * Add customer group ids and website ids to rule data after load
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $object->setData('customer_group_ids', (array) $this->getCustomerGroupIds((int) $object->getId()));
         $object->setData('website_ids', (array) $this->getWebsiteIds((int) $object->getId()));
@@ -84,8 +80,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Bind catalog rule to customer group(s) and website(s).
      * Update products which are matched for rule.
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -208,7 +202,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * Update products which are matched for rule
      *
      * @throws Exception
-     * @return $this
      */
     public function updateRuleProductData(Mage_CatalogRule_Model_Rule $rule): static
     {
@@ -260,8 +253,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Remove catalog rules product prices for specified date range and product
-     *
-     * @return $this
      */
     public function removeCatalogPricesForDateRange(int|string $fromDate, int|string $toDate, ?int $productId = null): static
     {
@@ -296,8 +287,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Delete old price rules data
-     *
-     * @return $this
      */
     public function deleteOldData(string $date, ?int $productId = null): static
     {
@@ -405,10 +394,7 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
      * If from date is not defined - will be used previous day by UTC
      * If to date is not defined - will be used next day by UTC
      *
-     * @param int|Mage_Catalog_Model_Product $product
-     *
      * @throws Exception
-     * @return $this
      */
     public function applyAllRules(int|Mage_Catalog_Model_Product|null $product = null): static
     {
@@ -418,8 +404,6 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
 
     /**
      * Run reindex
-     *
-     * @param int|Mage_Catalog_Model_Product $product
      */
     protected function _reindexCatalogRule(int|Mage_Catalog_Model_Product|null $product = null): void
     {
@@ -447,13 +431,8 @@ class Mage_CatalogRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abst
     /**
      * Get catalog rules product price for specific date, website and
      * customer group
-     *
-     * @param int|string|DateTimeInterface $date
-     * @param int $wId
-     * @param int $gId
-     * @param int $pId
      */
-    public function getRulePrice($date, $wId, $gId, $pId): float|bool
+    public function getRulePrice(DateTimeInterface|int|string $date, ?int $wId, ?int $gId, int|string|null $pId): float|false
     {
         if ($pId === null) {
             return false;

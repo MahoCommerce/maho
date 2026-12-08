@@ -30,19 +30,14 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Customer Wishlist instance
-     *
-     * @var Mage_Wishlist_Model_Wishlist|null
      */
-    protected $_wishlist = null;
+    protected ?Mage_Wishlist_Model_Wishlist $_wishlist = null;
 
     /**
      * Wishlist Items Collection
      */
     protected ?Mage_Wishlist_Model_Resource_Item_Collection $_wishlistItemCollection = null;
 
-    /**
-     * Retrieve customer session
-     */
     protected function _getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
@@ -58,25 +53,17 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    protected function _getCurrentCustomer()
+    protected function _getCurrentCustomer(): ?Mage_Customer_Model_Customer
     {
         return $this->getCustomer();
     }
 
-    /**
-     * Set current customer
-     */
     public function setCustomer(Mage_Customer_Model_Customer $customer): void
     {
         $this->_currentCustomer = $customer;
     }
 
-    /**
-     * Retrieve current customer
-     */
     public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (!$this->_currentCustomer && $this->_getCustomerSession()->isLoggedIn()) {
@@ -90,7 +77,7 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return Mage_Wishlist_Model_Wishlist
      */
-    public function getWishlist()
+    public function getWishlist(): ?Mage_Wishlist_Model_Wishlist
     {
         if (is_null($this->_wishlist)) {
             if (Mage::registry('shared_wishlist')) {
@@ -110,8 +97,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Retrieve wishlist item count (include config settings)
      * Used in top link menu only
-     *
-     * @return int
      */
     public function getItemCount(): ?int
     {
@@ -131,17 +116,11 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_getCustomerSession()->getWishlistItemCount();
     }
 
-    /**
-     * Create wishlist item collection
-     */
     protected function _createWishlistItemCollection(): \Mage_Wishlist_Model_Resource_Item_Collection
     {
         return $this->getWishlist()->getItemsCollection();
     }
 
-    /**
-     * Retrieve wishlist items collection
-     */
     public function getWishlistItemCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         $this->_wishlistItemCollection ??= $this->_createWishlistItemCollection();
@@ -150,11 +129,8 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Item Store for URL
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @return Mage_Core_Model_Store
      */
-    protected function _getUrlStore($item)
+    protected function _getUrlStore(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|string $item): Mage_Core_Model_Store
     {
         $storeId = null;
         $product = null;
@@ -201,8 +177,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve url for adding product to wishlist
-     *
-     * @param int $itemId
      */
     public function getMoveFromCartUrl(int|string|null $itemId): string
     {
@@ -214,7 +188,7 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getUpdateUrl($item): string|false
+    public function getUpdateUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|null $item): string|false
     {
         $itemId = null;
         if ($item instanceof Mage_Catalog_Model_Product) {
@@ -307,9 +281,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->isAllow() && $this->getCustomer();
     }
 
-    /**
-     * Retrieve customer name
-     */
     public function getCustomerName(): ?string
     {
         $customer = $this->_getCurrentCustomer();
@@ -319,9 +290,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         return null;
     }
 
-    /**
-     * Retrieve RSS URL
-     */
     public function getRssUrl(?int $wishlistId = null): string
     {
         $params = [];
@@ -342,9 +310,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         );
     }
 
-    /**
-     * Is allow RSS
-     */
     public function isRssAllow(): bool
     {
         return Mage::getStoreConfigFlag('rss/wishlist/active');
@@ -370,8 +335,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate count of wishlist items and put value to customer session.
      * Method called after wishlist modifications and trigger 'wishlist_items_renewed' event.
      * Depends from configuration.
-     *
-     * @return $this
      */
     public function calculate(): static
     {
@@ -396,12 +359,10 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Should display item quantities in my wishlist link
-     *
-     * @return bool
      */
-    public function isDisplayQty()
+    public function isDisplayQty(): bool
     {
-        return Mage::getStoreConfig(self::XML_PATH_WISHLIST_LINK_USE_QTY);
+        return Mage::getStoreConfigFlag(self::XML_PATH_WISHLIST_LINK_USE_QTY);
     }
 
     /**

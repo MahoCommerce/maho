@@ -30,9 +30,6 @@ class Mage_CatalogRule_Model_Action_Index_Refresh_Row extends Mage_CatalogRule_M
     #[\Override]
     protected function _prepareGroupWebsite(int $timestamp): void {}
 
-    /**
-     * Prepare temporary data
-     */
     #[\Override]
     protected function _prepareTemporarySelect(Mage_Core_Model_Website $website): \Maho\Db\Select
     {
@@ -40,9 +37,6 @@ class Mage_CatalogRule_Model_Action_Index_Refresh_Row extends Mage_CatalogRule_M
         return $select->where('rp.product_id IN (?)', $this->_productId);
     }
 
-    /**
-     * Remove old index data
-     */
     #[\Override]
     protected function _removeOldIndexData(Mage_Core_Model_Website $website): void
     {

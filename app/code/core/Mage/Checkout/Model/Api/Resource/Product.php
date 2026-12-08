@@ -26,7 +26,7 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
      * @param  int|string $store
      * @param  string $identifierType
      */
-    protected function _getProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
+    protected function _getProduct(mixed $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         return Mage::helper('catalog/product')->getProduct(
             $productId,
@@ -37,10 +37,8 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
 
     /**
      * Get request for product add to cart procedure
-     *
-     * @param   mixed $requestInfo
      */
-    protected function _getProductRequest($requestInfo): \Maho\DataObject
+    protected function _getProductRequest(mixed $requestInfo): \Maho\DataObject
     {
         if ($requestInfo instanceof \Maho\DataObject) {
             $request = $requestInfo;
@@ -79,13 +77,6 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
          */
         if (is_string($cartCandidates)) {
             throw Mage::throwException($cartCandidates);
-        }
-
-        /**
-         * If prepare process return one object
-         */
-        if (!is_array($cartCandidates)) {
-            $cartCandidates = [$cartCandidates];
         }
 
         /** @var Mage_Sales_Model_Quote_Item|null $item */

@@ -20,12 +20,9 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Add sidebar conditions to collection
-     *
-     * @param Mage_Wishlist_Model_Resource_Item_Collection $collection
-     * @return $this
      */
     #[\Override]
-    protected function _prepareCollection($collection): static
+    protected function _prepareCollection(Mage_Wishlist_Model_Resource_Item_Collection $collection): static
     {
         $collection->setCurPage(1)
             ->setPageSize(3)
@@ -37,11 +34,9 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Prepare before to html
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getItemCount()) {
             return parent::_toHtml();
@@ -52,11 +47,9 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Retrieve Wishlist Product Items collection
-     *
-     * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
     #[\Override]
-    public function getWishlistItems()
+    public function getWishlistItems(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         if (is_null($this->_collection)) {
             $this->_collection = clone $this->_createWishlistItemCollection();
@@ -69,8 +62,6 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
 
     /**
      * Return wishlist items count
-     *
-     * @return int
      */
     public function getItemCount(): ?int
     {
@@ -87,8 +78,6 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
     }
 
     /**
-     * Retrieve cache tags
-     *
      * @return array<int, string>
      */
     #[\Override]

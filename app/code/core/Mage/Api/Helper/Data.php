@@ -36,7 +36,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Object $obj - Link to Object
      */
-    public function wsiArrayUnpacker(&$obj): void
+    public function wsiArrayUnpacker(mixed &$obj): void
     {
         if (is_object($obj)) {
             $modifiedKeys = $this->clearWsiFootprints($obj);
@@ -67,7 +67,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Object|array $obj - Link to Object
      */
-    public function v2AssociativeArrayUnpacker(&$obj): bool
+    public function v2AssociativeArrayUnpacker(mixed &$obj): bool
     {
         if (is_object($obj)
             && property_exists($obj, 'key')
@@ -108,7 +108,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Mixed $mixed A link to variable that may contain associative array.
      */
-    public function associativeArrayUnpack(&$mixed): void
+    public function associativeArrayUnpack(mixed &$mixed): void
     {
         if (is_array($mixed)) {
             $tmpArr = [];
@@ -143,7 +143,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @param Object $obj - Link to Object
      */
-    public function clearWsiFootprints(&$obj): array
+    public function clearWsiFootprints(object &$obj): array
     {
         $modifiedKeys = [];
 
@@ -166,13 +166,12 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * For the WSI, generates an response object.
      *
      * @param mixed $mixed - Link to Object
-     * @return mixed
      */
-    public function wsiArrayPacker($mixed)
+    public function wsiArrayPacker(mixed $mixed): mixed
     {
         if (is_array($mixed)) {
             $arrKeys = array_keys($mixed);
-            $isDigit = array_any($arrKeys, fn(int|string $key) => is_int($key));
+            $isDigit = array_any($arrKeys, fn(int|string $key): bool => is_int($key));
             if ($isDigit) {
                 $mixed = $this->packArrayToObject($mixed);
             } else {
@@ -202,10 +201,9 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Convert objects and arrays to array recursively
      *
-     * @param array|object $data
      * @param-out array $data
      */
-    public function toArray(&$data): void
+    public function toArray(array|object &$data): void
     {
         if (is_object($data)) {
             $data = get_object_vars($data);
@@ -222,10 +220,9 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Parse filters and format them to be applicable for collection filtration
      *
-     * @param null|object|array $filters
      * @param array $fieldsMap Map of field names in format: ['field_name_in_filter' => 'field_name_in_db']
      */
-    public function parseFilters($filters, $fieldsMap = null): array
+    public function parseFilters(array|object|null $filters, mixed $fieldsMap = null): array
     {
         // if filters are used in SOAP they must be represented in array format to be used for collection filtration
         if (is_object($filters)) {
@@ -301,7 +298,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
      * @param string $conditionValue
      * @param-out string|array $conditionValue
      */
-    public function formatFilterConditionValue($conditionOperator, &$conditionValue): void
+    public function formatFilterConditionValue(mixed $conditionOperator, mixed &$conditionValue): void
     {
         if (is_string($conditionOperator) && in_array($conditionOperator, ['in', 'nin', 'finset'])
             && is_string($conditionValue)
@@ -319,14 +316,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
         return 'wsdl_config_global_' . md5($this->getServiceUrl('*/*/*'));
     }
 
-    /**
-     * Get service url
-     *
-     * @param string|null $routePath
-     * @param array|null $routeParams
-     * @param bool $htmlSpecialChars
-     */
-    public function getServiceUrl($routePath = null, $routeParams = null, $htmlSpecialChars = false): string
+    public function getServiceUrl(?string $routePath = null, ?array $routeParams = null, bool $htmlSpecialChars = false): string
     {
         $request = Mage::app()->getRequest();
         $routeParams ??= [];

@@ -22,18 +22,12 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Info extends Mage_Ad
         $this->setTemplate('sales/billing/agreement/view/tab/info.phtml');
     }
 
-    /**
-     * Return Tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return $this->__('General Information');
     }
 
-    /**
-     * Return Tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {
@@ -41,8 +35,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Info extends Mage_Ad
     }
 
     /**
-     * Can show tab in tabs
-     *
      * @return true
      */
     #[\Override]
@@ -64,21 +56,17 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Info extends Mage_Ad
 
     /**
      * Retrieve billing agreement model
-     *
-     * @return Mage_Sales_Model_Billing_Agreement
      */
-    protected function _getBillingAgreement()
+    protected function _getBillingAgreement(): ?Mage_Sales_Model_Billing_Agreement
     {
         return Mage::registry('current_billing_agreement');
     }
 
     /**
      * Set data to block
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $agreement = $this->_getBillingAgreement();
         $this->setReferenceId($agreement->getReferenceId());

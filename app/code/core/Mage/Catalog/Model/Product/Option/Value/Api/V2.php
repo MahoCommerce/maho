@@ -17,10 +17,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      * Retrieve values from specified option
      *
      * @param string $optionId
-     * @param int|string|null $store
      */
     #[\Override]
-    public function items($optionId, $store = null): array
+    public function items(mixed $optionId, string|int|null $store = null): array
     {
         $result = parent::items($optionId, $store);
         foreach ($result as $key => $optionValue) {
@@ -31,12 +30,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
 
     /**
      * Retrieve specified option value info
-     *
-     * @param string $valueId
-     * @param int|string|null $store
      */
     #[\Override]
-    public function info($valueId, $store = null): array
+    public function info(string $valueId, string|int|null $store = null): array
     {
         return Mage::helper('api')->wsiArrayPacker(
             parent::info($valueId, $store),
@@ -45,13 +41,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
 
     /**
      * Add new values to select option
-     *
-     * @param string $optionId
-     * @param array $data
-     * @param int|string|null $store
      */
     #[\Override]
-    public function add($optionId, $data, $store = null): bool
+    public function add(string $optionId, array|\stdClass $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::add($optionId, $data, $store);
@@ -62,10 +54,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
      *
      * @param string $valueId
      * @param array $data
-     * @param int|string|null $store
      */
     #[\Override]
-    public function update($valueId, $data, $store = null): bool
+    public function update(mixed $valueId, mixed $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::update($valueId, $data, $store);
@@ -73,11 +64,9 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
 
     /**
      * Delete value from select option
-     *
-     * @param int $valueId
      */
     #[\Override]
-    public function remove($valueId): bool
+    public function remove(int $valueId): bool
     {
         return parent::remove($valueId);
     }

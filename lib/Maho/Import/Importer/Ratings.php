@@ -42,7 +42,7 @@ class Ratings extends AbstractImporter
             }
             $row['store_ids'] = ($row['stores'] ?? '') === ''
                 ? $this->allStoreIds()
-                : array_map(fn(string $code): int => $this->at($file, $line, fn() => $this->resolver->storeId(trim($code))), explode('|', $row['stores']));
+                : array_map(fn(string $code): int => $this->at($file, $line, fn(): int => $this->resolver->storeId(trim($code))), explode('|', $row['stores']));
             $rows[$line] = $row;
         }
         return $rows;

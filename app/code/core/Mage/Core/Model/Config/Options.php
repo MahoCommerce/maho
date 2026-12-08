@@ -47,95 +47,66 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     }
 
     /**
-     * @param string $type
-     * @return mixed
      * @throws Mage_Core_Exception
      */
-    public function getDir($type)
+    public function getDir(string $type): string
     {
         $method = 'get' . ucwords($type) . 'Dir';
         $dir = $this->$method();
         if (!$dir) {
             throw Mage::exception('Mage_Core', 'Invalid dir type requested: ' . $type);
         }
-        return $dir;
+        return (string) $dir;
     }
 
-    /**
-     * @return string
-     */
-    public function getAppDir()
+    public function getAppDir(): ?string
     {
         //return $this->getDataSetDefault('app_dir', Mage::getRoot());
         return $this->_data['app_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getBaseDir()
+    public function getBaseDir(): ?string
     {
         //return $this->getDataSetDefault('base_dir', dirname($this->getAppDir()));
         return $this->_data['base_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getCodeDir()
+    public function getCodeDir(): ?string
     {
         //return $this->getDataSetDefault('code_dir', $this->getAppDir().DS.'code');
         return $this->_data['code_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getDesignDir()
+    public function getDesignDir(): ?string
     {
         //return $this->getDataSetDefault('design_dir', $this->getAppDir().DS.'design');
         return $this->_data['design_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getEtcDir()
+    public function getEtcDir(): ?string
     {
         return $this->_data['etc_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getLibDir()
+    public function getLibDir(): ?string
     {
         //return $this->getDataSetDefault('lib_dir', $this->getBaseDir().DS.'lib');
         return $this->_data['lib_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getLocaleDir()
+    public function getLocaleDir(): ?string
     {
         //return $this->getDataSetDefault('locale_dir', $this->getAppDir().DS.'locale');
         return $this->_data['locale_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getMediaDir()
+    public function getMediaDir(): ?string
     {
         //return $this->getDataSetDefault('media_dir', $this->getBaseDir().DS.'media');
         return $this->_data['media_dir'];
     }
 
-    /**
-     * @return string
-     */
-    public function getSkinDir()
+    public function getSkinDir(): ?string
     {
         //return $this->getDataSetDefault('skin_dir', $this->getBaseDir().DS.'skin');
         return $this->_data['skin_dir'];
@@ -147,10 +118,9 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getVarDir()
+    public function getVarDir(): ?string
     {
         //$dir = $this->getDataSetDefault('var_dir', $this->getBaseDir().DS.'var');
         $dir = $this->_data['var_dir'] ?? ($this->_data['base_dir'] . DS . self::VAR_DIRECTORY);
@@ -164,10 +134,9 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Exception
      */
-    public function getTmpDir()
+    public function getTmpDir(): ?string
     {
         //$dir = $this->getDataSetDefault('tmp_dir', $this->getVarDir().DS.'tmp');
         $dir = $this->_data['tmp_dir'];
@@ -180,10 +149,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
-    public function getCacheDir()
+    public function getCacheDir(): ?string
     {
         //$dir = $this->getDataSetDefault('cache_dir', $this->getVarDir().DS.'cache');
         $dir = $this->_data['cache_dir'];
@@ -191,10 +157,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
-    public function getLogDir()
+    public function getLogDir(): ?string
     {
         //$dir = $this->getDataSetDefault('log_dir', $this->getVarDir().DS.'log');
         $dir = $this->_data['log_dir'];
@@ -202,10 +165,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
-    public function getSessionDir()
+    public function getSessionDir(): ?string
     {
         //$dir = $this->getDataSetDefault('session_dir', $this->getVarDir().DS.'session');
         $dir = $this->_data['session_dir'];
@@ -213,10 +173,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
-    public function getUploadDir()
+    public function getUploadDir(): ?string
     {
         //$dir = $this->getDataSetDefault('upload_dir', $this->getMediaDir().DS.'upload');
         $dir = $this->_data['upload_dir'];
@@ -224,10 +181,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @return string
-     */
-    public function getExportDir()
+    public function getExportDir(): ?string
     {
         //$dir = $this->getDataSetDefault('export_dir', $this->getVarDir().DS.'export');
         $dir = $this->_data['export_dir'];
@@ -235,10 +189,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
         return $dir;
     }
 
-    /**
-     * @param string $dir
-     */
-    public function createDirIfNotExists($dir): bool
+    public function createDirIfNotExists(?string $dir): bool
     {
         if (!empty($this->_dirExists[$dir])) {
             return true;

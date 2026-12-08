@@ -44,25 +44,20 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
 
     /**
      * Entity adapter.
-     *
-     * @var Mage_ImportExport_Model_Export_Entity_Abstract
      */
-    protected $_entityAdapter;
+    protected ?Mage_ImportExport_Model_Export_Entity_Abstract $_entityAdapter = null;
 
     /**
      * Writer object instance.
-     *
-     * @var Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    protected $_writer;
+    protected ?Mage_ImportExport_Model_Export_Adapter_Abstract $_writer = null;
 
     /**
      * Create instance of entity adapter and returns it.
      *
      * @throws Exception
-     * @return Mage_ImportExport_Model_Export_Entity_Abstract
      */
-    protected function _getEntityAdapter()
+    protected function _getEntityAdapter(): Mage_ImportExport_Model_Export_Entity_Abstract
     {
         if (!$this->_entityAdapter) {
             $validTypes = Mage_ImportExport_Model_Config::getModels(self::CONFIG_KEY_ENTITIES);
@@ -97,12 +92,9 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
     }
 
     /**
-     * Get writer object.
-     *
      * @throws Mage_Core_Exception
-     * @return Mage_ImportExport_Model_Export_Adapter_Abstract
      */
-    protected function _getWriter()
+    protected function _getWriter(): Mage_ImportExport_Model_Export_Adapter_Abstract
     {
         if (!$this->_writer) {
             $validWriters = Mage_ImportExport_Model_Config::getModels(self::CONFIG_KEY_FORMATS);
@@ -218,9 +210,8 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * Override standard entity getter.
      *
      * @throw Exception
-     * @return string
      */
-    public function getEntity()
+    public function getEntity(): ?string
     {
         if (empty($this->_data['entity'])) {
             Mage::throwException(Mage::helper('importexport')->__('Entity is unknown'));
@@ -228,9 +219,6 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
         return $this->_data['entity'];
     }
 
-    /**
-     * Entity attributes collection getter.
-     */
     public function getEntityAttributeCollection(): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         return $this->_getEntityAdapter()->getAttributeCollection();
@@ -240,9 +228,8 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
      * Override standard entity getter.
      *
      * @throw Exception
-     * @return string
      */
-    public function getFileFormat()
+    public function getFileFormat(): ?string
     {
         if (empty($this->_data['file_format'])) {
             Mage::throwException(Mage::helper('importexport')->__('File format is unknown'));

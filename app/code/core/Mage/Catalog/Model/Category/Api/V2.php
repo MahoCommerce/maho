@@ -21,7 +21,7 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
      * @param array $attributes
      */
     #[\Override]
-    public function info($categoryId, $store = null, $attributes = null): array
+    public function info(mixed $categoryId, mixed $store = null, mixed $attributes = null): array
     {
         $category = $this->_initCategory($categoryId, $store);
 
@@ -50,12 +50,11 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
      *
      * @param int $parentId
      * @param array $categoryData
-     * @param int|string|null $store
      * @throws Mage_Api_Exception
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
     #[\Override]
-    public function create($parentId, $categoryData, $store = null): int
+    public function create(mixed $parentId, mixed $categoryData, string|int|null $store = null): int
     {
         $parentCategory = $this->_initCategory($parentId, $store);
 
@@ -107,7 +106,7 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
      * @param string|int $store
      */
     #[\Override]
-    public function update($categoryId, $categoryData, $store = null): bool
+    public function update(mixed $categoryId, mixed $categoryData, mixed $store = null): bool
     {
         $category = $this->_initCategory($categoryId, $store);
 

@@ -106,7 +106,7 @@ class Maho_Ai_Block_Adminhtml_Schedule_Grid extends Mage_Adminhtml_Block_Widget_
         return parent::_prepareColumns();
     }
 
-    public function renderAudience(mixed $value, Maho_Ai_Model_Task_Schedule $row): string
+    public function renderAudience(string $value, Maho_Ai_Model_Task_Schedule $row): string
     {
         $helper = Mage::helper('ai');
 
@@ -118,7 +118,7 @@ class Maho_Ai_Block_Adminhtml_Schedule_Grid extends Mage_Adminhtml_Block_Widget_
     }
 
     /** The mass actions, for one row: Run Now, Pause or Resume, Edit and Delete. */
-    public function renderActions(mixed $value, Maho_Ai_Model_Task_Schedule $row): string
+    public function renderActions(string $value, Maho_Ai_Model_Task_Schedule $row): string
     {
         $helper = Mage::helper('ai');
         $id = ['id' => $row->getId()];

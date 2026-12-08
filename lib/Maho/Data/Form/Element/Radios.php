@@ -22,16 +22,13 @@ class Radios extends AbstractElement
      * Radios constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('radios');
     }
 
-    /**
-     * @return string
-     */
-    public function getSeparator()
+    public function getSeparator(): ?string
     {
         $separator = $this->getData('separator');
         $separator ??= '&nbsp;';

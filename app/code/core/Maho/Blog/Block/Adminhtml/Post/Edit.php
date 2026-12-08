@@ -26,7 +26,7 @@ class Maho_Blog_Block_Adminhtml_Post_Edit extends Mage_Adminhtml_Block_Widget_Fo
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('blog_post')->getId()) {
             return Mage::helper('blog')->__("Edit Post '%s'", $this->escapeHtml(Mage::registry('blog_post')->getTitle()));
@@ -48,7 +48,7 @@ class Maho_Blog_Block_Adminhtml_Post_Edit extends Mage_Adminhtml_Block_Widget_Fo
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $tabsBlock = $this->getLayout()->getBlock('blog_post_edit_tabs');
         if ($tabsBlock) {

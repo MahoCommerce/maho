@@ -12,10 +12,8 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
 {
     /**
      * Processes localized qty (entered by user at frontend) into internal php format
-     *
-     * @param string $qty
      */
-    protected function _processLocalizedQty($qty): float|int|null
+    protected function _processLocalizedQty(?string $qty): ?float
     {
         $qty = (float) $qty;
         if ($qty < 0) {
@@ -26,10 +24,8 @@ abstract class Mage_Wishlist_Controller_Abstract extends Mage_Core_Controller_Fr
 
     /**
      * Retrieve current wishlist instance
-     *
-     * @return Mage_Wishlist_Model_Wishlist|false
      */
-    abstract protected function _getWishlist();
+    abstract protected function _getWishlist(): Mage_Wishlist_Model_Wishlist|false;
 
     /**
      * Add all items from wishlist to shopping cart

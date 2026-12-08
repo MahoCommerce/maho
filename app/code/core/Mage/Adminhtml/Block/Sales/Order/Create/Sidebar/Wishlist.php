@@ -33,12 +33,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
     }
 
     /**
-     * Retrieve item collection
-     *
-     * @return mixed
+     * @return \Maho\Data\Collection<Mage_Wishlist_Model_Item>|false
      */
     #[\Override]
-    public function getItemCollection()
+    public function getItemCollection(): \Maho\Data\Collection|false
     {
         $collection = $this->getData('item_collection');
         if (is_null($collection)) {
@@ -52,8 +50,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
     }
 
     /**
-     * Retrieve all items
-     *
      * @return array<array-key, \Maho\DataObject>
      */
     #[\Override]
@@ -73,12 +69,12 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
      * Retrieve product identifier linked with item
      *
      * @param   Mage_Wishlist_Model_Item $item
-     * @return  int
      */
     #[\Override]
-    public function getProductId($item)
+    public function getProductId(Maho\DataObject $item): ?int
     {
-        return $item->getProduct()->getId();
+        $id = $item->getProduct()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**

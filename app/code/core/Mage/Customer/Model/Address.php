@@ -43,11 +43,8 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Declare address customer identifier
-     *
-     * @param int $id
-     * @return $this
      */
-    public function setCustomerId($id): static
+    public function setCustomerId(?int $id): static
     {
         $this->setParentId($id);
         $this->setData('customer_id', $id);
@@ -56,8 +53,6 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Retrieve address customer
-     *
-     * @return Mage_Customer_Model_Customer|false
      */
     public function getCustomer(): false|\Mage_Customer_Model_Customer|null
     {
@@ -73,22 +68,18 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Specify address customer
-     *
-     * @return $this
      */
     public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
         if ($this->getCustomerId() != $customer->getId()) {
-            $this->setCustomerId($customer->getId());
+            $this->setCustomerId((int) $customer->getId());
         }
         return $this;
     }
 
     /**
      * Delete customer address
-     *
-     * @return $this
      */
     #[\Override]
     public function delete(): static
@@ -122,20 +113,13 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
 
     /**
      * Return Entity Type instance
-     *
-     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType()
+    public function getEntityType(): Mage_Eav_Model_Entity_Type
     {
         return $this->_getResource()->getEntityType();
     }
 
-    /**
-     * Return Entity Type ID
-     *
-     * @return int
-     */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): ?int
     {
         $entityTypeId = $this->getData('entity_type_id');
         if (!$entityTypeId) {

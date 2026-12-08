@@ -27,7 +27,7 @@ class Mage_Adminhtml_Block_Cms_Page_Grid extends Mage_Adminhtml_Block_Widget_Gri
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getModel('cms/page')->getCollection();
         $collection->setFirstStoreFlag(true);
@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Cms_Page_Grid extends Mage_Adminhtml_Block_Widget_Gri
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('title', [
             'header'    => Mage::helper('cms')->__('Title'),
@@ -103,7 +103,7 @@ class Mage_Adminhtml_Block_Cms_Page_Grid extends Mage_Adminhtml_Block_Widget_Gri
     }
 
     #[\Override]
-    protected function _afterLoadCollection()
+    protected function _afterLoadCollection(): static
     {
         $this->getCollection()->walk('afterLoad');
         return parent::_afterLoadCollection();

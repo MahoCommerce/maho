@@ -22,18 +22,15 @@ class Password extends AbstractElement
      * Password constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('password');
         $this->setExtType('textfield');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHtml()
+    public function getHtml(): string
     {
         $this->addClass('input-text');
         return parent::getHtml();

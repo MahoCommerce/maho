@@ -36,7 +36,7 @@ class Mage_Bundle_Model_Selection extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $storeId = $this->hasData('store_id') ? (int) $this->getData('store_id') : (int) Mage::registry('product')?->getStoreId();
         if (!Mage::helper('catalog')->isPriceGlobal() && $storeId) {

@@ -15,7 +15,8 @@
 <ol class="opc opc-firststep-<?= $this->getActiveStep() ?>" id="checkoutSteps">
 <?php $i = 0;
 foreach ($this->getSteps() as $_stepId => $_stepInfo): ?>
-<?php if (!$this->getChild($_stepId) || !$this->getChild($_stepId)->isShow()): continue; endif;
+<?php $_step = $this->getChild($_stepId);
+if (!$_step instanceof Mage_Checkout_Block_Onepage_Abstract || !$_step->isShow()): continue; endif;
 $i++ ?>
     <li id="opc-<?= $_stepId ?>" class="section<?= !empty($_stepInfo['allow']) ? ' allow' : '' ?><?= !empty($_stepInfo['complete']) ? ' saved' : '' ?>">
         <div class="step-title">

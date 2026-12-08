@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Sales_Totals extends Mage_Sales_Block_Order_Totals
 {
     /**
      * Format total value based on order currency
-     *
-     * @return  string
      */
     #[\Override]
-    public function formatValue(Maho\DataObject $total)
+    public function formatValue(Maho\DataObject $total): ?string
     {
         if (!$total->getIsFormated()) {
             /** @var Mage_Adminhtml_Helper_Sales $helper */
@@ -32,8 +30,6 @@ class Mage_Adminhtml_Block_Sales_Totals extends Mage_Sales_Block_Order_Totals
 
     /**
      * Initialize order totals array
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

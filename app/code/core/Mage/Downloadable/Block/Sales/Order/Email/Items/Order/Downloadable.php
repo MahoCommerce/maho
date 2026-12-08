@@ -28,21 +28,15 @@ class Mage_Downloadable_Block_Sales_Order_Email_Items_Order_Downloadable extends
         return $this->_purchased;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getLinksTitle()
+    public function getLinksTitle(): string
     {
         if ($this->_purchased->getLinkSectionTitle()) {
-            return $this->_purchased->getLinkSectionTitle();
+            return (string) $this->_purchased->getLinkSectionTitle();
         }
-        return Mage::getStoreConfig(Mage_Downloadable_Model_Link::XML_PATH_LINKS_TITLE);
+        return (string) Mage::getStoreConfig(Mage_Downloadable_Model_Link::XML_PATH_LINKS_TITLE);
     }
 
-    /**
-     * @param Mage_Downloadable_Model_Link_Purchased_Item $item
-     */
-    public function getPurchasedLinkUrl($item): string
+    public function getPurchasedLinkUrl(?Mage_Downloadable_Model_Link_Purchased_Item $item): string
     {
         return $this->getUrl('downloadable/download/link', [
             'id'        => $item->getLinkHash(),

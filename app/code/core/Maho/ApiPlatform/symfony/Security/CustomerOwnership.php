@@ -14,6 +14,7 @@ namespace Maho\ApiPlatform\Security;
 
 use Symfony\Component\ExpressionLanguage\ExpressionFunction;
 use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * Publishes `is_owner(object, '<property>')` to every security expression, the
@@ -40,7 +41,7 @@ use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
  */
 final class CustomerOwnership implements ExpressionFunctionProviderInterface
 {
-    public static function isOwner(mixed $user, mixed $object, string $property): bool
+    public static function isOwner(?UserInterface $user, mixed $object, string $property): bool
     {
         if ($object === null) {
             return true;

@@ -35,8 +35,6 @@ class Mage_Eav_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Load all entity types
-     *
-     * @return $this
      */
     protected function _loadTypes(): static
     {
@@ -57,12 +55,9 @@ class Mage_Eav_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstrac
     }
 
     /**
-     * Load attribute types
-     *
-     * @param int $typeId
      * @return list<array<string, DbValue>>
      */
-    protected function _loadTypeAttributes($typeId)
+    protected function _loadTypeAttributes(?int $typeId): array
     {
         if (!isset(self::$_attributes[$typeId])) {
             $adapter = $this->_getReadAdapter();
@@ -78,8 +73,6 @@ class Mage_Eav_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstrac
     }
 
     /**
-     * Retrieve entity type data
-     *
      * @return array{entity?: array<string, DbValue>, attributes?: array<int|string, array<string, DbValue>|DbValue>} The attribute rows by attribute ID, and the attribute IDs by attribute code
      */
     public function fetchEntityTypeData(string $entityType): array

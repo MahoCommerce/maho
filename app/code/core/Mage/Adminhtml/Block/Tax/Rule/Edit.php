@@ -26,9 +26,6 @@ class Mage_Adminhtml_Block_Tax_Rule_Edit extends Mage_Adminhtml_Block_Widget_For
         $this->_formScripts[] = " function saveAndContinueEdit(){ editForm.submit(document.getElementById('edit_form').action + 'back/edit/') } ";
     }
 
-    /**
-     * Get Header text
-     */
     #[\Override]
     public function getHeaderText(): string
     {

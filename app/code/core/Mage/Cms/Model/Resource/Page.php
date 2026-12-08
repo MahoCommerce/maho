@@ -30,7 +30,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * @throws Mage_Core_Exception_Conflict when the configuration uses the page
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         if ($object instanceof Mage_Cms_Model_Page) {
             $isUsedInConfig = $this->getUsedInStoreConfigCollection($object);
@@ -61,7 +61,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * @throws Mage_Core_Exception_Conflict when a page of a store view of the page has the identifier
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         /**
          * For two attributes which represent timestamp data in DB
@@ -275,7 +275,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
         $errors->throwIfErrors();
     }
 
-    protected function isCustomAttributeValueUsed(string $code, mixed $value, int $pageId): bool
+    protected function isCustomAttributeValueUsed(string $code, float|int|string $value, int $pageId): bool
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -290,7 +290,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
      * @param Mage_Cms_Model_Page $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $oldStores = $this->lookupStoreIds($object->getId());
         $newStores = (array) $object->getStores();
@@ -340,7 +340,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         if ($object->getId()) {
             $stores = $this->lookupStoreIds($object->getId());
@@ -352,8 +352,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Cms_Model_Page $object
      */
     #[\Override]
@@ -476,12 +474,8 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
     /**
      * Check if page identifier exist for specific store
      * return page id if page exists
-     *
-     * @param string $identifier
-     * @param int $storeId
-     * @return string
      */
-    public function checkIdentifier($identifier, $storeId)
+    public function checkIdentifier(string $identifier, ?int $storeId): ?int
     {
         $stores = [Mage_Core_Model_App::ADMIN_STORE_ID, $storeId];
         $select = $this->_getLoadByIdentifierSelect($identifier, $stores, 1);
@@ -490,16 +484,14 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
             ->order('cps.store_id DESC')
             ->limit(1);
 
-        return $this->_getReadAdapter()->fetchOne($select);
+        $pageId = $this->_getReadAdapter()->fetchOne($select);
+        return $pageId === false || $pageId === null ? null : (int) $pageId;
     }
 
     /**
      * Retrieves cms page title from DB by passed identifier.
-     *
-     * @param string $identifier
-     * @return string
      */
-    public function getCmsPageTitleByIdentifier($identifier)
+    public function getCmsPageTitleByIdentifier(?string $identifier): ?string
     {
         $stores = [Mage_Core_Model_App::ADMIN_STORE_ID];
         if ($this->_store) {
@@ -517,11 +509,8 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieves cms page title from DB by passed id.
-     *
-     * @param string $id
-     * @return string
      */
-    public function getCmsPageTitleById($id)
+    public function getCmsPageTitleById(?string $id): ?string
     {
         $adapter = $this->_getReadAdapter();
 
@@ -538,10 +527,8 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieves cms page identifier from DB by passed id.
-     *
-     * @return string|false
      */
-    public function getCmsPageIdentifierById(string $id)
+    public function getCmsPageIdentifierById(int $id): string|false
     {
         $adapter = $this->_getReadAdapter();
 
@@ -550,7 +537,7 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
             ->where('page_id = :page_id');
 
         $binds = [
-            'page_id' => (int) $id,
+            'page_id' => $id,
         ];
 
         return $adapter->fetchOne($select, $binds);
@@ -574,9 +561,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Set store model
-     *
-     * @param Mage_Core_Model_Store $store
-     * @return $this
      */
     public function setStore(?\Mage_Core_Model_Store $store): static
     {
@@ -586,10 +570,8 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Retrieve store model
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore($this->_store);
     }

@@ -8,10 +8,12 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Default extends Mage_Adminhtml_Block_Sales_Order_Create_Totals
 {
     #[\Override]
-    protected $_template = 'sales/order/create/totals/default.phtml';
+    protected ?string $_template = 'sales/order/create/totals/default.phtml';
 
     #[\Override]
     protected function _construct(): void

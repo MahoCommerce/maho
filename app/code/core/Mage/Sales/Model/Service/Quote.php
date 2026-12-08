@@ -38,26 +38,17 @@ class Mage_Sales_Model_Service_Quote
         $this->_convertor   = Mage::getModel('sales/convert_quote');
     }
 
-    /**
-     * @return $this
-     */
     public function setConvertor(Mage_Sales_Model_Convert_Quote $convertor): static
     {
         $this->_convertor = $convertor;
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Quote
-     */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->_quote;
     }
 
-    /**
-     * @return $this
-     */
     public function setOrderData(array $data): static
     {
         $this->_orderData = $data;
@@ -101,17 +92,11 @@ class Mage_Sales_Model_Service_Quote
         $this->submitOrder();
     }
 
-    /**
-     * @return Mage_Sales_Model_Order|null
-     */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
 
-    /**
-     * @return $this
-     */
     protected function _inactivateQuote(): static
     {
         if ($this->_shouldInactivateQuote) {
@@ -131,7 +116,6 @@ class Mage_Sales_Model_Service_Quote
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
      */
     protected function _validate(): static

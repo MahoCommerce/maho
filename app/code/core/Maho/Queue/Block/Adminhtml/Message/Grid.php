@@ -126,9 +126,9 @@ class Maho_Queue_Block_Adminhtml_Message_Grid extends Mage_Adminhtml_Block_Widge
         return $this;
     }
 
-    public function decorateError(mixed $value): string
+    public function decorateError(string $value): string
     {
-        $error = trim((string) $value);
+        $error = trim($value);
         if ($error === '') {
             return '';
         }

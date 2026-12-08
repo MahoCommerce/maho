@@ -25,11 +25,7 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
         $this->setTemplate('system/config/tabs.phtml');
     }
 
-    /**
-     * @param Mage_Core_Model_Config_Element $a
-     * @param Mage_Core_Model_Config_Element $b
-     */
-    protected function _sort($a, $b): int
+    protected function _sort(Mage_Core_Model_Config_Element $a, Mage_Core_Model_Config_Element $b): int
     {
         return (int) $a->sort_order <=> (int) $b->sort_order;
     }
@@ -113,8 +109,6 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * Add tab
-     *
      * @param array<string, string> $config the settings of the tab from system.xml, such as label, class and sort_order
      */
     public function addTab(string $code, array $config): static
@@ -125,9 +119,6 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
         return $this;
     }
 
-    /**
-     * Retrieve tab
-     */
     public function getTab(string $code): ?\Maho\DataObject
     {
         return $this->_tabs[$code] ?? null;
@@ -150,8 +141,6 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * Get tabs
-     *
      * @return array<string, \Maho\DataObject> the tabs, by tab code
      */
     public function getTabs(): array
@@ -274,10 +263,7 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
         return $html;
     }
 
-    /**
-     * @param string $code
-     */
-    public function checkSectionPermissions($code = null): bool
+    public function checkSectionPermissions(?string $code = null): bool
     {
         static $permissions;
 

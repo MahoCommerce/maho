@@ -23,15 +23,12 @@ class Label extends AbstractElement
      *
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('label');
     }
 
-    /**
-     * Retrieve Element HTML
-     */
     #[\Override]
     public function getElementHtml(): string
     {

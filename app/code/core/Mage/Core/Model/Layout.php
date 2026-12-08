@@ -31,10 +31,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Layout area (f.e. admin, frontend)
-     *
-     * @var string
      */
-    protected $_area;
+    protected ?string $_area = null;
 
     /**
      * Helper blocks cache for this layout
@@ -70,20 +68,16 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Layout update instance
-     *
-     * @return Mage_Core_Model_Layout_Update
      */
-    public function getUpdate()
+    public function getUpdate(): ?Mage_Core_Model_Layout_Update
     {
         return $this->_update;
     }
 
     /**
      * Set layout area
-     *
-     * @param   string $area
      */
-    public function setArea($area): static
+    public function setArea(?string $area): static
     {
         $this->_area = $area;
         return $this;
@@ -91,10 +85,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Retrieve layout area
-     *
-     * @return string
      */
-    public function getArea()
+    public function getArea(): ?string
     {
         return $this->_area;
     }
@@ -193,8 +185,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Add block object to layout based on xml node data
-     *
-     * @return $this
      */
     protected function _generateBlock(Maho\Simplexml\Element $node, Mage_Core_Model_Layout_Element $parent): static
     {
@@ -255,9 +245,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _generateAction(Maho\Simplexml\Element $node, Mage_Core_Model_Layout_Element $parent): static
     {
         if (isset($node['ifconfig']) && ($configPath = (string) $node['ifconfig'])) {
@@ -376,8 +363,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Save block in blocks registry
-     *
-     * @return $this
      */
     public function setBlock(string $name, Mage_Core_Block_Abstract $block): static
     {
@@ -387,8 +372,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Remove block from registry
-     *
-     * @return $this
      */
     public function unsetBlock(string $name): static
     {
@@ -434,8 +417,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Add a block to registry, create new object if needed
-     *
-     * @return Mage_Core_Block_Abstract
      */
     public function addBlock(Mage_Core_Block_Abstract|string $block, string $blockName): \Mage_Core_Block_Abstract|false
     {
@@ -451,7 +432,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
     protected function _getBlockInstance(string $type, array $attributes = []): Mage_Core_Block_Abstract
     {
         $className = Mage::getConfig()->getBlockClassName($type);
-        if ($className === false || !class_exists($className)) {
+        if (!class_exists($className)) {
             Mage::throwException(Mage::helper('core')->__('Invalid block type: %s', $type));
         }
         $block = new $className($attributes);
@@ -473,19 +454,12 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Get block object by name
-     *
-     * @return Mage_Core_Block_Abstract|false
      */
-    public function getBlock(string $name)
+    public function getBlock(string $name): Mage_Core_Block_Abstract|false
     {
         return $this->_blocks[$name] ?? false;
     }
 
-    /**
-     * Add a block to output
-     *
-     * @return $this
-     */
     public function addOutputBlock(string $blockName, string $method = 'toHtml'): static
     {
         //$this->_output[] = array($blockName, $method);
@@ -493,9 +467,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function removeOutputBlock(string $blockName): static
     {
         unset($this->_output[$blockName]);
@@ -517,30 +488,27 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         return $out;
     }
 
-    /**
-     * Retrieve messages block
-     *
-     * @return Mage_Core_Block_Messages
-     */
-    public function getMessagesBlock(): \Mage_Core_Block_Messages|\Mage_Core_Block_Abstract|false
+    public function getMessagesBlock(): \Mage_Core_Block_Messages
     {
         $block = $this->getBlock('messages');
-        if ($block instanceof Mage_Core_Block_Messages) {
-            return $block;
+        if (!$block instanceof Mage_Core_Block_Messages) {
+            $block = $this->createBlock('core/messages', 'messages');
         }
-        return $this->createBlock('core/messages', 'messages');
+        if (!$block instanceof Mage_Core_Block_Messages) {
+            throw new \RuntimeException('The core/messages block is not a messages block.');
+        }
+        return $block;
     }
 
     /**
-     * @param string $type
      * @return Mage_Core_Block_Abstract|stdClass
      * @throws Mage_Core_Exception
      */
-    public function getBlockSingleton($type)
+    public function getBlockSingleton(string $type): object
     {
         if (!isset($this->_helpers[$type])) {
             $className = Mage::getConfig()->getBlockClassName($type);
-            if ($className === false || !class_exists($className)) {
+            if (!class_exists($className)) {
                 Mage::throwException(Mage::helper('core')->__('Invalid block type: %s', $type));
             }
             $helper = new $className();
@@ -554,11 +522,8 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Retrieve helper object
-     *
-     * @param   string $name
-     * @return  Mage_Core_Helper_Abstract|false
      */
-    public function helper($name): Mage_Core_Helper_Abstract|false
+    public function helper(string $name): Mage_Core_Helper_Abstract|false
     {
         $helper = Mage::helper($name);
         if ($helper === false) {

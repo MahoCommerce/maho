@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Mage_Customer_Model_Config_Account_Enabled extends Mage_Core_Model_Config_Data
 {
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->getValue() === '0') {
             $guestCheckoutEnabled = $this->_getGuestCheckoutValue();

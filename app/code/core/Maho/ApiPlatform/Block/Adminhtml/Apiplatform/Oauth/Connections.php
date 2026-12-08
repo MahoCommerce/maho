@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Maho_ApiPlatform_Block_Adminhtml_Apiplatform_Oauth_Connections extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected $_template = 'apiplatform/oauth/connections.phtml';
+    protected ?string $_template = 'apiplatform/oauth/connections.phtml';
 
     /**
      * @return list<array{consent_id: int, client_name: string, created_at: string, last_used_at: ?string}>

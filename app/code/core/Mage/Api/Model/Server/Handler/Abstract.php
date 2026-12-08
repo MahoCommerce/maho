@@ -13,7 +13,7 @@
  */
 abstract class Mage_Api_Model_Server_Handler_Abstract
 {
-    protected $_resourceSuffix = null;
+    protected ?string $_resourceSuffix = null;
 
     public function __construct()
     {
@@ -21,12 +21,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
         Mage::app()->loadAreaPart(Mage_Core_Model_App_Area::AREA_ADMINHTML, Mage_Core_Model_App_Area::PART_EVENTS);
     }
 
-    /**
-     * @param int $errorCode
-     * @param string $errorMessage
-     * @param string $errorFile
-     */
-    protected function handlePhpError($errorCode, $errorMessage, $errorFile, $errLine): bool
+    protected function handlePhpError(int $errorCode, string $errorMessage, string $errorFile, mixed $errLine): bool
     {
         Mage::log($errorMessage . ' in ' . $errorFile . ' on line ' . $errLine, Mage::LOG_ERROR);
         if (in_array($errorCode, [E_ERROR, E_USER_ERROR, E_RECOVERABLE_ERROR])) {
@@ -61,8 +56,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Start webservice session
-     *
-     * @param string $sessionId
      */
     protected function _startSession(?string $sessionId = null): Mage_Api_Model_Server_Handler_Abstract
     {
@@ -73,11 +66,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Allow insta-login via HTTP Basic Auth
-     *
-     * @param stdClass|string|null $sessionId
-     * @return $this
      */
-    protected function _instaLogin(&$sessionId): static
+    protected function _instaLogin(stdClass|string|null &$sessionId): static
     {
         if ($sessionId === null && !empty($_SERVER['PHP_AUTH_USER']) && !empty($_SERVER['PHP_AUTH_PW'])) {
             $this->_getSession()->setIsInstaLogin();
@@ -88,8 +78,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Check current user permission on resource and privilege
-     *
-     * @param   string $privilege
      */
     protected function _isAllowed(string $resource, ?string $privilege = null): bool
     {
@@ -98,11 +86,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Dispatch webservice fault
-     *
-     * @param string $resourceName
-     * @param string $customMessage
      */
-    protected function _fault(string $faultName, ?string $resourceName = null, ?string $customMessage = null)
+    protected function _fault(string $faultName, ?string $resourceName = null, ?string $customMessage = null): void
     {
         $faults = $this->_getConfig()->getFaults($resourceName);
         if (!isset($faults[$faultName]) && !is_null($resourceName)) {
@@ -121,9 +106,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Retrieve webservice fault as array
-     *
-     * @param string $resourceName
-     * @param string $customMessage
      */
     protected function _faultAsArray(string $faultName, ?string $resourceName = null, ?string $customMessage = null): array
     {
@@ -155,9 +137,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * End web service session
      *
      * @param string $sessionId
-     * @return true
      */
-    public function endSession($sessionId)
+    public function endSession(mixed $sessionId): stdClass|true
     {
         $this->_startSession($sessionId);
         $this->_getSession()->clear();
@@ -177,13 +158,12 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      *
      * @param string $username
      * @param string $apiKey
-     * @return stdClass|string|void
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey = null)
+    public function login(#[\SensitiveParameter] mixed $username, #[\SensitiveParameter] mixed $apiKey = null): stdClass|string|null
     {
         if (!is_string($username) || $username === '' || !is_string($apiKey) || $apiKey === '') {
             $this->_fault('invalid_request_param');
-            return;
+            return null;
         }
 
         try {
@@ -191,7 +171,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
             $this->_getSession()->login($username, $apiKey);
         } catch (Exception) {
             $this->_fault('access_denied');
-            return;
+            return null;
         }
         return $this->_getSession()->getSessionId();
     }
@@ -200,25 +180,24 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * Call resource functionality
      *
      * @param string $sessionId
-     * @param string $apiPath
      * @param array  $args
      * @return mixed|void
      */
-    public function call($sessionId, $apiPath, $args = [])
+    public function call(mixed $sessionId, string $apiPath, mixed $args = []): mixed
     {
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);
 
         if (!$this->_getSession()->isLoggedIn($sessionId)) {
             $this->_fault('session_expired');
-            return;
+            return null;
         }
 
         [$resourceName, $methodName] = explode('.', $apiPath);
 
         if (empty($resourceName) || empty($methodName)) {
             $this->_fault('resource_path_invalid');
-            return;
+            return null;
         }
 
         $resourcesAlias = $this->_getConfig()->getResourcesAlias();
@@ -231,7 +210,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
             || !isset($resources->$resourceName->methods->$methodName)
         ) {
             $this->_fault('resource_path_invalid');
-            return;
+            return null;
         }
 
         if (!isset($resources->$resourceName->public)
@@ -239,7 +218,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
             && !$this->_isAllowed((string) $resources->$resourceName->acl)
         ) {
             $this->_fault('access_denied');
-            return;
+            return null;
         }
 
         if (!isset($resources->$resourceName->methods->$methodName->public)
@@ -247,7 +226,7 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
             && !$this->_isAllowed((string) $resources->$resourceName->methods->$methodName->acl)
         ) {
             $this->_fault('access_denied');
-            return;
+            return null;
         }
 
         $methodInfo = $resources->$resourceName->methods->$methodName;
@@ -281,29 +260,25 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
             throw new Mage_Api_Exception('resource_path_not_callable');
         } catch (Mage_Api_Exception $e) {
             $this->_fault($e->getMessage(), $resourceName, $e->getCustomMessage());
-            return;
+            return null;
         } catch (Exception $e) {
             Mage::logException($e);
             $this->_fault('internal', null, $e->getMessage());
-            return;
+            return null;
         }
     }
 
     /**
      * Multiple calls of resource functionality
-     *
-     * @param string $sessionId
-     * @param array $options
-     * @return array|void
      */
-    public function multiCall($sessionId, array $calls = [], $options = [])
+    public function multiCall(string $sessionId, array $calls = [], array $options = []): ?array
     {
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);
 
         if (!$this->_getSession()->isLoggedIn($sessionId)) {
             $this->_fault('session_expired');
-            return;
+            return null;
         }
 
         $result = [];
@@ -425,18 +400,15 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * List of available resources
-     *
-     * @param string $sessionId
-     * @return array|void
      */
-    public function resources($sessionId)
+    public function resources(string $sessionId): ?array
     {
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);
 
         if (!$this->_getSession()->isLoggedIn($sessionId)) {
             $this->_fault('session_expired');
-            return;
+            return null;
         }
 
         $resources = [];
@@ -490,19 +462,15 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * List of resource faults
-     *
-     * @param string $sessionId
-     * @param string $resourceName
-     * @return array|void
      */
-    public function resourceFaults($sessionId, $resourceName)
+    public function resourceFaults(string $sessionId, string $resourceName): ?array
     {
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);
 
         if (!$this->_getSession()->isLoggedIn($sessionId)) {
             $this->_fault('session_expired');
-            return;
+            return null;
         }
 
         $resourcesAlias = $this->_getConfig()->getResourcesAlias();
@@ -516,14 +484,14 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
             || !isset($resources->$resourceName)
         ) {
             $this->_fault('resource_path_invalid');
-            return;
+            return null;
         }
 
         if (isset($resources->$resourceName->acl)
             && !$this->_isAllowed((string) $resources->$resourceName->acl)
         ) {
             $this->_fault('access_denied');
-            return;
+            return null;
         }
 
         return array_values($this->_getConfig()->getFaults($resourceName));
@@ -531,10 +499,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * List of global faults
-     *
-     * @param  string $sessionId
      */
-    public function globalFaults($sessionId): array
+    public function globalFaults(string $sessionId): array
     {
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);
@@ -545,11 +511,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * Prepare Api data for XML exporting
      * See allowed characters in XML:
      * @link http://www.w3.org/TR/2000/REC-xml-20001006#NT-Char
-     *
-     * @param mixed $result
-     * @return mixed
      */
-    public function processingMethodResult($result)
+    public function processingMethodResult(mixed $result): mixed
     {
         if (is_null($result) || is_bool($result) || is_numeric($result) || is_object($result)) {
             return $result;
@@ -569,14 +532,13 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
      * Prepare Api row data for XML exporting
      * Convert not allowed symbol to numeric character reference
      *
-     * @param mixed $row
-     * @return mixed
+     * @return array<mixed>|string|null
      */
-    public function processingRow($row)
+    public function processingRow(mixed $row): array|string|null
     {
         $row = preg_replace_callback(
             '/[^\x{0009}\x{000a}\x{000d}\x{0020}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u',
-            fn(array $matches) => '&#' . Mage::helper('core/string')->uniOrd($matches[0]) . ';',
+            fn(array $matches): string => '&#' . Mage::helper('core/string')->uniOrd($matches[0]) . ';',
             $row,
         );
         return $row;

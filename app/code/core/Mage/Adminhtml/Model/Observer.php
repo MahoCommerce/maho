@@ -58,8 +58,6 @@ class Mage_Adminhtml_Model_Observer
 
     /**
      * Prepare massaction separated data
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('adminhtml_controller_action_predispatch_start', id: 'massaction')]
     public function massactionPrepareKey(): static

@@ -39,7 +39,7 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
      * Internal constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
 
@@ -59,7 +59,7 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $stateBlock = $this->getLayout()->createBlock($this->_stateBlockName)
             ->setLayer($this->getLayer());
@@ -107,12 +107,7 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
         return $block;
     }
 
-    /**
-     * Get layer object
-     *
-     * @return Mage_Catalog_Model_Layer
-     */
-    public function getLayer()
+    public function getLayer(): ?Mage_Catalog_Model_Layer
     {
         return Mage::getSingleton('catalog/layer');
     }
@@ -168,10 +163,8 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Get category filter block
-     *
-     * @return Mage_Catalog_Block_Layer_Filter_Category
      */
-    protected function _getCategoryFilter()
+    protected function _getCategoryFilter(): Mage_Core_Block_Abstract|false
     {
         return $this->getChild('category_filter');
     }
@@ -199,20 +192,16 @@ class Mage_Catalog_Block_Layer_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve Price Filter block
-     *
-     * @return Mage_Catalog_Block_Layer_Filter_Price
      */
-    protected function _getPriceFilter()
+    protected function _getPriceFilter(): Mage_Core_Block_Abstract|false
     {
         return $this->getChild('_price_filter');
     }
 
     /**
      * Get url for 'Clear All' link
-     *
-     * @return string
      */
-    public function getClearUrl()
+    public function getClearUrl(): ?string
     {
         return $this->getChild('layer_state')->getClearUrl();
     }

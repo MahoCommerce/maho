@@ -31,9 +31,6 @@ class Mage_CatalogSearch_Block_Layer extends Mage_Catalog_Block_Layer_View
         $this->_attributeFilterBlockName = 'catalogsearch/layer_filter_attribute';
     }
 
-    /**
-     * Get layer object
-     */
     #[\Override]
     public function getLayer(): Mage_Catalog_Model_Layer
     {

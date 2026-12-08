@@ -145,9 +145,6 @@ class Mage_Bundle_Block_Sales_Order_Items_Renderer extends Mage_Sales_Block_Orde
         return $itemsArray[$item->getOrderItem()->getId()] ?? null;
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Invoice_Item $item
-     */
     public function canShowPriceInfo(\Mage_Sales_Model_Order_Invoice_Item|\Mage_Sales_Model_Order_Creditmemo_Item|\Mage_Sales_Model_Order_Shipment_Item $item): bool
     {
         if (($item->getOrderItem()->getParentItem() && $this->isChildCalculated())

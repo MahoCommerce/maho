@@ -49,18 +49,14 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
 
     /**
      * Back compatibility with old versions.
-     *
-     * @return string
      */
-    public function getNumber()
+    public function getNumber(): ?string
     {
         return $this->getData('track_number');
     }
 
     /**
      * Declare Shipment instance
-     *
-     * @return $this
      */
     public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
@@ -70,8 +66,6 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve Shipment instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     public function getShipment(): ?\Mage_Sales_Model_Order_Shipment
     {
@@ -148,13 +142,8 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
         return $carrierInstance->getTrackingUrl($number) ?: null;
     }
 
-    /**
-     * Get store object
-     *
-     * @return Mage_Core_Model_Store
-     */
     #[\Override]
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         if ($this->getShipment()) {
             return $this->getShipment()->getStore();
@@ -162,18 +151,12 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
         return Mage::app()->getStore();
     }
 
-    /**
-     * Get store id
-     *
-     * @return int
-     */
     public function getStoreId(): ?int
     {
         return $this->getStore()->getId();
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception_Input when the number or the carrier is empty
      */
     #[\Override]

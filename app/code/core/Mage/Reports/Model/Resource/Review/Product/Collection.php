@@ -18,8 +18,6 @@ class Mage_Reports_Model_Resource_Review_Product_Collection extends Mage_Catalog
     }
     /**
      * Join review table to result
-     *
-     * @return $this
      */
     public function joinReview(): static
     {
@@ -65,7 +63,7 @@ class Mage_Reports_Model_Resource_Review_Product_Collection extends Mage_Catalog
     }
 
     #[\Override]
-    public function addAttributeToSort($attribute, string $dir = self::SORT_ORDER_ASC)
+    public function addAttributeToSort(?string $attribute, string $dir = self::SORT_ORDER_ASC): static
     {
         if (in_array($attribute, ['review_cnt', 'last_created', 'avg_rating', 'avg_rating_approved'])) {
             $this->getSelect()->order($attribute . ' ' . $dir);
@@ -75,9 +73,6 @@ class Mage_Reports_Model_Resource_Review_Product_Collection extends Mage_Catalog
         return parent::addAttributeToSort($attribute, $dir);
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {

@@ -58,7 +58,7 @@ class Qie_Test_ImportThatProbes extends Mage_ImportExport_Model_Import
     public ?bool $inProgressDuringValidation = null;
 
     #[\Override]
-    protected function _getEntityAdapter()
+    protected function _getEntityAdapter(): \Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $this->inProgressDuringValidation = self::isImportInProgress();
         throw new Mage_Core_Exception('qie-stop');

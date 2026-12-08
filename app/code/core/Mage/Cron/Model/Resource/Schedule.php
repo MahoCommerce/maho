@@ -20,8 +20,6 @@ class Mage_Cron_Model_Resource_Schedule extends Mage_Core_Model_Resource_Db_Abst
      * If job is currently in $currentStatus, set it to $newStatus
      * and return true. Otherwise, return false and do not change the job.
      * This method is used to implement locking for cron jobs.
-     *
-     * @param int $scheduleId
      */
     public function trySetJobStatusAtomic(int|string|null $scheduleId, string $newStatus, string $currentStatus): bool
     {

@@ -343,7 +343,7 @@ class Mage_Reports_Service_Subscription
     }
 
     /** @param array{format?: string} $column */
-    private function format(array $column, mixed $value, string $currency): string
+    private function format(array $column, bool|float|int|string|null $value, string $currency): string
     {
         if ($value === null || $value === '') {
             return '';

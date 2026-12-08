@@ -26,9 +26,6 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
         $this->_init('admin/roles');
     }
 
-    /**
-     * Retrieve users collection
-     */
     public function getUsersCollection(): Mage_Admin_Model_Resource_Roles_User_Collection
     {
         return Mage::getResourceModel('admin/roles_user_collection');
@@ -63,8 +60,6 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return users for role
-     *
      * @return list<int>
      */
     public function getRoleUsers(): array
@@ -84,12 +79,15 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
         ?bool $represent2Darray = null,
         bool $rawNodes = false,
         string $module = 'adminhtml',
-    ) {
+    ): Maho\Simplexml\Element|array {
         static $result;
         if (is_null($resource)) {
             // The recursive calls share $result, so each call from outside starts with an empty list
             $result = [];
             $resource = Mage::getSingleton('admin/config')->getAdminhtmlConfig()->getNode('acl/resources');
+            if (!$resource) {
+                return $rawNodes ? new \Maho\Simplexml\Element('<resources/>') : [];
+            }
             $resourceName = null;
             $level = -1;
         } else {

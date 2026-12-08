@@ -117,10 +117,11 @@ function updateProgress(sessionId, idx, time, memory) {
     /**
      * Create the model that $callback names, when it implements $interface. Do not create any other class.
      *
+     * @param array<mixed>|string|null $callback
      * @param class-string $interface
      * @return array{object, string}|false
      */
-    protected function _parseCallback(mixed $callback, ?string $defaultMethod, string $interface): array|false
+    protected function _parseCallback(array|string|null $callback, ?string $defaultMethod, string $interface): array|false
     {
         if (!is_string($callback) || !preg_match('#^([a-z0-9_/]+)(::([a-z0-9_]+))?$#i', $callback, $match)) {
             return false;

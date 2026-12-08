@@ -44,29 +44,23 @@ class Collection
      *
      * @return array<string, MahoEvent>
      */
-    public function getAllEvents()
+    public function getAllEvents(): ?array
     {
         return $this->_events;
     }
 
     /**
      * Returns all registered global observers for the collection of events
-     *
-     * @return ObserverCollection
      */
-    public function getGlobalObservers()
+    public function getGlobalObservers(): ?ObserverCollection
     {
         return $this->_globalObservers;
     }
 
     /**
-     * Returns event by its name
-     *
      * If event doesn't exist creates new one and returns it
-     *
-     * @return MahoEvent
      */
-    public function getEventByName(string $eventName)
+    public function getEventByName(string $eventName): MahoEvent
     {
         if (!isset($this->_events[$eventName])) {
             $this->addEvent(new MahoEvent(['name' => $eventName]));

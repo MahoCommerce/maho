@@ -42,7 +42,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
      * order and the name of another group of the set. A group with no sort order goes after the last group.
      *
      * @param Mage_Eav_Model_Entity_Attribute_Group $object
-     * @return $this
      * @throws Mage_Core_Exception_Input
      * @throws Mage_Core_Exception_Conflict
      */
@@ -81,8 +80,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
 
     /**
      * Perform actions after object save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -147,11 +144,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
     }
 
     /**
-     * Retrieve max sort order
-     *
-     * @return false|string|null
+     * Retrieve max sort order, or null when the set has no group
      */
-    protected function _getMaxSortOrder(Mage_Core_Model_Abstract $object)
+    protected function _getMaxSortOrder(Mage_Core_Model_Abstract $object): ?int
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':attribute_set_id' => $object->getAttributeSetId()];
@@ -159,13 +154,12 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
             ->from($this->getMainTable(), new Maho\Db\Expr('MAX(sort_order)'))
             ->where('attribute_set_id = :attribute_set_id');
 
-        return $adapter->fetchOne($select, $bind);
+        $value = $adapter->fetchOne($select, $bind);
+        return $value === false || $value === null ? null : (int) $value;
     }
 
     /**
      * Set any group default if old one was removed
-     *
-     * @return $this
      */
     public function updateDefaultGroup(int $attributeSetId): static
     {

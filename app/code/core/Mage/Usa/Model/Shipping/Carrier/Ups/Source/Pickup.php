@@ -17,9 +17,13 @@ class Mage_Usa_Model_Shipping_Carrier_Ups_Source_Pickup extends Mage_Usa_Model_S
     #[\Override]
     protected string $_codeType = 'pickup';
 
-    /** Each entry is a label/code pair, and the label is not translated at the source. */
+    /**
+     * Each entry is a label/code pair, and the label is not translated at the source.
+     *
+     * @param array{label: string, code: string}|string $label
+     */
     #[\Override]
-    protected function getLabel(int|string $value, mixed $label): string
+    protected function getLabel(int|string $value, array|string $label): string
     {
         return Mage::helper('usa')->__($label['label']);
     }

@@ -304,7 +304,7 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
      *
      * @return array|mixed
      */
-    protected function _getUsers(int $id)
+    protected function _getUsers(int $id): mixed
     {
         if ($this->getRequest()->getParam('in_role_users') != '') {
             return $this->getRequest()->getParam('in_role_users');
@@ -326,8 +326,6 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
 
     /**
      * Take away user role
-     *
-     * @return $this
      */
     protected function _deleteUserFromRole(int $adminId, int $roleId): static
     {
@@ -339,8 +337,6 @@ class Mage_Api2_Adminhtml_Api2_RoleController extends Mage_Adminhtml_Controller_
 
     /**
      * Give user a role
-     *
-     * @return $this
      */
     protected function _addUserToRole(int $adminId, int $roleId): static
     {

@@ -17,10 +17,7 @@ declare(strict_types=1);
  */
 class Mage_Checkout_Block_Success extends Mage_Core_Block_Template
 {
-    /**
-     * @return string
-     */
-    public function getRealOrderId()
+    public function getRealOrderId(): ?string
     {
         $order = Mage::getModel('sales/order')->load($this->getLastOrderId());
         return $order->getIncrementId();

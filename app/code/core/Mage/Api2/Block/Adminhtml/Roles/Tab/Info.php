@@ -17,9 +17,6 @@ declare(strict_types=1);
  */
 class Mage_Api2_Block_Adminhtml_Roles_Tab_Info extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * Prepare form object
-     */
     #[\Override]
     protected function _prepareForm(): static
     {
@@ -83,18 +80,12 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Info extends Mage_Adminhtml_Block_Widg
         return $this;
     }
 
-    /**
-     * Get tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('api2')->__('Role Info');
     }
 
-    /**
-     * Get tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {

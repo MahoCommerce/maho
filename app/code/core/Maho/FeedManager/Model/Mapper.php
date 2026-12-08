@@ -218,9 +218,6 @@ class Maho_FeedManager_Model_Mapper
         }
     }
 
-    /**
-     * Load category mappings
-     */
     protected function _loadCategoryMappings(): void
     {
         $this->_categoryMappings = [];
@@ -1045,9 +1042,6 @@ class Maho_FeedManager_Model_Mapper
         return $product->getProductUrl();
     }
 
-    /**
-     * Get image URL
-     */
     protected function _getImageUrl(Mage_Catalog_Model_Product $product, string $imageType): string
     {
         try {
@@ -1130,7 +1124,7 @@ class Maho_FeedManager_Model_Mapper
             return $galleryImages;
         }
 
-        return array_values(array_filter($galleryImages, fn(string $url) => $url !== $mainImageUrl));
+        return array_values(array_filter($galleryImages, fn(string $url): bool => $url !== $mainImageUrl));
     }
 
     /**
@@ -1590,7 +1584,6 @@ class Maho_FeedManager_Model_Mapper
      * If the child value is empty and use_parent_fallback is true,
      * returns the parent value instead.
      *
-     * @param string $attribute Attribute code
      * @param array<string, mixed> $productData Product data array (should contain both attribute and parent_attribute)
      * @param bool $useParentFallback Whether to fall back to parent value if empty
      * @return mixed The attribute value (child or parent)
@@ -1622,7 +1615,6 @@ class Maho_FeedManager_Model_Mapper
      * - "if_empty": Use child value if present, fall back to parent if empty
      * - "always": Always use parent value
      *
-     * @param string $attribute Attribute code
      * @param array<string, mixed> $productData Product data array (should contain both attribute and parent_attribute)
      * @param string $useParentMode The parent mode: "", "if_empty", or "always"
      * @return mixed The attribute value
@@ -1885,7 +1877,7 @@ class Maho_FeedManager_Model_Mapper
 
             // Convert arrays to comma-separated string
             if (is_array($value)) {
-                $value = implode(',', array_filter($value, fn($v) => $v !== null && $v !== ''));
+                $value = implode(',', array_filter($value, fn(mixed $v): bool => $v !== null && $v !== ''));
             }
 
             // Build XML element
@@ -1912,7 +1904,7 @@ class Maho_FeedManager_Model_Mapper
     /**
      * Format a price value using feed settings
      */
-    protected function _formatPrice(mixed $value): string
+    protected function _formatPrice(float|int|string $value): string
     {
         if (!is_numeric($value)) {
             return (string) $value;

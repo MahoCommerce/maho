@@ -32,10 +32,10 @@ it('keeps the hash of a new reset token and accepts only the token', function ()
     expect($user->getRpToken())->toBe(hash('sha256', ADMIN_RESET_TOKEN))
         ->and($user->getRpTokenCreatedAt())->toBeString()
         ->and($user->validateResetPasswordLinkToken(ADMIN_RESET_TOKEN))->toBeTrue()
-        ->and($user->validateResetPasswordLinkToken($user->getRpToken()))->toBeFalse();
+        ->and($user->validateResetPasswordLinkToken((string) $user->getRpToken()))->toBeFalse();
 });
 
-it('validates a reset token', function (?string $stored, ?int $ageHours, mixed $presented, bool $expected) {
+it('validates a reset token', function (?string $stored, ?int $ageHours, string $presented, bool $expected) {
     $user = Mage::getModel('admin/user');
     $user->setRpToken($stored);
     $user->setRpTokenCreatedAt(adminResetTokenCreatedAt($ageHours));
@@ -51,7 +51,6 @@ it('validates a reset token', function (?string $stored, ?int $ageHours, mixed $
     'no stored token' => [null, 0, ADMIN_RESET_TOKEN, false],
     'no creation time' => [hash('sha256', ADMIN_RESET_TOKEN), null, ADMIN_RESET_TOKEN, false],
     'empty token' => [hash('sha256', ''), 0, '', false],
-    'array' => [hash('sha256', ADMIN_RESET_TOKEN), 0, [ADMIN_RESET_TOKEN], false],
 ]);
 
 it('gives the email a copy of the user with the issued token', function () {

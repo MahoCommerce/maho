@@ -20,7 +20,7 @@ class Mage_Adminhtml_Block_Api_Buttons extends Mage_Adminhtml_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'backButton',
@@ -65,30 +65,30 @@ class Mage_Adminhtml_Block_Api_Buttons extends Mage_Adminhtml_Block_Template
         return parent::_prepareLayout();
     }
 
-    public function getBackButtonHtml()
+    public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('backButton');
     }
 
-    public function getResetButtonHtml()
+    public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('resetButton');
     }
 
-    public function getSaveButtonHtml()
+    public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('saveButton');
     }
 
-    public function getDeleteButtonHtml()
+    public function getDeleteButtonHtml(): ?string
     {
         if ((int) $this->getRequest()->getParam('rid') == 0) {
-            return;
+            return null;
         }
         return $this->getChildHtml('deleteButton');
     }
 
-    public function getUser()
+    public function getUser(): ?Mage_Api_Model_User
     {
         return Mage::registry('user_data');
     }

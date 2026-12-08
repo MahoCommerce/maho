@@ -37,11 +37,9 @@ class Mage_Core_Model_Resource_Iterator extends \Maho\DataObject
     /**
      * Fetch statement instance
      *
-     * @param \Maho\Db\Statement\StatementInterface|\Maho\Db\Select|string $query
-     * @param \Maho\Db\Adapter\AdapterInterface $conn
      * @throws Mage_Core_Exception
      */
-    protected function _getStatement($query, ?\Maho\Db\Adapter\AdapterInterface $conn = null): \Maho\Db\Statement\StatementInterface
+    protected function _getStatement(Maho\Db\Select|Maho\Db\Statement\StatementInterface|string $query, ?\Maho\Db\Adapter\AdapterInterface $conn = null): \Maho\Db\Statement\StatementInterface
     {
         if ($query instanceof \Maho\Db\Statement\StatementInterface) {
             return $query;
@@ -51,13 +49,9 @@ class Mage_Core_Model_Resource_Iterator extends \Maho\DataObject
             return $query->query();
         }
 
-        if (is_string($query)) {
-            if (!$conn instanceof \Maho\Db\Adapter\AdapterInterface) {
-                Mage::throwException(Mage::helper('core')->__('Invalid connection'));
-            }
-            return $conn->query($query);
+        if (!$conn instanceof \Maho\Db\Adapter\AdapterInterface) {
+            Mage::throwException(Mage::helper('core')->__('Invalid connection'));
         }
-
-        Mage::throwException(Mage::helper('core')->__('Invalid query'));
+        return $conn->query($query);
     }
 }

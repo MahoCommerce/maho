@@ -18,12 +18,8 @@ class Mage_Sales_Model_Resource_Report_Order extends Mage_Sales_Model_Resource_R
 
     /**
      * Aggregate Orders data
-     *
-     * @param mixed $from
-     * @param mixed $to
-     * @return $this
      */
-    public function aggregate($from = null, $to = null): static
+    public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
     {
         Mage::getResourceModel('sales/report_order_createdat')->aggregate($from, $to);
         Mage::getResourceModel('sales/report_order_updatedat')->aggregate($from, $to);

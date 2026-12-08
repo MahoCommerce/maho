@@ -245,9 +245,10 @@ class Mage_Rule_Model_Condition_Metadata
     /**
      * A child option value is a condition type, or "<type>|<attribute>" for one attribute of the type.
      *
+     * @param array<mixed>|int|string|null $value
      * @return array{type: string, attribute?: string, label: string}|null
      */
-    protected function parseChildOption(mixed $value, string $label): ?array
+    protected function parseChildOption(array|int|string|null $value, string $label): ?array
     {
         if (!is_string($value) || $value === '') {
             return null;
@@ -288,7 +289,7 @@ class Mage_Rule_Model_Condition_Metadata
         $result = [];
         foreach ($children as $child) {
             if (isset($child['options'])) {
-                $child['options'] = array_values(array_filter($child['options'], fn(array $entry) => isset($types[$entry['type']])));
+                $child['options'] = array_values(array_filter($child['options'], fn(array $entry): bool => isset($types[$entry['type']])));
                 if ($child['options'] !== []) {
                     $result[] = $child;
                 }
@@ -390,7 +391,7 @@ class Mage_Rule_Model_Condition_Metadata
         if ($codes !== []) {
             $probe->setAttribute((string) reset($codes));
         }
-        $operators = array_map(fn(array $option) => (string) $option['value'], $probe->getOperatorSelectOptions());
+        $operators = array_map(fn(array $option): string => (string) $option['value'], $probe->getOperatorSelectOptions());
         return $operators !== [] && array_intersect($operators, $comparisons) === [];
     }
 
@@ -471,12 +472,13 @@ class Mage_Rule_Model_Condition_Metadata
     /**
      * Convert Maho select options to {value, label} and groups {label, options}. Remove options without a value.
      *
+     * @param array<mixed>|null $options
      * @return list<array<string, mixed>>
      */
-    protected function normalizeOptions(mixed $options): array
+    protected function normalizeOptions(?array $options): array
     {
         $result = [];
-        foreach ((array) $options as $option) {
+        foreach ($options ?? [] as $option) {
             if (!is_array($option) || !array_key_exists('value', $option)) {
                 continue;
             }

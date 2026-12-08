@@ -84,7 +84,7 @@ class AccessibilityScan extends BaseMahoCommand
 
         if ($format === 'json') {
             $this->outputJson($output, $scan, array_map(
-                fn(Maho_AccessibilityScan_Model_Violation $violation) => array_merge(
+                fn(Maho_AccessibilityScan_Model_Violation $violation): array => array_merge(
                     $violation->getData(),
                     ['viewports' => $violation->getViewports()],
                 ),

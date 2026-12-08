@@ -33,8 +33,6 @@ interface Maho_FeedManager_Model_Transformer_TransformerInterface
     public function getDescription(): string;
 
     /**
-     * Transform a value
-     *
      * @param mixed $value The input value to transform
      * @param array<string, mixed> $options Transformer-specific options
      * @param array<string, mixed> $productData Full product data for context
@@ -50,8 +48,6 @@ interface Maho_FeedManager_Model_Transformer_TransformerInterface
     public function getOptionDefinitions(): array;
 
     /**
-     * Validate options
-     *
      * @param array<string, mixed> $options
      * @return array<string> Validation errors (empty if valid)
      */

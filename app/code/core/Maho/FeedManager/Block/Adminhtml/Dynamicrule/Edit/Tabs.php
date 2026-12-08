@@ -19,7 +19,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tabs extends Mage_Adminh
     }
 
     #[\Override]
-    protected function _beforeToHtml(): self
+    protected function _beforeToHtml(): static
     {
         $this->addTab('general', [
             'label' => $this->__('General'),

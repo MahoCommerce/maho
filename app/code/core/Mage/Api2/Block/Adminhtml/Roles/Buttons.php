@@ -24,7 +24,7 @@ class Mage_Api2_Block_Adminhtml_Roles_Buttons extends Mage_Adminhtml_Block_Templ
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $buttons = [
             'backButton'    => [
@@ -56,25 +56,16 @@ class Mage_Api2_Block_Adminhtml_Roles_Buttons extends Mage_Adminhtml_Block_Templ
         return parent::_prepareLayout();
     }
 
-    /**
-     * Get back button HTML
-     */
     public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('backButton');
     }
 
-    /**
-     * Get reset button HTML
-     */
     public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('resetButton');
     }
 
-    /**
-     * Get save button HTML
-     */
     public function getSaveButtonHtml(): string
     {
         $privilege = $this->getRole() && $this->getRole()->getId() ? 'edit' : 'add';
@@ -85,9 +76,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Buttons extends Mage_Adminhtml_Block_Templ
         return $this->getChildHtml('saveButton');
     }
 
-    /**
-     * Get delete button HTML
-     */
     public function getDeleteButtonHtml(): string
     {
         if (!$this->getRole() || !$this->getRole()->getId()

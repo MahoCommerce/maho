@@ -20,10 +20,8 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
 
     /**
      * Get consumer model
-     *
-     * @return Mage_Oauth_Model_Consumer
      */
-    public function getModel()
+    public function getModel(): ?Mage_Oauth_Model_Consumer
     {
         $this->_model ??= Mage::registry('current_consumer');
         return $this->_model;
@@ -62,9 +60,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
         }
     }
 
-    /**
-     * Get header text
-     */
     #[\Override]
     public function getHeaderText(): string
     {

@@ -27,12 +27,10 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
     }
 
     /**
-     * Retrieve item collection
-     *
-     * @return mixed
+     * @return \Maho\Data\Collection<Mage_Catalog_Model_Product>
      */
     #[\Override]
-    public function getItemCollection()
+    public function getItemCollection(): \Maho\Data\Collection
     {
         $productCollection = $this->getData('item_collection');
         if (is_null($productCollection)) {
@@ -92,12 +90,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
 
     /**
      * Retrieve product identifier of block item
-     *
-     * @param   mixed $item
-     * @return  int
      */
     #[\Override]
-    public function getProductId($item)
+    public function getProductId(Maho\DataObject $item): ?int
     {
         return $item->getId();
     }

@@ -11,8 +11,6 @@
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Inventory extends Mage_Adminhtml_Block_Widget implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     /**
-     * Retrieve Backorders Options
-     *
      * @return list<array{value: int, label: string}>
      */
     public function getBackordersOption(): array
@@ -20,42 +18,30 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Inventory e
         return Mage::getSingleton('cataloginventory/source_backorders')->toOptionArray();
     }
 
-    /**
-     * Retrieve field suffix
-     */
     public function getFieldSuffix(): string
     {
         return 'inventory';
     }
 
-    /**
-     * Retrieve current store id
-     */
     public function getStoreId(): int
     {
         $storeId = $this->getRequest()->getParam('store');
         return (int) $storeId;
     }
 
-    /**
-     * Get default config value
-     *
-     * @param string $field
-     * @return mixed
-     */
-    public function getDefaultConfigValue($field)
+    public function getDefaultConfigValue(string $field): ?string
     {
         return Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_ITEM . $field, $this->getStoreId());
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('catalog')->__('Inventory');
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('catalog')->__('Inventory');
     }

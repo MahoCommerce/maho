@@ -20,7 +20,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Grid extends Mage_Adminhtml_Block_W
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Maho_Giftcard_Model_Resource_Giftcard_Collection $collection */
         $collection = Mage::getResourceModel('giftcard/giftcard_collection');
@@ -31,7 +31,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Grid extends Mage_Adminhtml_Block_W
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('giftcard_id', [
             'header' => Mage::helper('giftcard')->__('ID'),

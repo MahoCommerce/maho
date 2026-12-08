@@ -40,8 +40,6 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
     }
 
     /**
-     * Get selected columns
-     *
      * @return array<string, string|\Maho\Db\Expr>
      */
     protected function _getSelectedColumns(): array
@@ -86,8 +84,6 @@ class Mage_Sales_Model_Resource_Report_Order_Collection extends Mage_Sales_Model
 
     /**
      * Add selected data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static

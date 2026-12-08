@@ -18,8 +18,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Save options store data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -30,11 +28,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
         return parent::_afterSave($object);
     }
 
-    /**
-     * Save value prices
-     *
-     * @return $this
-     */
     protected function _saveValuePrices(Mage_Core_Model_Abstract $object): static
     {
         $priceTable   = $this->getTable('catalog/product_option_price');
@@ -168,8 +161,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Save titles
-     *
      * @throws Doctrine\DBAL\Exception
      */
     protected function _saveValueTitles(Mage_Core_Model_Abstract $object): void
@@ -269,12 +260,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
         }
     }
 
-    /**
-     * Delete prices
-     *
-     * @param int|string $optionId
-     * @return $this
-     */
     public function deletePrices(int|string|null $optionId): static
     {
         $this->_getWriteAdapter()->delete(
@@ -287,12 +272,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
         return $this;
     }
 
-    /**
-     * Delete titles
-     *
-     * @param int|string $optionId
-     * @return $this
-     */
     public function deleteTitles(int|string|null $optionId): static
     {
         $this->_getWriteAdapter()->delete(
@@ -307,9 +286,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Duplicate custom options for product
-     *
-     * @param int $oldProductId
-     * @param int $newProductId
      */
     public function duplicate(Mage_Catalog_Model_Product_Option $object, int|string|null $oldProductId, int|string|null $newProductId): Mage_Catalog_Model_Product_Option
     {

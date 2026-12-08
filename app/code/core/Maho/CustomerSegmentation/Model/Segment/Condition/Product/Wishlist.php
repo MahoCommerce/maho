@@ -18,7 +18,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'product_id' => Mage::helper('customersegmentation')->__('Product ID'),
@@ -124,7 +124,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         };
     }
 
-    protected function buildProductWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['wi' => $this->getWishlistItemTable()], [])
@@ -135,7 +138,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildProductNameWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductNameWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['wi' => $this->getWishlistItemTable()], [])
@@ -148,7 +154,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildProductSkuWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductSkuWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['wi' => $this->getWishlistItemTable()], [])
@@ -160,7 +169,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildCategoryWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildCategoryWishlistCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['wi' => $this->getWishlistItemTable()], [])
@@ -172,7 +184,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildWishlistItemsCountCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildWishlistItemsCountCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['wi' => $this->getWishlistItemTable()], [])
@@ -184,7 +199,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildAddedAtCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildAddedAtCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['wi' => $this->getWishlistItemTable()], [])
@@ -195,7 +213,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildDaysSinceAddedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildDaysSinceAddedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
         $dateDiff = $adapter->getDateDiffSql("'{$currentDate}'", 'MAX(wi.added_at)');
@@ -209,7 +230,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildWishlistSharedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildWishlistSharedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['w' => $this->getWishlistTable()], ['customer_id'])
@@ -257,11 +281,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Wishlist extends
         return Mage::helper('customersegmentation')->__('Wishlist') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $attributeOptions = $this->loadAttributeOptions()->getAttributeOption();

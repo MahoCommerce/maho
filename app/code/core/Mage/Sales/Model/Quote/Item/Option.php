@@ -28,11 +28,9 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Checks that item option model has data changes
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _hasModelChanged()
+    protected function _hasModelChanged(): bool
     {
         if (!$this->hasDataChanges()) {
             return false;
@@ -43,11 +41,8 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Set quote item
-     *
-     * @param   Mage_Sales_Model_Quote_Item $item
-     * @return  $this
      */
-    public function setItem($item): static
+    public function setItem(Mage_Sales_Model_Quote_Item $item): static
     {
         $this->_item = $item;
         if ($this->getItemId() != $item->getId()) {
@@ -58,8 +53,6 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Get option item
-     *
-     * @return Mage_Sales_Model_Quote_Item
      */
     public function getItem(): ?\Mage_Sales_Model_Quote_Item
     {
@@ -68,11 +61,8 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Set option product
-     *
-     * @param   Mage_Catalog_Model_Product $product
-     * @return  $this
      */
-    public function setProduct($product): static
+    public function setProduct(?Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
         if ($this->getProductId() != $product->getId()) {
@@ -83,8 +73,6 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Get option product
-     *
-     * @return Mage_Catalog_Model_Product
      */
     public function getProduct(): ?\Mage_Catalog_Model_Product
     {
@@ -93,20 +81,19 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Get option value
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getValue()
+    public function getValue(): ?string
     {
-        return $this->_getData('value');
+        $value = $this->getData('value');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * Initialize item identifier before save data
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->getItem()) {
             $this->setItemId($this->getItem()->getId());

@@ -33,9 +33,8 @@ class Mage_Sales_Model_Status_List
      * @param int|null $code Code of status, unique for origin, that sets it
      * @param string|null $message Status message
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
-     * @return $this
      */
-    public function addItem(?string $origin = null, $code = null, ?string $message = null, $additionalData = null): static
+    public function addItem(?string $origin = null, ?int $code = null, ?string $message = null, ?Maho\DataObject $additionalData = null): static
     {
         $this->_items[] = [
             'origin' => $origin,
@@ -47,8 +46,6 @@ class Mage_Sales_Model_Status_List
     }
 
     /**
-     * Retrieves all items
-     *
      * @return list<StatusItem>
      */
     public function getItems(): array
@@ -127,8 +124,6 @@ class Mage_Sales_Model_Status_List
 
     /**
      * Clears list from all items
-     *
-     * @return $this
      */
     public function clear(): static
     {

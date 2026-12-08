@@ -8,14 +8,13 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
 class Mage_Catalog_Model_Api2_Product_Rest_Guest_V1 extends Mage_Catalog_Model_Api2_Product_Rest
 {
-    /**
-     * Get customer group
-     */
     #[\Override]
     protected function _getCustomerGroupId(): int
     {
@@ -24,12 +23,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Guest_V1 extends Mage_Catalog_Model_A
 
     /**
      * Define product price with or without taxes
-     *
-     * @param float $price
-     * @param bool $withTax
      */
     #[\Override]
-    protected function _applyTaxToPrice($price, $withTax = true): float
+    protected function _applyTaxToPrice(float $price, bool $withTax = true): float
     {
         return $this->_getPrice($price, $withTax);
     }

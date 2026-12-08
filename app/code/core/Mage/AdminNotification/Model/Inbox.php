@@ -59,8 +59,6 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Latest Notice
-     *
-     * @return $this
      */
     public function loadLatestNotice(): static
     {
@@ -164,9 +162,6 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Add notice
-     */
     public function addNotice(string $title, string $description, string $url = '', bool $isInternal = true): static
     {
         $this->add(self::SEVERITY_NOTICE, $title, $description, $url, $isInternal);

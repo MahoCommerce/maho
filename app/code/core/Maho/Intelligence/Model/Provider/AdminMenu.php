@@ -52,7 +52,7 @@ class Maho_Intelligence_Model_Provider_AdminMenu
             $items[] = $item;
         }
 
-        usort($items, fn(array $a, array $b) => $a['sort_order'] <=> $b['sort_order']);
+        usort($items, fn(array $a, array $b): int => $a['sort_order'] <=> $b['sort_order']);
 
         return $items;
     }

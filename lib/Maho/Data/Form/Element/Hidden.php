@@ -22,18 +22,15 @@ class Hidden extends AbstractElement
      * Hidden constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('hidden');
         $this->setExtType('hiddenfield');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getDefaultHtml()
+    public function getDefaultHtml(): ?string
     {
         $html = $this->getData('default_html');
         $html ??= $this->getElementHtml();

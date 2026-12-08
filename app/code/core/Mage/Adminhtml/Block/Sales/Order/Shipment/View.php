@@ -59,10 +59,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Bloc
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
     }
@@ -116,11 +114,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View extends Mage_Adminhtml_Bloc
         return $this->getUrl('*/*/cancel', ['shipment_id' => $this->getShipment()->getId()]);
     }
 
-    /**
-     * @param string $flag
-     * @return $this
-     */
-    public function updateBackButtonUrl($flag): static
+    public function updateBackButtonUrl(?string $flag): static
     {
         if ($flag) {
             if ($this->getShipment()->getBackUrl()) {

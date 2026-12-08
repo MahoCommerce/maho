@@ -12,12 +12,10 @@ class Mage_Adminhtml_Block_Tax_Rate_Grid_Renderer_Country extends Mage_Adminhtml
 {
     /**
      * Render column for export
-     *
-     * @return string
      */
     #[\Override]
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): string
     {
-        return $row->getData($this->getColumn()->getIndex());
+        return (string) $row->getData($this->getColumn()->getIndex());
     }
 }

@@ -18,7 +18,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Design_Token extends Mage_Core_
      * because ./maho config:set writes without a backend model.
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

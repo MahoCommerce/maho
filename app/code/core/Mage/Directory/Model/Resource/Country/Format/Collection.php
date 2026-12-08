@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Directory_Model_Country_Format>
  */
@@ -19,11 +21,6 @@ class Mage_Directory_Model_Resource_Country_Format_Collection extends Mage_Core_
         $this->_init('directory/country_format');
     }
 
-    /**
-     * Set country filter
-     *
-     * @return $this
-     */
     public function setCountryFilter(Mage_Directory_Model_Country|string $country): static
     {
         if ($country instanceof Mage_Directory_Model_Country) {

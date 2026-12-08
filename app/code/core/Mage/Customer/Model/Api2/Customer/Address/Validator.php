@@ -69,9 +69,6 @@ class Mage_Customer_Model_Api2_Customer_Address_Validator extends Mage_Api2_Mode
         return $this->_checkRegion($data, $country);
     }
 
-    /**
-     * Check region
-     */
     protected function _checkRegion(array $data, Mage_Directory_Model_Country $country): bool
     {
         $regions = $country->getRegions();

@@ -43,7 +43,7 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      * @param array $options
      * @throws Mage_Core_Exception If passed parameter 'resource' is wrong
      */
-    public function __construct($options)
+    public function __construct(mixed $options)
     {
         if (!isset($options['resource']) || !$options['resource'] instanceof Mage_Api2_Model_Resource) {
             throw new Mage_Core_Exception("Passed parameter 'resource' is wrong.");
@@ -65,7 +65,7 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      *
      * @throws Mage_Core_Exception If validator type is not supported
      */
-    protected function _buildValidatorsChain(array $validationConfig)
+    protected function _buildValidatorsChain(array $validationConfig): void
     {
         foreach ($validationConfig as $field => $validatorsConfig) {
             if (count($validatorsConfig)) {
@@ -97,10 +97,9 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      * Validate a value
      * Converts validation types to Core Helper validation calls
      *
-     * @param mixed $value
      * @throws Mage_Core_Exception If validator type is not supported
      */
-    protected function _validateValue($value, string $type, array $options): bool
+    protected function _validateValue(mixed $value, string $type, array $options): bool
     {
         $coreHelper = Mage::helper('core');
         return match ($type) {
@@ -131,10 +130,8 @@ class Mage_Api2_Model_Resource_Validator_Fields extends Mage_Api2_Model_Resource
      * If fails validation, then this method returns false, and
      * getErrors() will return an array of errors that explain why the
      * validation failed.
-     *
-     * @param bool $isPartial
      */
-    public function isValidData(array $data, $isPartial = false): bool
+    public function isValidData(array $data, bool $isPartial = false): bool
     {
         $isValid = true;
 

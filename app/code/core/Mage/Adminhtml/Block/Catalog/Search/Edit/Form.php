@@ -22,8 +22,6 @@ class Mage_Adminhtml_Block_Catalog_Search_Edit_Form extends Mage_Adminhtml_Block
 
     /**
      * Prepare form fields
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

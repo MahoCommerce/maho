@@ -17,8 +17,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
 
     /**
      * Save uploaded file before saving config value
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -69,7 +67,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * @param  string $filePath Path to temporary uploaded file
      * @throws Mage_Core_Exception
      */
-    public function validateMaxSize($filePath): void
+    public function validateMaxSize(string $filePath): void
     {
         if ($this->_maxFileSize > 0 && filesize($filePath) > ($this->_maxFileSize * 1024)) {
             throw Mage::exception('Mage_Core', Mage::helper('adminhtml')->__('Uploaded file is larger than %.2f kilobytes allowed by server', $this->_maxFileSize));
@@ -136,8 +134,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * Prepend path with scope info
      *
      * E.g. 'stores/2/path' , 'websites/3/path', 'default/path'
-     *
-     * @param string $path
      */
     protected function _prependScopeInfo(string|int $path): string
     {
@@ -191,11 +187,11 @@ class Mage_Adminhtml_Model_System_Config_Backend_File extends Mage_Core_Model_Co
      * Delete physical file after record is deleted
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         // Get the value from database (not from form which could be an array)
         $value = $this->getOldValue();
-        if (empty($value) || !is_string($value)) {
+        if (empty($value)) {
             return parent::_afterDelete();
         }
 

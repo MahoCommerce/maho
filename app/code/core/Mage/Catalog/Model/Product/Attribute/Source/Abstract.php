@@ -39,7 +39,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Source_Abstract extends Mage
     }
 
     #[\Override]
-    public function getOptionText(mixed $value): string|false
+    public function getOptionText(int|string|null $value): string|false
     {
         return $this->getOptionArray()[(int) $value] ?? false;
     }

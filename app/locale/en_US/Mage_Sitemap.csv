@@ -71,6 +71,7 @@
 "Start Time","Start Time"
 "Store Description","Store Description"
 "Store View","Store View"
+"The file %s exists and is served by the web server, so these settings have no effect. Delete it to use the settings below.","The file %s exists and is served by the web server, so these settings have no effect. Delete it to use the settings below."
 "The file %s exists and is served by the web server, so these settings have no effect on it. Delete it to use the settings below.","The file %s exists and is served by the web server, so these settings have no effect on it. Delete it to use the settings below."
 "The priority must be between 0 and 1.","The priority must be between 0 and 1."
 "The sitemap ""%s"" could not be generated","The sitemap ""%s"" could not be generated"

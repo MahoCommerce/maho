@@ -22,7 +22,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      *
      * @var list<int|string>|null
      */
-    protected $_itemIds;
+    protected ?array $_itemIds = null;
 
     /**
      * True when selections a
@@ -40,9 +40,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Joins values to options
-     *
-     * @param int $storeId
-     * @return $this
      */
     public function joinValues(?int $storeId): static
     {
@@ -74,22 +71,12 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Sets product id filter
-     *
-     * @return $this
-     */
     public function setProductIdFilter(int $productId): static
     {
         $this->addFieldToFilter('main_table.parent_id', $productId);
         return $this;
     }
 
-    /**
-     * Sets order by position
-     *
-     * @return $this
-     */
     public function setPositionOrder(): static
     {
         $this->getSelect()->order('main_table.position asc')
@@ -129,8 +116,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Removes appended selections before
-     *
-     * @return $this
      */
     protected function _stripSelections(): static
     {
@@ -154,8 +139,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Reset all item ids cache
-     *
-     * @return $this
      */
     public function resetAllIds(): static
     {
@@ -169,7 +152,7 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
      * @return list<int|string>
      */
     #[\Override]
-    public function getAllIds()
+    public function getAllIds(): array
     {
         $this->_itemIds ??= parent::getAllIds();
         return $this->_itemIds;

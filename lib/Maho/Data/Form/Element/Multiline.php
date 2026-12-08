@@ -24,7 +24,7 @@ class Multiline extends AbstractElement
      * Multiline constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('text');
@@ -46,9 +46,6 @@ class Multiline extends AbstractElement
         return parent::getLabelHtml($suffix);
     }
 
-    /**
-     * Get element HTML
-     */
     #[\Override]
     public function getElementHtml(): string
     {

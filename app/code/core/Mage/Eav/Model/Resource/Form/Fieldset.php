@@ -30,7 +30,7 @@ class Mage_Eav_Model_Resource_Form_Fieldset extends Mage_Core_Model_Resource_Db_
      * @throws Doctrine\DBAL\Exception
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->hasLabels()) {
             $new        = $object->getLabels();
@@ -94,10 +94,9 @@ class Mage_Eav_Model_Resource_Form_Fieldset extends Mage_Core_Model_Resource_Db_
     /**
      * Retrieve fieldset labels for stores
      *
-     * @param Mage_Eav_Model_Form_Fieldset $object
      * @return array<int|string, string> The labels by store ID
      */
-    public function getLabels($object)
+    public function getLabels(Mage_Eav_Model_Form_Fieldset $object): array
     {
         $objectId = $object->getId();
         if (!$objectId) {
@@ -113,8 +112,6 @@ class Mage_Eav_Model_Resource_Form_Fieldset extends Mage_Core_Model_Resource_Db_
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Eav_Model_Form_Fieldset $object
      */
     #[\Override]

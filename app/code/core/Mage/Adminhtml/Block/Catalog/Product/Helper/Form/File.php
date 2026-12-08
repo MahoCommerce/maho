@@ -10,9 +10,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_File extends \Maho\Data\Form\Element\File
 {
-    /**
-     * Get element HTML
-     */
     #[\Override]
     public function getElementHtml(): string
     {

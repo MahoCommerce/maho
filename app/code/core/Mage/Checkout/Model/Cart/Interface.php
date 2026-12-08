@@ -36,7 +36,6 @@ interface Mage_Checkout_Model_Cart_Interface
     /**
      * Get quote object associated with cart
      * @abstract
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote();
+    public function getQuote(): ?Mage_Sales_Model_Quote;
 }

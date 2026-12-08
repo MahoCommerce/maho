@@ -31,10 +31,8 @@ class Mage_Checkout_Block_Onepage_Shipping extends Mage_Checkout_Block_Onepage_A
 
     /**
      * Return checkout method
-     *
-     * @return string
      */
-    public function getMethod()
+    public function getMethod(): ?string
     {
         return $this->getQuote()->getCheckoutMethod();
     }
@@ -43,7 +41,7 @@ class Mage_Checkout_Block_Onepage_Shipping extends Mage_Checkout_Block_Onepage_A
      * Return Sales Quote Address model (shipping address)
      */
     #[\Override]
-    public function getAddress(): ?Mage_Sales_Model_Quote_Address
+    public function getAddress(): Mage_Sales_Model_Quote_Address
     {
         $this->_address ??= $this->getQuote()->getShippingAddress();
 

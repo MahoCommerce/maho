@@ -12,11 +12,9 @@ class Mage_Eav_Model_Entity_Attribute_Frontend_Datetime extends Mage_Eav_Model_E
 {
     /**
      * Retrieve attribute value
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getValue(\Maho\DataObject $object)
+    public function getValue(\Maho\DataObject $object): string
     {
         $value = parent::getValue($object);
         if (!$value) {

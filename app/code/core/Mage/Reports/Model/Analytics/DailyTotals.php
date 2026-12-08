@@ -188,7 +188,7 @@ class Mage_Reports_Model_Analytics_DailyTotals
         $lock = Mage::getSingleton('core/lock');
         $lock->acquire(self::LOCK, true);
         try {
-            foreach ($this->ranges(array_map(static fn($day): string => substr((string) $day, 0, 10), array_keys($changes))) as [$start, $end]) {
+            foreach ($this->ranges(array_map(static fn(int|string|null $day): string => substr((string) $day, 0, 10), array_keys($changes))) as [$start, $end]) {
                 $this->build($start, $end);
             }
             foreach ($changes as $day => $changedAt) {
@@ -264,7 +264,7 @@ class Mage_Reports_Model_Analytics_DailyTotals
             $timezone = Mage_Reports_Model_Analytics_Runner::timezone();
             $orderTable = Mage::getSingleton('core/resource')->getTableName('sales/order');
             $created = $adapter->fetchCol($adapter->select()->distinct()->from($orderTable, ['created_at'])->where('updated_at >= ?', $checkedAt));
-            foreach (array_unique(array_map(fn($date): string => $this->localDay((string) $date, $timezone), $created)) as $day) {
+            foreach (array_unique(array_map(fn(mixed $date): string => $this->localDay((string) $date, $timezone), $created)) as $day) {
                 $adapter->insertOnDuplicate($this->changeTable(), ['day' => $day, 'changed_at' => $scanStart], ['changed_at']);
             }
         }

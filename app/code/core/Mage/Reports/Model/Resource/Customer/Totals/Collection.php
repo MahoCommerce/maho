@@ -18,11 +18,6 @@ class Mage_Reports_Model_Resource_Customer_Totals_Collection extends Mage_Report
         parent::_construct();
         $this->_useAnalyticFunction = true;
     }
-    /**
-     * Join fields
-     *
-     * @return $this
-     */
     protected function _joinFields(string $from = '', string $to = ''): static
     {
         $this->joinCustomerName()
@@ -32,9 +27,6 @@ class Mage_Reports_Model_Resource_Customer_Totals_Collection extends Mage_Report
         return $this;
     }
 
-    /**
-     * Set date range
-     */
     #[\Override]
     public function setDateRange(string $from, string $to): static
     {

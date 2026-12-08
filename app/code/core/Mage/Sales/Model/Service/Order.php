@@ -26,26 +26,19 @@ class Mage_Sales_Model_Service_Order
         $this->_convertor   = Mage::getModel('sales/convert_order');
     }
 
-    /**
-     * @return $this
-     */
     public function setConvertor(Mage_Sales_Model_Convert_Order $convertor): static
     {
         $this->_convertor = $convertor;
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Order
-     */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
 
     /**
      * @param array<int|string, mixed> $data
-     * @return $this
      */
     public function updateLocaleNumbers(array &$data): static
     {
@@ -53,10 +46,7 @@ class Mage_Sales_Model_Service_Order
         return $this;
     }
 
-    /**
-     * @param mixed $value
-     */
-    protected function _getLocaleNumber($value): ?float
+    protected function _getLocaleNumber(float|int|string|null $value): ?float
     {
         return Mage::app()->getLocale()->getNumber($value);
     }

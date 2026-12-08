@@ -83,7 +83,7 @@ class Country extends CrudResource
             ];
         }
 
-        usort($regions, fn(array $a, array $b) => strcmp($a['name'], $b['name']));
+        usort($regions, fn(array $a, array $b): int => strcmp($a['name'], $b['name']));
         $dto->availableRegions = $regions;
     }
 }

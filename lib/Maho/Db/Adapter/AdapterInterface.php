@@ -87,7 +87,6 @@ interface AdapterInterface
     /**
      * Retrieve DDL object for new table
      *
-     * @param string|null $tableName the table name
      * @param string|null $schemaName the database or schema name
      */
     public function newTable(?string $tableName = null, ?string $schemaName = null): \Maho\Db\Ddl\Table;
@@ -116,9 +115,6 @@ interface AdapterInterface
      */
     public function dropTemporaryTable(string $tableName, ?string $schemaName = null): bool;
 
-    /**
-     * Truncate a table
-     */
     public function truncateTable(string $tableName, ?string $schemaName = null): self;
 
     /**
@@ -173,9 +169,6 @@ interface AdapterInterface
      */
     public function modifyColumnByDdl(string $tableName, string $columnName, array|string $definition, bool $flushData = false, ?string $schemaName = null): self;
 
-    /**
-     * Rename table
-     */
     public function renameTable(string $oldTableName, string $newTableName, ?string $schemaName = null): bool;
 
     /**
@@ -225,9 +218,6 @@ interface AdapterInterface
      */
     public function dropColumn(string $tableName, string $columnName, ?string $schemaName = null): bool;
 
-    /**
-     * Check is table column exists
-     */
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool;
 
     /**
@@ -366,6 +356,7 @@ interface AdapterInterface
      * @param  InsertRow        $bind  Column-value pairs.
      * @param  string|array<int|string, QuoteValue> $where UPDATE WHERE clause(s).
      * @return int          The number of affected rows.
+     * @phpstan-impure
      */
     public function update(string|array|\Maho\Db\Select $table, array $bind, string|array $where = ''): int;
 
@@ -512,8 +503,6 @@ interface AdapterInterface
     public function quoteInto(string $text, \Maho\Db\Select|\Maho\Db\Expr|array|int|string|float|bool|null $value, string|int|null $type = null, ?int $count = null): string;
 
     /**
-     * Quotes an identifier.
-     *
      * Accepts a string representing a qualified identifier. For Example:
      * <code>
      * $adapter->quoteIdentifier('myschema.mytable')
@@ -597,7 +586,6 @@ interface AdapterInterface
      * Load DDL data from cache
      * Return false if cache does not exists
      *
-     * @param string $tableCacheKey the table cache key
      * @param int $ddlType          the DDL constant
      * @return DdlCacheValue|int|false
      */
@@ -657,9 +645,6 @@ interface AdapterInterface
 
     /**
      * Generate fragment of SQL, that check condition and return true or false value
-     *
-     * @param string|\Maho\Db\Expr $true          true value
-     * @param string|\Maho\Db\Expr $false         false value
      */
     public function getCheckSql(string $condition, string|\Maho\Db\Expr $true, string|\Maho\Db\Expr $false): \Maho\Db\Expr;
 
@@ -771,8 +756,6 @@ interface AdapterInterface
     public function getDateSubSql(\Maho\Db\Expr|string $date, int|string $interval, string $unit): \Maho\Db\Expr;
 
     /**
-     * Format date as specified
-     *
      * Supported format Specifier
      *
      * %H   Hour (00..23)
@@ -925,7 +908,6 @@ interface AdapterInterface
     /**
      * Try to find installed primary key name, if not - format new one.
      *
-     * @param string $tableName Table name
      * @return string Primary Key name
      */
     public function getPrimaryKeyName(string $tableName, ?string $schemaName = null): string;
@@ -936,9 +918,6 @@ interface AdapterInterface
      */
     public function decodeVarbinary(mixed $value): mixed;
 
-    /**
-     * Drop trigger
-     */
     public function dropTrigger(string $triggerName): self;
 
     /**
@@ -964,9 +943,6 @@ interface AdapterInterface
      */
     public function fromUnixtime(int|\Maho\Db\Expr $timestamp): \Maho\Db\Expr;
 
-    /**
-     * Change table auto increment value
-     */
     public function changeTableAutoIncrement(string $tableName, int $increment, ?string $schemaName = null): \Maho\Db\Statement\StatementInterface;
 
     /**
@@ -997,7 +973,6 @@ interface AdapterInterface
      * Acquire a named lock. The lock belongs to the database of the connection, so a store on another
      * database of the same server can hold a lock with the same name.
      *
-     * @param string $lockName The name of the lock
      * @param int $timeout Timeout in seconds to wait for the lock
      * @return bool True if lock was acquired, false otherwise
      */
@@ -1006,7 +981,6 @@ interface AdapterInterface
     /**
      * Release a named lock
      *
-     * @param string $lockName The name of the lock
      * @return bool True if lock was released, false otherwise
      */
     public function releaseLock(string $lockName): bool;
@@ -1014,7 +988,6 @@ interface AdapterInterface
     /**
      * Check if a named lock is currently held
      *
-     * @param string $lockName The name of the lock
      * @return bool True if lock is held, false otherwise
      */
     public function isLocked(string $lockName): bool;

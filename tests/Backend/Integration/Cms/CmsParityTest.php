@@ -203,7 +203,7 @@ describe('pages', function (): void {
         Mage::unregister('_singleton/page/source_layout');
         Mage::register('_singleton/page/source_layout', new class extends Mage_Page_Model_Source_Layout {
             #[\Override]
-            public function getDefaultValue()
+            public function getDefaultValue(): string
             {
                 return 'two_columns_left';
             }

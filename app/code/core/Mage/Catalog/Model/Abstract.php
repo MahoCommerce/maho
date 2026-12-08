@@ -57,22 +57,12 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      */
     protected bool $_isReadonly = false;
 
-    /**
-     * Lock attribute
-     *
-     * @return $this
-     */
     public function lockAttribute(string $attributeCode): static
     {
         $this->_lockedAttributes[$attributeCode] = true;
         return $this;
     }
 
-    /**
-     * Unlock attribute
-     *
-     * @return $this
-     */
     public function unlockAttribute(string $attributeCode): static
     {
         if ($this->isLockedAttribute($attributeCode)) {
@@ -82,11 +72,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Unlock all attributes
-     *
-     * @return $this
-     */
     public function unlockAttributes(): static
     {
         $this->_lockedAttributes = [];
@@ -94,8 +79,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve locked attributes
-     *
      * @return list<string>
      */
     public function getLockedAttributes(): array
@@ -113,10 +96,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve locked attributes
-     *
-     * @param string $attributeCode
      */
-    public function isLockedAttribute($attributeCode): bool
+    public function isLockedAttribute(int|string|null $attributeCode): bool
     {
         return isset($this->_lockedAttributes[$attributeCode]);
     }
@@ -130,9 +111,10 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * If $key is an array, it will overwrite all the data in the object.
      *
      * $isChanged will specify if the object needs to be saved after an update.
+     * @param array<mixed>|int|string|false|null $key
      */
     #[\Override]
-    public function setData($key, $value = null)
+    public function setData(array|string|int|false|null $key, mixed $value = null): static
     {
         if ($this->hasLockedAttributes()) {
             if (is_array($key)) {
@@ -152,14 +134,12 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Unset data from the object.
-     *
      * $key can be a string only. Array will be ignored.
      *
      * $isChanged will specify if the object needs to be saved after an update.
      */
     #[\Override]
-    public function unsetData($key = null)
+    public function unsetData(string|false|null $key = null): static
     {
         if ((!is_null($key) && $this->isLockedAttribute($key))
             || $this->isReadonly()
@@ -211,17 +191,13 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve sore object
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore($this->getStoreId());
     }
 
     /**
-     * Retrieve all store ids of object current website
-     *
      * @return array<int, int>
      */
     public function getWebsiteStoreIds(): array
@@ -234,11 +210,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      *
      * Default value existing is flag for using store value in data
      *
-     * @param string $attributeCode
      * @param mixed $value the value of the attribute in the default store
-     * @return  $this
      */
-    public function setAttributeDefaultValue($attributeCode, $value): static
+    public function setAttributeDefaultValue(?string $attributeCode, mixed $value): static
     {
         $this->_defaultValues[$attributeCode] = $value;
         return $this;
@@ -247,10 +221,9 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Retrieve default value for attribute code
      *
-     * @param   string $attributeCode
      * @return  mixed the value of the attribute in the default store, or false when no value is recorded
      */
-    public function getAttributeDefaultValue($attributeCode): mixed
+    public function getAttributeDefaultValue(?string $attributeCode): mixed
     {
         return array_key_exists($attributeCode, $this->_defaultValues) ? $this->_defaultValues[$attributeCode] : false;
     }
@@ -258,11 +231,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Set attribute code flag if attribute has value in current store and does not use
      * value of default store as value
-     *
-     * @param   string $attributeCode
-     * @return  $this
      */
-    public function setExistsStoreValueFlag($attributeCode): static
+    public function setExistsStoreValueFlag(?string $attributeCode): static
     {
         $this->_storeValuesFlags[$attributeCode] = true;
         return $this;
@@ -270,10 +240,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Check if object attribute has value in current store
-     *
-     * @param   string $attributeCode
      */
-    public function getExistsStoreValueFlag($attributeCode): bool
+    public function getExistsStoreValueFlag(?string $attributeCode): bool
     {
         return array_key_exists($attributeCode, $this->_storeValuesFlags);
     }
@@ -343,7 +311,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * Before save unlock attributes
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->unlockAttributes();
         $this->_sanitizeWysiwygAttributes();
@@ -354,7 +322,7 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * The save deleted the store view values, so a later save must not delete them again
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         parent::_afterSave();
         $this->unsetData('use_default');
@@ -428,11 +396,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set is deletable flag
-     *
-     * @param bool $value
-     * @return $this
      */
-    public function setIsDeleteable($value): static
+    public function setIsDeleteable(bool $value): static
     {
         $this->_isDeleteable = (bool) $value;
         return $this;
@@ -448,11 +413,8 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set is deletable flag
-     *
-     * @param bool $value
-     * @return $this
      */
-    public function setIsReadonly($value): static
+    public function setIsReadonly(bool $value): static
     {
         $this->_isReadonly = (bool) $value;
         return $this;

@@ -37,60 +37,42 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * File idetifier getter
-     *
-     * @return string
      */
-    public function getFileId(\Maho\DataObject $file)
+    public function getFileId(\Maho\DataObject $file): string
     {
-        return $file->getId();
+        return (string) $file->getId();
     }
 
-    /**
-     * File thumb URL getter
-     *
-     * @return string
-     */
-    public function getFileThumbUrl(\Maho\DataObject $file)
+    public function getFileThumbUrl(\Maho\DataObject $file): ?string
     {
         return $file->getThumbUrl();
     }
 
     /**
      * File name URL getter
-     *
-     * @return string
      */
-    public function getFileName(\Maho\DataObject $file)
+    public function getFileName(\Maho\DataObject $file): ?string
     {
         return $file->getName();
     }
 
     /**
      * Image file width getter
-     *
-     * @return string
      */
-    public function getFileWidth(\Maho\DataObject $file)
+    public function getFileWidth(\Maho\DataObject $file): ?string
     {
         return $file->getWidth();
     }
 
     /**
      * Image file height getter
-     *
-     * @return string
      */
-    public function getFileHeight(\Maho\DataObject $file)
+    public function getFileHeight(\Maho\DataObject $file): ?string
     {
         return $file->getHeight();
     }
 
-    /**
-     * File short name getter
-     *
-     * @return string
-     */
-    public function getFileShortName(\Maho\DataObject $file)
+    public function getFileShortName(\Maho\DataObject $file): ?string
     {
         return $file->getShortName();
     }
@@ -107,9 +89,8 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
 
     /**
      * Return current media type based on request or data
-     * @return string
      */
-    protected function _getMediaType()
+    protected function _getMediaType(): ?string
     {
         if ($this->hasData('media_type')) {
             return $this->_getData('media_type');

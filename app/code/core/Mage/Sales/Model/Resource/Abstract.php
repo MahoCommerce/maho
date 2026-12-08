@@ -18,8 +18,6 @@ declare(strict_types=1);
 abstract class Mage_Sales_Model_Resource_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
-     * Prepare data for save
-     *
      * @param TModel $object
      * @return InsertRow
      */

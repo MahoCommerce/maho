@@ -41,20 +41,15 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
         $this->_init('giftmessage/message');
     }
 
-    /**
-     * Return model from entity type
-     *
-     * @param string $type
-     * @return Mage_Core_Model_Abstract
-     */
-    public function getEntityModelByType($type)
+    public function getEntityModelByType(?string $type): Mage_Core_Model_Abstract
     {
         $types = self::getAllowedEntityTypes();
-        if (!isset($types[$type])) {
+        $model = isset($types[$type]) ? Mage::getModel($types[$type]) : false;
+        if (!$model instanceof Mage_Core_Model_Abstract) {
             Mage::throwException(Mage::helper('giftmessage')->__('Unknown entity type'));
         }
 
-        return Mage::getModel($types[$type]);
+        return $model;
     }
 
     /**

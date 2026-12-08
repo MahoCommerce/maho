@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Coupons_Form extends Mage_Adminh
 {
     /**
      * Prepare coupon codes generation parameters form
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

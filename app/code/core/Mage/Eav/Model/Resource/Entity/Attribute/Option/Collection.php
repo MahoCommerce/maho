@@ -22,11 +22,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
         $this->_optionValueTable = Mage::getSingleton('core/resource')->getTableName('eav/attribute_option_value');
     }
 
-    /**
-     * Set attribute filter
-     *
-     * @return $this
-     */
     public function setAttributeFilter(int $setId): static
     {
         return $this->addFieldToFilter('attribute_id', $setId);
@@ -35,12 +30,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
     /**
      * Add store filter to collection
      *
-     * @param int $storeId
-     * @param bool $useDefaultValue
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function setStoreFilter($storeId = null, $useDefaultValue = true): static
+    public function setStoreFilter(?int $storeId = null, bool $useDefaultValue = true): static
     {
         $storeId ??= Mage::app()->getStore()->getId();
         $adapter = $this->getConnection();
@@ -82,7 +74,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * Add option id(s) frilter to collection
      *
      * @param int|string|array<int|string> $optionId
-     * @return $this
      */
     public function setIdFilter(array|int|string $optionId): static
     {
@@ -92,11 +83,10 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
     /**
      * Convert collection items to select options array
      *
-     * @param string $valueKey
      * @return list<array{value: mixed, label: mixed}>
      */
     #[\Override]
-    public function toOptionArray($valueKey = 'value'): array
+    public function toOptionArray(string $valueKey = 'value'): array
     {
         return $this->_toOptionArray('option_id', $valueKey);
     }
@@ -106,7 +96,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      *
      * @param string $dir direction
      * @param bool $sortAlpha sort alphabetically by values in admin
-     * @return $this
      */
     public function setPositionOrder(string $dir = self::SORT_ORDER_ASC, bool $sortAlpha = false): static
     {

@@ -38,7 +38,7 @@ class DBConnect extends BaseMahoCommand
         };
     }
 
-    private function connectMysql(mixed $connConfig): int
+    private function connectMysql(\Maho\Simplexml\Element|false $connConfig): int
     {
         $host = (string) $connConfig->host;
         $dbname = (string) $connConfig->dbname;
@@ -60,7 +60,7 @@ class DBConnect extends BaseMahoCommand
         return $this->runInteractiveCommand($command);
     }
 
-    private function connectPgsql(mixed $connConfig): int
+    private function connectPgsql(\Maho\Simplexml\Element|false $connConfig): int
     {
         $host = (string) $connConfig->host;
         $dbname = (string) $connConfig->dbname;
@@ -82,7 +82,7 @@ class DBConnect extends BaseMahoCommand
         return $this->runInteractiveCommand($command);
     }
 
-    private function connectSqlite(mixed $connConfig): int
+    private function connectSqlite(\Maho\Simplexml\Element|false $connConfig): int
     {
         $dbPath = BP . DS . 'var' . DS . 'db' . DS . (string) $connConfig->dbname;
 

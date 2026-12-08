@@ -78,7 +78,7 @@ class SocialAuthProcessor extends \Maho\ApiPlatform\Processor
         $dto->isNewCustomer = $result['is_new'];
         $dto->profileIncomplete = $result['is_new'] ? $result['profile_incomplete'] : null;
 
-        $customerCart = $this->cartService->mergeAtLogin($data->cartId, (int) $customer->getId());
+        $customerCart = $this->cartService->mergeAtLogin($data->cartId === null ? null : (string) $data->cartId, (int) $customer->getId());
         $dto->cartId = $customerCart ? (int) $customerCart->getId() : null;
         $dto->cartMaskedId = $customerCart?->getData('masked_quote_id');
         $dto->cartItemsQty = $customerCart ? (float) $customerCart->getItemsQty() : 0;

@@ -33,10 +33,8 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
 
     /**
      * Catalog factory instance
-     *
-     * @var Mage_Catalog_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Catalog_Model_Factory $_factory = null;
 
     /**
      * Initialize factory instance
@@ -110,7 +108,6 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
      * Add attribute to filter
      *
      * @param list<int>|int $value
-     * @return Maho\Db\Select|false
      */
     protected function _addFilter(int $storeId, string $attributeCode, int|array $value, string $type = '='): Maho\Db\Select|false
     {
@@ -208,8 +205,6 @@ abstract class Mage_Sitemap_Model_Resource_Catalog_Abstract extends Mage_Core_Mo
     }
 
     /**
-     * Retrieve entity url
-     *
      * @param array<string, DbValue> $row
      */
     abstract protected function _getEntityUrl(array $row, \Maho\DataObject $entity): string;

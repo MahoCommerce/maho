@@ -18,10 +18,7 @@ class Mage_Review_Model_Review_Summary extends Mage_Core_Model_Abstract
         $this->_init('review/review_summary');
     }
 
-    /**
-     * @return string
-     */
-    public function getEntityPkValue()
+    public function getEntityPkValue(): ?string
     {
         return $this->_getData('entity_pk_value');
     }
@@ -32,12 +29,10 @@ class Mage_Review_Model_Review_Summary extends Mage_Core_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return int
-     */
-    public function getReviewsCount()
+    public function getReviewsCount(): ?int
     {
-        return $this->_getData('reviews_count');
+        $value = $this->getData('reviews_count');
+        return $value === null ? null : (int) $value;
     }
 
     public function setStoreId(?int $value): static

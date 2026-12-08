@@ -54,10 +54,8 @@ class Mage_Index_Model_Indexer
 
     /**
      * Get index process by specific id
-     *
-     * @return Mage_Index_Model_Process | false
      */
-    public function getProcessById(int $processId)
+    public function getProcessById(int $processId): Mage_Index_Model_Process|false
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getId() == $processId) {
@@ -69,11 +67,8 @@ class Mage_Index_Model_Indexer
 
     /**
      * Get index process by specific code
-     *
-     * @param string $code
-     * @return Mage_Index_Model_Process|false
      */
-    public function getProcessByCode(?string $code)
+    public function getProcessByCode(string $code): Mage_Index_Model_Process|false
     {
         foreach ($this->getProcessesCollection() as $process) {
             if ($process->getIndexerCode() == $code) {
@@ -173,8 +168,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Register event in each indexing process process
-     *
-     * @return $this
      */
     public function registerEvent(Mage_Index_Model_Event $event): static
     {
@@ -316,8 +309,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Enable/Disable keys in index tables
-     *
-     * @return $this
      */
     protected function _changeKeyStatus(bool $enable = true): static
     {
@@ -349,14 +340,11 @@ class Mage_Index_Model_Indexer
 
     /**
      * Check if the event will be processed and disable/enable keys in index tables
-     *
-     * @param mixed|Mage_Index_Model_Process $process
      */
-    protected function _changeProcessKeyStatus($process, bool $enable = true): bool
+    protected function _changeProcessKeyStatus(Mage_Index_Model_Process $process, bool $enable = true): bool
     {
         $event = $this->_currentEvent;
-        if ($process instanceof Mage_Index_Model_Process
-            && $process->getMode() !== Mage_Index_Model_Process::MODE_MANUAL
+        if ($process->getMode() !== Mage_Index_Model_Process::MODE_MANUAL
             && !$process->isLocked()
             && (
                 is_null($event)
@@ -376,8 +364,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Allow DDL operations while indexing
-     *
-     * @return $this
      */
     public function allowTableChanges(): static
     {
@@ -387,8 +373,6 @@ class Mage_Index_Model_Indexer
 
     /**
      * Disallow DDL operations while indexing
-     *
-     * @return $this
      */
     public function disallowTableChanges(): static
     {
@@ -396,9 +380,6 @@ class Mage_Index_Model_Indexer
         return $this;
     }
 
-    /**
-     * Get event type name
-     */
     protected function _getEventTypeName(?string $entityType = null, ?string $eventType = null): string
     {
         $eventName = $entityType . '_' . $eventType;

@@ -73,8 +73,6 @@ class Mage_Adminhtml_Promo_WidgetController extends Mage_Adminhtml_Controller_Ac
 
     /**
      * Initialize category object in registry
-     *
-     * @return Mage_Catalog_Model_Category|false
      */
     protected function _initCategory(): Mage_Catalog_Model_Category|false
     {

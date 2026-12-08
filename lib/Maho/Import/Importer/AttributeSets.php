@@ -33,7 +33,7 @@ class AttributeSets extends AbstractImporter
         foreach ($file as $line => $row) {
             $this->requireValue($file, $line, $row, 'name');
             $row['skeleton'] = ($row['skeleton'] ?? '') !== '' ? $row['skeleton'] : 'Default';
-            $this->at($file, $line, fn() => $this->resolver->attributeSetId($row['skeleton']));
+            $this->at($file, $line, fn(): int => $this->resolver->attributeSetId($row['skeleton']));
             $rows[$line] = $row;
         }
         return $rows;

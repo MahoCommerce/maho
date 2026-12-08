@@ -25,8 +25,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Predispatch: should set layout area
-     *
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -46,8 +44,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Send Ajax redirect response
-     *
-     * @return $this
      */
     protected function _ajaxRedirectResponse(): static
     {
@@ -122,10 +118,8 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
     /**
      * Get order review step html
-     *
-     * @return string
      */
-    protected function _getReviewHtml()
+    protected function _getReviewHtml(): string
     {
         return $this->getLayout()->getBlock('root')->toHtml();
     }
@@ -220,9 +214,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         return $output;
     }
 
-    /**
-     * Shipping method action
-     */
     #[Maho\Config\Route('/checkout/onepage/shippingMethod', name: 'checkout.onepage.shippingMethod', methods: ['POST'])]
     public function shippingMethodAction(): void
     {
@@ -272,9 +263,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         $this->renderLayout();
     }
 
-    /**
-     * Failure action
-     */
     #[Maho\Config\Route('/checkout/onepage/failure', name: 'checkout.onepage.failure', methods: ['GET'])]
     public function failureAction(): void
     {
@@ -349,7 +337,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
         if ($this->getRequest()->isPost()) {
             $data = $this->getRequest()->getPost('billing', []);
-            $customerAddressId = $this->getRequest()->getPost('billing_address_id', false);
+            $customerAddressId = (int) $this->getRequest()->getPost('billing_address_id', 0);
 
             if (isset($data['email'])) {
                 $data['email'] = trim($data['email']);
@@ -465,7 +453,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
         if ($this->getRequest()->isPost()) {
             $data = $this->getRequest()->getPost('shipping', []);
-            $customerAddressId = $this->getRequest()->getPost('shipping_address_id', false);
+            $customerAddressId = (int) $this->getRequest()->getPost('shipping_address_id', 0);
             $result = $this->getOnepage()->saveShipping($data, $customerAddressId);
 
             if (!isset($result['error'])) {
@@ -479,9 +467,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         }
     }
 
-    /**
-     * Shipping method save action
-     */
     #[Maho\Config\Route('/checkout/onepage/saveShippingMethod', name: 'checkout.onepage.saveShippingMethod', methods: ['POST'])]
     public function saveShippingMethodAction(): void
     {

@@ -115,8 +115,6 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
 
     /**
      * Replace slashes with directory separator
-     *
-     * @param string $file
      */
     protected function _prepareFileForPath(?string $file): string
     {
@@ -125,8 +123,6 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
 
     /**
      * Return file name form file path
-     *
-     * @param string $pathFile
      */
     public function getFileFromPathFile(?string $pathFile): string
     {

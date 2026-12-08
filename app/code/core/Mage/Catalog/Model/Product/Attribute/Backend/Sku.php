@@ -24,10 +24,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Sku extends Mage_Eav_Model_En
      * @param Mage_Catalog_Model_Product $object
      * @throws Mage_Core_Exception
      * @throws Mage_Eav_Model_Entity_Attribute_Exception_Unique when another product has the SKU
-     * @return bool
      */
     #[\Override]
-    public function validate($object)
+    public function validate(Maho\DataObject $object): static|bool
     {
         $helper = Mage::helper('core/string');
         $sku = (string) $object->getSku();

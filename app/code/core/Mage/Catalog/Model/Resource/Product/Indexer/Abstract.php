@@ -28,7 +28,7 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * @param string $attrCode               the attribute code
      * @param string|Maho\Db\Expr $entity    the entity field or expression for condition
      * @param string|Maho\Db\Expr $store     the store field or expression for condition
-     * @param string|Maho\Db\Expr $condition the limitation condition
+     * @param string|Maho\Db\Expr|null $condition the limitation condition
      * @param bool $required                 if required or has condition used INNER join, else - LEFT
      * @return Maho\Db\Expr                  the attribute value expression
      */
@@ -87,9 +87,8 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      *  csg for store group table (joined by website default group)
      *  cs for store table (joined by website default store)
      *
-     * @param Maho\Db\Select $select              the select object
      * @param bool $store                           add default store join
-     * @param string|Maho\Db\Expr $joinCondition    the limitation for website_id
+     * @param string|Maho\Db\Expr|null $joinCondition    the limitation for website_id
      */
     protected function _addWebsiteJoinToSelect(Maho\Db\Select $select, bool $store = true, string|Maho\Db\Expr|null $joinCondition = null): Mage_Catalog_Model_Resource_Product_Indexer_Abstract
     {
@@ -123,7 +122,6 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
      * Add join for catalog/product_website table
      * Joined table has alias pw
      *
-     * @param Maho\Db\Select $select          the select object
      * @param string|Maho\Db\Expr $website      the limitation of website_id
      * @param string|Maho\Db\Expr $product      the limitation of product_id
      */
@@ -141,10 +139,10 @@ abstract class Mage_Catalog_Model_Resource_Product_Indexer_Abstract extends Mage
     /**
      * Return the IDs of the parents of $childIds
      *
-     * @param int|string|array<int|string> $childIds the product ID of a child, or the IDs of the children
+     * @param int|array<int|string> $childIds the product ID of a child, or the IDs of the children
      * @return list<int>
      */
-    public function getRelationsByChild($childIds): array
+    public function getRelationsByChild(array|int $childIds): array
     {
         $write = $this->_getWriteAdapter();
         $select = $write->select()

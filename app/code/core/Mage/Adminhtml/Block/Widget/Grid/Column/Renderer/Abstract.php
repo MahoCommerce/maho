@@ -18,22 +18,15 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
     protected ?int $_defaultWidth = null;
     protected ?Mage_Adminhtml_Block_Widget_Grid_Column $_column = null;
 
-    /**
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @return $this
-     */
     #[\Override]
-    public function setColumn($column): static
+    public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
         $this->_column = $column;
         return $this;
     }
 
-    /**
-     * @return Mage_Adminhtml_Block_Widget_Grid_Column
-     */
     #[\Override]
-    public function getColumn()
+    public function getColumn(): ?Mage_Adminhtml_Block_Widget_Grid_Column
     {
         return $this->_column;
     }
@@ -52,10 +45,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
 
     /**
      * Render column for export
-     *
-     * @return string
      */
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): string
     {
         if ($this->getColumn()->getEditable()) {
             return (string) $this->_getValue($row);
@@ -63,10 +54,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $this->render($row);
     }
 
-    /**
-     * @return mixed
-     */
-    protected function _getValue(\Maho\DataObject $row)
+    protected function _getValue(\Maho\DataObject $row): mixed
     {
         if ($getter = $this->getColumn()->getGetter()) {
             if (is_string($getter)) {
@@ -91,18 +79,12 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
                 . '" value="' . $this->_getInputValue($row) . '">';
     }
 
-    /**
-     * @return string|null
-     */
-    protected function _getInputValue(\Maho\DataObject $row)
+    protected function _getInputValue(\Maho\DataObject $row): ?string
     {
         return $this->_getValue($row);
     }
 
-    /**
-     * @return string
-     */
-    public function renderHeader()
+    public function renderHeader(): string
     {
         if ($this->getColumn()->getGrid()->getSortable() !== false && $this->getColumn()->getSortable() !== false) {
             $className = 'not-sort';
@@ -114,7 +96,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
             $out = '<a href="#" name="' . $this->getColumn()->getId() . '" title="' . $nDir . '" class="' . $className . '"><span class="sort-title">'
                    . $this->escapeHtml($this->getColumn()->getHeader()) . '</span></a>';
         } else {
-            $out = $this->escapeHtml($this->getColumn()->getHeader());
+            $out = (string) $this->escapeHtml($this->getColumn()->getHeader());
         }
         return $out;
     }
@@ -145,10 +127,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
         return $this->getColumn()->getCssClass();
     }
 
-    /**
-     * @return string|null
-     */
-    public function getCopyableText(\Maho\DataObject $row)
+    public function getCopyableText(\Maho\DataObject $row): ?string
     {
         return $this->_getValue($row);
     }

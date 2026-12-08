@@ -251,6 +251,7 @@ function newsletterParitySubscriber(string $email): Mage_Newsletter_Model_Subscr
 function newsletterParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
         ->setEmail(newsletterParityEmail())
         ->setFirstname('Jane')
@@ -270,8 +271,6 @@ beforeEach(function () {
     Mage::getSingleton('customer/session')->getMessages(true);
 
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
-    // The customer of the test logs in without the confirmation email
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
     Mage::getSingleton('customer/session')->logout();
     $store = Mage::app()->getStore();
     $store->setConfig(Mage_Newsletter_Model_Subscriber::XML_PATH_ALLOW_GUEST_SUBSCRIBE_FLAG, '1');

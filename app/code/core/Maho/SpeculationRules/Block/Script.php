@@ -10,9 +10,6 @@ declare(strict_types=1);
 
 class Maho_SpeculationRules_Block_Script extends Mage_Core_Block_Template
 {
-    /**
-     * Get speculation rules JSON
-     */
     public function getSpeculationRulesJson(): string
     {
         /** @var Maho_SpeculationRules_Helper_Data $helper */

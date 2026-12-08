@@ -51,7 +51,10 @@ class Mage_Core_Model_File_Validator_Extension
      */
     protected string $forbiddenConfigPath = 'catalog/custom_options/forbidden_extensions';
 
-    public function __construct(mixed $forbiddenConfigPath = null)
+    /**
+     * @param array<mixed>|string|null $forbiddenConfigPath the config path, or the arguments of Mage::getModel()
+     */
+    public function __construct(array|string|null $forbiddenConfigPath = null)
     {
         // Handle both direct instantiation and Mage::getModel() calls
         if (is_string($forbiddenConfigPath)) {
@@ -102,8 +105,6 @@ class Mage_Core_Model_File_Validator_Extension
     }
 
     /**
-     * Get allowed extensions
-     *
      * @return array<string>|null
      */
     public function getAllowedExtensions(): ?array
@@ -112,8 +113,6 @@ class Mage_Core_Model_File_Validator_Extension
     }
 
     /**
-     * Get forbidden extensions
-     *
      * @return array<string>
      */
     public function getForbiddenExtensions(): array

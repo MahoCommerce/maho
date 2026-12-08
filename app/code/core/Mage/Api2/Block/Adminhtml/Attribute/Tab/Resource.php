@@ -67,18 +67,12 @@ class Mage_Api2_Block_Adminhtml_Attribute_Tab_Resource extends Mage_Adminhtml_Bl
         return $this->_treeModel->getHasEntityOnlyAttributes();
     }
 
-    /**
-     * Get tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return $this->__('ACL Attribute Rules');
     }
 
-    /**
-     * Get tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {

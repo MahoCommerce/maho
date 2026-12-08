@@ -48,11 +48,9 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
 
     /**
      * Convert Array to XML
-     *
-     * @param mixed $data
      */
     #[\Override]
-    public function render($data): string
+    public function render(mixed $data): string
     {
         /** @var Mage_Api2_Model_Renderer_Xml_Writer $writer */
         $writer = Mage::getModel('api2/renderer_xml_writer', [
@@ -90,9 +88,6 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
         return $preparedData;
     }
 
-    /**
-     * Prepare value
-     */
     protected function _prepareValue(string $value): string
     {
         return str_replace(

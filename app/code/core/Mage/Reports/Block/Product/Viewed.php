@@ -22,23 +22,21 @@ class Mage_Reports_Block_Product_Viewed extends Mage_Reports_Block_Product_Abstr
 
     /**
      * Retrieve page size (count)
-     *
-     * @return int
      */
     #[\Override]
-    public function getPageSize()
+    public function getPageSize(): int
     {
         if ($this->hasData('page_size')) {
-            return $this->getData('page_size');
+            return (int) $this->getData('page_size');
         }
-        return Mage::getStoreConfig(self::XML_PATH_RECENTLY_VIEWED_COUNT);
+        return Mage::getStoreConfigAsInt(self::XML_PATH_RECENTLY_VIEWED_COUNT);
     }
 
     /**
      * Added predefined ids support
      */
     #[\Override]
-    public function getCount()
+    public function getCount(): int
     {
         $ids = $this->getProductIds();
         if (!empty($ids)) {
@@ -50,11 +48,9 @@ class Mage_Reports_Block_Product_Viewed extends Mage_Reports_Block_Product_Abstr
     /**
      * Prepare to html
      * check has viewed products
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!Mage::helper('reports')->isRecentlyViewedEnabled()) {
             return '';

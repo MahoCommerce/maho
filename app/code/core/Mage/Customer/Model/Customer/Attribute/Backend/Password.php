@@ -19,11 +19,10 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Password extends Mage_Eav_M
      * b) transform temporary attribute 'password' into real attribute 'password_hash'
      *
      * @param Mage_Customer_Model_Customer $object
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $password = trim($object->getPassword());
         $len = Mage::helper('core/string')->strlen($password);
@@ -41,23 +40,20 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Password extends Mage_Eav_M
     }
 
     /**
-     * Validate object
-     *
      * @param Mage_Customer_Model_Customer $object
      * @throws Mage_Eav_Exception
-     * @return bool
      */
     #[\Override]
-    public function validate($object)
+    public function validate(Maho\DataObject $object): bool
     {
         if (!$password = $object->getPassword()) {
-            return parent::validate($object);
+            return (bool) parent::validate($object);
         }
 
         if ($password == $object->getPasswordConfirm()) {
             return true;
         }
 
-        return parent::validate($object);
+        return (bool) parent::validate($object);
     }
 }

@@ -36,8 +36,8 @@ class Maho_Intelligence_Model_Mcp_Server
         $this->registerTools();
 
         $this->transport->listen(
-            onMessage: fn(array $msg) => $this->handleMessage($msg),
-            onClose: fn() => $this->loop->stop(),
+            onMessage: $this->handleMessage(...),
+            onClose: $this->loop->stop(...),
         );
 
         $this->loop->run();
@@ -58,7 +58,7 @@ class Maho_Intelligence_Model_Mcp_Server
                 ],
                 'required' => ['type', 'alias'],
             ],
-            fn(array $args) => $registry->get('classAlias', 'resolveAlias', [$args['type'], $args['alias']]),
+            fn(array $args): mixed => $registry->get('classAlias', 'resolveAlias', [$args['type'], $args['alias']]),
         );
 
         $this->addTool(
@@ -71,14 +71,14 @@ class Maho_Intelligence_Model_Mcp_Server
                 ],
                 'required' => ['type'],
             ],
-            fn(array $args) => $registry->get('classAlias', 'getAllAliases', [$args['type']]),
+            fn(array $args): mixed => $registry->get('classAlias', 'getAllAliases', [$args['type']]),
         );
 
         $this->addTool(
             'list_rewrites',
             'List all class rewrites with conflict detection. Shows original class, rewriting class, and flags conflicts where multiple modules rewrite the same class.',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('classAlias', 'getAllRewrites'),
+            fn(array $args): mixed => $registry->get('classAlias', 'getAllRewrites'),
         );
 
         $this->addTool(
@@ -90,7 +90,7 @@ class Maho_Intelligence_Model_Mcp_Server
                     'pattern' => ['type' => 'string', 'description' => 'Optional substring to filter event names'],
                 ],
             ],
-            fn(array $args) => $this->filterEvents($args['pattern'] ?? null),
+            fn(array $args): array => $this->filterEvents($args['pattern'] ?? null),
         );
 
         $this->addTool(
@@ -103,14 +103,14 @@ class Maho_Intelligence_Model_Mcp_Server
                 ],
                 'required' => ['path'],
             ],
-            fn(array $args) => $this->getMergedConfig($args['path']),
+            fn(array $args): array|string|null => $this->getMergedConfig($args['path']),
         );
 
         $this->addTool(
             'list_modules',
             'List all active modules with their versions, code pool, and dependencies.',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('module', 'getAllModules'),
+            fn(array $args): mixed => $registry->get('module', 'getAllModules'),
         );
 
         $this->addTool(
@@ -122,7 +122,7 @@ class Maho_Intelligence_Model_Mcp_Server
                     'section' => ['type' => 'string', 'description' => 'Optional section name to filter by'],
                 ],
             ],
-            fn(array $args) => $this->filterConfigPaths($args['section'] ?? null),
+            fn(array $args): array => $this->filterConfigPaths($args['section'] ?? null),
         );
 
         $this->addTool(
@@ -134,49 +134,49 @@ class Maho_Intelligence_Model_Mcp_Server
                     'area' => ['type' => 'string', 'description' => 'Area: frontend or adminhtml', 'default' => 'frontend'],
                 ],
             ],
-            fn(array $args) => $registry->get('layout', 'getHandles', [$args['area'] ?? 'frontend']),
+            fn(array $args): mixed => $registry->get('layout', 'getHandles', [$args['area'] ?? 'frontend']),
         );
 
         $this->addTool(
             'list_cron_jobs',
             'List all cron job definitions (both XML-declared and #[Maho\\Config\\CronJob] attribute-based) with their model::method callbacks and schedules. Each job carries a "source" field ("xml" or "attribute").',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('cron', 'getAllJobs'),
+            fn(array $args): mixed => $registry->get('cron', 'getAllJobs'),
         );
 
         $this->addTool(
             'list_tables',
             'List all database table name mappings from resource model configuration.',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('table', 'getAllTables'),
+            fn(array $args): mixed => $registry->get('table', 'getAllTables'),
         );
 
         $this->addTool(
             'list_acl_resources',
             'Get the ACL resource tree for admin permissions.',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('acl', 'getTree'),
+            fn(array $args): mixed => $registry->get('acl', 'getTree'),
         );
 
         $this->addTool(
             'list_admin_menu',
             'Get the admin panel menu structure with titles, actions, and sort order.',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('adminMenu', 'getMenu'),
+            fn(array $args): mixed => $registry->get('adminMenu', 'getMenu'),
         );
 
         $this->addTool(
             'list_routes',
             'List routing definitions in two sections: "xml_routers" (router-level frontName→module mappings with controller-override chains, used by legacy XML / custom projects), and "attribute_routes" (per-URL Symfony routes defined via #[Maho\\Config\\Route] attributes).',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('router', 'getAllRoutes'),
+            fn(array $args): mixed => $registry->get('router', 'getAllRoutes'),
         );
 
         $this->addTool(
             'list_eav_entity_types',
             'List all EAV entity types (product, category, customer, etc.) with their models and tables.',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('eavAttribute', 'getEntityTypes'),
+            fn(array $args): mixed => $registry->get('eavAttribute', 'getEntityTypes'),
         );
 
         $this->addTool(
@@ -189,14 +189,14 @@ class Maho_Intelligence_Model_Mcp_Server
                 ],
                 'required' => ['entity_type'],
             ],
-            fn(array $args) => $registry->get('eavAttribute', 'getAttributes', [$args['entity_type']]),
+            fn(array $args): mixed => $registry->get('eavAttribute', 'getAttributes', [$args['entity_type']]),
         );
 
         $this->addTool(
             'list_stores',
             'Get the website → store group → store view hierarchy showing multi-store configuration.',
             ['type' => 'object', 'properties' => new \stdClass()],
-            fn(array $args) => $registry->get('store', 'getHierarchy'),
+            fn(array $args): mixed => $registry->get('store', 'getHierarchy'),
         );
 
         $this->addTool(
@@ -209,7 +209,7 @@ class Maho_Intelligence_Model_Mcp_Server
                 ],
                 'required' => ['table'],
             ],
-            fn(array $args) => $registry->get('dbSchema', 'getTableSchema', [$args['table']]),
+            fn(array $args): mixed => $registry->get('dbSchema', 'getTableSchema', [$args['table']]),
         );
 
         $this->addTool(
@@ -223,7 +223,7 @@ class Maho_Intelligence_Model_Mcp_Server
                 ],
                 'required' => ['type', 'alias'],
             ],
-            fn(array $args) => $registry->get('classContext', 'getContext', [$args['type'], $args['alias']]),
+            fn(array $args): mixed => $registry->get('classContext', 'getContext', [$args['type'], $args['alias']]),
         );
 
         $this->addTool(
@@ -236,7 +236,7 @@ class Maho_Intelligence_Model_Mcp_Server
                     'area' => ['type' => 'string', 'description' => 'Area: frontend or adminhtml (default: frontend)'],
                 ],
             ],
-            fn(array $args) => isset($args['template'])
+            fn(array $args): mixed => isset($args['template'])
                 ? $registry->get('templateFallback', 'getOverrides', [$args['template'], $args['area'] ?? 'frontend'])
                 : $registry->get('templateFallback', 'getThemeOverrides', [$args['area'] ?? 'frontend']),
         );
@@ -423,7 +423,7 @@ INSTRUCTIONS;
             return $paths;
         }
 
-        return array_filter($paths, fn(array $info) => str_starts_with($info['path'], $section . '/'));
+        return array_filter($paths, fn(array $info): bool => str_starts_with($info['path'], $section . '/'));
     }
 
     /**

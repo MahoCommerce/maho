@@ -29,10 +29,9 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreId()
+    public function getCurrentStoreId(): ?int
     {
         return Mage::app()->getStore()->getId();
     }
@@ -41,7 +40,7 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
      * @return Mage_Core_Model_Store_Group[]
      * @throws Mage_Core_Exception
      */
-    public function getRawGroups()
+    public function getRawGroups(): ?array
     {
         if (!$this->hasData('raw_groups')) {
             $websiteGroups = Mage::app()->getWebsite()->getGroups();
@@ -59,7 +58,7 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
      * @return Mage_Core_Model_Store[]
      * @throws Mage_Core_Exception
      */
-    public function getRawStores()
+    public function getRawStores(): ?array
     {
         if (!$this->hasData('raw_stores')) {
             $websiteStores = Mage::app()->getWebsite()->getStores();
@@ -91,7 +90,7 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
      *
      * @return Mage_Core_Model_Store_Group[]
      */
-    public function getGroups()
+    public function getGroups(): ?array
     {
         if (!$this->hasData('groups')) {
             $rawGroups = $this->getRawGroups();
@@ -123,7 +122,7 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     /**
      * @return Mage_Core_Model_Store[]
      */
-    public function getStores()
+    public function getStores(): ?array
     {
         if (!$this->getData('stores')) {
             $rawStores = $this->getRawStores();
@@ -140,10 +139,9 @@ class Mage_Page_Block_Switch extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreCode()
+    public function getCurrentStoreCode(): string
     {
         return Mage::app()->getStore()->getCode();
     }

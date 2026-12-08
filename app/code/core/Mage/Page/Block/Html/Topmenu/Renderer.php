@@ -19,11 +19,10 @@ class Mage_Page_Block_Html_Topmenu_Renderer extends Mage_Page_Block_Html_Topmenu
 
     /**
      * Renders block html
-     * @return string
      * @throws Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->_addCacheTags();
         $menuTree = $this->getMenuTree();
@@ -41,9 +40,6 @@ class Mage_Page_Block_Html_Topmenu_Renderer extends Mage_Page_Block_Html_Topmenu
         return $this->render($menuTree, $childrenWrapClass);
     }
 
-    /**
-     * Add cache tags
-     */
     protected function _addCacheTags(): void
     {
         $parentBlock = $this->getParentBlock();
@@ -54,14 +50,12 @@ class Mage_Page_Block_Html_Topmenu_Renderer extends Mage_Page_Block_Html_Topmenu
 
     /**
      * Fetches template. If template has return statement, than its value is used and direct output otherwise.
-     * @param string $childrenWrapClass
-     * @return string
      */
-    public function render(\Maho\Data\Tree\Node $menuTree, $childrenWrapClass): string|false
+    public function render(\Maho\Data\Tree\Node $menuTree, string $childrenWrapClass): string
     {
         ob_start();
         $html = include $this->_templateFile;
-        $directOutput = ob_get_clean();
+        $directOutput = (string) ob_get_clean();
 
         if (is_string($html)) {
             return $html;

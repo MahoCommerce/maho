@@ -44,11 +44,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
         parent::__construct();
     }
-    /**
-     * Set Type for COUNT SQL Select
-     *
-     * @return $this
-     */
     public function setSelectCountSqlType(int $type): static
     {
         $this->_selectCountSqlType = $type;
@@ -72,32 +67,17 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this->_productEntityId;
     }
 
-    /**
-     * Set product entity table name
-     *
-     * @return $this
-     */
     public function setProductEntityTableName(string $value): static
     {
         $this->_productEntityTableName = $value;
         return $this;
     }
 
-    /**
-     * Get product entity table name
-     *
-     * @return string
-     */
-    public function getProductEntityTableName()
+    public function getProductEntityTableName(): ?string
     {
         return $this->_productEntityTableName;
     }
 
-    /**
-     * Set product entity type id
-     *
-     * @return $this
-     */
     public function setProductEntityTypeId(int $value): static
     {
         $this->_productEntityTypeId = $value;
@@ -106,19 +86,12 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Get product entity tyoe id
-     *
-     * @return int
      */
-    public function getProductEntityTypeId()
+    public function getProductEntityTypeId(): ?int
     {
         return  $this->_productEntityTypeId;
     }
 
-    /**
-     * Join fields
-     *
-     * @return $this
-     */
     protected function _joinFields(): static
     {
         $this->addAttributeToSelect('entity_id')
@@ -128,9 +101,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {
@@ -161,11 +131,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $countSelect;
     }
 
-    /**
-     * Add carts count
-     *
-     * @return $this
-     */
     public function addCartsCount(): static
     {
         $countSelect = clone $this->getSelect();
@@ -193,11 +158,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Add orders count
-     *
-     * @return $this
-     */
     public function addOrdersCount(string $from = '', string $to = ''): static
     {
         $orderItemTableName = $this->getTable('sales/order_item');
@@ -229,8 +189,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add ordered qty's
-     *
-     * @return $this
      */
     public function addOrderedQty(string $from = '', string $to = ''): static
     {
@@ -289,15 +247,8 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Set order
-     *
-     * @param string $attribute
-     * @param string $dir
-     * @return $this
-     */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {
         if (in_array($attribute, ['carts', 'orders', 'ordered_qty'])) {
             $this->getSelect()->order($attribute . ' ' . $dir);
@@ -308,11 +259,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Add views count
-     *
-     * @return $this
-     */
     public function addViewsCount(string $from = '', string $to = ''): static
     {
         /**
@@ -357,8 +303,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     /**
-     * Prepare between sql
-     *
      * @param  string $fieldName Field name with table suffix ('created_at' or 'main_table.created_at')
      * @return string Formatted sql string
      */

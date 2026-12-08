@@ -240,7 +240,7 @@ class ApiExceptionListener implements EventSubscriberInterface
         // ExtraAttributesException = a field that the DTO does not accept (see StrictBodyResourceMetadataCollectionFactory).
         if ($exception instanceof SerializerUnexpectedValueException || $exception instanceof ExtraAttributesException) {
             $statusCode = 400;
-            $errors = self::serializerErrors($exception, $request?->attributes->get('_api_resource_class'));
+            $errors = self::serializerErrors($exception, $request?->attributes->getString('_api_resource_class'));
             $data = [
                 'error' => 'bad_request',
                 'message' => match (true) {
@@ -402,7 +402,7 @@ class ApiExceptionListener implements EventSubscriberInterface
      *
      * @return list<array{field: string, message: string}>
      */
-    private static function serializerErrors(\Throwable $exception, mixed $resourceClass = null): array
+    private static function serializerErrors(\Throwable $exception, ?string $resourceClass = null): array
     {
         $typeErrors = match (true) {
             $exception instanceof PartialDenormalizationException => $exception->getNotNormalizableValueErrors(),
@@ -422,7 +422,7 @@ class ApiExceptionListener implements EventSubscriberInterface
             }
         }
         foreach ($extra?->getExtraAttributes() ?? [] as $field) {
-            $writeAs = is_string($resourceClass) ? self::writableField($resourceClass, (string) $field) : null;
+            $writeAs = $resourceClass !== null && $resourceClass !== '' ? self::writableField($resourceClass, (string) $field) : null;
             $errors[] = ['field' => (string) $field, 'message' => $writeAs !== null
                 ? sprintf('The field "%s" is read-only. Write "%s" instead.', $field, $writeAs)
                 : sprintf('The field "%s" is unknown or read-only.', $field)];

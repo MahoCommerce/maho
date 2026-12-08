@@ -37,8 +37,6 @@ class Mage_Api2_Model_Observer
 
     /**
      * After save attribute if it is not visible on front remove it from Attribute ACL
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml')]
     public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer): static
@@ -65,11 +63,9 @@ class Mage_Api2_Model_Observer
 
     /**
      * Upgrade API key hash when api user has logged in
-     *
-     * @param \Maho\Event\Observer $observer
      */
     #[Maho\Config\Observer('api_user_authenticated', id: 'api2_upgrade_key')]
-    public function upgradeApiKey($observer): void
+    public function upgradeApiKey(Maho\Event\Observer $observer): void
     {
         $apiKey = $observer->getEvent()->getApiKey();
         $model = $observer->getEvent()->getModel();

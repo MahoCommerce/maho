@@ -64,6 +64,7 @@ function passwordlessParityEmail(): string
 function passwordlessParityCustomer(bool $twofa = false): array
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail(passwordlessParityEmail())
@@ -77,7 +78,8 @@ function passwordlessParityCustomer(bool $twofa = false): array
     }
     $customer->save();
 
-    return [$customer, $secret];
+    // A reloaded model has no force_confirmed flag, so a later save keeps the confirmation key that a test sets
+    return [Mage::getModel('customer/customer')->load($customer->getId()), $secret];
 }
 
 function passwordlessParityMagicLink(Mage_Customer_Model_Customer $customer): string
@@ -155,7 +157,6 @@ beforeEach(function () {
 
     $store = Mage::app()->getStore();
     $store->setConfig('customer/account/enabled_in_frontend', '1');
-    $store->setConfig('customer/create_account/confirm', '0');
     $store->setConfig('customer/login/magic_link_enabled', '1');
     $store->setConfig('customer/password/allow_2fa', '1');
     $store->setConfig('system/smtp/enabled', '');

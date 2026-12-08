@@ -32,7 +32,7 @@ class Mage_Customer_Model_Form extends Mage_Eav_Model_Form
      * @return Mage_Eav_Model_Resource_Form_Attribute_Collection<Mage_Customer_Model_Attribute>
      */
     #[\Override]
-    protected function _getFormAttributeCollection()
+    protected function _getFormAttributeCollection(): Mage_Eav_Model_Resource_Form_Attribute_Collection
     {
         $collection = parent::_getFormAttributeCollection()
             ->addFieldToFilter('attribute_code', ['neq' => 'created_at']);

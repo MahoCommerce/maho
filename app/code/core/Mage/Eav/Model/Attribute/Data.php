@@ -22,7 +22,7 @@ class Mage_Eav_Model_Attribute_Data
      *
      * @var array<string, Mage_Eav_Model_Attribute_Data_Abstract>
      */
-    protected static $_dataModels   = [];
+    protected static array $_dataModels   = [];
 
     /**
      * Return attribute data model by attribute

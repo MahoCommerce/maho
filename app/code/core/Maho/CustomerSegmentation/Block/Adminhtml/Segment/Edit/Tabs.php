@@ -19,7 +19,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tabs extends Mage_A
     }
 
     #[\Override]
-    protected function _beforeToHtml(): self
+    protected function _beforeToHtml(): static
     {
         $this->addTab('general', [
             'label'     => Mage::helper('customersegmentation')->__('General Properties'),

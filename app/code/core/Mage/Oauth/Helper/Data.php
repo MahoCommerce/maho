@@ -55,8 +55,6 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Generate random string for token or secret or verifier
-     *
-     * @param int $length String length
      */
     protected function _generateRandomString(int $length): string
     {
@@ -159,14 +157,13 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
         parse_str($callback['query'] ?? '', $callbackParams);
         return array_all(
             $requiredParams,
-            fn(array|string $value, $name) => array_key_exists($name, $callbackParams) && $callbackParams[$name] === $value,
+            fn(array|string $value, int|string $name): bool => array_key_exists($name, $callbackParams) && $callbackParams[$name] === $value,
         );
     }
 
     /**
      * Return complete callback URL or boolean FALSE if no callback provided
      *
-     * @param Mage_Oauth_Model_Token $token Token object
      * @param bool $rejected OPTIONAL Add user reject sign
      */
     public function getFullCallbackUrl(#[\SensitiveParameter]
@@ -195,8 +192,6 @@ class Mage_Oauth_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve URL of specified endpoint.
-     *
      * @param string $type Endpoint type (one of ENDPOINT_ constants)
      * @throws Exception    Exception when endpoint not found
      */

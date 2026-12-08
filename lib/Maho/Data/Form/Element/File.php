@@ -22,7 +22,7 @@ class File extends AbstractElement
      * File constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('file');

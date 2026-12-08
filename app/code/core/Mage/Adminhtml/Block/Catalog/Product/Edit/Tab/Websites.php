@@ -20,18 +20,14 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Retrieve edited product model instance
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
     }
 
     /**
      * Get store ID of current product
-     *
-     * @return int
      */
     #[\Override]
     public function getStoreId(): ?int
@@ -39,14 +35,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
         return $this->getProduct()->getStoreId();
     }
 
-    /**
-     * Get ID of current product
-     *
-     * @return int
-     */
-    public function getProductId()
+    public function getProductId(): ?int
     {
-        return $this->getProduct()->getId();
+        $id = $this->getProduct()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**
@@ -61,18 +53,14 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Returns whether product associated with website with $websiteId
-     *
-     * @param int $websiteId
      */
-    public function hasWebsite($websiteId): bool
+    public function hasWebsite(int $websiteId): bool
     {
         return in_array($websiteId, $this->getProduct()->getWebsiteIds());
     }
 
     /**
      * Check websites block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -81,21 +69,16 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
 
     /**
      * Retrieve store name by its ID
-     *
-     * @param int $storeId
-     * @return null|string
      */
-    public function getStoreName($storeId)
+    public function getStoreName(int $storeId): ?string
     {
         return Mage::app()->getStore($storeId)->getName();
     }
 
     /**
      * Get HTML of store chooser
-     *
-     * @param Mage_Core_Model_Store $storeTo
      */
-    public function getChooseFromStoreHtml($storeTo): string
+    public function getChooseFromStoreHtml(Mage_Core_Model_Store $storeTo): string
     {
         if (!$this->_storeFromHtml) {
             $this->_storeFromHtml = '<select name="copy_to_stores[__store_identifier__]" disabled="disabled">';

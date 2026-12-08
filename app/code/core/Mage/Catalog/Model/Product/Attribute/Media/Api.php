@@ -39,9 +39,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      *
      * @param int|string $productId
      * @param string|int $store
-     * @param string|null $identifierType
      */
-    public function items($productId, $store = null, $identifierType = null): array
+    public function items(mixed $productId, mixed $store = null, ?string $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $store, $identifierType);
 
@@ -68,10 +67,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param int|string $productId
      * @param string $file
      * @param string|int $store
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      */
-    public function info($productId, $file, $store = null, $identifierType = null): array
+    public function info(mixed $productId, mixed $file, mixed $store = null, ?string $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $store, $identifierType);
 
@@ -90,10 +88,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param int|string $productId
      * @param array $data
      * @param string|int $store
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      */
-    public function create($productId, $data, $store = null, $identifierType = null): string
+    public function create(mixed $productId, mixed $data, mixed $store = null, ?string $identifierType = null): string
     {
         $data = $this->_prepareImageData($data);
 
@@ -182,10 +179,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      * @param string $file
      * @param array $data
      * @param string|int $store
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      */
-    public function update($productId, $file, $data, $store = null, $identifierType = null): bool
+    public function update(mixed $productId, mixed $file, mixed $data, mixed $store = null, ?string $identifierType = null): bool
     {
         $data = $this->_prepareImageData($data);
 
@@ -268,10 +264,9 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      *
      * @param int|string $productId
      * @param string $file
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      */
-    public function remove($productId, $file, $identifierType = null): bool
+    public function remove(mixed $productId, mixed $file, ?string $identifierType = null): bool
     {
         $product = $this->_initProduct($productId, null, $identifierType);
 
@@ -294,10 +289,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
 
     /**
      * Retrieve image types (image, and any other media image attribute)
-     *
-     * @param int $setId
      */
-    public function types($setId): array
+    public function types(int $setId): array
     {
         $attributes = Mage::getModel('catalog/product')->getResource()
                 ->loadAllAttributes()
@@ -341,11 +334,8 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
 
     /**
      * Retrieve gallery attribute from product
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Resource_Attribute|bool
      */
-    protected function _getGalleryAttribute($product)
+    protected function _getGalleryAttribute(Mage_Catalog_Model_Product $product): Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $attributes = $product->getTypeInstance(true)
             ->getSetAttributes($product);
@@ -371,7 +361,7 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
      *
      * @param array $image
      */
-    protected function _imageToArray(&$image, Mage_Catalog_Model_Product $product): array
+    protected function _imageToArray(mixed &$image, Mage_Catalog_Model_Product $product): array
     {
         $result = [
             'file'      => $image['file'],
@@ -394,11 +384,10 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Retrieve product
      *
-     * @param int|string $productId
      * @param string|int $store
      * @param  string $identifierType
      */
-    protected function _initProduct($productId, $store = null, $identifierType = null): Mage_Catalog_Model_Product
+    protected function _initProduct(int|string $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (!$product->getId()) {

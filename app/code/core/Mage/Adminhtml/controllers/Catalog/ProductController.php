@@ -23,10 +23,10 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['edit'];
+    protected array $_publicActions = ['edit'];
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         // Define module dependent translate
         $this->setUsedModuleName('Mage_Catalog');

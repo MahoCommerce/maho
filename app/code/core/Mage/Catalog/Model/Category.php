@@ -116,9 +116,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         $this->_init('catalog/category');
     }
 
-    /**
-     * Retrieve URL instance
-     */
     public function getUrlInstance(): Mage_Core_Model_Url
     {
         if (!self::$_url) {
@@ -238,11 +235,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve default attribute set id
-     *
-     * @return int
-     */
     public function getDefaultAttributeSetId(): ?int
     {
         return $this->getResource()->getEntityType()->getDefaultAttributeSetId();
@@ -354,11 +346,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Return store id.
-     *
      * If store id is undefined for category return current active store id
-     *
-     * @return int
      */
     #[\Override]
     public function getStoreId(): ?int
@@ -369,17 +357,9 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return Mage::app()->getStore()->getId();
     }
 
-    /**
-     * Set store id
-     *
-     * @param string|int|Mage_Core_Model_Store $storeId
-     * @return $this
-     */
-    public function setStoreId($storeId): static
+    public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
-        if (!is_numeric($storeId)) {
-            $storeId = Mage::app()->getStore($storeId)->getId();
-        }
+        $storeId = is_numeric($storeId) ? (int) $storeId : Mage::app()->getStore($storeId)->getId();
         $this->setData('store_id', $storeId);
         $this->getResource()->setStoreId($storeId);
         return $this;
@@ -387,10 +367,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get category url
-     *
-     * @return string
      */
-    public function getUrl()
+    public function getUrl(): string
     {
         return $this->getUrlModel()->getCategoryUrl($this);
     }
@@ -404,9 +382,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this->_urlModel;
     }
 
-    /**
-     * Retrieve category id URL
-     */
     public function getCategoryIdUrl(): string
     {
         \Maho\Profiler::start('REGULAR: ' . __METHOD__);
@@ -420,21 +395,13 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $url;
     }
 
-    /**
-     * Format Key for URL
-     *
-     * @param string $str
-     * @param null|string $locale
-     */
-    public function formatUrlKey($str, $locale = null): string
+    public function formatUrlKey(?string $str, ?string $locale = null): string
     {
         $urlKey = preg_replace('#[^0-9a-z]+#i', '-', Mage::helper('catalog/product_url')->format($str, $locale));
         return trim($urlKey, '-');
     }
 
     /**
-     * Retrieve image URL
-     *
      * Falls back to a product image when the category has none of its own.
      */
     public function getImageUrl(): string
@@ -585,12 +552,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $image ?: null;
     }
 
-    /**
-     * Retrieve URL path
-     *
-     * @return string
-     */
-    public function getUrlPath()
+    public function getUrlPath(): ?string
     {
         $path = $this->getData('url_path');
         if ($path) {
@@ -616,12 +578,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $path;
     }
 
-    /**
-     * Get parent category object
-     *
-     * @return $this
-     */
-    public function getParentCategory()
+    public function getParentCategory(): ?static
     {
         if (!$this->hasData('parent_category')) {
             $this->setData('parent_category', Mage::getModel('catalog/category')->load($this->getParentId()));
@@ -678,8 +635,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve attribute by code
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
     private function _getAttribute(string $attributeCode): \Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
@@ -745,7 +700,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     {
         $ids = $this->getData('path_ids');
         if (is_null($ids)) {
-            $ids = array_map(intval(...), array_filter(explode('/', (string) $this->getPath()), fn(string $id) => $id !== ''));
+            $ids = array_map(intval(...), array_filter(explode('/', (string) $this->getPath()), fn(string $id): bool => $id !== ''));
             $this->setData('path_ids', $ids);
         }
         return $ids;
@@ -778,12 +733,7 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this->_getResource()->getChildrenAmount($this) > 0;
     }
 
-    /**
-     * Retrieve Request Path
-     *
-     * @return string
-     */
-    public function getRequestPath()
+    public function getRequestPath(): ?string
     {
         if (!$this->_getData('request_path')) {
             $this->getUrl();
@@ -793,16 +743,15 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Name data wrapper
-     *
-     * @return string
      */
-    public function getName()
+    public function getName(): ?string
     {
-        return $this->_getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         if ((int) $this->getId() === self::TREE_ROOT_ID || $this->getResource()->isForbiddenToDelete((int) $this->getId())) {
@@ -812,8 +761,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve anchors above
-     *
      * @return list<int>
      */
     public function getAnchorsAbove(): array
@@ -838,29 +785,23 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve count products of category
-     *
-     * @return int
      */
-    public function getProductCount()
+    public function getProductCount(): ?int
     {
         if (!$this->hasProductCount()) {
             $count = $this->_getResource()->getProductCount($this); // load product count
             $this->setData('product_count', $count);
         }
-        return $this->getData('product_count');
+        $value = $this->getData('product_count');
+        return $value === null ? null : (int) $value;
     }
 
     /**
      * Retrieve categories by parent
      *
-     * @param int $parent
-     * @param int $recursionLevel
-     * @param bool $sorted
-     * @param bool $asCollection
-     * @param bool $toLoad
      * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
-    public function getCategories($parent, $recursionLevel = 0, $sorted = false, $asCollection = false, $toLoad = true)
+    public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): Mage_Catalog_Model_Resource_Category_Collection|Maho\Data\Tree\Node\Collection
     {
         return $this->getResource()
             ->getCategories($parent, $recursionLevel, $sorted, $asCollection, $toLoad);
@@ -871,27 +812,23 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
      *
      * @return Mage_Catalog_Model_Category[]
      */
-    public function getParentCategories()
+    public function getParentCategories(): array
     {
         return $this->getResource()->getParentCategories($this);
     }
 
     /**
      * Return children categories of current category
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategories()
+    public function getChildrenCategories(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return $this->getResource()->getChildrenCategories($this);
     }
 
     /**
      * Return children categories of current category
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getChildrenCategoriesWithInactive()
+    public function getChildrenCategoriesWithInactive(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return $this->getResource()->getChildrenCategoriesWithInactive($this);
     }
@@ -906,9 +843,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this->getResource()->getParentDesignCategory($this);
     }
 
-    /**
-     * Check category is in Root Category list
-     */
     public function isInRootCategoryList(): bool
     {
         return $this->getResource()->isInRootCategoryList($this);
@@ -959,10 +893,8 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve Product Listing Default Sort By
-     *
-     * @return string
      */
-    public function getDefaultSortBy()
+    public function getDefaultSortBy(): ?string
     {
         $sortBy = $this->getData('default_sort_by');
         $available = $this->getAvailableSortByOptions();
@@ -997,8 +929,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Callback function which called after transaction commit in resource model
-     *
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

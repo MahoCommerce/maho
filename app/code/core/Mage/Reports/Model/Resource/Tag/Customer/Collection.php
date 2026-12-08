@@ -20,8 +20,6 @@ class Mage_Reports_Model_Resource_Tag_Customer_Collection extends Mage_Tag_Model
     }
     /**
      * Add target count
-     *
-     * @return $this
      */
     public function addTagedCount(): static
     {
@@ -30,9 +28,6 @@ class Mage_Reports_Model_Resource_Tag_Customer_Collection extends Mage_Tag_Model
         return $this;
     }
 
-    /**
-     * get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {

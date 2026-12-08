@@ -86,7 +86,7 @@ final class CatalogPriceRuleProvider extends \Maho\ApiPlatform\Provider
         foreach ($this->searchWords($this->stringFilter($filters, 'search')) as $word) {
             $like = '%' . $word . '%';
             $select->where(implode(' OR ', array_map(
-                fn(string $column) => $adapter->prepareSqlCondition($column, ['like' => $like]),
+                fn(string $column): string => $adapter->prepareSqlCondition($column, ['like' => $like]),
                 ['main_table.name', 'main_table.description'],
             )), null, \Maho\Db\Select::TYPE_CONDITION);
         }
@@ -152,7 +152,7 @@ final class CatalogPriceRuleProvider extends \Maho\ApiPlatform\Provider
         if ($withTree) {
             $locale = $this->adminLocale();
             $writer = new \Mage_Rule_Model_Condition_TreeWriter($this->conditionMetadata($locale));
-            $dto->conditions = \Mage_Rule_Model_Condition_Metadata::runInLocale($locale, fn() => $writer->readTree($rule, 'conditions'));
+            $dto->conditions = \Mage_Rule_Model_Condition_Metadata::runInLocale($locale, fn(): array => $writer->readTree($rule, 'conditions'));
         }
 
         return $dto;

@@ -27,11 +27,6 @@ class Mage_Sales_Model_Resource_Order_Invoice_Item_Collection extends Mage_Sales
         $this->_init('sales/order_invoice_item');
     }
 
-    /**
-     * Set invoice filter
-     *
-     * @return $this
-     */
     public function setInvoiceFilter(int $invoiceId): static
     {
         $this->addFieldToFilter('parent_id', $invoiceId);

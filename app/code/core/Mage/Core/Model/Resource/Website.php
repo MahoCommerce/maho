@@ -19,11 +19,6 @@ class Mage_Core_Model_Resource_Website extends Mage_Core_Model_Resource_Db_Abstr
         $this->_init('core/website', 'website_id');
     }
 
-    /**
-     * Initialize unique fields
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -39,7 +34,7 @@ class Mage_Core_Model_Resource_Website extends Mage_Core_Model_Resource_Db_Abstr
      * @param Mage_Core_Model_Website $object
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if (!preg_match(Mage_Core_Model_Website::CODE_PATTERN, (string) $object->getCode())) {
             throw new Mage_Core_Exception_Input()->addError(
@@ -55,7 +50,7 @@ class Mage_Core_Model_Resource_Website extends Mage_Core_Model_Resource_Db_Abstr
      * @param Mage_Core_Model_Website $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->getIsDefault()) {
             $this->_getWriteAdapter()->update($this->getMainTable(), ['is_default' => 0]);

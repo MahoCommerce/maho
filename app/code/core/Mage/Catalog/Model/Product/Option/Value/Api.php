@@ -17,9 +17,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
      * Retrieve values from specified option
      *
      * @param string $optionId
-     * @param int|string|null $store
      */
-    public function items($optionId, $store = null): array
+    public function items(mixed $optionId, int|string|null $store = null): array
     {
         $option = $this->_prepareOption($optionId, $store);
         $productOptionValues = $option->getValuesCollection();
@@ -39,11 +38,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
 
     /**
      * Retrieve specified option value info
-     *
-     * @param string $valueId
-     * @param int|string|null $store
      */
-    public function info($valueId, $store = null): array
+    public function info(string $valueId, int|string|null $store = null): array
     {
         /** @var Mage_Catalog_Model_Product_Option_Value $productOptionValue */
         $productOptionValue = Mage::getModel('catalog/product_option_value')->load($valueId);
@@ -74,12 +70,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
 
     /**
      * Add new values to select option
-     *
-     * @param string $optionId
-     * @param array $data
-     * @param int|string|null $store
      */
-    public function add($optionId, $data, $store = null): bool
+    public function add(string $optionId, array $data, int|string|null $store = null): bool
     {
         $option = $this->_prepareOption($optionId, $store);
         /** @var Mage_Catalog_Model_Product_Option_Value $optionValueModel */
@@ -126,9 +118,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
      *
      * @param string $valueId
      * @param array $data
-     * @param int|string|null $store
      */
-    public function update($valueId, $data, $store = null): bool
+    public function update(mixed $valueId, mixed $data, int|string|null $store = null): bool
     {
         /** @var Mage_Catalog_Model_Product_Option_Value $productOptionValue */
         $productOptionValue = Mage::getModel('catalog/product_option_value')->load($valueId);
@@ -165,10 +156,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
 
     /**
      * Delete value from select option
-     *
-     * @param int $valueId
      */
-    public function remove($valueId): bool
+    public function remove(int $valueId): bool
     {
         /** @var Mage_Catalog_Model_Product_Option_Value $optionValue */
         $optionValue = Mage::getModel('catalog/product_option_value')->load($valueId);
@@ -194,9 +183,8 @@ class Mage_Catalog_Model_Product_Option_Value_Api extends Mage_Catalog_Model_Api
      * Load option by id and store
      *
      * @param string $optionId
-     * @param int|string|null $store
      */
-    protected function _prepareOption($optionId, $store = null): Mage_Catalog_Model_Product_Option
+    protected function _prepareOption(mixed $optionId, int|string|null $store = null): Mage_Catalog_Model_Product_Option
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option');

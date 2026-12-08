@@ -31,8 +31,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Grid extends Mage_Adminhtml_Block_
 
     /**
      * Prepare collection for grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -49,7 +47,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('transaction_id', [
             'header'    => Mage::helper('sales')->__('ID #'),
@@ -115,9 +113,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Grid extends Mage_Adminhtml_Block_
         return parent::_prepareColumns();
     }
 
-    /**
-     * Retrieve grid url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

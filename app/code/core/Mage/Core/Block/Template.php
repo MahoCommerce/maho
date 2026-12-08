@@ -20,10 +20,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * View scripts directory
-     *
-     * @var string
      */
-    protected $_viewDir = '';
+    protected string $_viewDir = '';
 
     /**
      * Assigned variables for view
@@ -43,18 +41,14 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Path to template file in theme.
-     *
-     * @var string
      */
-    protected $_template = '';
+    protected ?string $_template = '';
 
     /**
      * Internal constructor, that is called from real constructor
-     *
-     * @return void
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
 
@@ -71,10 +65,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Get relevant path to template
-     *
-     * @return string
      */
-    public function getTemplate()
+    public function getTemplate(): string
     {
         return $this->_template;
     }
@@ -91,10 +83,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Get absolute path to template
-     *
-     * @return string
      */
-    public function getTemplateFile()
+    public function getTemplateFile(): false|string
     {
         $params = ['_relative' => true];
         $area = $this->getTemplateArea();
@@ -126,9 +116,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Get design area
-     * @return string
      */
-    public function getArea()
+    public function getArea(): ?string
     {
         return $this->_getData('area');
     }
@@ -137,10 +126,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
      * Assign variable
      *
      * @param   string|array<string, mixed> $key
-     * @param   mixed $value
-     * @return  $this
      */
-    public function assign($key, $value = null): static
+    public function assign(array|string $key, mixed $value = null): static
     {
         if (is_array($key)) {
             foreach ($key as $k => $v) {
@@ -154,11 +141,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Set template location directory
-     *
-     * @param string $dir
-     * @return $this
      */
-    public function setScriptPath($dir): static
+    public function setScriptPath(string $dir): static
     {
         if (!str_contains($dir, '..') && ($dir === Mage::getBaseDir('design') || str_starts_with(realpath($dir), realpath(Mage::getBaseDir('design'))))) {
             $this->_viewDir = $dir;
@@ -243,10 +227,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
 
     /**
      * Retrieve block view from file (template)
-     *
-     * @return  string
      */
-    public function fetchView(string $fileName): string|false
+    public function fetchView(string $fileName): string
     {
         \Maho\Profiler::start($fileName);
 
@@ -319,7 +301,7 @@ HTML;
         }
 
         if (!$do) {
-            $html = ob_get_clean();
+            $html = (string) ob_get_clean();
         } else {
             $html = '';
         }
@@ -329,10 +311,8 @@ HTML;
 
     /**
      * Render block
-     *
-     * @return string
      */
-    public function renderView()
+    public function renderView(): string
     {
         $this->setScriptPath(Mage::getBaseDir('design'));
         return $this->fetchView((string) $this->getTemplateFile());
@@ -340,11 +320,9 @@ HTML;
 
     /**
      * Render block HTML
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!$this->getTemplate()) {
             return '';
@@ -354,10 +332,8 @@ HTML;
 
     /**
      * Get base url of the application
-     *
-     * @return string
      */
-    public function getBaseUrl()
+    public function getBaseUrl(): string
     {
         if (!$this->_baseUrl) {
             $this->_baseUrl = Mage::getBaseUrl();
@@ -369,10 +345,8 @@ HTML;
      * Get url of base javascript file
      *
      * To get url of skin javascript file use getSkinUrl()
-     *
-     * @param string $fileName
      */
-    public function getJsUrl($fileName = ''): string
+    public function getJsUrl(string $fileName = ''): string
     {
         if (!$this->_jsUrl) {
             $this->_jsUrl = Mage::getBaseUrl('js');
@@ -380,13 +354,7 @@ HTML;
         return $this->_jsUrl . $fileName;
     }
 
-    /**
-     * Get data from specified object
-     *
-     * @param string $key
-     * @return mixed
-     */
-    public function getObjectData(\Maho\DataObject $object, $key)
+    public function getObjectData(\Maho\DataObject $object, string $key): mixed
     {
         return $object->getDataUsingMethod((string) $key);
     }
@@ -395,7 +363,7 @@ HTML;
      * @return array<int|string, mixed>
      */
     #[\Override]
-    public function getCacheKeyInfo()
+    public function getCacheKeyInfo(): array
     {
         return [
             'BLOCK_TPL',

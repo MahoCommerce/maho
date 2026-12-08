@@ -21,8 +21,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
     }
     /**
      * Add unique target count to result
-     *
-     * @return $this
      */
     public function addUniqueTagedCount(): static
     {
@@ -39,8 +37,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add all target count to result
-     *
-     * @return $this
      */
     public function addAllTagedCount(): static
     {
@@ -51,8 +47,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add target count to result
-     *
-     * @return $this
      */
     public function addTagedCount(): static
     {
@@ -64,8 +58,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add group by product to result
-     *
-     * @return $this
      */
     public function addGroupByProduct(): static
     {
@@ -77,8 +69,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
 
     /**
      * Add group by tag to result
-     *
-     * @return $this
      */
     #[\Override]
     public function addGroupByTag(): static
@@ -90,11 +80,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
         return $this;
     }
 
-    /**
-     * Add product filter
-     *
-     * @return $this
-     */
     public function addProductFilter(int $customerId): static
     {
         $this->getSelect()
@@ -104,14 +89,10 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
     }
 
     /**
-     * Set order
-     *
-     * @param string $attribute
-     * @param string $dir
-     * @return $this
+     * @param array<string>|string|null $attribute
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {
         if ($attribute == 'utaged' || $attribute == 'taged' || $attribute == 'tag_name') {
             $this->getSelect()->order($attribute . ' ' . $dir);
@@ -122,11 +103,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
         return $this;
     }
 
-    /**
-     * Join fields
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _joinFields(): static
     {

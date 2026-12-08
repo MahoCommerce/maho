@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Resource_Translate extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -49,8 +51,6 @@ class Mage_Core_Model_Resource_Translate extends Mage_Core_Model_Resource_Db_Abs
     }
 
     /**
-     * Retrieve translations array by strings
-     *
      * @param list<string> $strings
      * @return array<string|null>
      */

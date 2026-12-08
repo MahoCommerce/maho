@@ -10,9 +10,6 @@
 
 class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
 {
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -22,10 +19,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return parent::_prepareLayout();
     }
 
-    /**
-     * @return Mage_Catalog_Model_Product
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
     }
@@ -52,28 +46,17 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return $image;
     }
 
-    /**
-     * @return string
-     */
-    public function getImageUrl()
+    public function getImageUrl(): ?string
     {
         return $this->getCurrentImage()->getUrl();
     }
 
-    /**
-     * @return string
-     */
-    public function getImageFile()
+    public function getImageFile(): ?string
     {
         return $this->getCurrentImage()->getFile();
     }
 
-    /**
-     * Retrieve image width
-     *
-     * @return false|int
-     */
-    public function getImageWidth()
+    public function getImageWidth(): ?int
     {
         $file = $this->getCurrentImage()->getPath();
         if (file_exists($file)) {
@@ -86,14 +69,13 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
             }
         }
 
-        return false;
+        return null;
     }
 
     /**
-     * @return false|\Maho\DataObject
      * @throws Exception
      */
-    public function getPreviusImage()
+    public function getPreviusImage(): Maho\DataObject|false
     {
         $current = $this->getCurrentImage();
         if (!$current) {
@@ -110,10 +92,9 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
     }
 
     /**
-     * @return false|\Maho\DataObject
      * @throws Exception
      */
-    public function getNextImage()
+    public function getNextImage(): Maho\DataObject|false
     {
         $current = $this->getCurrentImage();
         if (!$current) {
@@ -133,9 +114,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return $next;
     }
 
-    /**
-     * @return false|string
-     */
     public function getPreviusImageUrl(): false|string
     {
         if ($image = $this->getPreviusImage()) {
@@ -144,9 +122,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return false;
     }
 
-    /**
-     * @return false|string
-     */
     public function getNextImageUrl(): false|string
     {
         if ($image = $this->getNextImage()) {

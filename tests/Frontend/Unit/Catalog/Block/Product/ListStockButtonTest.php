@@ -33,7 +33,8 @@ $render = static function (string $mode, bool $isSalable, string $template): str
         ->setPrice(10)
         ->setStockItem($stockItem)
         ->setIsSalable($isSalable);
-    $collection = new Maho\Data\Collection();
+    $collection = Mage::getResourceModel('catalog/product_collection');
+    (fn() => $this->_setIsLoaded())->call($collection);
     $collection->addItem($product);
 
     $layout = Mage::app()->getLayout();

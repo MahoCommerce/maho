@@ -39,8 +39,6 @@ class Mage_Sales_Model_Resource_Order_Invoice extends Mage_Sales_Model_Resource_
 
     /**
      * Init virtual grid records for entity
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initVirtualGridColumns(): static

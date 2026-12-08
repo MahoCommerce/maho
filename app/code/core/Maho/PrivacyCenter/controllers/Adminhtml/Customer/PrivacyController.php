@@ -49,27 +49,27 @@ class Maho_PrivacyCenter_Adminhtml_Customer_PrivacyController extends Mage_Admin
     #[Maho\Config\Route('/admin/customer_privacy/approve')]
     public function approveAction(): void
     {
-        $this->runOnRequest(fn(Request $request) => $this->getService()->approve($request, $this->getAdminUserId()), $this->__('The erasure has been approved.'));
+        $this->runOnRequest(fn(Request $request): Request => $this->getService()->approve($request, $this->getAdminUserId()), $this->__('The erasure has been approved.'));
     }
 
     #[Maho\Config\Route('/admin/customer_privacy/reject')]
     public function rejectAction(): void
     {
         $reason = trim((string) $this->getRequest()->getParam('reason'));
-        $this->runOnRequest(fn(Request $request) => $this->getService()->reject($request, $this->getAdminUserId(), $reason), $this->__('The request has been rejected.'));
+        $this->runOnRequest(fn(Request $request): Request => $this->getService()->reject($request, $this->getAdminUserId(), $reason), $this->__('The request has been rejected.'));
     }
 
     #[Maho\Config\Route('/admin/customer_privacy/process')]
     public function processAction(): void
     {
         $force = (bool) $this->getRequest()->getParam('force');
-        $this->runOnRequest(fn(Request $request) => $this->getService()->process($request, $force), $this->__('The request has been processed.'));
+        $this->runOnRequest(fn(Request $request): Request => $this->getService()->process($request, $force), $this->__('The request has been processed.'));
     }
 
     #[Maho\Config\Route('/admin/customer_privacy/resend')]
     public function resendAction(): void
     {
-        $this->runOnRequest(fn(Request $request) => $this->getService()->resendEmail($request), $this->__('The email has been sent again.'));
+        $this->runOnRequest(fn(Request $request): Request => $this->getService()->resendEmail($request), $this->__('The email has been sent again.'));
     }
 
     #[Maho\Config\Route('/admin/customer_privacy/saveNote', methods: ['POST'])]
@@ -77,7 +77,7 @@ class Maho_PrivacyCenter_Adminhtml_Customer_PrivacyController extends Mage_Admin
     {
         $note = trim((string) $this->getRequest()->getPost('note'));
         $this->runOnRequest(
-            fn(Request $request) => $note === '' ? $request : $this->getService()->save($request->appendAdminNote($note)),
+            fn(Request $request): Request => $note === '' ? $request : $this->getService()->save($request->appendAdminNote($note)),
             $this->__('The note has been saved.'),
         );
     }
@@ -124,13 +124,13 @@ class Maho_PrivacyCenter_Adminhtml_Customer_PrivacyController extends Mage_Admin
     #[Maho\Config\Route('/admin/customer_privacy/massApprove')]
     public function massApproveAction(): void
     {
-        $this->runOnSelection(fn(Request $request) => $this->getService()->approve($request, $this->getAdminUserId()));
+        $this->runOnSelection(fn(Request $request): Request => $this->getService()->approve($request, $this->getAdminUserId()));
     }
 
     #[Maho\Config\Route('/admin/customer_privacy/massReject')]
     public function massRejectAction(): void
     {
-        $this->runOnSelection(fn(Request $request) => $this->getService()->reject($request, $this->getAdminUserId()));
+        $this->runOnSelection(fn(Request $request): Request => $this->getService()->reject($request, $this->getAdminUserId()));
     }
 
     #[Maho\Config\Route('/admin/customer_privacy/exportCsv')]

@@ -12,9 +12,6 @@ class Maho_Giftcard_Adminhtml_Giftcard_HistoryController extends Mage_Adminhtml_
 {
     public const string ADMIN_RESOURCE = 'sales/giftcard/history';
 
-    /**
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

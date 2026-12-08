@@ -13,12 +13,10 @@ class Mage_Catalog_Model_Product_Type_Grouped_Price extends Mage_Catalog_Model_P
     /**
      * Returns product final price depending on options chosen
      *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
      * @return  double
      */
     #[\Override]
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice(?float $qty, Mage_Catalog_Model_Product $product): ?float
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -36,7 +34,7 @@ class Mage_Catalog_Model_Product_Type_Grouped_Price extends Mage_Catalog_Model_P
                 if (!$option) {
                     continue;
                 }
-                $childQty = $option->getValue();
+                $childQty = (float) $option->getValue();
                 if (!$childQty) {
                     continue;
                 }

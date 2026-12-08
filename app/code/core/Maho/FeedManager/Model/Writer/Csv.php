@@ -18,7 +18,7 @@ declare(strict_types=1);
 class Maho_FeedManager_Model_Writer_Csv implements Maho_FeedManager_Model_Writer_WriterInterface
 {
     /** @var resource|null */
-    protected $_handle = null;
+    protected mixed $_handle = null;
     /** @var list<string> */
     protected array $_headers = [];
     protected bool $_headerWritten = false;

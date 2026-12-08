@@ -14,8 +14,6 @@ class Mage_Rule_Model_Environment extends \Maho\DataObject
 {
     /**
      * Collect application environment for rules filtering
-     *
-     * @return $this
      */
     public function collect(): static
     {

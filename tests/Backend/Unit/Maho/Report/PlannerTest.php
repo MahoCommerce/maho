@@ -63,7 +63,8 @@ it('starts the weekday buckets on the first day of the week', function () {
     expect(Buckets::keys(Granularity::DayOfWeek, $day, $day, 1))->toBe([1, 2, 3, 4, 5, 6, 0]);
 });
 
-it('reads the raw SQL value of each engine as the same bucket key', function (Granularity $granularity, mixed $raw, string|int $key) {
+it('reads the raw SQL value of each engine as the same bucket key', function (Granularity $granularity, string|int|float|null $raw, string|int $key) {
+
     expect(Buckets::normalize($granularity, $raw))->toBe($key);
 })->with([
     'MySQL hour' => [Granularity::Hour, '2026-11-16 13:00:00', '2026-11-16 13:00:00'],

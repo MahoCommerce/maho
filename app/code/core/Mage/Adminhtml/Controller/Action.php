@@ -33,7 +33,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      *
      * @var string[]
      */
-    protected $_publicActions = [];
+    protected array $_publicActions = [];
 
     /**
      * Used module name in current adminhtml controller
@@ -54,10 +54,8 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Check current user permission on resource and privilege
-     *
-     * @return bool
      */
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed(static::ADMIN_RESOURCE);
     }
@@ -95,9 +93,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _addContent(Mage_Core_Block_Abstract $block): static
     {
         $this->getLayout()->getBlock('content')->append($block);
@@ -118,8 +113,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Controller pre-dispatch method
-     *
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -199,11 +192,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     /**
-     * @param array<string>|string|bool|null $ids
-     * @return $this
+     * @param array<string>|string|false|null $ids
      */
     #[\Override]
-    public function loadLayout($ids = null, $generateBlocks = true, $generateXml = true): static
+    public function loadLayout(array|string|false|null $ids = null, bool $generateBlocks = true, bool $generateXml = true): static
     {
         parent::loadLayout($ids, $generateBlocks, $generateXml);
         $this->_initLayoutMessages('adminhtml/session');
@@ -211,7 +203,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     }
 
     #[\Override]
-    public function norouteAction($coreRoute = null): void
+    public function norouteAction(?bool $coreRoute = null): void
     {
         $this->getResponse()->setHttpResponseCode(404);
         $this->loadLayout(['default', 'adminhtml_noroute']);
@@ -228,8 +220,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Set currently used module name
-     *
-     * @return $this
      */
     public function setUsedModuleName(string $moduleName): static
     {
@@ -252,12 +242,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set referer url for redirect in response
      *
      * Is overridden here to set defaultUrl to admin url
-     *
-     * @param   string|null $defaultUrl
-     * @return $this
      */
     #[\Override]
-    protected function _redirectReferer($defaultUrl = null): static
+    protected function _redirectReferer(?string $defaultUrl = null): static
     {
         $defaultUrl = empty($defaultUrl) ? $this->getUrl('*') : $defaultUrl;
         parent::_redirectReferer($defaultUrl);
@@ -267,12 +254,10 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Set redirect into response
      *
-     * @param string $path
      * @param RouteParams $arguments
-     * @return $this
      */
     #[\Override]
-    protected function _redirect($path, $arguments = []): static
+    protected function _redirect(string $path, array $arguments = []): static
     {
         $this->_getSession()->setIsUrlNotice($this->getFlag('', self::FLAG_IS_URLS_CHECKED));
         $this->getResponse()->setRedirect($this->getUrl($path, $arguments));
@@ -283,7 +268,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * @param array<string, string>|null $params
      */
     #[\Override]
-    protected function _forward($action, $controller = null, $module = null, ?array $params = null): void
+    protected function _forward(?string $action, ?string $controller = null, ?string $module = null, ?array $params = null): void
     {
         $this->_getSession()->setIsUrlNotice($this->getFlag('', self::FLAG_IS_URLS_CHECKED));
         parent::_forward($action, $controller, $module, $params);
@@ -299,12 +284,9 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
         return Mage::helper('adminhtml')->getUrl($route, $params);
     }
 
-    /**
-     * Validate Secret Key
-     */
     protected function _validateSecretKey(): bool
     {
-        if (is_array($this->_publicActions) && in_array($this->getRequest()->getActionName(), $this->_publicActions)) {
+        if (in_array($this->getRequest()->getActionName(), $this->_publicActions)) {
             return true;
         }
 
@@ -319,11 +301,11 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
     /**
      * Validate password for current admin user
      *
-     * @param string $password - current password
+     * @param ?string $password - current password
      *
-     * @return mixed - returns true or array of errors
+     * @return list<string>|true - returns true or array of errors
      */
-    protected function _validateCurrentPassword(#[\SensitiveParameter] $password)
+    protected function _validateCurrentPassword(#[\SensitiveParameter] ?string $password): array|true
     {
         $user = Mage::getSingleton('admin/session')->getUser();
         return $user->validateCurrentPassword($password);
@@ -351,6 +333,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      */
     protected function _validateRequestParams(array $params, string $pattern = ''): bool
     {
-        return array_all($params, fn($param) => $this->_validateRequestParam($param, $pattern));
+        return array_all($params, fn(mixed $param): bool => $this->_validateRequestParam($param, $pattern));
     }
 }

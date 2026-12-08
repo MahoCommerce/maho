@@ -82,17 +82,11 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Create_Giftcard extends Mage_Adm
         return !empty($this->getAppliedGiftcards());
     }
 
-    /**
-     * Get header text
-     */
     public function getHeaderText(): string
     {
         return Mage::helper('giftcard')->__('Apply Gift Card');
     }
 
-    /**
-     * Get header CSS class
-     */
     public function getHeaderCssClass(): string
     {
         return 'head-promo-quote';
@@ -111,6 +105,6 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Create_Giftcard extends Mage_Adm
      */
     public function hasGiftcardProducts(): bool
     {
-        return array_any($this->getQuote()->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item) => $item->getProductType() === 'giftcard');
+        return array_any($this->getQuote()->getAllItems(), fn(\Mage_Sales_Model_Quote_Item $item): bool => $item->getProductType() === 'giftcard');
     }
 }

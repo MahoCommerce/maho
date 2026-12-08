@@ -52,10 +52,8 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve quote model object
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         if (is_null($this->_quote)) {
             $this->_quote = Mage::getModel('sales/quote');
@@ -86,7 +84,6 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
     /**
      * Set customer model object
      * To enable quick switch of preconfigured customer
-     * @return $this
      */
     public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -96,10 +93,8 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve customer model object
-     * @param bool $forceReload
-     * @param bool $useSetStore
      */
-    public function getCustomer($forceReload = false, $useSetStore = false): Mage_Customer_Model_Customer
+    public function getCustomer(?bool $forceReload = false, ?bool $useSetStore = false): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer) || $forceReload) {
             $this->_customer = Mage::getModel('customer/customer');
@@ -118,10 +113,8 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve store model object
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         if (is_null($this->_store)) {
             $this->_store = Mage::app()->getStore($this->getStoreId());
@@ -135,10 +128,8 @@ class Mage_Adminhtml_Model_Session_Quote extends Mage_Core_Model_Session_Abstrac
 
     /**
      * Retrieve order model object
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         if (is_null($this->_order)) {
             $this->_order = Mage::getModel('sales/order');

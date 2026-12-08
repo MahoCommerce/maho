@@ -22,10 +22,7 @@ abstract class Mage_Shipping_Model_Rate_Abstract extends Mage_Core_Model_Abstrac
      */
     protected static array $_instances = [];
 
-    /**
-     * @return Mage_Shipping_Model_Carrier_Abstract
-     */
-    public function getCarrierInstance()
+    public function getCarrierInstance(): false|Mage_Shipping_Model_Carrier_Abstract
     {
         $code = $this->getCarrier();
         self::$_instances[$code] ??= Mage::getModel('shipping/config')->getCarrierInstance($code);

@@ -24,8 +24,6 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Reset result
-     *
-     * @return $this
      */
     public function reset(): static
     {
@@ -33,17 +31,11 @@ class Mage_Shipping_Model_Rate_Result
         return $this;
     }
 
-    /**
-     * Set Error
-     */
     public function setError(bool $error): void
     {
         $this->_error = $error;
     }
 
-    /**
-     * Get Error
-     */
     public function getError(): ?bool
     {
         return $this->_error;
@@ -51,11 +43,8 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Add a rate to the result
-     *
-     * @param Mage_Shipping_Model_Rate_Result_Error|Mage_Shipping_Model_Rate_Result_Abstract|Mage_Shipping_Model_Rate_Result $result
-     * @return $this
      */
-    public function append($result): static
+    public function append(Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Rate_Result_Abstract $result): static
     {
         if ($result instanceof Mage_Shipping_Model_Rate_Result_Error) {
             $this->setError(true);
@@ -126,9 +115,6 @@ class Mage_Shipping_Model_Rate_Result
         return $rates;
     }
 
-    /**
-     * Get cheapest rate
-     */
     public function getCheapestRate(): ?\Mage_Shipping_Model_Rate_Result_Method
     {
         $cheapest = null;
@@ -144,8 +130,6 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Sort rates by price from min to max
-     *
-     * @return $this
      */
     public function sortRatesByPrice(): static
     {
@@ -172,8 +156,6 @@ class Mage_Shipping_Model_Rate_Result
 
     /**
      * Set price for each rate according to count of packages
-     *
-     * @return $this
      */
     public function updateRatePrice(int $packageCount): static
     {

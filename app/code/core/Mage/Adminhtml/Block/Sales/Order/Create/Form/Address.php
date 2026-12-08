@@ -71,8 +71,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Prepare Form and add elements to form
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static
@@ -168,9 +166,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
         return $this;
     }
 
-    /**
-     * Add additional data to form element
-     */
     #[\Override]
     protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): static
     {
@@ -190,11 +185,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Return customer address formatted as one-line string
-     *
-     * @param Mage_Customer_Model_Address $address
-     * @return string
      */
-    public function getAddressAsString($address)
+    public function getAddressAsString(Mage_Customer_Model_Address $address): ?string
     {
         return $this->escapeHtml($address->format('oneline'));
     }

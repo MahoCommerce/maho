@@ -58,18 +58,13 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Settings extends Mage
         return false;
     }
 
-    /**
-     * Getter
-     *
-     * @return Mage_Widget_Model_Widget_Instance
-     */
-    public function getWidgetInstance()
+    public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {
         return Mage::registry('current_widget_instance');
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form([
             'id' => 'edit_form',

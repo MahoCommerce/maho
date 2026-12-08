@@ -42,8 +42,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract_Source_Code
     }
 
     /** A carrier list already holds translated labels, so the default needs no helper call. */
-    protected function getLabel(int|string $value, mixed $label): string
+    protected function getLabel(int|string $value, string $label): string
     {
-        return (string) $label;
+        return $label;
     }
 }

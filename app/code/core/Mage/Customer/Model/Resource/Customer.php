@@ -43,7 +43,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Check customer scope, email and confirmation key before saving
      *
      * @param Mage_Customer_Model_Customer $customer
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -60,7 +59,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
         // set confirmation key logic
         if ($customer->getForceConfirmed()) {
             $customer->setConfirmation(null);
-        } elseif (!$customer->getId() && $customer->isConfirmationRequired()) {
+        } elseif (!$customer->getId()) {
+            // The link proves the email, which other flows trust. Staff and sign-in providers confirm with setForceConfirmed().
             $customer->setConfirmation($customer->getRandomConfirmationKey());
         }
         // remove customer confirmation key from database, if empty
@@ -122,8 +122,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Save/delete customer address
-     *
-     * @return $this
      */
     protected function _saveAddresses(Mage_Customer_Model_Customer $customer): static
     {
@@ -176,12 +174,9 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Retrieve select object for loading base entity row
-     *
-     * @param Mage_Core_Model_Abstract $object
-     * @param mixed $rowId
      */
     #[\Override]
-    protected function _getLoadRowSelect($object, $rowId): Maho\Db\Select
+    protected function _getLoadRowSelect(Mage_Core_Model_Abstract $object, string|int|null $rowId): Maho\Db\Select
     {
         $select = parent::_getLoadRowSelect($object, $rowId);
         if ($object->getWebsiteId() && $object->getSharingConfig()->isWebsiteScope()) {
@@ -195,8 +190,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
      * Load customer by email
      *
      * @throws Mage_Core_Exception
-     *
-     * @return $this
      */
     public function loadByEmail(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter] string $email, bool $testOnly = false): static
     {
@@ -229,8 +222,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Change customer password
-     *
-     * @return $this
      */
     public function changePassword(Mage_Customer_Model_Customer $customer, #[\SensitiveParameter]
         string $newPassword): static
@@ -259,9 +250,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
         return $lookup['cnt'] > 1;
     }
 
-    /**
-     * Check customer by id
-     */
     public function checkCustomerId(int $customerId): bool
     {
         $adapter = $this->_getReadAdapter();
@@ -280,10 +268,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Get customer website id
-     *
-     * @return string
      */
-    public function getWebsiteId(int $customerId)
+    public function getWebsiteId(int $customerId): ?string
     {
         $adapter = $this->_getReadAdapter();
         $bind    = ['entity_id' => (int) $customerId];
@@ -296,8 +282,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
 
     /**
      * Custom setter of increment ID if its needed
-     *
-     * @return $this
      */
     #[\Override]
     public function setNewIncrementId(\Maho\DataObject $object): static
@@ -309,12 +293,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Change reset password link token
-     *
      * Stores the hash of a new reset password link token and its creation time. The rp_token of the customer is
      * the hash too. The store never keeps the token itself.
-     *
-     * @return $this
      */
     public function changeResetPasswordLinkToken(Mage_Customer_Model_Customer $customer, string $newResetPasswordLinkToken): static
     {
@@ -329,11 +309,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Change reset password link customer Id
-     *
      * Stores new reset password link customer Id
      *
-     * @return $this
      * @throws Exception
      */
     public function changeResetPasswordLinkCustomerId(
@@ -350,10 +327,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     /**
      * Get password created at timestamp for a customer by id
      * If attribute password_created_at is empty, return created_at timestamp
-     *
-     * @return int|false
      */
-    public function getPasswordTimestamp(int $customerId)
+    public function getPasswordTimestamp(int $customerId): int|false
     {
         $field = $this->_getReadAdapter()->getIfNullSql('t2.value', 't0.created_at');
         $select = $this->_getReadAdapter()->select()
@@ -372,18 +347,17 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
             ->where('t1.attribute_code = ?', 'password_created_at');
 
         $value = $this->_getReadAdapter()->fetchOne($select);
-        if ($value && !is_numeric($value)) { // Convert created_at string to unix timestamp
-            $value = strtotime($value);
+        if ($value === false || $value === null) {
+            return false;
         }
-        return $value;
+        // Convert created_at string to unix timestamp
+        return is_numeric($value) ? (int) $value : strtotime((string) $value);
     }
 
     /**
      * Get email by customer ID.
-     *
-     * @return string|false
      */
-    public function getEmail(int $customerId)
+    public function getEmail(int $customerId): string|false
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getEntityTable(), 'email')

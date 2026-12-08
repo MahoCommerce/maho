@@ -37,10 +37,9 @@ class Mage_Api2_Model_Request_Internal extends Mage_Api2_Model_Request
     /**
      * Set request body data
      *
-     * @param array $data
      * @return Mage_Api2_Model_Request
      */
-    public function setBodyParams($data): static
+    public function setBodyParams(array $data): static
     {
         $this->_bodyParams = $data;
         return $this;
@@ -48,11 +47,8 @@ class Mage_Api2_Model_Request_Internal extends Mage_Api2_Model_Request
 
     /**
      * Set HTTP request method for request emulation during internal call
-     *
-     * @param string $method
-     * @return $this
      */
-    public function setMethod($method): static
+    public function setMethod(string $method): static
     {
         $availableMethod = ['GET', 'POST', 'PUT', 'DELETE'];
         if (in_array($method, $availableMethod)) {

@@ -33,7 +33,7 @@ class Maho_ApiPlatform_Adminhtml_Apiplatform_OauthController extends Mage_Adminh
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['authorize'];
+    protected array $_publicActions = ['authorize'];
 
     #[\Override]
     protected function _isAllowed(): bool

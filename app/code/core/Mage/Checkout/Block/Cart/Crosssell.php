@@ -62,9 +62,6 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
         return $items;
     }
 
-    /**
-     * Count items
-     */
     public function getItemCount(): int
     {
         return count($this->getItems());
@@ -122,10 +119,8 @@ class Mage_Checkout_Block_Cart_Crosssell extends Mage_Catalog_Block_Product_Abst
 
     /**
      * Get quote instance
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }

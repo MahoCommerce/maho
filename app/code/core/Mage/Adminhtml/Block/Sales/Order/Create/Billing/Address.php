@@ -10,17 +10,11 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Address extends Mage_Adminhtml_Block_Sales_Order_Create_Form_Address
 {
-    /**
-     * Return header text
-     */
     public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Billing Address');
     }
 
-    /**
-     * Return Header CSS Class
-     */
     public function getHeaderCssClass(): string
     {
         return 'head-billing-address';
@@ -28,8 +22,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Address extends Mage_Admin
 
     /**
      * Prepare Form and add elements to form
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

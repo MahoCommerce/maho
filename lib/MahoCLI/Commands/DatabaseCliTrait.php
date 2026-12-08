@@ -16,7 +16,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 trait DatabaseCliTrait
 {
-    private function getEngine(mixed $connConfig): string
+    private function getEngine(\Maho\Simplexml\Element|false $connConfig): string
     {
         if (!empty($connConfig->engine)) {
             return (string) $connConfig->engine;

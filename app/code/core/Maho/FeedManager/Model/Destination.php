@@ -225,7 +225,7 @@ class Maho_FeedManager_Model_Destination extends Mage_Core_Model_Abstract
      * Encrypt config and set timestamps before save
      */
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         $config = $this->getConfig();
         if (!empty($config)) {

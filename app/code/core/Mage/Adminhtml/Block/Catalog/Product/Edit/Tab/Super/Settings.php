@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
      * Prepare block children and data
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $onclick = "setSuperSettings('" . $this->getContinueUrl() . "','attribute-checkbox', 'attributes')";
         $this->setChild(
@@ -40,18 +40,14 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
 
     /**
      * Retrieve currently edited product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
     /**
      * Prepare form before rendering HTML
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static
@@ -113,9 +109,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
         return parent::_prepareForm();
     }
 
-    /**
-     * Retrieve Continue URL
-     */
     public function getContinueUrl(): string
     {
         return $this->getUrl('*/*/new', [
@@ -124,9 +117,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
         ]);
     }
 
-    /**
-     * Retrieve Back URL
-     */
     public function getBackUrl(): string
     {
         return $this->getUrl('*/*/new', ['set' => null, 'type' => null]);

@@ -32,9 +32,8 @@ class Maho_Giftcard_Block_Pdf_Giftcard extends Mage_Core_Block_Pdf
      * Set gift cards for PDF generation
      *
      * @param array<Maho_Giftcard_Model_Giftcard> $giftcards
-     * @return $this
      */
-    public function setGiftcards(array $giftcards): self
+    public function setGiftcards(array $giftcards): static
     {
         $this->setData('giftcards', $giftcards);
 
@@ -61,10 +60,8 @@ class Maho_Giftcard_Block_Pdf_Giftcard extends Mage_Core_Block_Pdf
 
     /**
      * Set the store for theme resolution
-     *
-     * @return $this
      */
-    public function setStore(Mage_Core_Model_Store $store): self
+    public function setStore(Mage_Core_Model_Store $store): static
     {
         $this->_store = $store;
         return $this;

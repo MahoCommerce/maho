@@ -68,8 +68,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Create instances of all index types
-     *
-     * @return $this
      */
     protected function _loadIndexers(): static
     {
@@ -127,10 +125,8 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve store collection
-     *
-     * @return Mage_Core_Model_Resource_Website_Collection
      */
-    protected function _getWebsites()
+    protected function _getWebsites(): ?Mage_Core_Model_Resource_Website_Collection
     {
         $websites = $this->getData('_websites');
         if (is_null($websites)) {
@@ -156,12 +152,15 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Reindex catalog product data which used in layered navigation and in product list
      *
-     * @param   mixed $products
-     * @param   mixed $attributes
-     * @param   mixed $stores
+     * @param Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|array<int>|null $products
+     * @param Mage_Eav_Model_Entity_Attribute_Abstract|int|null $attributes an attribute, or one of the REINDEX_TYPE_* constants
+     * @param Mage_Core_Model_Store|array<int|string|Mage_Core_Model_Store>|null $stores
      */
-    public function plainReindex($products = null, $attributes = null, $stores = null): static
-    {
+    public function plainReindex(
+        Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|array|null $products = null,
+        Mage_Eav_Model_Entity_Attribute_Abstract|int|null $attributes = null,
+        Mage_Core_Model_Store|array|null $stores = null,
+    ): static {
         /**
          * Check indexer flag
          */
@@ -188,12 +187,10 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
             } elseif ($stores instanceof Mage_Core_Model_Store) {
                 $websites[] = $stores->getWebsiteId();
                 $stores     = [$stores];
-            } elseif (is_array($stores)) {
+            } else {
                 foreach ($stores as $one) {
                     $websites[] = Mage::app()->getStore($one)->getWebsiteId();
                 }
-            } else {
-                Mage::throwException('Invalid stores supplied for indexing');
             }
 
             /**
@@ -317,11 +314,9 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     /**
      * Return collection with product and store filters
      *
-     * @param Mage_Core_Model_Store $store
-     * @param mixed $products
-     * @return Mage_Catalog_Model_Resource_Product_Collection
+     * @param Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|array<int>|null $products
      */
-    protected function _getProductCollection($store, $products)
+    protected function _getProductCollection(?Mage_Core_Model_Store $store, Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|array|null $products): Mage_Catalog_Model_Resource_Product_Collection
     {
         $collection = Mage::getModel('catalog/product')
             ->getCollection()
@@ -329,7 +324,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
             ->addStoreFilter($store);
         if ($products instanceof Mage_Catalog_Model_Product) {
             $collection->addIdFilter($products->getId());
-        } elseif (is_array($products) || is_numeric($products)) {
+        } elseif (is_array($products)) {
             $collection->addIdFilter($products);
         } elseif ($products instanceof Mage_Catalog_Model_Product_Condition_Interface) {
             $products->applyToCollection($collection);
@@ -447,19 +442,14 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Data retriever
-     *
-     * @param string $type
-     * @return Mage_CatalogIndex_Model_Data_Abstract
      */
-    public function getRetreiver($type)
+    public function getRetreiver(string $type): Mage_CatalogIndex_Model_Data_Abstract
     {
         return Mage::getSingleton('catalogindex/retreiver')->getRetreiver($type);
     }
 
     /**
      * Set CatalogIndex Flag as queue Indexing
-     *
-     * @return $this
      */
     public function queueIndexing(): static
     {
@@ -495,12 +485,7 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
         return $this->_productTypePriority;
     }
 
-    /**
-     * Retrieve Base to Specified Currency Rate
-     *
-     * @param string $code
-     */
-    protected function _getBaseToSpecifiedCurrencyRate($code): ?float
+    protected function _getBaseToSpecifiedCurrencyRate(string $code): ?float
     {
         return Mage::helper('directory')->getRateOrWarn(
             Mage::app()->getStore()->getBaseCurrencyCode(),
@@ -519,8 +504,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Build Entity price filter
-     *
      * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
      * @param array<string, string|array<int|string, string>> $values
      * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
@@ -602,8 +585,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Build Entity filter
-     *
      * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
      * @param array<string, string|array<int|string, string>> $values
      * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
@@ -673,9 +654,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
         return $filter;
     }
 
-    /**
-     * Retrieve SELECT object
-     */
     protected function _getSelect(): \Maho\Db\Select
     {
         return $this->_getResource()->getReadConnection()->select();

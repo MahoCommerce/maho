@@ -19,7 +19,7 @@ class BundleSaveOwnershipOption extends Mage_Bundle_Model_Option
     public static array $saved = [];
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         self::$saved[] = [$this->getOptionId(), $this->isDeleted()];
         if ($this->getOptionId() === null) {
@@ -35,7 +35,7 @@ class BundleSaveOwnershipSelection extends Mage_Bundle_Model_Selection
     public static array $saved = [];
 
     #[\Override]
-    public function save()
+    public function save(): static
     {
         self::$saved[] = [$this->getSelectionId(), $this->getOptionId(), $this->isDeleted()];
         return $this;
@@ -51,7 +51,7 @@ class BundleSaveOwnershipOptionCollection extends Mage_Bundle_Model_Resource_Opt
     }
 
     #[\Override]
-    public function getAllIds()
+    public function getAllIds(): array
     {
         return ['9'];
     }

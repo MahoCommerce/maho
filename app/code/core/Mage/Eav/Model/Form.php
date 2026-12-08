@@ -96,17 +96,17 @@ abstract class Mage_Eav_Model_Form
      * Get EAV Entity Form Attribute Collection
      *
      * @return Mage_Eav_Model_Resource_Form_Attribute_Collection<TAttribute>
+     * @throws \RuntimeException
      */
-    protected function _getFormAttributeCollection()
+    protected function _getFormAttributeCollection(): Mage_Eav_Model_Resource_Form_Attribute_Collection
     {
-        return Mage::getResourceModel($this->_moduleName . '/form_attribute_collection');
+        $collection = Mage::getResourceModel($this->_moduleName . '/form_attribute_collection');
+        if (!$collection instanceof Mage_Eav_Model_Resource_Form_Attribute_Collection) {
+            throw new \RuntimeException('The form attribute collection must extend Mage_Eav_Model_Resource_Form_Attribute_Collection.');
+        }
+        return $collection;
     }
 
-    /**
-     * Set current store
-     *
-     * @return $this
-     */
     public function setStore(Mage_Core_Model_Store|string|int $store): static
     {
         $this->_store = Mage::app()->getStore($store);
@@ -115,8 +115,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set entity instance
-     *
-     * @return $this
      */
     public function setEntity(Mage_Core_Model_Abstract $entity): static
     {
@@ -129,21 +127,13 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set entity type instance
-     *
-     * @param Mage_Eav_Model_Entity_Type|string|int $entityType
-     * @return $this
      */
-    public function setEntityType($entityType): static
+    public function setEntityType(int|Mage_Eav_Model_Entity_Type|string|null $entityType): static
     {
         $this->_entityType = Mage::getSingleton('eav/config')->getEntityType($entityType);
         return $this;
     }
 
-    /**
-     * Set form code
-     *
-     * @return $this
-     */
     public function setFormCode(string $formCode): static
     {
         $this->_formCode = $formCode;
@@ -152,22 +142,17 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Return current store instance
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();
         return $this->_store;
     }
 
     /**
-     * Return current form code
-     *
      * @throws Mage_Core_Exception
-     * @return string
      */
-    public function getFormCode()
+    public function getFormCode(): string
     {
         if (empty($this->_formCode)) {
             Mage::throwException(Mage::helper('eav')->__('Form code is not defined'));
@@ -178,10 +163,8 @@ abstract class Mage_Eav_Model_Form
     /**
      * Return entity type instance
      * Return EAV entity type if entity type is not defined
-     *
-     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType()
+    public function getEntityType(): ?Mage_Eav_Model_Entity_Type
     {
         if (is_null($this->_entityType)) {
             $this->setEntityType($this->_entityTypeCode);
@@ -193,9 +176,8 @@ abstract class Mage_Eav_Model_Form
      * Return current entity instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Core_Model_Abstract
      */
-    public function getEntity()
+    public function getEntity(): Mage_Core_Model_Abstract
     {
         if (is_null($this->_entity)) {
             Mage::throwException(Mage::helper('eav')->__('Entity instance is not defined'));
@@ -236,10 +218,9 @@ abstract class Mage_Eav_Model_Form
     /**
      * Return attribute instance by code or false
      *
-     * @param string $attributeCode
      * @return TAttribute|false
      */
-    public function getAttribute($attributeCode)
+    public function getAttribute(string $attributeCode): Mage_Eav_Model_Attribute|false
     {
         $attributes = $this->getAttributes();
         return $attributes[$attributeCode] ?? false;
@@ -250,7 +231,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return array<string, TAttribute>
      */
-    public function getUserAttributes()
+    public function getUserAttributes(): ?array
     {
         if (is_null($this->_userAttributes)) {
             // load attributes
@@ -264,7 +245,7 @@ abstract class Mage_Eav_Model_Form
      *
      * @return array<string, TAttribute>
      */
-    public function getSystemAttributes()
+    public function getSystemAttributes(): ?array
     {
         if (is_null($this->_systemAttributes)) {
             // load attributes
@@ -273,9 +254,6 @@ abstract class Mage_Eav_Model_Form
         return $this->_systemAttributes;
     }
 
-    /**
-     * Return attribute data model by attribute
-     */
     protected function _getAttributeDataModel(Mage_Eav_Model_Attribute $attribute): Mage_Eav_Model_Attribute_Data_Abstract
     {
         $dataModel = Mage_Eav_Model_Attribute_Data::factory($attribute, $this->getEntity());
@@ -302,7 +280,6 @@ abstract class Mage_Eav_Model_Form
     /**
      * Extract data from request and return associative data array
      *
-     * @param string $scope the request scope
      * @param bool $scopeOnly search value only in scope or search value in global too
      * @return array<string, InputValue>
      */
@@ -354,7 +331,6 @@ abstract class Mage_Eav_Model_Form
      * Compact data array to current entity
      *
      * @param array<string, InputValue> $data
-     * @return $this
      */
     public function compactData(array $data): static
     {
@@ -375,7 +351,6 @@ abstract class Mage_Eav_Model_Form
      * Restore data array from SESSION to current entity
      *
      * @param array<string, InputValue> $data
-     * @return $this
      */
     public function restoreData(array $data): static
     {
@@ -412,8 +387,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Restore entity original data
-     *
-     * @return $this
      */
     public function resetEntityData(): static
     {
@@ -429,8 +402,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set is AJAX Request flag
-     *
-     * @return $this
      */
     public function setIsAjaxRequest(bool $flag = true): static
     {
@@ -438,9 +409,6 @@ abstract class Mage_Eav_Model_Form
         return $this;
     }
 
-    /**
-     * Return is AJAX Request
-     */
     public function getIsAjaxRequest(): bool
     {
         return $this->_isAjax;
@@ -448,8 +416,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set default attribute values for new entity
-     *
-     * @return $this
      */
     public function initDefaultValues(): static
     {
@@ -467,10 +433,9 @@ abstract class Mage_Eav_Model_Form
     /**
      * Combined getter/setter whether to omit invisible attributes during rendering/validation
      *
-     * @param mixed $setValue
-     * @return bool|$this
+     * @return ($setValue is null ? bool : $this)
      */
-    public function ignoreInvisible($setValue = null)
+    public function ignoreInvisible(?bool $setValue = null): bool|static
     {
         if ($setValue !== null) {
             $this->_ignoreInvisible = (bool) $setValue;

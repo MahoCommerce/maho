@@ -45,8 +45,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get errors as array
-     *
      * @return list<LogError>
      */
     public function getErrorsArray(): array
@@ -59,8 +57,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Set errors from array
-     *
      * @param list<LogError> $errors
      */
     public function setErrorsArray(array $errors): self
@@ -131,9 +127,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
         return $end - $start;
     }
 
-    /**
-     * Get formatted execution time
-     */
     public function getFormattedExecutionTime(): string
     {
         $seconds = $this->getExecutionTime();
@@ -150,9 +143,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
         return $minutes . 'm ' . round($seconds, 0) . 's';
     }
 
-    /**
-     * Get formatted file size
-     */
     public function getFormattedFileSize(): string
     {
         $bytes = $this->getFileSize();
@@ -199,8 +189,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get status options
-     *
      * @return array<string, string>
      */
     public static function getStatusOptions(): array
@@ -213,8 +201,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get upload status options
-     *
      * @return array<string, string>
      */
     public static function getUploadStatusOptions(): array
@@ -227,9 +213,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
         ];
     }
 
-    /**
-     * Record upload success
-     */
     public function recordUploadSuccess(int $destinationId, string $message = 'Upload successful'): self
     {
         $this->setUploadStatus(self::UPLOAD_STATUS_SUCCESS)
@@ -240,9 +223,6 @@ class Maho_FeedManager_Model_Log extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Record upload failure
-     */
     public function recordUploadFailure(int $destinationId, string $message): self
     {
         $this->setUploadStatus(self::UPLOAD_STATUS_FAILED)

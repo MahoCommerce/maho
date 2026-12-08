@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_View extends Mage_Adminhtml_Block_Widget_Form
 {
-    /**
-     * @return $this
-     */
     public function initForm(): static
     {
         $form = new \Maho\Data\Form();

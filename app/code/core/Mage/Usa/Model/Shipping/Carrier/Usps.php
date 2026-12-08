@@ -71,11 +71,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * REST API client
@@ -100,7 +98,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Collect and get rates
      */
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|bool|null
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|false|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -117,8 +115,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Prepare and set request to this instance
-     *
-     * @return $this
      */
     public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
     {
@@ -241,17 +237,12 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Get result of request
-     *
-     * @return Mage_Shipping_Model_Rate_Result|null
      */
-    public function getResult()
+    public function getResult(): ?Mage_Shipping_Model_Rate_Result
     {
         return $this->_result;
     }
 
-    /**
-     * Get quotes
-     */
     #[\Override]
     protected function _getQuotes(): \Mage_Shipping_Model_Rate_Result
     {
@@ -262,10 +253,10 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
      * Convert weight from store's unit to pounds (required by USPS API)
      *
      * @param float|null $weight Weight in store's unit
-     * @return float Weight in pounds
+     * @return ?float Weight in pounds
      */
     #[\Override]
-    public function convertWeightToLbs($weight)
+    public function convertWeightToLbs(?float $weight): ?float
     {
         if (!$weight) {
             return 0;
@@ -286,10 +277,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     /**
      * Convert dimension from store's unit to inches (required by USPS API)
      *
-     * @param float $dimension
-     * @return float Dimension in inches
+     * @return ?float Dimension in inches
      */
-    protected function convertDimensionToInches($dimension)
+    protected function convertDimensionToInches(?float $dimension): ?float
     {
         if (!$dimension) {
             return 0;
@@ -666,9 +656,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         return $result;
     }
 
-    /**
-     * Set free method request
-     */
     #[\Override]
     protected function _setFreeMethodRequest(string $freeMethod): void
     {
@@ -1036,12 +1023,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     }
 
     /**
-     * Get tracking
-     *
-     * @param mixed $trackingData
-     * @return Mage_Shipping_Model_Rate_Result|null
+     * @param array<string>|string|null $trackingData
      */
-    public function getTracking($trackingData)
+    public function getTracking(array|string|null $trackingData): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
     {
         $this->setTrackingRequest();
 
@@ -1054,9 +1038,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         return $this->_result;
     }
 
-    /**
-     * Set tracking request
-     */
     protected function setTrackingRequest(): void
     {
         $r = new \Maho\DataObject();
@@ -1555,8 +1536,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     }
 
     /**
-     * Build domestic label request data
-     *
      * @return UspsRequest
      */
     protected function buildDomesticLabelRequest(\Maho\DataObject $request): array
@@ -1642,8 +1621,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     }
 
     /**
-     * Build international label request data
-     *
      * @return UspsRequest
      */
     protected function buildInternationalLabelRequest(\Maho\DataObject $request): array
@@ -1861,11 +1838,9 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Check whether girth is allowed for the USPS
-     *
-     * @param null|string $countyDest
      */
     #[\Override]
-    public function isGirthAllowed($countyDest = null): bool
+    public function isGirthAllowed(?string $countyDest = null): bool
     {
         return $this->_isUSCountry($countyDest) ? false : true;
     }

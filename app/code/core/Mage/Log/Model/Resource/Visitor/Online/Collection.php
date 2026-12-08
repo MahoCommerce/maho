@@ -31,8 +31,6 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
 
     /**
      * Add Customer data to collection
-     *
-     * @return $this
      */
     public function addCustomerData(): static
     {
@@ -107,7 +105,7 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
      * @see self::_getConditionSql for $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null): static
+    public function addFieldToFilter(array|string|null $field, array|string|int|null $condition = null): static
     {
         if (is_string($field) && isset($this->_fields[$field])) {
             $field = $this->_fields[$field];

@@ -29,24 +29,18 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
 
     /**
      * Store instance
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_currentStore;
+    protected ?Mage_Core_Model_Store $_currentStore = null;
 
     /**
      * Cookie instance
-     *
-     * @var Mage_Core_Model_Cookie
      */
-    protected $_cookieModel;
+    protected ?Mage_Core_Model_Cookie $_cookieModel = null;
 
     /**
      * Website instance
-     *
-     * @var Mage_Core_Model_Website
      */
-    protected $_website;
+    protected ?Mage_Core_Model_Website $_website = null;
 
     /**
      * Initializes store, cookie and website objects.
@@ -87,8 +81,6 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
 
     /**
      * Return serialized list of accepted save cookie website
-     *
-     * @return string
      */
     public function getAcceptedSaveCookiesWebsiteIds(): string|false
     {
@@ -127,9 +119,6 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
         return (int) $this->_currentStore->getConfig(self::XML_PATH_COOKIE_RESTRICTION_LIFETIME);
     }
 
-    /**
-     * Get cookie restriction notice cms block identifier
-     */
     public function getCookieRestrictionNoticeCmsBlockIdentifier(): string
     {
         return self::COOKIE_RESTRICTION_NOTICE_CMS_BLOCK_IDENTIFIER;

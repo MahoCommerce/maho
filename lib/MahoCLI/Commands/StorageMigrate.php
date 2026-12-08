@@ -104,7 +104,9 @@ class StorageMigrate extends BaseMahoCommand
             $listing = $io->createProgressBar();
             $listing->setFormat(' %current% files | elapsed %elapsed%');
             $listing->start();
-            $existing = $migrator->listFiles($target, $skip, fn() => $listing->advance());
+            $existing = $migrator->listFiles($target, $skip, function () use ($listing): void {
+                $listing->advance();
+            });
             $listing->finish();
             $io->newLine(2);
 
@@ -113,10 +115,13 @@ class StorageMigrate extends BaseMahoCommand
             $progress->setFormat(' %current%/%max% [%bar%] %percent:3s%% | elapsed %elapsed% | left %remaining%');
             $progress->start();
             $result = new MigrationResult();
-            $files = $migrator->findMissingFiles($source, $existing, $skip, $result, fn() => $progress->advance());
+            $advance = function () use ($progress): void {
+                $progress->advance();
+            };
+            $files = $migrator->findMissingFiles($source, $existing, $skip, $result, $advance);
             unset($existing);
             if ($jobCount === 1) {
-                $migrator->copyFiles($source, $target, $files, $dryRun, $result, fn() => $progress->advance());
+                $migrator->copyFiles($source, $target, $files, $dryRun, $result, $advance);
             } else {
                 $this->runCopyJobs($progress, $result, $name, $files, $jobCount, $dryRun);
             }
@@ -168,7 +173,9 @@ class StorageMigrate extends BaseMahoCommand
             $progress,
             $this->splitIntoParts($files, $jobCount),
             array_values(array_filter(['storage:migrate', $name, '--files-from-stdin', $dryRun ? '--dry-run' : null], static fn(?string $argument): bool => $argument !== null)),
-            fn(array $part) => $this->addPartResult($result, $part),
+            function (array $part) use ($result): void {
+                $this->addPartResult($result, $part);
+            },
             function (int $i, string $error) use ($result, $jobCount): void {
                 $result->failed["(job {$i}/{$jobCount})"] = $error;
             },
@@ -215,7 +222,9 @@ class StorageMigrate extends BaseMahoCommand
             array_map(intval(...), $files),
             $dryRun,
             $result,
-            fn() => $io->writeln(self::JOB_ITEM_LINE, OutputInterface::OUTPUT_RAW),
+            function () use ($io): void {
+                $io->writeln(self::JOB_ITEM_LINE, OutputInterface::OUTPUT_RAW);
+            },
         );
         $io->writeln(self::JOB_RESULT_PREFIX . Mage::helper('core')->jsonEncode([
             'copied' => $result->copied,

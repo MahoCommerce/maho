@@ -64,10 +64,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Customer import entity.
-     *
-     * @var Mage_ImportExport_Model_Import_Entity_Customer
      */
-    protected $_customer;
+    protected ?Mage_ImportExport_Model_Import_Entity_Customer $_customer = null;
 
     /**
      * Default addresses column names to appropriate customer attribute code.
@@ -81,10 +79,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Customer entity DB table name.
-     *
-     * @var string
      */
-    protected $_entityTable;
+    protected ?string $_entityTable = null;
 
     /**
      * Attributes with index (not label) value.
@@ -267,8 +263,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Initialize customer address attributes.
-     *
-     * @return $this
      */
     protected function _initAttributes(): static
     {
@@ -293,8 +287,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Initialize country regions hash for clever recognition.
-     *
-     * @return $this
      */
     protected function _initCountryRegions(): static
     {
@@ -317,7 +309,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      */
     protected function _isRowWithAddress(array $rowData): bool
     {
-        return array_any(array_keys($this->_attributes), fn(string $colName) => isset($rowData[$colName]) && strlen($rowData[$colName]));
+        return array_any(array_keys($this->_attributes), fn(string $colName): bool => isset($rowData[$colName]) && strlen($rowData[$colName]));
     }
 
     /**
@@ -398,7 +390,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      * Get column name which holds value for attribute with specified code.
      *
      * @static
-     * @param string $attrCode
      */
     public static function getColNameForAttrCode(?string $attrCode): string
     {
@@ -427,18 +418,14 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
     /**
      * Is attribute contains particular data (not plain entity attribute).
-     *
-     * @param string $attrCode
      */
     #[\Override]
-    public function isAttributeParticular($attrCode): bool
+    public function isAttributeParticular(string $attrCode): bool
     {
         return isset($this->_attributes[$attrCode]) || in_array($attrCode, $this->_particularAttributes);
     }
 
     /**
-     * Validate data row.
-     *
      * @param SourceRow $rowData
      */
     #[\Override]
@@ -479,8 +466,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     }
 
     /**
-     * Get current scope
-     *
      * @param SourceRow $rowData
      */
     protected function _getRowScope(array $rowData): int

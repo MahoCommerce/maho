@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Sales_Order_Create_Load extends Mage_Core_Block_Template
 {
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $result = [];
         foreach ($this->getSortedChildren() as $name) {

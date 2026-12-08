@@ -16,7 +16,7 @@ use Maho\Data\Form\Condition;
 class Mage_Eav_Block_Adminhtml_Attribute_Edit_Dependence extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected $_template = 'eav/attribute/dependence.phtml';
+    protected ?string $_template = 'eav/attribute/dependence.phtml';
 
     public function getAttribute(): Mage_Eav_Model_Entity_Attribute
     {

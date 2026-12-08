@@ -12,9 +12,6 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
 {
     public const string ADMIN_RESOURCE = 'system/email_template';
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/system_email_template/index')]
     public function indexAction(): void
     {
@@ -36,9 +33,6 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
         $this->renderLayout();
     }
 
-    /**
-     * Grid action
-     */
     #[Maho\Config\Route('/admin/system_email_template/grid')]
     public function gridAction(): void
     {
@@ -92,9 +86,6 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
         $this->renderLayout();
     }
 
-    /**
-     * Save action
-     */
     #[Maho\Config\Route('/admin/system_email_template/save')]
     public function saveAction(): void
     {
@@ -138,9 +129,6 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
         $this->_forward('new');
     }
 
-    /**
-     * Delete action
-     */
     #[Maho\Config\Route('/admin/system_email_template/delete')]
     public function deleteAction(): void
     {
@@ -169,9 +157,6 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
         $this->_redirect('*/*/');
     }
 
-    /**
-     * Preview action
-     */
     #[Maho\Config\Route('/admin/system_email_template/preview')]
     public function previewAction(): void
     {

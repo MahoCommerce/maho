@@ -36,10 +36,6 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Update default store group for website
-     *
-     * @param int $websiteId
-     * @param int $groupId
-     * @return $this
      */
     protected function _updateWebsiteDefaultGroup(?int $websiteId, int|string|null $groupId): static
     {
@@ -58,8 +54,6 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Change store group website
-     *
-     * @return $this
      */
     protected function _changeWebsite(Mage_Core_Model_Abstract $model): static
     {
@@ -80,10 +74,6 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Update website for stores that assigned to store group
-     *
-     * @param int $groupId
-     * @param int $websiteId
-     * @return $this
      */
     protected function _updateStoreWebsite(int|string|null $groupId, ?int $websiteId): static
     {
@@ -95,8 +85,6 @@ class Mage_Core_Model_Resource_Store_Group extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Save default store for store group
-     *
-     * @return $this
      */
     protected function _saveDefaultStore(int $groupId, int $storeId): static
     {

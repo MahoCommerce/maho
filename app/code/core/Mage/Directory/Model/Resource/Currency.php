@@ -18,10 +18,8 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
 
     /**
      * Currency rate table
-     *
-     * @var string
      */
-    protected $_currencyRateTable;
+    protected ?string $_currencyRateTable = null;
 
     /**
      * Currency rate cache array, keyed by the uppercased codes
@@ -90,7 +88,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
     /**
      * Uppercased, so one pair cannot occupy two cache entries and go stale independently.
      */
-    protected function _currencyCode(mixed $currency): string
+    protected function _currencyCode(Mage_Directory_Model_Currency|string $currency): string
     {
         if ($currency instanceof Mage_Directory_Model_Currency) {
             $currency = $currency->getCode();
@@ -102,7 +100,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
     /**
      * A missing row, a zero and a negative are the same answer: there is no rate.
      */
-    protected function _rateValue(mixed $rate): ?float
+    protected function _rateValue(float|int|string|false|null $rate): ?float
     {
         if (!is_numeric($rate)) {
             return null;
@@ -221,7 +219,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
      *
      * @return string[]
      */
-    protected function _configuredCodes(mixed $configValue): array
+    protected function _configuredCodes(\Maho\Simplexml\Element|false $configValue): array
     {
         $codes = array_map($this->_currencyCode(...), explode(',', (string) $configValue));
 
@@ -229,8 +227,6 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
     }
 
     /**
-     * Return currency rates
-     *
      * @param string|array<string> $currency
      * @param array<string>|string $toCurrencies
      *

@@ -19,10 +19,8 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
 {
     /**
      * catalog_product entity type id
-     *
-     * @var int
      */
-    protected $_entityTypeId;
+    protected int|string|null $_entityTypeId = null;
 
     /**
      * Store id
@@ -35,13 +33,7 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
         $this->_init('eav/attribute', 'attribute_id');
     }
 
-    /**
-     * Set store id
-     *
-     * @param int $storeId
-     * @return $this
-     */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = (int) $storeId;
         return $this;
@@ -50,24 +42,18 @@ class Mage_Catalog_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abs
     /**
      * Return store id.
      * If is not set return current app store
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
-        return $this->_storeId ?? Mage::app()->getStore()->getId();
+        return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
     }
 
     /**
      * Retrieve catalog_product entity type id
-     *
-     * @return int
      */
-    public function getEntityTypeId()
+    public function getEntityTypeId(): int|string|null
     {
-        if ($this->_entityTypeId === null) {
-            $this->_entityTypeId = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getId();
-        }
+        $this->_entityTypeId ??= Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getId();
         return $this->_entityTypeId;
     }
 

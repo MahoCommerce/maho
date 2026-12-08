@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Mage_Catalog_Block_Product_View_Type_Grouped
 {
     /**
@@ -29,13 +31,10 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     }
 
     /**
-     * Retrieve product
-     *
-     * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->hasData('product')) {
             $this->setData('product', Mage::registry('product'));
@@ -73,7 +72,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Set preconfigured values to grouped associated products
      *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
@@ -93,11 +91,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
 
     /**
      * Check whether the price can be shown for the specified product
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     #[\Override]
-    public function getCanShowProductPrice($product): bool
+    public function getCanShowProductPrice(?Mage_Catalog_Model_Product $product): bool
     {
         return true;
     }
@@ -105,10 +101,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Checks whether block is last fieldset in popup
      *
-     * @return bool
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getIsLastFieldset()
+    public function getIsLastFieldset(): ?bool
     {
         $isLast = $this->getData('is_last_fieldset');
         if (!$isLast) {
@@ -121,11 +116,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     /**
      * Returns price converted to current currency rate
      *
-     * @param float $price
-     * @return float
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrencyPrice($price)
+    public function getCurrencyPrice(?float $price): ?float
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');

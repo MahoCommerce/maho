@@ -12,8 +12,6 @@ class Mage_Sales_Model_Quote_Address_Total_Grand extends Mage_Sales_Model_Quote_
 {
     /**
      * Collect grand total address amount
-     *
-     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address): static
@@ -34,8 +32,6 @@ class Mage_Sales_Model_Quote_Address_Total_Grand extends Mage_Sales_Model_Quote_
 
     /**
      * Add grand total information to address
-     *
-     * @return $this
      */
     #[\Override]
     public function fetch(Mage_Sales_Model_Quote_Address $address): static

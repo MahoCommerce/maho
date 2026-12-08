@@ -332,11 +332,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     protected ?Mage_ImportExport_Model_Import_Uploader $_fileUploader = null;
 
     /**
-     * url_key attribute id
-     *
-     * @var string|false|null
+     * url_key attribute id, false when the entity type has no url_key attribute
      */
-    protected $_urlKeyAttributeId;
+    protected int|false|null $_urlKeyAttributeId = null;
 
     public function __construct()
     {
@@ -351,11 +349,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             ->_initCustomerGroups();
     }
 
-    /**
-     * Delete products.
-     *
-     * @return $this
-     */
     protected function _deleteProducts(): static
     {
         $productEntityTable = Mage::getModel('importexport/import_proxy_product_resource')->getEntityTable();
@@ -407,8 +400,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize attribute sets code-to-id pairs.
-     *
-     * @return $this
      */
     protected function _initAttributeSets(): static
     {
@@ -424,8 +415,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize categories text-path to ID hash.
-     *
-     * @return $this
      */
     protected function _initCategories(): static
     {
@@ -451,11 +440,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return $this;
     }
 
-    /**
-     * Initialize customer groups.
-     *
-     * @return $this
-     */
     protected function _initCustomerGroups(): static
     {
         foreach (Mage::getResourceModel('customer/group_collection') as $customerGroup) {
@@ -466,8 +450,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize existent product SKUs.
-     *
-     * @return $this
      */
     protected function _initSkus(): static
     {
@@ -487,8 +469,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize stores hash.
-     *
-     * @return $this
      */
     protected function _initStores(): static
     {
@@ -503,7 +483,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      * Initialize product type models.
      *
      * @throws Exception
-     * @return $this
      */
     protected function _initTypeModels(): static
     {
@@ -532,11 +511,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return $this;
     }
 
-    /**
-     * Initialize website values.
-     *
-     * @return $this
-     */
     protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites() as $website) {
@@ -678,8 +652,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Check super products SKU
-     *
      * @param SourceRow $rowData
      */
     protected function _isSuperProductsSkuValid(array $rowData, int $rowNum): bool
@@ -697,8 +669,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Check product sku data.
-     *
      * @param SourceRow $rowData
      */
     protected function _isProductSkuValid(array $rowData, int $rowNum): bool
@@ -710,11 +680,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return true;
     }
 
-    /**
-     * Custom options save.
-     *
-     * @return $this
-     */
     protected function _saveCustomOptions(): static
     {
         /** @var Mage_Core_Model_Resource $coreResource */
@@ -1017,8 +982,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Gather and save information about product links.
      * Must be called after ALL products saving done.
-     *
-     * @return $this
      */
     protected function _saveLinks(): static
     {
@@ -1120,8 +1083,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product attributes.
-     *
      * @param AttributeValues $attributesData
      */
     protected function _saveProductAttributes(array $attributesData): static
@@ -1167,8 +1128,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product categories.
-     *
      * @param array<string, array<int, true>> $categoriesData
      */
     protected function _saveProductCategories(array $categoriesData): static
@@ -1238,8 +1197,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Gather and save information about product entities.
-     *
-     * @return $this
      */
     protected function _saveProducts(): static
     {
@@ -1400,11 +1357,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Retrieve attribute by specified code
-     *
-     * @param string $code
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    protected function _getAttribute($code)
+    protected function _getAttribute(string $code): false|Mage_Eav_Model_Entity_Attribute_Abstract
     {
         $attribute = Mage::getSingleton('importexport/import_proxy_product_resource')->getAttribute($code);
         $backendModelName = (string) Mage::getConfig()->getNode(
@@ -1417,8 +1371,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Prepare attributes data
-     *
      * @param SourceRow $rowData
      * @param AttributeValues $attributes
      * @return AttributeValues
@@ -1480,8 +1432,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product tier prices.
-     *
      * @param array<string, list<TierPriceRow>> $tierPriceData
      */
     protected function _saveProductTierPrices(array $tierPriceData): static
@@ -1519,8 +1469,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product group prices.
-     *
      * @param array<string, list<GroupPriceRow>> $groupPriceData
      */
     protected function _saveProductGroupPrices(array $groupPriceData): static
@@ -1583,11 +1531,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     /**
      * Uploading files into the "catalog/product" media folder.
      * Return a new file name if the same file is already exists.
-     *
-     * @param string $fileName
-     * @return string
      */
-    protected function _uploadMediaFiles($fileName)
+    protected function _uploadMediaFiles(string $fileName): string
     {
         try {
             $res = $this->_getUploader()->move($fileName);
@@ -1683,8 +1628,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product websites.
-     *
      * @param array<string, array<int, true>> $websiteData
      */
     protected function _saveProductWebsites(array $websiteData): static
@@ -1722,9 +1665,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return $this;
     }
 
-    /**
-     * Stock item saving.
-     */
     protected function _saveStockItem(): static
     {
         $defaultStockData = [
@@ -1837,10 +1777,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * DB connection getter.
-     *
-     * @return Maho\Db\Adapter\Pdo\Mysql
      */
-    public function getConnection()
+    public function getConnection(): ?Maho\Db\Adapter\AdapterInterface
     {
         return $this->_connection;
     }
@@ -1913,8 +1851,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Validate data row.
-     *
      * @param SourceRow $rowData
      */
     #[\Override]
@@ -2100,7 +2036,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                         $productIds[] = $productId;
                     }
                 }
-                if ($withImagesOnly && $productId !== null && array_any([...$this->_imagesArrayKeys, ...self::DEPRECATED_IMAGE_COLUMNS], fn($col) => !empty($rowData[$col]))) {
+                if ($withImagesOnly && $productId !== null && array_any([...$this->_imagesArrayKeys, ...self::DEPRECATED_IMAGE_COLUMNS], fn(?string $col): bool => !empty($rowData[$col]))) {
                     $productIds[$productId] = $productId;
                 }
             }
@@ -2109,11 +2045,9 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Get product url_key attribute id
-     *
-     * @return string|false|null
+     * Get product url_key attribute id, or false when the entity type has no url_key attribute
      */
-    protected function _getUrlKeyAttributeId()
+    protected function _getUrlKeyAttributeId(): int|false
     {
         if ($this->_urlKeyAttributeId === null) {
             $adapter  = $this->getConnection();
@@ -2127,7 +2061,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 ->where('attribute_code = ?', 'url_key')
                 ->where('entity_type_id = ?', $this->_entityTypeId);
 
-            $this->_urlKeyAttributeId = $adapter->fetchOne($select);
+            $id = $adapter->fetchOne($select);
+            $this->_urlKeyAttributeId = $id === false || $id === null ? false : (int) $id;
         }
 
         return $this->_urlKeyAttributeId;

@@ -142,7 +142,7 @@ class Maho_FeedManager_Model_Notifier
                 'failure_type' => ucfirst($failureType),
                 'errors' => $errors,
                 'error_list' => htmlspecialchars(
-                    implode("\n", array_map(fn(string $e) => "• {$e}", $errors)),
+                    implode("\n", array_map(fn(string $e): string => "• {$e}", $errors)),
                     ENT_QUOTES,
                     'UTF-8',
                 ),

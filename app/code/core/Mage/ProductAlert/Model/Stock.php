@@ -32,9 +32,6 @@ class Mage_ProductAlert_Model_Stock extends Mage_Core_Model_Abstract
         return Mage::getResourceModel('productalert/stock_customer_collection');
     }
 
-    /**
-     * @return $this
-     */
     public function loadByParam(): static
     {
         if (!is_null($this->getProductId()) && !is_null($this->getCustomerId()) && !is_null($this->getWebsiteId())) {
@@ -43,9 +40,6 @@ class Mage_ProductAlert_Model_Stock extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function deleteCustomer(int $customerId, int $websiteId = 0): static
     {
         $this->getResource()->deleteCustomer($this, $customerId, $websiteId);

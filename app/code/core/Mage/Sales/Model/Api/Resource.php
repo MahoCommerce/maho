@@ -29,8 +29,6 @@ class Mage_Sales_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Update attributes for entity
-     *
-     * @return $this
      */
     protected function _updateAttributes(array $data, Mage_Core_Model_Abstract $object, string $type, ?array $attributes = null): static
     {
@@ -48,7 +46,7 @@ class Mage_Sales_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param Mage_Core_Model_Abstract $object
      */
-    protected function _getAttributes($object, string $type, ?array $attributes = null): array
+    protected function _getAttributes(mixed $object, string $type, ?array $attributes = null): array
     {
         $result = [];
 

@@ -22,10 +22,6 @@ class Mage_Core_Model_Design extends Mage_Core_Model_Abstract
         $this->_init('core/design');
     }
 
-    /**
-     * @param int $storeId
-     * @return $this
-     */
     public function loadChange(?int $storeId, ?string $date = null): static
     {
         $result = $this->getResource()

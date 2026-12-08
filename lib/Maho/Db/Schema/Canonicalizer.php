@@ -251,7 +251,7 @@ final class Canonicalizer
     private static function indexSignature(Index $index): string
     {
         $columns = array_map(
-            static fn($column): string => strtolower($column->getColumnName()->getIdentifier()->getValue())
+            static fn(\Doctrine\DBAL\Schema\Index\IndexedColumn $column): string => strtolower($column->getColumnName()->getIdentifier()->getValue())
                 . ':' . ($column->getLength() ?? ''),
             $index->getIndexedColumns(),
         );

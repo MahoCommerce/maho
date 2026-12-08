@@ -73,9 +73,9 @@ abstract class ReportProviderBase extends \Maho\ApiPlatform\Provider
     /**
      * Convert a UTC date of the database to ISO 8601, or return null.
      */
-    public static function isoDate(mixed $value): ?string
+    public static function isoDate(?string $value): ?string
     {
-        if (!is_string($value) || $value === '' || str_starts_with($value, '0000')) {
+        if ($value === null || $value === '' || str_starts_with($value, '0000')) {
             return null;
         }
         try {
@@ -94,12 +94,12 @@ abstract class ReportProviderBase extends \Maho\ApiPlatform\Provider
         return $parts === [] ? null : implode(' ', $parts);
     }
 
-    public static function amount(mixed $value): float
+    public static function amount(float|int|string|null $value): float
     {
         return round((float) $value, 4);
     }
 
-    public static function quantity(mixed $value): float
+    public static function quantity(float|int|string|null $value): float
     {
         return round((float) $value, 4);
     }

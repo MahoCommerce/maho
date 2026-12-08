@@ -12,12 +12,9 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
 {
     /**
      * Add wishlist conditions to collection
-     *
-     * @param  Mage_Wishlist_Model_Resource_Item_Collection $collection
-     * @return $this
      */
     #[\Override]
-    protected function _prepareCollection($collection): static
+    protected function _prepareCollection(Mage_Wishlist_Model_Resource_Item_Collection $collection): static
     {
         $collection->setInStockFilter(true)->setOrder('added_at', 'ASC');
         return $this;
@@ -25,8 +22,6 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
 
     /**
      * Preparing global layout
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -39,9 +34,6 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve Back URL
-     */
     public function getBackUrl(): string
     {
         return $this->getUrl('customer/account/');

@@ -12,12 +12,9 @@ class Mage_Sales_Model_Resource_Quote_Address_Attribute_Backend_Child extends Ma
 {
     /**
      * Set store id to the attribute
-     *
-     * @param \Maho\DataObject $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         if ($object->getAddress()) {
             $object->setParentId($object->getAddress()->getId())

@@ -8,14 +8,15 @@
 
 declare(strict_types=1);
 
-final class CatalogUnusedPathTestResource
+final class CatalogUnusedPathTestResource extends Mage_Catalog_Model_Resource_Url
 {
     public array $lookups = [];
     public array $incrementQueries = [];
 
     public function __construct(private array $paths) {}
 
-    public function getRewriteByRequestPath(string $path, int $storeId): Maho\DataObject|false
+    #[\Override]
+    public function getRewriteByRequestPath(?string $path, ?int $storeId): Maho\DataObject|false
     {
         $this->lookups[] = [$path, $storeId];
         if (count($this->lookups) >= 3) {
@@ -27,6 +28,7 @@ final class CatalogUnusedPathTestResource
         return new Maho\DataObject(['id' => 1, 'id_path' => $this->paths[$path], 'request_path' => $path]);
     }
 
+    #[\Override]
     public function getLastUsedRewriteRequestIncrement(string $prefix, string $suffix, int $storeId): int
     {
         $this->incrementQueries[] = [$prefix, $suffix, $storeId];

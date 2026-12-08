@@ -19,10 +19,8 @@ class Mage_ProductAlert_Block_Product_View extends Mage_Core_Block_Template
 {
     /**
      * Current product instance
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product = null;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * Helper instance
@@ -59,7 +57,7 @@ class Mage_ProductAlert_Block_Product_View extends Mage_Core_Block_Template
      * Get current product instance
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $product = Mage::registry('current_product');
         if ($product && $product->getId()) {

@@ -47,9 +47,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Add search query filter
-     *
-     * @param string $query
-     * @return $this
      */
     public function addSearchFilter(?string $query): static
     {
@@ -58,8 +55,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Before load handler
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeLoad(): static
@@ -86,8 +81,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Apply collection search filter
-     *
-     * @return $this
      */
     protected function _applySearchFilters(): static
     {
@@ -121,11 +114,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
         return array_map(intval(...), array_keys($this->_foundData));
     }
 
-    /**
-     * Resort found data by relevance
-     *
-     * @return $this
-     */
     protected function _resortFoundDataByRelevance(): static
     {
         if (is_array($this->_foundData)) {
@@ -148,13 +136,9 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Set Order field
-     *
-     * @param string $attribute
-     * @param string $dir
-     * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = 'desc'): static
+    public function setOrder(array|string|null $attribute, string $dir = 'desc'): static
     {
         if ($attribute == 'relevance') {
             $this->_relevanceSortOrder = ($dir == 'asc') ? SORT_ASC : SORT_DESC;
@@ -167,8 +151,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Add sorting by relevance to select
-     *
-     * @return $this
      */
     protected function _addRelevanceSorting(): static
     {
@@ -193,8 +175,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Stub method for compatibility with other search engines
-     *
-     * @return $this
      */
     public function setGeneralDefaultQuery(): static
     {
@@ -203,8 +183,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
 
     /**
      * Render sql select orders
-     *
-     * @return $this
      */
     #[\Override]
     protected function _renderOrders(): static

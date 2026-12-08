@@ -28,8 +28,6 @@ class Mage_Catalog_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribut
 
     /**
      * Processing object before save data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -43,8 +41,6 @@ class Mage_Catalog_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribut
 
     /**
      * Processing object after save data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static

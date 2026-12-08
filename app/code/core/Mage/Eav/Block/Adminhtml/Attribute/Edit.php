@@ -47,7 +47,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Edit extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if ($this->getAttribute()->getId()) {
             $label = $this->getAttribute()->getFrontendLabel();

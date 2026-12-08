@@ -28,9 +28,8 @@ class Mage_Api2_Model_Resource_Acl_Global_Role extends Mage_Core_Model_Resource_
      *
      * @param int $adminId Admin user id
      * @param int $roleId API2 role id
-     * @return $this
      */
-    public function saveAdminToRoleRelation($adminId, $roleId): static
+    public function saveAdminToRoleRelation(mixed $adminId, mixed $roleId): static
     {
         if (Mage_Api2_Model_Acl_Global_Role::ROLE_GUEST_ID == $roleId
             || Mage_Api2_Model_Acl_Global_Role::ROLE_CUSTOMER_ID == $roleId
@@ -62,9 +61,8 @@ class Mage_Api2_Model_Resource_Acl_Global_Role extends Mage_Core_Model_Resource_
      *
      * @param int $adminId Admin user id
      * @param int $roleId API2 role id
-     * @return $this
      */
-    public function deleteAdminToRoleRelation($adminId, $roleId): static
+    public function deleteAdminToRoleRelation(int $adminId, int $roleId): static
     {
         $write = $this->_getWriteAdapter();
         $table = $this->getTable('api2/acl_user');
@@ -79,9 +77,6 @@ class Mage_Api2_Model_Resource_Acl_Global_Role extends Mage_Core_Model_Resource_
         return $this;
     }
 
-    /**
-     * Get users
-     */
     public function getRoleUsers(Mage_Api2_Model_Acl_Global_Role $role): array
     {
         $adapter = $this->_getReadAdapter();

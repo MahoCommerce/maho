@@ -24,9 +24,6 @@ class Mage_Checkout_Block_Onepage extends Mage_Checkout_Block_Onepage_Abstract
         return $steps;
     }
 
-    /**
-     * Get active step
-     */
     public function getActiveStep(): string
     {
         return 'billing';

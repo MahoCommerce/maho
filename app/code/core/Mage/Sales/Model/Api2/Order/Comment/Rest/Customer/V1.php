@@ -8,19 +8,18 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
 class Mage_Sales_Model_Api2_Order_Comment_Rest_Customer_V1 extends Mage_Sales_Model_Api2_Order_Comment_Rest
 {
     /**
-     * Load order by id
-     *
-     * @param int $id
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    protected function _loadOrderById($id): Mage_Sales_Model_Order
+    protected function _loadOrderById(int $id): Mage_Sales_Model_Order
     {
         $order = parent::_loadOrderById($id);
 

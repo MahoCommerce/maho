@@ -24,7 +24,7 @@ class Mage_Directory_Model_Currency_Import_Frankfurter extends Mage_Directory_Mo
     }
 
     #[\Override]
-    protected function _buildRequestUrl(array $symbols): ?string
+    protected function _buildRequestUrl(array $symbols): string
     {
         return str_replace('{{SYMBOLS}}', implode(',', $symbols), $this->_url);
     }

@@ -27,10 +27,8 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 
     /**
      * Type of link
-     *
-     * @var string
      */
-    protected $_linkType        = self::LINK_TYPE_FILE;
+    protected string $_linkType        = self::LINK_TYPE_FILE;
 
     /**
      * Resource file: a URL, or for a file link its path on the downloadable mount
@@ -42,7 +40,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      *
      * @var resource|null
      */
-    protected $_handle          = null;
+    protected mixed $_handle = null;
 
     /**
      * Remote server headers, by lowercase name
@@ -68,7 +66,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      *
      * @return resource
      */
-    protected function _getHandle()
+    protected function _getHandle(): mixed
     {
         if (!$this->_resourceFile) {
             Mage::throwException(Mage::helper('downloadable')->__('Please set resource file and link type.'));
@@ -200,10 +198,9 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * @return bool|mixed|string
      * @throws Exception
      */
-    public function getFilename()
+    public function getFilename(): string
     {
         $this->_prepareResource();
         if ($this->_linkType == self::LINK_TYPE_FILE) {
@@ -229,12 +226,9 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      * A file link takes its path on the downloadable mount, such as files/links/m/a/manual.pdf.
      * An absolute path inside the local media/downloadable directory, as earlier releases passed, still works.
      *
-     * @param string $resourceFile
-     * @param string $linkType
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setResource(?string $resourceFile, $linkType = self::LINK_TYPE_FILE): static
+    public function setResource(?string $resourceFile, string $linkType = self::LINK_TYPE_FILE): static
     {
         if (self::LINK_TYPE_FILE == $linkType) {
             $legacyDir = Mage::getBaseDir('media') . DS . 'downloadable';
@@ -263,7 +257,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      * A signed URL of the file on a remote downloadable mount that supports one, such as S3, so the
      * client downloads from the bucket and not through PHP. Null for a URL link or a local disk.
      */
-    public function getTemporaryUrl(mixed $store = null): ?string
+    public function getTemporaryUrl(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
         if ($this->_linkType != self::LINK_TYPE_FILE || !$this->getMount()->supportsTemporaryUrls()) {
             return null;
@@ -294,17 +288,11 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
         return Mage::getStorage('downloadable');
     }
 
-    /**
-     * Retrieve Http Request Object
-     */
     public function getHttpRequest(): Mage_Core_Controller_Request_Http
     {
         return Mage::app()->getFrontController()->getRequest();
     }
 
-    /**
-     * Retrieve Http Response Object
-     */
     public function getHttpResponse(): Mage_Core_Controller_Response_Http
     {
         return Mage::app()->getFrontController()->getResponse();
@@ -329,7 +317,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      *
      * @return list<string>
      */
-    public function getLinkUrlAllowedPrefixes(mixed $store = null): array
+    public function getLinkUrlAllowedPrefixes(Mage_Core_Model_Store|int|string|null $store = null): array
     {
         $prefixes = preg_split('/\R/', (string) Mage::getStoreConfig(self::XML_PATH_LINK_URL_ALLOWED_PREFIXES, $store)) ?: [];
         return array_values(array_filter(array_map(trim(...), $prefixes), boolval(...)));
@@ -353,13 +341,10 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Use Content-Disposition: attachment
-     *
-     * @param mixed $store
-     * @return bool
+     * Return the Content-Disposition type: attachment or inline
      */
-    public function getContentDisposition($store = null)
+    public function getContentDisposition(Mage_Core_Model_Store|int|string|null $store = null): string
     {
-        return Mage::getStoreConfig(self::XML_PATH_CONTENT_DISPOSITION, $store);
+        return (string) Mage::getStoreConfig(self::XML_PATH_CONTENT_DISPOSITION, $store);
     }
 }

@@ -22,10 +22,8 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
 
     /**
      * Flag if resource has entity only attributes
-     *
-     * @var bool
      */
-    protected $_hasEntityOnlyAttributes = false;
+    protected bool $_hasEntityOnlyAttributes = false;
 
     /**
      * Get resources permissions for selected role
@@ -124,15 +122,12 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
     }
 
     /**
-     * Set filter value
-     *
      * Set user type
      *
      * @param string $userType
-     * @return $this
      */
     #[\Override]
-    public function setFilterValue($userType): static
+    public function setFilterValue(mixed $userType): static
     {
         if (!array_key_exists($userType, Mage_Api2_Model_Auth_User::getUserTypes())) {
             throw new Exception('Unknown user type.');

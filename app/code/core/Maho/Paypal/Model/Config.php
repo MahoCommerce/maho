@@ -97,7 +97,7 @@ class Maho_Paypal_Model_Config extends Maho\DataObject
         return $this->getClientId($storeId) !== '' && $this->getClientSecret($storeId) !== '';
     }
 
-    protected function _getStoreConfig(string $path, ?int $storeId = null): mixed
+    protected function _getStoreConfig(string $path, ?int $storeId = null): ?string
     {
         return Mage::getStoreConfig($path, $storeId);
     }

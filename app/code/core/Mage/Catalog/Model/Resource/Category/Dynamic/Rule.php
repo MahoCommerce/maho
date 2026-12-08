@@ -23,8 +23,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
     }
 
     /**
-     * Get rules for category
-     *
      * @return list<RuleRow> the active rules of the category
      */
     public function getRulesForCategory(int $categoryId): array
@@ -39,8 +37,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
     }
 
     /**
-     * Get all active dynamic categories
-     *
      * @return list<int> the IDs of the categories that have an active rule
      */
     public function getActiveDynamicCategories(): array
@@ -54,11 +50,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
         return array_map(intval(...), $adapter->fetchCol($select));
     }
 
-    /**
-     * Delete rules for category
-     *
-     * @return $this
-     */
     public function deleteRulesForCategory(int $categoryId): static
     {
         $adapter = $this->_getWriteAdapter();
@@ -130,7 +121,6 @@ class Mage_Catalog_Model_Resource_Category_Dynamic_Rule extends Mage_Core_Model_
      * Save rule for category
      *
      * @param Mage_Catalog_Model_Category_Dynamic_Rule $rule
-     * @return $this
      */
     #[\Override]
     public function save(Mage_Core_Model_Abstract $rule): static

@@ -12,11 +12,6 @@ class Maho_Giftcard_Adminhtml_GiftcardController extends Mage_Adminhtml_Controll
 {
     public const string ADMIN_RESOURCE = 'sales/giftcard/manage';
 
-    /**
-     * Init actions
-     *
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()
@@ -174,14 +169,16 @@ class Maho_Giftcard_Adminhtml_GiftcardController extends Mage_Adminhtml_Controll
     #[Maho\Config\Route('/admin/giftcard/massDelete')]
     public function massDeleteAction(): void
     {
-        $this->massAction(fn(Maho_Giftcard_Model_Giftcard $giftcard) => $this->getService()->delete($giftcard), 'Total of %d record(s) were deleted.');
+        $this->massAction(function (Maho_Giftcard_Model_Giftcard $giftcard): void {
+            $this->getService()->delete($giftcard);
+        }, 'Total of %d record(s) were deleted.');
     }
 
     #[Maho\Config\Route('/admin/giftcard/massStatus')]
     public function massStatusAction(): void
     {
         $status = (string) $this->getRequest()->getParam('status');
-        $this->massAction(fn(Maho_Giftcard_Model_Giftcard $giftcard) => $this->getService()->save($giftcard->setStatus($status)), 'Total of %d record(s) were updated.');
+        $this->massAction(fn(Maho_Giftcard_Model_Giftcard $giftcard): Maho_Giftcard_Model_Giftcard => $this->getService()->save($giftcard->setStatus($status)), 'Total of %d record(s) were updated.');
     }
 
     /**

@@ -27,10 +27,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Initialize basic order model
-     *
-     * @param mixed $orderIncrementId
      */
-    protected function _initOrder($orderIncrementId): Mage_Sales_Model_Order
+    protected function _initOrder(mixed $orderIncrementId): Mage_Sales_Model_Order
     {
         $order = Mage::getModel('sales/order');
 
@@ -47,10 +45,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Retrieve list of orders. Filtration could be applied
-     *
-     * @param null|object|array $filters
      */
-    public function items($filters = null): array
+    public function items(array|object|null $filters = null): array
     {
         $orders = [];
 
@@ -116,7 +112,7 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      *
      * @param string $orderIncrementId
      */
-    public function info($orderIncrementId): array
+    public function info(mixed $orderIncrementId): array
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -161,7 +157,7 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      * @param string $comment
      * @param bool $notify
      */
-    public function addComment($orderIncrementId, $status, $comment = '', $notify = false): bool
+    public function addComment(mixed $orderIncrementId, mixed $status, mixed $comment = '', mixed $notify = false): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -191,10 +187,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Hold order
-     *
-     * @param string $orderIncrementId
      */
-    public function hold($orderIncrementId): bool
+    public function hold(string $orderIncrementId): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -210,10 +204,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Unhold order
-     *
-     * @param string $orderIncrementId
      */
-    public function unhold($orderIncrementId): bool
+    public function unhold(string $orderIncrementId): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -232,7 +224,7 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
      *
      * @param string $orderIncrementId
      */
-    public function cancel($orderIncrementId): bool
+    public function cancel(mixed $orderIncrementId): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 

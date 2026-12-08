@@ -99,10 +99,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Tax helper
-     *
-     * @var Mage_Tax_Helper_Data
      */
-    protected $_taxHelper;
+    protected ?Mage_Tax_Helper_Data $_taxHelper = null;
 
     #[\Override]
     protected function _construct(): void
@@ -139,24 +137,19 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
         return $this->_defaultCustomerTaxClass;
     }
 
-    /**
-     * Get customer object
-     *
-     * @return Mage_Customer_Model_Customer|false
-     */
-    public function getCustomer()
+    public function getCustomer(): Mage_Customer_Model_Customer|false
     {
         if ($this->_customer === null) {
             $session = Mage::getSingleton('customer/session');
             if ($session->isLoggedIn()) {
-                $this->_customer = $session->getCustomer();
+                $this->_customer = $session->getCustomer() ?? false;
             } elseif ($session->getCustomerId()) {
                 $this->_customer = Mage::getModel('customer/customer')->load($session->getCustomerId());
             } else {
                 $this->_customer = false;
             }
         }
-        return $this->_customer;
+        return $this->_customer ?? false;
     }
 
     /**
@@ -171,10 +164,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Get calculation rates by rule id
      *
-     * @param int $ruleId
      * @return list<int>
      */
-    public function getRates($ruleId): array
+    public function getRates(?int $ruleId): array
     {
         $this->_rates[(int) $ruleId] ??= $this->_getResource()->getDistinct('tax_calculation_rate_id', (int) $ruleId);
         return $this->_rates[(int) $ruleId];
@@ -183,10 +175,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Get allowed customer tax classes by rule id
      *
-     * @param int $ruleId
      * @return list<int>
      */
-    public function getCustomerTaxClasses($ruleId): array
+    public function getCustomerTaxClasses(?int $ruleId): array
     {
         $this->_ctc[(int) $ruleId] ??= $this->_getResource()->getDistinct('customer_tax_class_id', (int) $ruleId);
         return $this->_ctc[(int) $ruleId];
@@ -195,10 +186,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Get allowed product tax classes by rule id
      *
-     * @param int $ruleId
      * @return list<int>
      */
-    public function getProductTaxClasses($ruleId): array
+    public function getProductTaxClasses(?int $ruleId): array
     {
         $this->_ptc[(int) $ruleId] ??= $this->getResource()->getDistinct('product_tax_class_id', (int) $ruleId);
         return $this->_ptc[(int) $ruleId];
@@ -227,11 +217,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Get calculation tax rate by specific request
-     *
-     * @param \Maho\DataObject $request
-     * @return  float
      */
-    public function getRate($request)
+    public function getRate(Maho\DataObject $request): ?float
     {
         if (!$request->getCountryId() || !$request->getCustomerClassId() || !$request->getProductClassId()) {
             return 0;
@@ -272,12 +259,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Get tax rate based on store shipping origin address settings
      * This rate can be used for conversion store price including tax to
      * store price excluding tax
-     *
-     * @param \Maho\DataObject $request
-     * @param Mage_Core_Model_Store|null $store
-     * @return float
      */
-    public function getStoreRate($request, $store = null)
+    public function getStoreRate(Maho\DataObject $request, ?Mage_Core_Model_Store $store = null): float
     {
         $storeRequest = $this->getRateOriginRequest($store)
             ->setProductClassId($request->getProductClassId());
@@ -288,12 +271,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
      * Get tax rate based on store shipping origin address settings
      * This rate can be used for conversion store price including tax to
      * store price excluding tax
-     *
-     * @param Mage_Sales_Model_Quote_Item_Abstract $item
-     * @param null|Mage_Core_Model_Store $store
-     * @return float
      */
-    public function getStoreRateForItem($item, $store = null)
+    public function getStoreRateForItem(Mage_Sales_Model_Quote_Item_Abstract $item, ?Mage_Core_Model_Store $store = null): float
     {
         $storeRequest = $this->getRateOriginRequest($store)
             ->setProductClassId($item->getProduct()->getTaxClassId());
@@ -302,10 +281,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
 
     /**
      * Get request object for getting tax rate based on store shippig original address
-     *
-     * @param   null|string|bool|int|Mage_Core_Model_Store $store
      */
-    public function getRateOriginRequest($store = null): \Maho\DataObject
+    public function getRateOriginRequest(Mage_Core_Model_Store|int|string|null $store = null): \Maho\DataObject
     {
         $request = new \Maho\DataObject();
         $request->setCountryId(Mage::getStoreConfig(Mage_Shipping_Model_Config::XML_PATH_ORIGIN_COUNTRY_ID, $store))
@@ -470,12 +447,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Gets the tax rates by type
      *
-     * @param \Maho\DataObject $request
-     * @param string $fieldName
-     * @param string $type
      * @return array<int, ?float>
      */
-    protected function _getRates($request, $fieldName, $type): array
+    protected function _getRates(Maho\DataObject $request, string $fieldName, string $type): array
     {
         $result = [];
         $classes = Mage::getModel('tax/class')->getCollection()
@@ -491,23 +465,17 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Gets rates for all the product tax classes
-     *
-     * @param \Maho\DataObject $request
      * @return array<int, ?float>
      */
-    public function getRatesForAllProductTaxClasses($request): array
+    public function getRatesForAllProductTaxClasses(Maho\DataObject $request): array
     {
         return $this->_getRates($request, 'product_class_id', Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT);
     }
 
     /**
-     * Gets rates for all the customer tax classes
-     *
-     * @param \Maho\DataObject $request
      * @return array<int, ?float>
      */
-    public function getRatesForAllCustomerTaxClasses($request): array
+    public function getRatesForAllCustomerTaxClasses(Maho\DataObject $request): array
     {
         return $this->_getRates($request, 'customer_class_id', Mage_Tax_Model_Class::TAX_CLASS_TYPE_CUSTOMER);
     }
@@ -515,10 +483,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Get information about tax rates applied to request
      *
-     * @param \Maho\DataObject $request
      * @return list<CalculationStep>
      */
-    public function getAppliedRates($request): array
+    public function getAppliedRates(Maho\DataObject $request): array
     {
         if (!$request->getCountryId() || !$request->getCustomerClassId() || !$request->getProductClassId()) {
             return [];
@@ -532,10 +499,9 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Get rate ids applicable for some address
      *
-     * @param \Maho\DataObject $request
      * @return list<int>
      */
-    public function getApplicableRateIds($request): array
+    public function getApplicableRateIds(Maho\DataObject $request): array
     {
         return $this->_getResource()->getApplicableRateIds($request);
     }
@@ -552,24 +518,17 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get rates by customer tax class
-     *
-     * @param int $customerTaxClass
      * @return list<CustomerTaxClassRate>
      */
-    public function getRatesByCustomerTaxClass($customerTaxClass): array
+    public function getRatesByCustomerTaxClass(int $customerTaxClass): array
     {
         return $this->getResource()->getRatesByCustomerTaxClass($customerTaxClass);
     }
 
     /**
-     * Get rates by customer and product classes
-     *
-     * @param int $customerTaxClass
-     * @param int $productTaxClass
      * @return list<CustomerTaxClassRate>
      */
-    public function getRatesByCustomerAndProductTaxClasses($customerTaxClass, $productTaxClass): array
+    public function getRatesByCustomerAndProductTaxClasses(int $customerTaxClass, int $productTaxClass): array
     {
         return $this->getResource()->getRatesByCustomerTaxClass($customerTaxClass, $productTaxClass);
     }
@@ -577,10 +536,8 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     /**
      * Calculate rated tax abount based on price and tax rate.
      * If you are using price including tax $priceIncludeTax should be true.
-     *
-     * @param   float $taxRate
      */
-    public function calcTaxAmount(float $price, $taxRate, bool $priceIncludeTax = false, bool $round = true): float
+    public function calcTaxAmount(float $price, ?float $taxRate, bool $priceIncludeTax = false, bool $round = true): float
     {
         $taxRate = $taxRate / 100;
 

@@ -36,32 +36,19 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
         parent::__construct(Mage::getConfig()->getNode('global/sales/order'));
     }
 
-    /**
-     * @return \Maho\Simplexml\Element
-     */
-    protected function _getStatus(string $status)
+    protected function _getStatus(string $status): Maho\Simplexml\Element|false
     {
         return $this->getNode('statuses/' . $status);
     }
 
-    /**
-     * @param string $state
-     * @return \Maho\Simplexml\Element
-     */
-    protected function _getState($state)
+    protected function _getState(?string $state): Maho\Simplexml\Element|false
     {
         return $this->getNode('states/' . $state);
     }
 
-    /**
-     * Retrieve default status for state
-     *
-     * @param   string $state
-     * @return  string
-     */
-    public function getStateDefaultStatus($state)
+    public function getStateDefaultStatus(?string $state): ?string
     {
-        $status = false;
+        $status = null;
         $stateNode = $this->_getState($state);
         if ($stateNode) {
             $status = Mage::getModel('sales/order_status')
@@ -71,13 +58,7 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
         return $status;
     }
 
-    /**
-     * Retrieve status label
-     *
-     * @param   string $code
-     * @return  string
-     */
-    public function getStatusLabel(?string $code)
+    public function getStatusLabel(?string $code): string
     {
         $key = $code . '/' . Mage::app()->getStore()->getStoreId();
         if (!isset($this->_statuses[$key])) {
@@ -87,9 +68,6 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
         return $this->_statuses[$key];
     }
 
-    /**
-     * State label getter
-     */
     public function getStateLabel(string $state): string
     {
         $stateNode = $this->_getState($state);
@@ -101,8 +79,6 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     }
 
     /**
-     * Retrieve all statuses
-     *
      * @return array<string, string> the label of each status, by status code
      */
     public function getStatuses(): array

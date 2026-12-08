@@ -15,7 +15,7 @@ class Mage_Adminhtml_Block_Customer_Grid_Renderer_Multiaction extends Mage_Admin
     {
         $html = '';
         $actions = $this->getColumn()->getActions();
-        if (!empty($actions) && is_array($actions)) {
+        if (!empty($actions)) {
             $links = [];
             foreach ($actions as $action) {
                 if (is_array($action)) {

@@ -34,7 +34,9 @@ class AdminUserDisable extends BaseMahoCommand
 
         return $this->runUserAction(
             $output,
-            fn(\Mage_Admin_Service_User $service) => $service->disable($service->getByUsername(trim($username))),
+            function (\Mage_Admin_Service_User $service) use ($username): void {
+                $service->disable($service->getByUsername(trim($username)));
+            },
             "User {$username} disabled",
         );
     }

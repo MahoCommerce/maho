@@ -58,18 +58,14 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Retrieve Quote instance
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    abstract public function getQuote();
+    abstract public function getQuote(): ?Mage_Sales_Model_Quote;
 
     /**
      * Retrieve product model object associated with item
-     *
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $product = $this->_getData('product');
         if ($product === null && $this->getProductId()) {
@@ -100,8 +96,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Specify parent item id before saving data
-     *
-     * @return  $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -114,8 +108,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     }
 
     /**
-     * Set parent item
-     *
      * @param static|null $parentItem An item of the same class as this item
      */
     public function setParentItem(?Mage_Sales_Model_Quote_Item_Abstract $parentItem): static
@@ -130,9 +122,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this;
     }
 
-    /**
-     * Get parent item
-     */
     public function getParentItem(): ?Mage_Sales_Model_Quote_Item_Abstract
     {
         return $this->_parentItem;
@@ -194,11 +183,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this->_messages;
     }
 
-    /**
-     * Removes message by text
-     *
-     * @return $this
-     */
     public function removeMessageByText(string $text): static
     {
         foreach ($this->_messages as $key => $message) {
@@ -209,11 +193,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this;
     }
 
-    /**
-     * Clears all messages
-     *
-     * @return $this
-     */
     public function clearMessage(): static
     {
         $this->unsMessage(); // For older compatibility, when we kept message inside data array
@@ -231,8 +210,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Checking item data
-     *
-     * @return $this
      */
     public function checkData(): static
     {
@@ -242,7 +219,7 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         $qty = $this->_getData('qty');
 
         try {
-            $this->setQty($qty);
+            $this->setQty($qty === null ? null : (float) $qty);
         } catch (Mage_Core_Exception $e) {
             $this->setHasError();
             $this->setMessage($e->getMessage());
@@ -292,21 +269,17 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Get total item quantity (include parent item relation)
-     *
-     * @return  int|float
      */
-    public function getTotalQty()
+    public function getTotalQty(): float
     {
         if ($this->getParentItem()) {
-            return $this->getQty() * $this->getParentItem()->getQty();
+            return (float) ($this->getQty() * $this->getParentItem()->getQty());
         }
-        return $this->getQty();
+        return (float) $this->getQty();
     }
 
     /**
      * Calculate item row total price
-     *
-     * @return $this
      */
     public function calcRowTotal(): static
     {
@@ -323,10 +296,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Get item price used for quote calculation process.
      * This method get custom price (if it is defined) or original product final price
-     *
-     * @return float
      */
-    public function getCalculationPrice()
+    public function getCalculationPrice(): ?float
     {
         $price = $this->_getData('calculation_price');
         if (is_null($price)) {
@@ -343,10 +314,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     /**
      * Get item price used for quote calculation process.
      * This method get original custom price applied before tax calculation
-     *
-     * @return float
      */
-    public function getCalculationPriceOriginal()
+    public function getCalculationPriceOriginal(): ?float
     {
         $price = $this->_getData('calculation_price');
         if (is_null($price)) {
@@ -362,10 +331,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Get calculation price used for quote calculation in base currency.
-     *
-     * @return float
      */
-    public function getBaseCalculationPrice()
+    public function getBaseCalculationPrice(): ?float
     {
         if (!$this->hasBaseCalculationPrice()) {
             if ($this->hasCustomPrice()) {
@@ -379,15 +346,14 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
             }
             $this->setBaseCalculationPrice($price);
         }
-        return $this->_getData('base_calculation_price');
+        $value = $this->getData('base_calculation_price');
+        return $value === null ? null : (float) $value;
     }
 
     /**
      * Get original calculation price used for quote calculation in base currency.
-     *
-     * @return float
      */
-    public function getBaseCalculationPriceOriginal()
+    public function getBaseCalculationPriceOriginal(): ?float
     {
         if (!$this->hasBaseCalculationPrice()) {
             if ($this->hasOriginalCustomPrice()) {
@@ -401,16 +367,15 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
             }
             $this->setBaseCalculationPrice($price);
         }
-        return $this->_getData('base_calculation_price');
+        $value = $this->getData('base_calculation_price');
+        return $value === null ? null : (float) $value;
     }
 
     /**
      * Get original price (retrieved from product) for item.
      * Original price value is in quote selected currency
-     *
-     * @return float
      */
-    public function getOriginalPrice()
+    public function getOriginalPrice(): ?float
     {
         $price = $this->_getData('original_price');
         if (is_null($price)) {
@@ -422,11 +387,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Set original price to item (calculation price will be refreshed too)
-     *
-     * @param   float $price
-     * @return  $this
      */
-    public function setOriginalPrice($price): static
+    public function setOriginalPrice(float $price): static
     {
         return $this->setData('original_price', $price);
     }
@@ -439,11 +401,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Specify custom item price (used in case when we have applied not product price to item)
-     *
-     * @param   float $value
-     * @return  $this
      */
-    public function setCustomPrice($value): static
+    public function setCustomPrice(?float $value): static
     {
         $this->setCalculationPrice($value);
         $this->setBaseCalculationPrice(null);
@@ -458,11 +417,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Specify item price (base calculation price and converted price will be refreshed too)
-     *
-     * @param   float $value
-     * @return  $this
      */
-    public function setPrice($value): static
+    public function setPrice(?float $value): static
     {
         $this->setBaseCalculationPrice(null);
         $this->setConvertedPrice(null);
@@ -471,9 +427,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Get item price converted to quote currency
-     * @return float
      */
-    public function getConvertedPrice()
+    public function getConvertedPrice(): ?float
     {
         $price = $this->_getData('converted_price');
         if (is_null($price)) {
@@ -485,10 +440,8 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Set new value for converted price
-     * @param float|null $value
-     * @return $this
      */
-    public function setConvertedPrice($value): static
+    public function setConvertedPrice(?float $value): static
     {
         $this->setCalculationPrice(null);
         $this->setData('converted_price', $value);
@@ -546,8 +499,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Calculate item tax amount
-     *
-     * @return  $this
      */
     #[\Deprecated(message: 'logic moved to tax totals calculation model')]
     public function calcTaxAmount(): static

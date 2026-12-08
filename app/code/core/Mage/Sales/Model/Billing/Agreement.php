@@ -40,7 +40,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * Set created_at parameter
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $date = Mage::app()->getLocale()->formatDateForDb('now');
         if ($this->isObjectNew() && !$this->getCreatedAt()) {
@@ -53,8 +53,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Save agreement order relations
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -77,9 +75,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
         };
     }
 
-    /**
-     * Initialize token
-     */
     #[\Override]
     public function initToken(): ?string
     {
@@ -100,8 +95,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Check for permissions
-     *
-     * @param int $customerIdSession
      */
     public function canPerformAction(int|string|null $customerIdSession): bool
     {
@@ -194,8 +187,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * $payment->getBillingAgreementData() contains array with following structure :
      *  [billing_agreement_id]  => string
      *  [method_code]           => string
-     *
-     * @return $this
      */
     public function importOrderPayment(Mage_Sales_Model_Order_Payment $payment): static
     {
@@ -214,12 +205,7 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
         return $this;
     }
 
-    /**
-     * Retrieve available customer Billing Agreements
-     *
-     * @param int $customerId
-     */
-    public function getAvailableCustomerBillingAgreements($customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
+    public function getAvailableCustomerBillingAgreements(?int $customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $collection = Mage::getResourceModel('sales/billing_agreement_collection');
         $collection->addFieldToFilter('customer_id', $customerId)
@@ -238,8 +224,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Add order relation to current billing agreement
-     *
-     * @return $this
      */
     public function addOrderRelation(Mage_Sales_Model_Order|int $orderId): static
     {

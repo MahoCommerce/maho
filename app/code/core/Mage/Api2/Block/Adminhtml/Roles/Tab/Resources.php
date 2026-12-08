@@ -54,11 +54,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
         return $helper->jsonEncode($this->_treeModel->getTreeResources());
     }
 
-    /**
-     * Prepare tree model
-     *
-     * @return $this
-     */
     public function _prepareTreeModel(): static
     {
         $role = $this->getRole();
@@ -82,18 +77,12 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Resources extends Mage_Adminhtml_Block
         return $this->_treeModel->getEverythingAllowed();
     }
 
-    /**
-     * Get tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('api2')->__('Role API Resources');
     }
 
-    /**
-     * Get tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {

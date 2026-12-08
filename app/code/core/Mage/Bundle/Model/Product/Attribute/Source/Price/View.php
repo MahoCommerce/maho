@@ -26,14 +26,8 @@ class Mage_Bundle_Model_Product_Attribute_Source_Price_View extends Mage_Eav_Mod
         return $this->_options;
     }
 
-    /**
-     * Get a text for option value
-     *
-     * @param string|int $value
-     * @return string|false
-     */
     #[\Override]
-    public function getOptionText($value): string|false
+    public function getOptionText(int|string|null $value): string|false
     {
         $options = $this->getAllOptions();
         foreach ($options as $option) {

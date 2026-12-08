@@ -27,7 +27,7 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      *
      * @param int|string $store
      */
-    public function create($store = null): int
+    public function create(mixed $store = null): int
     {
         $storeId = $this->_getStoreId($store);
 
@@ -49,7 +49,7 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      * @param  int $quoteId
      * @param  int $store
      */
-    public function info($quoteId, $store = null): array
+    public function info(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -83,7 +83,7 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      * @param int $quoteId
      * @param string|int $store
      */
-    public function totals($quoteId, $store = null): array
+    public function totals(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -106,7 +106,7 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      * @param  int|string $store
      * @param  array $agreements
      */
-    public function createOrder($quoteId, $store = null, $agreements = null): string
+    public function createOrder(mixed $quoteId, mixed $store = null, mixed $agreements = null): string
     {
         $requiredAgreements = Mage::helper('checkout')->getRequiredAgreementIds();
         if (!empty($requiredAgreements)) {
@@ -170,7 +170,7 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
      * @param  int $quoteId
      * @param  int|string $store
      */
-    public function licenseAgreement($quoteId, $store = null): array
+    public function licenseAgreement(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
         $storeId = $quote->getStoreId();

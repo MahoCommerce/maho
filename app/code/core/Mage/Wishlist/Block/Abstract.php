@@ -38,7 +38,7 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Internal constructor, that is called from real constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->addItemPriceBlockType('default', 'wishlist/render_item_price', 'wishlist/render/item/price.phtml');
@@ -62,27 +62,20 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve Wishlist model
-     *
-     * @return Mage_Wishlist_Model_Wishlist
      */
-    protected function _getWishlist()
+    protected function _getWishlist(): Mage_Wishlist_Model_Wishlist
     {
         return $this->_getHelper()->getWishlist();
     }
 
     /**
      * Prepare additional conditions to collection
-     *
-     * @return $this
      */
     protected function _prepareCollection(Mage_Wishlist_Model_Resource_Item_Collection $collection): static
     {
         return $this;
     }
 
-    /**
-     * Create wishlist item collection
-     */
     protected function _createWishlistItemCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         return $this->_getWishlist()->getItemsCollection();
@@ -93,7 +86,7 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      *
      * @return Mage_Wishlist_Model_Resource_Item_Collection
      */
-    public function getWishlistItems()
+    public function getWishlistItems(): ?Mage_Wishlist_Model_Resource_Item_Collection
     {
         if (is_null($this->_collection)) {
             $this->_collection = $this->_createWishlistItemCollection();
@@ -103,9 +96,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
         return $this->_collection;
     }
 
-    /**
-     * Retrieve wishlist instance
-     */
     public function getWishlistInstance(): Mage_Wishlist_Model_Wishlist
     {
         return $this->_getWishlist();
@@ -113,52 +103,32 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve URL for Removing item from wishlist
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getItemRemoveUrl($item): string
+    public function getItemRemoveUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): string
     {
         return $this->getItemRemoveUrlCustom($item);
     }
 
     /**
      * Retrieve Add Item to shopping cart URL
-     *
-     * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getItemAddToCartUrl($item): string
+    public function getItemAddToCartUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|string $item): string
     {
         return $this->getItemAddToCartUrlCustom($item);
     }
 
     /**
      * Retrieve Add Item to shopping cart URL from shared wishlist
-     *
-     * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function getSharedItemAddToCartUrl($item): string
+    public function getSharedItemAddToCartUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|string $item): string
     {
         return $this->_getHelper()->getSharedAddToCartUrl($item);
     }
 
     /**
-     * Retrieve URL for adding Product to wishlist
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return string
-     */
-    #[\Override]
-    public function getAddToWishlistUrl($product)
-    {
-        return $this->getAddToWishlistUrlCustom($product);
-    }
-
-    /**
      * Returns item configure url in wishlist
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product
      */
-    public function getItemConfigureUrl($product): string
+    public function getItemConfigureUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product): string
     {
         if ($product instanceof Mage_Catalog_Model_Product) {
             $id = $product->getWishlistItemId();
@@ -172,11 +142,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve Escaped Description for Wishlist Item
-     *
-     * @param Mage_Wishlist_Model_Item $item
-     * @return string
      */
-    public function getEscapedDescription($item)
+    public function getEscapedDescription(Mage_Wishlist_Model_Item $item): ?string
     {
         if ($item->getDescription()) {
             return $this->escapeHtml($item->getDescription());
@@ -186,20 +153,16 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Check Wishlist item has description
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
-    public function hasDescription($item): bool
+    public function hasDescription(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): bool
     {
         return trim($item->getDescription() ?? '') != '';
     }
 
     /**
      * Retrieve formatted Date
-     *
-     * @param string $date
      */
-    public function getFormatedDate($date): string
+    public function getFormatedDate(string $date): string
     {
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM);
     }
@@ -228,10 +191,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve Qty from item
-     *
-     * @param Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $item
      */
-    public function getQty($item): float
+    public function getQty(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): float
     {
         $qty = $item->getQty() * 1;
         if (!$qty) {
@@ -240,9 +201,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
         return $qty;
     }
 
-    /**
-     * Check is the wishlist has items
-     */
     public function hasWishlistItems(): bool
     {
         return $this->getWishlistItemsCount() > 0;
@@ -284,15 +242,9 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
      * Returns product price block html
      * Overwrites parent price html return to be ready to show configured, partially configured and
      * non-configured products
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $displayMinimalPrice
-     * @param string $idSuffix
-     *
-     * @return string
      */
     #[\Override]
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
+    public function getPriceHtml(?Mage_Catalog_Model_Product $product, bool $displayMinimalPrice = false, string $idSuffix = ''): string
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {
@@ -317,11 +269,10 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
     /**
      * Retrieve URL to item Product
      *
-     * @param  Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $item
-     * @param  array<mixed> $additional
+     * @param  array<string, mixed> $additional
      */
     #[\Override]
-    public function getProductUrl($item, $additional = []): string
+    public function getProductUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, array $additional = []): string
     {
         if ($item instanceof Mage_Catalog_Model_Product) {
             $product = $item;
@@ -342,13 +293,9 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve URL for adding Product to wishlist with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param bool $addFormKey
-     * @return string
      */
     #[\Override]
-    public function getAddToWishlistUrlCustom($product, $addFormKey = true)
+    public function getAddToWishlistUrlCustom(?Mage_Catalog_Model_Product $product, bool $addFormKey = true): false|string
     {
         if (!$addFormKey) {
             return $this->_getHelper()->getAddUrlWithCustomParams($product, [], false);
@@ -358,11 +305,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve URL for Removing item from wishlist with or without Form Key
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @param bool $addFormKey
      */
-    public function getItemRemoveUrlCustom($item, $addFormKey = true): string
+    public function getItemRemoveUrlCustom(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item, bool $addFormKey = true): string
     {
         if (!$addFormKey) {
             return $this->_getHelper()->getRemoveUrlCustom($item, false);
@@ -372,11 +316,8 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Retrieve Add Item to shopping cart URL with or without Form Key
-     *
-     * @param string|Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
-     * @param bool $addFormKey
      */
-    public function getItemAddToCartUrlCustom($item, $addFormKey = true): string
+    public function getItemAddToCartUrlCustom(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item|string $item, bool $addFormKey = true): string
     {
         if (!$addFormKey) {
             return $this->_getHelper()->getAddToCartUrlCustom($item, false);

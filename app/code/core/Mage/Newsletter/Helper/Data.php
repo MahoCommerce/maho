@@ -80,12 +80,12 @@ class Mage_Newsletter_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Template processor for Newsletter template
-     *
-     * @return Mage_Core_Model_Email_Template_Filter|false
      */
-    public function getTemplateProcessor()
+    public function getTemplateProcessor(): Mage_Core_Model_Email_Template_Filter
     {
         $model = (string) Mage::getConfig()->getNode(self::XML_PATH_TEMPLATE_FILTER);
-        return Mage::getModel($model);
+        $model = Mage::getModel($model);
+        assert($model instanceof Mage_Core_Model_Email_Template_Filter);
+        return $model;
     }
 }

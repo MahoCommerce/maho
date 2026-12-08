@@ -17,11 +17,9 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
 
     /**
      * Get current layer product collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Fulltext_Collection
      */
     #[\Override]
-    public function getProductCollection()
+    public function getProductCollection(): Mage_CatalogSearch_Model_Resource_Fulltext_Collection
     {
         $categoryId = (int) $this->getCurrentCategory()->getId();
         if (isset($this->_productCollections[$categoryId])) {
@@ -35,13 +33,10 @@ class Mage_CatalogSearch_Model_Layer extends Mage_Catalog_Model_Layer
     }
 
     /**
-     * Prepare product collection
-     *
      * @param Mage_CatalogSearch_Model_Resource_Fulltext_Collection $collection
-     * @return $this
      */
     #[\Override]
-    public function prepareProductCollection($collection): static
+    public function prepareProductCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $collection
             ->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())

@@ -39,10 +39,8 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
 
     /**
      * Return link files path
-     *
-     * @return string
      */
-    public static function getLinkDir()
+    public static function getLinkDir(): string
     {
         return Mage::getBaseDir();
     }
@@ -85,7 +83,7 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $this->getResource()->saveItemTitleAndPrice($this);
         return parent::_afterSave();
@@ -142,9 +140,6 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'tmp' . DS . 'link_samples';
     }
 
-    /**
-     * Retrieve base sample path
-     */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseSampleStoragePath()', since: '26.11')]
     public static function getBaseSamplePath(): string
     {

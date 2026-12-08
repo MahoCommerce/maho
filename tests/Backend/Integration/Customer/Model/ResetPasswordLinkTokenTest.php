@@ -63,10 +63,10 @@ it('stores the hash of a new reset token and accepts only the token', function (
 
     expect($reloaded->getRpToken())->toBe(hash('sha256', CUSTOMER_RESET_TOKEN))
         ->and($reloaded->validateResetPasswordLinkToken(CUSTOMER_RESET_TOKEN))->toBeTrue()
-        ->and($reloaded->validateResetPasswordLinkToken($reloaded->getRpToken()))->toBeFalse();
+        ->and($reloaded->validateResetPasswordLinkToken((string) $reloaded->getRpToken()))->toBeFalse();
 });
 
-it('validates a reset token', function (?string $stored, ?int $ageHours, mixed $presented, bool $expected) {
+it('validates a reset token', function (?string $stored, ?int $ageHours, string $presented, bool $expected) {
     $customer = Mage::getModel('customer/customer');
     $customer->setRpToken($stored);
     $customer->setRpTokenCreatedAt(customerResetTokenCreatedAt($ageHours));
@@ -82,7 +82,6 @@ it('validates a reset token', function (?string $stored, ?int $ageHours, mixed $
     'no stored token' => [null, 0, CUSTOMER_RESET_TOKEN, false],
     'no creation time' => [hash('sha256', CUSTOMER_RESET_TOKEN), null, CUSTOMER_RESET_TOKEN, false],
     'empty token' => [hash('sha256', ''), 0, '', false],
-    'array' => [hash('sha256', CUSTOMER_RESET_TOKEN), 0, [CUSTOMER_RESET_TOKEN], false],
 ]);
 
 it('puts the token, not the stored hash, in each email link', function (string $send, string $templateId) {

@@ -47,21 +47,17 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Retrieve product in question
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('product');
     }
 
     /**
      * Renders html of block
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         $this->_setAddButton();
@@ -70,8 +66,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Sets internal reference to element
-     *
-     * @return $this
      */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
@@ -79,12 +73,7 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
         return $this;
     }
 
-    /**
-     * Retrieves element
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getElement()
+    public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
         return $this->_element;
     }
@@ -107,8 +96,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     }
 
     /**
-     * Sorts Weee Taxes
-     *
      * @param array<string, DbValue> $a
      * @param array<string, DbValue> $b
      */
@@ -207,9 +194,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
         );
     }
 
-    /**
-     * Retrieve add button html
-     */
     public function getAddButtonHtml(): string
     {
         $this->getChild('add_button')->setData('aria_labelledby', $this->getElement()->getHtmlId() . '-label');

@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Categories extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model = Mage::registry('blog_post');
 
@@ -66,19 +66,19 @@ class Maho_Blog_Block_Adminhtml_Post_Edit_Tab_Categories extends Mage_Adminhtml_
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('blog')->__('Categories');
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('blog')->__('Post Categories');
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return Mage::helper('blog')->areCategoriesEnabled();
     }

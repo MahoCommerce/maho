@@ -25,18 +25,14 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
 
     /**
      * Retrieve currently edited product
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
     /**
      * Checks when this block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -63,10 +59,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
 
     /**
      * Returns root node and sets 'checked' flag (if necessary)
-     *
-     * @return \Maho\Data\Tree\Node
      */
-    public function getRootNode()
+    public function getRootNode(): ?Maho\Data\Tree\Node
     {
         $root = $this->getRoot();
         if ($root && in_array($root->getId(), $this->getCategoryIds())) {
@@ -76,7 +70,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
     }
 
     #[\Override]
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null)
+    public function getRoot(Mage_Catalog_Model_Category|string|int|null $parentNodeCategory = null, ?int $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if ($parentNodeCategory === null && $this->getCategoryIds()) {
             return $this->getRootByIds($this->getCategoryIds(), $recursionLevel);
@@ -129,7 +123,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Categories extends Mage_Admi
      * @param ?bool $expanded deprecated
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null): string
+    public function getLoadTreeUrl(?bool $expanded = null): string
     {
         return $this->getUrl('*/*/categoriesJson', ['_current' => ['id', 'store']]);
     }

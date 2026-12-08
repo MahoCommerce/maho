@@ -22,7 +22,7 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
     protected string $_eventObject    = 'order_collection';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order');
         $this
@@ -35,8 +35,6 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
 
     /**
      * Add items count expr to collection select, backward capability with eav structure
-     *
-     * @return $this
      */
     public function addItemCountExpr(): static
     {
@@ -63,12 +61,9 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
 
     /**
      * Reset left join
-     *
-     * @param int|null $limit
-     * @param int|null $offset
      */
     #[\Override]
-    protected function _getAllIdsSelect($limit = null, $offset = null): Maho\Db\Select
+    protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null): Maho\Db\Select
     {
         $idsSelect = parent::_getAllIdsSelect($limit, $offset);
         $idsSelect->resetJoinLeft();
@@ -78,8 +73,6 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
     /**
      * Join table sales_flat_order_address to select for billing and shipping order addresses.
      * Create corillation map
-     *
-     * @return $this
      */
     protected function _addAddressFields(): static
     {
@@ -178,8 +171,6 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
     }
 
     /**
-     * Add filter by specified billing agreements
-     *
      * @param int|string|array<int|string>|null $agreements
      */
     public function addBillingAgreementsFilter(int|string|array|null $agreements): static

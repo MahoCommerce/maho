@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Sales_Order_Totals extends Mage_Adminhtml_Block_Sales
 {
     /**
      * Initialize order totals array
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

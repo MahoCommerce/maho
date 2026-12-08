@@ -17,10 +17,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
 
     /**
      * Retrieve real html id for field
-     *
-     * @param string $id
      */
-    public function getFieldId($id): string
+    public function getFieldId(string $id): string
     {
         return $this->getFieldIdPrefix() . $id;
     }
@@ -70,11 +68,9 @@ class Mage_Adminhtml_Block_Sales_Order_View_Items_Renderer_Default extends Mage_
 
     /**
      * Display susbtotal price including tax
-     *
-     * @param \Maho\DataObject $item
      */
     #[\Override]
-    public function displaySubtotalInclTax($item): string
+    public function displaySubtotalInclTax(Maho\DataObject $item): string
     {
         /** @var Mage_Checkout_Helper_Data $helper */
         $helper = $this->helper('checkout');

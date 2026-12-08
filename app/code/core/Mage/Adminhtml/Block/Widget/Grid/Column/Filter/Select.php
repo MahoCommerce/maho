@@ -45,9 +45,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
      * Render an option with selected value
      *
      * @param FilterSubOption $option
-     * @param string|null $value
      */
-    protected function _renderOption(array $option, $value): string
+    protected function _renderOption(array $option, ?string $value): string
     {
         $selected = (($option['value'] == $value && (!is_null($value))) ? ' selected="selected"' : '');
         return '<option value="' . $this->escapeHtml($option['value']) . '"' . $selected . '>' . $this->escapeHtml($option['label']) . '</option>';

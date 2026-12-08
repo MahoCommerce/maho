@@ -10,28 +10,20 @@
 
 class Mage_Checkout_Block_Onepage_Failure extends Mage_Core_Block_Template
 {
-    /**
-     * @return mixed
-     */
-    public function getRealOrderId()
+    public function getRealOrderId(): ?string
     {
         return Mage::getSingleton('checkout/session')->getLastRealOrderId();
     }
 
     /**
      *  Payment custom error message
-     *
-     *  @return   string
      */
-    public function getErrorMessage()
+    public function getErrorMessage(): ?string
     {
         // Mage::getSingleton('checkout/session')->unsErrorMessage();
         return Mage::getSingleton('checkout/session')->getErrorMessage();
     }
 
-    /**
-     * Continue shopping URL
-     */
     public function getContinueShoppingUrl(): string
     {
         return Mage::getUrl('checkout/cart');

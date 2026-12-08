@@ -825,7 +825,7 @@ it('puts in the all-documents PDF only the document types that the admin can see
                 public ?string $pdf = null;
 
                 #[\Override]
-                protected function _prepareDownloadResponse($fileName, $content, $contentType = 'application/octet-stream', $contentLength = null)
+                protected function _prepareDownloadResponse($fileName, $content, $contentType = 'application/octet-stream', $contentLength = null): static
                 {
                     $this->pdf = (string) $content;
                     return $this;

@@ -32,18 +32,13 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Product Attribute by code
-     *
-     * @param string $attributeCode
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getProductAttribute($attributeCode)
+    public function getProductAttribute(string $attributeCode): Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_getResource()->getProductAttribute($attributeCode);
     }
 
     /**
-     * Retrieve Visible Status Ids
-     *
      * @return list<int>
      */
     public function getVisibleStatusIds(): array
@@ -63,8 +58,6 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve option array
-     *
      * @return array<int, string> the labels, by status
      */
     public static function getOptionArray(): array
@@ -117,21 +110,12 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
         return $res;
     }
 
-    /**
-     * Retrieve option text by option value
-     *
-     * @param string $optionId
-     * @return string
-     */
-    public static function getOptionText($optionId)
+    public static function getOptionText(string $optionId): ?string
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;
     }
 
-    /**
-     * Update status value for product
-     */
     public function updateProductStatus(int $productId, int $storeId, int $value): static
     {
         Mage::getSingleton('catalog/product_action')
@@ -174,10 +158,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Set attribute instance
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      */
-    public function setAttribute($attribute): static
+    public function setAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -185,10 +167,8 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
         return $this->_attribute;
     }

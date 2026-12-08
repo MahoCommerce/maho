@@ -49,10 +49,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * New and old data namespace. Used for separate processes data
-     *
-     * @var string
      */
-    protected $_dataNamespace = null;
+    protected ?string $_dataNamespace = null;
 
     /**
      * Process object which currently working with event
@@ -70,11 +68,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Specify process object
-     *
-     * @param Mage_Index_Model_Process|null $process
-     * @return $this
      */
-    public function setProcess($process): static
+    public function setProcess(?Mage_Index_Model_Process $process): static
     {
         $this->_process = $process;
         return $this;
@@ -90,10 +85,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Specify namespace for old and new data
-     * @param string|null $namespace
-     * @return $this
      */
-    public function setDataNamespace($namespace): static
+    public function setDataNamespace(?string $namespace): static
     {
         $this->_dataNamespace = $namespace;
         return $this;
@@ -101,8 +94,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Reset old and new data arrays
-     *
-     * @return $this
      */
     public function resetData(): static
     {
@@ -119,9 +110,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Add process id to event object
      *
-     * @param int $processId
      * @param Mage_Index_Model_Process::EVENT_STATUS_* $status
-     * @return $this
      */
     public function addProcessId(int|string|null $processId, string $status = Mage_Index_Model_Process::EVENT_STATUS_NEW): static
     {
@@ -140,8 +129,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Merge new data
-     *
      * @param array<int|string, NewDataValue|array<int|string, NewDataValue>> $previous
      * @param NewDataValue|array<int|string, NewDataValue|array<int|string, NewDataValue>> $current
      * @return array<int|string, NewDataValue|array<int|string, NewDataValue>>
@@ -194,8 +181,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Clean new data, unset data for done processes
-     *
-     * @return $this
      */
     public function cleanNewData(): static
     {
@@ -263,10 +248,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Get event entity code.
      * Entity code declare what kind of data object related with event (product, category etc.)
-     *
-     * @return string
      */
-    public function getEntity()
+    public function getEntity(): ?string
     {
         return $this->_getData('entity');
     }
@@ -274,10 +257,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     /**
      * Get event action type.
      * Data related on self::TYPE_* constants
-     *
-     * @return string
      */
-    public function getType()
+    public function getType(): ?string
     {
         return $this->_getData('type');
     }
@@ -286,7 +267,7 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * Serialize old and new data arrays before saving
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $newData = $this->getNewData(false);
         $this->setNewData(Mage::helper('core')->jsonEncode($newData));

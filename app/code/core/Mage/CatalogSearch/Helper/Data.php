@@ -105,7 +105,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     {
         $minQueryLength = $this->getMinQueryLength();
         $thisQueryLength = Mage::helper('core/string')->strlen($this->getQueryText());
-        return !$thisQueryLength || $minQueryLength !== '' && $thisQueryLength < $minQueryLength;
+        return !$thisQueryLength || $minQueryLength !== null && $thisQueryLength < $minQueryLength;
     }
 
     /**
@@ -131,9 +131,11 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return the text $text without the characters that a search cannot use, and not longer than the maximum
-     * length.
+     * length. A request parameter can be an array: the result is then an empty string.
+     *
+     * @param array<string>|string|null $text
      */
-    protected function _cleanQueryText(mixed $text): string
+    protected function _cleanQueryText(array|string|null $text): string
     {
         if ($text === null || is_array($text)) {
             return '';
@@ -150,7 +152,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         }
 
         $maxQueryLength = $this->getMaxQueryLength();
-        if ($maxQueryLength !== '' && $stringHelper->strlen($text) > $maxQueryLength) {
+        if ($maxQueryLength !== null && $stringHelper->strlen($text) > $maxQueryLength) {
             $text = $stringHelper->substr($text, 0, $maxQueryLength);
             $this->_isMaxLength = true;
         }
@@ -159,10 +161,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve HTML escaped search query
-     *
-     * @return string
      */
-    public function getEscapedQueryText()
+    public function getEscapedQueryText(): ?string
     {
         return $this->escapeHtml($this->getQueryText());
     }
@@ -187,9 +187,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         ]);
     }
 
-    /**
-     * Retrieve suggest url
-     */
     public function getSuggestUrl(): string
     {
         return $this->_getUrl('catalogsearch/ajax/suggest', [
@@ -197,60 +194,43 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         ]);
     }
 
-    /**
-     * Get App
-     */
     protected function _getApp(): \Mage_Core_Model_App
     {
         return Mage::app();
     }
 
-    /**
-     * Retrieve advanced search URL
-     */
     public function getAdvancedSearchUrl(): string
     {
         return $this->_getUrl('catalogsearch/advanced');
     }
 
     /**
-     * Retrieve minimum query length
-     *
-     * @param mixed $store
-     * @return int|string
+     * Retrieve minimum query length, or null when the configuration sets none
      */
-    public function getMinQueryLength($store = null)
+    public function getMinQueryLength(Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
-        return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MIN_QUERY_LENGTH, $store);
+        $value = Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MIN_QUERY_LENGTH, $store);
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
     /**
-     * Retrieve maximum query length
-     *
-     * @param mixed $store
-     * @return int|string
+     * Retrieve maximum query length, or null when the configuration sets none
      */
-    public function getMaxQueryLength($store = null)
+    public function getMaxQueryLength(Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
-        return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_LENGTH, $store);
+        $value = Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_LENGTH, $store);
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
     /**
-     * Retrieve maximum query words count for like search
-     *
-     * @param mixed $store
-     * @return int
+     * Retrieve maximum query words count for like search, or null when the configuration sets none
      */
-    public function getMaxQueryWords($store = null)
+    public function getMaxQueryWords(Mage_Core_Model_Store|int|string|null $store = null): ?int
     {
-        return Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_WORDS, $store);
+        $value = Mage::getStoreConfig(Mage_CatalogSearch_Model_Query::XML_PATH_MAX_QUERY_WORDS, $store);
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
-    /**
-     * Add Note message
-     *
-     * @return $this
-     */
     public function addNoteMessage(string $message): static
     {
         $this->_messages[] = $message;
@@ -258,8 +238,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Set Note messages
-     *
      * @param list<string> $messages
      */
     public function setNoteMessages(array $messages): static
@@ -269,8 +247,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve Current Note messages
-     *
      * @return list<string>
      */
     public function getNoteMessages(): array
@@ -280,10 +256,8 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check query of a warnings
-     *
-     * @param mixed $store
      */
-    public function checkNotes($store = null): void
+    public function checkNotes(Mage_Core_Model_Store|int|string|null $store = null): void
     {
         if ($this->_isMaxLength) {
             $this->addNoteMessage($this->__('Maximum Search query length is %s. Your query was cut.', $this->getMaxQueryLength()));
@@ -299,7 +273,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
             $minWordLength = (int) $this->getMinQueryLength();
             $wordsFull = array_filter(
                 $stringHelper->splitWords($this->getQueryText(), true),
-                fn(string $word) => mb_strlen($word) >= $minWordLength,
+                fn(string $word): bool => mb_strlen($word) >= $minWordLength,
             );
             $wordsLike = array_slice($wordsFull, 0, (int) $this->getMaxQueryWords() ?: null);
             if (count($wordsFull) > count($wordsLike)) {

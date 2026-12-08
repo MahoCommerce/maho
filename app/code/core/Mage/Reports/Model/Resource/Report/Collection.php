@@ -49,11 +49,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
         return $this;
     }
 
-    /**
-     * Set interval
-     *
-     * @return $this
-     */
     public function setInterval(DateTime $from, DateTime $to): static
     {
         $this->_from = $from;
@@ -148,8 +143,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     }
 
     /**
-     * Set store ids
-     *
      * @param list<int>|null $storeIds
      */
     public function setStoreIds(?array $storeIds): static
@@ -159,8 +152,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     }
 
     /**
-     * Get store ids
-     *
      * @return list<int>|null
      */
     public function getStoreIds(): ?array
@@ -174,11 +165,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
         return count($this->getIntervals());
     }
 
-    /**
-     * Init report
-     *
-     * @return $this
-     */
     public function initReport(string $modelClass): static
     {
         $this->_model = Mage::getModel('reports/report')
@@ -189,34 +175,20 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
         return $this;
     }
 
-    /**
-     * get report full
-     *
-     * @param string $from
-     * @param string $to
-     */
-    public function getReportFull($from, $to): \Maho\Data\Collection
+    public function getReportFull(string $from, string $to): \Maho\Data\Collection
     {
         return $this->_model->getReportFull($this->timeShift($from), $this->timeShift($to));
     }
 
-    /**
-     * Get report
-     *
-     * @param string $from
-     * @param string $to
-     */
-    public function getReport($from, $to): \Maho\Data\Collection
+    public function getReport(string $from, string $to): \Maho\Data\Collection
     {
         return $this->_model->getReport($this->timeShift($from), $this->timeShift($to));
     }
 
     /**
      * Retrieve time shift
-     *
-     * @param string $datetime
      */
-    public function timeShift($datetime): string
+    public function timeShift(string $datetime): string
     {
         return Mage::app()->getLocale()
             ->storeToUtc(null, $datetime)

@@ -116,12 +116,7 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
         return $suffixOptions;
     }
 
-    /**
-     * Class name getter
-     *
-     * @return string
-     */
-    public function getClassName()
+    public function getClassName(): ?string
     {
         if (!$this->hasData('class_name')) {
             $this->setData('class_name', 'customer-name');
@@ -129,12 +124,7 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
         return $this->getData('class_name');
     }
 
-    /**
-     * Container class name getter
-     *
-     * @return string
-     */
-    public function getContainerClassName()
+    public function getContainerClassName(): string
     {
         $class = $this->getClassName();
         $suffix = '';
@@ -147,12 +137,9 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
 
     /**
      * Retrieve customer or customer address attribute instance
-     *
-     * @param string $attributeCode
-     * @return Mage_Customer_Model_Attribute|false
      */
     #[\Override]
-    protected function _getAttribute($attributeCode)
+    protected function _getAttribute(string $attributeCode): Mage_Customer_Model_Attribute|false
     {
         if ($this->getForceUseCustomerAttributes() || $this->getObject() instanceof Mage_Customer_Model_Customer) {
             return parent::_getAttribute($attributeCode);
@@ -173,10 +160,9 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
     /**
      * Retrieve store attribute label
      *
-     * @param string $attributeCode
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getStoreLabel($attributeCode): string
+    public function getStoreLabel(string $attributeCode): string
     {
         $attribute = $this->_getAttribute($attributeCode);
         return $attribute ? $this->__($attribute->getStoreLabel()) : '';

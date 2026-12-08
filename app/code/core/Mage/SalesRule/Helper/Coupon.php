@@ -64,30 +64,24 @@ class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 
     /**
      * Get default coupon code format
-     *
-     * @return int
      */
-    public function getDefaultFormat()
+    public function getDefaultFormat(): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_SALES_RULE_COUPON_FORMAT);
     }
 
     /**
      * Get default coupon code prefix
-     *
-     * @return string
      */
-    public function getDefaultPrefix()
+    public function getDefaultPrefix(): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_SALES_RULE_COUPON_PREFIX);
     }
 
     /**
      * Get default coupon code suffix
-     *
-     * @return string
      */
-    public function getDefaultSuffix()
+    public function getDefaultSuffix(): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_SALES_RULE_COUPON_SUFFIX);
     }

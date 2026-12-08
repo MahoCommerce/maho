@@ -20,17 +20,13 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Categories resource collection
-     *
-     * @var Mage_Catalog_Model_Resource_Category_Collection|null
      */
-    protected $_collection;
+    protected ?Mage_Catalog_Model_Resource_Category_Collection $_collection = null;
 
     /**
      * Id of 'is_active' category attribute
-     *
-     * @var string|null
      */
-    protected $_isActiveAttributeId              = null;
+    protected ?string $_isActiveAttributeId              = null;
 
     /**
      * Join URL rewrites data to collection flag
@@ -46,10 +42,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * store id
-     *
-     * @var int
      */
-    protected $_storeId                          = null;
+    protected ?int $_storeId                          = null;
 
     /**
      * @var list<int>
@@ -75,28 +69,15 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
         );
     }
 
-    /**
-     * Set store id
-     *
-     * @param int $storeId
-     * @return $this
-     */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
     }
 
-    /**
-     * Return store id
-     *
-     * @return int
-     */
-    public function getStoreId()
+    public function getStoreId(): int
     {
-        if ($this->_storeId === null) {
-            $this->_storeId = Mage::app()->getStore()->getId();
-        }
+        $this->_storeId ??= (int) Mage::app()->getStore()->getId();
         return $this->_storeId;
     }
 
@@ -173,8 +154,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Retrieve inactive categories ids
-     *
-     * @return $this
      */
     protected function _initInactiveCategoryIds(): static
     {
@@ -230,10 +209,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Returns attribute id for attribute "is_active"
-     *
-     * @return string
      */
-    protected function _getIsActiveAttributeId()
+    protected function _getIsActiveAttributeId(): ?string
     {
         $resource = Mage::getSingleton('core/resource');
         if (is_null($this->_isActiveAttributeId)) {
@@ -308,9 +285,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
         return $this->_collection;
     }
 
-    /**
-     * @return $this
-     */
     public function setCollection(Mage_Catalog_Model_Resource_Category_Collection $collection): static
     {
         if (!is_null($this->_collection)) {
@@ -350,9 +324,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Move tree before
-     *
-     * @param \Maho\Data\Tree\Node $prevNode
-     * @return $this
      */
     protected function _beforeMove(\Maho\DataObject $category, \Maho\Data\Tree\Node $newParent, ?\Maho\Data\Tree\Node $prevNode): static
     {
@@ -367,13 +338,9 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Executing parents move method and cleaning cache after it
-     *
-     * @param \Maho\DataObject $category
-     * @param \Maho\Data\Tree\Node $newParent
-     * @param Maho\Data\Tree\Node|null $prevNode
      */
     #[\Override]
-    public function move($category, $newParent, $prevNode = null): void
+    public function move(Maho\Data\Tree\Node|Maho\DataObject $category, Maho\Data\Tree\Node $newParent, ?Maho\Data\Tree\Node $prevNode = null): void
     {
         $this->_beforeMove($category, $newParent, $prevNode);
         $this->_conn->update(
@@ -388,9 +355,6 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
 
     /**
      * Move tree after
-     *
-     * @param \Maho\Data\Tree\Node $prevNode
-     * @return $this
      */
     protected function _afterMove(\Maho\DataObject $category, \Maho\Data\Tree\Node $newParent, ?\Maho\Data\Tree\Node $prevNode): static
     {

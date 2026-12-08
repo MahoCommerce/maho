@@ -77,13 +77,10 @@ class Mage_Api2_Model_Acl_Global_Rule_ResourcePermission implements Mage_Api2_Mo
     }
 
     /**
-     * Set filter value
-     *
      * @param Mage_Api2_Model_Acl_Global_Role $role
-     * @return $this
      */
     #[\Override]
-    public function setFilterValue($role): static
+    public function setFilterValue(mixed $role): static
     {
         if ($role && $role->getId()) {
             $this->_role = $role;

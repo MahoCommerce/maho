@@ -20,7 +20,7 @@ use Maho\ApiPlatform\CrudProvider;
 final class NewsletterProvider extends CrudProvider
 {
     #[\Override]
-    protected function handleOperation(string $name, array $context, array $uriVariables): mixed
+    protected function handleOperation(string $name, array $context, array $uriVariables): ?NewsletterSubscription
     {
         if ($name === 'status' || $name === 'status_rest') {
             return $this->getSubscriptionStatus();

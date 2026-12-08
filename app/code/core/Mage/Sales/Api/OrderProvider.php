@@ -488,9 +488,9 @@ final class OrderProvider extends \Maho\ApiPlatform\Provider
      *
      * @return array<string, float>
      */
-    private function parseGiftcardCodes(mixed $raw): array
+    private function parseGiftcardCodes(?string $raw): array
     {
-        if (!is_string($raw) || $raw === '') {
+        if ($raw === null || $raw === '') {
             return [];
         }
 

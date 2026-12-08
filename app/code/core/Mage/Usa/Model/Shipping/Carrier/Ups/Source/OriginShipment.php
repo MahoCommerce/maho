@@ -17,9 +17,13 @@ class Mage_Usa_Model_Shipping_Carrier_Ups_Source_OriginShipment extends Mage_Usa
     #[\Override]
     protected string $_codeType = 'originShipment';
 
-    /** The list is keyed by region, and the region name is the stored value. */
+    /**
+     * The list is keyed by region, and the region name is the stored value.
+     *
+     * @param array<string, string>|string $label the methods of the region, by code
+     */
     #[\Override]
-    protected function getLabel(int|string $value, mixed $label): string
+    protected function getLabel(int|string $value, array|string $label): string
     {
         return (string) $value;
     }

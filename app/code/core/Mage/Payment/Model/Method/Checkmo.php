@@ -20,11 +20,10 @@ class Mage_Payment_Model_Method_Checkmo extends Mage_Payment_Model_Method_Abstra
     /**
      * Assign data to info model instance
      *
-     * @param   mixed $data
-     * @return $this
+     * @param \Maho\DataObject|array<string, mixed> $data
      */
     #[\Override]
-    public function assignData($data): static
+    public function assignData(Maho\DataObject|array $data): static
     {
         $details = [];
         if ($this->getPayableTo()) {
@@ -39,18 +38,12 @@ class Mage_Payment_Model_Method_Checkmo extends Mage_Payment_Model_Method_Abstra
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getPayableTo()
+    public function getPayableTo(): ?string
     {
         return $this->getConfigData('payable_to');
     }
 
-    /**
-     * @return string
-     */
-    public function getMailingAddress()
+    public function getMailingAddress(): ?string
     {
         return $this->getConfigData('mailing_address');
     }

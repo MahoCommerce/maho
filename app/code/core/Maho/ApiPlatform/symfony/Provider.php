@@ -82,8 +82,9 @@ abstract class Provider implements ProviderInterface
      *
      * @param array<string, mixed> $context
      * @param array<string, mixed> $uriVariables
+     * @return object|array<object>|null the resource, or a list of resources
      */
-    protected function handleOperation(string $name, array $context, array $uriVariables): mixed
+    protected function handleOperation(string $name, array $context, array $uriVariables): object|array|null
     {
         return null;
     }

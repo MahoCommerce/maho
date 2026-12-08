@@ -39,7 +39,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit_Tab_Form extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model = Mage::registry('current_giftcard');
 
@@ -100,7 +100,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit_Tab_Form extends Mage_Adminhtm
             'title'    => Mage::helper('giftcard')->__('Websites'),
             'required' => true,
             'values'   => array_map(
-                static fn($id, $name) => ['value' => (int) $id, 'label' => $name],
+                static fn(int $id, ?string $name): array => ['value' => $id, 'label' => $name],
                 array_keys($websiteValues),
                 $websiteValues,
             ),
@@ -261,10 +261,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit_Tab_Form extends Mage_Adminhtm
 HTML;
     }
 
-    /**
-     * @param Maho_Giftcard_Model_Giftcard $model
-     */
-    protected function _getQrBarcodeHtml($model, Maho_Giftcard_Helper_Data $helper): string
+    protected function _getQrBarcodeHtml(?Maho_Giftcard_Model_Giftcard $model, Maho_Giftcard_Helper_Data $helper): string
     {
         $html = '<div style="display: flex; gap: 20px; align-items: flex-start;">';
 

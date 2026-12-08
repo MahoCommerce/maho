@@ -53,7 +53,7 @@ class Maho_Blog_Model_Preview_Provider extends Mage_Cms_Model_Preview_Provider_A
     }
 
     #[\Override]
-    public function getStorefrontAction(array $draft): ?string
+    public function getStorefrontAction(array $draft): string
     {
         return 'blog_index_view';
     }

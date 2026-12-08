@@ -53,10 +53,9 @@ class Mage_Catalog_Model_Category_Attribute_Api extends Mage_Catalog_Model_Api_R
     /**
      * Retrieve category attribute options
      *
-     * @param int|string $attributeId
      * @param string|int $store
      */
-    public function options($attributeId, $store = null): array
+    public function options(int|string $attributeId, mixed $store = null): array
     {
         $attribute = Mage::getModel('catalog/category')
             ->setStoreId($this->_getStoreId($store))

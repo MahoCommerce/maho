@@ -20,14 +20,14 @@ class Mage_Payment_Model_Restriction_Rule extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $this->getConditions();
         return parent::_afterLoad();
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         // Don't auto-serialize here - it's handled in the controller
         return parent::_beforeSave();

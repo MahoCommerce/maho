@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type AttributeDefinition from Mage_Eav_Model_Entity_Setup
  * @phpstan-import-type AttributeRow from Mage_Eav_Model_Entity_Setup
@@ -21,7 +23,7 @@ class Mage_Catalog_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
      * @return AttributeRow
      */
     #[\Override]
-    protected function _prepareValues($attr)
+    protected function _prepareValues(array $attr): array
     {
         $data = parent::_prepareValues($attr);
         $data = array_merge($data, [

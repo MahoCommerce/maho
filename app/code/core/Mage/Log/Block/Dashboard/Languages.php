@@ -40,9 +40,6 @@ class Mage_Log_Block_Dashboard_Languages extends Mage_Adminhtml_Block_Dashboard_
         return Mage::helper('log/dashboard')->getLanguageName($code);
     }
 
-    /**
-     * Calculate percentage
-     */
     public function calculatePercentage(int $count, int $total): float
     {
         if ($total === 0) {

@@ -35,8 +35,6 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
 
     /**
      * Processing object before save data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -49,8 +47,6 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
 
     /**
      * Set rule instance
-     *
-     * @return $this
      */
     public function setRule(Mage_SalesRule_Model_Rule $rule): static
     {
@@ -60,9 +56,6 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
 
     /**
      * Load primary coupon for specified rule
-     *
-     * @param Mage_SalesRule_Model_Rule|int $rule
-     * @return $this
      */
     public function loadPrimaryByRule(Mage_SalesRule_Model_Rule|int|string|null $rule): static
     {
@@ -72,8 +65,6 @@ class Mage_SalesRule_Model_Coupon extends Mage_Core_Model_Abstract
 
     /**
      * Load Shopping Cart Price Rule by coupon code
-     *
-     * @return $this
      */
     public function loadByCode(string $couponCode): static
     {

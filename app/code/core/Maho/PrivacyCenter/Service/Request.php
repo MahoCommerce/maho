@@ -532,7 +532,7 @@ class Maho_PrivacyCenter_Service_Request
     protected function collect(string $kind, string $class): array
     {
         $aliases = [];
-        foreach (Mage::getConfig()->getNode("global/privacycenter/{$kind}")?->children() ?? [] as $code => $alias) {
+        foreach ((Mage::getConfig()->getNode("global/privacycenter/{$kind}") ?: null)?->children() ?? [] as $code => $alias) {
             $aliases[(string) $code] = (string) $alias;
         }
         // The merged config lists the modules in load order, so put the core sections first

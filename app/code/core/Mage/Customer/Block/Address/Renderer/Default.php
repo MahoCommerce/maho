@@ -17,11 +17,9 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
 
     /**
      * Retrieve format type object
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function getType()
+    public function getType(): ?Maho\DataObject
     {
         return $this->_type;
     }
@@ -33,10 +31,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getFormat(?Mage_Customer_Model_Address_Abstract $address = null)
+    public function getFormat(?Mage_Customer_Model_Address_Abstract $address = null): ?string
     {
         $countryFormat = is_null($address)
             ? false
@@ -54,11 +49,10 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
     /**
      * Render address
      *
-     * @param string|null $format
      * @throws Exception
      */
     #[\Override]
-    public function render(Mage_Customer_Model_Address_Abstract $address, $format = null): string
+    public function render(Mage_Customer_Model_Address_Abstract $address, ?string $format = null): string
     {
         $dataFormat = match ($this->getType()->getCode()) {
             'html' => Mage_Customer_Model_Attribute_Data::OUTPUT_FORMAT_HTML,
@@ -141,7 +135,7 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
                 || !isset($data[$code])
                 || $data[$code] === ''
                 || preg_match('/\{\{(?:var|depend|if)\s+' . preg_quote($code, '/') . '\b/', $format)
-                || !array_filter($attribute->getUsedInForms(), fn($form) => !str_starts_with($form, 'adminhtml_'))
+                || !array_filter($attribute->getUsedInForms(), fn(string $form): bool => !str_starts_with($form, 'adminhtml_'))
             ) {
                 continue;
             }
@@ -157,10 +151,8 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
 
     /**
      * Get address template data without url and js code
-     * @param string $data
-     * @return string
      */
-    protected function _prepareAddressTemplateData($data)
+    protected function _prepareAddressTemplateData(?string $data): ?string
     {
         $result = '';
         if (is_string($data)) {

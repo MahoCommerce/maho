@@ -87,10 +87,8 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 
     /**
      * Convert order object to invoice
-     *
-     * @return  Mage_Sales_Model_Order_Invoice
      */
-    public function toInvoice(Mage_Sales_Model_Order $order)
+    public function toInvoice(Mage_Sales_Model_Order $order): Mage_Sales_Model_Order_Invoice
     {
         $invoice = Mage::getModel('sales/order_invoice');
         $invoice->setOrder($order)

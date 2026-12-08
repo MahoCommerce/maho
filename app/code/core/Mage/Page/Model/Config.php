@@ -22,8 +22,6 @@ class Mage_Page_Model_Config
 
     /**
      * Initialize page layouts list
-     *
-     * @return $this
      */
     protected function _initPageLayouts(): static
     {
@@ -39,7 +37,6 @@ class Mage_Page_Model_Config
      * Fill in $_pageLayouts by reading layouts from config
      *
      * @param string $xmlPath XML path to layouts root
-     * @return $this
      */
     protected function _appendPageLayouts(string $xmlPath): static
     {
@@ -72,11 +69,8 @@ class Mage_Page_Model_Config
 
     /**
      * Retrieve page layout by code
-     *
-     * @param string $layoutCode
-     * @return \Maho\DataObject|false
      */
-    public function getPageLayout($layoutCode)
+    public function getPageLayout(string $layoutCode): Maho\DataObject|false
     {
         $this->_initPageLayouts();
 
@@ -84,8 +78,6 @@ class Mage_Page_Model_Config
     }
 
     /**
-     * Retrieve page layout handles
-     *
      * @return array<string, string>
      */
     public function getPageLayoutHandles(): array

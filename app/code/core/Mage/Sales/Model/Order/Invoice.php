@@ -58,12 +58,12 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     /**
      * @var Mage_Sales_Model_Resource_Order_Invoice_Item_Collection|Mage_Sales_Model_Order_Invoice_Item[]|null
      */
-    protected $_items;
+    protected ?Mage_Sales_Model_Resource_Order_Invoice_Item_Collection $_items = null;
 
     /**
      * @var Mage_Sales_Model_Resource_Order_Invoice_Comment_Collection|Mage_Sales_Model_Order_Invoice_Comment[]|null
      */
-    protected $_comments;
+    protected ?Mage_Sales_Model_Resource_Order_Invoice_Comment_Collection $_comments = null;
 
     protected ?Mage_Sales_Model_Order $_order = null;
 
@@ -143,8 +143,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Declare order for invoice
-     *
-     * @return  $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -167,26 +165,18 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve the increment_id of the order
-     *
-     * @return string
      */
-    public function getOrderIncrementId()
+    public function getOrderIncrementId(): string
     {
         return Mage::getModel('sales/order')->getResource()->getIncrementId((int) $this->getOrderId());
     }
 
-    /**
-     * Retrieve billing address
-     */
     #[\Override]
     public function getBillingAddress(): ?Mage_Sales_Model_Order_Address
     {
         return $this->getOrder()->getBillingAddress();
     }
 
-    /**
-     * Retrieve shipping address
-     */
     #[\Override]
     public function getShippingAddress(): ?Mage_Sales_Model_Order_Address
     {
@@ -263,8 +253,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Capture invoice
-     *
-     * @return $this
      */
     public function capture(): static
     {
@@ -277,8 +265,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Pay invoice
-     *
-     * @return $this
      */
     public function pay(): static
     {
@@ -315,8 +301,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Void invoice
-     *
-     * @return $this
      */
     public function void(): static
     {
@@ -327,8 +311,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Cancel invoice action
-     *
-     * @return $this
      */
     public function cancel(): static
     {
@@ -375,8 +357,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Invoice totals collecting
-     *
-     * @return $this
      */
     public function collectTotals(): static
     {
@@ -390,9 +370,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * Round price considering delta
      *
      * @param bool $negative Indicates if we perform addition (true) or subtraction (false) of rounded value
-     * @return float
      */
-    public function roundPrice(float $price, string $type = 'regular', bool $negative = false)
+    public function roundPrice(float $price, string $type = 'regular', bool $negative = false): float
     {
         if ($price) {
             $this->_rounders[$type] ??= Mage::getModel('core/calculator', $this->getStore());
@@ -408,10 +387,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Get invoice items collection
-     *
-     * @return Mage_Sales_Model_Resource_Order_Invoice_Item_Collection
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Sales_Model_Resource_Order_Invoice_Item_Collection
     {
         if (empty($this->_items)) {
             $this->_items = Mage::getResourceModel('sales/order_invoice_item_collection')
@@ -451,7 +428,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Exception
      */
     public function addItem(Mage_Sales_Model_Order_Invoice_Item $item): static
@@ -483,11 +459,8 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve invoice state name by state identifier
-     *
-     * @param   int $stateId
-     * @return  string
      */
-    public function getStateName($stateId = null)
+    public function getStateName(?int $stateId = null): string
     {
         $stateId ??= $this->getState();
 
@@ -501,8 +474,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
      * Register invoice
      *
      * Apply to order, order items etc.
-     *
-     * @return $this
      */
     public function register(): static
     {
@@ -595,8 +566,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     /**
      * Adds comment to invoice with additional possibility to send it to customer via email
      * and show it in customer account
-     *
-     * @return $this
      */
     public function addComment(Mage_Sales_Model_Order_Invoice_Comment|string $comment, bool $notify = false, bool $visibleOnFront = false): static
     {
@@ -616,11 +585,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * @param bool $reload
-     * @return Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
-     */
-    public function getCommentsCollection($reload = false)
+    public function getCommentsCollection(bool $reload = false): Mage_Sales_Model_Resource_Order_Comment_Collection_Abstract
     {
         if (is_null($this->_comments) || $reload) {
             $this->_comments = Mage::getResourceModel('sales/order_invoice_comment_collection')
@@ -643,8 +608,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with invoice data
-     *
-     * @return $this
      */
     public function sendEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -725,7 +688,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     }
 
     #[\Override]
-    protected function _getPdfAttachmentInfo(): ?array
+    protected function _getPdfAttachmentInfo(): array
     {
         return [
             'source_model'    => 'sales/order_pdf_invoice',
@@ -736,8 +699,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with invoice update information
-     *
-     * @return $this
      */
     public function sendUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -814,7 +775,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -826,8 +786,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Reset invoice object
-     *
-     * @return $this
      */
     public function reset(): static
     {
@@ -843,8 +801,6 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
 
     /**
      * Before object save manipulations
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -860,7 +816,7 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->_items !== null) {
             /**

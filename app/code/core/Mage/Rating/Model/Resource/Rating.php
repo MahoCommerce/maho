@@ -22,11 +22,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
         $this->_init('rating/rating', 'rating_id');
     }
 
-    /**
-     * Initialize unique fields
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -38,8 +33,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Rating_Model_Rating $object
      */
     #[\Override]
@@ -63,8 +56,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Actions after load
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
@@ -108,8 +99,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Actions after save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -204,7 +193,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * Prepare rating data for re-aggregate all data for reviews
      *
      * @param Mage_Rating_Model_Rating $object
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(Mage_Core_Model_Abstract $object): static
@@ -334,8 +322,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Review summary
-     *
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
     public function getReviewSummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
@@ -405,11 +391,8 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Get rating entity type id by code
-     *
-     * @param string $entityCode
-     * @return string
      */
-    public function getEntityIdByCode($entityCode)
+    public function getEntityIdByCode(string $entityCode): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('rating/rating_entity'), ['entity_id'])
@@ -418,11 +401,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
         return $this->_getReadAdapter()->fetchOne($select, [':entity_code' => $entityCode]);
     }
 
-    /**
-     * Delete ratings by product id
-     *
-     * @return $this
-     */
     public function deleteAggregatedRatingsByProductId(int $productId): static
     {
         $entityId = $this->getEntityIdByCode(Mage_Rating_Model_Rating::ENTITY_PRODUCT_CODE);

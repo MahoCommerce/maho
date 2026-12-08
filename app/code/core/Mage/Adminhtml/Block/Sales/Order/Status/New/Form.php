@@ -18,8 +18,6 @@ class Mage_Adminhtml_Block_Sales_Order_Status_New_Form extends Mage_Adminhtml_Bl
 
     /**
      * Prepare form fields and structure
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

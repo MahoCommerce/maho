@@ -690,8 +690,6 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Get exit pages
-     *
      * @return ExitPages
      */
     public function getExitPages(int $days = 7, int $limit = 10): array
@@ -887,10 +885,8 @@ class Mage_Log_Helper_Dashboard extends Mage_Core_Helper_Abstract
 
     /**
      * Clear dashboard cache
-     *
-     * @return $this
      */
-    public function clearCache(): self
+    public function clearCache(): static
     {
         Mage::app()->getCache()->clean([self::CACHE_TAG]);
         return $this;

@@ -18,7 +18,7 @@ class Mage_Sales_Block_Order_Creditmemo extends Mage_Sales_Block_Order_Creditmem
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -62,26 +62,17 @@ class Mage_Sales_Block_Order_Creditmemo extends Mage_Sales_Block_Order_Creditmem
         return Mage::helper('sales')->__('View Another Order');
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getInvoiceUrl($order): string
+    public function getInvoiceUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/invoice', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getShipmentUrl($order): string
+    public function getShipmentUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/shipment', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getViewUrl($order): string
+    public function getViewUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/view', ['order_id' => $order->getId()]);
     }

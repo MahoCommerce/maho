@@ -29,10 +29,7 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
         return Mage::getUrl('customer/address/index', ['_secure' => true]);
     }
 
-    /**
-     * @param Mage_Customer_Model_Address $address
-     */
-    public function getAddressEditUrl($address): string
+    public function getAddressEditUrl(Mage_Customer_Model_Address $address): string
     {
         return Mage::getUrl('customer/address/edit', ['_secure' => true, 'id' => $address->getId()]);
     }
@@ -52,9 +49,6 @@ class Mage_Customer_Block_Account_Dashboard extends Mage_Core_Block_Template
         return Mage::helper('customer')->getWishlistUrl();
     }
 
-    /**
-     * @return Mage_Newsletter_Model_Subscriber
-     */
     public function getSubscriptionObject(): ?\Mage_Newsletter_Model_Subscriber
     {
         $this->_subscription ??= Mage::getModel('newsletter/subscriber')->loadByCustomer($this->getCustomer());

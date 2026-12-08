@@ -16,16 +16,12 @@ class Mage_ImportExport_Model_Import_Proxy_Product extends Mage_Catalog_Model_Pr
      * DO NOT Initialize resources.
      */
     #[\Override]
-    protected function _construct() {}
+    protected function _construct(): void {}
 
-    /**
-     * Retrieve object id
-     *
-     * @return int
-     */
     #[\Override]
-    public function getId()
+    public function getId(): ?int
     {
-        return $this->_getData('id');
+        $value = $this->_getData('id');
+        return $value === null ? null : (int) $value;
     }
 }

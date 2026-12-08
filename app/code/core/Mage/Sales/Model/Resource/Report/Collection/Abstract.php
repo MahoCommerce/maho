@@ -17,25 +17,19 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      *
      * @var string|list<string>|null
      */
-    protected $_orderStatus = null;
+    protected array|string|null $_orderStatus = null;
 
     /**
      * Set status filter
      *
      * @param string|list<string>|null $orderStatus
-     * @return $this
      */
-    public function addOrderStatusFilter($orderStatus): static
+    public function addOrderStatusFilter(array|string|null $orderStatus): static
     {
         $this->_orderStatus = $orderStatus;
         return $this;
     }
 
-    /**
-     * Apply order status filter
-     *
-     * @return $this
-     */
     protected function _applyOrderStatusFilter(): static
     {
         if (is_null($this->_orderStatus)) {
@@ -51,8 +45,6 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
 
     /**
      * Order status filter is custom for this collection
-     *
-     * @return $this
      */
     #[\Override]
     protected function _applyCustomFilter(): static

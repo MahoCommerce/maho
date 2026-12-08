@@ -41,8 +41,6 @@ class Maho_FeedManager_Model_AttributeMapping extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get conditions as array
-     *
      * @return list<MappingCondition>
      */
     public function getConditionsArray(): array
@@ -55,8 +53,6 @@ class Maho_FeedManager_Model_AttributeMapping extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Set conditions from array
-     *
      * @param list<MappingCondition> $conditions
      */
     public function setConditionsArray(array $conditions): self
@@ -66,8 +62,6 @@ class Maho_FeedManager_Model_AttributeMapping extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get transformers as array
-     *
      * @return list<TransformerStep>
      */
     public function getTransformersArray(): array
@@ -80,8 +74,6 @@ class Maho_FeedManager_Model_AttributeMapping extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Set transformers from array
-     *
      * @param list<TransformerStep> $transformers
      */
     public function setTransformersArray(array $transformers): self
@@ -91,8 +83,6 @@ class Maho_FeedManager_Model_AttributeMapping extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get source type options
-     *
      * @return array<string, string>
      */
     public static function getSourceTypeOptions(): array

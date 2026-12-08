@@ -51,8 +51,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 
     /**
      * Set loading mode subscribers by queue
-     *
-     * @return $this
      */
     public function useQueue(Mage_Newsletter_Model_Queue $queue): static
     {
@@ -65,8 +63,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 
     /**
      * Set using of links to only unsendet letter subscribers.
-     *
-     * @return $this
      */
     public function useOnlyUnsent(): static
     {
@@ -79,8 +75,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 
     /**
      * Adds customer info to select
-     *
-     * @return $this
      */
     public function showCustomerInfo(): static
     {
@@ -115,8 +109,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 
     /**
      * Add type field expression to select
-     *
-     * @return $this
      */
     public function addSubscriberTypeField(): static
     {
@@ -127,8 +119,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 
     /**
      * Sets flag for customer info loading on load
-     *
-     * @return $this
      */
     public function showStoreInfo(): static
     {
@@ -141,9 +131,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
         return $this;
     }
 
-    /**
-     * Returns select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {
@@ -155,8 +142,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 
     /**
      * Load only subscribed customers
-     *
-     * @return $this
      */
     public function useOnlyCustomers(): static
     {
@@ -167,8 +152,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
 
     /**
      * Show only with subscribed status
-     *
-     * @return $this
      */
     public function useOnlySubscribed(): static
     {

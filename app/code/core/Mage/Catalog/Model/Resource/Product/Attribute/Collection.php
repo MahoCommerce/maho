@@ -22,11 +22,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
         $this->_init('catalog/resource_eav_attribute', 'eav/entity_attribute');
     }
 
-    /**
-     * initialize select object
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -54,12 +49,9 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
     /**
      * Specify attribute entity type filter.
      * Entity type is defined.
-     *
-     * @param  Mage_Eav_Model_Entity_Type|int $typeId
-     * @return $this
      */
     #[\Override]
-    public function setEntityTypeFilter($typeId): static
+    public function setEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $typeId): static
     {
         return $this;
     }
@@ -84,8 +76,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
 
     /**
      * Remove price from attribute list
-     *
-     * @return $this
      */
     public function removePriceFilter(): static
     {
@@ -94,8 +84,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
 
     /**
      * Specify "is_visible_in_advanced_search" filter
-     *
-     * @return $this
      */
     public function addDisplayInAdvancedSearchFilter(): static
     {
@@ -104,19 +92,12 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
 
     /**
      * Specify "is_filterable" filter
-     *
-     * @return $this
      */
     public function addIsFilterableFilter(): static
     {
         return $this->addFieldToFilter('additional_table.is_filterable', ['gt' => 0]);
     }
 
-    /**
-     * Add filterable in search filter
-     *
-     * @return $this
-     */
     public function addIsFilterableInSearchFilter(): static
     {
         return $this->addFieldToFilter('additional_table.is_filterable_in_search', ['gt' => 0]);
@@ -124,8 +105,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
 
     /**
      * Specify filter by "is_visible" field
-     *
-     * @return $this
      */
     public function addVisibleFilter(): static
     {
@@ -134,8 +113,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
 
     /**
      * Specify "is_searchable" filter
-     *
-     * @return $this
      */
     public function addIsSearchableFilter(): static
     {
@@ -144,8 +121,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
 
     /**
      * Specify filter for attributes that have to be indexed
-     *
-     * @return $this
      */
     public function addToIndexFilter(bool $addRequiredCodes = false): static
     {
@@ -171,8 +146,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
 
     /**
      * Specify filter for attributes used in quick search
-     *
-     * @return $this
      */
     public function addSearchableAttributeFilter(): static
     {

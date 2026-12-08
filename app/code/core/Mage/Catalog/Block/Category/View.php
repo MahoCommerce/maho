@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
 {
     /**
@@ -24,7 +26,6 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
     protected static ?array $_filterableRequestVars = null;
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
@@ -189,10 +190,7 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
         return (int) $this->getRequest()->getParam($pageVar, 1) > 1;
     }
 
-    /**
-     * @return string
-     */
-    public function isRssCatalogEnable()
+    public function isRssCatalogEnable(): ?string
     {
         return Mage::getStoreConfig('rss/catalog/category');
     }
@@ -223,10 +221,8 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
 
     /**
      * Retrieve current category model object
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCurrentCategory()
+    public function getCurrentCategory(): ?Mage_Catalog_Model_Category
     {
         if (!$this->hasData('current_category')) {
             $this->setData('current_category', Mage::registry('current_category'));
@@ -234,10 +230,7 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
         return $this->getData('current_category');
     }
 
-    /**
-     * @return string
-     */
-    public function getCmsBlockHtml()
+    public function getCmsBlockHtml(): ?string
     {
         if (!$this->getData('cms_block_html')) {
             $html = $this->getLayout()->createBlock('cms/block')

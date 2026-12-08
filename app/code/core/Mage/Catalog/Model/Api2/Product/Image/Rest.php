@@ -76,8 +76,6 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
     }
 
     /**
-     * Retrieve media gallery
-     *
      * @throws Mage_Api2_Exception
      */
     protected function _getMediaGallery(): Mage_Catalog_Model_Product_Attribute_Backend_Media
@@ -124,9 +122,6 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
         return $types;
     }
 
-    /**
-     * Retrieve media config
-     */
     protected function _getMediaConfig(): Mage_Catalog_Model_Product_Media_Config
     {
         return Mage::getSingleton('catalog/product_media_config');
@@ -134,10 +129,8 @@ abstract class Mage_Catalog_Model_Api2_Product_Image_Rest extends Mage_Catalog_M
 
     /**
      * Create file name from received data
-     *
-     * @param array $data
      */
-    protected function _getFileName($data): string
+    protected function _getFileName(array $data): string
     {
         $extension = $this->_getExtensionByMimeType($data['file_mime_type']);
         $fileName = 'image';

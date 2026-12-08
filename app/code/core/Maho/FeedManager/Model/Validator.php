@@ -214,7 +214,7 @@ class Maho_FeedManager_Model_Validator
      * @param resource $handle
      * @return list<string|null>|false
      */
-    protected function _readCsvRow($handle, string $delimiter, string $enclosure): array|false
+    protected function _readCsvRow(mixed $handle, string $delimiter, string $enclosure): array|false
     {
         if ($enclosure !== '') {
             return fgetcsv($handle, 0, $delimiter, $enclosure, escape: '');
@@ -441,8 +441,8 @@ class Maho_FeedManager_Model_Validator
     public function getAllMessages(): array
     {
         return array_merge(
-            array_map(fn(string $e) => "[ERROR] {$e}", $this->_errors),
-            array_map(fn(string $w) => "[WARNING] {$w}", $this->_warnings),
+            array_map(fn(string $e): string => "[ERROR] {$e}", $this->_errors),
+            array_map(fn(string $w): string => "[WARNING] {$w}", $this->_warnings),
         );
     }
 }

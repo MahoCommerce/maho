@@ -49,8 +49,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * "After save" actions
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -71,9 +69,8 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
      *
      * @param int $userId Authorization user identifier
      * @param string $userType Authorization user type
-     * @return $this
      */
-    public function authorize($userId, $userType): static
+    public function authorize(int $userId, string $userType): static
     {
         if (!$this->getId() || !$this->getConsumerId()) {
             Mage::throwException('Token is not ready to be authorized');
@@ -102,8 +99,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Convert token to access type
-     *
-     * @return $this
      */
     public function convertToAccess(): static
     {
@@ -123,10 +118,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
 
     /**
      * Generate and save request token
-     *
-     * @param int $consumerId Consumer identifier
-     * @param string $callbackUrl Callback URL
-     * @return $this
      */
     public function createRequestToken(int|string|null $consumerId, string $callbackUrl): static
     {
@@ -186,8 +177,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Validate data
-     *
      * @throw Mage_Core_Exception|Exception   Throw exception on fail validation
      */
     public function validate(): bool

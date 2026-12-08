@@ -15,7 +15,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
     protected ?string $_storeRootCategoryPath = '';
     protected int $_storeRootCategoryLevel = 0;
     protected int $_total = 0;
-    protected int|float $_from = 0;
+    protected int $_from = 0;
     protected int $_to = 0;
     protected int $_currentPage = 0;
     /**
@@ -24,8 +24,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
     protected array $_categoriesToPages = [];
     /**
      * Initialize categories collection
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -66,8 +64,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Prepare array of categories separated into pages
-     *
-     * @return $this
      */
     public function prepareCategoriesToPages(): static
     {
@@ -104,10 +100,8 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Return collection of categories
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getTreeCollection()
+    public function getTreeCollection(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return Mage::getModel('catalog/category')->getCollection()
             ->addNameToResult()
@@ -118,8 +112,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Prepare collection filtered by paths
-     *
-     * @return $this
      */
     protected function _prepareCollection(): static
     {
@@ -143,12 +135,8 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Category extends Mage_Catalog_Block_Se
 
     /**
      * Return level of indent
-     *
-     * @param Mage_Catalog_Model_Category $item
-     * @param int $delta
-     * @return int
      */
-    public function getLevel($item, $delta = 1): int|float
+    public function getLevel(Mage_Catalog_Model_Category $item, int $delta = 1): int
     {
         return (int) ($item->getLevel() - $this->_storeRootCategoryLevel - 1) * $delta;
     }

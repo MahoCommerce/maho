@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $category = $this->getCategory();
         $categoryId = (int) $category->getId(); // 0 when we create category, otherwise some value for editing category
@@ -109,9 +109,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return '';
     }
 
-    /**
-     * Retrieve additional buttons html
-     */
     public function getAdditionalButtonsHtml(): string
     {
         $html = '';
@@ -122,8 +119,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
     }
 
     /**
-     * Add additional button
-     *
      * @param array{label?: string, title?: string, id?: string, name?: string, element_name?: string, type?: string, class?: string, onclick?: string, on_click?: string, style?: string, value?: string, disabled?: bool, aria_labelledby?: string, before_html?: string, after_html?: string} $config
      */
     public function addAdditionalButton(string $alias, array $config): static
@@ -139,11 +134,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
         return $this;
     }
 
-    /**
-     * Remove additional button
-     *
-     * @return $this
-     */
     public function removeAdditionalButton(string $alias): static
     {
         if (isset($this->_additionalButtons[$alias])) {

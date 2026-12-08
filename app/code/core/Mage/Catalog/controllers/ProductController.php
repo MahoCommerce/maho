@@ -12,10 +12,8 @@ class Mage_Catalog_ProductController extends Mage_Core_Controller_Front_Action
 {
     /**
      * Initialize requested product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _initProduct()
+    protected function _initProduct(): false|Mage_Catalog_Model_Product
     {
         $categoryId = (int) $this->getRequest()->getParam('category', false);
         $productId  = (int) $this->getRequest()->getParam('id');

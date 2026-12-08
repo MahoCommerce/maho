@@ -134,6 +134,6 @@ final class RateLimiter
         if (!is_array($hits)) {
             $hits = [];
         }
-        return array_values(array_filter($hits, fn($ts): bool => (int) $ts > $cutoff));
+        return array_values(array_filter($hits, fn(mixed $ts): bool => (int) $ts > $cutoff));
     }
 }

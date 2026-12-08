@@ -26,7 +26,7 @@ class Maho_Revocation_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'suppression_filter',
@@ -67,7 +67,7 @@ class Maho_Revocation_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('revocation/request_collection');
         if ($this->isSuppressedOnly()) {
@@ -78,7 +78,7 @@ class Maho_Revocation_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $helper = Mage::helper('revocation');
 
@@ -167,13 +167,7 @@ class Maho_Revocation_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Block_
         return parent::_prepareColumns();
     }
 
-    /**
-     * @param string $value
-     * @param Maho_Revocation_Model_Request $row
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @param bool $isExport
-     */
-    public function decorateOrder($value, $row, $column, $isExport): string
+    public function decorateOrder(string $value, Maho_Revocation_Model_Request $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
     {
         if (!$row->getOrderId()) {
             return '';
@@ -186,7 +180,7 @@ class Maho_Revocation_Block_Adminhtml_Request_Grid extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $helper = Mage::helper('revocation');
         $this->setMassactionIdField('request_id');

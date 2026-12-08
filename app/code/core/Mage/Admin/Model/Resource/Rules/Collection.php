@@ -21,8 +21,6 @@ class Mage_Admin_Model_Resource_Rules_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Get rules by role id
-     *
-     * @return $this
      */
     public function getByRoles(int $id): static
     {
@@ -30,11 +28,6 @@ class Mage_Admin_Model_Resource_Rules_Collection extends Mage_Core_Model_Resourc
         return $this;
     }
 
-    /**
-     * Sort by length
-     *
-     * @return $this
-     */
     public function addSortByLength(): static
     {
         $length = $this->getConnection()->getLengthSql('{{resource_id}}');

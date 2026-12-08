@@ -12,11 +12,6 @@ class Mage_Adminhtml_Cms_BlockController extends Mage_Adminhtml_Controller_Actio
 {
     public const string ADMIN_RESOURCE = 'cms/block';
 
-    /**
-     * Init actions
-     *
-     * @return $this
-     */
     protected function _initAction(): static
     {
         // load layout, set active menu and breadcrumbs
@@ -28,9 +23,6 @@ class Mage_Adminhtml_Cms_BlockController extends Mage_Adminhtml_Controller_Actio
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/cms_block/index')]
     public function indexAction(): void
     {

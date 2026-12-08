@@ -116,9 +116,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_Product extends Maho_CatalogLinkRul
         return false;
     }
 
-    /**
-     * Validate category match
-     */
     protected function validateCategoryMatch(Maho\DataObject $targetProduct, Maho\DataObject $sourceProduct, string $operator): bool
     {
         $targetCategories = $targetProduct->getCategoryIds();

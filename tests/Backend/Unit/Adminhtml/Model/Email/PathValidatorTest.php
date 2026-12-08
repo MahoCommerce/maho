@@ -129,7 +129,7 @@ describe('Mage_Adminhtml_Model_Email_PathValidator', function () {
                 'web/unsecure/base_url',
                 'design/head/default_title',
                 'catalog/frontend/list_mode',
-                'customer/create_account/confirm',
+                'customer/create_account/email_domain',
             ];
 
             foreach ($nonEncryptedPaths as $path) {

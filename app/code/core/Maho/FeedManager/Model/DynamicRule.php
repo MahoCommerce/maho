@@ -135,9 +135,8 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
      * Set cases array
      *
      * @param list<RuleCase> $cases
-     * @return $this
      */
-    public function setCases(array $cases): self
+    public function setCases(array $cases): static
     {
         $this->_cases = $cases;
         $this->setData('cases', Mage::helper('core')->jsonEncode($cases));
@@ -148,12 +147,9 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
      * Add a new case
      *
      * @param array<string, mixed>|null $conditions Conditions array (null for default case)
-     * @param string $outputType Output type
      * @param string|null $outputValue Static value or prefix/suffix
-     * @param string|null $outputAttribute Attribute code
      * @param string $combinedPosition 'prefix' or 'suffix'
      * @param bool $isDefault Whether this is the default case
-     * @return $this
      */
     public function addCase(
         ?array $conditions,
@@ -162,7 +158,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
         ?string $outputAttribute = null,
         string $combinedPosition = self::COMBINED_POSITION_PREFIX,
         bool $isDefault = false,
-    ): self {
+    ): static {
         $cases = $this->getCases();
         $cases[] = [
             'conditions' => $conditions,
@@ -190,8 +186,6 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get combined position options
-     *
      * @return array<string, string>
      */
     public static function getCombinedPositionOptions(): array
@@ -273,7 +267,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 
@@ -292,7 +286,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeDelete(): self
+    protected function _beforeDelete(): static
     {
         parent::_beforeDelete();
 
@@ -367,8 +361,6 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get output value for a case
-     *
      * @param RuleCase $case
      */
     protected function _getCaseOutput(array $case, Mage_Catalog_Model_Product $product): mixed

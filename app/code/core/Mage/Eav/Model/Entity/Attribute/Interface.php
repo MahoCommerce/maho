@@ -12,8 +12,5 @@ declare(strict_types=1);
 
 interface Mage_Eav_Model_Entity_Attribute_Interface
 {
-    /**
-     * @return string|null
-     */
-    public function getAttributeCode();
+    public function getAttributeCode(): ?string;
 }

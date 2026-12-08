@@ -66,10 +66,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve current layer product collection
-     *
-     * @return Mage_Catalog_Model_Resource_Product_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_Catalog_Model_Resource_Product_Collection
     {
         $categoryId = (int) $this->getCurrentCategory()->getId();
         if (isset($this->_productCollections[$categoryId])) {
@@ -87,9 +85,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Initialize product collection
      *
      * @param TCollection $collection
-     * @return $this
      */
-    public function prepareProductCollection($collection): static
+    public function prepareProductCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $collection
             ->addAttributeToSelect(Mage::getSingleton('catalog/config')->getProductAttributes())
@@ -106,8 +103,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Method is colling after apply all filters, can be used
      * for prepare some index data before getting information
      * about existing intexes
-     *
-     * @return $this
      */
     public function apply(): static
     {
@@ -126,10 +121,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
     /**
      * Retrieve current category model
      * If no category found in registry, the root will be taken
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCurrentCategory()
+    public function getCurrentCategory(): ?Mage_Catalog_Model_Category
     {
         $category = $this->getData('current_category');
         if (is_null($category)) {
@@ -146,13 +139,10 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Change current category object
-     *
-     * @param mixed $category
-     * @return $this
      */
-    public function setCurrentCategory($category): static
+    public function setCurrentCategory(Mage_Catalog_Model_Category|int $category): static
     {
-        if (is_numeric($category)) {
+        if (is_int($category)) {
             $category = Mage::getModel('catalog/category')->load($category);
         }
         if (!$category instanceof Mage_Catalog_Model_Category) {
@@ -171,10 +161,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve current store model
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getCurrentStore()
+    public function getCurrentStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore();
     }
@@ -208,7 +196,7 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
                 }
             }
         }
-        uasort($attributes, fn(Mage_Catalog_Model_Resource_Eav_Attribute $a, Mage_Catalog_Model_Resource_Eav_Attribute $b) => $a->getPosition() - $b->getPosition());
+        uasort($attributes, fn(Mage_Catalog_Model_Resource_Eav_Attribute $a, Mage_Catalog_Model_Resource_Eav_Attribute $b): int => $a->getPosition() - $b->getPosition());
 
         return $attributes;
     }
@@ -241,10 +229,8 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Retrieve layer state object
-     *
-     * @return Mage_Catalog_Model_Layer_State
      */
-    public function getState()
+    public function getState(): ?Mage_Catalog_Model_Layer_State
     {
         $state = $this->getData('state');
         if (is_null($state)) {

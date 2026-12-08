@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 {
     public const string XML_PATH_CHECKOUT_SIDEBAR_COUNT                  = 'checkout/sidebar/count';
@@ -24,10 +26,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Retrieve count of display recently added items
-     *
-     * @return int
      */
-    public function getItemCount()
+    public function getItemCount(): ?int
     {
         $count = $this->getData('item_count');
         if (is_null($count)) {
@@ -57,9 +57,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
      * It will include tax, if required by config settings.
      *
      * @param   bool $skipTax flag for getting price with tax or not. Ignored when we display just subtotal incl.tax
-     * @return  float
      */
-    public function getSubtotal($skipTax = true)
+    public function getSubtotal(bool $skipTax = true): ?float
     {
         $subtotal = 0;
         $totals = $this->getTotals();
@@ -86,10 +85,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
     /**
      * Get subtotal, including tax.
      * Will return > 0 only if appropriate config settings are enabled.
-     *
-     * @return float
      */
-    public function getSubtotalInclTax()
+    public function getSubtotalInclTax(): float
     {
         if (!Mage::getSingleton('tax/config')->displayCartSubtotalBoth()) {
             return 0;
@@ -97,12 +94,7 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
         return $this->getSubtotal(false);
     }
 
-    /**
-     * Get shipping tax amount
-     *
-     * @return float
-     */
-    protected function _getShippingTaxAmount()
+    protected function _getShippingTaxAmount(): ?float
     {
         $quote = $this->getCustomQuote() ?: $this->getQuote();
         return $quote->getShippingAddress()->getShippingTaxAmount();
@@ -110,10 +102,8 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Get incl/excl tax label
-     *
-     * @param bool $flag
      */
-    public function getIncExcTax($flag): string
+    public function getIncExcTax(bool $flag): string
     {
         $text = Mage::helper('tax')->getIncExcText($flag);
         return $text ? ' (' . $text . ')' : '';
@@ -192,9 +182,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
         return $cacheKeyInfo;
     }
 
-    /**
-     * Serialize renders
-     */
     protected function _serializeRenders(): string
     {
         $result = [];
@@ -206,8 +193,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Deserialize renders from string
-     *
-     * @return $this
      */
     public function deserializeRenders(string $renders): static
     {
@@ -251,12 +236,9 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Processing block html after rendering
-     *
-     * @param   string $html
-     * @return  string
      */
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml(string $html): ?string
     {
         $html = parent::_afterToHtml($html);
         $transport = new \Maho\DataObject();

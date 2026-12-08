@@ -12,8 +12,6 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
 {
     /**
      * Collects the total tax for the credit memo
-     *
-     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): static

@@ -169,7 +169,7 @@ class Mage_Reports_Model_Analytics_Catalog
                 }
             }
         }
-        return array_all($parsed->filters, fn(\Maho\Report\RequestFilter $filter) => !($dataset->hasField($filter->field) && $dataset->getField($filter->field)->personal));
+        return array_all($parsed->filters, fn(\Maho\Report\RequestFilter $filter): bool => !($dataset->hasField($filter->field) && $dataset->getField($filter->field)->personal));
     }
 
     /**

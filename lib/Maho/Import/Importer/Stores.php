@@ -46,9 +46,9 @@ class Stores extends AbstractImporter
                 $this->fail($file, $line, "store_code '$storeCode' appears twice");
             }
             $storeCodes[$storeCode] = true;
-            $row['website_is_default'] = $this->at($file, $line, fn() => CsvFile::bool($row['website_is_default'] ?? '', false));
-            $row['store_is_active'] = $this->at($file, $line, fn() => CsvFile::bool($row['store_is_active'] ?? '', true));
-            $row['store_is_default'] = $this->at($file, $line, fn() => CsvFile::bool($row['store_is_default'] ?? '', false));
+            $row['website_is_default'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['website_is_default'] ?? '', false));
+            $row['store_is_active'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['store_is_active'] ?? '', true));
+            $row['store_is_default'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['store_is_default'] ?? '', false));
             $defaults += $row['website_is_default'] ? 1 : 0;
             $rows[$line] = $row;
         }

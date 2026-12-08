@@ -19,13 +19,8 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View_Items extends Mage_Adminh
         return $this->getCreditmemo()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
-     */
     #[\Override]
-    public function getSource()
+    public function getSource(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return $this->getCreditmemo();
     }

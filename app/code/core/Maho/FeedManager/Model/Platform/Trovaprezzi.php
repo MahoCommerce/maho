@@ -216,7 +216,7 @@ class Maho_FeedManager_Model_Platform_Trovaprezzi extends Maho_FeedManager_Model
         return $errors;
     }
 
-    protected function _transformStock(mixed $value): string
+    protected function _transformStock(bool|float|int|string|null $value): string
     {
         if (is_numeric($value)) {
             return (int) $value > 0 ? 'Y' : 'N';

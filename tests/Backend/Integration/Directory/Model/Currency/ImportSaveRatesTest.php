@@ -39,13 +39,13 @@ function importRatesService(float $rate): Mage_Directory_Model_Currency_Import_A
         public function __construct(private float $rate) {}
 
         #[\Override]
-        public function fetchRates()
+        public function fetchRates(): array
         {
             return [IMPORT_RATES_FROM => [IMPORT_RATES_TO => $this->rate]];
         }
 
         #[\Override]
-        protected function _convert($currencyFrom, $currencyTo)
+        protected function _convert($currencyFrom, $currencyTo): float
         {
             return $this->rate;
         }
@@ -57,13 +57,13 @@ function importRatesEmptyService(): Mage_Directory_Model_Currency_Import_Abstrac
 {
     return new class extends Mage_Directory_Model_Currency_Import_Abstract {
         #[\Override]
-        public function fetchRates()
+        public function fetchRates(): array
         {
             return [];
         }
 
         #[\Override]
-        protected function _convert($currencyFrom, $currencyTo)
+        protected function _convert($currencyFrom, $currencyTo): float
         {
             return 1.0;
         }

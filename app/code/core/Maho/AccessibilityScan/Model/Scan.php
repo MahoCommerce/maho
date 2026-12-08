@@ -226,7 +226,7 @@ class Maho_AccessibilityScan_Model_Scan extends Mage_Core_Model_Abstract
                 }
                 $grouped[$impact][] = $violation;
             }
-            $this->violationsGroupedByImpact = array_filter($grouped, fn(array $violations) => $violations !== []);
+            $this->violationsGroupedByImpact = array_filter($grouped, fn(array $violations): bool => $violations !== []);
         }
         return $this->violationsGroupedByImpact;
     }

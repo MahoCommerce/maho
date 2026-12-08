@@ -26,8 +26,6 @@ class Observer extends \Maho\DataObject
 
     /**
      * Dispatches an event to observer's callback
-     *
-     * @return $this
      */
     public function dispatch(Event $event): static
     {
@@ -46,36 +44,23 @@ class Observer extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getName()
+    public function getName(): ?string
     {
-        return $this->getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
-    /**
-     * @param string $data
-     * @return $this
-     */
-    public function setName($data): static
+    public function setName(string $data): static
     {
         return $this->setData('name', $data);
     }
 
-    /**
-     * @return string
-     */
-    public function getEventName()
+    public function getEventName(): ?string
     {
         return $this->getData('event_name');
     }
 
-    /**
-     * @param string $data
-     * @return $this
-     */
-    public function setEventName($data): static
+    public function setEventName(string $data): static
     {
         return $this->setData('event_name', $data);
     }
@@ -83,7 +68,7 @@ class Observer extends \Maho\DataObject
     /**
      * @return array{object|class-string, string}
      */
-    public function getCallback()
+    public function getCallback(): ?array
     {
         return $this->getData('callback');
     }
@@ -98,19 +83,13 @@ class Observer extends \Maho\DataObject
 
     /**
      * Get observer event object
-     *
-     * @return Event
      */
-    public function getEvent()
+    public function getEvent(): ?Event
     {
         return $this->getData('event');
     }
 
-    /**
-     * @param Event $data
-     * @return $this
-     */
-    public function setEvent($data): static
+    public function setEvent(Event $data): static
     {
         return $this->setData('event', $data);
     }

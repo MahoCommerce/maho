@@ -53,9 +53,9 @@ Pure passwordless authentication:
 
 - Login form only shows email field - no password field
 - Registration form hides password fields
-- Account edit form hides password management
+- Account edit form hides password management, and the store refuses a new password
 - New accounts are created with auto-generated secure passwords
-- Users receive magic link email to complete registration
+- Users receive the confirmation email to complete registration
 - Recommended for maximum simplicity and security
 
 !!! tip
@@ -83,6 +83,8 @@ Pure passwordless authentication:
     3. If using magic link, receives email with login link
     4. Clicks link and is automatically logged in
 
+A magic link also confirms an account that waits for its confirmation email. The password of that account changes to a random one. In Hybrid Mode, the customer sets a new password with the **Forgot Your Password?** link of the login page.
+
 ### Registration Flow
 
 === "Passwordless Mode"
@@ -91,14 +93,15 @@ Pure passwordless authentication:
     2. Password fields are automatically hidden
     3. Clicks "Register" button
     4. Account is created with auto-generated secure password
-    5. Receives magic link email to complete first login
-    6. Clicks link and is logged in - no password to remember!
+    5. Receives the confirmation email
+    6. Clicks the link of the email, which confirms the account and logs the customer in
 
 === "Hybrid Mode"
 
     1. Customer fills registration form including password fields
     2. Account is created with chosen password
-    3. Can log in using either password or magic link
+    3. Receives the confirmation email, and clicks its link to confirm the account
+    4. Can log in using either password or magic link
 
 ### Account Management
 

@@ -21,11 +21,10 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text extends Mage_Adminht
 
     /**
      * Renders grid column
-     *
-     * @return mixed
+     * @return array<mixed>|string|null
      */
     #[\Override]
-    protected function _getValue(\Maho\DataObject $row)
+    protected function _getValue(\Maho\DataObject $row): array|string|null
     {
         $format = $this->getColumn()->getFormat() ?: null;
         $defaultValue = $this->getColumn()->getDefault();

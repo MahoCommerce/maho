@@ -33,7 +33,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      * Init block
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->addColumnRender('qty', 'adminhtml/sales_items_column_qty', 'sales/items/column/qty.phtml');
         $this->addColumnRender('name', 'adminhtml/sales_items_column_name', 'sales/items/column/name.phtml');
@@ -42,8 +42,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Add item renderer
-     *
-     * @return $this
      */
     public function addItemRender(string $type, string $block, string $template): static
     {
@@ -70,11 +68,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve item renderer block
-     *
-     * @param string $type
-     * @return Mage_Core_Block_Abstract
      */
-    public function getItemRenderer($type)
+    public function getItemRenderer(?string $type): Mage_Core_Block_Abstract
     {
         if (!isset($this->_itemRenders[$type])) {
             $type = 'default';
@@ -95,12 +90,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve column renderer block
-     *
-     * @param string $column
-     * @param string $compositePart
-     * @return false|Mage_Core_Block_Abstract
      */
-    public function getColumnRenderer($column, $compositePart = '')
+    public function getColumnRenderer(string $column, ?string $compositePart = ''): Mage_Core_Block_Abstract|false
     {
         if (isset($this->_columnRenders[$column . '_' . $compositePart])) {
             $column .= '_' . $compositePart;
@@ -117,10 +108,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve rendered item html content
-     *
-     * @return string
      */
-    public function getItemHtml(\Maho\DataObject $item)
+    public function getItemHtml(\Maho\DataObject $item): string
     {
         if ($item->getOrderItem()) {
             $type = $item->getOrderItem()->getProductType();
@@ -136,10 +125,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve rendered item extra info html content
-     *
-     * @return string
      */
-    public function getItemExtraInfoHtml(\Maho\DataObject $item)
+    public function getItemExtraInfoHtml(\Maho\DataObject $item): ?string
     {
         $extraInfoBlock = $this->getChild('order_item_extra_info');
         if ($extraInfoBlock) {
@@ -153,11 +140,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     /**
      * Retrieve rendered column html content
      *
-     * @param string $column the column key
-     * @param string $field the custom item field
-     * @return string
+     * @param ?string $field the custom item field
      */
-    public function getColumnHtml(\Maho\DataObject $item, $column, $field = null)
+    public function getColumnHtml(\Maho\DataObject $item, string $column, ?string $field = null): string
     {
         if ($item->getOrderItem()) {
             $block = $this->getColumnRenderer($column, $item->getOrderItem()->getProductType());
@@ -182,10 +167,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve available order
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         if ($this->hasOrder()) {
             return $this->getData('order');
@@ -210,11 +193,9 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     }
 
     /**
-     * Retrieve price data object
-     *
-     * @return Mage_Sales_Model_Order
+     * Retrieve the object that holds the prices: the order, or the item that the block renders
      */
-    public function getPriceDataObject()
+    public function getPriceDataObject(): ?Mage_Core_Model_Abstract
     {
         $obj = $this->getData('price_data_object');
         if (is_null($obj)) {
@@ -247,22 +228,16 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Retrieve price formatted html content
-     *
-     * @param float $basePrice
-     * @param float $price
      */
-    public function displayPrices($basePrice, $price, bool $strong = false, string $separator = '<br>'): string
+    public function displayPrices(?float $basePrice, ?float $price, bool $strong = false, string $separator = '<br>'): string
     {
         return $this->displayRoundedPrices($basePrice, $price, 2, $strong, $separator);
     }
 
     /**
      * Display base and regular prices with specified rounding precision
-     *
-     * @param   float $basePrice
-     * @param   float $price
      */
-    public function displayRoundedPrices($basePrice, $price, int $precision = 2, bool $strong = false, string $separator = '<br>'): string
+    public function displayRoundedPrices(?float $basePrice, ?float $price, int $precision = 2, bool $strong = false, string $separator = '<br>'): string
     {
         if ($this->getOrder()->isCurrencyDifferent()) {
             $res = '';
@@ -353,12 +328,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      */
     public function canCreateShipment(): bool
     {
-        foreach ($this->getInvoice()->getAllItems() as $item) {
-            if ($item->getOrderItem()->getQtyToShip()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item): bool => $item->getOrderItem()->getQtyToShip() > 0);
     }
 
     /**
@@ -375,10 +345,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Check availability to edit quantity of item
-     *
-     * @return bool
      */
-    public function canEditQty()
+    public function canEditQty(): bool
     {
         /**
          * If parent block has set
@@ -419,22 +387,15 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
         return $this->getOrder()->formatPrice($price);
     }
 
-    /**
-     * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Mage_Sales_Model_Order_Shipment
-     */
-    public function getSource()
+    public function getSource(): Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|Mage_Sales_Model_Order_Shipment|null
     {
         return $this->getInvoice();
     }
 
     /**
      * Retrieve invoice model instance
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getInvoice()
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_invoice');
     }
@@ -453,10 +414,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Whether to show 'Return to stock' checkbox for item
-     * @param Mage_Sales_Model_Order_Creditmemo_Item $item
-     * @return bool
      */
-    public function canReturnItemToStock($item = null)
+    public function canReturnItemToStock(?Mage_Sales_Model_Order_Creditmemo_Item $item = null): ?bool
     {
         $canReturnToStock = Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_CAN_SUBTRACT);
         if (!is_null($item)) {
@@ -474,10 +433,8 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
     }
     /**
      * Whether to show 'Return to stock' column for item parent
-     * @param Mage_Sales_Model_Order_Creditmemo_Item $item
-     * @return bool
      */
-    public function canParentReturnToStock($item = null)
+    public function canParentReturnToStock(?Mage_Sales_Model_Order_Creditmemo_Item $item = null): ?bool
     {
         $canReturnToStock = Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_CAN_SUBTRACT);
         if (!is_null($item)) {

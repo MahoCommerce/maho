@@ -41,18 +41,16 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve method model object
-     *
-     * @param   string $code
-     * @return  Mage_Payment_Model_Method_Abstract|false
      */
-    public function getMethodInstance($code)
+    public function getMethodInstance(?string $code): Mage_Payment_Model_Method_Abstract|false
     {
         $class = $this->getMethodModelClassName($code);
         if (is_null($class)) {
             Mage::logException(new Exception(sprintf('Unknown payment method with code "%s"', $code)));
             return false;
         }
-        return Mage::getModel($class);
+        $instance = Mage::getModel($class);
+        return $instance instanceof Mage_Payment_Model_Method_Abstract ? $instance : false;
     }
 
     /**
@@ -89,11 +87,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
         return $res;
     }
 
-    /**
-     * @param object $a
-     * @param object $b
-     */
-    protected function _sortMethods($a, $b): int
+    protected function _sortMethods(?object $a, object $b): int
     {
         if (is_object($a)) {
             return (int) $a->sort_order <=> (int) $b->sort_order;
@@ -106,7 +100,7 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return  Mage_Payment_Block_Form|Mage_Core_Block_Abstract
      */
-    public function getMethodFormBlock(Mage_Payment_Model_Method_Abstract $method)
+    public function getMethodFormBlock(Mage_Payment_Model_Method_Abstract $method): false|Mage_Core_Block_Abstract
     {
         $block = false;
         $blockType = $method->getFormBlockType();
@@ -175,8 +169,6 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve all payment methods
-     *
      * @return array<string, MethodConfig>
      */
     public function getPaymentMethods(Mage_Core_Model_Store|int|null $store = null): array
@@ -280,33 +272,24 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns value of Zero Subtotal Checkout / Enabled
-     *
-     * @param mixed $store
-     * @return bool
      */
-    public function isZeroSubTotal($store = null)
+    public function isZeroSubTotal(Mage_Core_Model_Store|int|string|null $store = null): bool
     {
-        return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ACTIVE, $store);
+        return Mage::getStoreConfigFlag(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ACTIVE, $store);
     }
 
     /**
      * Returns value of Zero Subtotal Checkout / New Order Status
-     *
-     * @param mixed $store
-     * @return string
      */
-    public function getZeroSubTotalOrderStatus($store = null)
+    public function getZeroSubTotalOrderStatus(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ORDER_STATUS, $store);
     }
 
     /**
      * Returns value of Zero Subtotal Checkout / Automatically Invoice All Items
-     *
-     * @param mixed $store
-     * @return string
      */
-    public function getZeroSubTotalPaymentAutomaticInvoice($store = null)
+    public function getZeroSubTotalPaymentAutomaticInvoice(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
         return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_PAYMENT_ACTION, $store);
     }

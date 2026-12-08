@@ -12,8 +12,6 @@ class Mage_Checkout_Block_Onepage_Payment_Info extends Mage_Payment_Block_Info_C
 {
     /**
      * Retrieve payment info model
-     *
-     * @return Mage_Payment_Model_Info|false
      */
     #[\Override]
     public function getPaymentInfo(): Mage_Payment_Model_Info|false
@@ -25,11 +23,8 @@ class Mage_Checkout_Block_Onepage_Payment_Info extends Mage_Payment_Block_Info_C
         return false;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $html = '';
         if ($block = $this->getChild($this->_getInfoBlockName())) {

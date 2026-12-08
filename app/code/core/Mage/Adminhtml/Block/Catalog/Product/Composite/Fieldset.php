@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset extends Mage_Core_
 {
     /**
      * Iterates through fieldsets and fetches complete html
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $children = $this->getSortedChildren();
         $total = count($children);

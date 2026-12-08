@@ -62,7 +62,7 @@ final class CustomerSegmentConditionsTransform implements TransformCallableInter
             return $value;
         }
 
-        return \Mage_Rule_Model_Condition_Metadata::runInLocale($locale, function () use ($value, $target, $document, $writer): mixed {
+        return \Mage_Rule_Model_Condition_Metadata::runInLocale($locale, function () use ($value, $target, $document, $writer): ?\Mage_Rule_Model_Condition_Combine {
             $stored = $target->getId() ? $writer->readTree($target, 'conditions') : null;
             // A delete or a refresh sends the stored tree back, and the admin form can store a tree that the validator refuses
             if ($stored !== null && $value === $stored) {

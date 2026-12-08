@@ -16,7 +16,7 @@ declare(strict_types=1);
 class Mage_Cron_Model_Resource_ConfiguredJobs_Collection extends \Maho\Data\Collection\Db
 {
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         return $this;
     }

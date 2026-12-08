@@ -62,10 +62,9 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Retrieve stores array or store model
      *
-     * @param int $storeId
      * @return Mage_Core_Model_Store|Mage_Core_Model_Store[]
      */
-    public function getStores($storeId = null): \Mage_Core_Model_Store|array
+    public function getStores(?int $storeId = null): \Mage_Core_Model_Store|array
     {
         $this->_stores ??= $this->_prepareStoreRootCategories(Mage::app()->getStores());
         if ($storeId && isset($this->_stores[$storeId])) {
@@ -117,12 +116,8 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Retrieve rewrite by requestPath
-     *
-     * @param string $requestPath
-     * @param int $storeId
-     * @return \Maho\DataObject|false
      */
-    public function getRewriteByRequestPath($requestPath, $storeId): false|\Maho\DataObject
+    public function getRewriteByRequestPath(?string $requestPath, ?int $storeId): false|\Maho\DataObject
     {
         $adapter = $this->_getWriteAdapter();
         $select = $adapter->select()
@@ -314,8 +309,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Saves rewrite history
-     *
      * @param RewriteData $rewriteData
      */
     public function saveRewriteHistory(array $rewriteData): static
@@ -331,11 +324,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         return $this;
     }
 
-    /**
-     * Save category attribute
-     *
-     * @return $this
-     */
     public function saveCategoryAttribute(\Maho\DataObject $category, string $attributeCode, bool $ignoreDefault = false): static
     {
         $adapter = $this->_getWriteAdapter();
@@ -378,8 +366,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Retrieve category attributes
-     *
      * @param list<int> $categoryIds
      * @return array<int, DbValue> the values by category ID
      */
@@ -450,11 +436,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         return $attributes;
     }
 
-    /**
-     * Save product attribute
-     *
-     * @return $this
-     */
     public function saveProductAttribute(\Maho\DataObject $product, string $attributeCode, bool $ignoreDefault = false): static
     {
         $adapter = $this->_getWriteAdapter();
@@ -496,8 +477,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Retrieve product attribute
-     *
      * @param list<int> $productIds
      * @return array<int, DbValue> the values by product ID
      */
@@ -559,8 +538,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Prepare category parentId
-     *
-     * @return $this
      */
     protected function _prepareCategoryParentId(\Maho\DataObject $category): static
     {
@@ -574,8 +551,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Prepare stores root categories
-     *
      * @param array<int, Mage_Core_Model_Store> $stores
      * @return array<int, Mage_Core_Model_Store>
      */
@@ -698,14 +673,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         return $categories;
     }
 
-    /**
-     * Retrieve category data object
-     *
-     * @param int $categoryId
-     * @param int $storeId
-     * @return \Maho\DataObject|false
-     */
-    public function getCategory($categoryId, $storeId): \Maho\DataObject|false
+    public function getCategory(?int $categoryId, ?int $storeId): \Maho\DataObject|false
     {
         if (!$categoryId || !$storeId) {
             return false;
@@ -763,9 +731,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         return $category;
     }
 
-    /**
-     * Retrieve category parent path
-     */
     public function getCategoryParentPath(\Maho\DataObject $category): string
     {
         $store = Mage::app()->getStore($category->getStoreId());
@@ -785,8 +750,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Retrieve product ids by category
-     *
      * @return list<int>
      */
     public function getProductIdsByCategory(\Maho\DataObject $category): array
@@ -803,8 +766,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Retrieve Product data objects
-     *
      * @param list<int>|null $productIds null loads every product of the website of the store
      * @return array<int, \Maho\DataObject> the products by ID
      */
@@ -870,14 +831,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         return $products;
     }
 
-    /**
-     * Retrieve Product data object
-     *
-     * @param int $productId
-     * @param int $storeId
-     * @return \Maho\DataObject|false
-     */
-    public function getProduct($productId, $storeId): \Maho\DataObject|false
+    public function getProduct(?int $productId, ?int $storeId): \Maho\DataObject|false
     {
         $entityId = 0;
         $products = $this->_getProducts([$productId], $storeId, 0, $entityId);
@@ -895,8 +849,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Retrieve Product data objects in category
-     *
      * @return array<int, \Maho\DataObject> the products by ID
      */
     public function getProductsByCategory(\Maho\DataObject $category, int &$lastEntityId): array
@@ -928,8 +880,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     /**
      * Find and remove unused products rewrites - a case when products were moved away from the category
      * (either to other category or deleted), so rewrite "category_id-product_id" is invalid
-     *
-     * @return $this
      */
     public function clearCategoryProduct(int $storeId): static
     {
@@ -961,7 +911,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Notice: this routine is not identical to clearCategoryProduct(), because after checking all categories this one removes rewrites
      * for product still contained within categories.
      *
-     * @param int $productId Product entity Id
      * @param int $storeId Store Id for rewrites
      * @param list<int> $excludeCategoryIds Array of category Ids that should be skipped
      */
@@ -1046,8 +995,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      *
      * A plain SELECT finds the rewrites first, and the DELETE uses their IDs, so that it locks only the rows that it
      * deletes.
-     *
-     * @return $this
      */
     public function clearStoreCategoriesInvalidRewrites(int $storeId): static
     {
@@ -1129,8 +1076,6 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
      * Finds and deletes old rewrites for store
      * a) category rewrites left from the times when store had some other root category
      * b) product rewrites left from products that once belonged to this site, but then deleted or just removed from website
-     *
-     * @return $this
      */
     public function clearStoreInvalidRewrites(int $storeId): static
     {

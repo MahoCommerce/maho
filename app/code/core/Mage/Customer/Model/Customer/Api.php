@@ -13,7 +13,10 @@
  */
 class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
 {
-    protected $_mapAttributes = [
+    /**
+     * @var array<string, string>
+     */
+    protected array $_mapAttributes = [
         'customer_id' => 'entity_id',
     ];
 
@@ -45,12 +48,16 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * @param array<string, mixed>|stdClass $customerData
      * @throws Mage_Api_Exception
      */
-    public function create($customerData): int
+    public function create(mixed $customerData): int
     {
         $customer = Mage::getModel('customer/customer');
         $customer->setData($this->_prepareDataForCreate($customer, $customerData));
         if ($customer->getId() !== null) {
             $this->_fault('data_invalid', $this->_getCustomerIdOnCreateMessage());
+        }
+        // Staff creates the customer, so the account waits for a confirmation link only when the client asks for it
+        if (!$customer->getConfirmation()) {
+            $customer->setForceConfirmed();
         }
 
         try {
@@ -118,7 +125,7 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * @param int $customerId
      * @param array $attributes
      */
-    public function info($customerId, $attributes = null): array
+    public function info(mixed $customerId, mixed $attributes = null): array
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
 
@@ -148,7 +155,7 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param  object|array $filters
      */
-    public function items($filters): array
+    public function items(mixed $filters): array
     {
         $collection = Mage::getModel('customer/customer')->getCollection()->addAttributeToSelect('*');
         /** @var Mage_Api_Helper_Data $apiHelper */
@@ -245,7 +252,7 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      * @param int $customerId
      * @param array $customerData
      */
-    public function update($customerId, $customerData): bool
+    public function update(mixed $customerId, mixed $customerData): bool
     {
         $customerData = $this->_prepareData($customerData);
 
@@ -274,7 +281,7 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
      *
      * @param int $customerId
      */
-    public function delete($customerId): bool
+    public function delete(mixed $customerId): bool
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
 

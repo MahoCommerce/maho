@@ -156,9 +156,6 @@ class Mage_ImportExport_Block_Adminhtml_Import_Frame_Result extends Mage_Adminht
             . ($this->_appendImportButton ? $this->getImportButtonHtml() : '');
     }
 
-    /**
-     * Return response as JSON.
-     */
     public function getResponseJson(): string
     {
         // add messages HTML if it is not already specified

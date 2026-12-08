@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_System_Config_Switcher extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setTemplate('system/config/switcher.phtml');
         return parent::_prepareLayout();

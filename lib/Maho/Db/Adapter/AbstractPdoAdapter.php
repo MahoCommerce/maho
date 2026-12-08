@@ -26,6 +26,7 @@ use Maho\Db\Statement\Pdo\Mysql as Statement;
  * Platform-specific functionality is implemented in concrete adapter classes.
  *
  * @phpstan-import-type BindValue from AdapterInterface
+ * @phpstan-import-type QuoteValue from AdapterInterface
  * @phpstan-import-type InsertRow from AdapterInterface
  * @phpstan-import-type SqlCondition from AdapterInterface
  * @phpstan-import-type ColumnInfo from AdapterInterface
@@ -35,7 +36,7 @@ use Maho\Db\Statement\Pdo\Mysql as Statement;
  * @phpstan-import-type DdlCacheValue from AdapterInterface
  * @phpstan-import-type ConnectionConfig from AdapterInterface
  */
-abstract class AbstractPdoAdapter implements AdapterInterface
+abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksInterface
 {
     // Numeric data type constants
     public const int INT_TYPE = 0;
@@ -104,6 +105,12 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      * Current Transaction Level
      */
     protected int $_transactionLevel = 0;
+
+    // The server rolled back the transaction. Keep the level until the caller calls rollBack() for each level.
+    protected ?\Throwable $_transactionRollbackCause = null;
+
+    /** @var list<callable> */
+    protected array $_transactionCallbacks = [];
 
     /**
      * Set attribute to connection flag
@@ -238,6 +245,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function getConnection(): Connection
     {
+        $this->_assertTransactionUsable();
         $this->_connect();
         return $this->_connection;
     }
@@ -255,10 +263,17 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             \Mage::log('Closed a connection with an open transaction, discarding it', \Mage::LOG_WARNING);
         }
 
+        $this->_disconnect();
+        $this->_transactionLevel = 0;
+        $this->_transactionRollbackCause = null;
+        $this->_transactionCallbacks = [];
+    }
+
+    protected function _disconnect(): void
+    {
         $this->_connection?->close();
         $this->_connection = null;
         $this->_connectionFlagsSet = false;
-        $this->_transactionLevel = 0;
     }
 
     /**
@@ -307,6 +322,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function beginTransaction(): static
     {
+        $this->_assertTransactionUsable();
         if ($this->_transactionLevel === 0) {
             $this->_debugTimer();
             $this->_connect();
@@ -333,13 +349,38 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     #[\Override]
     public function commit(): static
     {
+        $callbacks = [];
         if ($this->_transactionLevel === 1) {
+            if ($this->_transactionRollbackCause !== null) {
+                $cause = $this->_transactionRollbackCause;
+                $this->_finishImplicitRollback();
+                throw new \RuntimeException('The database rolled back the transaction before commit', 0, $cause);
+            }
             $this->_debugTimer();
-            $this->_connection->commit();
+            try {
+                $this->_connection->commit();
+            } catch (\Throwable $e) {
+                // DBAL forgets the transaction when the COMMIT fails, but the database can still hold it open.
+                try {
+                    $native = $this->_connection->getNativeConnection();
+                    if ($native instanceof \PDO && $native->inTransaction()) {
+                        $native->rollBack();
+                    }
+                } catch (\Throwable) {
+                    $this->_disconnect();
+                }
+                $this->_finishImplicitRollback();
+                throw $e;
+            }
             $this->_debugStat(self::DEBUG_TRANSACTION, 'COMMIT');
+            $callbacks = $this->_transactionCallbacks;
+            $this->_transactionCallbacks = [];
         }
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
+        }
+        foreach ($callbacks as $callback) {
+            $callback();
         }
         return $this;
     }
@@ -348,14 +389,77 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     public function rollBack(): static
     {
         if ($this->_transactionLevel === 1) {
+            if ($this->_transactionRollbackCause !== null) {
+                $this->_finishImplicitRollback();
+                return $this;
+            }
             $this->_debugTimer();
             $this->_connection->rollBack();
             $this->_debugStat(self::DEBUG_TRANSACTION, 'ROLLBACK');
         }
         if ($this->_transactionLevel > 0) {
             --$this->_transactionLevel;
+            if ($this->_transactionLevel === 0) {
+                $this->_transactionCallbacks = [];
+            }
         }
         return $this;
+    }
+
+    #[\Override]
+    public function addCommitCallback(callable $callback): void
+    {
+        if ($this->_transactionLevel > 0) {
+            $this->_transactionCallbacks[] = $callback;
+        } else {
+            $callback();
+        }
+    }
+
+    protected function _assertTransactionUsable(): void
+    {
+        if ($this->_transactionRollbackCause !== null) {
+            throw new \RuntimeException('The database rolled back the transaction. Roll back before continuing.', 0, $this->_transactionRollbackCause);
+        }
+    }
+
+    protected function _finishImplicitRollback(): void
+    {
+        try {
+            $this->_rollBackInvalidatedConnection();
+        } catch (\Throwable $e) {
+            $this->closeConnection();
+            throw $e;
+        } finally {
+            $this->_transactionRollbackCause = null;
+            $this->_transactionLevel = 0;
+            $this->_transactionCallbacks = [];
+        }
+    }
+
+    protected function _rollBackInvalidatedConnection(): void
+    {
+        try {
+            // DBAL also needs to clear its own transaction state.
+            $this->_connection?->rollBack();
+        } catch (\Throwable $e) {
+            if (!$this->_isNoActiveTransaction($e)) {
+                $this->_disconnect();
+                throw $e;
+            }
+        }
+    }
+
+    private function _isNoActiveTransaction(\Throwable $error): bool
+    {
+        for ($e = $error; $e !== null; $e = $e->getPrevious()) {
+            if ($e instanceof \Doctrine\DBAL\Exception\NoActiveTransaction
+                || ($e instanceof \PDOException && $e->getMessage() === 'There is no active transaction')
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     #[\Override]
@@ -598,8 +702,10 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     /**
      * An array value is one value list for one placeholder: substituted into several it
      * builds SQL no engine parses. An explicit $count is the opt-in for filling each of them.
+     *
+     * @param QuoteValue $value
      */
-    protected function _assertArrayFitsPlaceholders(string $text, mixed $value, ?int $count): void
+    protected function _assertArrayFitsPlaceholders(string $text, Select|Expr|array|int|string|float|bool|null $value, ?int $count): void
     {
         if ($count !== null || !is_array($value)) {
             return;
@@ -632,9 +738,10 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      * Put $fieldName and the quoted $value into the placeholders of the condition $text in one pass.
      * strtr() does not read the inserted text again, so a value that contains "{{fieldName}}" stays in its string.
      *
+     * @param QuoteValue $value
      * @param string|array<string> $fieldName
      */
-    protected function _prepareQuotedSqlCondition(string $text, mixed $value, string|array $fieldName): string
+    protected function _prepareQuotedSqlCondition(string $text, Select|Expr|array|int|string|float|bool|null $value, string|array $fieldName): string
     {
         $value = is_string($value) ? str_replace("\0", '', $value) : $value;
         return strtr($text, [
@@ -739,8 +846,10 @@ abstract class AbstractPdoAdapter implements AdapterInterface
 
     /**
      * Convert an array, string, or Expr object into a WHERE clause string.
+     *
+     * @param string|array<int|string, QuoteValue> $where
      */
-    protected function _whereExpr(mixed $where): string
+    protected function _whereExpr(string|array $where): string
     {
         if (empty($where)) {
             return '';
@@ -868,7 +977,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             // Use DBAL Platform for platform-agnostic concatenation
             // MySQL uses CONCAT(), PostgreSQL uses ||
             // Convert Expr objects to strings as DBAL expects string arguments
-            $strings = array_map(fn(string|\Maho\Db\Expr $item) => (string) $item, $data);
+            $strings = array_map(fn(string|\Maho\Db\Expr $item): string => (string) $item, $data);
             return new Expr($this->getPlatform()->getConcatExpression(...$strings));
         }
         // CONCAT_WS not in DBAL - use platform-specific implementation
@@ -1163,7 +1272,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      *
      * @param array<int|string, BindValue> $bind
      */
-    protected function _debugStat(int $type, string $sql, array $bind = [], mixed $result = null): static
+    protected function _debugStat(int $type, string $sql, array $bind = [], ?\Maho\Db\Statement\StatementInterface $result = null): static
     {
         if (!$this->_debug) {
             return $this;
@@ -1519,11 +1628,11 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     /**
      * Prepare row data for insert
      *
-     * @param BindValue|array<int|string, BindValue> $row Row data
-     * @param array<int, BindValue> $bind Bind array (passed by reference)
+     * @param array<int|string, BindValue>|Expr|string|int|float|bool|null $row Row data
+     * @param array<int, mixed> $bind Bind array (passed by reference)
      * @return string Prepared value string
      */
-    protected function _prepareInsertData(mixed $row, array &$bind): string
+    protected function _prepareInsertData(array|Expr|string|int|float|bool|null $row, array &$bind): string
     {
         if (is_array($row)) {
             $line = [];
@@ -1547,9 +1656,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     }
 
     /**
-     * Return insert sql query
-     *
-     * @param string $tableName Table name
      * @param array<string> $columns Column names
      * @param array<string> $values Value strings
      * @return string SQL query
@@ -1654,7 +1760,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             if ($primaryKeyConstraint !== null) {
                 // getColumnNames() returns array of UnqualifiedName objects
                 $primaryColumns = array_map(
-                    fn($col) => strtolower($col->getIdentifier()->getValue()),
+                    fn(\Doctrine\DBAL\Schema\Name\UnqualifiedName $col): string => strtolower($col->getIdentifier()->getValue()),
                     $primaryKeyConstraint->getColumnNames(),
                 );
             }
@@ -1737,7 +1843,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
             $pkName = $primaryKey->getObjectName();
             $pkNameStr = $pkName ? $pkName->getIdentifier()->getValue() : $tableName . '_pkey';
             $pkColumns = array_map(
-                fn($col) => $col->getIdentifier()->getValue(),
+                fn(\Doctrine\DBAL\Schema\Name\UnqualifiedName $col): string => $col->getIdentifier()->getValue(),
                 $primaryKey->getColumnNames(),
             );
             $result['PRIMARY'] = [
@@ -1767,7 +1873,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
 
             $keyName = strtoupper($indexNameStr);
             $columns = array_map(
-                fn($col) => $col->getColumnName()->getIdentifier()->getValue(),
+                fn(\Doctrine\DBAL\Schema\Index\IndexedColumn $col): string => $col->getColumnName()->getIdentifier()->getValue(),
                 $index->getIndexedColumns(),
             );
 
@@ -1869,7 +1975,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
         $schemaManager = $this->_connection->createSchemaManager();
         $names = $schemaManager->introspectTableNames();
         // Use getUnqualifiedName()->getValue() to get unquoted table name
-        return array_map(fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name) => $name->getUnqualifiedName()->getValue(), $names);
+        return array_map(fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name): string => $name->getUnqualifiedName()->getValue(), $names);
     }
 
     /**
@@ -1922,8 +2028,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface
     }
 
     /**
-     * Prepare SQL date condition
-     *
      * @param SqlCondition $condition
      */
     protected function _prepareSqlDateCondition(array $condition, string $key): \Maho\Db\Expr|int|string
@@ -2087,6 +2191,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      */
     protected function _applySurgicalColumnModification(string $tableName, string $columnName, array $definition, ?string $schemaName = null): void
     {
+        $this->_assertTransactionUsable();
         $this->_connect();
         $schemaManager = $this->_connection->createSchemaManager();
         $comparator = $schemaManager->createComparator();
@@ -2180,7 +2285,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface
      * Change table comment - must be implemented by platform-specific adapter
      * as the syntax varies between databases
      */
-    abstract public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed;
+    abstract public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): ?\Maho\Db\Statement\StatementInterface;
 
     /**
      * Start an OpenTelemetry span for a database query

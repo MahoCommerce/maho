@@ -30,24 +30,18 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
         $this->setCanEditPrice();
     }
 
-    /**
-     * Return field id
-     */
     public function getFieldId(): string
     {
         return 'bundle_selection';
     }
 
-    /**
-     * Return field name
-     */
     public function getFieldName(): string
     {
         return 'bundle_selections';
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'selection_delete_button',
@@ -61,17 +55,11 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
         return parent::_prepareLayout();
     }
 
-    /**
-     * Retrieve delete button html
-     */
     public function getSelectionDeleteButtonHtml(): string
     {
         return $this->getChildHtml('selection_delete_button');
     }
 
-    /**
-     * Retrieve price type select html
-     */
     public function getPriceTypeSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('adminhtml/html_select')
@@ -87,9 +75,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
         return $select->getHtml();
     }
 
-    /**
-     * Retrieve qty type select html
-     */
     public function getQtyTypeSelectHtml(): string
     {
         $select = $this->getLayout()->createBlock('adminhtml/html_select')
@@ -103,9 +88,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Selecti
         return $select->getHtml();
     }
 
-    /**
-     * Return search url
-     */
     public function getSelectionSearchUrl(): string
     {
         return $this->getUrl('*/bundle_selection/search');

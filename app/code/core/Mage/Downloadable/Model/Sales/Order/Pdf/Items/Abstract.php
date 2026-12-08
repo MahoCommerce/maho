@@ -31,10 +31,8 @@ abstract class Mage_Downloadable_Model_Sales_Order_Pdf_Items_Abstract extends Ma
 
     /**
      * Return Links Section Title for order item
-     *
-     * @return string
      */
-    public function getLinksTitle()
+    public function getLinksTitle(): ?string
     {
         if ($this->_purchasedLinks->getLinkSectionTitle()) {
             return $this->_purchasedLinks->getLinkSectionTitle();
