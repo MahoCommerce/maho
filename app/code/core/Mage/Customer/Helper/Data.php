@@ -465,14 +465,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Check is confirmation required
-     */
-    public function isConfirmationRequired(): bool
-    {
-        return $this->getCustomer()->isConfirmationRequired();
-    }
-
-    /**
      * Retrieve confirmation URL for Email
      *
      * @param string $email
@@ -1037,7 +1029,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check if customer is eligible for guest order association
      */
-    public function isCustomerEligibleForGuestOrderAssociation(?Mage_Customer_Model_Customer $customer = null, ?int $storeId = null): bool
+    public function isCustomerEligibleForGuestOrderAssociation(?Mage_Customer_Model_Customer $customer = null): bool
     {
         if (!$customer) {
             $customer = Mage::getSingleton('customer/session')->getCustomer();
@@ -1047,18 +1039,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
             return false;
         }
 
-        $storeId ??= Mage::app()->getStore()->getId();
-
-        // Check if email confirmation is required for this store
-        $requireEmailConfirmation = Mage::getStoreConfigFlag('customer/create_account/confirm', $storeId);
-
-        // If confirmation is not required, customer is eligible
-        if (!$requireEmailConfirmation) {
-            return true;
-        }
-
-        // If confirmation is required, check if customer is confirmed
-        // Customer is confirmed when confirmation field is null
+        // A customer who has not opened the confirmation link has not proved the email of the orders
         return !$customer->getConfirmation();
     }
 

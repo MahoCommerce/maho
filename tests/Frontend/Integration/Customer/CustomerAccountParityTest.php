@@ -98,6 +98,7 @@ function customerParityEmail(): string
 function customerParityCustomer(): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setEmail(customerParityEmail())
@@ -156,7 +157,6 @@ beforeEach(function () {
 
     $store = Mage::app()->getStore();
     $store->setConfig('customer/account/enabled_in_frontend', '1');
-    $store->setConfig('customer/create_account/confirm', '0');
     $store->setConfig('system/smtp/enabled', '');
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 });
@@ -462,7 +462,7 @@ describe('password change', function () {
 });
 
 describe('email change', function () {
-    it('needs the current password on the API, as the storefront form does', function () {
+    it('needs the current password on the API, as the storefront form does, and waits for the link', function () {
         $customer = customerParityCustomer();
         $oldEmail = $customer->getEmail();
         $update = fn(?string $currentPassword) => TransportParity::api(function () use ($customer, $currentPassword) {
@@ -478,8 +478,10 @@ describe('email change', function () {
             ->and($refused['fields'])->toBe(['currentPassword'])
             ->and(customerParityReload($customer)->getEmail())->toBe($oldEmail);
 
-        expect($update(CUSTOMER_PARITY_PASSWORD)['status'])->toBe(200)
-            ->and(customerParityReload($customer)->getEmail())->toBe('changed-' . $oldEmail);
+        $accepted = $update(CUSTOMER_PARITY_PASSWORD);
+        expect($accepted['status'])->toBe(200)
+            ->and($accepted['result']->pendingEmail)->toBe('changed-' . $oldEmail)
+            ->and(customerParityReload($customer)->getEmail())->toBe($oldEmail);
     });
 });
 

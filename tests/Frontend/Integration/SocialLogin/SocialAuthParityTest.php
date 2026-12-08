@@ -142,8 +142,6 @@ beforeEach(function () {
 
 afterEach(function () {
     Mage::getSingleton('customer/session')->logout();
-    // A test turns the confirmation email on, and the customer model reads the setting for each customer
-    Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
     Mage::register('isSecureArea', true, true);
     foreach (array_unique($GLOBALS['socialParityCustomerIds']) as $customerId) {
         Mage::getModel('customer/customer')->load($customerId)->delete();
@@ -224,7 +222,6 @@ describe('kept differences: the storefront issues the nonce, and a client of the
 
 it('registers a new account through the customer service on both transports, with the rules of a social sign-up', function () {
     $store = Mage::app()->getStore();
-    $store->setConfig('customer/create_account/confirm', '1');
     $store->setConfig('system/smtp/enabled', '');
     $spy = new class extends Mage_Customer_Service_Customer {
         /** @var list<array{string, string}> */
@@ -272,6 +269,7 @@ it('counts each 2FA code of both transports against the login limit of the email
     $email = 'social-twofa-' . uniqid() . '@example.com';
     $sub = 'twofa-sub-' . uniqid();
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) $store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail($email)
@@ -311,6 +309,7 @@ function socialParityTwofaCustomer(string $email): array
     $store->setConfig(Mage_Customer_Service_Authentication::XML_PATH_LOGIN_RATE_LIMIT, '0');
     $secret = Mage::helper('core/security')->generateTotpSecret();
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) $store->getWebsiteId())
         ->setStoreId((int) $store->getId())
         ->setEmail($email)

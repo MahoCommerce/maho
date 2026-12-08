@@ -122,7 +122,6 @@ beforeEach(function () {
     Mage::register(Mage_Core_Model_Session_Abstract::REGISTRY_KEY, $session);
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $store = Mage::app()->getStore();
-    $store->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
     $store->setConfig(Mage_ProductAlert_Model_Observer::XML_PATH_PRICE_ALLOW, '1');
     $store->setConfig(Mage_ProductAlert_Model_Observer::XML_PATH_STOCK_ALLOW, '1');
     Mage::getSingleton('catalog/session')->getMessages(true);
@@ -139,6 +138,7 @@ beforeEach(function () {
     }
 
     $this->customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) $store->getWebsiteId())
         ->setEmail('alert-parity-' . uniqid() . '@example.com')
         ->setFirstname('Jane')

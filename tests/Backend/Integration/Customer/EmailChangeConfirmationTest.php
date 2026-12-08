@@ -11,8 +11,8 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * When the store requires the confirmation of emails, a customer who changes the own email keeps the old email until
- * the link that the store sends to the new email confirms it.
+ * A customer who changes the own email keeps the old email until the link that the store sends to the new email
+ * confirms it.
  */
 
 const EMAIL_CHANGE_PASSWORD = 'Password123!';
@@ -25,6 +25,7 @@ function emailChangeAddress(): string
 function emailChangeCustomer(?string $email = null): Mage_Customer_Model_Customer
 {
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId((int) Mage::app()->getStore()->getWebsiteId())
         ->setStoreId((int) Mage::app()->getStore()->getId())
         ->setGroupId(1)
@@ -46,9 +47,7 @@ beforeEach(function () {
     Mage::app()->setCurrentStore(Mage::app()->getDefaultStoreView());
     $store = Mage::app()->getStore();
     $store->setConfig('system/smtp/enabled', '');
-    $this->confirm = $store->getConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM);
     $store->setConfig('system/rate_limit/change_password', '0');
-    $store->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '1');
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 
     $this->service = new class extends Mage_Customer_Service_Customer {
@@ -64,7 +63,8 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, $this->confirm);
+    Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '0');
+    Mage::app()->getStore()->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
     Mage::register('isSecureArea', true, true);
     $customers = Mage::getResourceModel('customer/customer_collection')->addAttributeToFilter('email', ['like' => 'email-change-%@example.com']);
@@ -97,6 +97,20 @@ it('keeps the old email until the link confirms the new one, and takes the link 
         ->and(fn() => $this->service->confirmEmailChange($token))->toThrow(Mage_Core_Exception::class, 'This link is not valid or has expired.');
 });
 
+it('keeps the old email on a store that saved No for the removed setting', function () {
+    // A store can keep the removed setting at No in the database, and the code must ignore it
+    Mage::app()->getStore()->setConfig('customer/create_account/confirm', '0');
+    $customer = emailChangeCustomer();
+    $oldEmail = (string) $customer->getEmail();
+    $newEmail = emailChangeAddress();
+
+    $this->service->updateAccount($customer->setEmail($newEmail), EMAIL_CHANGE_PASSWORD, requirePassword: true);
+
+    expect(emailChangeReload($customer)->getEmail())->toBe($oldEmail)
+        ->and($this->service->links)->toHaveCount(1)
+        ->and($this->service->links[0][0])->toBe($newEmail);
+});
+
 it('refuses an expired link', function () {
     $customer = emailChangeCustomer();
     $oldEmail = (string) $customer->getEmail();
@@ -126,16 +140,21 @@ it('refuses the link when another customer of the website took the email before 
         ->and(emailChangeReload($customer)->getEmail())->toBe($oldEmail);
 });
 
-it('changes the email at once when the store does not require the confirmation of emails', function () {
-    Mage::app()->getStore()->setConfig(Mage_Customer_Model_Customer::XML_PATH_IS_CONFIRM, '0');
-    $customer = emailChangeCustomer();
-    $newEmail = emailChangeAddress();
+describe('a store without passwords', function () {
+    beforeEach(function () {
+        $store = Mage::app()->getStore();
+        $store->setConfig('customer/login/magic_link_enabled', '1');
+        $store->setConfig('customer/login/magic_link_registration_mode', Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD);
+    });
 
-    $this->service->updateAccount($customer->setEmail($newEmail), EMAIL_CHANGE_PASSWORD, requirePassword: true);
+    it('refuses a new password, which the customer could use in place of the link', function () {
+        $customer = emailChangeCustomer();
+        $customer->setPassword('NewPassword123!')->setPasswordConfirmation('NewPassword123!');
 
-    expect(emailChangeReload($customer)->getEmail())->toBe($newEmail)
-        ->and($this->service->getPendingEmail($customer))->toBeNull()
-        ->and($this->service->links)->toBe([]);
+        expect(fn() => $this->service->updateAccount($customer, '', requirePassword: true))
+            ->toThrow(Mage_Core_Exception_Input::class, 'This store does not use passwords.')
+            ->and(emailChangeReload($customer)->validatePassword('NewPassword123!'))->toBeFalse();
+    });
 });
 
 it('ends the link when the email of the account changes in another way, as in the admin', function () {

@@ -22,7 +22,6 @@ declare(strict_types=1);
  * @method $this unsetDefaultBilling()
  * @method $this unsetDefaultShipping()
  * @method bool hasIsSubscribed()
- * @method bool hasSkipConfirmationIfEmail()
  * @method bool hasStoreId()
  */
 class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
@@ -36,7 +35,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public const string XML_PATH_FORGOT_EMAIL_TEMPLATE = 'customer/password/forgot_email_template';
     public const string XML_PATH_FORGOT_EMAIL_IDENTITY = 'customer/password/forgot_email_identity';
     public const string XML_PATH_DEFAULT_EMAIL_DOMAIN         = 'customer/create_account/email_domain';
-    public const string XML_PATH_IS_CONFIRM                   = 'customer/create_account/confirm';
     public const string XML_PATH_CONFIRM_EMAIL_TEMPLATE       = 'customer/create_account/email_confirmation_template';
     public const string XML_PATH_CONFIRMED_EMAIL_TEMPLATE     = 'customer/create_account/email_confirmed_template';
     public const string XML_PATH_GENERATE_HUMAN_FRIENDLY_ID   = 'customer/create_account/generate_human_friendly_id';
@@ -167,7 +165,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function authenticate(?string $login, #[\SensitiveParameter] string $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null): bool
     {
         $this->loadByEmail($login);
-        if ($this->getConfirmation() && $this->isConfirmationRequired()) {
+        if ($this->getConfirmation()) {
             throw Mage::exception(
                 'Mage_Core',
                 Mage::helper('customer')->__('This account is not confirmed.'),
@@ -639,8 +637,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function sendNewAccountEmail(string $type = 'registered', string $backUrl = '', int|string $storeId = '0', #[\SensitiveParameter] ?string $password = null): static
     {
         $types = [
-            'registered'   => self::XML_PATH_REGISTER_EMAIL_TEMPLATE, // welcome email, when confirmation is disabled
-            'confirmed'    => self::XML_PATH_CONFIRMED_EMAIL_TEMPLATE, // welcome email, when confirmation is enabled
+            'registered'   => self::XML_PATH_REGISTER_EMAIL_TEMPLATE, // welcome email for an account that needs no confirmation link
+            'confirmed'    => self::XML_PATH_CONFIRMED_EMAIL_TEMPLATE, // welcome email after the customer opens the confirmation link
             'confirmation' => self::XML_PATH_CONFIRM_EMAIL_TEMPLATE, // email with confirmation link
         ];
         if (!isset($types[$type])) {
@@ -664,17 +662,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         $this->cleanPasswordsValidationData();
 
         return $this;
-    }
-
-    /**
-     * Check if accounts confirmation is required in config
-     */
-    public function isConfirmationRequired(): bool
-    {
-        if ($this->canSkipConfirmation()) {
-            return false;
-        }
-        return Mage::getStoreConfigFlag(self::XML_PATH_IS_CONFIRM, $this->getStoreId() ?: null);
     }
 
     /**
@@ -1628,15 +1615,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Check whether confirmation may be skipped when registering using certain email address
-     */
-    public function canSkipConfirmation(): bool
-    {
-        return $this->getId() && $this->hasSkipConfirmationIfEmail()
-            && strtolower($this->getSkipConfirmationIfEmail()) === strtolower($this->getEmail());
-    }
-
-    /**
      * Clone current object
      */
     public function __clone()
@@ -2116,12 +2094,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function setSendemailStoreId(?int $value): static
     {
         return $this->setData('sendemail_store_id', $value);
-    }
-
-    public function getSkipConfirmationIfEmail(): ?string
-    {
-        $value = $this->getData('skip_confirmation_if_email');
-        return $value === null ? null : (string) $value;
     }
 
     public function getStoreId(): ?int

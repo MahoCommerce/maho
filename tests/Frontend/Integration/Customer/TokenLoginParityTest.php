@@ -31,6 +31,7 @@ function tokenLoginCustomer(?int $websiteId = null): Mage_Customer_Model_Custome
 {
     $websiteId ??= (int) Mage::app()->getStore()->getWebsiteId();
     $customer = Mage::getModel('customer/customer')
+        ->setForceConfirmed()
         ->setWebsiteId($websiteId)
         ->setStoreId((int) Mage::app()->getWebsite($websiteId)->getDefaultStore()->getId())
         ->setEmail('token-login-' . bin2hex(random_bytes(4)) . '@example.com')
@@ -38,7 +39,8 @@ function tokenLoginCustomer(?int $websiteId = null): Mage_Customer_Model_Custome
         ->setLastname('Login')
         ->setPassword(TOKEN_LOGIN_PASSWORD);
     $customer->save();
-    return $customer;
+    // A reloaded model has no force_confirmed flag, so a later save keeps the confirmation key that a test sets
+    return Mage::getModel('customer/customer')->load($customer->getId());
 }
 
 /**
@@ -90,7 +92,6 @@ beforeEach(function () {
 
     $store = Mage::app()->getStore();
     $store->setConfig('customer/account/enabled_in_frontend', '1');
-    $store->setConfig('customer/create_account/confirm', '0');
     $store->setConfig('system/smtp/enabled', '');
     Mage::app()->cleanCache([\Maho\Security\RateLimiter::CACHE_TAG]);
 });
@@ -133,7 +134,6 @@ it('answers a wrong password with an error on the storefront and a 401 on the cu
 it('refuses an account that is not confirmed with a 403 on the customer grant', function () {
     $customer = tokenLoginCustomer();
     $customer->setConfirmation('token-login-confirmation')->save();
-    Mage::app()->getStore()->setConfig('customer/create_account/confirm', '1');
 
     $web = tokenLoginWeb($customer->getEmail(), TOKEN_LOGIN_PASSWORD);
     $api = tokenLoginApi($customer->getEmail(), TOKEN_LOGIN_PASSWORD);
@@ -146,7 +146,6 @@ it('refuses an account that is not confirmed with a 403 on the customer grant', 
 
 it('finds the customer of another website when the client names no store', function () {
     $website = createPriceWebsite(TOKEN_LOGIN_WEBSITE);
-    Mage::app()->getStore(TOKEN_LOGIN_WEBSITE)->setConfig('customer/create_account/confirm', '0');
     Mage::app()->getStore()->setConfig(Mage_Customer_Model_Config_Share::XML_PATH_CUSTOMER_ACCOUNT_SHARE, '1');
     $customer = tokenLoginCustomer((int) $website->getId());
     /** @var Mage_Customer_Service_Authentication $service */
