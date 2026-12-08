@@ -57,10 +57,11 @@ class Mage_CatalogInventory_Model_Stock_Item_Api extends Mage_Catalog_Model_Api_
     }
 
     /**
+     * @param string $productId
      * @param array $data
      * @throws Mage_Api_Exception
      */
-    public function update(string $productId, mixed $data): bool
+    public function update(mixed $productId, mixed $data): bool
     {
         $product = Mage::getModel('catalog/product');
 

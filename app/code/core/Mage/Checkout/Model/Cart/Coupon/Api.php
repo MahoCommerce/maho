@@ -8,25 +8,35 @@
  * @package Mage_Checkout
  */
 
-declare(strict_types=1);
-
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
 class Mage_Checkout_Model_Cart_Coupon_Api extends Mage_Checkout_Model_Api_Resource
 {
-    public function add(int $quoteId, string $couponCode, int|string|null $store = null): bool
+    /**
+     * @param  int $quoteId
+     * @param  string $couponCode
+     * @param  int|string $store
+     */
+    public function add(mixed $quoteId, mixed $couponCode, mixed $store = null): bool
     {
         return $this->_applyCoupon($quoteId, $couponCode, $store);
     }
 
-    public function remove(int $quoteId, int|string|null $store = null): bool
+    /**
+     * @param  int $quoteId
+     * @param  int|string $store
+     */
+    public function remove(mixed $quoteId, mixed $store = null): bool
     {
         $couponCode = '';
         return $this->_applyCoupon($quoteId, $couponCode, $store);
     }
 
-    public function get(int $quoteId, int|string|null $store = null): string
+    /**
+     * @param  int|string $store
+     */
+    public function get(int $quoteId, mixed $store = null): string
     {
         $quote = $this->_getQuote($quoteId, $store);
 

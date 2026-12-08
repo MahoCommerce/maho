@@ -72,9 +72,10 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
     /**
      * Set user role
      *
+     * @param int $role
      * @throws Exception
      */
-    public function setRole(int $role): static
+    public function setRole(mixed $role): static
     {
         if ($this->_role) {
             throw new Exception('Admin role has been already set to ' . $this->_role . ' for user ID ' . $this->getUserId());

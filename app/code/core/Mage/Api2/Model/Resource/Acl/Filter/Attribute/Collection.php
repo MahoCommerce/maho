@@ -8,8 +8,6 @@
  * @package Mage_Api2
  */
 
-declare(strict_types=1);
-
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -26,8 +24,10 @@ class Mage_Api2_Model_Resource_Acl_Filter_Attribute_Collection extends Mage_Core
 
     /**
      * Add filtering by user type
+     *
+     * @param string $userType
      */
-    public function addFilterByUserType(string $userType): static
+    public function addFilterByUserType(mixed $userType): static
     {
         $this->addFilter('user_type', $userType, 'public');
         return $this;

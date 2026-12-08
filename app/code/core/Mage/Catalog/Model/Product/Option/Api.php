@@ -199,8 +199,10 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Get full information about custom option in product
+     *
+     * @param int|string $optionId
      */
-    public function info(int|string $optionId, int|string|null $store = null): array
+    public function info(mixed $optionId, int|string|null $store = null): array
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);
@@ -275,8 +277,10 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Remove product custom option
+     *
+     * @param string $optionId
      */
-    public function remove(string $optionId): bool
+    public function remove(mixed $optionId): bool
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);

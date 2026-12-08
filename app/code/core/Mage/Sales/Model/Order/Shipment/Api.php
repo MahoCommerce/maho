@@ -55,9 +55,10 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
     /**
      * Retrieve shipment information
      *
+     * @param string $shipmentIncrementId
      * @throws Mage_Api_Exception
      */
-    public function info(string $shipmentIncrementId): array
+    public function info(mixed $shipmentIncrementId): array
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 
@@ -88,14 +89,18 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
     /**
      * Create new shipment for order
      *
+     * @param string $orderIncrementId
      * @param array $itemsQty
+     * @param string $comment
+     * @param bool $notifyCustomer
+     * @param bool $includeComment
      */
     public function create(
-        string $orderIncrementId,
+        mixed $orderIncrementId,
         mixed $itemsQty = [],
-        ?string $comment = null,
-        bool $notifyCustomer = false,
-        bool $includeComment = false,
+        mixed $comment = null,
+        mixed $notifyCustomer = false,
+        mixed $includeComment = false,
     ): ?string {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
 
@@ -137,8 +142,13 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Add tracking number to order
+     *
+     * @param string $shipmentIncrementId
+     * @param string $carrier
+     * @param string $title
+     * @param string $trackNumber
      */
-    public function addTrack(string $shipmentIncrementId, string $carrier, string $title, string $trackNumber, ?float $weight = null): int
+    public function addTrack(mixed $shipmentIncrementId, mixed $carrier, mixed $title, mixed $trackNumber, ?float $weight = null): int
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 
@@ -253,9 +263,14 @@ class Mage_Sales_Model_Order_Shipment_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Add comment to shipment
+     *
+     * @param string $shipmentIncrementId
+     * @param string $comment
+     * @param bool $email
+     * @param bool $includeInEmail
      */
-    public function addComment(string $shipmentIncrementId, string $comment, #[\SensitiveParameter]
-        bool $email = false, bool $includeInEmail = false): bool
+    public function addComment(mixed $shipmentIncrementId, mixed $comment, #[\SensitiveParameter]
+        mixed $email = false, mixed $includeInEmail = false): bool
     {
         $shipment = Mage::getModel('sales/order_shipment')->loadByIncrementId($shipmentIncrementId);
 

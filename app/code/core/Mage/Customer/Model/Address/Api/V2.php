@@ -16,10 +16,11 @@ class Mage_Customer_Model_Address_Api_V2 extends Mage_Customer_Model_Address_Api
     /**
      * Create new address for customer
      *
+     * @param int $customerId
      * @param array $addressData
      */
     #[\Override]
-    public function create(int $customerId, mixed $addressData): int
+    public function create(mixed $customerId, mixed $addressData): int
     {
         $customer = Mage::getModel('customer/customer')
             ->load($customerId);
@@ -65,10 +66,11 @@ class Mage_Customer_Model_Address_Api_V2 extends Mage_Customer_Model_Address_Api
     /**
      * Update address data
      *
+     * @param int $addressId
      * @param array $addressData
      */
     #[\Override]
-    public function update(int $addressId, mixed $addressData): bool
+    public function update(mixed $addressId, mixed $addressData): bool
     {
         $address = Mage::getModel('customer/address')
             ->load($addressId);

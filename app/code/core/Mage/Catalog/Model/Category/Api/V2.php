@@ -16,10 +16,12 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
     /**
      * Retrieve category data
      *
+     * @param int $categoryId
+     * @param string|int $store
      * @param array $attributes
      */
     #[\Override]
-    public function info(int $categoryId, int|string|null $store = null, mixed $attributes = null): array
+    public function info(mixed $categoryId, mixed $store = null, mixed $attributes = null): array
     {
         $category = $this->_initCategory($categoryId, $store);
 
@@ -46,12 +48,13 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
     /**
      * Create new category
      *
+     * @param int $parentId
      * @param array $categoryData
      * @throws Mage_Api_Exception
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
     #[\Override]
-    public function create(int $parentId, mixed $categoryData, string|int|null $store = null): int
+    public function create(mixed $parentId, mixed $categoryData, string|int|null $store = null): int
     {
         $parentCategory = $this->_initCategory($parentId, $store);
 
@@ -98,10 +101,12 @@ class Mage_Catalog_Model_Category_Api_V2 extends Mage_Catalog_Model_Category_Api
     /**
      * Update category data
      *
+     * @param int $categoryId
      * @param array $categoryData
+     * @param string|int $store
      */
     #[\Override]
-    public function update(int $categoryId, mixed $categoryData, int|string|null $store = null): bool
+    public function update(mixed $categoryId, mixed $categoryData, mixed $store = null): bool
     {
         $category = $this->_initCategory($categoryId, $store);
 

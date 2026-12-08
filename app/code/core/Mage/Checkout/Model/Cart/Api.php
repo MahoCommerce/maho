@@ -24,8 +24,10 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
 
     /**
      * Create new quote for shopping cart
+     *
+     * @param int|string $store
      */
-    public function create(int|string|null $store = null): int
+    public function create(mixed $store = null): int
     {
         $storeId = $this->_getStoreId($store);
 
@@ -43,8 +45,11 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
 
     /**
      * Retrieve full information about quote
+     *
+     * @param  int $quoteId
+     * @param  int $store
      */
-    public function info(int $quoteId, ?int $store = null): array
+    public function info(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -74,7 +79,11 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
         return $result;
     }
 
-    public function totals(int $quoteId, int|string|null $store = null): array
+    /**
+     * @param int $quoteId
+     * @param string|int $store
+     */
+    public function totals(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -93,9 +102,11 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
     /**
      * Create an order from the shopping cart (quote)
      *
+     * @param  int $quoteId
+     * @param  int|string $store
      * @param  array $agreements
      */
-    public function createOrder(int $quoteId, int|string|null $store = null, mixed $agreements = null): string
+    public function createOrder(mixed $quoteId, mixed $store = null, mixed $agreements = null): string
     {
         $requiredAgreements = Mage::helper('checkout')->getRequiredAgreementIds();
         if (!empty($requiredAgreements)) {
@@ -155,7 +166,11 @@ class Mage_Checkout_Model_Cart_Api extends Mage_Checkout_Model_Api_Resource
         return $order->getIncrementId();
     }
 
-    public function licenseAgreement(int $quoteId, int|string|null $store = null): array
+    /**
+     * @param  int $quoteId
+     * @param  int|string $store
+     */
+    public function licenseAgreement(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
         $storeId = $quote->getStoreId();

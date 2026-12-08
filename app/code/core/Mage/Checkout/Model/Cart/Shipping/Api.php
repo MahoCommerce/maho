@@ -20,8 +20,12 @@ class Mage_Checkout_Model_Cart_Shipping_Api extends Mage_Checkout_Model_Api_Reso
 
     /**
      * Set an Shipping Method for Shopping Cart
+     *
+     * @param  int $quoteId
+     * @param  string $shippingMethod
+     * @param  string|int $store
      */
-    public function setShippingMethod(int $quoteId, string $shippingMethod, int|string|null $store = null): bool
+    public function setShippingMethod(mixed $quoteId, mixed $shippingMethod, mixed $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -47,8 +51,11 @@ class Mage_Checkout_Model_Cart_Shipping_Api extends Mage_Checkout_Model_Api_Reso
 
     /**
      * Get list of available shipping methods
+     *
+     * @param  int $quoteId
+     * @param  int|string $store
      */
-    public function getShippingMethodsList(int $quoteId, int|string|null $store = null): array
+    public function getShippingMethodsList(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 

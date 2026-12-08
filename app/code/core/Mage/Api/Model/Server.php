@@ -29,7 +29,7 @@ class Mage_Api_Model_Server
      * @param string $alias Alias name
      * @return string|null Returns NULL if no alias found
      */
-    public function getAdapterCodeByAlias(string $alias): ?string
+    public function getAdapterCodeByAlias(mixed $alias): ?string
     {
         /** @var Mage_Api_Model_Config $config */
         $config  = Mage::getSingleton('api/config');
@@ -65,7 +65,7 @@ class Mage_Api_Model_Server
      * @param string $adapterCode Adapter code
      * @param string $handler OPTIONAL Handler name (if not specified, it will be found from config)
      */
-    public function initialize(string $adapterCode, ?string $handler = null): static
+    public function initialize(mixed $adapterCode, mixed $handler = null): static
     {
         /** @var Mage_Api_Model_Config $helper */
         $helper   = Mage::getSingleton('api/config');

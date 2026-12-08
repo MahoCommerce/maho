@@ -74,8 +74,10 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * Return loaded product instance
      *
      * @param  int|string $productId (SKU or ID)
+     * @param  int|string $store
+     * @param  string $identifierType
      */
-    protected function _getProduct(int|string $productId, int|string|null $store = null, ?string $identifierType = null): Mage_Catalog_Model_Product
+    protected function _getProduct(mixed $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (is_null($product->getId())) {
@@ -86,8 +88,10 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Set current store for catalog.
+     *
+     * @param string|int $store
      */
-    public function currentStore(int|string|null $store = null): int
+    public function currentStore(mixed $store = null): int
     {
         if (!is_null($store)) {
             try {

@@ -50,10 +50,12 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
     /**
      * Set GiftMessage for a Quote.
      *
+     * @param int $quoteId
      * @param array[] $giftMessage
+     * @param string $store
      * @return array[]
      */
-    public function setForQuote(int $quoteId, mixed $giftMessage, ?string $store = null): \stdClass|array
+    public function setForQuote(mixed $quoteId, mixed $giftMessage, mixed $store = null): \stdClass|array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -73,9 +75,11 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
     /**
      * Set a GiftMessage to QuoteItem by product
      *
+     * @param int $quoteId
      * @param array $productsAndMessages
+     * @param string $store
      */
-    public function setForQuoteProduct(int $quoteId, mixed $productsAndMessages, ?string $store = null): array
+    public function setForQuoteProduct(mixed $quoteId, mixed $productsAndMessages, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -123,10 +127,12 @@ class Mage_GiftMessage_Model_Api extends Mage_Checkout_Model_Api_Resource_Produc
     /**
      * Set GiftMessage for a QuoteItem by its Id.
      *
+     * @param string $quoteItemId
      * @param array[] $giftMessage
+     * @param string $store
      * @return array[]
      */
-    public function setForQuoteItem(string $quoteItemId, array $giftMessage, ?string $store = null): \stdClass|array
+    public function setForQuoteItem(mixed $quoteItemId, array $giftMessage, mixed $store = null): \stdClass|array
     {
         /** @var Mage_Sales_Model_Quote_Item $quoteItem */
         $quoteItem = Mage::getModel('sales/quote_item')->load($quoteItemId);

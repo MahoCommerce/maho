@@ -36,8 +36,11 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
 
     /**
      * Retrieve images for product
+     *
+     * @param int|string $productId
+     * @param string|int $store
      */
-    public function items(int|string $productId, int|string|null $store = null, ?string $identifierType = null): array
+    public function items(mixed $productId, mixed $store = null, ?string $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $store, $identifierType);
 
@@ -61,9 +64,12 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Retrieve image data
      *
+     * @param int|string $productId
+     * @param string $file
+     * @param string|int $store
      * @throws Mage_Api_Exception
      */
-    public function info(int|string $productId, string $file, int|string|null $store = null, ?string $identifierType = null): array
+    public function info(mixed $productId, mixed $file, mixed $store = null, ?string $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $store, $identifierType);
 
@@ -79,10 +85,12 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Create new image for product and return image filename
      *
+     * @param int|string $productId
      * @param array $data
+     * @param string|int $store
      * @throws Mage_Api_Exception
      */
-    public function create(int|string $productId, mixed $data, int|string|null $store = null, ?string $identifierType = null): string
+    public function create(mixed $productId, mixed $data, mixed $store = null, ?string $identifierType = null): string
     {
         $data = $this->_prepareImageData($data);
 
@@ -167,10 +175,13 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Update image data
      *
+     * @param int|string $productId
+     * @param string $file
      * @param array $data
+     * @param string|int $store
      * @throws Mage_Api_Exception
      */
-    public function update(int|string $productId, string $file, mixed $data, int|string|null $store = null, ?string $identifierType = null): bool
+    public function update(mixed $productId, mixed $file, mixed $data, mixed $store = null, ?string $identifierType = null): bool
     {
         $data = $this->_prepareImageData($data);
 
@@ -251,9 +262,11 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
     /**
      * Remove image from product
      *
+     * @param int|string $productId
+     * @param string $file
      * @throws Mage_Api_Exception
      */
-    public function remove(int|string $productId, string $file, ?string $identifierType = null): bool
+    public function remove(mixed $productId, mixed $file, ?string $identifierType = null): bool
     {
         $product = $this->_initProduct($productId, null, $identifierType);
 
@@ -370,8 +383,11 @@ class Mage_Catalog_Model_Product_Attribute_Media_Api extends Mage_Catalog_Model_
 
     /**
      * Retrieve product
+     *
+     * @param string|int $store
+     * @param  string $identifierType
      */
-    protected function _initProduct(int|string $productId, int|string|null $store = null, ?string $identifierType = null): Mage_Catalog_Model_Product
+    protected function _initProduct(int|string $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId($store), $identifierType);
         if (!$product->getId()) {

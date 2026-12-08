@@ -60,8 +60,10 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
 
     /**
      * Retrieve attributes from specified attribute set
+     *
+     * @param int $setId
      */
-    public function items(int $setId): array
+    public function items(mixed $setId): array
     {
         $attributes = Mage::getModel('catalog/product')->getResource()
                 ->loadAllAttributes()
@@ -96,8 +98,11 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
 
     /**
      * Retrieve attribute options
+     *
+     * @param int $attributeId
+     * @param string|int $store
      */
-    public function options(int $attributeId, int|string|null $store = null): array
+    public function options(mixed $attributeId, mixed $store = null): array
     {
         $storeId = $this->_getStoreId($store);
         $attribute = Mage::getModel('catalog/product')
@@ -193,7 +198,7 @@ class Mage_Catalog_Model_Product_Attribute_Api extends Mage_Catalog_Model_Api_Re
      * @param int|string $attribute attribute ID or code
      * @return true|void
      */
-    public function remove(int|string $attribute): bool
+    public function remove(mixed $attribute): bool
     {
         $model = $this->_getAttribute($attribute);
 

@@ -30,8 +30,12 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Retrieve product link associations
+     *
+     * @param string $type
+     * @param int|string $productId
+     * @param  string $identifierType
      */
-    public function items(string $type, int|string $productId, ?string $identifierType = null): array
+    public function items(mixed $type, mixed $productId, mixed $identifierType = null): array
     {
         $typeId = $this->_getTypeId($type);
 
@@ -65,9 +69,13 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
     /**
      * Add product link association
      *
+     * @param string $type
+     * @param int|string $productId
+     * @param int|string $linkedProductId
      * @param array $data
+     * @param  string $identifierType
      */
-    public function assign(string $type, int|string $productId, int|string $linkedProductId, mixed $data = [], ?string $identifierType = null): bool
+    public function assign(mixed $type, mixed $productId, mixed $linkedProductId, mixed $data = [], mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -117,9 +125,13 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
     /**
      * Update product link association info
      *
+     * @param string $type
+     * @param int|string $productId
+     * @param int|string $linkedProductId
      * @param array $data
+     * @param  string $identifierType
      */
-    public function update(string $type, int|string $productId, int|string $linkedProductId, mixed $data = [], ?string $identifierType = null): bool
+    public function update(mixed $type, mixed $productId, mixed $linkedProductId, mixed $data = [], mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -167,8 +179,13 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Remove product link association
+     *
+     * @param string $type
+     * @param int|string $productId
+     * @param int|string $linkedProductId
+     * @param  string $identifierType
      */
-    public function remove(string $type, int|string $productId, int|string $linkedProductId, ?string $identifierType = null): bool
+    public function remove(mixed $type, mixed $productId, mixed $linkedProductId, mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -243,8 +260,11 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Initialize and return product model
+     *
+     * @param int $productId
+     * @param  string $identifierType
      */
-    protected function _initProduct(int $productId, ?string $identifierType = null): Mage_Catalog_Model_Product
+    protected function _initProduct(mixed $productId, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, null, $identifierType);
         if (!$product->getId()) {

@@ -15,9 +15,11 @@ class Mage_Tag_Model_Api_V2 extends Mage_Tag_Model_Api
 {
     /**
      * Retrieve list of tags for specified product as array of objects
+     *
+     * @param string|int $store
      */
     #[\Override]
-    public function items(int $productId, int|string|null $store = null): array
+    public function items(int $productId, mixed $store = null): array
     {
         $result = parent::items($productId, $store);
         foreach ($result as $key => $tag) {

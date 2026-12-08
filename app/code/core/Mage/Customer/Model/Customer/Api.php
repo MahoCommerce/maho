@@ -122,9 +122,10 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
     /**
      * Retrieve customer data
      *
+     * @param int $customerId
      * @param array $attributes
      */
-    public function info(int $customerId, mixed $attributes = null): array
+    public function info(mixed $customerId, mixed $attributes = null): array
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
 
@@ -248,9 +249,10 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
     /**
      * Update customer data
      *
+     * @param int $customerId
      * @param array $customerData
      */
-    public function update(int $customerId, mixed $customerData): bool
+    public function update(mixed $customerId, mixed $customerData): bool
     {
         $customerData = $this->_prepareData($customerData);
 
@@ -276,8 +278,10 @@ class Mage_Customer_Model_Customer_Api extends Mage_Customer_Model_Api_Resource
 
     /**
      * Delete customer
+     *
+     * @param int $customerId
      */
-    public function delete(int $customerId): bool
+    public function delete(mixed $customerId): bool
     {
         $customer = Mage::getModel('customer/customer')->load($customerId);
 

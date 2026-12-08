@@ -59,9 +59,10 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
     /**
      * Retrieve invoice information
      *
+     * @param string $invoiceIncrementId
      * @throws Mage_Api_Exception
      */
-    public function info(string $invoiceIncrementId): array
+    public function info(mixed $invoiceIncrementId): array
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 
@@ -94,9 +95,13 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
     /**
      * Create new invoice for order
      *
+     * @param string $orderIncrementId
      * @param array $itemsQty
+     * @param string $comment
+     * @param bool $notifyCustomer
+     * @param bool $includeComment
      */
-    public function create(string $orderIncrementId, mixed $itemsQty = [], ?string $comment = null, bool $notifyCustomer = false, bool $includeComment = false): ?string
+    public function create(mixed $orderIncrementId, mixed $itemsQty = [], mixed $comment = null, mixed $notifyCustomer = false, mixed $includeComment = false): ?string
     {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
 
@@ -145,9 +150,14 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Add comment to invoice
+     *
+     * @param string $invoiceIncrementId
+     * @param string $comment
+     * @param bool $email
+     * @param bool $includeComment
      */
-    public function addComment(string $invoiceIncrementId, string $comment, #[\SensitiveParameter]
-        bool $email = false, bool $includeComment = false): bool
+    public function addComment(mixed $invoiceIncrementId, mixed $comment, #[\SensitiveParameter]
+        mixed $email = false, mixed $includeComment = false): bool
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 
@@ -238,8 +248,10 @@ class Mage_Sales_Model_Order_Invoice_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Cancel invoice
+     *
+     * @param string $invoiceIncrementId
      */
-    public function cancel(string $invoiceIncrementId): bool
+    public function cancel(mixed $invoiceIncrementId): bool
     {
         $invoice = Mage::getModel('sales/order_invoice')->loadByIncrementId($invoiceIncrementId);
 

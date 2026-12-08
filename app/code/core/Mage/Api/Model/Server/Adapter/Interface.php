@@ -44,6 +44,9 @@ interface Mage_Api_Model_Server_Adapter_Interface
 
     /**
      * Dispatch webservice fault
+     *
+     * @param int $code
+     * @param string $message
      */
-    public function fault(int $code, string $message): void;
+    public function fault(mixed $code, mixed $message): void;
 }

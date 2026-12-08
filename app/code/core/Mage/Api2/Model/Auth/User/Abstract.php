@@ -56,7 +56,7 @@ abstract class Mage_Api2_Model_Auth_User_Abstract
      *
      * @param int $userId User identifier
      */
-    public function setUserId(int $userId): Mage_Api2_Model_Auth_User_Abstract
+    public function setUserId(mixed $userId): Mage_Api2_Model_Auth_User_Abstract
     {
         $this->_userId = $userId;
 

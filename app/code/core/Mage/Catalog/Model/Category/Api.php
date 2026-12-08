@@ -106,9 +106,10 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Retrieve category tree
      *
+     * @param string|int $store
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function tree(?int $parentId = null, int|string|null $store = null): array
+    public function tree(?int $parentId = null, mixed $store = null): array
     {
         if (is_null($parentId) && !is_null($store)) {
             $parentId = Mage::app()->getStore($this->_getStoreId($store))->getRootCategoryId();
@@ -160,8 +161,10 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Initialize and return category model
+     *
+     * @param string|int $store
      */
-    protected function _initCategory(int $categoryId, int|string|null $store = null): Mage_Catalog_Model_Category
+    protected function _initCategory(int $categoryId, mixed $store = null): Mage_Catalog_Model_Category
     {
         $category = Mage::getModel('catalog/category')
             ->setStoreId($this->_getStoreId($store))
@@ -177,9 +180,11 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Retrieve category data
      *
+     * @param int $categoryId
+     * @param string|int $store
      * @param array $attributes
      */
-    public function info(int $categoryId, int|string|null $store = null, mixed $attributes = null): array
+    public function info(mixed $categoryId, mixed $store = null, mixed $attributes = null): array
     {
         $category = $this->_initCategory($categoryId, $store);
 
@@ -206,9 +211,10 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Create new category
      *
+     * @param int $parentId
      * @param array $categoryData
      */
-    public function create(int $parentId, mixed $categoryData, int|string|null $store = null): int
+    public function create(mixed $parentId, mixed $categoryData, int|string|null $store = null): int
     {
         $parentCategory = $this->_initCategory($parentId, $store);
 
@@ -272,9 +278,11 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Update category data
      *
+     * @param int $categoryId
      * @param array $categoryData
+     * @param string|int $store
      */
-    public function update(int $categoryId, mixed $categoryData, int|string|null $store = null): bool
+    public function update(mixed $categoryId, mixed $categoryData, mixed $store = null): bool
     {
         $category = $this->_initCategory($categoryId, $store);
 
@@ -311,8 +319,10 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Move category in tree
+     *
+     * @param int $afterId
      */
-    public function move(int $categoryId, int $parentId, ?int $afterId = null): bool
+    public function move(int $categoryId, int $parentId, mixed $afterId = null): bool
     {
         $category = $this->_initCategory($categoryId);
         $parentCategory = $this->_initCategory($parentId);
@@ -338,8 +348,10 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Delete category
+     *
+     * @param int $categoryId
      */
-    public function delete(int $categoryId): bool
+    public function delete(mixed $categoryId): bool
     {
         if (Mage_Catalog_Model_Category::TREE_ROOT_ID == $categoryId) {
             $this->_fault('not_deleted', 'Cannot remove the system category.');
@@ -376,8 +388,10 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Retrieve list of assigned products to category
+     *
+     * @param string|int $store
      */
-    public function assignedProducts(int $categoryId, int|string|null $store = null): array
+    public function assignedProducts(int $categoryId, mixed $store = null): array
     {
         $category = $this->_initCategory($categoryId);
 
@@ -403,10 +417,11 @@ class Mage_Catalog_Model_Category_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Assign product to category
      *
+     * @param int $position
      * @param null|string $identifierType Should be 'sku' when working with SKU's. Leave null when using ID's
      * @throws Mage_Api_Exception
      */
-    public function assignProduct(int $categoryId, int $productId, ?int $position = null, ?string $identifierType = null): bool
+    public function assignProduct(int $categoryId, int $productId, mixed $position = null, ?string $identifierType = null): bool
     {
         $category = $this->_initCategory($categoryId);
         $positions = $category->getProductsPosition();

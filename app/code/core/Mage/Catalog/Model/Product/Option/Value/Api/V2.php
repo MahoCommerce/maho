@@ -15,9 +15,11 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
 {
     /**
      * Retrieve values from specified option
+     *
+     * @param string $optionId
      */
     #[\Override]
-    public function items(string $optionId, string|int|null $store = null): array
+    public function items(mixed $optionId, string|int|null $store = null): array
     {
         $result = parent::items($optionId, $store);
         foreach ($result as $key => $optionValue) {
@@ -50,10 +52,11 @@ class Mage_Catalog_Model_Product_Option_Value_Api_V2 extends Mage_Catalog_Model_
     /**
      * Update value to select option
      *
+     * @param string $valueId
      * @param array $data
      */
     #[\Override]
-    public function update(string $valueId, mixed $data, string|int|null $store = null): bool
+    public function update(mixed $valueId, mixed $data, string|int|null $store = null): bool
     {
         Mage::helper('api')->toArray($data);
         return parent::update($valueId, $data, $store);

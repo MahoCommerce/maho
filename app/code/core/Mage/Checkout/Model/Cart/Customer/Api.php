@@ -25,10 +25,12 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
     /**
      * Set customer for shopping cart
      *
+     * @param int $quoteId
      * @param array $customerData
+     * @param int|string $store
      * @return true
      */
-    public function set(int $quoteId, mixed $customerData, int|string|null $store = null): bool
+    public function set(mixed $quoteId, mixed $customerData, mixed $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
 
@@ -86,10 +88,12 @@ class Mage_Checkout_Model_Cart_Customer_Api extends Mage_Checkout_Model_Api_Reso
     }
 
     /**
+     * @param  int $quoteId
      * @param  array $customerAddressData of array|object
+     * @param  int|string $store
      * @return true
      */
-    public function setAddresses(int $quoteId, mixed $customerAddressData, int|string|null $store = null): bool
+    public function setAddresses(mixed $quoteId, mixed $customerAddressData, mixed $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
 

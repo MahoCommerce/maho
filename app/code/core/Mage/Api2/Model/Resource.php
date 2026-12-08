@@ -289,7 +289,10 @@ abstract class Mage_Api2_Model_Resource
         return $this->_resourceType;
     }
 
-    public function setResourceType(string $resourceType): static
+    /**
+     * @param string $resourceType
+     */
+    public function setResourceType(mixed $resourceType): static
     {
         $this->_resourceType = $resourceType;
         return $this;
@@ -307,7 +310,10 @@ abstract class Mage_Api2_Model_Resource
         return $this->_apiType;
     }
 
-    public function setApiType(string $apiType): static
+    /**
+     * @param string $apiType
+     */
+    public function setApiType(mixed $apiType): static
     {
         $this->_apiType = $apiType;
         return $this;
@@ -330,8 +336,10 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set API version
+     *
+     * @param int $version
      */
-    public function setVersion(int $version): void
+    public function setVersion(mixed $version): void
     {
         $this->_version = (int) $version;
     }
@@ -745,8 +753,10 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Get available attributes of API resource
+     *
+     * @param string $operation
      */
-    public function getAvailableAttributes(string $userType, string $operation): array
+    public function getAvailableAttributes(string $userType, mixed $operation): array
     {
         $available     = $this->getAvailableAttributesFromConfig();
         $excludedAttrs = $this->getExcludedAttributes($userType, $operation);

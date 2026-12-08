@@ -109,9 +109,11 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Retrieve downloadable product links
      *
+     * @param int|string $productId
+     * @param string|int $store
      * @param string $identifierType ('sku'|'id')
      */
-    public function items(int|string $productId, int|string|null $store = null, ?string $identifierType = null): array
+    public function items(mixed $productId, mixed $store = null, mixed $identifierType = null): array
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -182,8 +184,10 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Remove downloadable product link
+     * @param string $linkId
+     * @param string $resourceType
      */
-    public function remove(string $linkId, string $resourceType): bool
+    public function remove(mixed $linkId, mixed $resourceType): bool
     {
         try {
             $this->_getValidator()->validateType($resourceType);
@@ -222,9 +226,11 @@ class Mage_Downloadable_Model_Link_Api extends Mage_Catalog_Model_Api_Resource
      * Return loaded downloadable product instance
      *
      * @param  int|string $productId (SKU or ID)
+     * @param  int|string $store
+     * @param  string $identifierType
      */
     #[\Override]
-    protected function _getProduct(int|string $productId, int|string|null $store = null, ?string $identifierType = null): Mage_Catalog_Model_Product
+    protected function _getProduct(mixed $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = parent::_getProduct($productId, $store, $identifierType);
 

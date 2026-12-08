@@ -63,9 +63,12 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
 
     /**
      * Login user and Retrieve session id
+     *
+     * @param string $username
+     * @param string|null $apiKey
      */
     #[\Override]
-    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] ?string $apiKey = null): \stdClass
+    public function login(#[\SensitiveParameter] mixed $username, #[\SensitiveParameter] mixed $apiKey = null): \stdClass
     {
         if (is_object($username)) {
             $apiKey = $username->apiKey;
@@ -106,9 +109,11 @@ class Mage_Api_Model_Server_Wsi_Handler extends Mage_Api_Model_Server_Handler_Ab
     /**
      * Return an array of parameters for the callable method.
      *
+     * @param String $modelName
+     * @param String $methodName
      * @return array of ReflectionParameter
      */
-    public function getMethodParams(string $modelName, string $methodName): array
+    public function getMethodParams(mixed $modelName, mixed $methodName): array
     {
         $method = new ReflectionMethod($modelName, $methodName);
 

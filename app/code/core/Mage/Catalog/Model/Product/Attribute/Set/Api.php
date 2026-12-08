@@ -35,8 +35,11 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
 
     /**
      * Create new attribute set based on another set
+     *
+     * @param string $attributeSetName
+     * @param string $skeletonSetId
      */
-    public function create(string $attributeSetName, string $skeletonSetId): int
+    public function create(mixed $attributeSetName, mixed $skeletonSetId): int
     {
         $this->_initProductAttributeSet($skeletonSetId, 'invalid_skeleton_set_id');
         $entityTypeId = $this->_getProductEntityTypeId();
@@ -60,8 +63,11 @@ class Mage_Catalog_Model_Product_Attribute_Set_Api extends Mage_Api_Model_Resour
 
     /**
      * Remove attribute set
+     *
+     * @param string $attributeSetId
+     * @param bool $forceProductsRemove
      */
-    public function remove(string $attributeSetId, bool $forceProductsRemove = false): bool
+    public function remove(mixed $attributeSetId, mixed $forceProductsRemove = false): bool
     {
         $attributeSet = $this->_initProductAttributeSet($attributeSetId);
         // if attribute set has related goods and $forceProductsRemove is not set throw exception
