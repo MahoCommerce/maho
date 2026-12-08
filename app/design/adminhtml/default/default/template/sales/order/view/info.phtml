@@ -145,7 +145,7 @@ $orderStoreDate = $this->formatDate($_order->getCreatedAtStoreDate(), 'medium', 
             <div class="tools"><?= $this->getAddressEditLink($_order->getBillingAddress()) ?></div>
         </div>
         <fieldset>
-            <address><?= $this->maliciousCodeFilter($_order->getBillingAddress()->getFormated(true)) ?></address>
+            <address><?= $this->maliciousCodeFilter($_order->getBillingAddress()?->getFormated(true)) ?></address>
         </fieldset>
     </div>
 </div>
@@ -158,7 +158,7 @@ $orderStoreDate = $this->formatDate($_order->getCreatedAtStoreDate(), 'medium', 
             <div class="tools"><?= $this->getAddressEditLink($_order->getShippingAddress()) ?></div>
         </div>
         <fieldset>
-            <address><?= $this->maliciousCodeFilter($_order->getShippingAddress()->getFormated(true)) ?></address>
+            <address><?= $this->maliciousCodeFilter($_order->getShippingAddress()?->getFormated(true)) ?></address>
         </fieldset>
     </div>
 </div>

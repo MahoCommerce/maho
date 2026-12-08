@@ -300,11 +300,12 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
             }
         }
 
-        // set quantity in cart
+        $qty = $buyRequest->getQty();
+        $qty = $qty === null ? null : (float) $qty;
         if ($this->_isStrictProcessMode($processMode)) {
-            $product->setCartQty($buyRequest->getQty());
+            $product->setCartQty($qty);
         }
-        $product->setQty($buyRequest->getQty());
+        $product->setQty($qty);
 
         return [$product];
     }

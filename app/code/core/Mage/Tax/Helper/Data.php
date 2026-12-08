@@ -884,7 +884,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return list<array{tax_amount: float, base_tax_amount: float, hidden_tax_amount?: float, title: string, percent: null}>
      */
-    public function getShippingTax(?Mage_Sales_Model_Order $source): array
+    public function getShippingTax(Mage_Sales_Model_Order|Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo|null $source): array
     {
         if (Mage::registry('current_invoice')) {
             $current = Mage::registry('current_invoice');
