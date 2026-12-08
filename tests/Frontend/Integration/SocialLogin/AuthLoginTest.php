@@ -195,6 +195,33 @@ it('auto-links to an existing customer with the same verified email', function (
     expect($session->getCustomer()->getFirstname())->toBe('Existing');
 });
 
+it('stops the password of a pending account that a social sign-in confirms, because nobody proved the email for it', function () {
+    $email = 'social-pending-' . uniqid() . '@example.com';
+    $customer = Mage::getModel('customer/customer')
+        ->setWebsiteId(Mage::app()->getStore()->getWebsiteId())
+        ->setStore(Mage::app()->getStore())
+        ->setEmail($email)
+        ->setFirstname('Pending')
+        ->setLastname('Customer')
+        ->setPassword('ChosenByAnother123!');
+    $customer->save();
+    $this->createdCustomerIds[] = (int) $customer->getId();
+
+    $nonce = Mage::getModel('sociallogin/nonce')->issue();
+    $response = slfDispatchLogin([
+        'form_key' => $this->formKey,
+        'provider' => 'google',
+        'token' => slfGoogleToken($email, 'front-sub-' . uniqid(), $nonce),
+        'nonce' => $nonce,
+    ]);
+
+    $saved = Mage::getModel('customer/customer')->load($customer->getId());
+    expect(slfResponseJson($response)['success'] ?? false)->toBeTrue()
+        ->and($customer->getConfirmation())->not->toBeNull()
+        ->and($saved->getConfirmation())->toBeNull()
+        ->and($saved->validatePassword('ChosenByAnother123!'))->toBeFalse();
+});
+
 it('redirects a new customer to the account edit page when a required profile field is empty', function () {
     $entityType = Mage::getSingleton('eav/config')->getEntityType('customer');
     // A visible registration-form attribute: the check skips hidden ones, which
