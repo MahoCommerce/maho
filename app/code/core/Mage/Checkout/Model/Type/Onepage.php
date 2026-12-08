@@ -648,8 +648,12 @@ class Mage_Checkout_Model_Type_Onepage
     protected function _involveNewCustomer()
     {
         $customer = $this->getQuote()->getCustomer();
+<<<<<<< HEAD
         if ($customer->isConfirmationRequired()) {
             $customer->sendNewAccountEmail('confirmation', '', $this->getQuote()->getStoreId());
+=======
+        if ($customer->getConfirmation()) {
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
             $url = Mage::helper('customer')->getEmailConfirmationUrl($customer->getEmail());
             $this->getCustomerSession()->addSuccess(
                 Mage::helper('customer')->__('Account confirmation is required. Please, check your e-mail for confirmation link. To resend confirmation email please %s.'),

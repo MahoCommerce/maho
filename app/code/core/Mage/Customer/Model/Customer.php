@@ -22,7 +22,6 @@ declare(strict_types=1);
  * @method $this unsetDefaultBilling()
  * @method $this unsetDefaultShipping()
  * @method bool hasIsSubscribed()
- * @method bool hasSkipConfirmationIfEmail()
  * @method bool hasStoreId()
  */
 class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
@@ -30,6 +29,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Configuration paths for email templates and identities
      */
+<<<<<<< HEAD
     public const XML_PATH_REGISTER_EMAIL_TEMPLATE = 'customer/create_account/email_template';
     public const XML_PATH_REGISTER_EMAIL_IDENTITY = 'customer/create_account/email_identity';
     public const XML_PATH_REMIND_EMAIL_TEMPLATE = 'customer/password/remind_email_template';
@@ -47,6 +47,25 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public const XML_PATH_PASSWORD_LINK_EMAIL_IDENTITY = 'customer/password_link/email_identity';
     public const XML_PATH_MAGIC_LINK_EMAIL_TEMPLATE = 'customer/login/magic_link_email_template';
     public const XML_PATH_MAGIC_LINK_EMAIL_IDENTITY = 'customer/login/magic_link_email_identity';
+=======
+    public const string XML_PATH_REGISTER_EMAIL_TEMPLATE = 'customer/create_account/email_template';
+    public const string XML_PATH_REGISTER_EMAIL_IDENTITY = 'customer/create_account/email_identity';
+    public const string XML_PATH_REMIND_EMAIL_TEMPLATE = 'customer/password/remind_email_template';
+    public const string XML_PATH_FORGOT_EMAIL_TEMPLATE = 'customer/password/forgot_email_template';
+    public const string XML_PATH_FORGOT_EMAIL_IDENTITY = 'customer/password/forgot_email_identity';
+    public const string XML_PATH_DEFAULT_EMAIL_DOMAIN         = 'customer/create_account/email_domain';
+    public const string XML_PATH_CONFIRM_EMAIL_TEMPLATE       = 'customer/create_account/email_confirmation_template';
+    public const string XML_PATH_CONFIRMED_EMAIL_TEMPLATE     = 'customer/create_account/email_confirmed_template';
+    public const string XML_PATH_GENERATE_HUMAN_FRIENDLY_ID   = 'customer/create_account/generate_human_friendly_id';
+    public const string XML_PATH_CHANGED_PASSWORD_OR_EMAIL_TEMPLATE = 'customer/changed_account/password_or_email_template';
+    public const string XML_PATH_CHANGED_PASSWORD_OR_EMAIL_IDENTITY = 'customer/changed_account/password_or_email_identity';
+    public const string XML_PATH_EMAIL_CHANGE_TEMPLATE = 'customer/changed_account/email_change_template';
+    public const string XML_PATH_PASSWORD_LINK_ACCOUNT_NEW_EMAIL_TEMPLATE = 'customer/password_link/account_new_email_template';
+    public const string XML_PATH_PASSWORD_LINK_EMAIL_TEMPLATE = 'customer/password_link/email_template';
+    public const string XML_PATH_PASSWORD_LINK_EMAIL_IDENTITY = 'customer/password_link/email_identity';
+    public const string XML_PATH_MAGIC_LINK_EMAIL_TEMPLATE = 'customer/login/magic_link_email_template';
+    public const string XML_PATH_MAGIC_LINK_EMAIL_IDENTITY = 'customer/login/magic_link_email_identity';
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
     /**
      * Codes of exceptions related to customer model
      */
@@ -191,7 +210,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function authenticate($login, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
     {
         $this->loadByEmail($login);
-        if ($this->getConfirmation() && $this->isConfirmationRequired()) {
+        if ($this->getConfirmation()) {
             throw Mage::exception(
                 'Mage_Core',
                 Mage::helper('customer')->__('This account is not confirmed.'),
@@ -672,8 +691,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function sendNewAccountEmail($type = 'registered', $backUrl = '', $storeId = '0', #[\SensitiveParameter] $password = null)
     {
         $types = [
-            'registered'   => self::XML_PATH_REGISTER_EMAIL_TEMPLATE, // welcome email, when confirmation is disabled
-            'confirmed'    => self::XML_PATH_CONFIRMED_EMAIL_TEMPLATE, // welcome email, when confirmation is enabled
+            'registered'   => self::XML_PATH_REGISTER_EMAIL_TEMPLATE, // welcome email for an account that needs no confirmation link
+            'confirmed'    => self::XML_PATH_CONFIRMED_EMAIL_TEMPLATE, // welcome email after the customer opens the confirmation link
             'confirmation' => self::XML_PATH_CONFIRM_EMAIL_TEMPLATE, // email with confirmation link
         ];
         if (!isset($types[$type])) {
@@ -700,6 +719,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
+<<<<<<< HEAD
      * Check if accounts confirmation is required in config
      *
      * @return bool
@@ -718,6 +738,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
+=======
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
      * Generate random confirmation key
      *
      * @return string
@@ -1590,6 +1612,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
+<<<<<<< HEAD
      * Check whether confirmation may be skipped when registering using certain email address
      *
      * @return bool
@@ -1601,6 +1624,8 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
+=======
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
      * Clone current object
      */
     public function __clone()
@@ -2072,12 +2097,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function setSendemailStoreId(?int $value): static
     {
         return $this->setData('sendemail_store_id', $value);
-    }
-
-    public function getSkipConfirmationIfEmail(): ?string
-    {
-        $value = $this->getData('skip_confirmation_if_email');
-        return $value === null ? null : (string) $value;
     }
 
     public function getStoreId(): ?int

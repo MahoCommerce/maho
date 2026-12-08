@@ -362,8 +362,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer)
     {
         $session = $this->_getSession();
-        $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
 
+<<<<<<< HEAD
         if ($customer->isConfirmationRequired()) {
             $app = $this->_getApp();
             $store = $app->getStore();
@@ -373,6 +373,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 $store->getId(),
                 $this->getRequest()->getPost('password'),
             );
+=======
+        if ($customer->getConfirmation()) {
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
             /** @var Mage_Customer_Helper_Data $customerHelper */
             $customerHelper = Mage::helper('customer');
             $session->addSuccess(
@@ -383,6 +386,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 ),
             );
             $url = $this->_getUrl('*/*/index', ['_secure' => true]);
+<<<<<<< HEAD
         } elseif ($magicLinkMode === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD) {
             // Passwordless mode: send magic link email instead of logging in
             try {
@@ -395,6 +399,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 $session->addError($this->__('Registration successful, but we could not send the login link. Please use the login page.'));
             }
             $url = $this->_getUrl('*/*/index', ['_secure' => true]);
+=======
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
         } else {
             $session->setRememberMe((bool) $this->getRequest()->getPost('remember_me'))
                     ->setCustomerAsLoggedIn($customer);

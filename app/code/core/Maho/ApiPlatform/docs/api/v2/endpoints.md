@@ -166,6 +166,35 @@ The checkout sub-resources mirror the guest-cart flow so a logged-in customer ca
 | POST | `/customers/forgot-password` | None | Request password reset email |
 | POST | `/customers/reset-password` | None | Reset password with token |
 | POST | `/customers/create-from-order` | None | Create a customer account from a placed guest order |
+<<<<<<< HEAD
+=======
+| POST | `/customers/magic-link` | None | Request an email with a login link (`email`) |
+| POST | `/customers/confirm` | None | Confirm an account with the values of the confirmation email (`customerId`, `key`) |
+| POST | `/customers/confirmation-link` | None | Send the confirmation email again (`email`, `captchaToken`) |
+| POST | `/customers/email-change/confirm` | None | Change the email with the token of the link that confirms a new email (`token`). The answer is a 204 |
+| POST | `/customers/me/two-factor/secret` | Customer | Get the secret for the authenticator app (`twofaSecret` in the answer) |
+| POST | `/customers/me/two-factor` | Customer | Turn two-factor authentication on or off (`currentPassword`, `twofaEnabled`, `twofaCode`) |
+
+**CAPTCHA:** `POST /customers` (registration), `POST /customers/forgot-password` and `POST /customers/confirmation-link`, and the `forgotPasswordCustomer` and `sendConfirmationLinkCustomer` mutations, use the same CAPTCHA as the forms of the storefront. When the CAPTCHA of the store is on, send the solved token in `captchaToken`. An admin token, or a service token with a `customers` permission, needs no token, because the admin asks no CAPTCHA. A missing or refused token gives a 422 with an entry for `captchaToken` in `details.errors`. `GET /contact/config` gives the provider and the challenge URL for the widget (see [Contact](#contact)). Each of these operations also has the rate limit of the storefront form, so a client over a limit gets a 429 with a `Retry-After` header.
+
+**Customer accounts turned off:** when **System > Configuration > Customers > Customer Configuration > Enable Customer Accounts in Frontend** is **No**, the customer flows of the API give a 403: the registration, the `customer` and `magic_link` grants of `/auth/token`, the GraphQL login, the magic link request and the social sign-in. An admin token or a service token still creates and updates customers. An observer of the `customer_registration_is_allowed` event that refuses a registration gives a 403 on `POST /customers` too.
+
+**Account that is not active:** a customer with `isActive` set to `false` cannot log in. The `customer` and `magic_link` grants, the GraphQL login and the social sign-in give a 403, and `/auth/refresh` gives a 401.
+
+**Profile update:** `PUT /customers/me` and the `updateCustomer` mutation need `currentPassword` when the request changes the email. Without it, the answer is a 422 with an entry for `current_password` in `details.errors`. When the request sends `currentPassword` for another change, the API checks it too. A store that registers customers without a password does not ask for it.
+
+**Email change:** a new email in `PUT /customers/me` or in the `updateCustomer` mutation does not change the account at once. The account keeps the old email, `pendingEmail` holds the new one, and the store emails a link to the new email. The other changes of the request apply at once. Another customer of the website with the new email gives a 409. The link opens the storefront with a `token` parameter, and the link works once for 24 hours. A headless storefront sends that value to `POST /customers/email-change/confirm`, or to the `confirmEmailChangeCustomer` mutation. A token that is not valid, that a request already used or that expired gives a 422. When another customer took the email after the request, the answer is a 409. After the change, the storefront sessions of the customer end, the password reset link stops working, and the old email gets a notice. `GET /customers/me` returns `pendingEmail` until the customer opens the link or the link expires.
+
+**Staff update:** `PUT /customers/{id}` applies the checks of the admin customer form: the first name, the last name and the email must not be empty, and a required date of birth, tax number or gender must have a value. A problem gives a 422 with the messages in `details.errors`.
+
+**Confirmation:** the registration sends an email with a link that has the customer ID (`id`) and the key (`key`). `POST /customers/confirm` takes both values. It sends the welcome email of a confirmed account, and the answer has only the `id` of the customer. A wrong key gives a 422, and each wrong key counts in the **Reset password** rate limit. `POST /customers/confirmation-link` sends the email again. Its answer is the same whether an account waits for a confirmation or not.
+
+**Magic link:** `POST /customers/magic-link` emails a login link when **Magic Link Login** is enabled, and gives a 404 when it is not. The answer is the same whether an active account has the email or not. The link in the email opens the storefront with a `token` parameter. A headless storefront reads that value and sends it to `/auth/token` with `grant_type` `magic_link` (see [Authentication](authentication.md)).
+
+**Two-factor authentication:** the operations give a 404 when the store does not allow 2FA for customers. To turn 2FA on, call `POST /customers/me/two-factor/secret`, put `twofaSecret` into the authenticator app, then call `POST /customers/me/two-factor` with `currentPassword`, `twofaEnabled: true` and the current code in `twofaCode`. To turn it off, send `currentPassword` and `twofaEnabled: false`: a store that requires 2FA gives a 403. A wrong password or a wrong code gives a 422, and each request counts in the **Change password** rate limit. A customer who already uses 2FA gets a 409 from the secret operation.
+
+An admin token or an API token with the `customers/create` grant creates an account that needs no confirmation. The customer gets the welcome email from the store of the request. Without a `password`, the account gets a random password, and the welcome email has the link to set a password, as **Email Link to Set Password** does in the admin. The createCustomer operation of the admin GraphQL endpoint always gives a random password and this email. When its input has address fields, they become the default address, which must be complete.
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
 
 **Addresses** (`Address` resource, same DTO is exposed under three URL families):
 

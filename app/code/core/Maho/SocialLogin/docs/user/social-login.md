@@ -101,7 +101,7 @@ Administrators see the same list on the **Social Login** tab of the customer edi
 - Google and Apple sign-ins carry a one-time nonce, so a captured token cannot be replayed.
 - The Facebook app secret is stored encrypted in the database.
 - Failed attempts are rate-limited per IP address.
-- A social sign-in with a provider-verified email also clears a pending "confirm your email" state, because the provider proved ownership of the address.
+- A social sign-in with a provider-verified email also clears a pending "confirm your email" state, because the provider proved ownership of the address. The password of that account changes to a random one, because the person who chose it did not prove the address. The customer can set a new password with the **Forgot Your Password?** link of the login page.
 
 ## REST API
 

@@ -291,7 +291,6 @@
 "No item specified.","No item specified."
 "No Newsletter Found","No Newsletter Found"
 "No Password (Full Passwordless)","No Password (Full Passwordless)"
-"Not confirmed, can login","Not confirmed, can login"
 "Not confirmed, cannot login","Not confirmed, cannot login"
 "Not Sent","Not Sent"
 "Number of Lines in a Street Address ","Number of Lines in a Street Address "
@@ -365,7 +364,11 @@
 "Remove","Remove"
 "Remove address","Remove address"
 "Require admin user to change user password","Require admin user to change user password"
+<<<<<<< HEAD
 "Require Emails Confirmation","Require Emails Confirmation"
+=======
+"Required","Required"
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
 "Require Password (Default)","Require Password (Default)"
 "Require Two-Factor Authentication","Require Two-Factor Authentication"
 "Reset a Password","Reset a Password"
@@ -431,7 +434,6 @@
 "Telephone","Telephone"
 "Text","Text"
 "Text One Line","Text One Line"
-"Thank you for registering! We have sent you an email with a login link to %s.","Thank you for registering! We have sent you an email with a login link to %s."
 "Thank you for registering with %s.","Thank you for registering with %s."
 "The account information has been saved.","The account information has been saved."
 "The address does not belong to this customer.","The address does not belong to this customer."
@@ -444,6 +446,12 @@
 "The customer ID and email did not match, skipping the record, line: %s","The customer ID and email did not match, skipping the record, line: %s"
 "The customer is currently assigned to Customer Group %s.","The customer is currently assigned to Customer Group %s."
 "The Date of Birth is required.","The Date of Birth is required."
+<<<<<<< HEAD
+=======
+"The email with the link that confirms a new email. The store sends it to the new email each time a customer changes the email of the account.","The email with the link that confirms a new email. The store sends it to the new email each time a customer changes the email of the account."
+"The fields of the first group, %s, join the other fields of the form with no title. Each other group is a part of the form, with the name of the group as its title.","The fields of the first group, %s, join the other fields of the form with no title. Each other group is a part of the form, with the name of the group as its title."
+"The fields that the customers of this group fill in. Leave empty for the default set.","The fields that the customers of this group fill in. Leave empty for the default set."
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
 "The first name cannot be empty.","The first name cannot be empty."
 "The group ""%s"" cannot be deleted","The group ""%s"" cannot be deleted"
 "The last name cannot be empty.","The last name cannot be empty."
@@ -471,6 +479,12 @@
 "This email is sent on checkbox <em>Email Link to Set Password</em> is checked on the customer page in backend.","This email is sent on checkbox <em>Email Link to Set Password</em> is checked on the customer page in backend."
 "This email will be sent instead of default welcome email, after account confirmation.","This email will be sent instead of default welcome email, after account confirmation."
 "This email with a link to set password is sent on new account creation in backend.","This email with a link to set password is sent on new account creation in backend."
+<<<<<<< HEAD
+=======
+"This link is not valid or has expired.","This link is not valid or has expired."
+"This sign-in method is not available.","This sign-in method is not available."
+"This store does not use passwords.","This store does not use passwords."
+>>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
 "Too many attempts. Please try again later.","Too many attempts. Please try again later."
 "To show VAT number on frontend, set Show VAT Number on Frontend option to Yes.","To show VAT number on frontend, set Show VAT Number on Frontend option to Yes."
 "Total","Total"
