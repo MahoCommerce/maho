@@ -6,6 +6,8 @@
  * @package Mage_Api2
  */
 
+declare(strict_types=1);
+
 /**
  * Route chain for combining multiple routes
  *
