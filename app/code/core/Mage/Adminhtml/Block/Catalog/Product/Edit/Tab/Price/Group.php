@@ -77,8 +77,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
     /**
      *  Get is percent flag
      */
-    public function getIsPercent(): ?int
+    public function getIsPercent(): bool
     {
-        return $this->getData('is_percent') ?: 0;
+        return (bool) $this->getData('is_percent');
     }
 }

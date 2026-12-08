@@ -870,6 +870,9 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         try {
             foreach ($data as $itemId => $info) {
                 if (!empty($info['configured'])) {
+                    if (isset($info['qty']) && is_string($info['qty'])) {
+                        $info['qty'] = Mage::app()->getLocale()->normalizeNumber($info['qty']);
+                    }
                     $item = $this->getQuote()->updateItem($itemId, new \Maho\DataObject($info));
                     $itemQty = (float) $item->getQty();
                 } else {

@@ -237,16 +237,15 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     /**
      * Get product reviews summary
      *
-     * @param string|false $templateType
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getReviewsSummaryHtml(
         Mage_Catalog_Model_Product $product,
-        bool|string $templateType = false,
+        string|false $templateType = false,
         bool $displayIfNoReviews = false,
     ): string {
         if ($this->_initReviewsHelperBlock()) {
-            return $this->_reviewsHelperBlock->getSummaryHtml($product, $templateType, $displayIfNoReviews);
+            return $this->_reviewsHelperBlock->getSummaryHtml($product, $templateType ?: 'default', $displayIfNoReviews);
         }
 
         return '';

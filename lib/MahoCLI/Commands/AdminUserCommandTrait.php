@@ -12,6 +12,7 @@ namespace MahoCLI\Commands;
 
 use Mage;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\Console\Output\OutputInterface;
 
 trait AdminUserCommandTrait
@@ -30,14 +31,14 @@ trait AdminUserCommandTrait
             $action($service);
         } catch (\Mage_Core_Exception_Input $e) {
             foreach ($e->getErrors() as $error) {
-                $output->writeln("<error>{$error['message']}</error>");
+                $output->writeln('<error>' . OutputFormatter::escape($error['message']) . '</error>');
             }
             return Command::INVALID;
         } catch (\Mage_Core_Exception $e) {
-            $output->writeln("<error>{$e->getMessage()}</error>");
+            $output->writeln('<error>' . OutputFormatter::escape($e->getMessage()) . '</error>');
             return Command::FAILURE;
         }
-        $output->writeln("<info>{$success}</info>");
+        $output->writeln('<info>' . OutputFormatter::escape($success) . '</info>');
         return Command::SUCCESS;
     }
 }
