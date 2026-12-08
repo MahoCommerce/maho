@@ -12,7 +12,6 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Attribute_Backend_Child extends
 {
     /**
      * Method is invoked before save
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static

@@ -18,7 +18,6 @@ class Mage_Sales_Model_Resource_Report_Order_Createdat extends Mage_Sales_Model_
 
     /**
      * Aggregate Orders data by order created at
-     * @return $this
      */
     public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
     {
@@ -29,7 +28,6 @@ class Mage_Sales_Model_Resource_Report_Order_Createdat extends Mage_Sales_Model_
      * Aggregate Orders data by custom field
      *
      * @throws Exception
-     * @return $this
      */
     protected function _aggregateByField(string $aggregationField, DateTime|DateTimeImmutable|int|string|null $from, DateTime|DateTimeImmutable|int|string|null $to): static
     {

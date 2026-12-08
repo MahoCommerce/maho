@@ -66,21 +66,15 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
         return $pdf;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'No longer used with HTML/CSS approach')]
-    protected function _drawHeaderBlock(mixed $page = null): self
+    protected function _drawHeaderBlock(mixed $page = null): static
     {
         // Legacy method - no longer used with HTML/CSS approach
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'No longer used with HTML/CSS approach')]
-    protected function _drawPackageBlock(mixed $page = null): self
+    protected function _drawPackageBlock(mixed $page = null): static
     {
         // Legacy method - no longer used with HTML/CSS approach
         return $this;
@@ -88,10 +82,8 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
 
     /**
      * Set packaging block for custom packaging data
-     *
-     * @return $this
      */
-    public function setPackageShippingBlock(Mage_Core_Block_Abstract $block): self
+    public function setPackageShippingBlock(Mage_Core_Block_Abstract $block): static
     {
         $this->setData('package_shipping_block', $block);
         return $this;

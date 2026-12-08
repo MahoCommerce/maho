@@ -14,7 +14,6 @@ abstract class Mage_Catalog_Model_Attribute_Backend_Urlkey_Abstract extends Mage
      * Format url key attribute before save, also use product name as url key if it empty
      *
      * @throws \RuntimeException
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -36,19 +35,6 @@ abstract class Mage_Catalog_Model_Attribute_Backend_Urlkey_Abstract extends Mage
         $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $object->getStoreId());
         $object->setData($attributeName, $object->formatUrlKey($urlKey, $locale));
 
-        return $this;
-    }
-
-    /**
-     * Executes after url attribute save.
-     * @return $this
-     */
-    #[\Override]
-    public function afterSave(Maho\DataObject $object): static
-    {
-        /**
-         * This logic moved to Mage_Catalog_Model_Indexer_Url
-         */
         return $this;
     }
 }

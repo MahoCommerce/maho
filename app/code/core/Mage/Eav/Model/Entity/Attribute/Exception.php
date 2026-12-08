@@ -25,7 +25,6 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
 
     /**
      * Set Eav entity attribute
-     * @return $this
      */
     public function setAttributeCode(?string $attribute): static
     {
@@ -35,7 +34,6 @@ class Mage_Eav_Model_Entity_Attribute_Exception extends Mage_Core_Exception
 
     /**
      * Set Eav entity attribute type
-     * @return $this
      */
     public function setPart(string $part): static
     {

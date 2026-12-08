@@ -367,7 +367,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Set store id
-     * @return $this
      */
     public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
@@ -603,7 +602,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Get parent category object
-     * @return $this
      */
     public function getParentCategory(): ?static
     {
@@ -964,7 +962,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
 
     /**
      * Callback function which called after transaction commit in resource model
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

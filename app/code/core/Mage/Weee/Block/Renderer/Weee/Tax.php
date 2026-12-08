@@ -66,7 +66,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
 
     /**
      * Sets internal reference to element
-     * @return $this
      */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {

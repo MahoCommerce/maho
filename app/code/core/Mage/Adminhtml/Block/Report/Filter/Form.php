@@ -78,7 +78,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Add report type option
-     * @return $this
      */
     public function addReportTypeOption(string $key, string $value): static
     {
@@ -88,7 +87,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Add fieldset with general report fields
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static
@@ -159,7 +157,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Initialize form fields values
      * Method will be called after prepareForm and can be used for field values initialization
-     * @return $this
      */
     #[\Override]
     protected function _initFormValues(): static
@@ -170,7 +167,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * This method is called before rendering HTML
-     * @return $this
      */
     #[\Override]
     protected function _beforeToHtml(): static

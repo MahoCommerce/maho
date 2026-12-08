@@ -180,7 +180,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
 
     /**
      * @param array<string, mixed> $arr
-     * @return $this
      */
     public function loadArray(array $arr): static
     {
@@ -193,9 +192,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function loadXml(SimpleXMLElement|string $xml): static
     {
         if (is_string($xml)) {
@@ -206,9 +202,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeOptions(): static
     {
         return $this;
@@ -241,9 +234,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return is_string($attributeName) ? $attributeName : (string) $this->getAttribute();
     }
 
-    /**
-     * @return $this
-     */
     public function loadOperatorOptions(): static
     {
         $this->setOperatorOption($this->getDefaultOperatorOptions());
@@ -284,9 +274,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
         return is_string($operatorName) ? $operatorName : (string) $this->getOperator();
     }
 
-    /**
-     * @return $this
-     */
     public function loadValueOptions(): static
     {
         $this->setValueOption([]);
@@ -297,7 +284,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
      * Add the attributes that this condition validates to $productCollection.
      *
      * A condition on products overrides it. Every other condition adds nothing.
-     * @return $this
      */
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {

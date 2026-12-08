@@ -17,7 +17,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Attributes extends Ma
 {
     /**
      * Prepare attributes form of bundle product
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

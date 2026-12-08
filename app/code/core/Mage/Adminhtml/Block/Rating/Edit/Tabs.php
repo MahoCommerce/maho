@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Rating_Edit_Tabs extends Mage_Adminhtml_Block_Widget_
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->addTab('form_section', [
             'label'     => Mage::helper('rating')->__('Rating Information'),

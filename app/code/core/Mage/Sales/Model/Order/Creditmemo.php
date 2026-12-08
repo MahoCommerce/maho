@@ -106,7 +106,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Declare order for creditmemo
-     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -199,7 +198,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Exception
-     * @return $this
      */
     public function addItem(Mage_Sales_Model_Order_Creditmemo_Item $item): static
     {
@@ -214,7 +212,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Creditmemo totals collecting
-     * @return $this
      */
     public function collectTotals(): static
     {
@@ -270,7 +267,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     public function refund(): static
     {
@@ -330,7 +326,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Cancel Creditmemo action
-     * @return $this
      */
     public function cancel(): static
     {
@@ -377,7 +372,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
      * Register creditmemo
      *
      * Apply to order, order items etc.
-     * @return $this
      */
     public function register(): static
     {
@@ -467,9 +461,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
         return self::$_states[$stateId] ?? Mage::helper('sales')->__('Unknown State');
     }
 
-    /**
-     * @return $this
-     */
     public function setShippingAmount(float $amount): static
     {
         $this->setData('shipping_amount', $amount);
@@ -478,7 +469,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * @param float|string|null $amount A value that ends with % is a percent of the grand total
-     * @return $this
      */
     public function setAdjustmentPositive(float|string|null $amount): static
     {
@@ -497,7 +487,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * @param float|string|null $amount A value that ends with % is a percent of the grand total
-     * @return $this
      */
     public function setAdjustmentNegative(float|string|null $amount): static
     {
@@ -543,7 +532,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
     /**
      * Adds comment to credit memo with additional possibility to send it to customer via email
      * and show it in customer account
-     * @return $this
      */
     public function addComment(Mage_Sales_Model_Order_Creditmemo_Comment|string $comment, bool $notify = false, bool $visibleOnFront = false): static
     {
@@ -586,7 +574,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with creditmemo data
-     * @return $this
      */
     public function sendEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -678,7 +665,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with creditmemo update information
-     * @return $this
      */
     public function sendUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -756,7 +742,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(): static
@@ -788,7 +773,6 @@ class Mage_Sales_Model_Order_Creditmemo extends Mage_Sales_Model_Abstract
 
     /**
      * Before object save manipulations
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

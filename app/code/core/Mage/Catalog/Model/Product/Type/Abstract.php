@@ -545,7 +545,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Save type related data
-     * @return $this
+     *
+     * @phpstan-impure
      */
     public function save(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -755,7 +756,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Set store filter for associated products
-     * @return $this
      */
     public function setStoreFilter(int|Mage_Core_Model_Store|null $store = null, ?Mage_Catalog_Model_Product $product = null): static
     {

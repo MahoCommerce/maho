@@ -89,7 +89,6 @@ class Mage_Eav_Model_Config
 
     /**
      * Reset object state
-     * @return $this
      */
     public function clear(): static
     {

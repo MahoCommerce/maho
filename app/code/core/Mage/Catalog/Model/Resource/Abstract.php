@@ -141,7 +141,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param TModel $object
      * @param array<string, DbValue> $valueRow
-     * @return $this
      */
     #[\Override]
     protected function _setAttributeValue(Maho\DataObject $object, array $valueRow): static
@@ -182,7 +181,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      *
      * @param Mage_Eav_Model_Entity_Attribute_Abstract|Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      * @throws \InvalidArgumentException
-     * @return $this
      */
     protected function _saveAttributeValue(Mage_Catalog_Model_Abstract|\Maho\DataObject $object, \Mage_Eav_Model_Entity_Attribute_Abstract|false $attribute, mixed $value): static
     {
@@ -266,7 +264,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
     /**
      * Insert entity attribute value
-     * @return $this
      */
     #[\Override]
     protected function _insertAttribute(Maho\DataObject $object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): static
@@ -308,7 +305,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
 
     /**
      * Update entity attribute value
-     * @return $this
      */
     #[\Override]
     protected function _updateAttribute(Maho\DataObject $object, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?int $valueId, mixed $value): static
@@ -364,7 +360,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
      * Delete entity attribute values
      *
      * @param list<array{attribute_id: int, value_id: ?int}> $info
-     * @return $this
      */
     #[\Override]
     protected function _deleteAttributes(Maho\DataObject $object, string $table, array $info): static

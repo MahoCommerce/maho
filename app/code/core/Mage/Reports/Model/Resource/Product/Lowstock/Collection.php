@@ -60,7 +60,6 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Add catalog inventory stock item field to select
-     * @return $this
      */
     protected function _addInventoryItemFieldToSelect(string $field, ?string $alias = null): static
     {
@@ -143,7 +142,6 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
     /**
      * Add filter by product types from config
      * Only types witch has QTY parameter
-     * @return $this
      */
     public function filterByIsQtyProductTypes(): static
     {
@@ -155,7 +153,6 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Add Use Manage Stock Condition to collection
-     * @return $this
      */
     public function useManageStockFilter(int|string|null $storeId = null): static
     {
@@ -171,7 +168,6 @@ class Mage_Reports_Model_Resource_Product_Lowstock_Collection extends Mage_Repor
 
     /**
      * Add Notify Stock Qty Condition to collection
-     * @return $this
      */
     public function useNotifyStockQtyFilter(int|string|null $storeId = null): static
     {

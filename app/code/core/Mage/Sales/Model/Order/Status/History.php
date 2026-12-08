@@ -38,7 +38,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Set order object
-     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -60,7 +59,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
      * Notification flag
      *
      * @param bool|int|null $flag OPTIONAL (notification is not applicable by default)
-     * @return $this
      */
     public function setIsCustomerNotified(bool|int|null $flag = null): static
     {
@@ -112,7 +110,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
 
     /**
      * Set order again if required
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

@@ -43,7 +43,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search 
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->getChild('grid')->setIndex($this->getIndex())
             ->setFirstShow($this->getFirstShow());

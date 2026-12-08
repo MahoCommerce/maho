@@ -105,7 +105,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Set quote object associated with the cart
-     * @return $this
      */
     #[\Override]
     public function setQuote(Mage_Sales_Model_Quote $quote): static
@@ -116,7 +115,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Initialize cart quote state to be able use it on cart page
-     * @return $this
      */
     public function init(): static
     {
@@ -139,7 +137,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Convert order item to quote item
      *
      * @param float|null $qtyFlag if is null set product qty like in order
-     * @return $this
      */
     public function addOrderItem(?Mage_Sales_Model_Order_Item $orderItem, ?float $qtyFlag = null): static
     {
@@ -248,7 +245,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Adding products to cart by ids
      *
      * @param list<int|string> $productIds
-     * @return $this
      */
     public function addProductsByIds(array $productIds): static
     {
@@ -334,7 +330,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Update cart items information
      *
      * @param array<int, CartUpdateRow> $data the rows of the cart form by quote item ID
-     * @return $this
      */
     public function updateItems(array $data): static
     {
@@ -394,7 +389,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Save cart
-     * @return $this
      */
     public function save(): static
     {
@@ -422,7 +416,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Mark all quote items as deleted (empty shopping cart)
-     * @return $this
      */
     public function truncate(): static
     {

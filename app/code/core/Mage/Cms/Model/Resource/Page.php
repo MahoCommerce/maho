@@ -563,7 +563,6 @@ class Mage_Cms_Model_Resource_Page extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Set store model
-     * @return $this
      */
     public function setStore(?\Mage_Core_Model_Store $store): static
     {

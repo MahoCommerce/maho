@@ -26,7 +26,6 @@ class Mage_Adminhtml_Block_Promo_Catalog_Grid extends Mage_Adminhtml_Block_Widge
     /**
      * Add websites to catalog rules collection
      * Set collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -43,7 +42,6 @@ class Mage_Adminhtml_Block_Promo_Catalog_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Add grid columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

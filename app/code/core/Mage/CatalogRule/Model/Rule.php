@@ -373,7 +373,6 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Apply all price rules to product
-     * @return $this
      */
     public function applyAllRulesToProduct(int|Mage_Catalog_Model_Product $product): static
     {
@@ -482,7 +481,6 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Clean related cache types
-     * @return $this
      */
     protected function _cleanCache(): static
     {
@@ -497,7 +495,6 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
 
     /**
      * Clean the cache holding a single product's prices
-     * @return $this
      */
     protected function _cleanProductCache(Mage_Catalog_Model_Product $product): static
     {

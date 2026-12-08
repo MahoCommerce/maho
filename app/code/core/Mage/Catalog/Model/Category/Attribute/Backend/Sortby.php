@@ -66,7 +66,6 @@ class Mage_Catalog_Model_Category_Attribute_Backend_Sortby extends Mage_Eav_Mode
 
     /**
      * Before Attribute Save Process
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -85,9 +84,6 @@ class Mage_Catalog_Model_Category_Attribute_Backend_Sortby extends Mage_Eav_Mode
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function afterLoad(Maho\DataObject $object): static
     {

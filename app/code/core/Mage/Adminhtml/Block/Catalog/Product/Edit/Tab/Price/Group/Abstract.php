@@ -59,7 +59,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
 
     /**
      * Set form element instance
-     * @return $this
      */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {

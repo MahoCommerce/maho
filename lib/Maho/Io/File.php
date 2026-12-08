@@ -273,7 +273,6 @@ class File extends \Maho\Io
      * Used to set {@link _allowCreateFolders} value
      *
      * @access public
-     * @return $this
      */
     #[\Override]
     public function setAllowCreateFolders(bool $flag): static

@@ -15,7 +15,6 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Shipping extends Mage_Eav_M
 {
     /**
      * @param Mage_Customer_Model_Customer $object
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -29,7 +28,6 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Shipping extends Mage_Eav_M
 
     /**
      * @param Mage_Customer_Model_Customer $object
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static

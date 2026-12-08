@@ -69,7 +69,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Prepare collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -101,7 +100,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Add columns to grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

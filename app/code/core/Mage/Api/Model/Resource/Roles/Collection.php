@@ -26,7 +26,6 @@ class Mage_Api_Model_Resource_Roles_Collection extends Mage_Core_Model_Resource_
 
     /**
      * Init collection select
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static

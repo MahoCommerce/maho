@@ -70,7 +70,6 @@ class Mage_Adminhtml_Block_Notification_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare mass action
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static

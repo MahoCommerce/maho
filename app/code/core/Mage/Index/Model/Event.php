@@ -68,7 +68,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Specify process object
-     * @return $this
      */
     public function setProcess(?Mage_Index_Model_Process $process): static
     {
@@ -86,7 +85,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Specify namespace for old and new data
-     * @return $this
      */
     public function setDataNamespace(?string $namespace): static
     {
@@ -96,7 +94,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Reset old and new data arrays
-     * @return $this
      */
     public function resetData(): static
     {
@@ -114,7 +111,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      * Add process id to event object
      *
      * @param Mage_Index_Model_Process::EVENT_STATUS_* $status
-     * @return $this
      */
     public function addProcessId(int|string|null $processId, string $status = Mage_Index_Model_Process::EVENT_STATUS_NEW): static
     {
@@ -187,7 +183,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Clean new data, unset data for done processes
-     * @return $this
      */
     public function cleanNewData(): static
     {

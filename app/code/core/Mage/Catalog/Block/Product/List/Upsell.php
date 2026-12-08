@@ -30,9 +30,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
      */
     protected array $_itemLimits = [];
 
-    /**
-     * @return $this
-     */
     protected function _prepareData(): static
     {
         $product = Mage::registry('product');
@@ -72,9 +69,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _beforeToHtml(): static
     {
@@ -103,9 +97,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return ceil(count($this->getItemCollection()->getItems()) / $this->getColumnCount());
     }
 
-    /**
-     * @return $this
-     */
     public function setColumnCount(int|string $columns): static
     {
         if ((int) $columns > 0) {
@@ -136,7 +127,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     /**
      * Set how many items we need to show in upsell block
      * Notice: this parameter will be also applied
-     * @return $this
      */
     public function setItemLimit(?string $type, ?int $limit): static
     {

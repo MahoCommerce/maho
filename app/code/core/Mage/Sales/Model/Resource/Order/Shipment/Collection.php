@@ -35,7 +35,6 @@ class Mage_Sales_Model_Resource_Order_Shipment_Collection extends Mage_Sales_Mod
 
     /**
      * Used to emulate after load functionality for each item without loading them
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static

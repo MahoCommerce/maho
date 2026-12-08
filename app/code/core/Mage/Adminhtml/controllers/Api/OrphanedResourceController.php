@@ -15,9 +15,6 @@ class Mage_Adminhtml_Api_OrphanedResourceController extends Mage_Adminhtml_Contr
 {
     public const string ADMIN_RESOURCE = 'system/api/orphaned_resources';
 
-    /**
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

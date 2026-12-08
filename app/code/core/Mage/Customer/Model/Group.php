@@ -99,7 +99,6 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Processing data save after transaction commit
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static
@@ -184,7 +183,6 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Prepare customer group data
-     * @return $this
      */
     protected function _prepareData(): static
     {

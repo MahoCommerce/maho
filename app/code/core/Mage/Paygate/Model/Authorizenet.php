@@ -276,7 +276,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Set partial authorization last action state into session
-     * @return $this
      */
     public function setPartialAuthorizationLastActionState(string $state): static
     {
@@ -294,7 +293,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Unset partial authorization last action state in session
-     * @return $this
      */
     public function unsetPartialAuthorizationLastActionState(): static
     {
@@ -306,7 +304,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send authorize request to gateway
      *
      * @param  Mage_Sales_Model_Order_Payment $payment
-     * @return $this
      */
     #[\Override]
     public function authorize(\Maho\DataObject $payment, float $amount): static
@@ -332,7 +329,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send capture request to gateway
      *
      * @param Mage_Sales_Model_Order_Payment $payment
-     * @return $this
      */
     #[\Override]
     public function capture(\Maho\DataObject $payment, float $amount): static
@@ -356,7 +352,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Void the payment through gateway
      *
      * @param  Mage_Sales_Model_Order_Payment $payment
-     * @return $this
      */
     #[\Override]
     public function void(\Maho\DataObject $payment): static
@@ -391,7 +386,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Cancel the payment through gateway
      *
      * @param  Mage_Sales_Model_Order_Payment $payment
-     * @return $this
      */
     #[\Override]
     public function cancel(\Maho\DataObject $payment): static
@@ -404,7 +398,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      *
      * @param Mage_Sales_Model_Order_Payment $payment
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     public function refund(\Maho\DataObject $payment, float $requestedAmount): static
@@ -487,7 +480,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      *
      * @param self::REQUEST_TYPE_AUTH_* $requestType
      * @throws Mage_Core_Exception
-     * @return $this
      */
     protected function _place(Mage_Sales_Model_Order_Payment $payment, float $amount, string $requestType): static
     {
@@ -583,7 +575,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
      * Send request with new payment to gateway during partial authorization process
      *
      * @param self::REQUEST_TYPE_AUTH_* $requestType
-     * @return $this
      */
     protected function _partialAuthorization(Mage_Sales_Model_Order_Payment $payment, float $amount, string $requestType): static
     {
@@ -672,7 +663,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Send capture request to gateway for capture authorized transactions
-     * @return $this
      */
     protected function _preauthorizeCapture(Mage_Sales_Model_Order_Payment $payment, float $requestedAmount): static
     {
@@ -1353,7 +1343,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
 
     /**
      * Reset assigned data in payment info model
-     * @return $this
      */
     private function _clearAssignedData(Mage_Payment_Model_Info $payment): static
     {

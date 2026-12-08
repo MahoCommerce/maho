@@ -38,7 +38,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set item for render
-     * @return $this
      */
     public function setItem(Mage_Sales_Model_Quote_Item $item): static
     {
@@ -355,7 +354,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set qty mode to be strict or not
-     * @return $this
      */
     public function setQtyMode(bool $strict): static
     {
@@ -365,7 +363,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set ignore product URL rendering
-     * @return $this
      */
     public function setIgnoreProductUrl(bool $ignore = true): static
     {

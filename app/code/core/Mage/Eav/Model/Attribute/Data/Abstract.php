@@ -78,7 +78,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set Request scope
-     * @return $this
      */
     public function setRequestScope(?string $scope): static
     {
@@ -89,7 +88,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Set scope visibility
      * Search value only in scope or search value in scope and global
-     * @return $this
      */
     public function setRequestScopeOnly(bool $flag): static
     {
@@ -99,7 +97,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set entity instance
-     * @return $this
      */
     public function setEntity(Mage_Core_Model_Abstract $entity): static
     {
@@ -122,7 +119,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Set array of full extracted data
      *
      * @param array<string, mixed> $data The data of the entity, which the conditions of the attributes read
-     * @return $this
      */
     public function setExtractedData(array $data): static
     {
@@ -325,7 +321,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set is AJAX Request flag
-     * @return $this
      */
     public function setIsAjaxRequest(bool $flag = true): static
     {
@@ -389,7 +384,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Export attribute value to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     abstract public function compactValue(array|bool|float|int|string|null $value): static;
 
@@ -397,7 +391,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Restore attribute value from SESSION to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     abstract public function restoreValue(array|bool|float|int|string|null $value): static;
 

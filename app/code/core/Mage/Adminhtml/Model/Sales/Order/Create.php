@@ -125,7 +125,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Set validate data in import data flag
-     * @return $this
      */
     public function setIsValidate(bool $flag): static
     {
@@ -154,7 +153,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Initialize data for price rules
-     * @return $this
      */
     public function initRuleData(): static
     {
@@ -193,7 +191,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Quote saving
-     * @return $this
      */
     #[\Override]
     public function saveQuote(): static
@@ -232,7 +229,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Set quote object
-     * @return $this
      */
     #[\Override]
     public function setQuote(Mage_Sales_Model_Quote $quote): static
@@ -243,7 +239,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Initialize creation data from existing order
-     * @return $this
      */
     public function initFromOrder(Mage_Sales_Model_Order $order): static
     {
@@ -1390,7 +1385,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Set and validate Customer data
-     * @return $this
      */
     protected function _setCustomerData(Mage_Customer_Model_Customer $customer): static
     {
@@ -1419,7 +1413,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Prepare quote customer
-     * @return $this
      */
     public function _prepareCustomer(): static
     {
@@ -1574,7 +1567,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
 
     /**
      * Check the customer and the store of the order. Mage_Sales_Service_Order::validateQuote() checks the cart.
-     * @return $this
      */
     protected function _validate(): static
     {

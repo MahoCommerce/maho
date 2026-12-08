@@ -48,7 +48,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
 
     /**
      * Prepare form before rendering HTML
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

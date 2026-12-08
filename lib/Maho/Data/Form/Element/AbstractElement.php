@@ -115,7 +115,6 @@ abstract class AbstractElement extends AbstractForm
 
     /**
      * Add form element
-     * @return $this
      */
     #[\Override]
     public function addElement(AbstractElement $element, string|false $after = false): static
@@ -148,9 +147,6 @@ abstract class AbstractElement extends AbstractForm
         return $this->_form;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function setId(mixed $id): static
     {
@@ -174,9 +170,6 @@ abstract class AbstractElement extends AbstractForm
         return $name;
     }
 
-    /**
-     * @return $this
-     */
     public function setType(string $type): static
     {
         $this->_type = $type;
@@ -184,9 +177,6 @@ abstract class AbstractElement extends AbstractForm
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setForm(?AbstractForm $form): static
     {
         $this->_form = $form;
@@ -194,7 +184,7 @@ abstract class AbstractElement extends AbstractForm
     }
 
     #[\Override]
-    public function removeField(?string $elementId): self
+    public function removeField(?string $elementId): static
     {
         $this->getForm()->removeField($elementId);
         return parent::removeField($elementId);
@@ -208,9 +198,6 @@ abstract class AbstractElement extends AbstractForm
         return ['type', 'title', 'class', 'style', 'onclick', 'onchange', 'disabled', 'readonly', 'tabindex', 'autocomplete'];
     }
 
-    /**
-     * @return $this
-     */
     public function addClass(?string $class): static
     {
         $oldClass = $this->getClass();
@@ -220,7 +207,6 @@ abstract class AbstractElement extends AbstractForm
 
     /**
      * Remove CSS class
-     * @return $this
      */
     public function removeClass(string $class): static
     {
@@ -261,9 +247,6 @@ abstract class AbstractElement extends AbstractForm
         return $this->_escape((string) $value);
     }
 
-    /**
-     * @return $this
-     */
     public function setRenderer(RendererInterface $renderer): static
     {
         $this->_renderer = $renderer;
@@ -382,7 +365,6 @@ abstract class AbstractElement extends AbstractForm
      * Add specified values to element values
      *
      * @param string|int|array<array-key, string> $values
-     * @return $this
      */
     public function addElementValues(array|int|string|null $values, bool $overwrite = false): static
     {

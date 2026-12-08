@@ -20,7 +20,6 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * Assign data to info model instance
      *
      * @param \Maho\DataObject|array<string, mixed> $data
-     * @return $this
      */
     #[\Override]
     public function assignData(Maho\DataObject|array $data): static
@@ -45,7 +44,6 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
 
     /**
      * Prepare info instance for save
-     * @return $this
      */
     #[\Override]
     public function prepareSave(): static
@@ -64,7 +62,6 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      * Validate payment method information object
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     public function validate(): static

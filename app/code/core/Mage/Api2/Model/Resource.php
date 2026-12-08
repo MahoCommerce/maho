@@ -276,7 +276,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set request
-     * @return $this
      */
     public function setRequest(Mage_Api2_Model_Request $request): static
     {
@@ -302,7 +301,6 @@ abstract class Mage_Api2_Model_Resource
      * Set resource type
      *
      * @param string $resourceType
-     * @return $this
      */
     public function setResourceType(mixed $resourceType): static
     {
@@ -326,7 +324,6 @@ abstract class Mage_Api2_Model_Resource
      * Set API type
      *
      * @param string $apiType
-     * @return $this
      */
     public function setApiType(mixed $apiType): static
     {
@@ -434,7 +431,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set user type
-     * @return $this
      */
     public function setUserType(string $userType): static
     {
@@ -457,7 +453,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set API user
-     * @return $this
      */
     public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {
@@ -483,7 +478,6 @@ abstract class Mage_Api2_Model_Resource
      * Set route type
      *
      * @param self::ACTION_TYPE_* $actionType
-     * @return $this
      */
     public function setActionType(mixed $actionType): static
     {
@@ -509,7 +503,6 @@ abstract class Mage_Api2_Model_Resource
      * Set operation
      *
      * @param self::OPERATION_* $operation
-     * @return $this
      */
     public function setOperation(string $operation): static
     {
@@ -590,7 +583,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Add non-critical error
-     * @return $this
      */
     protected function _error(string $message, int $code): static
     {
@@ -600,7 +592,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Add success message
-     * @return $this
      */
     protected function _successMessage(string $message, int $code, array $params = []): static
     {
@@ -610,7 +601,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Add error message
-     * @return $this
      */
     protected function _errorMessage(string $message, int $code, array $params = []): static
     {
@@ -620,7 +610,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set navigation parameters and apply filters from URL params
-     * @return $this
      */
     final protected function _applyCollectionModifiers(\Maho\Data\Collection\Db $collection): static
     {
@@ -662,7 +651,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Validate filter data and apply it to collection if possible
-     * @return $this
      */
     protected function _applyFilter(\Maho\Data\Collection\Db $collection): static
     {
@@ -765,7 +753,6 @@ abstract class Mage_Api2_Model_Resource
 
     /**
      * Set 'returnData' flag
-     * @return $this
      */
     public function setReturnData(bool $flag): static
     {

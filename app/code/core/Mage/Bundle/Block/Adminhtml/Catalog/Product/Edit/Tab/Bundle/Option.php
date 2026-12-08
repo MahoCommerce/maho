@@ -71,9 +71,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return $this->toHtml();
     }
 
-    /**
-     * @return $this
-     */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
@@ -90,9 +87,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return !Mage::app()->isSingleStoreMode();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {

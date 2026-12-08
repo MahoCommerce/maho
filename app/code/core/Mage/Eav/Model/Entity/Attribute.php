@@ -118,7 +118,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
 
     /**
      * Load entity_attribute_id into $this by $this->attribute_set_id
-     * @return $this
      */
     public function loadEntityAttributeIdBySet(): static
     {

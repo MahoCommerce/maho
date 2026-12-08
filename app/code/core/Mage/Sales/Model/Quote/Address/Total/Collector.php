@@ -107,7 +107,6 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
 
     /**
      * Initialize total models configuration and objects
-     * @return $this
      */
     #[\Override]
     protected function _initModels(): static
@@ -125,7 +124,6 @@ class Mage_Sales_Model_Quote_Address_Total_Collector extends Mage_Sales_Model_Co
 
     /**
      * Initialize retrievers array
-     * @return $this
      */
     protected function _initRetrievers(): static
     {

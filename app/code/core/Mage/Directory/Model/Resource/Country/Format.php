@@ -18,7 +18,6 @@ class Mage_Directory_Model_Resource_Country_Format extends Mage_Core_Model_Resou
 
     /**
      * Initialize unique fields
-     * @return $this
      */
     #[\Override]
     protected function _initUniqueFields(): static

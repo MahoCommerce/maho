@@ -26,7 +26,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Set store scope
-     * @return $this
      */
     public function setStore(int|string|\Mage_Core_Model_Store|null $store): static
     {
@@ -36,7 +35,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
 
     /**
      * Set store scope
-     * @return $this
      */
     public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
@@ -165,7 +163,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
     /**
      * @param array<string, DbValue> $valueInfo a row of the attribute values select, with the entity ID, the
      *     attribute ID, the value and the store_value of the store, which is null when the store has no value
-     * @return $this
      */
     #[\Override]
     protected function _setItemAttributeValue(array $valueInfo): static
@@ -193,7 +190,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
      * Adding join statement to collection select instance
      *
      * @param list<string> $condition the SQL conditions of the join
-     * @return $this
      */
     #[\Override]
     protected function _joinAttributeToSelect(string $method, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, string $tableAlias, array $condition, string|int|null $fieldCode, Maho\Db\Expr|string $fieldAlias): static

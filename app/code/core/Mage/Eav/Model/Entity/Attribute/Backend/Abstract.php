@@ -48,7 +48,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
 
     /**
      * Set attribute instance
-     * @return $this
      */
     public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
     {
@@ -211,7 +210,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * After load method
      *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     #[\Override]
     public function afterLoad(Maho\DataObject $object): static
@@ -223,7 +222,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * Before save method
      *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -240,7 +238,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * After save method
      *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static
@@ -252,7 +250,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * Before delete method
      *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
     public function beforeDelete(Maho\DataObject $object): static
@@ -264,7 +261,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
      * After delete method
      *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
     public function afterDelete(Maho\DataObject $object): static

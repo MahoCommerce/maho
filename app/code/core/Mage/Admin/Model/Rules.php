@@ -41,7 +41,6 @@ class Mage_Admin_Model_Rules extends Mage_Core_Model_Abstract
 
     /**
      * Save rules relations to the database
-     * @return $this
      */
     public function saveRel(): static
     {

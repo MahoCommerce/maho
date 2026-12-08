@@ -10,9 +10,6 @@
 
 class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 {
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {

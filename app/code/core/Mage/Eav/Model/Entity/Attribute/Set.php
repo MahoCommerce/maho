@@ -34,7 +34,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
 
     /**
      * Init attribute set from skeleton (another attribute set)
-     * @return $this
      */
     public function initFromSkeleton(int $skeletonId): static
     {
@@ -82,7 +81,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * group that the editor added is not a number.
      *
      * @param SetTree $data
-     * @return $this
      */
     public function organizeData(array $data): static
     {
@@ -176,7 +174,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * Add set info to attributes
      *
      * @param array<Mage_Eav_Model_Entity_Attribute_Abstract|int|string> $attributes
-     * @return $this
      */
     public function addSetInfo(string|Mage_Eav_Model_Entity_Type $entityType, array $attributes, ?int $setId = null): static
     {

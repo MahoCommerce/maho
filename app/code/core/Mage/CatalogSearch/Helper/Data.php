@@ -242,7 +242,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Add Note message
-     * @return $this
      */
     public function addNoteMessage(string $message): static
     {

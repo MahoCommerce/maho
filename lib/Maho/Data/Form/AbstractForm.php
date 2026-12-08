@@ -45,9 +45,6 @@ abstract class AbstractForm extends \Maho\DataObject
         parent::__construct($attributes);
     }
 
-    /**
-     * @return $this
-     */
     public function addType(string $type, string $className): static
     {
         $this->_types[$type] = $className;
@@ -64,7 +61,6 @@ abstract class AbstractForm extends \Maho\DataObject
 
     /**
      * Disable elements
-     * @return $this
      */
     public function setReadonly(bool $readonly, bool $useDisabled = false): static
     {
@@ -83,7 +79,6 @@ abstract class AbstractForm extends \Maho\DataObject
 
     /**
      * Add form element
-     * @return $this
      */
     public function addElement(AbstractElement $element, string|false $after = false): static
     {
@@ -122,10 +117,7 @@ abstract class AbstractForm extends \Maho\DataObject
         return $element;
     }
 
-    /**
-     * @return $this
-     */
-    public function removeField(?string $elementId): self
+    public function removeField(?string $elementId): static
     {
         $this->getElements()->remove($elementId);
         return $this;

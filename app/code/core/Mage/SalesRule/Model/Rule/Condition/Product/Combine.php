@@ -53,7 +53,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Add an attribute condition to the conditions group
-     * @return $this
      */
     protected function _addAttributeToConditionGroup(string $conditionType, string $conditionModel, string $attributeCode, string $attributeLabel): static
     {
@@ -86,7 +85,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * CHeck whether the product attribute information exists and initialize it if missing
-     * @return $this
      */
     protected function _initializeProductAttributesInfo(): static
     {
@@ -165,7 +163,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Collect all validated attributes
-     * @return $this
      */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static

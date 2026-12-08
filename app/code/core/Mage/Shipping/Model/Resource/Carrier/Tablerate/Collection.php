@@ -36,7 +36,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
 
     /**
      * Initialize select, add country iso3 code and region name
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -65,7 +64,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
 
     /**
      * Add website filter to collection
-     * @return $this
      */
     public function setWebsiteFilter(int $websiteId): static
     {
@@ -74,7 +72,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
 
     /**
      * Add condition name (code) filter to collection
-     * @return $this
      */
     public function setConditionFilter(string $conditionName): static
     {
@@ -83,7 +80,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate_Collection extends Mage_Cor
 
     /**
      * Add country filter to collection
-     * @return $this
      */
     public function setCountryFilter(string $countryId): static
     {

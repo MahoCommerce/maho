@@ -237,7 +237,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Load customer by email
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function loadByEmail(string $customerEmail): static
     {
@@ -249,7 +248,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Processing object before save data
      *
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -267,7 +265,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Change customer password
-     * @return $this
      */
     public function changePassword(#[\SensitiveParameter]
         string $newPassword): static
@@ -278,7 +275,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Set time when password was changed to invalidate other sessions
-     * @return $this
      */
     public function setPasswordCreatedAt(int $time): static
     {
@@ -314,7 +310,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Add address to address collection
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function addAddress(Mage_Customer_Model_Address $address): static
     {
@@ -420,7 +415,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Set plain and hashed password
-     * @return $this
      */
     public function setPassword(#[\SensitiveParameter] string $password): static
     {
@@ -612,7 +606,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Send email with new account related information
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function sendNewAccountEmail(string $type = 'registered', string $backUrl = '', int|string $storeId = '0', #[\SensitiveParameter] ?string $password = null): static
     {
@@ -656,7 +649,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Send email with new customer password
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function sendPasswordReminderEmail(): static
     {
@@ -679,7 +671,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Send info email about changed password or email
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function sendChangedPasswordOrEmail(): static
     {
@@ -702,7 +693,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Send the link that confirms the new email $newEmail to $newEmail. $token is the plain token of the link, which
      * works for $hours hours.
-     * @return $this
      */
     public function sendEmailChangeConfirmation(
         string $newEmail,
@@ -734,7 +724,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * @param string $template configuration path of email template
      * @param string $sender configuration path of email identity
      * @param array{customer?: Mage_Customer_Model_Customer, back_url?: string, new_email?: string, link_url?: string, link_hours?: int, token?: string} $templateParams
-     * @return $this
      */
     protected function _sendEmailTemplate(string $template, string $sender, array $templateParams = [], int|string|null $storeId = null, ?string $customerEmail = null): static
     {
@@ -762,7 +751,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      *
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     public function sendPasswordResetConfirmationEmail(): static
     {
@@ -800,7 +788,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Send the email with the link to set a password. With $isNew, send the welcome email of a new account.
      * Without $storeId, send it from the current store. The admin store sends from a store of the website.
-     * @return $this
      */
     public function sendPasswordLinkEmail(bool $isNew = false, ?int $storeId = null): static
     {
@@ -1036,7 +1023,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Set store to customer
-     * @return $this
      */
     public function setStore(Mage_Core_Model_Store $store): static
     {
@@ -1400,7 +1386,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Unset subscription
-     * @return $this
      */
     public function unsetSubscription(): static
     {
@@ -1419,7 +1404,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Add error
-     * @return $this
      */
     public function addError(string $error): static
     {
@@ -1439,7 +1423,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Reset errors array
-     * @return $this
      */
     public function resetErrors(): static
     {
@@ -1529,7 +1512,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Reset all model data
-     * @return $this
      */
     public function reset(): static
     {
@@ -1550,7 +1532,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Set is deleteable flag
-     * @return $this
      */
     public function setIsDeleteable(bool $value): static
     {
@@ -1568,7 +1549,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Set is readonly flag
-     * @return $this
      */
     public function setIsReadonly(bool $value): static
     {
@@ -1637,7 +1617,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * carries the link, see sendPasswordResetConfirmationEmail().
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function changeResetPasswordLinkToken(string $newResetPasswordLinkToken): static
     {
@@ -1659,7 +1638,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * Stores new reset password link customer Id
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function changeResetPasswordLinkCustomerId(string $newResetPasswordLinkCustomerId): static
     {
@@ -1711,7 +1689,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
 
     /**
      * Clean password's validation data (password, password_confirmation)
-     * @return $this
      */
     public function cleanPasswordsValidationData(): static
     {

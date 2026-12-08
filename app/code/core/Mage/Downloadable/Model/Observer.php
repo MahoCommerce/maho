@@ -31,7 +31,6 @@ class Mage_Downloadable_Model_Observer
 
     /**
      * Save data from order to purchased links
-     * @return $this
      */
     #[Maho\Config\Observer('sales_order_item_save_commit_after')]
     public function saveDownloadableOrderItem(\Maho\Event\Observer $observer): static
@@ -110,7 +109,6 @@ class Mage_Downloadable_Model_Observer
 
     /**
      * Set checkout session flag if order has downloadable product(s)
-     * @return $this
      */
     #[Maho\Config\Observer('checkout_type_onepage_save_order_after', area: 'frontend')]
     public function setHasDownloadableProducts(Maho\Event\Observer $observer): static
@@ -135,7 +133,6 @@ class Mage_Downloadable_Model_Observer
 
     /**
      * Set status of link
-     * @return $this
      */
     #[Maho\Config\Observer('sales_order_save_commit_after')]
     public function setLinkStatus(Maho\Event\Observer $observer): static
@@ -236,7 +233,6 @@ class Mage_Downloadable_Model_Observer
 
     /**
      * Check is allowed guest checkout if quote contain downloadable product(s)
-     * @return $this
      */
     #[Maho\Config\Observer('checkout_allow_guest')]
     public function isAllowedGuestCheckout(\Maho\Event\Observer $observer): static
@@ -265,7 +261,6 @@ class Mage_Downloadable_Model_Observer
 
     /**
      * Initialize product options renderer with downloadable specific params
-     * @return $this
      */
     #[Maho\Config\Observer('product_option_renderer_init', area: 'frontend')]
     public function initOptionRenderer(\Maho\Event\Observer $observer): static

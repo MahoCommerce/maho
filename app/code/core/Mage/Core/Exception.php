@@ -13,9 +13,6 @@ class Mage_Core_Exception extends Exception
     /** @var array<string, list<Mage_Core_Model_Message_Abstract>> */
     protected array $_messages = [];
 
-    /**
-     * @return $this
-     */
     public function addMessage(Mage_Core_Model_Message_Abstract $message): static
     {
         $this->_messages[$message->getType()] ??= [];
@@ -40,7 +37,6 @@ class Mage_Core_Exception extends Exception
 
     /**
      * Set or append a message to existing one
-     * @return $this
      */
     public function setMessage(string $message, bool $append = false): static
     {

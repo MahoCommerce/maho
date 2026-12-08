@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Api_User_Edit_Tabs extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->addTab('main_section', [
             'label'     => Mage::helper('adminhtml')->__('User Info'),

@@ -20,7 +20,6 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
     protected ?string $_idFieldName    = 'link_id';
     /**
      * Add downloads summary grouping by product
-     * @return $this
      */
     public function addSummary(): static
     {

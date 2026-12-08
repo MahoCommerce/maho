@@ -124,7 +124,6 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
      * Save cache
      *
      * @param list<string>|null $tags
-     * @return $this
      */
     #[\Override]
     public function saveCache(?array $tags = null): static

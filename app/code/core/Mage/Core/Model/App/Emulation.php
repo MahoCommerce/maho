@@ -72,7 +72,6 @@ class Mage_Core_Model_App_Emulation
 
     /**
      * @param \Maho\DataObject $initialEnvironmentInfo the result of startEnvironmentEmulation()
-     * @return $this
      */
     #[\Deprecated(message: 'use Mage_Core_Model_App::emulate()', since: '27.1')]
     public function stopEnvironmentEmulation(\Maho\DataObject $initialEnvironmentInfo): static

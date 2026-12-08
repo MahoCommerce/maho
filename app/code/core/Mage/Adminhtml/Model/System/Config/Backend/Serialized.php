@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Model_System_Config_Backend_Serialized extends Mage_Core_Model_Config_Data
 {
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _afterLoad(): static
     {

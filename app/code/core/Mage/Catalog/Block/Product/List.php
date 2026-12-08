@@ -106,7 +106,7 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
      * another block (was problem with search result)
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $toolbar = $this->getToolbarBlock();
 
@@ -172,9 +172,6 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
         return $this->getChildHtml('toolbar');
     }
 
-    /**
-     * @return $this
-     */
     public function setCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
         $this->_productCollection = $collection;
@@ -207,7 +204,6 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
 
     /**
      * Prepare Sort By fields from Category Data
-     * @return $this
      */
     public function prepareSortableFieldsByCategory(Mage_Catalog_Model_Category $category): static
     {

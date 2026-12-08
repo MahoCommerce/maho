@@ -380,7 +380,6 @@ class Mage_Core_Model_Resource
 
     /**
      * Set mapped table name
-     * @return $this
      */
     public function setMappedTableName(string $tableName, string $mappedName): static
     {
@@ -425,9 +424,6 @@ class Mage_Core_Model_Resource
         #return Mage::app()->loadCache(self::AUTO_UPDATE_CACHE_KEY);
     }
 
-    /**
-     * @return $this
-     */
     public function setAutoUpdate(int $value): static
     {
         #Mage::app()->saveCache($value, self::AUTO_UPDATE_CACHE_KEY);

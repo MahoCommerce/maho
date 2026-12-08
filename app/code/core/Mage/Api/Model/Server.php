@@ -52,7 +52,6 @@ class Mage_Api_Model_Server
      *
      * @param string $adapter Adapter name
      * @param string $handler Handler name
-     * @return $this
      */
     public function init(Mage_Api_Controller_Action $controller, string $adapter = 'default', string $handler = 'default'): static
     {
@@ -68,7 +67,6 @@ class Mage_Api_Model_Server
      *
      * @param string $adapterCode Adapter code
      * @param string $handler OPTIONAL Handler name (if not specified, it will be found from config)
-     * @return $this
      */
     public function initialize(mixed $adapterCode, mixed $handler = null): static
     {

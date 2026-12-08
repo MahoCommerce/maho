@@ -27,7 +27,6 @@ class Mage_Api2_Model_Dispatcher
      * Instantiate resource class, set parameters to the instance, run resource internal dispatch method
      *
      * @throws Mage_Api2_Exception
-     * @return $this
      */
     public function dispatch(Mage_Api2_Model_Request $request, Mage_Api2_Model_Response $response): static
     {
@@ -81,7 +80,6 @@ class Mage_Api2_Model_Dispatcher
 
     /**
      * Set API user object
-     * @return $this
      */
     public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {

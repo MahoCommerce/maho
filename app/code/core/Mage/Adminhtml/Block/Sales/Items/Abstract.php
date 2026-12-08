@@ -42,7 +42,6 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
 
     /**
      * Add item renderer
-     * @return $this
      */
     public function addItemRender(string $type, string $block, string $template): static
     {

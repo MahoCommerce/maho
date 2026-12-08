@@ -144,9 +144,6 @@ class Mage_Adminhtml_Block_Customer_Grid extends Mage_Adminhtml_Block_Widget_Gri
         return parent::_prepareColumns();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareMassaction(): static
     {

@@ -22,7 +22,6 @@ class Mage_Sales_Block_Order_Comments extends Mage_Core_Block_Template
 
     /**
      * Sets comments parent model instance
-     * @return $this
      */
     public function setEntity(Mage_Sales_Model_Abstract $entity): static
     {

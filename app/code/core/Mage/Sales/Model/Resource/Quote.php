@@ -178,7 +178,6 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
 
     /**
      * Subtract product from all quotes quantities
-     * @return $this
      */
     public function substractProductFromQuotes(Mage_Catalog_Model_Product $product): static
     {

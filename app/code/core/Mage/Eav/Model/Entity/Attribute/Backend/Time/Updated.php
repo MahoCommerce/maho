@@ -12,7 +12,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Updated extends Mage_Eav_Mode
 {
     /**
      * Set modified date
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -23,7 +22,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Time_Updated extends Mage_Eav_Mode
 
     /**
      * Convert update date after load
-     * @return $this
      */
     #[\Override]
     public function afterLoad(Maho\DataObject $object): static

@@ -27,7 +27,6 @@ class Mage_Catalog_Block_Category_View extends Mage_Core_Block_Template
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

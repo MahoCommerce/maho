@@ -13,8 +13,8 @@ class Mage_Core_Block_Profiler extends Mage_Core_Block_Abstract
     #[\Override]
     protected function _toHtml(): string
     {
-        if (!$this->_beforeToHtml()
-            || !Mage::getStoreConfig('dev/debug/profiler')
+        $this->_beforeToHtml();
+        if (!Mage::getStoreConfig('dev/debug/profiler')
             || !Mage::helper('core')->isDevAllowed()
         ) {
             return '';

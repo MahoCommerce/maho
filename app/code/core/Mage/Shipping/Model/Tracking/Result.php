@@ -18,7 +18,6 @@ class Mage_Shipping_Model_Tracking_Result
 
     /**
      * Reset tracking
-     * @return $this
      */
     public function reset(): static
     {
@@ -38,7 +37,6 @@ class Mage_Shipping_Model_Tracking_Result
 
     /**
      * Add a tracking to the result
-     * @return $this
      */
     public function append(Mage_Shipping_Model_Tracking_Result|Mage_Shipping_Model_Tracking_Result_Abstract $result): static
     {

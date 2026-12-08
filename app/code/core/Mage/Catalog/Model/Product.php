@@ -311,7 +311,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @throws Mage_Eav_Model_Entity_Attribute_Exception when the backend of an attribute refuses its value
      * @throws Mage_Core_Exception_Input when a date range starts after it ends
-     * @return $this
      */
     public function validate(): static
     {
@@ -409,7 +408,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Set Price calculation flag
-     * @return $this
      */
     public function setPriceCalculation(bool $calculate = true): static
     {
@@ -461,7 +459,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @param Mage_Catalog_Model_Product_Type_Abstract $instance  Product type instance
      * @param bool                                     $singleton Whether instance is singleton
-     * @return $this
      */
     public function setTypeInstance(Mage_Catalog_Model_Product_Type_Abstract $instance, bool $singleton = false): static
     {
@@ -631,9 +628,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return (bool) $this->_stockItem;
     }
 
-    /**
-     * @return $this
-     */
     public function setStockItem(Mage_CatalogInventory_Model_Stock_Item $stockItem): static
     {
         $this->_stockItem = $stockItem;
@@ -771,7 +765,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Load product options if they exists
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -858,7 +851,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * This func is equal to magic 'setFinalPrice()', but added as a separate func, because in cart with bundle
      * products it's called very often in Item->getProduct(). So removing chain of magic with more cpu consuming
      * algorithms gives nice optimization boost.
-     * @return $this
      */
     public function setFinalPrice(?float $price): static
     {
@@ -1398,7 +1390,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Set is duplicable flag
-     * @return $this
      */
     public function setIsDuplicable(bool $value): static
     {
@@ -1604,7 +1595,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Delete product
-     * @return $this
      */
     #[\Override]
     public function delete(): static
@@ -1696,7 +1686,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Add option to array of product options
-     * @return $this
      */
     public function addOption(Mage_Catalog_Model_Product_Option $option): static
     {
@@ -1888,7 +1877,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Reset all model data
-     * @return $this
      */
     public function reset(): static
     {
@@ -1914,7 +1902,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Remove model object related cache
-     * @return $this
      */
     #[\Override]
     public function cleanModelCache(): static
@@ -1982,7 +1969,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Prepare product custom options.
      * To be sure that all product custom options does not has ID and has product instance
-     * @return $this
      */
     public function prepareCustomOptions(): static
     {
@@ -1997,7 +1983,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Clearing references on product
-     * @return $this
      */
     #[\Override]
     protected function _clearReferences(): static
@@ -2008,7 +1993,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Clearing product's data
-     * @return $this
      */
     #[\Override]
     protected function _clearData(): static
@@ -2042,7 +2026,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Clearing references to product from product's options
-     * @return $this
      */
     protected function _clearOptionReferences(): static
     {
@@ -2080,7 +2063,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Callback function which called after transaction commit in resource model
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

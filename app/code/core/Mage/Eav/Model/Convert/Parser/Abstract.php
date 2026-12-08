@@ -51,9 +51,6 @@ abstract class Mage_Eav_Model_Convert_Parser_Abstract extends Mage_Dataflow_Mode
         return Mage::app()->getStore($storeId ?: 0)->getCode();
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeSets(int $entityTypeId): static
     {
         $attributeSetCollection = Mage::getResourceModel('eav/entity_attribute_set_collection')

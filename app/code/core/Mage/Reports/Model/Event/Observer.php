@@ -24,7 +24,6 @@ class Mage_Reports_Model_Event_Observer
      * Abstract Event obeserver logic
      *
      * Save event
-     * @return $this
      */
     protected function _event(int $eventTypeId, int $objectId, ?int $subjectId = null, int $subtype = 0): static
     {
@@ -53,7 +52,6 @@ class Mage_Reports_Model_Event_Observer
 
     /**
      * Customer login action
-     * @return $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend')]
     public function customerLogin(\Maho\Event\Observer $observer): static
@@ -79,7 +77,6 @@ class Mage_Reports_Model_Event_Observer
 
     /**
      * Customer logout processing
-     * @return $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend')]
     public function customerLogout(\Maho\Event\Observer $observer): static
@@ -98,7 +95,6 @@ class Mage_Reports_Model_Event_Observer
 
     /**
      * View Catalog Product action
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_controller_product_view', area: 'frontend')]
     public function catalogProductView(\Maho\Event\Observer $observer): static
@@ -121,7 +117,6 @@ class Mage_Reports_Model_Event_Observer
      * Remove Product from Compare Products action
      *
      * Reset count of compared products cache
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_compare_remove_product', area: 'frontend')]
     public function catalogProductCompareRemoveProduct(\Maho\Event\Observer $observer): static
@@ -137,7 +132,6 @@ class Mage_Reports_Model_Event_Observer
      * Remove All Products from Compare Products
      *
      * Reset count of compared products cache
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_compare_item_collection_clear', area: 'frontend')]
     public function catalogProductCompareClear(\Maho\Event\Observer $observer): static
@@ -153,7 +147,6 @@ class Mage_Reports_Model_Event_Observer
      * Add Product to Compare Products List action
      *
      * Reset count of compared products cache
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_compare_add_product', area: 'frontend')]
     public function catalogProductCompareAddProduct(\Maho\Event\Observer $observer): static
@@ -174,7 +167,6 @@ class Mage_Reports_Model_Event_Observer
 
     /**
      * Add product to shopping cart action
-     * @return $this
      */
     #[Maho\Config\Observer('sales_quote_item_save_before', area: 'frontend')]
     public function checkoutCartAddProduct(\Maho\Event\Observer $observer): static
@@ -193,7 +185,6 @@ class Mage_Reports_Model_Event_Observer
 
     /**
      * Add product to wishlist action
-     * @return $this
      */
     #[Maho\Config\Observer('wishlist_add_product', area: 'frontend')]
     public function wishlistAddProduct(\Maho\Event\Observer $observer): static
@@ -210,7 +201,6 @@ class Mage_Reports_Model_Event_Observer
 
     /**
      * Share customer wishlist action
-     * @return $this
      */
     #[Maho\Config\Observer('wishlist_share', area: 'frontend')]
     public function wishlistShare(\Maho\Event\Observer $observer): static
@@ -229,7 +219,6 @@ class Mage_Reports_Model_Event_Observer
      * Clean events by old visitors
      *
      * @see Global Log Clean Settings
-     * @return $this
      */
     #[Maho\Config\Observer('log_log_clean_after')]
     public function eventClean(\Maho\Event\Observer $observer): static

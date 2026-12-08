@@ -33,7 +33,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Declare Shipment instance
-     * @return $this
      */
     public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
@@ -51,7 +50,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Declare order item instance
-     * @return $this
      */
     public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
@@ -83,7 +81,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
      * Declare qty
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function setQty(?float $qty): static
     {
@@ -108,7 +105,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Applying qty to order item
-     * @return $this
      */
     public function register(): static
     {
@@ -120,10 +116,8 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Reverting qty from order item
-     *
-     * @return $this
      */
-    public function cancel(): self
+    public function cancel(): static
     {
         $this->getOrderItem()->setQtyShipped(
             $this->getOrderItem()->getQtyShipped() - $this->getQty(),
@@ -133,7 +127,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Before object save
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

@@ -39,36 +39,24 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
         $this->_init('catalog/product_link');
     }
 
-    /**
-     * @return $this
-     */
     public function useRelatedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_RELATED);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function useGroupedLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_GROUPED);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function useUpSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_UPSELL);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function useCrossSellLinks(): static
     {
         $this->setLinkTypeId(self::LINK_TYPE_CROSSSELL);
@@ -132,7 +120,6 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
 
     /**
      * Save grouped product relation links
-     * @return $this
      */
     public function saveGroupedLinks(Mage_Catalog_Model_Product $product): static
     {

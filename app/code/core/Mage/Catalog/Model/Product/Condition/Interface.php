@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 interface Mage_Catalog_Model_Product_Condition_Interface
 {
-    /**
-     * @return $this
-     */
     public function applyToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static;
 
     public function getIdsSelect(\Maho\Db\Adapter\AdapterInterface|false $dbAdapter): string|Maho\Db\Select;

@@ -40,9 +40,6 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
         ];
     }
 
-    /**
-     * @return $this
-     */
     public function setCopyright(string $copyright): static
     {
         $this->_copyright = $copyright;

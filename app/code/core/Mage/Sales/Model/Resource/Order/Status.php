@@ -99,7 +99,6 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
 
     /**
      * Assign order status to order state
-     * @return $this
      */
     public function assignState(?string $status, string $state, bool $isDefault): static
     {
@@ -123,7 +122,6 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
 
     /**
      * Unassign order status from order state
-     * @return $this
      */
     public function unassignState(?string $status, string $state): static
     {

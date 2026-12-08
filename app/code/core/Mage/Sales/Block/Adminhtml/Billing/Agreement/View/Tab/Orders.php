@@ -21,7 +21,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
 
     /**
      * Prepare related orders collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -88,7 +87,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
 
     /**
      * Disable massaction in grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static

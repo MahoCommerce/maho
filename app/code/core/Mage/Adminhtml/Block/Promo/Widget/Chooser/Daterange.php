@@ -74,7 +74,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
 
     /**
      * Target element ID setter
-     * @return $this
      */
     public function setTargetElementId(string $value): static
     {
@@ -84,7 +83,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
 
     /**
      * Range values setter
-     * @return $this
      */
     public function setRangeValues(string $from, string $to): static
     {
@@ -95,7 +93,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
     /**
      * Range values setter, string implementation.
      * Automatically attempts to split the string by delimiter
-     * @return $this
      */
     public function setRangeValue(string $delimitedString): static
     {
@@ -107,7 +104,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
 
     /**
      * Range delimiter setter
-     * @return $this
      */
     public function setRangeDelimiter(string $value): static
     {

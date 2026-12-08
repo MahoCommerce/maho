@@ -56,7 +56,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Set element's HTML ID
-     * @return $this
      */
     #[\Override]
     public function setId(mixed $id): static
@@ -69,7 +68,6 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      * Set element's HTML title
      *
      * @param string $title Title
-     * @return $this
      */
     public function setTitle(string $title): static
     {
@@ -109,9 +107,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
     #[\Override]
     protected function _toHtml(): string
     {
-        if (!$this->_beforeToHtml()) {
-            return '';
-        }
+        $this->_beforeToHtml();
 
         $html = '<select name="' . $this->escapeHtml((string) $this->getName()) . '" id="' . $this->escapeHtml((string) $this->getId())
             . '" class="' . $this->escapeHtml((string) $this->getClass()) . '" title="' . $this->escapeHtml((string) $this->getTitle()) . '" '

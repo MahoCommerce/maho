@@ -16,9 +16,6 @@ class Mage_Bundle_Model_Resource_Option extends Mage_Core_Model_Resource_Db_Abst
         $this->_init('bundle/option', 'option_id');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
@@ -58,7 +55,6 @@ class Mage_Bundle_Model_Resource_Option extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * After delete process
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(Mage_Core_Model_Abstract $object): static

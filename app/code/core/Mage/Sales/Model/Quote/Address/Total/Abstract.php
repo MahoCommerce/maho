@@ -60,7 +60,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Collect totals process.
-     * @return $this
      */
     public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
@@ -75,7 +74,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Add the totals of this collector to $address
-     * @return $this
      */
     public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {

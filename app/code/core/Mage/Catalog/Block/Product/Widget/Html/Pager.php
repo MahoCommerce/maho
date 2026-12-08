@@ -93,7 +93,6 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
      * Connect collection to paging
      *
      * @param Maho\Data\Collection\Db|null $collection
-     * @return $this
      */
     #[\Override]
     public function setCollection(?Maho\Data\Collection $collection): static
@@ -232,7 +231,6 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Initialize frame data, such as frame start, frame start etc.
-     * @return $this
      */
     #[\Override]
     protected function _initFrame(): static

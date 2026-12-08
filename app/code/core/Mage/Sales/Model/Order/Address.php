@@ -35,7 +35,6 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Set order
-     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -56,7 +55,6 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Before object save manipulations
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

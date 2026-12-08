@@ -62,7 +62,6 @@ class Mage_Reports_Model_Event extends Mage_Core_Model_Abstract
 
     /**
      * Clean events (visitors)
-     * @return $this
      */
     public function clean(): static
     {

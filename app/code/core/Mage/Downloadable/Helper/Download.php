@@ -227,7 +227,6 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
      * An absolute path inside the local media/downloadable directory, as earlier releases passed, still works.
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function setResource(?string $resourceFile, string $linkType = self::LINK_TYPE_FILE): static
     {

@@ -38,7 +38,6 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
      * Set back redirect url to response
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     protected function _goBack(): static
     {

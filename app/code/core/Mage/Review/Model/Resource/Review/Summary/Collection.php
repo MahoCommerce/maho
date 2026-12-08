@@ -39,7 +39,6 @@ class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Co
 
     /**
      * Add store filter
-     * @return $this
      */
     public function addStoreFilter(?int $storeId): static
     {

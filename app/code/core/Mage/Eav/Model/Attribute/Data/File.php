@@ -176,7 +176,6 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      *
      * @param InputValue $value
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     public function compactValue(array|string|int|float|bool|null $value): static
@@ -237,7 +236,6 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * Restore attribute value from SESSION to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     #[\Override]
     public function restoreValue(array|string|int|float|bool|null $value): static

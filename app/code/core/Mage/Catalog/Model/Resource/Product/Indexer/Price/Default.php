@@ -34,7 +34,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Set Product Type code
-     * @return $this
      */
     #[\Override]
     public function setTypeId(string $typeCode): static
@@ -57,7 +56,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Set Product Type Composite flag
-     * @return $this
      */
     #[\Override]
     public function setIsComposite(bool $flag): static
@@ -125,7 +123,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Prepare final price temporary index table
-     * @return $this
      */
     protected function _prepareDefaultFinalPriceTable(): static
     {
@@ -145,7 +142,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
      * Prepare products default final price in temporary index table
      *
      * @param array<int>|null $entityIds the product IDs to index, or null for all products
-     * @return $this
      */
     protected function _prepareFinalPriceData(?array $entityIds = null): static
     {
@@ -316,7 +312,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Prepare table structure for custom option temporary aggregation data
-     * @return $this
      */
     protected function _prepareCustomOptionAggregateTable(): static
     {
@@ -326,7 +321,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Prepare table structure for custom option prices data
-     * @return $this
      */
     protected function _prepareCustomOptionPriceTable(): static
     {
@@ -336,7 +330,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Apply custom option minimal and maximal price to temporary final price index table
-     * @return $this
      */
     protected function _applyCustomOption(): static
     {
@@ -556,7 +549,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Default extends Mage_Cat
 
     /**
      * Mode Final Prices index to primary temporary index table
-     * @return $this
      */
     protected function _movePriceDataToIndexTable(): static
     {

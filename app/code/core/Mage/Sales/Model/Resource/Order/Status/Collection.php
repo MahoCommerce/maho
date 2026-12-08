@@ -62,7 +62,6 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
      * add state code filter to collection
      *
      * @param string|list<string>|null $state
-     * @return $this
      */
     public function addStateFilter(string|array|null $state): static
     {
@@ -73,7 +72,6 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
 
     /**
      * add status code filter to collection
-     * @return $this
      */
     public function addStatusFilter(string $status): static
     {
@@ -84,7 +82,6 @@ class Mage_Sales_Model_Resource_Order_Status_Collection extends Mage_Core_Model_
 
     /**
      * Define label order
-     * @return $this
      */
     public function orderByLabel(string $dir = 'ASC'): static
     {

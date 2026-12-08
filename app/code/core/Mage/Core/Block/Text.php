@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
 {
-    /**
-     * @return $this
-     */
     public function setText(?string $text): static
     {
         $this->setData('text', $text);
@@ -38,9 +35,7 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
     #[\Override]
     protected function _toHtml(): string
     {
-        if (!$this->_beforeToHtml()) {
-            return '';
-        }
+        $this->_beforeToHtml();
 
         return $this->getText() ?? '';
     }

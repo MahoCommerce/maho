@@ -200,7 +200,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Save product website relations
-     * @return $this
      */
     protected function _saveWebsiteIds(Mage_Catalog_Model_Product $product): static
     {
@@ -246,7 +245,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Save product category relations
-     * @return $this
      */
     protected function _saveCategories(\Maho\DataObject $object): static
     {
@@ -554,7 +552,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Duplicate product store values
-     * @return $this
      */
     public function duplicate(int|string|null $oldId, int|string|null $newId): static
     {

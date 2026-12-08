@@ -55,10 +55,8 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
      * With is_force_check set, a dedupe key derived from entity, event, body,
      * and recipients makes re-dispatching a no-op while an identical message
      * is still pending (replaces the old wasEmailQueued() check).
-     *
-     * @return $this
      */
-    public function addMessageToQueue(): self
+    public function addMessageToQueue(): static
     {
         if (empty($this->_recipients) || empty($this->_recipients[0])) {
             $error = Mage::helper('core')->__('Message recipients data must be set.');
@@ -128,7 +126,6 @@ class Mage_Core_Model_Email_Queue extends \Maho\DataObject
 
     /**
      * Clean recipients data from object
-     * @return $this
      */
     public function clearRecipients(): static
     {

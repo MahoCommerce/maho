@@ -18,7 +18,6 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Clean logs
-     * @return $this
      */
     public function clean(Mage_Log_Model_Log $object): static
     {
@@ -41,7 +40,6 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Clean visitors table
-     * @return $this
      */
     protected function _cleanVisitors(int $time): static
     {
@@ -90,7 +88,6 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Clean customer table
-     * @return $this
      */
     protected function _cleanCustomers(int $time): static
     {
@@ -189,7 +186,6 @@ class Mage_Log_Model_Resource_Log extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Clean url table
-     * @return $this
      */
     protected function _cleanUrls(): static
     {

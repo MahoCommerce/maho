@@ -30,9 +30,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
         $this->_init('newsletter/queue');
     }
 
-    /**
-     * @return $this
-     */
     public function addTemplateInfo(): static
     {
         $this->getSelect()->joinLeft(
@@ -46,7 +43,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 
     /**
      * Adds subscribers info to selelect
-     * @return $this
      */
     protected function _addSubscriberInfoToSelect(): static
     {
@@ -132,7 +128,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 
     /**
      * Joines subscribers information
-     * @return $this
      */
     public function addSubscribersInfo(): static
     {
@@ -203,7 +198,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 
     /**
      * Add filter by only ready for sending item
-     * @return $this
      */
     public function addOnlyForSendingFilter(): static
     {
@@ -218,7 +212,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 
     /**
      * Add filter by only not sent items
-     * @return $this
      */
     public function addOnlyUnsentFilter(): static
     {

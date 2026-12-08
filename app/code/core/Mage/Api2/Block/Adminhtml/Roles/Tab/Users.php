@@ -32,7 +32,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static

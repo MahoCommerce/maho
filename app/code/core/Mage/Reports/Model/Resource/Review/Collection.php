@@ -10,9 +10,6 @@
 
 class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Resource_Review_Collection
 {
-    /**
-     * @return $this
-     */
     public function addProductFilter(int|string $productId): static
     {
         $this->addFieldToFilter('entity_pk_value', ['eq' => (int) $productId]);

@@ -99,7 +99,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Set lower and upper limit for algorithm
-     * @return $this
      */
     public function setLimits(float|string|null $lowerLimit = null, float|string|null $upperLimit = null): static
     {
@@ -145,7 +144,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Set prices statistics
-     * @return $this
      */
     public function setStatistics(float $min, float $max, float $standardDeviation, int $count): static
     {
@@ -172,7 +170,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Set prices model
-     * @return $this
      */
     public function setPricesModel(Mage_Catalog_Model_Layer_Filter_Price $pricesModel): static
     {

@@ -18,7 +18,6 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Prepare global layout
      * Add renderers to \Maho\Data\Form
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

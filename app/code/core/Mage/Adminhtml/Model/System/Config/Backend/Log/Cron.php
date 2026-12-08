@@ -14,7 +14,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Log_Cron extends Mage_Core_Mode
 
     /**
      * Cron settings after save
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static

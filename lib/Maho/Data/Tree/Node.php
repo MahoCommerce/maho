@@ -62,7 +62,6 @@ class Node extends \Maho\DataObject
 
     /**
      * Set node id field name
-     * @return $this
      */
     public function setIdField(string $idField): static
     {
@@ -80,7 +79,6 @@ class Node extends \Maho\DataObject
 
     /**
      * Set node tree object
-     * @return $this
      */
     public function setTree(Tree $tree): static
     {
@@ -123,9 +121,6 @@ class Node extends \Maho\DataObject
         return $this->_childNodes->count() > 0;
     }
 
-    /**
-     * @return $this
-     */
     public function setLevel(?int $level): static
     {
         $this->setData('level', $level);
@@ -134,7 +129,6 @@ class Node extends \Maho\DataObject
 
     /**
      * @param string|null $path The ids of the node and its parents, such as 1/2/5
-     * @return $this
      */
     public function setPathId(?string $path): static
     {
@@ -187,36 +181,24 @@ class Node extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function appendChild(?\Maho\Data\Tree\Node $prevNode = null): static
     {
         $this->_tree->appendChild($this, $prevNode);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function moveTo(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): static
     {
         $this->_tree->moveNodeTo($this, $parentNode, $prevNode);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function copyTo(\Maho\Data\Tree\Node $parentNode, ?\Maho\Data\Tree\Node $prevNode = null): static
     {
         $this->_tree->copyNodeTo($this, $parentNode, $prevNode);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function removeChild(\Maho\Data\Tree\Node $childNode): static
     {
         $this->_childNodes->delete($childNode);

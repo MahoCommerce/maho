@@ -32,7 +32,7 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->setTemplate('newsletter/queue/edit.phtml');
 

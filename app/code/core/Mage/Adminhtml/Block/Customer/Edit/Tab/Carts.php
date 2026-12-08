@@ -12,7 +12,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Carts extends Mage_Adminhtml_Block_
 {
     /**
      * Add shopping cart grid of each website
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

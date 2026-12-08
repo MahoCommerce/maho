@@ -20,7 +20,6 @@ class Mage_Reports_Model_Resource_Customer_Orders_Collection extends Mage_Report
     }
     /**
      * Join fields
-     * @return $this
      */
     protected function _joinFields(string $from = '', string $to = ''): static
     {

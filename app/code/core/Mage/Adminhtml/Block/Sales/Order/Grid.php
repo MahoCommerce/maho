@@ -144,7 +144,6 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
      * Add link to RSS feed when enabled for filtered store-view
      *
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     public function addRssFeedLink(): static
     {
@@ -166,9 +165,6 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareMassaction(): static
     {

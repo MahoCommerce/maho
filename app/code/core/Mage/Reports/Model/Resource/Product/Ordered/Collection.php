@@ -12,7 +12,6 @@ class Mage_Reports_Model_Resource_Product_Ordered_Collection extends Mage_Report
 {
     /**
      * Join fields
-     * @return $this
      */
     #[\Override]
     protected function _joinFields(string $from = '', string $to = ''): static

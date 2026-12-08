@@ -87,7 +87,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
      * Load wishlist by customer
      *
      * @param bool $create Create wishlist if don't exists
-     * @return $this
      */
     public function loadByCustomer(int|Mage_Customer_Model_Customer|null $customer, bool $create = false): static
     {
@@ -141,7 +140,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Declare wishlist store model
-     * @return $this
      */
     public function setStore(Mage_Core_Model_Store $store): static
     {
@@ -182,7 +180,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Set random sharing code
-     * @return $this
      */
     public function generateSharingCode(): static
     {
@@ -221,7 +218,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Set customer id
-     * @return $this
      */
     public function setCustomerId(?int $customerId): static
     {
@@ -360,7 +356,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Mark all wishlist items as deleted (empty wishlist)
-     * @return $this
      */
     public function removeAllItems(): static
     {
@@ -376,7 +371,6 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
 
     /**
      * Adding item to wishlist
-     * @return $this
      */
     public function addItem(Mage_Wishlist_Model_Item $item): static
     {

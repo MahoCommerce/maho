@@ -148,7 +148,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Send email id payment was failed
-     * @return $this
      */
     public function sendPaymentFailedEmail(Mage_Sales_Model_Quote $checkout, string $message, string $checkoutType = 'onepage'): static
     {

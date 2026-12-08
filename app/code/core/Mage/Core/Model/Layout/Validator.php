@@ -80,10 +80,8 @@ class Mage_Core_Model_Layout_Validator
 
     /**
      * Initialize messages templates with translating
-     *
-     * @return $this
      */
-    protected function _initMessageTemplates(): self
+    protected function _initMessageTemplates(): static
     {
         if (!$this->_messageTemplates) {
             $this->_messageTemplates = [

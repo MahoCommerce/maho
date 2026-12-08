@@ -99,7 +99,6 @@ class Filesystem extends Collection
     /**
      * Allowed dirs mask setter
      * Set empty to not filter
-     * @return $this
      */
     public function setDirsFilter(string $regex): static
     {
@@ -110,7 +109,6 @@ class Filesystem extends Collection
     /**
      * Allowed files mask setter
      * Set empty to not filter
-     * @return $this
      */
     public function setFilesFilter(string $regex): static
     {
@@ -121,7 +119,6 @@ class Filesystem extends Collection
     /**
      * Disallowed files mask setter
      * Set empty value to not use this filter
-     * @return $this
      */
     public function setDisallowedFilesFilter(string $regex): static
     {
@@ -131,7 +128,6 @@ class Filesystem extends Collection
 
     /**
      * Set whether to collect dirs
-     * @return $this
      */
     public function setCollectDirs(bool $value): static
     {
@@ -141,7 +137,6 @@ class Filesystem extends Collection
 
     /**
      * Set whether to collect files
-     * @return $this
      */
     public function setCollectFiles(bool $value): static
     {
@@ -151,7 +146,6 @@ class Filesystem extends Collection
 
     /**
      * Set whether to collect recursively
-     * @return $this
      */
     public function setCollectRecursively(bool $value): static
     {
@@ -161,7 +155,6 @@ class Filesystem extends Collection
 
     /**
      * Set whether to collect children directory count
-     * @return $this
      */
     public function setCollectSubdirCount(bool $value): static
     {
@@ -171,7 +164,6 @@ class Filesystem extends Collection
 
     /**
      * Target directory setter. Adds directory to be scanned
-     * @return $this
      */
     public function addTargetDir(string $value): static
     {
@@ -186,7 +178,6 @@ class Filesystem extends Collection
     /**
      * Set whether to collect directories before files
      * Works *before* sorting.
-     * @return $this
      */
     public function setDirsFirst(bool $value): static
     {
@@ -239,7 +230,6 @@ class Filesystem extends Collection
 
     /**
      * Launch data collecting
-     * @return $this
      */
     #[\Override]
     public function loadData(bool $printQuery = false, bool $logQuery = false): static
@@ -336,7 +326,6 @@ class Filesystem extends Collection
      * Currently supports only sorting by one column
      *
      * @param   array<mixed>|string|null $field
-     * @return $this
      */
     #[\Override]
     public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
@@ -376,7 +365,6 @@ class Filesystem extends Collection
      *     array  $row         - a generated row (before generaring varien objects)
      *
      * @param string $type 'and'|'or'
-     * @return $this
      */
     public function addCallbackFilter(string $field, mixed $value, string $type, callable $callback, bool $isInverted = false): static
     {
@@ -444,7 +432,6 @@ class Filesystem extends Collection
      * @param array<string, mixed>|string|int|float|bool|null $cond a value, or the values by operator ('eq', 'in', 'from', ...)
      * @param string $type 'and' | 'or'
      * @see \Maho\Data\Collection\Db::addFieldToFilter()
-     * @return $this
      */
     public function addFieldToFilter(string $field, array|string|int|float|bool|null $cond, string $type = 'and'): static
     {
@@ -521,7 +508,6 @@ class Filesystem extends Collection
 
     /**
      * Prepare a bracket into filters
-     * @return $this
      */
     protected function _addFilterBracket(string $bracket = '(', bool $isAnd = true): static
     {

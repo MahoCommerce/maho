@@ -29,7 +29,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
 
     /**
      * Load attribute options
-     * @return $this
      */
     #[\Override]
     public function loadAttributeOptions(): static
@@ -73,7 +72,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
 
     /**
      * Load operator options
-     * @return $this
      */
     #[\Override]
     public function loadOperatorOptions(): static
@@ -98,7 +96,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
 
     /**
      * Collect validated attributes
-     * @return $this
      */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static

@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Cms_Page_Edit_Tabs extends Mage_Adminhtml_Block_Widge
      * Page Information tab shows the attributes of the first group, so that group has no tab.
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $groups = Mage::getResourceSingleton('cms/page')->getCustomAttributeGroups();
         array_shift($groups);

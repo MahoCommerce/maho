@@ -19,9 +19,6 @@ class Mage_Adminhtml_Block_Permissions_Variable_Grid extends Mage_Adminhtml_Bloc
         $this->setUseAjax();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {

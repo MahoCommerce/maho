@@ -20,7 +20,6 @@ class Mage_SalesRule_Model_Resource_Report_Rule_Updatedat extends Mage_SalesRule
 
     /**
      * Aggregate Coupons data by order updated at
-     * @return $this
      */
     #[\Override]
     public function aggregate(DateTime|DateTimeImmutable|string|int|null $from = null, DateTime|DateTimeImmutable|string|int|null $to = null): static

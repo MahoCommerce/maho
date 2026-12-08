@@ -62,7 +62,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
 
     /**
      * Load attribute options
-     * @return $this
      */
     #[\Override]
     public function loadAttributeOptions(): static
@@ -75,7 +74,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
 
     /**
      * Load value options
-     * @return $this
      */
     #[\Override]
     public function loadValueOptions(): static
@@ -89,7 +87,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
 
     /**
      * Load operator options
-     * @return $this
      */
     #[\Override]
     public function loadOperatorOptions(): static

@@ -132,7 +132,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Subtract quote item quantity
-     * @return $this
      */
     public function subtractQty(?float $qty): static
     {
@@ -152,7 +151,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add quantity process
-     * @return $this
      */
     public function addQty(float $qty): static
     {
@@ -220,7 +218,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
      * Setter for customer group id
      *
      * @param int $value Value of customer group id
-     * @return $this
      */
     public function setCustomerGroupId(int $value): static
     {
@@ -577,7 +574,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add join for catalog in stock field to product collection
-     * @return $this
      */
     public function addCatalogInventoryToProductCollection(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
@@ -587,7 +583,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add error to Quote Item
-     * @return $this
      */
     protected function _addQuoteItemError(
         Mage_Sales_Model_Quote_Item $item,
@@ -604,7 +599,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Before save prepare process
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -687,7 +681,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Add product data to stock item
-     * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {
@@ -752,7 +745,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Reset model data
-     * @return $this
      */
     public function reset(): static
     {
@@ -764,7 +756,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set whether index events should be processed immediately
-     * @return $this
      */
     public function setProcessIndexEvents(bool $process = true): static
     {
@@ -774,7 +765,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
 
     /**
      * Callback function which called after transaction commit in resource model
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

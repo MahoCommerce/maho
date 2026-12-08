@@ -16,7 +16,6 @@ class Mage_Adminhtml_Cms_Wysiwyg_ImagesController extends Mage_Adminhtml_Control
 
     /**
      * Init storage
-     * @return $this
      */
     protected function _initAction(): static
     {
@@ -367,7 +366,6 @@ class Mage_Adminhtml_Cms_Wysiwyg_ImagesController extends Mage_Adminhtml_Control
 
     /**
      * Save current path in session
-     * @return $this
      */
     #[\Deprecated(message: 'since 25.7.0 current path is no longer stored in session')]
     protected function _saveSessionCurrentPath(): static

@@ -64,7 +64,6 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 
     /**
      * Load/Reload Website collection
-     * @return $this
      */
     protected function _loadWebsiteCollection(): static
     {
@@ -74,7 +73,6 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 
     /**
      * Load/Reload Group collection
-     * @return $this
      */
     protected function _loadGroupCollection(): static
     {
@@ -89,7 +87,6 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 
     /**
      * Load/Reload Store collection
-     * @return $this
      */
     protected function _loadStoreCollection(): static
     {
@@ -398,7 +395,6 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Load/Reload collection(s) by type
      * Allowed types: website, group, store or null for all
-     * @return $this
      */
     public function reload(?string $type = null): static
     {
@@ -450,7 +446,6 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
 
     /**
      * Specify whether to show admin-scope options
-     * @return $this
      */
     public function setIsAdminScopeAllowed(bool $value): static
     {

@@ -22,7 +22,6 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
 
     /**
      * Add rule to filter
-     * @return $this
      */
     public function addRuleToFilter(Mage_SalesRule_Model_Rule|int $rule): static
     {
@@ -50,7 +49,6 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
 
     /**
      * Filter collection to be filled with auto-generated coupons only
-     * @return $this
      */
     public function addGeneratedCouponsFilter(): static
     {

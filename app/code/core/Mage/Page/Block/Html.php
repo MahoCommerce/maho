@@ -88,9 +88,6 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
         return Mage::getStoreConfig('sales/identity/address');
     }
 
-    /**
-     * @return $this
-     */
     public function setHeaderTitle(?string $title): static
     {
         $this->_title = (string) $title;
@@ -104,7 +101,6 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
 
     /**
      * Add CSS class to page body tag
-     * @return $this
      */
     public function addBodyClass(string $className): static
     {
@@ -136,7 +132,6 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function setTheme(string $theme): static
     {

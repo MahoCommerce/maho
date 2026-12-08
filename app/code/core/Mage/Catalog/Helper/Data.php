@@ -53,7 +53,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Set a specified store ID value
-     * @return $this
      */
     public function setStoreId(?int $store): static
     {

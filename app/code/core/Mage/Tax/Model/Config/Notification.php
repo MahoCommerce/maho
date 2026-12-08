@@ -56,7 +56,6 @@ class Mage_Tax_Model_Config_Notification extends Mage_Core_Model_Config_Data
 
     /**
      * Reset flag for showing tax notifications
-     * @return $this
      */
     protected function _resetNotificationFlag(string $path): static
     {

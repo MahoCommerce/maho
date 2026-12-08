@@ -23,7 +23,6 @@ class Mage_Cms_Model_Resource_Page_Service extends Mage_Core_Model_Resource_Db_A
      * to prevent duplication of url keys
      *
      * Resolved $byLinkTable can be provided when restoring links from some backup table
-     * @return $this
      */
     public function unlinkConflicts(int $fromStoreId, int $byStoreId, ?string $byLinkTable = null): static
     {

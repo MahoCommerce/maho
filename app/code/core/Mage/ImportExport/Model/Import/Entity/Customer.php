@@ -209,7 +209,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Delete customers.
-     * @return $this
      */
     protected function _deleteCustomers(): static
     {
@@ -253,7 +252,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize customer attributes.
-     * @return $this
      */
     protected function _initAttributes(): static
     {
@@ -278,7 +276,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize customer groups.
-     * @return $this
      */
     protected function _initCustomerGroups(): static
     {
@@ -290,7 +287,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize existent customers data.
-     * @return $this
      */
     protected function _initCustomers(): static
     {
@@ -307,7 +303,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize stores hash.
-     * @return $this
      */
     protected function _initStores(): static
     {
@@ -319,7 +314,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Initialize website values.
-     * @return $this
      */
     protected function _initWebsites(): static
     {
@@ -332,7 +326,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
 
     /**
      * Gather and save information about customer entities.
-     * @return $this
      */
     protected function _saveCustomers(): static
     {

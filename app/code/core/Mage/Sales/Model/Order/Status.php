@@ -29,7 +29,6 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
      * Assign order status to particular state
      *
      * @param ?bool $isDefault make the status as default one for state
-     * @return $this
      */
     public function assignState(?string $state, ?bool $isDefault = false): static
     {
@@ -46,7 +45,6 @@ class Mage_Sales_Model_Order_Status extends Mage_Core_Model_Abstract
 
     /**
      * Unassigns order status from particular state
-     * @return $this
      */
     public function unassignState(?string $state): static
     {

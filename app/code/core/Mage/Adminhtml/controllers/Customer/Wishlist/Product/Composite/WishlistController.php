@@ -29,7 +29,6 @@ class Mage_Adminhtml_Customer_Wishlist_Product_Composite_WishlistController exte
 
     /**
      * Loads wishlist and wishlist item
-     * @return $this
      */
     protected function _initData(): static
     {
@@ -58,7 +57,6 @@ class Mage_Adminhtml_Customer_Wishlist_Product_Composite_WishlistController exte
 
     /**
      * Ajax handler to response configuration fieldset of composite product in customer's wishlist
-     * @return $this
      */
     #[Maho\Config\Route('/admin/customer_wishlist_product_composite_wishlist/configure')]
     public function configureAction(): static

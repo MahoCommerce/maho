@@ -40,7 +40,6 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
 
     /**
      * Fill array of options by item and product
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static

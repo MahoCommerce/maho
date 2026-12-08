@@ -50,7 +50,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * @param array<string, mixed>|Mage_Core_Model_Layout_Element $urlParams the route parameters for getUrl(), an empty element in layout XML arrives as an object
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $liParams
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $aParams
-     * @return $this
      */
     public function addLink(
         false|string|null $label,
@@ -84,7 +83,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Add link into collection
-     * @return $this
      */
     protected function _addIntoPosition(\Maho\DataObject $link, ?int $position): static
     {
@@ -99,7 +97,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Add block to link list
-     * @return $this
      */
     public function addLinkBlock(string $blockName): static
     {
@@ -113,7 +110,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Remove Link block by blockName
-     * @return $this
      */
     public function removeLinkBlock(string $blockName): static
     {
@@ -127,7 +123,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Removes link by url
-     * @return $this
      */
     public function removeLinkByUrl(string $url): static
     {
@@ -191,7 +186,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Set first/last
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         if (!empty($this->_links)) {
             array_first($this->_links)->setIsFirst(true);

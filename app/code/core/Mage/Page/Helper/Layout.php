@@ -15,7 +15,6 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
 
     /**
      * Apply page layout handle
-     * @return $this
      */
     public function applyHandle(string $pageLayout): static
     {
@@ -35,7 +34,6 @@ class Mage_Page_Helper_Layout extends Mage_Core_Helper_Abstract
     /**
      * Apply page layout template
      * (for old design packages)
-     * @return $this
      */
     public function applyTemplate(?string $pageLayout = null): static
     {

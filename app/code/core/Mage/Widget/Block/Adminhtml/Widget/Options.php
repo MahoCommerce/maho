@@ -27,7 +27,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Options extends Mage_Adminhtml_Block_Wi
      *
      * widget_type must be set in data before
      * widget_values may be set before to render element values
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

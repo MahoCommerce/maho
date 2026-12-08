@@ -29,7 +29,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Check feed for modification
-     * @return $this
      */
     public function checkUpdate(): static
     {
@@ -88,7 +87,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Set last update time (now)
-     * @return $this
      */
     public function setLastUpdate(): static
     {

@@ -18,7 +18,6 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
 
     /**
      * Method to run before save
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
@@ -50,7 +49,6 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
 
     /**
      * Method to run after save
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -166,7 +164,6 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
 
     /**
      * Method to run after load
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static

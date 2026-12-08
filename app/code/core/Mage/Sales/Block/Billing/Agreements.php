@@ -29,7 +29,6 @@ class Mage_Sales_Block_Billing_Agreements extends Mage_Core_Block_Template
 
     /**
      * Set Billing Agreement instance
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

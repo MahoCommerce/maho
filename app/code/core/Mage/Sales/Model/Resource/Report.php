@@ -17,7 +17,6 @@ class Mage_Sales_Model_Resource_Report extends Mage_Core_Model_Resource_Db_Abstr
 
     /**
      * Set main table and idField
-     * @return $this
      */
     public function init(string $table, string $field = 'id'): static
     {

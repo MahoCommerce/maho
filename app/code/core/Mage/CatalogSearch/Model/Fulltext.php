@@ -67,7 +67,6 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
      *
      * @param int|null $storeId Store View Id
      * @param list<int>|null $productId the product IDs, or null for all products
-     * @return $this
      */
     public function cleanIndex(?int $storeId = null, ?array $productId = null): static
     {
@@ -77,7 +76,6 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
 
     /**
      * Reset search results cache
-     * @return $this
      */
     public function resetSearchResults(): static
     {
@@ -87,7 +85,6 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
 
     /**
      * Prepare results for query
-     * @return $this
      */
     public function prepareResult(?Mage_CatalogSearch_Model_Query $query = null): static
     {

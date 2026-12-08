@@ -12,7 +12,6 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
 {
     /**
      * Add product to Compare List
-     * @return $this
      */
     public function addProduct(int|Mage_Catalog_Model_Product $product): static
     {
@@ -33,7 +32,6 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
      * Add products to compare list
      *
      * @param list<int> $productIds
-     * @return $this
      */
     public function addProducts(array $productIds): static
     {
@@ -53,7 +51,6 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
 
     /**
      * Remove product from compare list
-     * @return $this
      */
     public function removeProduct(Mage_Catalog_Model_Product|int $product): static
     {
@@ -71,7 +68,6 @@ class Mage_Catalog_Model_Product_Compare_List extends \Maho\DataObject
 
     /**
      * Add visitor and customer data to compare item
-     * @return $this
      */
     protected function _addVisitorToItem(Mage_Catalog_Model_Product_Compare_Item $item): static
     {

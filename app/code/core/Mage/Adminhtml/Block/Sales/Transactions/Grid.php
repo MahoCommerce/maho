@@ -31,7 +31,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Grid extends Mage_Adminhtml_Block_
 
     /**
      * Prepare collection for grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static

@@ -12,7 +12,6 @@ class Mage_Sales_Model_Resource_Order_Shipment_Attribute_Backend_Child extends M
 {
     /**
      * Performed before data is saved
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static

@@ -116,7 +116,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Prepare static entity fields
-     * @return $this
      */
     protected function _prepareStaticFields(): static
     {
@@ -128,7 +127,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Init select
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -230,7 +228,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @see self::_getConditionSql for $condition
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
      * @param int|string|SqlCondition|null $condition
-     * @return $this
      */
     public function addAttributeToFilter(array|int|Mage_Eav_Model_Entity_Attribute_Interface|string|null $attribute, array|bool|float|int|string|null $condition = null, string $joinType = 'inner'): static
     {
@@ -277,7 +274,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Add attribute to sort order
-     * @return $this
      */
     public function addAttributeToSort(?string $attribute, string $dir = self::SORT_ORDER_ASC): static
     {
@@ -343,7 +339,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @param   array<string>|string|integer $attribute
      * @param   bool|string $joinType flag for joining attribute
-     * @return $this
      */
     public function addAttributeToSelect(array|false|int|string|null $attribute, bool|string $joinType = false): static
     {
@@ -385,9 +380,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addEntityTypeToSelect(string $entityType, string $prefix): static
     {
         $this->_selectEntityTypes[$entityType] = [
@@ -398,7 +390,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Add field to static
-     * @return $this
      */
     public function addStaticField(string $field): static
     {
@@ -415,7 +406,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * For some functions like SUM use groupByAttribute.
      *
      * @param string|array<string> $attribute
-     * @return $this
      */
     public function addExpressionAttributeToSelect(string $alias, string|Maho\Db\Expr $expression, string|array $attribute): static
     {
@@ -464,7 +454,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Groups results by specified attribute
      *
      * @param string|list<string> $attribute
-     * @return $this
      */
     public function groupByAttribute(string|array $attribute): static
     {
@@ -527,7 +516,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param string $joinType inner|left
      * @throws Mage_Core_Exception
      * @throws Mage_Eav_Exception
-     * @return $this
      */
     public function joinAttribute(string $alias, string|Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?string $bind, ?string $filter = null, string $joinType = 'inner', ?int $storeId = null): static
     {
@@ -612,7 +600,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param string $bind 'PK(country_id)=FK(shipping_country_id)'
      * @param string|array<string, int|string|SqlCondition|null>|null $cond "{{table}}.language_code='en'" OR ['language_code'=>'en']
      * @param string $joinType 'left'
-     * @return $this
      */
     public function joinField(string $alias, string $table, string $field, string $bind, array|string|null $cond = null, string $joinType = 'inner'): static
     {
@@ -673,7 +660,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * @param array<string, string|Maho\Db\Expr>|string $table
      * @param array<int|string, string|Maho\Db\Expr>|null $fields
      * @param string|array<string, int|string|SqlCondition|null>|null $cond
-     * @return $this
      */
     public function joinTable(array|string $table, string $bind, ?array $fields = null, array|string|null $cond = null, string $joinType = 'inner'): static
     {
@@ -741,7 +727,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Remove an attribute from selection list
-     * @return $this
      */
     public function removeAttributeToSelect(string|int|null $attribute = null): static
     {
@@ -755,7 +740,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Set collection page start and records to show
-     * @return $this
      */
     public function setPage(?int $pageNum, ?int $pageSize): static
     {
@@ -862,7 +846,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * If the imported items already exist, update the data for existing objects
      *
      * @param iterable<array<string, mixed>> $arr
-     * @return $this
      */
     public function importFromArray(iterable $arr): static
     {
@@ -907,7 +890,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Set row id field name
-     * @return $this
      */
     public function setRowIdFieldName(string $fieldName): static
     {
@@ -918,7 +900,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Load entities records into items
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function _loadEntities(bool $printQuery = false, bool $logQuery = false): static
     {
@@ -950,7 +931,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @throws Mage_Core_Exception
      * @throws Mage_Eav_Exception
-     * @return $this
      */
     public function _loadAttributes(bool $printQuery = false, bool $logQuery = false): static
     {
@@ -1041,7 +1021,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @param   array<string, DbValue> $valueInfo
      * @throws Mage_Eav_Exception
-     * @return $this
      */
     protected function _setItemAttributeValue(array $valueInfo): static
     {
@@ -1125,7 +1104,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      *
      * @param   bool|string $joinType inner|left
      * @throws  Mage_Eav_Exception
-     * @return $this
      */
     protected function _addAttributeJoin(string|int|null $attributeCode, bool|string $joinType = 'inner'): static
     {
@@ -1207,7 +1185,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      * Adding join statement to collection select instance
      *
      * @param   list<string> $condition
-     * @return $this
      */
     protected function _joinAttributeToSelect(string $method, Mage_Eav_Model_Entity_Attribute_Abstract $attribute, string $tableAlias, array $condition, string|int|null $fieldCode, Maho\Db\Expr|string $fieldAlias): static
     {
@@ -1288,7 +1265,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Treat "order by" items as attributes to sort
-     * @return $this
      */
     #[\Override]
     protected function _renderOrders(): static
@@ -1303,18 +1279,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     }
 
     /**
-     * After load method
-     * @return $this
-     */
-    #[\Override]
-    protected function _afterLoad(): static
-    {
-        return $this;
-    }
-
-    /**
      * Remove the loaded items, so the next load() reads the entities and their attribute values again
-     * @return $this
      */
     #[\Override]
     public function clear(): static
@@ -1325,7 +1290,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
 
     /**
      * Reset collection
-     * @return $this
      */
     #[\Override]
     protected function _reset(): static

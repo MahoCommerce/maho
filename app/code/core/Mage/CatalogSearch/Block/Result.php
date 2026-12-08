@@ -80,7 +80,6 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Set search available list orders
-     * @return $this
      */
     public function setListOrders(): static
     {
@@ -103,7 +102,6 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Set available view mode
-     * @return $this
      */
     public function setListModes(): static
     {
@@ -116,7 +114,6 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Set Search Result collection
-     * @return $this
      */
     public function setListCollection(): static
     {

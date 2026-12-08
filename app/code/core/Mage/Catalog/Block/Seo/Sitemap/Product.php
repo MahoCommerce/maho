@@ -20,7 +20,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Product extends Mage_Catalog_Block_Seo_Site
 {
     /**
      * Initialize products collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

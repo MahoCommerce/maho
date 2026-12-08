@@ -109,7 +109,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set current store
-     * @return $this
      */
     public function setStore(Mage_Core_Model_Store|string|int $store): static
     {
@@ -119,7 +118,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set entity instance
-     * @return $this
      */
     public function setEntity(Mage_Core_Model_Abstract $entity): static
     {
@@ -132,7 +130,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set entity type instance
-     * @return $this
      */
     public function setEntityType(int|Mage_Eav_Model_Entity_Type|string|null $entityType): static
     {
@@ -142,7 +139,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set form code
-     * @return $this
      */
     public function setFormCode(string $formCode): static
     {
@@ -347,7 +343,6 @@ abstract class Mage_Eav_Model_Form
      * Compact data array to current entity
      *
      * @param array<string, InputValue> $data
-     * @return $this
      */
     public function compactData(array $data): static
     {
@@ -368,7 +363,6 @@ abstract class Mage_Eav_Model_Form
      * Restore data array from SESSION to current entity
      *
      * @param array<string, InputValue> $data
-     * @return $this
      */
     public function restoreData(array $data): static
     {
@@ -405,7 +399,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Restore entity original data
-     * @return $this
      */
     public function resetEntityData(): static
     {
@@ -421,7 +414,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set is AJAX Request flag
-     * @return $this
      */
     public function setIsAjaxRequest(bool $flag = true): static
     {
@@ -439,7 +431,6 @@ abstract class Mage_Eav_Model_Form
 
     /**
      * Set default attribute values for new entity
-     * @return $this
      */
     public function initDefaultValues(): static
     {

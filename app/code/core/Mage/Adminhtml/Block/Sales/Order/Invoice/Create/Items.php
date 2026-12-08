@@ -14,7 +14,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
 
     /**
      * Prepare child blocks
-     * @return $this
      */
     #[\Override]
     protected function _beforeToHtml(): static

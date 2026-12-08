@@ -81,7 +81,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Set quantity. If quantity is less than 0 - set it to 1
-     * @return $this
      */
     public function setQty(?float $qty): static
     {
@@ -122,7 +121,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Register option code
-     * @return $this
      */
     protected function _addOptionCode(Mage_Wishlist_Model_Item_Option $option): static
     {
@@ -150,7 +148,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Save item options
-     * @return $this
      */
     protected function _saveItemOptions(): static
     {
@@ -217,7 +214,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Check required data
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -370,7 +366,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Set buy request - object, holding request received from
      * product view page with keys and options for configured product
-     * @return $this
      */
     public function setBuyRequest(Maho\DataObject $buyRequest): static
     {
@@ -522,7 +517,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      *Remove option from item options
-     * @return $this
      */
     public function removeOption(string $code): static
     {

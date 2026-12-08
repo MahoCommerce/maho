@@ -98,9 +98,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column extends Mage_Adminhtml_Block_Widge
     protected ?string $_type = null;
     protected ?string $_cssClass = null;
 
-    /**
-     * @return $this
-     */
     public function setGrid(Mage_Adminhtml_Block_Widget_Grid $grid): static
     {
         $this->_grid = $grid;

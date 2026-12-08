@@ -172,7 +172,6 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
 
     /**
      * Add columns to grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

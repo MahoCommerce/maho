@@ -26,7 +26,6 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
 
     /**
      * Add Form Type filter to collection
-     * @return $this
      */
     public function addTypeFilter(Mage_Eav_Model_Form_Type|int $type): static
     {
@@ -39,7 +38,6 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
 
     /**
      * Set order by fieldset sort order
-     * @return $this
      */
     public function setSortOrder(): static
     {
@@ -60,7 +58,6 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
 
     /**
      * Set store scope ID
-     * @return $this
      */
     public function setStoreId(?int $storeId): static
     {
@@ -70,7 +67,6 @@ class Mage_Eav_Model_Resource_Form_Fieldset_Collection extends Mage_Core_Model_R
 
     /**
      * Initialize select object
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static

@@ -21,7 +21,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Initialize unique fields
-     * @return $this
      */
     #[\Override]
     protected function _initUniqueFields(): static
@@ -41,7 +40,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Authenticate user by $username and $password
-     * @return $this
      */
     public function recordLogin(Mage_Api_Model_User $user): static
     {
@@ -55,7 +53,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Record api user session
-     * @return $this
      */
     public function recordSession(Mage_Api_Model_User $user): static
     {
@@ -89,7 +86,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Clean old session
-     * @return $this
      */
     public function cleanOldSessions(?Mage_Api_Model_User $user): static
     {
@@ -137,7 +133,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Clear by session
-     * @return $this
      */
     public function clearBySessId(string $sessid): static
     {
@@ -185,7 +180,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Action before save
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $user): static
@@ -202,7 +196,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
      * Delete the object
      *
      * @throws Exception
-     * @return $this
      */
     #[\Override]
     public function delete(Mage_Core_Model_Abstract $user): static
@@ -296,7 +289,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Add Role
-     * @return $this
      */
     public function add(Mage_Core_Model_Abstract $user): static
     {
@@ -330,7 +322,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Delete from role
-     * @return $this
      */
     public function deleteFromRole(Mage_Core_Model_Abstract $user): static
     {

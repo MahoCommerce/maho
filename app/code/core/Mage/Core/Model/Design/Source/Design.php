@@ -15,7 +15,6 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
     /**
      * Setter
      * Add package name to label
-     * @return $this
      */
     public function setIsFullLabel(bool $isFullLabel): static
     {

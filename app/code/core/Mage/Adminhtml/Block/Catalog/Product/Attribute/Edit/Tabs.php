@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tabs extends Mage_Admi
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->addTab('main', [
             'label'     => Mage::helper('catalog')->__('Properties'),

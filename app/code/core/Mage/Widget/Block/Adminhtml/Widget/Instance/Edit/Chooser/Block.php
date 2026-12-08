@@ -46,7 +46,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
 
     /**
      * Add allowed block
-     * @return $this
      */
     public function addAllowedBlock(string $block): static
     {

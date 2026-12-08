@@ -22,7 +22,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Edit_Tabs extends Mage_Adminhtml_Block_
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $mainTab = (string) ($this->getData('main_tab_block') ?: 'eav/adminhtml_attribute_edit_tab_main');
         $this->addTab('main', [

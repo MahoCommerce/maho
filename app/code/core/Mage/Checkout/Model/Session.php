@@ -74,7 +74,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set customer instance
-     * @return $this
      */
     public function setCustomer(?Mage_Customer_Model_Customer $customer): static
     {
@@ -92,7 +91,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Set quote to be loaded even if inactive
-     * @return $this
      */
     public function setLoadInactive(bool $load = true): static
     {
@@ -190,7 +188,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Load data for customer quote and merge with current quote
-     * @return $this
      */
     public function loadCustomerQuote(): static
     {
@@ -235,7 +232,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
      * By providing an associative array [data => value, ...] the existing step data will be replaced.
      *
      * @param StepData|string $data
-     * @return $this
      */
     public function setStepData(string $step, array|string $data, ?bool $value = null): static
     {
@@ -320,7 +316,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
     /**
      * Adds new message in this session to a list of additional messages for some item
      * itemKey is a unique hash (e.g 'quote_item17') to distinguish item messages among message collections
-     * @return $this
      */
     public function addItemAdditionalMessage(string $itemKey, Mage_Core_Model_Message_Abstract $message): static
     {
@@ -342,7 +337,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
 
     /**
      * Adds new message to a list of quote item messages, saved in this session
-     * @return $this
      */
     public function addQuoteItemMessage(int $itemId, Mage_Core_Model_Message_Abstract $message): static
     {
@@ -372,18 +366,12 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         ;
     }
 
-    /**
-     * @return $this
-     */
     public function resetCheckout(): static
     {
         $this->setCheckoutState(self::CHECKOUT_STATE_BEGIN);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function replaceQuote(Mage_Sales_Model_Quote $quote): static
     {
         $this->_quote = $quote;

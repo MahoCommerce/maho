@@ -252,7 +252,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Reset quote and address applied rules
-     * @return $this
      */
     public function reset(Mage_Sales_Model_Quote_Address $address): static
     {
@@ -681,7 +680,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Apply discount amount to FPT
      *
      * @param Mage_Sales_Model_Quote_Item_Abstract[] $items
-     * @return $this
      */
     public function processWeeeAmount(Mage_Sales_Model_Quote_Address $address, array $items): static
     {
@@ -1202,7 +1200,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      * Calculate quote totals for each rule and save results
      *
      * @param array<Mage_Sales_Model_Quote_Item_Abstract> $items
-     * @return $this
      */
     public function initTotals(array $items, Mage_Sales_Model_Quote_Address $address): static
     {
@@ -1262,7 +1259,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Set coupon code to address if $rule contains validated coupon
-     * @return $this
      */
     protected function _maintainAddressCouponCode(Mage_Sales_Model_Quote_Address $address, Mage_SalesRule_Model_Rule $rule): static
     {
@@ -1355,7 +1351,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 
     /**
      * Convert address discount description array to string
-     * @return $this
      */
     public function prepareDescription(Mage_Sales_Model_Quote_Address $address, string $separator = ', '): static
     {

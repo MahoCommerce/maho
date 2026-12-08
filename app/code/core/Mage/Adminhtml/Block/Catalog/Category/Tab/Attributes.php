@@ -74,7 +74,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtm
 
     /**
      * Prepare form before rendering HTML
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

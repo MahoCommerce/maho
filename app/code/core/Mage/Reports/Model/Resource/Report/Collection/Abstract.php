@@ -80,7 +80,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Set date range
-     * @return $this
      */
     public function setDateRange(?string $from = null, ?string $to = null): static
     {
@@ -91,7 +90,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Set period
-     * @return $this
      */
     public function setPeriod(?string $period): static
     {
@@ -101,7 +99,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Apply date range filter
-     * @return $this
      */
     protected function _applyDateRangeFilter(): static
     {
@@ -120,7 +117,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * Set store ids
      *
      * @param array<mixed>|int|null $storeIds (null, int|string, array, array may contain null)
-     * @return $this
      */
     public function addStoreFilter(array|int|null $storeIds): static
     {
@@ -130,7 +126,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Apply stores filter to select object
-     * @return $this
      */
     protected function _applyStoresFilterToSelect(\Maho\Db\Select $select): static
     {
@@ -161,7 +156,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Apply stores filter
-     * @return $this
      */
     protected function _applyStoresFilter(): static
     {
@@ -170,7 +164,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Set apply filters flag
-     * @return $this
      */
     public function setApplyFilters(bool $flag): static
     {
@@ -204,7 +197,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Custom filters application ability
-     * @return $this
      */
     protected function _applyCustomFilter(): static
     {

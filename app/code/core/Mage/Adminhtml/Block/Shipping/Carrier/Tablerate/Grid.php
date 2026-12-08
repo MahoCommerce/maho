@@ -56,7 +56,6 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
 
     /**
      * Set current website
-     * @return $this
      */
     public function setConditionName(?string $name): static
     {
@@ -71,7 +70,6 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
 
     /**
      * Prepare shipping table rate collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -88,7 +86,6 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
 
     /**
      * Prepare table columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

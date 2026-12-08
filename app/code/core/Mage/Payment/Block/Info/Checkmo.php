@@ -36,9 +36,6 @@ class Mage_Payment_Block_Info_Checkmo extends Mage_Payment_Block_Info
         return $this->_mailingAddress;
     }
 
-    /**
-     * @return $this
-     */
     protected function _convertAdditionalData(): static
     {
         $details = false;

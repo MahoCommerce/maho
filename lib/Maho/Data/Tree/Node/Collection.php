@@ -113,9 +113,6 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
         return $node;
     }
 
-    /**
-     * @return $this
-     */
     public function delete(?Node $node): static
     {
         $id = $node->getId();

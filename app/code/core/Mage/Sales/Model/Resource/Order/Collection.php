@@ -35,7 +35,6 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
 
     /**
      * Add items count expr to collection select, backward capability with eav structure
-     * @return $this
      */
     public function addItemCountExpr(): static
     {
@@ -74,7 +73,6 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
     /**
      * Join table sales_flat_order_address to select for billing and shipping order addresses.
      * Create corillation map
-     * @return $this
      */
     protected function _addAddressFields(): static
     {

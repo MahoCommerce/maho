@@ -18,9 +18,6 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
     protected ?int $_defaultWidth = null;
     protected ?Mage_Adminhtml_Block_Widget_Grid_Column $_column = null;
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function setColumn(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {

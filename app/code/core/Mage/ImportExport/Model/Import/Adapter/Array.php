@@ -53,11 +53,10 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
     /**
      * Initialize adapter by extracting column names from first row
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _init(): self
+    protected function _init(): static
     {
         if (empty($this->_data)) {
             Mage::throwException(Mage::helper('importexport')->__('No data provided for import'));
@@ -181,11 +180,10 @@ class Mage_ImportExport_Model_Import_Adapter_Array extends Mage_ImportExport_Mod
     /**
      * Validate source data structure
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validateSource(): self
+    public function validateSource(): static
     {
         // Validate all rows have consistent structure
         foreach ($this->_data as $index => $row) {

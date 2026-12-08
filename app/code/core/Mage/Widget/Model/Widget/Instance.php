@@ -198,7 +198,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Setter
      * Prepare widget type
-     * @return $this
      */
     public function setType(?string $type): static
     {
@@ -219,7 +218,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Replace '-' to '/', if was passed from request(GET request)
-     * @return $this
      */
     protected function _prepareType(): static
     {
@@ -232,7 +230,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     /**
      * Setter
      * Prepare widget package theme
-     * @return $this
      */
     public function setPackageTheme(?string $packageTheme): static
     {
@@ -285,7 +282,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Parse packageTheme and set parsed package and theme
-     * @return $this
      */
     protected function _parsePackageTheme(): static
     {
@@ -790,7 +786,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
 
     /**
      * Clean related cache types
-     * @return $this
      */
     protected function _cleanCache(): static
     {

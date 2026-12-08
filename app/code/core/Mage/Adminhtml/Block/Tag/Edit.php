@@ -29,7 +29,6 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Add child HTML to layout
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

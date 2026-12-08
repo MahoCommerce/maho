@@ -22,7 +22,6 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
 
     /**
      * Set handler class name for webservice
-     * @return $this
      */
     #[\Override]
     public function setHandler(string $handler): static
@@ -44,7 +43,6 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
 
     /**
      * Set webservice api controller
-     * @return $this
      */
     #[\Override]
     public function setController(Mage_Api_Controller_Action $controller): static
@@ -73,7 +71,6 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
 
     /**
      * Run webservice
-     * @return $this
      */
     #[\Override]
     public function run(): static

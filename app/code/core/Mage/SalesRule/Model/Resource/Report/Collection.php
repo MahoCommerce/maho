@@ -93,7 +93,6 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
 
     /**
      * Add selected data
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -129,7 +128,6 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
 
     /**
      * Apply filtering by rules ids
-     * @return $this
      */
     protected function _applyRulesFilter(): static
     {
@@ -158,7 +156,6 @@ class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_R
 
     /**
      * Apply collection custom filter
-     * @return $this
      */
     #[\Override]
     protected function _applyCustomFilter(): static

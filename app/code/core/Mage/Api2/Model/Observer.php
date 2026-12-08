@@ -37,7 +37,6 @@ class Mage_Api2_Model_Observer
 
     /**
      * After save attribute if it is not visible on front remove it from Attribute ACL
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml')]
     public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer): static

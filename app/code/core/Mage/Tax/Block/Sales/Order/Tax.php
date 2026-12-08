@@ -52,7 +52,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Initialize all order totals relates with tax
-     * @return $this
      */
     public function initTotals(): static
     {
@@ -77,7 +76,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Add tax total string
-     * @return $this
      */
     protected function _addTax(string $after = 'discount'): static
     {
@@ -100,9 +98,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
         return $this->_order->getStore();
     }
 
-    /**
-     * @return $this
-     */
     protected function _initSubtotal(): static
     {
         $store  = $this->getStore();
@@ -176,9 +171,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _initShipping(): static
     {
         $store  = $this->getStore();
@@ -237,9 +229,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     protected function _initDiscount(): void {}
 
-    /**
-     * @return $this
-     */
     protected function _initGrandTotal(): static
     {
         $store  = $this->getStore();

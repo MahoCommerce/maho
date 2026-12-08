@@ -12,7 +12,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Store extends Mage_Eav_Model_Entit
 {
     /**
      * Prepare data before save
-     * @return $this
      */
     protected function _beforeSave(\Maho\DataObject $object): static
     {

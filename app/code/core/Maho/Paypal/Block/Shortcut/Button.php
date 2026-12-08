@@ -14,7 +14,7 @@ class Maho_Paypal_Block_Shortcut_Button extends Mage_Core_Block_Template
     protected ?Maho_Paypal_Model_Config $_paypalConfig = null;
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $result = parent::_beforeToHtml();
 

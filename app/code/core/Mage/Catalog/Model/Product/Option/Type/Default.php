@@ -46,7 +46,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Option Instance setter
-     * @return $this
      */
     public function setOption(?Mage_Catalog_Model_Product_Option $option): static
     {
@@ -69,7 +68,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
 
     /**
      * Product Instance setter
-     * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {

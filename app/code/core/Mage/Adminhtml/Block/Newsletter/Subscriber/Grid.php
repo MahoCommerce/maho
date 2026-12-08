@@ -28,7 +28,6 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
      * Prepare collection for grid
      *
      * @throws Exception
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -174,9 +173,6 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
         return Mage::getModel('adminhtml/system_store')->getStoreOptionHash();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareMassaction(): static
     {

@@ -53,7 +53,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Save agreement order relations
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -191,7 +190,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
      * $payment->getBillingAgreementData() contains array with following structure :
      *  [billing_agreement_id]  => string
      *  [method_code]           => string
-     * @return $this
      */
     public function importOrderPayment(Mage_Sales_Model_Order_Payment $payment): static
     {
@@ -232,7 +230,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
 
     /**
      * Add order relation to current billing agreement
-     * @return $this
      */
     public function addOrderRelation(Mage_Sales_Model_Order|int $orderId): static
     {

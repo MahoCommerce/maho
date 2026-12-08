@@ -95,7 +95,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Load Query object by query string
-     * @return $this
      */
     public function loadByQuery(string $text): static
     {
@@ -107,7 +106,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Load Query object only by query text (skip 'synonym For')
-     * @return $this
      */
     public function loadByQueryText(?string $text): static
     {

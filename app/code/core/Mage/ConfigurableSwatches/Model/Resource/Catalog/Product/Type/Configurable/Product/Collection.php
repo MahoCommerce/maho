@@ -24,7 +24,6 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Type_Configurable
      * Load unique entities records into items
      *
      * @throws Exception
-     * @return $this
      */
     #[\Override]
     public function _loadEntities(bool $printQuery = false, bool $logQuery = false): static

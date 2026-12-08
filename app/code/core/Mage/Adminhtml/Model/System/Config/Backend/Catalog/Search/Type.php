@@ -12,7 +12,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Catalog_Search_Type extends Mag
 {
     /**
      * After change Catalog Search Type process
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static

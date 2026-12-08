@@ -23,7 +23,6 @@ class Mage_Reports_Model_Flag extends Mage_Core_Model_Flag
 
     /**
      * Setter for flag code
-     * @return $this
      */
     public function setReportFlagCode(string $code): static
     {

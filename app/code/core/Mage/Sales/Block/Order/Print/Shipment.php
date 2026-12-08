@@ -28,7 +28,7 @@ class Mage_Sales_Block_Order_Print_Shipment extends Mage_Sales_Block_Items_Abstr
      * Load all tracks and save it to local cache by shipments
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $tracksCollection = $this->getOrder()->getTracksCollection();
 

@@ -12,7 +12,6 @@ class Mage_Sales_Block_Adminhtml_Report_Filter_Form_Coupon extends Mage_Sales_Bl
 {
     /**
      * Prepare form
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

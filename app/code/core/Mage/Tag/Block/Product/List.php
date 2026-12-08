@@ -62,7 +62,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         if (!$this->getProductId()) {
             return $this;

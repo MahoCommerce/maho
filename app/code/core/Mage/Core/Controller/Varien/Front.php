@@ -100,7 +100,6 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
     /**
      * Init Front Controller
-     * @return $this
      */
     public function init(): static
     {
@@ -133,7 +132,6 @@ class Mage_Core_Controller_Varien_Front extends \Maho\DataObject
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function dispatch(): static
     {

@@ -18,7 +18,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Save options store data
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -31,7 +30,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Save value prices
-     * @return $this
      */
     protected function _saveValuePrices(Mage_Core_Model_Abstract $object): static
     {
@@ -269,7 +267,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Delete prices
-     * @return $this
      */
     public function deletePrices(int|string|null $optionId): static
     {
@@ -285,7 +282,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
 
     /**
      * Delete titles
-     * @return $this
      */
     public function deleteTitles(int|string|null $optionId): static
     {

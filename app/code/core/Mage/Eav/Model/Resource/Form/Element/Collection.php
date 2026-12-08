@@ -21,7 +21,6 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
 
     /**
      * Add Form Type filter to collection
-     * @return $this
      */
     public function addTypeFilter(Mage_Eav_Model_Form_Type|int $type): static
     {
@@ -34,7 +33,6 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
 
     /**
      * Add Form Fieldset filter to collection
-     * @return $this
      */
     public function addFieldsetFilter(Mage_Eav_Model_Form_Fieldset|int $fieldset): static
     {
@@ -47,7 +45,6 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
 
     /**
      * Add Attribute filter to collection
-     * @return $this
      */
     public function addAttributeFilter(Mage_Eav_Model_Entity_Attribute_Abstract|int $attribute): static
     {
@@ -60,7 +57,6 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
 
     /**
      * Set order by element sort order
-     * @return $this
      */
     public function setSortOrder(): static
     {
@@ -71,7 +67,6 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
 
     /**
      * Join attribute data
-     * @return $this
      */
     protected function _joinAttributeData(): static
     {

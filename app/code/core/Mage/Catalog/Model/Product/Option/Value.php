@@ -62,27 +62,18 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function unsetValues(): static
     {
         $this->_values = [];
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setOption(Mage_Catalog_Model_Product_Option $option): static
     {
         $this->_option = $option;
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function unsetOption(): static
     {
         $this->_option = null;
@@ -94,9 +85,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
         return $this->_option;
     }
 
-    /**
-     * @return $this
-     */
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {
         $this->_product = $product;
@@ -111,7 +99,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
 
     /**
      * @throws Exception
-     * @return $this
      */
     public function saveValues(): static
     {
@@ -172,18 +159,12 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
             ->getValuesByOption($optionIds, $storeId);
     }
 
-    /**
-     * @return $this
-     */
     public function deleteValue(int|string|null $optionId): static
     {
         $this->getResource()->deleteValue($optionId);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function deleteValues(int|string $optionTypeId): static
     {
         $this->getResource()->deleteValues($optionTypeId);
@@ -205,7 +186,6 @@ class Mage_Catalog_Model_Product_Option_Value extends Mage_Core_Model_Abstract
 
     /**
      * Duplicate product options value
-     * @return $this
      */
     public function duplicate(int $oldOptionId, int|string $newOptionId): static
     {

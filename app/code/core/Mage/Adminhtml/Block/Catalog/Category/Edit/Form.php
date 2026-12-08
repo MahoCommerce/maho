@@ -141,7 +141,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Edit_Form extends Mage_Adminhtml_Blo
 
     /**
      * Remove additional button
-     * @return $this
      */
     public function removeAdditionalButton(string $alias): static
     {

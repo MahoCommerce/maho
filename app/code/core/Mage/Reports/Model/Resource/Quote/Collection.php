@@ -38,7 +38,6 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Set type for COUNT SQL select
-     * @return $this
      */
     public function setSelectCountSqlType(int $type): static
     {
@@ -78,7 +77,6 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
 
     /**
      * Prepare select query for products in carts report
-     * @return $this
      */
     public function prepareForProductsInCarts(): static
     {

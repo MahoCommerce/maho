@@ -28,7 +28,6 @@ class Mage_Core_Block_Store_Switcher extends Mage_Core_Block_Template
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     protected function _loadData(): static
     {

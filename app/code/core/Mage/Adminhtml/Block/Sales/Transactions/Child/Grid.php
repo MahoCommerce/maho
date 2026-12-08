@@ -31,7 +31,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Child_Grid extends Mage_Adminhtml_
 
     /**
      * Add filter by parent transaction ID
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static

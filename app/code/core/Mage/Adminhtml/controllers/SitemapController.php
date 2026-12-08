@@ -20,7 +20,6 @@ class Mage_Adminhtml_SitemapController extends Mage_Adminhtml_Controller_Action
 
     /**
      * Init actions
-     * @return $this
      */
     protected function _initAction(): static
     {

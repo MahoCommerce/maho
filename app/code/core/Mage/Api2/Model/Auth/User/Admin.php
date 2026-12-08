@@ -74,7 +74,6 @@ class Mage_Api2_Model_Auth_User_Admin extends Mage_Api2_Model_Auth_User_Abstract
      *
      * @param int $role
      * @throws Exception
-     * @return $this
      */
     public function setRole(mixed $role): static
     {

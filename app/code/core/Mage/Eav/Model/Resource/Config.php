@@ -35,7 +35,6 @@ class Mage_Eav_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Load all entity types
-     * @return $this
      */
     protected function _loadTypes(): static
     {

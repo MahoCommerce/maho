@@ -359,7 +359,6 @@ class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
     /**
      * Notify weee helper about the admin session quote store when creating order
      * in the backend
-     * @return $this
      */
     #[Maho\Config\Observer('create_order_session_quote_initialized')]
     #[Maho\Config\Observer('init_from_order_session_quote_initialized')]

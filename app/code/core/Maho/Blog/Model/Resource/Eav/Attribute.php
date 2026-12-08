@@ -72,7 +72,6 @@ class Maho_Blog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_Attri
      * Processing object before save data
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

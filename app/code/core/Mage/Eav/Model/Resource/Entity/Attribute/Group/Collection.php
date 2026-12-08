@@ -24,7 +24,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group_Collection extends Mage_Cor
 
     /**
      * Set Attribute Set Filter
-     * @return $this
      */
     public function setAttributeSetFilter(int $setId): static
     {
@@ -49,7 +48,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group_Collection extends Mage_Cor
 
     /**
      * Set sort order
-     * @return $this
      */
     public function setSortOrder(string $direction = self::SORT_ORDER_ASC): static
     {

@@ -75,7 +75,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Quote Item Before Save prepare data process
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -88,7 +87,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Declare quote model object
-     * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
@@ -129,7 +127,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Adding quantity to quote item
-     * @return $this
      */
     public function addQty(?float $qty): static
     {
@@ -520,7 +517,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      *Remove option from item options
-     * @return $this
      */
     public function removeOption(string $code): static
     {
@@ -533,7 +529,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Register option code
-     * @return $this
      */
     protected function _addOptionCode(Mage_Sales_Model_Quote_Item_Option $option): static
     {
@@ -573,7 +568,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Save item options
-     * @return $this
      */
     protected function _saveItemOptions(): static
     {
@@ -657,7 +651,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
 
     /**
      * Sets flag, whether this quote item has some error associated with it.
-     * @return $this
      */
     protected function _setHasError(bool $flag): static
     {
@@ -686,7 +679,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
     /**
      * Clears list of errors, associated with this quote item.
      * Also automatically removes error-flag from oneself.
-     * @return $this
      */
     protected function _clearErrorInfo(): static
     {
@@ -703,7 +695,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
      * @param int|null $code Error code, unique for origin, that sets it
      * @param string|null $message Error message
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
-     * @return $this
      */
     public function addErrorInfo(?string $origin = null, ?int $code = null, ?string $message = null, ?\Maho\DataObject $additionalData = null): static
     {

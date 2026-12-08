@@ -168,7 +168,6 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
 
     /**
      * Set internal cache data with specified key
-     * @return $this
      */
     public function setCached(string $key, mixed $value): static
     {

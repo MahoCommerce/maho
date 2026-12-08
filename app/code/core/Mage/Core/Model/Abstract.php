@@ -91,7 +91,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Initialize object original data
-     * @return $this
      */
     public function setOrigData(?string $key = null, mixed $data = null): static
     {
@@ -171,7 +170,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Declare model object identifier value
-     * @return $this
      */
     #[\Override]
     public function setId(mixed $id): static
@@ -246,7 +244,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Processing object before load data
-     * @return $this
      */
     protected function _beforeLoad(int $id, ?string $field = null): static
     {
@@ -259,7 +256,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Processing object after load data
-     * @return $this
      */
     protected function _afterLoad(): static
     {
@@ -270,7 +266,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Object after load processing. Implemented as public interface for supporting objects after load in collections
-     * @return $this
      */
     public function afterLoad(): static
     {
@@ -293,7 +288,7 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Save object data
      *
      * @throws Throwable
-     * @return $this
+     * @phpstan-impure
      */
     public function save(): static
     {
@@ -328,7 +323,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Callback function which called after transaction commit in resource model
-     * @return $this
      */
     public function afterCommitCallback(): static
     {
@@ -354,7 +348,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Processing object before save data
-     * @return $this
      */
     protected function _beforeSave(): static
     {
@@ -416,7 +409,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Remove model object related cache
-     * @return $this
      */
     public function cleanModelCache(): static
     {
@@ -429,7 +421,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Processing object after save data
-     * @return $this
      */
     protected function _afterSave(): static
     {
@@ -442,7 +433,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
      * Delete object from database
      *
      * @throws Throwable
-     * @return $this
      */
     public function delete(): static
     {
@@ -463,7 +453,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Processing object before delete data
-     * @return $this
      */
     protected function _beforeDelete(): static
     {
@@ -490,7 +479,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Processing object after delete data
-     * @return $this
      */
     protected function _afterDelete(): static
     {
@@ -501,7 +489,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Processing manipulation after main transaction commit
-     * @return $this
      */
     protected function _afterDeleteCommit(): static
     {
@@ -528,7 +515,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Clearing object for correct deleting by garbage collector
-     * @return $this
      */
     final public function clearInstance(): static
     {
@@ -540,7 +526,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Clearing cyclic references
-     * @return $this
      */
     protected function _clearReferences(): static
     {
@@ -549,7 +534,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
 
     /**
      * Clearing object's data
-     * @return $this
      */
     protected function _clearData(): static
     {

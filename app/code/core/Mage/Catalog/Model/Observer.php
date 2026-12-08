@@ -95,7 +95,6 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Catalog Product Compare Items Clean
-     * @return $this
      */
     #[Maho\Config\Observer('log_log_clean_after')]
     public function catalogProductCompareClean(\Maho\Event\Observer $observer): static
@@ -229,7 +228,6 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Add file attribute type to product attributes
-     * @return $this
      */
     #[Maho\Config\Observer('adminhtml_product_attribute_types', area: 'adminhtml')]
     public function addFileAttributeType(\Maho\Event\Observer $observer): static
@@ -260,7 +258,6 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Add file element type for product edit form
-     * @return $this
      */
     #[Maho\Config\Observer('adminhtml_catalog_product_edit_element_types', area: 'adminhtml')]
     public function addFileElementType(\Maho\Event\Observer $observer): static

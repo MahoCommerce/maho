@@ -39,7 +39,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_Grid extends Mage_Adminhtml_B
 
     /**
      * Prepare collection for grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -52,7 +51,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_Grid extends Mage_Adminhtml_B
 
     /**
      * Add columns to grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

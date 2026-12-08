@@ -88,7 +88,6 @@ class Mage_Eav_Model_Attribute_Data_Date extends Mage_Eav_Model_Attribute_Data_A
      * Export attribute value to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     #[\Override]
     public function compactValue(array|string|int|float|bool|null $value): static
@@ -103,7 +102,6 @@ class Mage_Eav_Model_Attribute_Data_Date extends Mage_Eav_Model_Attribute_Data_A
      * Restore attribute value from SESSION to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     #[\Override]
     public function restoreValue(array|string|int|float|bool|null $value): static

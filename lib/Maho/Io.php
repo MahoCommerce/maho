@@ -27,7 +27,6 @@ abstract class Io implements IoInterface
 
     /**
      * Allow automatically create non-existent directories
-     * @return $this
      */
     public function setAllowCreateFolders(bool $flag): static
     {

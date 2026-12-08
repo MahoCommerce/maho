@@ -77,9 +77,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     public const string XML_PATH_PRODUCT_COLLECTION_ATTRIBUTES = 'frontend/product/collection/attributes';
 
-    /**
-     * @return $this
-     */
     public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
@@ -94,9 +91,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeSets(): static
     {
         if ($this->_attributeSetsById) {
@@ -138,9 +132,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this->_attributeSetsByName[$entityTypeId][$name] ?? false;
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeGroups(): static
     {
         if ($this->_attributeGroupsById) {
@@ -180,9 +171,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this->_attributeGroupsByName[$attributeSetId][$name] ?? false;
     }
 
-    /**
-     * @return $this
-     */
     public function loadProductTypes(): static
     {
         if ($this->_productTypesById) {

@@ -31,7 +31,6 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * @param array<string, Mage_Sales_Model_Quote_Address_Total>|null $value
-     * @return $this
      */
     public function setTotals(?array $value): static
     {

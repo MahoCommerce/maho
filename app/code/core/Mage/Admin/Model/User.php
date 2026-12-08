@@ -163,7 +163,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * Save user roles
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function saveRelations(): static
     {
@@ -198,7 +197,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Unassign user from his current role
-     * @return $this
      */
     public function deleteFromRole(): static
     {
@@ -216,7 +214,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Assign user to role
-     * @return $this
      */
     public function add(): static
     {
@@ -243,7 +240,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      *
      * The link carries the token that changeResetPasswordLinkToken() issued on this instance. The store keeps only
      * its hash, so issue the token on the same instance before you send the email.
-     * @return $this
      */
     public function sendPasswordResetConfirmationEmail(): static
     {
@@ -540,7 +536,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Reload current user
-     * @return $this
      */
     public function reload(): static
     {
@@ -729,7 +724,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
      * keeps the token itself for sendPasswordResetConfirmationEmail().
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function changeResetPasswordLinkToken(string $newResetPasswordLinkToken): static
     {
@@ -791,7 +785,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Clean password's validation data (password, current_password, new_password, password_confirmation)
-     * @return $this
      */
     public function cleanPasswordsValidationData(): static
     {
@@ -805,7 +798,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     /**
      * Send notification to general Contact and additional emails when new admin user created.
      * You can declare additional emails in Mage_Core general/additional_notification_emails/admin_user_create node.
-     * @return $this
      */
     public function sendAdminNotification(Mage_Admin_Model_User $user): static
     {

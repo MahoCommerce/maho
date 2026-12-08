@@ -58,7 +58,6 @@ class Mage_Sales_Model_Order_Creditmemo_Comment extends Mage_Sales_Model_Abstrac
 
     /**
      * Before object save
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

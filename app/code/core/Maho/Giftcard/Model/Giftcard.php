@@ -140,10 +140,8 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
 
     /**
      * Load gift card by code
-     *
-     * @return $this
      */
-    public function loadByCode(string $code): self
+    public function loadByCode(string $code): static
     {
         $this->_getResource()->loadByCode($this, $code);
         return $this;
@@ -367,10 +365,9 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * @param float $baseAmount Amount to deduct (in base currency)
      * @param int|null $orderId Order ID for history
      * @param string|null $comment Optional comment
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    public function use(float $baseAmount, ?int $orderId = null, ?string $comment = null): self
+    public function use(float $baseAmount, ?int $orderId = null, ?string $comment = null): static
     {
         if (!$this->isValid()) {
             throw new Mage_Core_Exception('This gift card is not valid for use.');
@@ -448,10 +445,9 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * Refund amount back to gift card
      *
      * @param float $baseAmount Amount to refund (in base currency)
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    public function refund(float $baseAmount, ?int $orderId = null, ?string $comment = null): self
+    public function refund(float $baseAmount, ?int $orderId = null, ?string $comment = null): static
     {
         if ($baseAmount <= 0) {
             throw new Mage_Core_Exception('Amount must be greater than zero.');
@@ -492,9 +488,8 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * Adjust balance (admin action)
      *
      * @param float $newBalance New balance (in base currency)
-     * @return $this
      */
-    public function adjustBalance(float $newBalance, ?string $comment = null): self
+    public function adjustBalance(float $newBalance, ?string $comment = null): static
     {
         $balanceBefore = (float) $this->getBalance();
         $amount = $newBalance - $balanceBefore;

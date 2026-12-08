@@ -22,7 +22,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
 
     /**
      * Prepare collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -54,7 +53,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Wishlist extends Mage_Adminhtm
 
     /**
      * Prepare columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

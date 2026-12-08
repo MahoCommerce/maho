@@ -450,7 +450,6 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
-     * @return $this
      */
     protected function _prepareQuery(\Maho\Db\Select|string &$sql, array|float|int|string &$bind = []): static
     {
@@ -551,7 +550,6 @@ class Mysql extends AbstractPdoAdapter
      * '?' placeholders.
      *
      * @param array<int|string, BindValue> $bind
-     * @return $this
      */
     protected function _convertMixedBind(string &$sql, array &$bind): static
     {
@@ -1705,11 +1703,9 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Modify the column definition by data from describe table
-     *
-     * @return $this
      */
     #[\Override]
-    public function modifyColumnByDdl(string $tableName, string $columnName, array|string $definition, bool $flushData = false, ?string $schemaName = null): self
+    public function modifyColumnByDdl(string $tableName, string $columnName, array|string $definition, bool $flushData = false, ?string $schemaName = null): static
     {
         if (is_string($definition)) {
             // If definition is a string, pass it directly to modifyColumn
@@ -3357,11 +3353,9 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Stop updating indexes
-     *
-     * @return $this
      */
     #[\Override]
-    public function disableTableKeys(string $tableName, ?string $schemaName = null): self
+    public function disableTableKeys(string $tableName, ?string $schemaName = null): static
     {
         $tableName = $this->_getTableName($tableName, $schemaName);
         $query     = sprintf('ALTER TABLE %s DISABLE KEYS', $this->quoteIdentifier($tableName));
@@ -3372,11 +3366,9 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Re-create missing indexes
-     *
-     * @return $this
      */
     #[\Override]
-    public function enableTableKeys(string $tableName, ?string $schemaName = null): self
+    public function enableTableKeys(string $tableName, ?string $schemaName = null): static
     {
         $tableName = $this->_getTableName($tableName, $schemaName);
         $query     = sprintf('ALTER TABLE %s ENABLE KEYS', $this->quoteIdentifier($tableName));
@@ -3735,11 +3727,9 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Adds order by random to select object
      * Possible using integer field for optimization
-     *
-     * @return $this
      */
     #[\Override]
-    public function orderRand(\Maho\Db\Select $select, ?string $field = null): self
+    public function orderRand(\Maho\Db\Select $select, ?string $field = null): static
     {
         if ($field !== null) {
             $expression = new \Maho\Db\Expr(sprintf('RAND() * %s', $this->quoteIdentifier($field)));

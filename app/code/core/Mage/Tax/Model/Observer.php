@@ -198,7 +198,6 @@ class Mage_Tax_Model_Observer
 
     /**
      * Refresh sales tax report statistics for last day
-     * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_tax_data', configPath: 'reports/crontab/tax_expr')]
     public function aggregateSalesReportTaxData(Mage_Cron_Model_Schedule $schedule): static
@@ -211,7 +210,6 @@ class Mage_Tax_Model_Observer
 
     /**
      * Reset extra tax amounts and fixed product tax discounts before recollecting totals
-     * @return $this
      */
     #[Maho\Config\Observer('sales_quote_collect_totals_before')]
     public function quoteCollectTotalsBefore(\Maho\Event\Observer $observer): static

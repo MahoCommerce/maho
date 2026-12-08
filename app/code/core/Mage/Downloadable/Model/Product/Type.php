@@ -121,7 +121,6 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
 
     /**
      * Save Product downloadable information (links and samples)
-     * @return $this
      */
     #[\Override]
     public function save(?Mage_Catalog_Model_Product $product = null): static
@@ -372,7 +371,6 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
     /**
      * Setting flag if dowenloadable product can be or not in complex product
      * based on link can be purchased separately or not
-     * @return $this
      */
     #[\Override]
     public function beforeSave(?Mage_Catalog_Model_Product $product = null): static

@@ -75,7 +75,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
      * Set preconfigured values to grouped associated products
      *
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     #[\Override]
     public function setPreconfiguredValue(): static

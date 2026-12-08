@@ -14,7 +14,6 @@ class Mage_Reports_Model_Resource_Shopcart_Product_Collection extends Mage_Repor
 {
     /**
      * Join fields
-     * @return $this
      */
     #[\Override]
     protected function _joinFields(): static
@@ -29,7 +28,6 @@ class Mage_Reports_Model_Resource_Shopcart_Product_Collection extends Mage_Repor
 
     /**
      * Set date range
-     * @return $this
      */
     public function setDateRange(string $from, string $to): static
     {

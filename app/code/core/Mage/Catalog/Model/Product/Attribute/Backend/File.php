@@ -50,7 +50,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
 
     /**
      * Save uploaded file and set its name to product attribute
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static
@@ -127,18 +126,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_File extends Mage_Eav_Model_E
     }
 
     /**
-     * After load method - no special handling needed for files
-     * @return $this
-     */
-    #[\Override]
-    public function afterLoad(Maho\DataObject $object): static
-    {
-        return $this;
-    }
-
-    /**
      * Before delete - remove the physical file
-     * @return $this
      */
     #[\Override]
     public function beforeDelete(Maho\DataObject $object): static

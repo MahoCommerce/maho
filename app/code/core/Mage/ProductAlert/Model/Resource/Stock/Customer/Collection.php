@@ -14,7 +14,6 @@ class Mage_ProductAlert_Model_Resource_Stock_Customer_Collection extends Mage_Cu
 {
     /**
      * join productalert stock data to customer collection
-     * @return $this
      */
     public function join(?int $productId, int $websiteId): static
     {

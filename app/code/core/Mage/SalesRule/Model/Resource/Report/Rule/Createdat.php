@@ -18,7 +18,6 @@ class Mage_SalesRule_Model_Resource_Report_Rule_Createdat extends Mage_Reports_M
 
     /**
      * Aggregate Coupons data by order created at
-     * @return $this
      */
     public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
     {
@@ -29,7 +28,6 @@ class Mage_SalesRule_Model_Resource_Report_Rule_Createdat extends Mage_Reports_M
      * Aggregate coupons reports by orders
      *
      * @throws Exception
-     * @return $this
      */
     protected function _aggregateByOrder(string $aggregationField, DateTime|DateTimeImmutable|int|string|null $from, DateTime|DateTimeImmutable|int|string|null $to): static
     {

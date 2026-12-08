@@ -18,7 +18,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Tracking extends Mage_Admi
 
     /**
      * Prepares layout of block
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

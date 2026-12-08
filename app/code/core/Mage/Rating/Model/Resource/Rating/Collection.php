@@ -95,7 +95,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add options to ratings in collection
-     * @return $this
      */
     public function addOptionToItems(): static
     {
@@ -117,7 +116,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add entity summary to item
-     * @return $this
      */
     public function addEntitySummaryToItem(?int $entityPkValue, ?int $storeId): static
     {
@@ -178,7 +176,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add rating store name
-     * @return $this
      */
     public function addRatingPerStoreName(?int $storeId): static
     {
@@ -195,7 +192,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add stores to collection
-     * @return $this
      */
     public function addStoresToCollection(): static
     {

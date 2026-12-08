@@ -12,7 +12,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
 {
     /**
      * Prepares layout of block
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

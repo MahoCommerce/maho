@@ -21,7 +21,6 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
 
     /**
      * Set tax group filter
-     * @return $this
      */
     public function setTaxGroupFilter(int $classId): static
     {
@@ -48,7 +47,6 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
 
     /**
      * Set real groups filter
-     * @return $this
      */
     public function setRealGroupsFilter(): static
     {
@@ -57,7 +55,6 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
 
     /**
      * Add tax class
-     * @return $this
      */
     public function addTaxClass(): static
     {

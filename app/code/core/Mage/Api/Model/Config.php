@@ -27,7 +27,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Init configuration for webservices api
-     * @return $this
      */
     protected function _construct(): static
     {
@@ -132,7 +131,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      *
      * @param Mage_Core_Model_Config_Element $resource
      * @param string $parentName
-     * @return $this
      */
     public function loadAclResources(Mage_Api_Model_Acl $acl, mixed $resource = null, mixed $parentName = null): static
     {

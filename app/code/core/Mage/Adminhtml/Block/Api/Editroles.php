@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Api_Editroles extends Mage_Adminhtml_Block_Widget_Tab
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $roleId = $this->getRequest()->getParam('rid');
         $role = Mage::getModel('api/roles')

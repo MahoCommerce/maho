@@ -23,7 +23,6 @@ class Mage_Review_Block_Product_View_List extends Mage_Review_Block_Product_View
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -42,7 +41,7 @@ class Mage_Review_Block_Product_View_List extends Mage_Review_Block_Product_View
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->getReviewsCollection()
             ->load()

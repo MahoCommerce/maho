@@ -17,7 +17,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Extend preDispatch
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -50,7 +49,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Set skipping authentication in actions of this controller (wishlist)
-     * @return $this
      */
     public function skipAuthentication(): static
     {

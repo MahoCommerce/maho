@@ -28,7 +28,6 @@ class Mage_Core_Model_File_Validator_Image
 
     /**
      * Setter for original filename
-     * @return $this
      */
     public function setOriginalFileName(?string $filename): static
     {

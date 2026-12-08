@@ -25,7 +25,6 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
      *
      * @throws Mage_Core_Exception_Input when the new code is too long
      * @throws Mage_Core_Exception_Conflict when another coupon has the new code
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
@@ -155,7 +154,6 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
 
     /**
      * Update auto generated Specific Coupon if it's rule changed
-     * @return $this
      */
     public function updateSpecificCoupons(Mage_SalesRule_Model_Rule $rule): static
     {

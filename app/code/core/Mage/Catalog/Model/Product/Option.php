@@ -117,7 +117,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Add value of option to values array
-     * @return $this
      */
     public function addValue(Mage_Catalog_Model_Product_Option_Value $value): static
     {
@@ -188,7 +187,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Set options to empty array
-     * @return $this
      */
     public function unsetOptions(): static
     {
@@ -206,7 +204,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Set product instance
-     * @return $this
      */
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -252,7 +249,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Save options.
-     * @return $this
      */
     public function saveOptions(): static
     {
@@ -403,7 +399,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * After save
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -439,7 +434,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Delete prices of option
-     * @return $this
      */
     public function deletePrices(int|string|null $optionId): static
     {
@@ -449,7 +443,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Delete titles of option
-     * @return $this
      */
     public function deleteTitles(int|string|null $optionId): static
     {
@@ -522,7 +515,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Duplicate options for product
-     * @return $this
      */
     public function duplicate(int|string|null $oldProductId, int|string|null $newProductId): static
     {
@@ -543,7 +535,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Clearing object's data
-     * @return $this
      */
     #[\Override]
     protected function _clearData(): static
@@ -555,7 +546,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
 
     /**
      * Clearing cyclic references
-     * @return $this
      */
     #[\Override]
     protected function _clearReferences(): static

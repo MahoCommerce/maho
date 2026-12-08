@@ -70,7 +70,7 @@ abstract class Mage_Catalog_Block_Product_Widget_Abstract extends Mage_Catalog_B
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->setProductCollection($this->_getProductCollection());
         return parent::_beforeToHtml();

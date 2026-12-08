@@ -41,7 +41,6 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Set quote item
-     * @return $this
      */
     public function setItem(Mage_Sales_Model_Quote_Item $item): static
     {
@@ -62,7 +61,6 @@ class Mage_Sales_Model_Quote_Item_Option extends Mage_Core_Model_Abstract implem
 
     /**
      * Set option product
-     * @return $this
      */
     public function setProduct(?Mage_Catalog_Model_Product $product): static
     {

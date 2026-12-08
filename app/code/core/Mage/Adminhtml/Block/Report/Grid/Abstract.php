@@ -306,7 +306,6 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
      * Can be overridden in child classes if custom filter needed
      *
      * @param TCollection $collection
-     * @return $this
      */
     protected function _addCustomFilter(Mage_Reports_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
     {

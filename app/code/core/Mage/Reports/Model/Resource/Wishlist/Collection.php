@@ -26,7 +26,6 @@ class Mage_Reports_Model_Resource_Wishlist_Collection extends Mage_Core_Model_Re
     }
     /**
      * Set wishlist table name
-     * @return $this
      */
     public function setWishlistTable(string $value): static
     {

@@ -228,7 +228,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Before save type related data
-     * @return $this
      */
     #[\Override]
     public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
@@ -280,7 +279,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
 
     /**
      * Save type related data
-     * @return $this
      */
     #[\Override]
     public function save(?Mage_Catalog_Model_Product $product = null): static
@@ -995,7 +993,6 @@ class Mage_Bundle_Model_Product_Type extends Mage_Catalog_Model_Product_Type_Abs
      * Check if product can be bought
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): static

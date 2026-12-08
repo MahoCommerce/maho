@@ -54,7 +54,6 @@ abstract class Mage_Sales_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Processing object after save data
      * Updates relevant grid table records.
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

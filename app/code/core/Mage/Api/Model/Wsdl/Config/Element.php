@@ -13,9 +13,6 @@
  */
 class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
 {
-    /**
-     * @return $this|\Maho\Simplexml\Element
-     */
     #[\Override]
     public function extend(Maho\Simplexml\Element $source, bool $overwrite = false): static
     {

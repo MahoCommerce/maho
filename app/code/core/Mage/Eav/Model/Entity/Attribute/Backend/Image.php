@@ -55,7 +55,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Image extends Mage_Eav_Mo
 
     /**
      * Save the uploaded file of the attribute, or delete the image when the form asks for it.
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static
@@ -148,9 +147,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Image extends Mage_Eav_Mo
         }
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function beforeDelete(Maho\DataObject $object): static
     {

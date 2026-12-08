@@ -59,7 +59,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Lock attribute
-     * @return $this
      */
     public function lockAttribute(string $attributeCode): static
     {
@@ -69,7 +68,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Unlock attribute
-     * @return $this
      */
     public function unlockAttribute(string $attributeCode): static
     {
@@ -82,7 +80,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Unlock all attributes
-     * @return $this
      */
     public function unlockAttributes(): static
     {
@@ -229,7 +226,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      * Default value existing is flag for using store value in data
      *
      * @param mixed $value the value of the attribute in the default store
-     * @return $this
      */
     public function setAttributeDefaultValue(?string $attributeCode, mixed $value): static
     {
@@ -250,7 +246,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     /**
      * Set attribute code flag if attribute has value in current store and does not use
      * value of default store as value
-     * @return $this
      */
     public function setExistsStoreValueFlag(?string $attributeCode): static
     {
@@ -416,7 +411,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set is deletable flag
-     * @return $this
      */
     public function setIsDeleteable(bool $value): static
     {
@@ -434,7 +428,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Set is deletable flag
-     * @return $this
      */
     public function setIsReadonly(bool $value): static
     {

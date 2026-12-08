@@ -283,7 +283,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load base system configuration (config.xml and local.xml files)
-     * @return $this
      */
     public function loadBase(): static
     {
@@ -392,7 +391,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load modules configuration
-     * @return $this
      */
     public function loadModules(): static
     {
@@ -422,7 +420,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Load config data from DB
-     * @return $this
      */
     public function loadDb(): static
     {
@@ -532,7 +529,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Save configuration cache
      *
      * @param   list<string>|null $tags cache tags
-     * @return $this
      */
     #[\Override]
     public function saveCache(?array $tags = []): static
@@ -1560,7 +1556,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
 
     /**
      * Save config value to DB
-     * @return $this
      */
     public function saveConfig(string $path, string $value, string $scope = 'default', ?int $scopeId = 0): static
     {

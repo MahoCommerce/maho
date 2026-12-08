@@ -185,7 +185,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Add block object to layout based on xml node data
-     * @return $this
      */
     protected function _generateBlock(Maho\Simplexml\Element $node, Mage_Core_Model_Layout_Element $parent): static
     {
@@ -246,9 +245,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _generateAction(Maho\Simplexml\Element $node, Mage_Core_Model_Layout_Element $parent): static
     {
         if (isset($node['ifconfig']) && ($configPath = (string) $node['ifconfig'])) {
@@ -367,7 +363,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Save block in blocks registry
-     * @return $this
      */
     public function setBlock(string $name, Mage_Core_Block_Abstract $block): static
     {
@@ -377,7 +372,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Remove block from registry
-     * @return $this
      */
     public function unsetBlock(string $name): static
     {
@@ -468,7 +462,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Add a block to output
-     * @return $this
      */
     public function addOutputBlock(string $blockName, string $method = 'toHtml'): static
     {
@@ -477,9 +470,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function removeOutputBlock(string $blockName): static
     {
         unset($this->_output[$blockName]);

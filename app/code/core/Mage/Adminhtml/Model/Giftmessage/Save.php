@@ -29,7 +29,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * Save the gift messages of the session quote and of its items. Skip the messages of other types.
      *
      * @throws Throwable
-     * @return $this
      */
     public function saveAllInQuote(): static
     {
@@ -49,7 +48,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * Save the gift messages of an order and of its items. Skip the messages of other types.
      *
      * @throws Throwable
-     * @return $this
      */
     public function saveAllInOrder(): static
     {
@@ -151,7 +149,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
      * Delete a single gift message from entity
      *
      * @throws Throwable
-     * @return $this
      */
     protected function _deleteOne(Mage_Core_Model_Abstract $entityModel, ?Mage_GiftMessage_Model_Message $giftmessageModel = null): static
     {
@@ -176,7 +173,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Add allowed quote item for gift messages
-     * @return $this
      */
     public function addAllowQuoteItem(int $item): static
     {

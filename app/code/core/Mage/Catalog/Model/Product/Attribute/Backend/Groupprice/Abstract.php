@@ -244,7 +244,6 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * Assign group prices to product data
      *
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function afterLoad(Maho\DataObject $object): static
@@ -284,7 +283,6 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
      * After Save Attribute manipulation
      *
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static

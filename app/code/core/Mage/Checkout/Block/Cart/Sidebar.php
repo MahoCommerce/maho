@@ -199,7 +199,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
 
     /**
      * Deserialize renders from string
-     * @return $this
      */
     public function deserializeRenders(string $renders): static
     {

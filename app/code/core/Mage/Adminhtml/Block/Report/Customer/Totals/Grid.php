@@ -16,9 +16,6 @@ class Mage_Adminhtml_Block_Report_Customer_Totals_Grid extends Mage_Adminhtml_Bl
         $this->setId('gridTotalsCustomer');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {

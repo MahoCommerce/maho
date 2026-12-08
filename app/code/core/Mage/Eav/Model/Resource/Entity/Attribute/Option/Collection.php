@@ -24,7 +24,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
 
     /**
      * Set attribute filter
-     * @return $this
      */
     public function setAttributeFilter(int $setId): static
     {
@@ -35,7 +34,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * Add store filter to collection
      *
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     public function setStoreFilter(?int $storeId = null, bool $useDefaultValue = true): static
     {
@@ -79,7 +77,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      * Add option id(s) frilter to collection
      *
      * @param int|string|array<int|string> $optionId
-     * @return $this
      */
     public function setIdFilter(array|int|string $optionId): static
     {
@@ -102,7 +99,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
      *
      * @param string $dir direction
      * @param bool $sortAlpha sort alphabetically by values in admin
-     * @return $this
      */
     public function setPositionOrder(string $dir = self::SORT_ORDER_ASC, bool $sortAlpha = false): static
     {

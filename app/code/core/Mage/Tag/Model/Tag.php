@@ -56,7 +56,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Init indexing process after tag data commit
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static
@@ -72,7 +71,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Setter for addBasePopularity flag
-     * @return $this
      */
     public function setAddBasePopularity(bool $flag = true): static
     {
@@ -127,36 +125,24 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $value === null ? null : (float) $value;
     }
 
-    /**
-     * @return $this
-     */
     public function setRatio(float $ratio): static
     {
         $this->setData('ratio', $ratio);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function loadByName(string $name): static
     {
         $this->_getResource()->loadByName($this, $name);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function aggregate(): static
     {
         $this->_getResource()->aggregate($this);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[Maho\Config\Observer('catalog_controller_product_save_visibility_changed', area: 'adminhtml')]
     #[Maho\Config\Observer('catalog_controller_product_delete', area: 'adminhtml')]
     public function productEventAggregate(Maho\Event\Observer $observer): static
@@ -167,7 +153,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Product delete event action
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_before', area: 'adminhtml')]
     public function productDeleteEventAction(Maho\Event\Observer $observer): static
@@ -261,7 +246,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(): static
@@ -371,7 +355,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
 
     /**
      * Processing object after save data
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static

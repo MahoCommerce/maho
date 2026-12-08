@@ -23,7 +23,6 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
      * Set status filter
      *
      * @param string|list<string>|null $orderStatus
-     * @return $this
      */
     public function addOrderStatusFilter(array|string|null $orderStatus): static
     {
@@ -33,7 +32,6 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
 
     /**
      * Apply order status filter
-     * @return $this
      */
     protected function _applyOrderStatusFilter(): static
     {
@@ -50,7 +48,6 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
 
     /**
      * Order status filter is custom for this collection
-     * @return $this
      */
     #[\Override]
     protected function _applyCustomFilter(): static

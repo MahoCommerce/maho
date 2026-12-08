@@ -138,7 +138,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Setting flag value
-     * @return $this
      */
     public function setFlag(string $action, string $flag, bool $value): static
     {
@@ -172,7 +171,6 @@ abstract class Mage_Core_Controller_Varien_Action
      * Load layout by handles(s)
      *
      * @param   array<string>|string|null|false $handles
-     * @return $this
      */
     public function loadLayout(array|false|string|null $handles = null, bool $generateBlocks = true, bool $generateXml = true): static
     {
@@ -202,7 +200,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     public function addActionLayoutHandles(): static
     {
@@ -225,7 +222,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function loadLayoutUpdates(): static
     {
@@ -245,9 +241,6 @@ abstract class Mage_Core_Controller_Varien_Action
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function generateLayoutXml(): static
     {
         $profilerKey = self::PROFILER_KEY . '.' . $this->getFullActionName();
@@ -267,9 +260,6 @@ abstract class Mage_Core_Controller_Varien_Action
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function generateLayoutBlocks(): static
     {
         $profilerKey = self::PROFILER_KEY . '.' . $this->getFullActionName();
@@ -405,7 +395,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Dispatch event before action
-     * @return $this
      */
     public function preDispatch(): static
     {
@@ -568,7 +557,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Set redirect url into response
-     * @return $this
      */
     protected function _redirectUrl(?string $url): static
     {
@@ -580,7 +568,6 @@ abstract class Mage_Core_Controller_Varien_Action
      * Set redirect into response
      *
      * @param   RouteParams $arguments
-     * @return $this
      */
     protected function _redirect(string $path, array $arguments = []): static
     {
@@ -589,7 +576,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * @param   RouteParams $arguments
-     * @return $this
      */
     public function setRedirectWithCookieCheck(string $path, array $arguments = []): static
     {
@@ -599,7 +585,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Redirect to success page
-     * @return $this
      */
     protected function _redirectSuccess(?string $defaultUrl): static
     {
@@ -616,7 +601,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Redirect to error page
-     * @return $this
      */
     protected function _redirectError(string $defaultUrl): static
     {
@@ -633,7 +617,6 @@ abstract class Mage_Core_Controller_Varien_Action
 
     /**
      * Set referer url for redirect in response
-     * @return $this
      */
     protected function _redirectReferer(?string $defaultUrl = null): static
     {
@@ -776,7 +759,6 @@ abstract class Mage_Core_Controller_Varien_Action
      * bar / <default title>
      *
      * @see self::_renderTitles()
-     * @return $this
      */
     protected function _title(false|int|string|null $text = null, bool $resetIfExists = true): static
     {
@@ -868,7 +850,6 @@ abstract class Mage_Core_Controller_Varien_Action
      *
      * @param string|DownloadContent $content
      * @param ?int $contentLength    explicit content length, if strlen($content) isn't applicable
-     * @return $this
      */
     protected function _prepareDownloadResponse(
         string $fileName,

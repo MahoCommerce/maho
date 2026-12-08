@@ -151,7 +151,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Memorize parameter value for session
-     * @return $this
      */
     protected function _memorizeParam(string $param, string $value): static
     {
@@ -319,7 +318,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Set default Order field
-     * @return $this
      */
     public function setDefaultOrder(string $field): static
     {
@@ -331,7 +329,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Set default sort direction
-     * @return $this
      */
     public function setDefaultDirection(string $dir): static
     {
@@ -355,7 +352,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * Set Available order fields list
      *
      * @param array<string, ?string> $orders the labels of the sort orders, by attribute code
-     * @return $this
      */
     public function setAvailableOrders(array $orders): static
     {
@@ -365,7 +361,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Add order to available orders
-     * @return $this
      */
     public function addOrderToAvailableOrders(string $order, string $value): static
     {
@@ -471,7 +466,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
      * Set available view modes list
      *
      * @param array<string, string> $modes the labels of the view modes, by mode
-     * @return $this
      */
     public function setModes(array $modes): static
     {
@@ -491,7 +485,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Disable view switcher
-     * @return $this
      */
     public function disableViewSwitcher(): static
     {
@@ -501,7 +494,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Enable view switcher
-     * @return $this
      */
     public function enableViewSwitcher(): static
     {
@@ -519,7 +511,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Disable Expanded
-     * @return $this
      */
     public function disableExpanded(): static
     {
@@ -529,7 +520,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Enable Expanded
-     * @return $this
      */
     public function enableExpanded(): static
     {
@@ -569,7 +559,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
 
     /**
      * Add new limit to pager for mode
-     * @return $this
      */
     public function addPagerLimit(string $mode, string $value, string $label = ''): static
     {

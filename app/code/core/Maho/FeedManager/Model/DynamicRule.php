@@ -135,9 +135,8 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
      * Set cases array
      *
      * @param list<RuleCase> $cases
-     * @return $this
      */
-    public function setCases(array $cases): self
+    public function setCases(array $cases): static
     {
         $this->_cases = $cases;
         $this->setData('cases', Mage::helper('core')->jsonEncode($cases));
@@ -153,7 +152,6 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
      * @param string|null $outputAttribute Attribute code
      * @param string $combinedPosition 'prefix' or 'suffix'
      * @param bool $isDefault Whether this is the default case
-     * @return $this
      */
     public function addCase(
         ?array $conditions,
@@ -162,7 +160,7 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
         ?string $outputAttribute = null,
         string $combinedPosition = self::COMBINED_POSITION_PREFIX,
         bool $isDefault = false,
-    ): self {
+    ): static {
         $cases = $this->getCases();
         $cases[] = [
             'conditions' => $conditions,

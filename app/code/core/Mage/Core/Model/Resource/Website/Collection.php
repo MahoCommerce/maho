@@ -33,7 +33,6 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
 
     /**
      * Set flag for load default (admin) website
-     * @return $this
      */
     public function setLoadDefault(bool $loadDefault): static
     {
@@ -70,7 +69,6 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      * Add website filter to collection
      *
      * @param int|array<mixed> $ids|array
-     * @return $this
      */
     public function addIdFilter(array|int|null $ids): static
     {
@@ -104,7 +102,6 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
      * one website can be more then one row in collection.
      * Sets extra combined ordering by group's name, defined
      * sort ordering and store's name.
-     * @return $this
      */
     public function joinGroupAndStore(): static
     {

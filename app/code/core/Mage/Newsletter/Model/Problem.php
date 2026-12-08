@@ -36,7 +36,6 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
 
     /**
      * Add Subscriber Data
-     * @return $this
      */
     public function addSubscriberData(Mage_Newsletter_Model_Subscriber $subscriber): static
     {
@@ -46,7 +45,6 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
 
     /**
      * Add Queue Data
-     * @return $this
      */
     public function addQueueData(Mage_Newsletter_Model_Queue $queue): static
     {
@@ -56,7 +54,6 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
 
     /**
      * Add Error Data
-     * @return $this
      */
     public function addErrorData(Exception $e): static
     {
@@ -82,7 +79,6 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
 
     /**
      * Unsubscribe Subscriber
-     * @return $this
      */
     public function unsubscribe(): static
     {

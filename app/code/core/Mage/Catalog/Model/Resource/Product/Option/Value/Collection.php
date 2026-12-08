@@ -21,7 +21,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
 
     /**
      * Add price, title to result
-     * @return $this
      */
     public function getValues(?int $storeId): static
     {
@@ -33,7 +32,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
 
     /**
      * Add titles to result
-     * @return $this
      */
     public function addTitlesToResult(int $storeId): static
     {
@@ -99,7 +97,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
 
     /**
      * Add title result
-     * @return $this
      */
     public function addTitleToResult(?int $storeId): static
     {
@@ -130,7 +127,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
 
     /**
      * Add price to result
-     * @return $this
      */
     public function addPriceToResult(?int $storeId): static
     {

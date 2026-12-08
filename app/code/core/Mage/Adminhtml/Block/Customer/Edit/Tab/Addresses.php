@@ -85,7 +85,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
      * Initialize form object
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function initForm(): static
     {

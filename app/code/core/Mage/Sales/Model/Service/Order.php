@@ -26,9 +26,6 @@ class Mage_Sales_Model_Service_Order
         $this->_convertor   = Mage::getModel('sales/convert_order');
     }
 
-    /**
-     * @return $this
-     */
     public function setConvertor(Mage_Sales_Model_Convert_Order $convertor): static
     {
         $this->_convertor = $convertor;
@@ -42,7 +39,6 @@ class Mage_Sales_Model_Service_Order
 
     /**
      * @param array<int|string, mixed> $data
-     * @return $this
      */
     public function updateLocaleNumbers(array &$data): static
     {

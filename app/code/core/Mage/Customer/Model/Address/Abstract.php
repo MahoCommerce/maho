@@ -426,7 +426,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Add error
-     * @return $this
      */
     public function addError(string $error): static
     {
@@ -446,7 +445,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Reset errors array
-     * @return $this
      */
     protected function _resetErrors(): static
     {

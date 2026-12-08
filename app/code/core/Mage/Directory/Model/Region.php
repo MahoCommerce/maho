@@ -38,9 +38,6 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
         return $name === null ? null : (string) $name;
     }
 
-    /**
-     * @return $this
-     */
     public function loadByCode(?string $code, ?string $countryId): static
     {
         if ($code) {
@@ -49,9 +46,6 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function loadByName(string $name, string $countryId): static
     {
         $this->_getResource()->loadByName($this, $name, $countryId);

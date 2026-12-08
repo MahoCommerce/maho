@@ -22,7 +22,6 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
 
     /**
      * Set flag for load default (admin) store
-     * @return $this
      */
     public function setLoadDefault(bool $loadDefault): static
     {
@@ -40,7 +39,6 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
 
     /**
      * Add disable default store filter to collection
-     * @return $this
      */
     public function setWithoutDefaultFilter(): static
     {
@@ -139,7 +137,6 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
 
     /**
      * Add store root category data to collection
-     * @return $this
      */
     public function addRootCategoryIdAttribute(): static
     {
@@ -157,7 +154,6 @@ class Mage_Core_Model_Resource_Store_Collection extends Mage_Core_Model_Resource
 
     /**
      * Initializes the config cache for each store
-     * @return $this
      */
     public function initConfigCache(): static
     {

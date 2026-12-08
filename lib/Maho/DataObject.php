@@ -112,7 +112,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Called after old fields are inited. Forms synchronization map to sync old fields and new fields
      * between each other.
-     * @return $this
      */
     protected function _prepareSyncFieldsMap(): static
     {
@@ -149,7 +148,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * set name of object id field
-     * @return $this
      */
     public function setIdFieldName(?string $name): static
     {
@@ -180,7 +178,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Set object id field value
-     * @return $this
      */
     public function setId(mixed $value): static
     {
@@ -198,7 +195,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Retains previous data in the object.
      *
      * @param array<array-key, mixed> $arr
-     * @return $this
      */
     public function addData(array $arr): static
     {
@@ -217,7 +213,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * If $key is an array, it will overwrite all the data in the object.
      *
      * @param array-key|array<array-key, mixed> $key
-     * @return $this
      */
     public function setData(array|false|int|string|null $key, mixed $value = null): static
     {
@@ -240,7 +235,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Unset data from the object.
      *
      * $key can be a string only. Array will be ignored.
-     * @return $this
      */
     public function unsetData(false|string|null $key = null): static
     {
@@ -261,7 +255,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Unset old fields data from the object.
      *
      * $key can be a string only. Array will be ignored.
-     * @return $this
      */
     public function unsetOldData(?string $key = null): static
     {
@@ -356,7 +349,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Set object data with calling setter method
-     * @return $this
      */
     public function setDataUsingMethod(?string $key, mixed $args = []): static
     {
@@ -695,7 +687,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Clears data changes status
-     * @return $this
      */
     public function setDataChanges(bool $value): static
     {
@@ -794,9 +785,6 @@ class DataObject implements ArrayAccess, JsonSerializable
         return isset($this->_dirty[$field]);
     }
 
-    /**
-     * @return $this
-     */
     public function flagDirty(?string $field, bool $flag = true): static
     {
         if (is_null($field)) {

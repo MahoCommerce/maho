@@ -12,7 +12,6 @@ class Mage_Review_Model_Observer
 {
     /**
      * Add review summary info for tagged product collection
-     * @return $this
      */
     #[Maho\Config\Observer('tag_tag_product_collection_load_after', area: 'frontend')]
     public function tagProductCollectionLoadAfter(\Maho\Event\Observer $observer): static
@@ -27,7 +26,6 @@ class Mage_Review_Model_Observer
 
     /**
      * Cleanup product reviews after product delete
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_product_delete_after_done', area: 'adminhtml')]
     public function processProductAfterDeleteEvent(\Maho\Event\Observer $observer): static
@@ -43,7 +41,6 @@ class Mage_Review_Model_Observer
 
     /**
      * Append review summary before rendering html
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_block_product_list_collection', area: 'frontend')]
     public function catalogBlockProductCollectionBeforeToHtml(\Maho\Event\Observer $observer): static

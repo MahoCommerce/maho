@@ -112,7 +112,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * Add CSS file to HEAD entity
-     * @return $this
      */
     public function addCss(string $name, string $params = '', string $referenceName = '*', ?bool $before = null): static
     {
@@ -122,7 +121,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * Add JavaScript file to HEAD entity
-     * @return $this
      */
     public function addJs(string $name, string $params = '', string $referenceName = '*', ?bool $before = null): static
     {
@@ -135,7 +133,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @param string $rel forward link types
      * @param string $href URI for linked resource
-     * @return $this
      */
     public function addLinkRel(string $rel, string $href): static
     {
@@ -155,7 +152,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
      *
      * @param string $referenceName name of the item to insert the element before. If name is not found, insert at the end, * has special meaning (before all / before all)
      * @param string|bool|null $before If true insert before the $referenceName instead of after. Layout XML passes the string "true" or "false"
-     * @return $this
      */
     public function addItem(string $type, ?string $name, ?string $params = null, ?string $cond = null, string $referenceName = '*', bool|string|null $before = false): static
     {
@@ -192,7 +188,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * Remove Item from HEAD entity
-     * @return $this
      */
     public function removeItem(?string $type, ?string $name): static
     {
@@ -465,7 +460,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
 
     /**
      * Set title element text
-     * @return $this
      */
     public function setTitle(?string $title): static
     {

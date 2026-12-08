@@ -79,7 +79,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Load shipment by increment id
-     * @return $this
      */
     public function loadByIncrementId(string $incrementId): static
     {
@@ -96,7 +95,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Declare order for shipment
-     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -149,7 +147,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * Apply to order, order items etc.
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function register(): static
     {
@@ -197,10 +194,8 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Cancel the shipment: revert shipped quantities and re-open the order
-     *
-     * @return $this
      */
-    public function cancel(): self
+    public function cancel(): static
     {
         if (!$this->canCancel()) {
             Mage::throwException(Mage::helper('sales')->__('Cannot cancel the shipment.'));
@@ -258,7 +253,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Exception
-     * @return $this
      */
     public function addItem(Mage_Sales_Model_Order_Shipment_Item $item): static
     {
@@ -312,7 +306,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Exception
-     * @return $this
      */
     public function addTrack(Mage_Sales_Model_Order_Shipment_Track $track): static
     {
@@ -338,7 +331,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * and show it in customer account
      *
      * @throws Exception
-     * @return $this
      */
     public function addComment(Mage_Sales_Model_Order_Shipment_Comment|string $comment, bool $notify = false, bool $visibleOnFront = false): static
     {
@@ -382,7 +374,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with shipment data
-     * @return $this
      */
     public function sendEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -469,7 +460,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with shipment update information
-     * @return $this
      */
     public function sendUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -609,7 +599,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
      * Set shipping label
      *
      * @param ?string $label   label representation (image or pdf file)
-     * @return $this
      */
     public function setShippingLabel(?string $label): static
     {

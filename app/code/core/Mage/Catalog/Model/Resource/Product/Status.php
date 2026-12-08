@@ -64,7 +64,6 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
      *
      * @throws Mage_Core_Exception
      * @throws Doctrine\DBAL\Exception
-     * @return $this
      */
     public function updateProductStatus(int $productId, int $storeId, int $value): static
     {

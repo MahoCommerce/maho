@@ -27,7 +27,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
      * Action predispatch
      *
      * Check customer authentication
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static

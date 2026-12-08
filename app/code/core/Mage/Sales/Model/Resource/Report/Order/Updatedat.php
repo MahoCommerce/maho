@@ -20,7 +20,6 @@ class Mage_Sales_Model_Resource_Report_Order_Updatedat extends Mage_Sales_Model_
 
     /**
      * Aggregate Orders data by order updated at
-     * @return $this
      */
     #[\Override]
     public function aggregate(DateTime|DateTimeImmutable|string|int|null $from = null, DateTime|DateTimeImmutable|string|int|null $to = null): static

@@ -75,18 +75,12 @@ class Mage_Core_Model_Layout_Update
         return $this->_elementClass;
     }
 
-    /**
-     * @return $this
-     */
     public function resetUpdates(): static
     {
         $this->_updates = [];
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addUpdate(?string $update): static
     {
         $this->_updates[] = $update;
@@ -106,9 +100,6 @@ class Mage_Core_Model_Layout_Update
         return implode('', $this->_updates);
     }
 
-    /**
-     * @return $this
-     */
     public function resetHandles(): static
     {
         $this->_handles = [];
@@ -130,9 +121,6 @@ class Mage_Core_Model_Layout_Update
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function removeHandle(string $handle): static
     {
         unset($this->_handles[$handle]);
@@ -160,7 +148,6 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Set cache id
-     * @return $this
      */
     public function setCacheId(string $cacheId): static
     {
@@ -247,7 +234,6 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Merge layout update by handle
-     * @return $this
      */
     public function merge(string $handle): static
     {
@@ -260,7 +246,6 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     public function fetchFileLayoutUpdates(): static
     {
@@ -337,9 +322,6 @@ class Mage_Core_Model_Layout_Update
         return Mage::getResourceModel('core/layout')->fetchUpdatesByHandle($handle);
     }
 
-    /**
-     * @return $this
-     */
     public function fetchRecursiveUpdates(SimpleXMLElement $updateXml): static
     {
         foreach ($updateXml->children() as $child) {

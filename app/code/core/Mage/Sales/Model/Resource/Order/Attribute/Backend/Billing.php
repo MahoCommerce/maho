@@ -12,7 +12,6 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Billing extends Mage_Eav
 {
     /**
      * Perform operation before save
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -26,7 +25,6 @@ class Mage_Sales_Model_Resource_Order_Attribute_Backend_Billing extends Mage_Eav
 
     /**
      * Perform operation after save
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static

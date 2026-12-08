@@ -143,7 +143,6 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
      *
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
      * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
-     * @return $this
      */
     #[\Override]
     public function addAttributeToFilter(Mage_Eav_Model_Entity_Attribute_Interface|array|string|int|null $attribute, array|string|int|float|bool|null $condition = null, string $joinType = 'inner'): static
@@ -167,7 +166,6 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
      * Override addAttributeToSelect to avoid unnecessary JOINs for static attributes
      *
      * @param array<string>|int|string|false|null $attribute
-     * @return $this
      */
     #[\Override]
     public function addAttributeToSelect(array|string|int|false|null $attribute, string|bool $joinType = false): static

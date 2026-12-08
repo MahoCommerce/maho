@@ -60,9 +60,6 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
         return (int) $this->getResource()->getTotalReviews($entityPkValue, $approvedOnly, $storeId);
     }
 
-    /**
-     * @return $this
-     */
     public function aggregate(): static
     {
         $this->getResource()->aggregate($this);
@@ -124,7 +121,6 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * Perform actions after object delete
-     * @return $this
      */
     #[\Override]
     protected function _afterDeleteCommit(): static
@@ -135,7 +131,6 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * Append review summary to product collection
-     * @return $this
      */
     public function appendSummary(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
@@ -171,7 +166,6 @@ class Mage_Review_Model_Review extends Mage_Core_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(): static

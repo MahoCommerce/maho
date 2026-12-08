@@ -32,7 +32,6 @@ class Mage_Core_Model_Resource_Transaction
     protected array $_beforeCommitCallbacks = [];
     /**
      * Begin transaction for all involved object resources
-     * @return $this
      */
     protected function _startTransaction(): static
     {
@@ -44,7 +43,6 @@ class Mage_Core_Model_Resource_Transaction
 
     /**
      * Commit transaction for all resources
-     * @return $this
      */
     protected function _commitTransaction(): static
     {
@@ -56,7 +54,6 @@ class Mage_Core_Model_Resource_Transaction
 
     /**
      * Rollback transaction
-     * @return $this
      */
     protected function _rollbackTransaction(): static
     {
@@ -68,7 +65,6 @@ class Mage_Core_Model_Resource_Transaction
 
     /**
      * Run all configured object callbacks
-     * @return $this
      */
     protected function _runCallbacks(): static
     {
@@ -80,7 +76,6 @@ class Mage_Core_Model_Resource_Transaction
 
     /**
      * Adding object for using in transaction
-     * @return $this
      */
     public function addObject(Mage_Core_Model_Abstract $object, string $alias = ''): static
     {
@@ -93,7 +88,6 @@ class Mage_Core_Model_Resource_Transaction
 
     /**
      * Add callback function which will be called before commit transactions
-     * @return $this
      */
     public function addCommitCallback(callable $callback): static
     {
@@ -105,7 +99,6 @@ class Mage_Core_Model_Resource_Transaction
      * Initialize objects save transaction
      *
      * @throws Exception
-     * @return $this
      */
     public function save(): static
     {
@@ -141,7 +134,6 @@ class Mage_Core_Model_Resource_Transaction
      * Initialize objects delete transaction
      *
      * @throws Exception
-     * @return $this
      */
     public function delete(): static
     {

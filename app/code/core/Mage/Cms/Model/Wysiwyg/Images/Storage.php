@@ -276,7 +276,6 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
      * Delete file (and its thumbnail if exists) from storage
      *
      * @param string $target File path to be deleted
-     * @return $this
      */
     public function deleteFile(string $target): static
     {

@@ -52,7 +52,6 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Predispatch: should set layout area
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -133,7 +132,6 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Postdispatch: should set last visited url
-     * @return $this
      */
     #[\Override]
     public function postDispatch(): static
@@ -161,7 +159,6 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      *
      * @param array{type: 'filename', value: string, rm?: bool}|array{type: 'stream', value: resource}|string|null $content
      * @param int|null $contentLength    explicit content length, if strlen($content) isn't applicable
-     * @return $this
      */
     #[\Override]
     protected function _prepareDownloadResponse(

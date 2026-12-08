@@ -22,7 +22,6 @@ class Mage_Page_Model_Config
 
     /**
      * Initialize page layouts list
-     * @return $this
      */
     protected function _initPageLayouts(): static
     {
@@ -38,7 +37,6 @@ class Mage_Page_Model_Config
      * Fill in $_pageLayouts by reading layouts from config
      *
      * @param string $xmlPath XML path to layouts root
-     * @return $this
      */
     protected function _appendPageLayouts(string $xmlPath): static
     {

@@ -29,7 +29,6 @@ abstract class Mage_Sales_Model_Resource_Order_Collection_Abstract extends Mage_
 
     /**
      * Set sales order model as parent collection object
-     * @return $this
      */
     public function setSalesOrder(Mage_Sales_Model_Order $order): static
     {

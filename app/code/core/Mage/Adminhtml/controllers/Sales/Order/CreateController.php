@@ -69,7 +69,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Initialize order creation session data
-     * @return $this
      */
     protected function _initSession(): static
     {
@@ -114,7 +113,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Processing request data
-     * @return $this
      */
     protected function _processData(): static
     {
@@ -123,7 +121,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Process request data with additional logic for saving quote and creating order
-     * @return $this
      */
     protected function _processActionData(?string $action = null): static
     {
@@ -601,7 +598,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Ajax handler to response configuration fieldset of composite product in order
-     * @return $this
      */
     #[Maho\Config\Route('/admin/sales_order_create/configureProductToAdd')]
     public function configureProductToAddAction(): static
@@ -621,7 +617,6 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
 
     /**
      * Ajax handler to response configuration fieldset of composite product in quote items
-     * @return $this
      */
     #[Maho\Config\Route('/admin/sales_order_create/configureQuoteItems')]
     public function configureQuoteItemsAction(): static

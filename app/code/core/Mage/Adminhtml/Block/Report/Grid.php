@@ -78,9 +78,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         $this->setCountTotals(true);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -115,9 +112,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return parent::_prepareColumns();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -343,7 +337,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Add new export type to grid
-     * @return $this
      */
     #[\Override]
     public function addExportType(string $url, string $label): static

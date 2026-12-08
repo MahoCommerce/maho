@@ -29,7 +29,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
     protected ?Mage_GiftMessage_Model_Message $_giftMessage = null;
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         if ($this->isModuleOutputEnabled('Mage_GiftMessage')) {
             if ($this->getParentBlock() && ($order = $this->getOrder())) {
@@ -40,9 +40,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
         return parent::_beforeToHtml();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -75,7 +72,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * Set entity for form
      *
      * @param Mage_Sales_Model_Order $entity
-     * @return $this
      */
     public function setEntity(\Maho\DataObject $entity): static
     {
@@ -181,7 +177,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Giftmessage extends Mage_Adminhtml_B
      * Initialize gift message for entity
      *
      * @throws Exception
-     * @return $this
      */
     protected function _initMessage(): static
     {

@@ -35,7 +35,6 @@ class Mage_Adminhtml_Block_Page extends Mage_Adminhtml_Block_Template
 
     /**
      * Add CSS class to page body tag
-     * @return $this
      */
     public function addBodyClass(string $className): static
     {

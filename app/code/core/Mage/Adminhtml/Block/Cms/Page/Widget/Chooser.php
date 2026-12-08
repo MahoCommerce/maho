@@ -72,7 +72,6 @@ class Mage_Adminhtml_Block_Cms_Page_Widget_Chooser extends Mage_Adminhtml_Block_
 
     /**
      * Prepare pages collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -87,7 +86,6 @@ class Mage_Adminhtml_Block_Cms_Page_Widget_Chooser extends Mage_Adminhtml_Block_
 
     /**
      * Prepare columns for pages grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

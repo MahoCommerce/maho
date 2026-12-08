@@ -37,7 +37,7 @@ class Mage_Checkout_Block_Onepage_Success extends Mage_Core_Block_Template
      * Initialize data and prepare it for output
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->_prepareLastOrder();
         $this->_prepareLastBillingAgreement();

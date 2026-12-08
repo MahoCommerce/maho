@@ -24,7 +24,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Initialize unique fields
-     * @return $this
      */
     #[\Override]
     protected function _initUniqueFields(): static
@@ -62,7 +61,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Actions after load
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
@@ -106,7 +104,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Actions after save
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -201,7 +198,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
      * Prepare rating data for re-aggregate all data for reviews
      *
      * @param Mage_Rating_Model_Rating $object
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(Mage_Core_Model_Abstract $object): static
@@ -414,7 +410,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Delete ratings by product id
-     * @return $this
      */
     public function deleteAggregatedRatingsByProductId(int $productId): static
     {

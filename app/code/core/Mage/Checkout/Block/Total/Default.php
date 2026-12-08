@@ -37,9 +37,6 @@ class Mage_Checkout_Block_Total_Default extends Mage_Checkout_Block_Cart_Totals
         return $this->getTotal()->getStyle();
     }
 
-    /**
-     * @return $this
-     */
     public function setTotal(Mage_Sales_Model_Quote_Address_Total $total): static
     {
         $this->setData('total', $total);

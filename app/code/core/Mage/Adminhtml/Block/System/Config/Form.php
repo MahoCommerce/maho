@@ -67,9 +67,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         ];
     }
 
-    /**
-     * @return $this
-     */
     protected function _initObjects(): static
     {
         $this->_configDataObject = Mage::getSingleton('adminhtml/config_data');
@@ -83,9 +80,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function initForm(): static
     {
         $this->_initObjects();

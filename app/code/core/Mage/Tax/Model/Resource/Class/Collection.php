@@ -23,7 +23,6 @@ class Mage_Tax_Model_Resource_Class_Collection extends Mage_Core_Model_Resource_
 
     /**
      * Add class type filter to result
-     * @return $this
      */
     public function setClassTypeFilter(?string $classTypeId): static
     {

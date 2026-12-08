@@ -37,7 +37,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
 
     /**
      * Initialize select object
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -60,7 +59,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * Filter by country_id
      *
      * @param string|array<string>|null $countryId
-     * @return $this
      */
     public function addCountryFilter(array|string|null $countryId): static
     {
@@ -76,7 +74,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
 
     /**
      * Filter by country code (ISO 3)
-     * @return $this
      */
     public function addCountryCodeFilter(string $countryCode): static
     {
@@ -94,7 +91,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * Filter by Region code
      *
      * @param string|array<string> $regionCode
-     * @return $this
      */
     public function addRegionCodeFilter(array|string $regionCode): static
     {
@@ -112,7 +108,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * Filter by region name
      *
      * @param string|array<string>|null $regionName
-     * @return $this
      */
     public function addRegionNameFilter(array|string|null $regionName): static
     {
@@ -130,7 +125,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * Filter region by its code or name
      *
      * @param string|array<string> $region
-     * @return $this
      */
     public function addRegionCodeOrNameFilter(array|string $region): static
     {

@@ -256,7 +256,6 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
 
     /**
      * Set data object and pass it to form
-     * @return $this
      */
     public function setDataObject(Maho\DataObject $object): static
     {

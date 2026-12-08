@@ -29,9 +29,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         $this->setIdFieldName('visibility_id');
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInCatalogIds()) instead')]
     public function addVisibleInCatalogFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
@@ -39,9 +36,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInSearchIds()) instead')]
     public function addVisibleInSearchFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
@@ -49,9 +43,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInSiteIds()) instead')]
     public function addVisibleInSiteFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {

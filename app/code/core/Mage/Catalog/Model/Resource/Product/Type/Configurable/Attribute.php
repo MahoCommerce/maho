@@ -38,7 +38,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 
     /**
      * Save Custom labels for Attribute name
-     * @return $this
      */
     public function saveLabel(Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute): static
     {
@@ -78,7 +77,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
 
     /**
      * Save Options prices (Depends from price save scope)
-     * @return $this
      */
     public function savePrices(Mage_Catalog_Model_Product_Type_Configurable_Attribute $attribute): static
     {

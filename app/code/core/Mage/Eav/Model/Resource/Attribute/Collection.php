@@ -49,7 +49,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Set Website scope
-     * @return $this
      */
     public function setWebsite(Mage_Core_Model_Website|int $website): static
     {
@@ -69,7 +68,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Initialize collection select
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -153,7 +151,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
     /**
      * Specify attribute entity type filter.
      * Entity type is defined.
-     * @return $this
      */
     #[\Override]
     public function setEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $type): static
@@ -163,7 +160,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Specify filter by "is_visible" field
-     * @return $this
      */
     public function addVisibleFilter(): static
     {
@@ -172,7 +168,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Exclude system hidden attributes
-     * @return $this
      */
     public function addSystemHiddenFilter(): static
     {
@@ -184,7 +179,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Exclude system hidden attributes but include password hash
-     * @return $this
      */
     public function addSystemHiddenFilterWithPasswordHash(): static
     {
@@ -197,7 +191,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
 
     /**
      * Add exclude hidden frontend input attribute filter to collection
-     * @return $this
      */
     public function addExcludeHiddenFrontendFilter(): static
     {

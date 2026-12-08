@@ -22,7 +22,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Prepare select
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -35,7 +34,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds filter by tag is
-     * @return $this
      */
     public function addTagFilter(?int $tagId): static
     {
@@ -46,7 +44,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * adds filter by product id
-     * @return $this
      */
     public function addProductFilter(int $productId): static
     {
@@ -66,7 +63,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds filter by status
-     * @return $this
      */
     public function addStatusFilter(int $status): static
     {
@@ -77,7 +73,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds desc order by tag relation id
-     * @return $this
      */
     public function addDescOrder(): static
     {
@@ -91,7 +86,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds grouping by tag id
-     * @return $this
      */
     public function addGroupByTag(): static
     {
@@ -114,7 +108,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds grouping by customer id
-     * @return $this
      */
     public function addGroupByCustomer(): static
     {
@@ -135,7 +128,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
      * queries stay valid under strict GROUP BY (ONLY_FULL_GROUP_BY / PostgreSQL)
      *
      * @param bool $aggregateTagColumns whether to expand t.* into aggregated columns
-     * @return $this
      */
     protected function _aggregateRelationColumns(bool $aggregateTagColumns = false): static
     {
@@ -170,7 +162,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Disables grouping
-     * @return $this
      */
     public function addGroupByCustomerProduct(): static
     {
@@ -181,7 +172,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds filter by customer id
-     * @return $this
      */
     public function addCustomerFilter(int $customerId): static
     {
@@ -246,7 +236,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds Product names to item
-     * @return $this
      */
     public function addProductName(): static
     {
@@ -286,7 +275,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Adds Product names to select
-     * @return $this
      */
     public function addProductToSelect(): static
     {
@@ -314,7 +302,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Sets attribute for count
-     * @return $this
      */
     public function setCountAttribute(string $value): static
     {
@@ -343,7 +330,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
 
     /**
      * Treat "order by" items as attributes to sort
-     * @return $this
      */
     #[\Override]
     protected function _renderOrders(): static

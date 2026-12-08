@@ -85,7 +85,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Initialize product collection
      *
      * @param TCollection $collection
-     * @return $this
      */
     public function prepareProductCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
@@ -104,7 +103,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
      * Method is colling after apply all filters, can be used
      * for prepare some index data before getting information
      * about existing intexes
-     * @return $this
      */
     public function apply(): static
     {
@@ -141,7 +139,6 @@ class Mage_Catalog_Model_Layer extends \Maho\DataObject
 
     /**
      * Change current category object
-     * @return $this
      */
     public function setCurrentCategory(Mage_Catalog_Model_Category|int $category): static
     {

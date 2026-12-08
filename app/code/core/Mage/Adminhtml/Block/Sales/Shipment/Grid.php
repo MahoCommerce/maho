@@ -32,7 +32,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
 
     /**
      * Prepare and set collection of grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -129,7 +128,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
 
     /**
      * Prepare and set options for massaction
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static

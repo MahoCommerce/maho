@@ -474,7 +474,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
      * Add row size depends on page layout
      *
      * @param int|string $columnCount a string when a layout XML action sets it
-     * @return $this
      */
     public function addColumnCountLayoutDepend(string $pageLayout, int|string $columnCount): static
     {
@@ -484,7 +483,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * Remove row size depends on page layout
-     * @return $this
      */
     public function removeColumnCountLayoutDepend(string $pageLayout): static
     {
@@ -561,7 +559,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
 
     /**
      * If exists price template block, retrieve price blocks from it
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

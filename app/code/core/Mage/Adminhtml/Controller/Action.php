@@ -93,9 +93,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _addContent(Mage_Core_Block_Abstract $block): static
     {
         $this->getLayout()->getBlock('content')->append($block);
@@ -116,7 +113,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Controller pre-dispatch method
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -197,7 +193,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * @param array<string>|string|false|null $ids
-     * @return $this
      */
     #[\Override]
     public function loadLayout(array|string|false|null $ids = null, bool $generateBlocks = true, bool $generateXml = true): static
@@ -225,7 +220,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
 
     /**
      * Set currently used module name
-     * @return $this
      */
     public function setUsedModuleName(string $moduleName): static
     {
@@ -248,7 +242,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set referer url for redirect in response
      *
      * Is overridden here to set defaultUrl to admin url
-     * @return $this
      */
     #[\Override]
     protected function _redirectReferer(?string $defaultUrl = null): static
@@ -262,7 +255,6 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      * Set redirect into response
      *
      * @param RouteParams $arguments
-     * @return $this
      */
     #[\Override]
     protected function _redirect(string $path, array $arguments = []): static

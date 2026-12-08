@@ -71,7 +71,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
 
     /**
      * Prepare Form and add elements to form
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

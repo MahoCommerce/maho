@@ -12,7 +12,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Admin_Usecustom extends Mage_Co
 {
     /**
      * Validate custom url
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -30,7 +29,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Admin_Usecustom extends Mage_Co
 
     /**
      * Delete custom admin url from configuration if "Use Custom Admin Url" option disabled
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static

@@ -24,7 +24,6 @@ class Mage_Adminhtml_Block_Customer_Online_Grid extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare collection for grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -43,7 +42,6 @@ class Mage_Adminhtml_Block_Customer_Online_Grid extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

@@ -26,7 +26,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Grid extends Mage_Adminhtml_Block_Widget_
     /**
      * Add websites to sales rules collection
      * Set collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -44,7 +43,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Grid extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Add grid columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

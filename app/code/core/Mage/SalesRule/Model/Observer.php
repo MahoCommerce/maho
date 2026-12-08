@@ -19,7 +19,6 @@ class Mage_SalesRule_Model_Observer
      * limit refuses the order. The order placement transaction then rolls back
      * the order and the counters, before the payment runs.
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[Maho\Config\Observer('sales_order_place_before')]
@@ -37,8 +36,6 @@ class Mage_SalesRule_Model_Observer
     /**
      * Count the uses of an order with no usage limit, after the payment, so the payment
      * does not hold the lock of a rule row that other checkouts share.
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('sales_order_place_after')]
     public function sales_order_afterPlace(Maho\Event\Observer $observer): static
@@ -164,7 +161,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Refresh sales coupons report statistics for last day
-     * @return $this
      */
     #[Maho\Config\CronJob('aggregate_sales_report_coupons_data', configPath: 'reports/crontab/coupons_expr')]
     public function aggregateSalesReportCouponsData(Mage_Cron_Model_Schedule $schedule): static
@@ -177,7 +173,6 @@ class Mage_SalesRule_Model_Observer
     /**
      * Check rules that contains affected attribute
      * If rules were found they will be set to inactive and notice will be add to admin session
-     * @return $this
      */
     protected function _checkSalesRulesAvailability(?string $attributeCode): static
     {
@@ -227,7 +222,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * After save attribute if it is not used for promo rules already check rules for containing this attribute
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_save_after', area: 'adminhtml')]
     public function catalogAttributeSaveAfter(\Maho\Event\Observer $observer): static
@@ -244,7 +238,6 @@ class Mage_SalesRule_Model_Observer
     /**
      * After delete attribute check rules that contains deleted attribute
      * If rules was found they will seted to inactive and added notice to admin session
-     * @return $this
      */
     #[Maho\Config\Observer('catalog_entity_attribute_delete_after', area: 'adminhtml')]
     public function catalogAttributeDeleteAfter(\Maho\Event\Observer $observer): static
@@ -260,7 +253,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Append sales rule product attributes to select by quote item collection
-     * @return $this
      */
     #[Maho\Config\Observer('sales_quote_config_get_product_attributes')]
     public function addProductAttributes(\Maho\Event\Observer $observer): static
@@ -283,7 +275,6 @@ class Mage_SalesRule_Model_Observer
 
     /**
      * Add coupon's rule name to order data
-     * @return $this
      */
     #[Maho\Config\Observer('sales_convert_quote_to_order')]
     public function addSalesRuleNameToOrder(Maho\Event\Observer $observer): static

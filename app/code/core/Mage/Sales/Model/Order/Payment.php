@@ -90,7 +90,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Declare order model object
-     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -163,7 +162,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Authorize or authorize and capture payment on gateway, if applicable
      * This method is supposed to be called only when order is placed
-     * @return $this
      */
     public function place(): static
     {
@@ -254,7 +252,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Updates payment totals, updates order status and adds proper comments
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function capture(?Mage_Sales_Model_Order_Invoice $invoice): static
     {
@@ -342,7 +339,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Updates transactions hierarchy, if required
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
-     * @return $this
      */
     public function registerCaptureNotification(float $amount, bool $skipFraudDetection = false): static
     {
@@ -405,7 +401,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Process authorization notification
      *
      * @see self::_authorize()
-     * @return $this
      */
     public function registerAuthorizationNotification(float $amount): static
     {
@@ -414,7 +409,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Register payment fact: update self totals from the invoice
-     * @return $this
      */
     public function pay(Mage_Sales_Model_Order_Invoice $invoice): static
     {
@@ -430,7 +424,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Cancel specified invoice: update self totals from it
-     * @return $this
      */
     public function cancelInvoice(Mage_Sales_Model_Order_Invoice $invoice): static
     {
@@ -486,7 +479,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Void payment online
      *
      * @see self::_void()
-     * @return $this
      */
     public function void(\Maho\DataObject $document): static
     {
@@ -499,7 +491,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Process void notification
      *
      * @see self::_void()
-     * @return $this
      */
     public function registerVoidNotification(?float $amount = null): static
     {
@@ -513,7 +504,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Refund payment online or offline, depending on whether there is invoice set in the creditmemo instance
      * Updates transactions hierarchy, if required
      * Updates payment totals, updates order status and adds proper comments
-     * @return $this
      */
     public function refund(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
@@ -593,7 +583,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Updates transactions hierarchy, if required
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
-     * @return $this
      */
     public function registerRefundNotification(float $amount): static
     {
@@ -681,7 +670,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Cancel a credit memo: subtract its totals from the payment
-     * @return $this
      */
     public function cancelCreditmemo(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {
@@ -701,7 +689,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     /**
      * Order cancellation hook for payment method instance
      * Adds void transaction if needed
-     * @return $this
      */
     public function cancel(): static
     {
@@ -742,7 +729,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Accept online a payment that is in review state
-     * @return $this
      */
     public function accept(): static
     {
@@ -752,7 +738,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Accept order with payment method instance
-     * @return $this
      */
     public function deny(): static
     {
@@ -764,7 +749,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Perform the payment review action: either initiated by merchant or by a notification
      *
      * Sets order to processing state and optionally approves invoice or cancels the order
-     * @return $this
      */
     public function registerPaymentReviewAction(string $action, bool $isOnline): static
     {
@@ -863,7 +847,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Updates transactions hierarchy, if required
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
-     * @return $this
      */
     protected function _order(float $amount): static
     {
@@ -904,7 +887,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * Updates transactions hierarchy, if required
      * Prevents transaction double processing
      * Updates payment totals, updates order status and adds proper comments
-     * @return $this
      */
     protected function _authorize(bool $isOnline, float $amount): static
     {
@@ -964,7 +946,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Public access to _authorize method
-     * @return $this
      */
     public function authorize(bool $isOnline, float $amount): static
     {
@@ -976,7 +957,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
      * NOTE: that in some cases authorization can be voided after a capture. In such case it makes sense to use
      *       the amount void amount, for informational purposes.
      * Updates payment totals, updates order status and adds proper comments
-     * @return $this
      */
     protected function _void(bool $isOnline, ?float $amount = null, string $gatewayCallback = 'void'): static
     {
@@ -1124,7 +1104,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Import details data of specified transaction
-     * @return $this
      */
     public function importTransactionInfo(Mage_Sales_Model_Order_Payment_Transaction $transactionTo): static
     {
@@ -1331,7 +1310,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Before object save manipulations
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -1395,7 +1373,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
 
     /**
      * Reset transaction additional info property
-     * @return $this
      */
     public function resetTransactionAdditionalInfo(): static
     {

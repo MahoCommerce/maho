@@ -101,7 +101,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
      * Set collection for pagination
      *
      * @param TCollection $collection
-     * @return $this
      */
     public function setCollection(?Maho\Data\Collection $collection): static
     {
@@ -125,9 +124,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->_collection;
     }
 
-    /**
-     * @return $this
-     */
     public function setPageVarName(string $varName): static
     {
         $this->_pageVarName = $varName;
@@ -139,9 +135,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->_pageVarName;
     }
 
-    /**
-     * @return $this
-     */
     public function setShowPerPage(bool $varName): static
     {
         $this->_showPerPage = $varName;
@@ -156,9 +149,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         return $this->_showPerPage;
     }
 
-    /**
-     * @return $this
-     */
     public function setLimitVarName(string $varName): static
     {
         $this->_limitVarName = $varName;
@@ -403,7 +393,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Setter for $_frameLength
-     * @return $this
      */
     public function setFrameLength(int|string|null $frame): static
     {
@@ -421,7 +410,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Setter for $_jump
-     * @return $this
      */
     public function setJump(int|string|null $jump): static
     {
@@ -468,7 +456,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Initialize frame data, such as frame start, frame start etc.
-     * @return $this
      */
     protected function _initFrame(): static
     {
@@ -506,7 +493,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Setter for flag _frameInitialized
-     * @return $this
      */
     protected function _setFrameInitialized(bool $flag): static
     {
@@ -540,7 +526,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
 
     /**
      * Set whether output of the pager is mandatory
-     * @return $this
      */
     public function setIsOutputRequired(bool $isRequired): static
     {

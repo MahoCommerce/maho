@@ -40,7 +40,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Combine extends Mage
 
     /**
      * Collect validated attributes
-     * @return $this
      */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static

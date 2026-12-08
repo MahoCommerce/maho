@@ -115,7 +115,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
 
     /**
      * Prepare and set request to this instance
-     * @return $this
      */
     public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
     {

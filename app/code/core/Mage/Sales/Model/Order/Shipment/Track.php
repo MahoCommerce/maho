@@ -57,7 +57,6 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
 
     /**
      * Declare Shipment instance
-     * @return $this
      */
     public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
@@ -165,7 +164,6 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception_Input when the number or the carrier is empty
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

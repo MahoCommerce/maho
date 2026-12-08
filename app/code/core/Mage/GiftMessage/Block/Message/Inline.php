@@ -30,7 +30,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Set entity
-     * @return $this
      */
     public function setEntity(Maho\DataObject $entity): static
     {
@@ -48,7 +47,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Set type
-     * @return $this
      */
     public function setType(string $type): static
     {
@@ -74,7 +72,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
 
     /**
      * Init message
-     * @return $this
      */
     protected function _initMessage(): static
     {

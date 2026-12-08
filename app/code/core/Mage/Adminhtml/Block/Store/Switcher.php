@@ -117,9 +117,6 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $this->getUrl('*/*/*', ['_current' => true, $this->_storeVarName => null]);
     }
 
-    /**
-     * @return $this
-     */
     public function setStoreVarName(?string $varName): static
     {
         $this->_storeVarName = $varName;

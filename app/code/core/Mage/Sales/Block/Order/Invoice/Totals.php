@@ -26,9 +26,6 @@ class Mage_Sales_Block_Order_Invoice_Totals extends Mage_Sales_Block_Order_Total
         return $this->_invoice;
     }
 
-    /**
-     * @return $this
-     */
     public function setInvoice(Mage_Sales_Model_Order_Invoice $invoice): static
     {
         $this->_invoice = $invoice;
@@ -46,7 +43,6 @@ class Mage_Sales_Block_Order_Invoice_Totals extends Mage_Sales_Block_Order_Total
 
     /**
      * Initialize order totals array
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

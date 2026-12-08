@@ -12,9 +12,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
 {
     public const string ADMIN_RESOURCE = 'system/acl/variables';
 
-    /**
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

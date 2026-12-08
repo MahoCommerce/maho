@@ -168,7 +168,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Prepare additional price expression sql part
-     * @return $this
      */
     protected function _preparePriceExpressionParameters(Maho\Db\Select $select): static
     {
@@ -250,7 +249,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Initialize collection select
      * Redeclared for remove entity_type_id condition
      * in catalog_product_entity we store just products
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -273,7 +271,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Processing collection items after loading
      * Adding url rewrites, minimal prices, final prices, tax percents
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -306,7 +303,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Add collection filters by identifiers
      *
      * @param array<mixed>|float|int|string|null $productId
-     * @return $this
      */
     public function addIdFilter(array|float|int|string|null $productId, bool $exclude = false): static
     {
@@ -335,7 +331,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Adding product website names to result collection
      * Add for each product websites information
-     * @return $this
      */
     public function addWebsiteNamesToResult(): static
     {
@@ -372,7 +367,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add store availability filter. Include availability product
      * for store website
-     * @return $this
      */
     public function addStoreFilter(bool|int|Mage_Core_Model_Store|string|null $store = null): static
     {
@@ -391,7 +385,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Add website filter to collection
      *
      * @param list<int>|int|null $websites the website IDs, or one website ID, or null for the current website
-     * @return $this
      */
     public function addWebsiteFilter(array|int|null $websites = null): static
     {
@@ -417,7 +410,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Specify category filter for product collection
-     * @return $this
      */
     public function addCategoryFilter(Mage_Catalog_Model_Category $category): static
     {
@@ -439,7 +431,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Join minimal price attribute to result
-     * @return $this
      */
     public function joinMinimalPrice(): static
     {
@@ -619,7 +610,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Prepare statistics data
-     * @return $this
      */
     protected function _prepareStatisticsData(): static
     {
@@ -709,7 +699,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Destruct product count select
-     * @return $this
      */
     public function unsProductCountSelect(): static
     {
@@ -719,7 +708,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Adding product count to categories collection
-     * @return $this
      */
     public function addCountToCategories(Mage_Eav_Model_Entity_Collection_Abstract $categoryCollection): static
     {
@@ -796,7 +784,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add URL rewrites data to product
      * If collection loadded - run processing else set flag
-     * @return $this
      */
     public function addUrlRewrite(int|string|null $categoryId = ''): static
     {
@@ -867,7 +854,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Join prices from price rules to products collection
-     * @return $this
      */
     protected function _joinPriceRules(): static
     {
@@ -893,7 +879,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add final price to the product
-     * @return $this
      */
     protected function _addFinalPrice(): static
     {
@@ -945,7 +930,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Set all ids
      *
      * @param list<int> $value
-     * @return $this
      */
     public function setAllIdsCache(array $value): static
     {
@@ -955,7 +939,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add Price Data to result
-     * @return $this
      */
     public function addPriceData(?int $customerGroupId = null, ?int $websiteId = null): static
     {
@@ -1028,7 +1011,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add requere tax percent flag for product collection
-     * @return $this
      */
     public function addTaxPercents(): static
     {
@@ -1046,7 +1028,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Adding product custom options to result collection
-     * @return $this
      */
     public function addOptionsToResult(): static
     {
@@ -1075,7 +1056,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Filter products with required options
-     * @return $this
      */
     public function addFilterByRequiredOptions(): static
     {
@@ -1087,7 +1067,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Set product visibility filter for enabled products
      *
      * @param list<int> $visibility
-     * @return $this
      */
     public function setVisibility(array $visibility): static
     {
@@ -1152,7 +1131,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Sort by a column of a rolling statistics table for the store of the collection.
      * A product with no row goes last, in both directions.
-     * @return $this
      */
     protected function _addRollingSort(string $table, string $column, string $dir): static
     {
@@ -1195,7 +1173,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Prepare limitation filters
-     * @return $this
      */
     protected function _prepareProductLimitationFilters(): static
     {
@@ -1223,7 +1200,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Join website product limitation
-     * @return $this
      */
     protected function _productLimitationJoinWebsite(): static
     {
@@ -1275,7 +1251,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Join additional (alternative) store visibility filter
-     * @return $this
      */
     protected function _productLimitationJoinStore(): static
     {
@@ -1347,7 +1322,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Join Product Price Table
-     * @return $this
      */
     protected function _productLimitationJoinPrice(): static
     {
@@ -1359,7 +1333,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      *
      * @throws Doctrine\DBAL\Exception
      * @see Mage_Catalog_Model_Resource_Product_Collection::_productLimitationJoinPrice()
-     * @return $this
      */
     protected function _productLimitationPrice(bool $joinLeft = false): static
     {
@@ -1409,7 +1382,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Apply front-end price limitation filters to the collection
-     * @return $this
      */
     public function applyFrontendPriceLimitations(): static
     {
@@ -1431,7 +1403,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Method allows using one time category product index table (or product website table)
      * for different combinations of store_id/category_id/visibility filter states
      * Method supports multiple changes in one collection object for this parameters
-     * @return $this
      */
     protected function _applyProductLimitations(): static
     {
@@ -1492,7 +1463,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * Apply limitation filters to collection base on API
      * Method allows using one time category product table
      * for combinations of category_id filter states
-     * @return $this
      */
     protected function _applyZeroStoreProductLimitations(): static
     {
@@ -1525,7 +1495,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add category ids to loaded items
-     * @return $this
      */
     public function addCategoryIds(): static
     {
@@ -1568,7 +1537,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
     /**
      * Add tier price data to loaded items
-     * @return $this
      */
     public function addTierPriceData(): static
     {
@@ -1646,7 +1614,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
      * @param string $comparisonFormat - expression for sprintf()
      * @param list<string> $fields - list of fields
      * @throws Exception
-     * @return $this
      */
     public function addPriceDataFieldFilter(string $comparisonFormat, array $fields): static
     {

@@ -17,7 +17,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Boolean extends Mage_Eav_Mode
      * Set attribute default value if value empty
      *
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static

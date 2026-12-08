@@ -72,7 +72,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare rules collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -89,7 +88,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare columns for rules grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

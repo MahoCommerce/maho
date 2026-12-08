@@ -39,9 +39,6 @@ class Mage_Customer_Block_Widget_Dob extends Mage_Customer_Block_Widget_Abstract
         return (bool) $this->_getAttribute('dob')->getIsRequired();
     }
 
-    /**
-     * @return $this
-     */
     public function setDate(?string $date): static
     {
         if ($date) {

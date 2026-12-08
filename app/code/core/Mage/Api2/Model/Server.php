@@ -122,9 +122,6 @@ class Mage_Api2_Model_Server
         return $this->_getAuthUser();
     }
 
-    /**
-     * @return $this
-     */
     protected function _setAuthUser(Mage_Api2_Model_Auth_User_Abstract $authUser): static
     {
         $this->_authUser = $authUser;
@@ -148,7 +145,6 @@ class Mage_Api2_Model_Server
     /**
      * Set all routes of the given api type to Route object
      * Find route that match current URL, set parameters of the route to Request object
-     * @return $this
      */
     protected function _route(Mage_Api2_Model_Request $request): static
     {
@@ -166,7 +162,6 @@ class Mage_Api2_Model_Server
      * Global ACL processing
      *
      * @throws Mage_Api2_Exception
-     * @return $this
      */
     protected function _allow(Mage_Api2_Model_Request $request, Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {
@@ -182,7 +177,6 @@ class Mage_Api2_Model_Server
     /**
      * Load class file, instantiate resource class, set parameters to the instance, run resource internal dispatch
      * method
-     * @return $this
      */
     protected function _dispatch(
         Mage_Api2_Model_Request $request,
@@ -207,7 +201,6 @@ class Mage_Api2_Model_Server
     /**
      * Process thrown exception
      * Generate and set HTTP response code, error message to Response object
-     * @return $this
      */
     protected function _renderException(
         Exception $exception,

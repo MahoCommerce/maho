@@ -22,7 +22,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Image extends Mage_E
 
     /**
      * Save uploaded file and set its name to product attribute
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static
@@ -69,7 +68,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Image extends Mage_E
 
     /**
      * Before delete - remove the physical file
-     * @return $this
      */
     #[\Override]
     public function beforeDelete(Maho\DataObject $object): static

@@ -21,7 +21,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
 
     /**
      * Initialize unique fields
-     * @return $this
      */
     #[\Override]
     protected function _initUniqueFields(): static
@@ -35,7 +34,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate extends Mage_Core_Model_Resource_
 
     /**
      * Delete all rates
-     * @return $this
      */
     public function deleteAllRates(): static
     {

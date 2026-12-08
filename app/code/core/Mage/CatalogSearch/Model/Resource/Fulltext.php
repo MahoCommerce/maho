@@ -130,7 +130,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      * rather than leaving OPTIMIZE TABLE for someone to remember.
      *
      * @param list<int> $storeIds
-     * @return $this
      */
     protected function _rebuildViaShadowTable(array $storeIds): static
     {
@@ -346,7 +345,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Reset search results
-     * @return $this
      */
     public function resetSearchResults(): static
     {
@@ -359,7 +357,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
      *
      * @param int|null $storeId Store View Id
      * @param list<int>|null $productId the product IDs, or null for all products
-     * @return $this
      */
     public function cleanIndex(?int $storeId = null, ?array $productId = null): static
     {
@@ -372,7 +369,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Prepare results for query
-     * @return $this
      */
     public function prepareResult(Mage_CatalogSearch_Model_Fulltext $object, string $queryText, Mage_CatalogSearch_Model_Query $query): static
     {
@@ -887,7 +883,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
     /**
      * Save Product index
-     * @return $this
      */
     protected function _saveProductIndex(int $productId, int $storeId, string $index): static
     {

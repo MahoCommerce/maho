@@ -12,7 +12,6 @@ class Mage_Sales_Model_Resource_Order_Shipment_Attribute_Backend_Parent extends 
 {
     /**
      * Performed after data is saved
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static

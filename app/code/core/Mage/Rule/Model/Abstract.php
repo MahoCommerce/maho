@@ -92,7 +92,6 @@ abstract class Mage_Rule_Model_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Prepare data before saving
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

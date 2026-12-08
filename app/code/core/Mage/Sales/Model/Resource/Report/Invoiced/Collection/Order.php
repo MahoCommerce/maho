@@ -72,7 +72,6 @@ class Mage_Sales_Model_Resource_Report_Invoiced_Collection_Order extends Mage_Sa
 
     /**
      * Add selected data
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static

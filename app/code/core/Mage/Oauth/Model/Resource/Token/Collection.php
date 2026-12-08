@@ -28,7 +28,6 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
      * Load collection with consumer data
      *
      * Method use for show applications list (token-consumer)
-     * @return $this
      */
     public function joinConsumerAsApplication(): static
     {
@@ -44,7 +43,6 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Add filter by admin ID
-     * @return $this
      */
     public function addFilterByAdminId(int $adminId): static
     {
@@ -54,7 +52,6 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Add filter by customer ID
-     * @return $this
      */
     public function addFilterByCustomerId(int $customerId): static
     {
@@ -64,7 +61,6 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Add filter by consumer ID
-     * @return $this
      */
     public function addFilterByConsumerId(int $consumerId): static
     {
@@ -74,7 +70,6 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Add filter by type
-     * @return $this
      */
     public function addFilterByType(string $type): static
     {
@@ -84,7 +79,6 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Add filter by ID
-     * @return $this
      */
     public function addFilterById(array|int $id): static
     {
@@ -94,7 +88,6 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Add filter by "Is Revoked" status
-     * @return $this
      */
     public function addFilterByRevoked(bool|int $flag): static
     {

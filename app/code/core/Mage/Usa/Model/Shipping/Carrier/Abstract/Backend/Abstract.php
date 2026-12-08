@@ -45,7 +45,6 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract_Backend_Abstract extends
      * Check for presence in array with allow value.
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

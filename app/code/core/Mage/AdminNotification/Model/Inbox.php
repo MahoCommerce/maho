@@ -59,7 +59,6 @@ class Mage_AdminNotification_Model_Inbox extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Latest Notice
-     * @return $this
      */
     public function loadLatestNotice(): static
     {

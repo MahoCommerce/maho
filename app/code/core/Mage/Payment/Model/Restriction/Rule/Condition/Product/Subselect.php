@@ -66,7 +66,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
 
     /**
      * Load attribute options
-     * @return $this
      */
     #[\Override]
     public function loadAttributeOptions(): static
@@ -80,7 +79,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
 
     /**
      * Load operator options
-     * @return $this
      */
     #[\Override]
     public function loadOperatorOptions(): static

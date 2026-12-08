@@ -44,9 +44,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
             . parent::asXml($containerKey, $itemKey);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -57,18 +54,12 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadValueOptions(): static
     {
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadOperatorOptions(): static
     {

@@ -174,7 +174,6 @@ class Mage_Cron_Model_Observer
 
     /**
      * Generate cron schedule
-     * @return $this
      */
     public function generate(): static
     {
@@ -260,7 +259,6 @@ class Mage_Cron_Model_Observer
 
     /**
      * Clean up the history of tasks
-     * @return $this
      */
     public function cleanup(): static
     {

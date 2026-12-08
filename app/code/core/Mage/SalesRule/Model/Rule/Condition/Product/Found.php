@@ -23,7 +23,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Found extends Mage_SalesRule_M
 
     /**
      * Load value options
-     * @return $this
      */
     #[\Override]
     public function loadValueOptions(): static

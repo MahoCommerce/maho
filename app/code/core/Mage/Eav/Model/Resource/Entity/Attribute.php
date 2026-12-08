@@ -30,9 +30,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         $this->_init('eav/attribute', 'attribute_id');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -45,7 +42,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Load all entity type attributes
-     * @return $this
      */
     protected function _loadTypeAttributes(int $entityTypeId): static
     {
@@ -112,7 +108,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Delete entity
-     * @return $this
      */
     public function deleteEntity(Mage_Core_Model_Abstract $object): static
     {
@@ -190,7 +185,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Save store labels
-     * @return $this
      */
     protected function _saveStoreLabels(Mage_Core_Model_Abstract $object): static
     {
@@ -219,7 +213,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Save additional data of attribute
-     * @return $this
      */
     protected function _saveAdditionalAttributeData(Mage_Core_Model_Abstract $object): static
     {
@@ -245,7 +238,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Save in set including
-     * @return $this
      */
     public function saveInSetIncluding(Mage_Core_Model_Abstract $object): static
     {
@@ -280,7 +272,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      *  Save attribute options
-     * @return $this
      */
     protected function _saveOption(Mage_Core_Model_Abstract $object): static
     {
@@ -456,7 +447,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Load label of current active store
      *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static

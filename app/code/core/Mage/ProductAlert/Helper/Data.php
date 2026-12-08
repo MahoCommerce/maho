@@ -31,7 +31,6 @@ class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
 
     /**
      * Set current product instance
-     * @return $this
      */
     public function setProduct(Mage_Catalog_Model_Product $product): static
     {

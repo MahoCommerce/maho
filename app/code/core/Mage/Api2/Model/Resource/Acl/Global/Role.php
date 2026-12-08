@@ -28,7 +28,6 @@ class Mage_Api2_Model_Resource_Acl_Global_Role extends Mage_Core_Model_Resource_
      *
      * @param int $adminId Admin user id
      * @param int $roleId API2 role id
-     * @return $this
      */
     public function saveAdminToRoleRelation(mixed $adminId, mixed $roleId): static
     {
@@ -62,7 +61,6 @@ class Mage_Api2_Model_Resource_Acl_Global_Role extends Mage_Core_Model_Resource_
      *
      * @param int $adminId Admin user id
      * @param int $roleId API2 role id
-     * @return $this
      */
     public function deleteAdminToRoleRelation(int $adminId, int $roleId): static
     {

@@ -66,7 +66,6 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Allow insta-login via HTTP Basic Auth
-     * @return $this
      */
     protected function _instaLogin(stdClass|string|null &$sessionId): static
     {

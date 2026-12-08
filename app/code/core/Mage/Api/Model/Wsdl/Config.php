@@ -73,9 +73,6 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
         return true;
     }
 
-    /**
-     * @return $this
-     */
     public function init(): static
     {
         $this->setCacheChecksum(null);

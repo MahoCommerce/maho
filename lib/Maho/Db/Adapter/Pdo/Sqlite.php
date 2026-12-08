@@ -377,7 +377,6 @@ class Sqlite extends AbstractPdoAdapter
      *
      * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
-     * @return $this
      */
     protected function _prepareQuery(\Maho\Db\Select|string &$sql, array|float|int|string &$bind = []): static
     {
@@ -431,7 +430,6 @@ class Sqlite extends AbstractPdoAdapter
      * Normalizes mixed positional-named bind to positional bind
      *
      * @param array<int|string, BindValue> $bind
-     * @return $this
      */
     protected function _convertMixedBind(string &$sql, array &$bind): static
     {

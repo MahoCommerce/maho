@@ -47,7 +47,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * Processing object before save data
      *
      * @throws Mage_Core_Exception_Conflict when the scope changes on an attribute of configurable products
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -107,7 +106,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Init indexing process after catalog eav attribute delete commit
-     * @return $this
      */
     #[\Override]
     protected function _afterDeleteCommit(): static
@@ -396,7 +394,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Callback function which called after transaction commit in resource model
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

@@ -54,7 +54,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set current store before save
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -69,7 +68,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Save object data
-     * @return $this
      */
     #[\Override]
     public function save(): static
@@ -113,7 +111,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Load compare item by product
-     * @return $this
      */
     public function loadByProduct(int|Mage_Catalog_Model_Product $product): static
     {
@@ -123,7 +120,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set product data
-     * @return $this
      */
     public function addProductData(int|\Mage_Catalog_Model_Product $product): static
     {
@@ -154,7 +150,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Customer login bind process
-     * @return $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend')]
     public function bindCustomerLogin(): static
@@ -167,7 +162,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Customer logout bind process
-     * @return $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend')]
     public function bindCustomerLogout(?\Maho\Event\Observer $observer = null): static
@@ -180,7 +174,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Clean compare items
-     * @return $this
      */
     public function clean(): static
     {

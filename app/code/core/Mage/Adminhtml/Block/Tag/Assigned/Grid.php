@@ -77,7 +77,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve Products Collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static

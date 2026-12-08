@@ -31,7 +31,6 @@ class Mage_Log_Model_Resource_Visitor_Online_Collection extends Mage_Core_Model_
 
     /**
      * Add Customer data to collection
-     * @return $this
      */
     public function addCustomerData(): static
     {

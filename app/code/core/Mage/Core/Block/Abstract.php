@@ -203,7 +203,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set parent block
-     * @return $this
      */
     public function setParentBlock(Mage_Core_Block_Abstract $block): static
     {
@@ -221,7 +220,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set layout object
-     * @return $this
      */
     public function setLayout(Mage_Core_Model_Layout $layout): static
     {
@@ -236,7 +234,8 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Preparing global layout
      *
      * You can redefine this method in child classes for changing layout
-     * @return $this
+     *
+     * @phpstan-impure
      */
     protected function _prepareLayout(): static
     {
@@ -261,7 +260,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set the anonymous flag
-     * @return $this
      */
     public function setIsAnonymous(bool $flag): static
     {
@@ -279,7 +277,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set anonymous suffix for current block
-     * @return $this
      */
     public function setAnonSuffix(string $suffix): static
     {
@@ -297,7 +294,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set block alias
-     * @return $this
      */
     public function setBlockAlias(string $alias): static
     {
@@ -307,7 +303,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set block's name in layout and unsets previous link if such exists.
-     * @return $this
      */
     public function setNameInLayout(string $name): static
     {
@@ -336,7 +331,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Wrapper for method "setData"
      *
      * @param   string|array<string, mixed> $name
-     * @return $this
      */
     public function setAttribute(array|string $name, mixed $value = null): static
     {
@@ -345,7 +339,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set child block
-     * @return $this
      */
     public function setChild(false|string $alias, false|Mage_Core_Block_Abstract|string $block): static
     {
@@ -384,7 +377,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Unset child block
-     * @return $this
      */
     public function unsetChild(int|string|null $alias): static
     {
@@ -416,7 +408,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      *
      * @param list<string>|string $params the arguments for $callback, or only the first argument when the
      *                                    layout puts each argument in its own element
-     * @return $this
      */
     public function unsetCallChild(?string $alias, ?string $callback, string $result, array|string|null $params): static
     {
@@ -440,7 +431,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Unset all children blocks
-     * @return $this
      */
     public function unsetChildren(): static
     {
@@ -558,7 +548,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Insert child block
-     * @return $this
      */
     public function insert(Mage_Core_Block_Abstract|string|null $block, string $siblingName = '', bool $after = false, string $alias = ''): static
     {
@@ -615,7 +604,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Sort block's children
      *
      * @param bool $force force re-sort all children
-     * @return $this
      */
     public function sortChildren(bool $force = false): static
     {
@@ -659,7 +647,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Append child block
-     * @return $this
      */
     public function append(Mage_Core_Block_Abstract|string $block, string $alias = ''): static
     {
@@ -680,7 +667,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Add self to the specified group of parent block
-     * @return $this
      */
     public function addToParentGroup(string $groupName): static
     {
@@ -738,16 +724,14 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Before rendering html, but after trying to load cache
      *
      * @phpstan-impure
-     * @return $this
      */
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         return $this;
     }
 
     /**
      * Specify block output frame tags
-     * @return $this
      */
     public function setFrameTags(string $openTag, ?string $closeTag = null): static
     {
@@ -900,7 +884,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Set messages block
-     * @return $this
      */
     public function setMessagesBlock(Mage_Core_Block_Messages $block): static
     {
@@ -1012,7 +995,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Helper setter for translations
-     * @return $this
      */
     public function setTranslationHelper(false|Mage_Core_Helper_Abstract $helper): static
     {
@@ -1222,7 +1204,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      * Add tag to block
      *
      * @param string|array<int, string> $tag
-     * @return $this
      */
     public function addCacheTag(array|string $tag): static
     {
@@ -1235,7 +1216,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
 
     /**
      * Add tags from specified model to current block
-     * @return $this
      */
     public function addModelTags(Mage_Core_Model_Abstract $model): static
     {

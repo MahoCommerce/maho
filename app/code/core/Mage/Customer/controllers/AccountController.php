@@ -239,22 +239,18 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             // Set default URL to redirect customer to
             $session->setBeforeAuthUrl($helper->getAccountUrl());
             // Redirect customer to the last page visited after logging in
-            if ($session->isLoggedIn()) {
-                if (!Mage::getStoreConfigFlag(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD)) {
-                    $referer = $this->getRequest()->getParam(Mage_Customer_Helper_Data::REFERER_QUERY_PARAM_NAME);
-                    if ($referer) {
-                        // Rebuild referer URL to handle the case when SID was changed
-                        $referer = Mage::getModel('core/url')
-                            ->getRebuiltUrl(Mage::helper('core')->urlDecodeAndEscape($referer));
-                        if ($this->_isUrlInternal($referer)) {
-                            $session->setBeforeAuthUrl($referer);
-                        }
+            if (!Mage::getStoreConfigFlag(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD)) {
+                $referer = $this->getRequest()->getParam(Mage_Customer_Helper_Data::REFERER_QUERY_PARAM_NAME);
+                if ($referer) {
+                    // Rebuild referer URL to handle the case when SID was changed
+                    $referer = Mage::getModel('core/url')
+                        ->getRebuiltUrl(Mage::helper('core')->urlDecodeAndEscape($referer));
+                    if ($this->_isUrlInternal($referer)) {
+                        $session->setBeforeAuthUrl($referer);
                     }
-                } elseif ($session->getAfterAuthUrl()) {
-                    $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
                 }
-            } else {
-                $session->setBeforeAuthUrl($helper->getLoginUrl());
+            } elseif ($session->getAfterAuthUrl()) {
+                $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
             }
         } elseif ($session->getBeforeAuthUrl() === $helper->getLogoutUrl()) {
             $session->setBeforeAuthUrl($helper->getDashboardUrl());
@@ -262,9 +258,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             if (!$session->getAfterAuthUrl()) {
                 $session->setAfterAuthUrl($session->getBeforeAuthUrl());
             }
-            if ($session->isLoggedIn()) {
-                $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
-            }
+            $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
         }
         $this->_redirectUrl($session->getBeforeAuthUrl(true));
     }
@@ -377,7 +371,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
      * Success Registration
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer): static
     {
@@ -1110,7 +1103,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Save restore password params to session.
-     * @return $this
      */
     protected function _saveRestorePasswordParameters(int $customerId, string $resetPasswordLinkToken): static
     {

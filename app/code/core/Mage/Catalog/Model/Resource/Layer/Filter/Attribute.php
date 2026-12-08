@@ -21,7 +21,6 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Attribute extends Mage_Core_Model
      *
      * @param int|string|list<int|string> $value single option id, or a list of option ids for a
      *                         multi-select filter (matched with IN(), i.e. OR)
-     * @return $this
      */
     public function applyFilterToCollection(Mage_Catalog_Model_Layer_Filter_Attribute $filter, int|string|array $value): static
     {

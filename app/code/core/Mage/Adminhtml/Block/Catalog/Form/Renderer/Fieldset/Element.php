@@ -99,7 +99,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Disable field in default value using case
-     * @return $this
      */
     public function checkFieldDisable(): static
     {

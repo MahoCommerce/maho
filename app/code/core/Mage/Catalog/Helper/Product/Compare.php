@@ -179,7 +179,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Calculate cache product compare collection
-     * @return $this
      */
     public function calculate(bool $logout = false): static
     {
@@ -240,7 +239,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
 
     /**
      * Setter for customer id
-     * @return $this
      */
     public function setCustomerId(int $id): static
     {

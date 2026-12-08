@@ -27,7 +27,6 @@ class Mage_Adminhtml_Block_Sales_Order_Address_Form extends Mage_Adminhtml_Block
 
     /**
      * Define form attributes (id, method, action)
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

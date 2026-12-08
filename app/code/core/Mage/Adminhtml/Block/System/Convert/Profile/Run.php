@@ -20,7 +20,6 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
     protected ?Mage_Dataflow_Model_Batch $_batchModel = null;
     /**
      * Preparing batch model (initialization)
-     * @return $this
      */
     protected function _prepareBatchModel(): static
     {

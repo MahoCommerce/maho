@@ -42,7 +42,6 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Start resource transaction
-     * @return $this
      */
     public function beginTransaction(): static
     {
@@ -52,7 +51,6 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Subscribe some callback to transaction commit
-     * @return $this
      */
     public function addCommitCallback(callable $callback): static
     {
@@ -67,7 +65,6 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Commit resource transaction
-     * @return $this
      */
     public function commit(): static
     {
@@ -89,7 +86,6 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Roll back resource transaction
-     * @return $this
      */
     public function rollBack(): static
     {
@@ -125,7 +121,6 @@ abstract class Mage_Core_Model_Resource_Abstract
 
     /**
      * Serialize specified field in an object
-     * @return $this
      */
     protected function _serializeField(\Maho\DataObject $object, string $field, mixed $defaultValue = null, bool $unsetEmpty = false): static
     {

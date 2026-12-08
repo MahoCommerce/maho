@@ -146,7 +146,6 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     /**
      * Set Active Tab
      * Tab has to be not hidden and can show
-     * @return $this
      */
     public function setActiveTab(string $tabId): static
     {
@@ -160,7 +159,6 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set Active Tab
-     * @return $this
      */
     protected function _setActiveTab(string $tabId): static
     {
@@ -175,7 +173,7 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         Mage::dispatchEvent('adminhtml_block_widget_tabs_html_before', ['block' => $this]);
         if ($activeTab = $this->getRequest()->getParam('active_tab')) {
@@ -398,7 +396,6 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set tab property by tab's identifier
-     * @return $this
      */
     public function setTabData(string $tab, string $key, mixed $value): static
     {
@@ -414,7 +411,6 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
 
     /**
      * Removes tab with passed id from tabs block
-     * @return $this
      */
     public function removeTab(string $tabId): static
     {

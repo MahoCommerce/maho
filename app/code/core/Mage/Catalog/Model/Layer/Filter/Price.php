@@ -264,7 +264,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Apply price range filter to collection
-     * @return $this
      */
     protected function _applyPriceRange(): static
     {
@@ -378,7 +377,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Set active customer group id for filter
-     * @return $this
      */
     public function setCustomerGroupId(int $customerGroupId): static
     {
@@ -397,7 +395,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Set active currency rate for filter
-     * @return $this
      */
     public function setCurrencyRate(float $rate): static
     {

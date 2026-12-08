@@ -172,7 +172,6 @@ class Mage_Catalog_Model_Url
     /**
      * Setter for $_saveRewritesHistory
      * Force Rewrites History save bypass config settings
-     * @return $this
      */
     public function setShouldSaveRewritesHistory(?bool $flag): static
     {
@@ -212,7 +211,6 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh all rewrite urls for some store or for all stores
      * Used to make full reindexing of url rewrites
-     * @return $this
      */
     public function refreshRewrites(?int $storeId = null): static
     {
@@ -236,7 +234,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Refresh category rewrite
-     * @return $this
      */
     protected function _refreshCategoryRewrites(\Maho\DataObject $category, ?string $parentPath = null, bool $refreshProducts = true): static
     {
@@ -314,7 +311,6 @@ class Mage_Catalog_Model_Url
      * Refresh product rewrite
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     protected function _refreshProductRewrite(\Maho\DataObject $product, \Maho\DataObject $category): static
     {
@@ -389,7 +385,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Refresh products for catwgory
-     * @return $this
      */
     protected function _refreshCategoryProductRewrites(\Maho\DataObject $category): static
     {
@@ -430,7 +425,6 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh category and children rewrites
      * Called when reindexing all rewrites and as a reaction on category change that affects rewrites
-     * @return $this
      */
     public function refreshCategoryRewrite(?int $categoryId, ?int $storeId = null, bool $refreshProducts = true): static
     {
@@ -464,7 +458,6 @@ class Mage_Catalog_Model_Url
     /**
      * Refresh product rewrite urls for one store or all stores
      * Called as a reaction on product change that affects rewrites
-     * @return $this
      */
     public function refreshProductRewrite(int $productId, ?int $storeId = null): static
     {
@@ -542,7 +535,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Refresh all product rewrites for designated store
-     * @return $this
      */
     public function refreshProductRewrites(?int $storeId): static
     {
@@ -606,7 +598,6 @@ class Mage_Catalog_Model_Url
 
     /**
      * Deletes old rewrites for store, left from the times when store had some other root category
-     * @return $this
      */
     public function clearStoreInvalidRewrites(?int $storeId = null): static
     {

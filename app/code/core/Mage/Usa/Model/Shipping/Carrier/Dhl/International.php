@@ -235,7 +235,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Prepare and set request in property of current instance
-     * @return $this
      */
     public function setRequest(\Maho\DataObject $request): static
     {
@@ -922,7 +921,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
     /**
      * Add rate to DHL rates array
-     * @return $this
      */
     protected function _addRate(SimpleXMLElement $shipmentDetails): static
     {

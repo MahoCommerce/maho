@@ -110,7 +110,6 @@ class Mage_Adminhtml_Tax_Class_ProductController extends Mage_Adminhtml_Controll
 
     /**
      * Initialize action
-     * @return $this
      */
     protected function _initAction(): static
     {

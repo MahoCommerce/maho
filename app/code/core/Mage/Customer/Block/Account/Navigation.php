@@ -35,7 +35,6 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
      * Remove a link
      *
      * @param string $name Name of the link
-     * @return $this
      */
     public function removeLink(string $name): static
     {
@@ -45,9 +44,6 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setActive(?string $path): static
     {
         $this->_activeLink = $this->_completePath($path);

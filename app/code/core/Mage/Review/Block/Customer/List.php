@@ -46,7 +46,6 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
 
     /**
      * Initializes toolbar
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -98,9 +97,6 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
         return $this->formatDate($date, Mage_Core_Model_Locale::FORMAT_TYPE_SHORT);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _beforeToHtml(): static
     {

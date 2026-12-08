@@ -47,7 +47,6 @@ class Mage_Core_Model_Config_Data extends Mage_Core_Model_Abstract
 
     /**
      * Add availability call after load as public
-     * @return $this
      */
     #[\Override]
     public function afterLoad(): static

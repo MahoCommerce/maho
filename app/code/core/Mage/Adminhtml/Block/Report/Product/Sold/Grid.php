@@ -27,7 +27,6 @@ class Mage_Adminhtml_Block_Report_Product_Sold_Grid extends Mage_Adminhtml_Block
 
     /**
      * Prepare collection object for grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -40,7 +39,6 @@ class Mage_Adminhtml_Block_Report_Product_Sold_Grid extends Mage_Adminhtml_Block
 
     /**
      * Prepare Grid columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

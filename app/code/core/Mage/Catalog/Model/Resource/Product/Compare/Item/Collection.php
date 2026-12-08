@@ -36,7 +36,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Set customer filter to collection
-     * @return $this
      */
     public function setCustomerId(int $customerId): static
     {
@@ -47,7 +46,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Set visitor filter to collection
-     * @return $this
      */
     public function setVisitorId(int $visitorId): static
     {
@@ -92,7 +90,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Add join to select
-     * @return $this
      */
     public function _addJoinToSelect(): static
     {
@@ -211,7 +208,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Load Comparable attributes
-     * @return $this
      */
     public function loadComparableAttributes(): static
     {
@@ -255,7 +251,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Clear compare items by condition
-     * @return $this
      */
     #[\Override]
     public function clear(): static

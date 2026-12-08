@@ -32,7 +32,6 @@ class Mage_Directory_Model_Country extends Mage_Core_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function loadByCode(string $code): static
     {

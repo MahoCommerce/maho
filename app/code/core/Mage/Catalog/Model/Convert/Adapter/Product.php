@@ -116,7 +116,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     /**
      * Clear affected entity ids results
-     * @return $this
      */
     public function clearAffectedEntityIds(): static
     {
@@ -222,7 +221,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     /**
      * ReDefine Product Type Instance to Product
-     * @return $this
      */
     public function setProductTypeInstance(Mage_Catalog_Model_Product $product): static
     {

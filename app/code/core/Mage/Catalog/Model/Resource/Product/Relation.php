@@ -20,7 +20,6 @@ class Mage_Catalog_Model_Resource_Product_Relation extends Mage_Core_Model_Resou
      * Save (rebuild) product relations
      *
      * @param array<int|string> $childIds the IDs of the child products
-     * @return $this
      */
     public function processRelations(int|string $parentId, array $childIds): static
     {

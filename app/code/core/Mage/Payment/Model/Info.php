@@ -131,7 +131,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
 
     /**
      * Unsetter for entire additional_information value or one of its element by key
-     * @return $this
      */
     public function unsAdditionalInformation(?string $key = null): static
     {

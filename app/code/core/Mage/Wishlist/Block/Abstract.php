@@ -70,7 +70,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
 
     /**
      * Prepare additional conditions to collection
-     * @return $this
      */
     protected function _prepareCollection(Mage_Wishlist_Model_Resource_Item_Collection $collection): static
     {

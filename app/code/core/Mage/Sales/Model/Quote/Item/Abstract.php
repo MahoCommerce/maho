@@ -96,7 +96,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Specify parent item id before saving data
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -191,7 +190,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Removes message by text
-     * @return $this
      */
     public function removeMessageByText(string $text): static
     {
@@ -205,7 +203,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Clears all messages
-     * @return $this
      */
     public function clearMessage(): static
     {
@@ -224,7 +221,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Checking item data
-     * @return $this
      */
     public function checkData(): static
     {
@@ -295,7 +291,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Calculate item row total price
-     * @return $this
      */
     public function calcRowTotal(): static
     {
@@ -403,7 +398,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Set original price to item (calculation price will be refreshed too)
-     * @return $this
      */
     public function setOriginalPrice(float $price): static
     {
@@ -418,7 +412,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Specify custom item price (used in case when we have applied not product price to item)
-     * @return $this
      */
     public function setCustomPrice(?float $value): static
     {
@@ -435,7 +428,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Specify item price (base calculation price and converted price will be refreshed too)
-     * @return $this
      */
     public function setPrice(?float $value): static
     {
@@ -459,7 +451,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Set new value for converted price
-     * @return $this
      */
     public function setConvertedPrice(?float $value): static
     {
@@ -519,7 +510,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
 
     /**
      * Calculate item tax amount
-     * @return $this
      */
     #[\Deprecated(message: 'logic moved to tax totals calculation model')]
     public function calcTaxAmount(): static

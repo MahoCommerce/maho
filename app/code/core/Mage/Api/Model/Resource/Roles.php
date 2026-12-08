@@ -34,7 +34,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Process role before saving
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $role): static
@@ -69,7 +68,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Action after save
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $role): static
@@ -81,7 +79,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Action after delete
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(Mage_Core_Model_Abstract $role): static

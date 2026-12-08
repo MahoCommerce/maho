@@ -23,7 +23,7 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
      * Initialize self totals and children blocks totals before html building
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->_initTotals();
         foreach ($this->getChild() as $child) {
@@ -51,9 +51,6 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
         return $this->_order;
     }
 
-    /**
-     * @return $this
-     */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
@@ -70,7 +67,6 @@ class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 
     /**
      * Initialize order totals array
-     * @return $this
      */
     protected function _initTotals(): static
     {

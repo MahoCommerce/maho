@@ -20,7 +20,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Category extends Mage_Catalog_Block_Seo_Sit
 {
     /**
      * Initialize categories collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

@@ -37,7 +37,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer extends 
 
     /**
      * Actions after save
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -77,7 +76,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer extends 
 
     /**
      * Processing object after delete data
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(): static

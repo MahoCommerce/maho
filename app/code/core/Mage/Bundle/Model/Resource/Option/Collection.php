@@ -40,7 +40,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Joins values to options
-     * @return $this
      */
     public function joinValues(?int $storeId): static
     {
@@ -74,7 +73,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Sets product id filter
-     * @return $this
      */
     public function setProductIdFilter(int $productId): static
     {
@@ -84,7 +82,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Sets order by position
-     * @return $this
      */
     public function setPositionOrder(): static
     {
@@ -125,7 +122,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Removes appended selections before
-     * @return $this
      */
     protected function _stripSelections(): static
     {
@@ -149,7 +145,6 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
 
     /**
      * Reset all item ids cache
-     * @return $this
      */
     public function resetAllIds(): static
     {

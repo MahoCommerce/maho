@@ -59,9 +59,6 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         return $html;
     }
 
-    /**
-     * @return $this
-     */
     public function setReportIssuesUrl(string $url): static
     {
         return $this->setData('report_issues_url', $url);
@@ -72,9 +69,6 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         return (string) $this->_getData('report_issues_url');
     }
 
-    /**
-     * @return $this
-     */
     public function setMahoProjectUrl(string $url): static
     {
         return $this->setData('maho_project_url', $url);

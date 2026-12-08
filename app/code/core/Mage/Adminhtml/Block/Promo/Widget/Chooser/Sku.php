@@ -84,7 +84,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Sku extends Mage_Adminhtml_Block
 
     /**
      * Define Cooser Grid Columns and filters
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

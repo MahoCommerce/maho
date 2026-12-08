@@ -22,7 +22,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
 
     /**
      * Add search query filter
-     * @return $this
      */
     public function addSearchFilter(?string $query): static
     {

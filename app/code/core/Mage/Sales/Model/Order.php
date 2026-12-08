@@ -190,7 +190,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Clear order object data
      *
      * @param string|false|null $key data key
-     * @return $this
      */
     #[\Override]
     public function unsetData(string|false|null $key = null): static
@@ -212,7 +211,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Set can flag value for action (edit, unhold, etc...)
-     * @return $this
      */
     public function setActionFlag(string $action, bool $flag): static
     {
@@ -230,7 +228,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Set flag for order if it can sends new email to customer.
-     * @return $this
      */
     public function setCanSendNewEmailFlag(bool $flag): static
     {
@@ -240,7 +237,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Load order by system increment identifier
-     * @return $this
      */
     public function loadByIncrementId(string $incrementId): static
     {
@@ -249,7 +245,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Load order by custom attribute value. Attribute value should be unique
-     * @return $this
      */
     public function loadByAttribute(string $attribute, string $value): static
     {
@@ -577,7 +572,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Place order payments
-     * @return $this
      */
     protected function _placePayment(): static
     {
@@ -600,7 +594,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Declare order billing address
-     * @return $this
      */
     public function setBillingAddress(Mage_Sales_Model_Order_Address $address): static
     {
@@ -614,7 +607,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Declare order shipping address
-     * @return $this
      */
     public function setShippingAddress(Mage_Sales_Model_Order_Address $address): static
     {
@@ -658,7 +650,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Order state setter.
      * If status is specified, will add order status history with specified comment
      * the setData() cannot be overridden because of compatibility issues with resource model
-     * @return $this
      */
     public function setState(string $state, bool|string|null $status = false, ?string $comment = '', ?bool $isCustomerNotified = null): static
     {
@@ -669,7 +660,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Order state protected setter.
      * By default allows to set any state. Can also update status to default or specified value
      * Сomplete and closed states are encapsulated intentionally, see the _checkState()
-     * @return $this
      */
     protected function _setState(
         string $state,
@@ -756,7 +746,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Overrides entity id, which will be saved to comments history status
-     * @return $this
      */
     public function setHistoryEntityName(string $entityName): static
     {
@@ -766,7 +755,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Place order
-     * @return $this
      */
     public function place(): static
     {
@@ -778,7 +766,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function hold(): static
     {
@@ -795,7 +782,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Attempt to unhold the order
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function unhold(): static
     {
@@ -815,7 +801,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Cancel order
-     * @return $this
      */
     public function cancel(?string $comment = ''): static
     {
@@ -831,7 +816,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Prepare order totals to cancellation
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function registerCancellation(string $comment = '', bool $graceful = true): static
     {
@@ -953,7 +937,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * @param bool $forceMode if true then email will be sent regardless of the fact that it was already sent previously
      *
      * @throws Exception
-     * @return $this
      */
     public function queueNewOrderEmail(bool $forceMode = false): static
     {
@@ -1027,7 +1010,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with order data
-     * @return $this
      */
     public function sendNewOrderEmail(): static
     {
@@ -1039,7 +1021,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Queue email with order update information
      *
      * @param bool $forceMode if true then email will be sent regardless of the fact that it was already sent previously
-     * @return $this
      */
     public function queueOrderUpdateEmail(bool $notifyCustomer = true, string $comment = '', bool $forceMode = false): static
     {
@@ -1113,7 +1094,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Send email with order update information
-     * @return $this
      */
     public function sendOrderUpdateEmail(bool $notifyCustomer = true, string $comment = ''): static
     {
@@ -1162,7 +1142,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Exception
-     * @return $this
      */
     public function addAddress(Mage_Sales_Model_Order_Address $address): static
     {
@@ -1296,7 +1275,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Exception
-     * @return $this
      */
     public function addItem(Mage_Sales_Model_Order_Item $item): static
     {
@@ -1349,7 +1327,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * @throws Exception
-     * @return $this
      */
     public function addPayment(Mage_Sales_Model_Order_Payment $payment): static
     {
@@ -1435,7 +1412,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
      * Adds the object to the status history collection, which is automatically saved when the order is saved.
      * See the entity_id attribute backend model.
      * Or the history record can be saved standalone after this.
-     * @return $this
      */
     public function addStatusHistory(Mage_Sales_Model_Order_Status_History $history): static
     {
@@ -1690,7 +1666,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Add New object to related array
-     * @return $this
      */
     public function addRelatedObject(Mage_Core_Model_Abstract $object): static
     {
@@ -1718,7 +1693,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
 
     /**
      * Processing object before save data
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -1900,7 +1874,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     /**
      * Resets all data in object
      * so after another load it will be complete new object
-     * @return $this
      */
     public function reset(): static
     {

@@ -67,7 +67,6 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
      * Input array where key - store_id and value = label
      *
      * @param array<int|string, string> $labels
-     * @return $this
      */
     public function setLabels(array $labels): static
     {
@@ -76,7 +75,6 @@ class Mage_Eav_Model_Form_Fieldset extends Mage_Core_Model_Abstract
 
     /**
      * Set fieldset store label
-     * @return $this
      */
     public function setStoreLabel(int $storeId, string $label): static
     {

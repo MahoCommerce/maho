@@ -544,9 +544,8 @@ class Select implements \Stringable
      *
      * @param ?int $count OPTIONAL The number of rows to return.
      * @param ?int $offset OPTIONAL Start returning after this many rows.
-     * @return $this
      */
-    public function limit(?int $count = null, ?int $offset = null): self
+    public function limit(?int $count = null, ?int $offset = null): static
     {
         if ($count === null) {
             $this->_parts[self::LIMIT_COUNT] = null;
@@ -568,9 +567,8 @@ class Select implements \Stringable
      *
      * @param int $page Limit results to this page number.
      * @param int $rowCount Use this many rows per page.
-     * @return $this
      */
-    public function limitPage(int $page, int $rowCount): self
+    public function limitPage(int $page, int $rowCount): static
     {
         $page     = ($page > 0) ? $page : 1;
         $rowCount = ($rowCount > 0) ? $rowCount : 1;
@@ -583,9 +581,8 @@ class Select implements \Stringable
      * Makes the query SELECT FOR UPDATE.
      *
      * @param bool $flag Whether or not the SELECT is FOR UPDATE (default true).
-     * @return $this
      */
-    public function forUpdate(bool $flag = true): self
+    public function forUpdate(bool $flag = true): static
     {
         $this->_parts[self::FOR_UPDATE] = (bool) $flag;
         return $this;
@@ -629,9 +626,8 @@ class Select implements \Stringable
      *
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols The columns to select.
      * @param ?string $correlationName Correlation name or table alias
-     * @return $this
      */
-    public function columns(array|string|Expr $cols = '*', ?string $correlationName = null): self
+    public function columns(array|string|Expr $cols = '*', ?string $correlationName = null): static
     {
         if ($correlationName === null && count($this->_parts[self::FROM])) {
             $correlationName = array_key_first($this->_parts[self::FROM]);
@@ -687,9 +683,8 @@ class Select implements \Stringable
      * Use a STRAIGHT_JOIN for the SQL Select
      *
      * @param bool $flag Whether or not the SELECT use STRAIGHT_JOIN (default true).
-     * @return $this
      */
-    public function useStraightJoin(bool $flag = true): self
+    public function useStraightJoin(bool $flag = true): static
     {
         $this->_parts[self::STRAIGHT_JOIN] = (bool) $flag;
         return $this;
@@ -828,7 +823,6 @@ class Select implements \Stringable
 
     /**
      * Validate LEFT joins, and remove it if not exists
-     * @return $this
      */
     protected function _resetJoinLeft(): static
     {

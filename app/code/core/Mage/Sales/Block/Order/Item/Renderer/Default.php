@@ -13,9 +13,6 @@
  */
 class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Template
 {
-    /**
-     * @return $this
-     */
     public function setItem(\Maho\DataObject $item): static
     {
         $this->setData('item', $item);

@@ -197,8 +197,6 @@ class Mage_CatalogInventory_Model_Stock extends Mage_Core_Model_Abstract
 
     /**
      * Adds filtering for collection to return only in stock products
-     *
-     * @return $this $this
      */
     public function addInStockFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {

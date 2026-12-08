@@ -28,7 +28,7 @@ class Mage_Api2_Block_Adminhtml_Roles_Tabs extends Mage_Adminhtml_Block_Widget_T
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $role = $this->getRole();
         if ($role && Mage_Api2_Model_Acl_Global_Role::isSystemRole($role)) {

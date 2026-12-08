@@ -183,7 +183,6 @@ class Mage_Admin_Model_Session extends Mage_Core_Model_Session_Abstract
      * Build the ACL of the session again when the acl_version of $user is not the version that the
      * session used for its ACL. Mage_Admin_Model_Resource_User::bumpAclVersion() changes the version,
      * so each session of the user gets the new permissions, not only the first one.
-     * @return $this
      */
     public function refreshAcl(?Mage_Admin_Model_User $user = null): static
     {

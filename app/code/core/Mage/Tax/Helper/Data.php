@@ -696,7 +696,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Join tax class
-     * @return $this
      */
     public function joinTaxClass(Maho\Db\Select $select, int $storeId, string $priceTable = 'main_table'): static
     {

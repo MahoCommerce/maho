@@ -12,9 +12,6 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
 {
     protected ?Mage_Eav_Model_Entity_Attribute_Abstract $_attribute = null;
 
-    /**
-     * @return $this
-     */
     public function setAttributeObject(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): static
     {
         $this->_attribute = $attribute;
@@ -151,7 +148,6 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Main_Abstract extends Mag
 
     /**
      * This method is called before rendering HTML
-     * @return $this
      */
     #[\Override]
     protected function _beforeToHtml(): static

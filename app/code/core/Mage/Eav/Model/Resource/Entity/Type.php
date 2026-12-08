@@ -18,7 +18,6 @@ class Mage_Eav_Model_Resource_Entity_Type extends Mage_Core_Model_Resource_Db_Ab
 
     /**
      * Load Entity Type by Code
-     * @return $this
      */
     public function loadByCode(Mage_Core_Model_Abstract $object, string $code): static
     {

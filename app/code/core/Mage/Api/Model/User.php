@@ -30,9 +30,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
         $this->_init('api/user');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function save(): static
     {
@@ -80,7 +77,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Delete user
      *
-     * @return $this|Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -96,7 +92,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      * Save relations for users
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function saveRelations(): static
     {
@@ -114,7 +109,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Delete user from role
-     * @return $this
      */
     public function deleteFromRole(): static
     {
@@ -133,7 +127,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Add user
-     * @return $this
      */
     public function add(): static
     {
@@ -229,7 +222,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Reload user
-     * @return $this
      */
     public function reload(): static
     {
@@ -249,7 +241,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Load user by session id
-     * @return $this
      */
     public function loadBySessId(string $sessId): static
     {
@@ -262,7 +253,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Logout user by session id
-     * @return $this
      */
     public function logoutBySessId(string $sessid): static
     {

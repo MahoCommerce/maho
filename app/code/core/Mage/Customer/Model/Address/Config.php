@@ -35,7 +35,6 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
     {

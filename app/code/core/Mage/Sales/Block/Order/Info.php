@@ -53,9 +53,6 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
         return Mage::registry('current_order');
     }
 
-    /**
-     * @return $this
-     */
     public function addLink(string $name, string $path, string $label): static
     {
         $this->_links[$name] = new \Maho\DataObject([
@@ -70,7 +67,6 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
      * Remove a link
      *
      * @param string $name of the link
-     * @return $this
      */
     public function removeLink(string $name): static
     {

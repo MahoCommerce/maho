@@ -34,7 +34,6 @@ class Mage_Sales_Model_Quote_Payment extends Mage_Payment_Model_Info
 
     /**
      * Declare quote model instance
-     * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {

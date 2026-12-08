@@ -77,7 +77,6 @@ class Maho_FeedManager_Model_Rule_Condition_Combine extends Mage_Rule_Model_Cond
 
     /**
      * Collect validated attributes for product collection
-     * @return $this
      */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static

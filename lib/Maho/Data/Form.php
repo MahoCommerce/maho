@@ -98,7 +98,6 @@ class Form extends AbstractForm
      * Add form element
      *
      * @throws \Exception
-     * @return $this
      */
     #[\Override]
     public function addElement(Form\Element\AbstractElement $element, string|false $after = false): static
@@ -143,9 +142,6 @@ class Form extends AbstractForm
         return true;
     }
 
-    /**
-     * @return $this
-     */
     public function getForm(): static
     {
         return $this;
@@ -158,7 +154,6 @@ class Form extends AbstractForm
 
     /**
      * @param array<string, mixed> $values
-     * @return $this
      */
     public function setValues(?array $values): static
     {
@@ -174,7 +169,6 @@ class Form extends AbstractForm
 
     /**
      * @param array<string, mixed> $values
-     * @return $this
      */
     public function addValues(?array $values): static
     {
@@ -219,19 +213,13 @@ class Form extends AbstractForm
         return $newName;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
-    public function removeField(?string $elementId): self
+    public function removeField(?string $elementId): static
     {
         unset($this->_elementsIndex[(string) $elementId]);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setFieldContainerIdPrefix(string $prefix): static
     {
         $this->setData('field_container_id_prefix', $prefix);

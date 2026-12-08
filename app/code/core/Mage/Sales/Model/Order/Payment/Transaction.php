@@ -110,7 +110,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Payment instance setter
-     * @return $this
      */
     public function setOrderPaymentObject(Mage_Sales_Model_Order_Payment $payment): static
     {
@@ -121,7 +120,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Transaction ID setter
-     * @return $this
      */
     public function setTxnId(string $txnId): static
     {
@@ -133,7 +131,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      * Parent transaction ID setter
      * Can set the transaction id as well
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function setParentTxnId(string $parentTxnId, ?string $txnId = null): static
     {
@@ -152,7 +149,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Transaction type setter
-     * @return $this
      */
     public function setTxnType(string $txnType): static
     {
@@ -344,7 +340,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Load self by specified transaction ID. Requires the valid payment object to be set
-     * @return $this
      */
     public function loadByTxnId(string $txnId): static
     {
@@ -361,7 +356,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Check object after loading by by specified transaction ID
-     * @return $this
      */
     protected function _afterLoadByTxnId(): static
     {
@@ -376,7 +370,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
      *
      * @param array<mixed>|bool|object|string|null $value
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function setAdditionalInformation(string $key, array|bool|object|string|null $value): static
     {
@@ -409,7 +402,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
 
     /**
      * Unsetter for entire additional_information value or one of its element by key
-     * @return $this
      */
     public function unsAdditionalInformation(?string $key = null): static
     {
@@ -427,7 +419,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     /**
      * Close this transaction
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function close(bool $shouldSave = true): static
     {

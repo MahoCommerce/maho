@@ -48,7 +48,6 @@ class Mage_Reports_Model_Resource_Product_Sold_Collection extends Mage_Reports_M
 
     /**
      * Add website product limitation
-     * @return $this
      */
     #[\Override]
     protected function _productLimitationJoinWebsite(): static

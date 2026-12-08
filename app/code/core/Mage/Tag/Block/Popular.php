@@ -19,7 +19,6 @@ class Mage_Tag_Block_Popular extends Mage_Core_Block_Template
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return $this
      */
     protected function _loadTags(): static
     {

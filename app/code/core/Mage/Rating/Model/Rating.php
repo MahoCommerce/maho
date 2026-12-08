@@ -51,9 +51,6 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
         return parent::_beforeSave();
     }
 
-    /**
-     * @return $this
-     */
     public function addOptionVote(int $optionId, int|string|null $entityPkValue, ?int $customerId = null): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)
@@ -65,9 +62,6 @@ class Mage_Rating_Model_Rating extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function updateOptionVote(int $optionId): static
     {
         Mage::getModel('rating/rating_option')->setOptionId((int) $optionId)

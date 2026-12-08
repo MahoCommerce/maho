@@ -28,7 +28,6 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
      * Retrieve rules by role
      *
      * @param string $id
-     * @return $this
      */
     public function getByRoles(mixed $id): static
     {
@@ -38,7 +37,6 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
 
     /**
      * Add sort by length
-     * @return $this
      */
     public function addSortByLength(): static
     {

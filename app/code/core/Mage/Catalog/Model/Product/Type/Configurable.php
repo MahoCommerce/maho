@@ -407,7 +407,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Before save process
-     * @return $this
      */
     #[\Override]
     public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
@@ -441,7 +440,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
 
     /**
      * Save configurable product depended data
-     * @return $this
      */
     #[\Override]
     public function save(?Mage_Catalog_Model_Product $product = null): static
@@ -674,7 +672,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
      * Check if product can be bought
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     public function checkProductBuyState(?Mage_Catalog_Model_Product $product = null): static
@@ -794,7 +791,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     /**
      * Implementation of product specify logic of which product needs to be assigned to option.
      * For example if product which was added to option already removed from catalog.
-     * @return $this
      */
     #[\Override]
     public function assignProductToOption(?Mage_Catalog_Model_Product $optionProduct, Mage_Sales_Model_Quote_Item_Option $option, ?Mage_Catalog_Model_Product $product = null): static

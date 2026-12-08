@@ -31,7 +31,6 @@ class Mage_Adminhtml_Block_Tax_Rule_Grid extends Mage_Adminhtml_Block_Widget_Gri
 
     /**
      * Prepare grid collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static

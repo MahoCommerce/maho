@@ -61,7 +61,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Declare template processing filter
-     * @return $this
      */
     public function setTemplateFilter(Mage_Core_Model_Email_Template_Filter $filter): static
     {
@@ -84,7 +83,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Load template by code
-     * @return $this
      */
     public function loadByCode(string $templateCode): static
     {
@@ -94,7 +92,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Load default email template from locale translate
-     * @return $this
      */
     public function loadDefault(?string $templateId, ?string $locale = null): static
     {
@@ -428,7 +425,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * @param   array<string, mixed> $vars variables which can be used in template
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function sendTransactional(int|string|null $templateId, array|string|null $sender, #[\SensitiveParameter] array|string|null $email, array|string|null $name, ?array $vars = [], ?int $storeId = null): static
     {
@@ -483,7 +479,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * @param string|list<string> $bcc
-     * @return $this
      */
     public function addBcc(array|string $bcc): static
     {
@@ -501,7 +496,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
      * Set the attachments to add to the email
      *
      * @param Mage_Core_Model_Email_Attachment[] $attachments
-     * @return $this
      */
     public function setAttachments(array $attachments): static
     {
@@ -519,7 +513,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Set Return Path
-     * @return $this
      */
     public function setReturnPath(#[\SensitiveParameter] string $email): static
     {
@@ -529,7 +522,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Add Reply-To header
-     * @return $this
      */
     public function setReplyTo(#[\SensitiveParameter] string $email): static
     {

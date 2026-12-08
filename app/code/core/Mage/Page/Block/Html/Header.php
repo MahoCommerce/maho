@@ -26,9 +26,6 @@ class Mage_Page_Block_Html_Header extends Mage_Core_Block_Template
         return $this->getUrl('') == $this->getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]);
     }
 
-    /**
-     * @return $this
-     */
     public function setLogo(string $logoSrc, string $logoAlt): static
     {
         $this->setLogoSrc($logoSrc);

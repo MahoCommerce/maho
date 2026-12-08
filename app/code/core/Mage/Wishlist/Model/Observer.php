@@ -117,7 +117,6 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Customer login processing
-     * @return $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend')]
     public function customerLogin(\Maho\Event\Observer $observer): static
@@ -129,7 +128,6 @@ class Mage_Wishlist_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Customer logout processing
-     * @return $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend')]
     public function customerLogout(\Maho\Event\Observer $observer): static

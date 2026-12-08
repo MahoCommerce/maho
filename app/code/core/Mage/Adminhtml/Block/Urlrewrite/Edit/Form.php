@@ -22,7 +22,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit_Form extends Mage_Adminhtml_Block_Wid
 
     /**
      * Prepare the form layout
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

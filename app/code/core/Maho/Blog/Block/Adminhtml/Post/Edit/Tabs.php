@@ -25,7 +25,7 @@ class Maho_Blog_Block_Adminhtml_Post_Edit_Tabs extends Maho_Blog_Block_Adminhtml
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->addAttributeTabs();
         return parent::_beforeToHtml();

@@ -86,7 +86,6 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
      * @param ?string $attributeName image, or another media image attribute. small_image and
      *                              thumbnail are deprecated and give image.
      * @param string|null $imageFile path below catalog/product, such as /a/b/shirt.jpg
-     * @return $this
      */
     public function init(Mage_Catalog_Model_Product $product, ?string $attributeName, ?string $imageFile = null): static
     {
@@ -113,7 +112,6 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     /**
      * Ask for an image of this size. The URL is the one of the smallest width that is the
      * larger of $width and $height or more.
-     * @return $this
      */
     public function resize(int|string|null $width, int|string|null $height = null): static
     {
@@ -223,18 +221,12 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
         return [$this->getOriginalWidth(), $this->getOriginalHeight()];
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'the store config sets the quality of all images', since: '26.11')]
     public function setQuality(int $quality): static
     {
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'the ratio of the theme applies to all images', since: '26.11')]
     public function keepAspectRatio(bool $flag): static
     {
@@ -243,7 +235,6 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
 
     /**
      * @param list<string> $position
-     * @return $this
      */
     #[\Deprecated(message: 'the fit of the theme applies to all images', since: '26.11')]
     public function keepFrame(bool $flag, array $position = ['center', 'middle']): static
@@ -251,18 +242,12 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'the output format decides whether transparency stays', since: '26.11')]
     public function keepTransparency(bool $flag, ?int $alphaOpacity = null): static
     {
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'an image is never scaled up', since: '26.11')]
     public function constrainOnly(bool $flag): static
     {
@@ -271,7 +256,6 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
 
     /**
      * @param list<int>|int $colorRGB
-     * @return $this
      */
     #[\Deprecated(message: 'the store config sets the background color of all images', since: '26.11')]
     public function backgroundColor(array|int $colorRGB): static
@@ -279,36 +263,24 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'a rotation is not supported, rotate the original instead', since: '26.11')]
     public function rotate(int $angle): static
     {
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'the store config sets the watermark of all product images', since: '26.11')]
     public function watermark(string $fileName, string $position, ?string $size = null, ?int $imageOpacity = null): static
     {
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'the store config sets the watermark of all product images', since: '26.11')]
     public function setWatermarkSize(string $size): static
     {
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'the store config sets the watermark of all product images', since: '26.11')]
     public function setWatermarkImageOpacity(int $imageOpacity): static
     {

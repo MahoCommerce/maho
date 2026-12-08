@@ -12,7 +12,6 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Attribute_Backend_Parent extend
 {
     /**
      * Method is invoked after save
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static

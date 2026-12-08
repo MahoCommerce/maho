@@ -45,9 +45,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return (int) $limits[0];
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function setCollection(?Maho\Data\Collection $collection): static
     {
@@ -61,9 +58,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this->_firstNum + 1;
     }
 
-    /**
-     * @return $this
-     */
     public function setFirstNum(int $firstNum): static
     {
         $this->_firstNum = $firstNum;
@@ -76,9 +70,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this->_lastNum;
     }
 
-    /**
-     * @return $this
-     */
     public function setLastNum(int $lastNum): static
     {
         $this->_lastNum = $lastNum;
@@ -91,9 +82,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this->_totalNum;
     }
 
-    /**
-     * @return $this
-     */
     public function setTotalNum(int $totalNum): static
     {
         $this->_totalNum = $totalNum;
@@ -112,9 +100,6 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this->_lastPageNumber;
     }
 
-    /**
-     * @return $this
-     */
     public function setLastPageNum(int $lastPageNum): static
     {
         $this->_lastPageNumber = $lastPageNum;

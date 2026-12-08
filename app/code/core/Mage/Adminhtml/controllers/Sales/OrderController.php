@@ -29,7 +29,6 @@ class Mage_Adminhtml_Sales_OrderController extends Mage_Adminhtml_Controller_Act
 
     /**
      * Init layout, menu and breadcrumb
-     * @return $this
      */
     protected function _initAction(): static
     {

@@ -101,9 +101,6 @@ class Mage_Core_Model_App_Area
 
     protected function _initConfig(): void {}
 
-    /**
-     * @return $this
-     */
     protected function _initEvents(): static
     {
         Mage::app()->addEventArea($this->_code);
@@ -111,9 +108,6 @@ class Mage_Core_Model_App_Area
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _initTranslate(): static
     {
         Mage::app()->getTranslator()->init($this->_code);

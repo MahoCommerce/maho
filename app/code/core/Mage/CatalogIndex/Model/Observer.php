@@ -31,7 +31,6 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Reindex all catalog data
-     * @return $this
      */
     public function reindexAll(): static
     {
@@ -42,7 +41,6 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Reindex daily related data (prices)
-     * @return $this
      */
     public function reindexDaily(): static
     {
@@ -170,7 +168,6 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Run planned reindex
-     * @return $this
      */
     public function runQueuedIndexing(): static
     {
@@ -215,7 +212,6 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Delete price aggreagation data
-     * @return $this
      */
     public function clearPriceAggregation(): static
     {
@@ -227,7 +223,6 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
 
     /**
      * Clear layer navigation cache for search results
-     * @return $this
      */
     public function clearSearchLayerCache(): static
     {

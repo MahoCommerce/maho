@@ -849,7 +849,6 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
      * Adds messages array to message collection, but doesn't add duplicates to it
      *
      * @param   list<Mage_Core_Model_Message_Abstract>|Mage_Core_Model_Message_Abstract $messages
-     * @return $this
      */
     public function addUniqueMessages(Mage_Core_Model_Message_Abstract|array $messages): static
     {

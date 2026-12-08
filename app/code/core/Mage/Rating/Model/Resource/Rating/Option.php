@@ -70,7 +70,6 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
 
     /**
      * Add vote
-     * @return $this
      */
     public function addVote(Mage_Rating_Model_Rating_Option $option): static
     {

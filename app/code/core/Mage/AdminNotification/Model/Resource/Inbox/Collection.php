@@ -23,7 +23,6 @@ class Mage_AdminNotification_Model_Resource_Inbox_Collection extends Mage_Core_M
 
     /**
      * Add remove filter
-     * @return $this
      */
     public function addRemoveFilter(): static
     {

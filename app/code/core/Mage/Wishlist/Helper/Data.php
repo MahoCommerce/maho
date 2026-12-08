@@ -359,7 +359,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      * Calculate count of wishlist items and put value to customer session.
      * Method called after wishlist modifications and trigger 'wishlist_items_renewed' event.
      * Depends from configuration.
-     * @return $this
      */
     public function calculate(): static
     {

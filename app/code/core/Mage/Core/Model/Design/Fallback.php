@@ -47,9 +47,6 @@ class Mage_Core_Model_Design_Fallback
         return $this->_store ?? Mage::app()->getStore();
     }
 
-    /**
-     * @return $this
-     */
     public function setStore(string|int|\Mage_Core_Model_Store|null $store): static
     {
         if (!$store instanceof Mage_Core_Model_Store) {

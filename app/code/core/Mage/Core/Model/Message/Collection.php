@@ -39,7 +39,6 @@ class Mage_Core_Model_Message_Collection
 
     /**
      * Clear all messages except sticky
-     * @return $this
      */
     public function clear(): static
     {

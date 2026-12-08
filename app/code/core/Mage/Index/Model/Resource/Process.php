@@ -18,7 +18,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Update process/event association row status
-     * @return $this
      */
     public function updateEventStatus(int $processId, int $eventId, string $status): static
     {
@@ -33,7 +32,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Register process end
-     * @return $this
      */
     public function endProcess(Mage_Index_Model_Process $process): static
     {
@@ -47,7 +45,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Register process start
-     * @return $this
      */
     public function startProcess(Mage_Index_Model_Process $process): static
     {
@@ -61,7 +58,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Register process fail
-     * @return $this
      */
     public function failProcess(Mage_Index_Model_Process $process): static
     {
@@ -75,7 +71,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Update process status field
-     * @return $this
      */
     public function updateStatus(Mage_Index_Model_Process $process, string $status): static
     {
@@ -99,7 +94,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Update process start date
-     * @return $this
      */
     public function updateProcessStartDate(Mage_Index_Model_Process $process): static
     {
@@ -109,7 +103,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Update process end date
-     * @return $this
      */
     public function updateProcessEndDate(Mage_Index_Model_Process $process): static
     {

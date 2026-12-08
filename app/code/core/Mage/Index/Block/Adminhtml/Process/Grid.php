@@ -38,7 +38,6 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare grid collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -52,7 +51,6 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Add name and description to collection elements
-     * @return $this
      */
     #[\Override]
     protected function _afterLoadCollection(): static
@@ -75,7 +73,6 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare grid columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -211,7 +208,6 @@ class Mage_Index_Block_Adminhtml_Process_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Add mass-actions to grid
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static

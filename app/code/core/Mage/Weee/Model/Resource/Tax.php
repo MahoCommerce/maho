@@ -39,7 +39,6 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Update discount percents
-     * @return $this
      */
     public function updateDiscountPercents(): static
     {
@@ -48,7 +47,6 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Update products discount persent
-     * @return $this
      */
     public function updateProductsDiscountPercent(Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int $condition): static
     {
@@ -57,7 +55,6 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Update tax percents for WEEE based on products condition
-     * @return $this
      */
     protected function _updateDiscountPercents(Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int|null $productCondition = null): static
     {

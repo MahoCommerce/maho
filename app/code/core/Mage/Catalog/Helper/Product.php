@@ -320,7 +320,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     /**
      * Prepares product options by buyRequest: retrieves values and assigns them as default.
      * Also parses and adds product management related values - e.g. qty
-     * @return $this
      */
     public function prepareProductOptions(Mage_Catalog_Model_Product $product, ?Maho\DataObject $buyRequest): static
     {
@@ -415,7 +414,6 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
      * Set flag that shows if Maho has to check product to be saleable (enabled and/or inStock)
      *
      * For instance, during order creation in the backend admin has ability to add any products to order
-     * @return $this
      */
     public function setSkipSaleableCheck(bool $skipSaleableCheck = false): static
     {

@@ -62,7 +62,6 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
 
     /**
      * Prepare downloadable links price temporary index table
-     * @return $this
      */
     protected function _prepareDownloadableLinkPriceTable(): static
     {
@@ -72,7 +71,6 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
 
     /**
      * Calculate and apply Downloadable links price to index
-     * @return $this
      */
     protected function _applyDownloadableLink(): static
     {

@@ -15,9 +15,6 @@
  */
 class Mage_CatalogRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_Abstract
 {
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -27,9 +24,6 @@ class Mage_CatalogRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadOperatorOptions(): static
     {

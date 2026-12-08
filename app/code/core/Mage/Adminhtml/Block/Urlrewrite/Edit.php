@@ -110,7 +110,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
 
     /**
      * Add edit form as child block and add appropriate buttons
-     * @return $this
      */
     protected function _setFormChild(): static
     {
@@ -220,7 +219,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Edit extends Mage_Adminhtml_Block_Widget_C
      * Update layout by specified mode code
      *
      * @see Mage_Adminhtml_Block_Urlrewrite_Selector
-     * @return $this
      */
     public function updateModeLayout(?string $mode = null): static
     {

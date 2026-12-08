@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
         $this->setShowGlobalIcon(true);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareForm(): static
     {

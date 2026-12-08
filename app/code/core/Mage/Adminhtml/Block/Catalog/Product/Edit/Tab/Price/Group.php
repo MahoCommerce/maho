@@ -60,7 +60,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
      * Prepare global layout
      *
      * Add the "Add" button to layout
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

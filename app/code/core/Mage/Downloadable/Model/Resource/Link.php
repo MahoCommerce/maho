@@ -18,7 +18,6 @@ class Mage_Downloadable_Model_Resource_Link extends Mage_Core_Model_Resource_Db_
 
     /**
      * Save title and price of link item
-     * @return $this
      */
     public function saveItemTitleAndPrice(Mage_Downloadable_Model_Link $linkObject): static
     {

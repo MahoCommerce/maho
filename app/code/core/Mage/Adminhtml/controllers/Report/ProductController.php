@@ -12,7 +12,6 @@ class Mage_Adminhtml_Report_ProductController extends Mage_Adminhtml_Controller_
 {
     /**
      * Add report/products breadcrumbs
-     * @return $this
      */
     #[\Override]
     #[Maho\Config\Route('/admin/report_product/_init')]

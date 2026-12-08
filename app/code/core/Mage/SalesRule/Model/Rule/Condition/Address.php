@@ -19,9 +19,6 @@ declare(strict_types=1);
  */
 class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condition_Abstract
 {
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {

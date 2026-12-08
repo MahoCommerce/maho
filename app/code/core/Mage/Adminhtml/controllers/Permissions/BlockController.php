@@ -12,9 +12,6 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
 {
     public const string ADMIN_RESOURCE = 'system/acl/blocks';
 
-    /**
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

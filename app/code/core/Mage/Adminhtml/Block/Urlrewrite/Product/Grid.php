@@ -12,7 +12,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Product_Grid extends Mage_Adminhtml_Block_
 {
     /**
      * Disable massaction
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static
@@ -22,7 +21,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Product_Grid extends Mage_Adminhtml_Block_
 
     /**
      * Prepare columns layout
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

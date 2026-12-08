@@ -102,7 +102,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Prepare data before save
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -119,7 +118,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set parent item
-     * @return $this
      */
     public function setParentItem(?Mage_Sales_Model_Order_Item $item): static
     {
@@ -259,7 +257,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Declare order
-     * @return $this
      */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
@@ -364,7 +361,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Cancel order item
-     * @return $this
      */
     public function cancel(): static
     {

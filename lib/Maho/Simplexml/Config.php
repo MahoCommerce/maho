@@ -78,7 +78,6 @@ class Config
 
     /**
      * Sets xml for this configuration
-     * @return $this
      */
     public function setXml(Element $node): static
     {
@@ -132,9 +131,6 @@ class Config
         return $this->_cache;
     }
 
-    /**
-     * @return $this
-     */
     public function setCacheSaved(bool $flag): static
     {
         $this->_cacheSaved = $flag;
@@ -146,9 +142,6 @@ class Config
         return $this->_cacheSaved;
     }
 
-    /**
-     * @return $this
-     */
     public function setCacheId(string $id): static
     {
         $this->_cacheId = $id;
@@ -162,7 +155,6 @@ class Config
 
     /**
      * @param list<string> $tags
-     * @return $this
      */
     public function setCacheTags(array $tags): static
     {
@@ -178,9 +170,6 @@ class Config
         return $this->_cacheTags;
     }
 
-    /**
-     * @return $this
-     */
     public function setCacheLifetime(?int $lifetime): static
     {
         $this->_cacheLifetime = $lifetime;
@@ -192,9 +181,6 @@ class Config
         return $this->_cacheLifetime;
     }
 
-    /**
-     * @return $this
-     */
     public function setCacheChecksum(false|int|string|null $data): static
     {
         if (is_null($data)) {
@@ -207,9 +193,6 @@ class Config
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function updateCacheChecksum(false|int|string $data): static
     {
         if (false === $this->getCacheChecksum()) {
@@ -273,7 +256,6 @@ class Config
 
     /**
      * @param list<string>|null $tags
-     * @return $this
      */
     public function saveCache(?array $tags = null): static
     {
@@ -306,9 +288,6 @@ class Config
         return $this->getNode()->asNiceXml('', false);
     }
 
-    /**
-     * @return $this
-     */
     public function removeCache(): static
     {
         $this->_removeCache($this->getCacheId());
@@ -419,7 +398,6 @@ class Config
 
     /**
      * Process configuration xml
-     * @return $this
      */
     public function applyExtends(): static
     {
@@ -447,9 +425,6 @@ class Config
         return $text;
     }
 
-    /**
-     * @return $this
-     */
     public function extend(Config $config, bool $overwrite = true): static
     {
         $this->getNode()->extend($config->getNode(), $overwrite);

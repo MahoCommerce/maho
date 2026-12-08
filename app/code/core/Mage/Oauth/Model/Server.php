@@ -167,7 +167,6 @@ class Mage_Oauth_Model_Server
      * Retrieve protocol and request parameters from request object
      *
      * @link http://tools.ietf.org/html/rfc5849#section-3.5
-     * @return $this
      */
     protected function _fetchParams(): static
     {
@@ -223,7 +222,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Retrieve protocol parameters from query string
-     * @return $this
      */
     protected function _fetchProtocolParamsFromQuery(): static
     {
@@ -262,7 +260,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Load token object, validate it depending on request type, set access data and save
-     * @return $this
      */
     protected function _initToken(): static
     {
@@ -322,7 +319,6 @@ class Mage_Oauth_Model_Server
      *
      * @param string $requestType Request type - one of REQUEST_... class constant
      * @throws Mage_Core_Exception
-     * @return $this
      */
     protected function _processRequest(string $requestType): static
     {
@@ -872,7 +868,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Set response object
-     * @return $this
      */
     public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {

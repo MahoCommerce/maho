@@ -139,7 +139,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Add table placeholder/table name relation
-     * @return $this
      */
     public function setTable(string $tableName, string $realTableName): static
     {
@@ -268,7 +267,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Apply data updates to the system after upgrading.
-     * @return $this
      */
     public function applyDataUpdates(): static
     {
@@ -408,7 +406,6 @@ class Mage_Core_Model_Resource_Setup
      * Hooks queries to strengthen backwards compatibility in MySQL.
      * Currently - dynamically updates column types for foreign keys, when their targets were changed
      * during MMDB development.
-     * @return $this
      */
     protected function _hookQueries(): static
     {
@@ -421,7 +418,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Removes query hook
-     * @return $this
      */
     protected function _unhookQueries(): static
     {
@@ -450,7 +446,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Run data install scripts
-     * @return $this
      */
     protected function _installData(string $newVersion): static
     {
@@ -463,7 +458,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Run data upgrade scripts
-     * @return $this
      */
     protected function _upgradeData(string $oldVersion, string $newVersion): static
     {
@@ -475,7 +469,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Run resource installation file
-     * @return $this
      */
     protected function _installResourceDb(string $newVersion): static
     {
@@ -488,7 +481,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Run resource upgrade files from $oldVersion to $newVersion
-     * @return $this
      */
     protected function _upgradeResourceDb(string $oldVersion, string $newVersion): static
     {
@@ -500,7 +492,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Roll back resource
-     * @return $this
      */
     protected function _rollbackResourceDb(string $newVersion, string $oldVersion): static
     {
@@ -512,7 +503,6 @@ class Mage_Core_Model_Resource_Setup
      * Uninstall resource
      *
      * @param string $version existing resource version
-     * @return $this
      */
     protected function _uninstallResourceDb(string $version): static
     {
@@ -775,7 +765,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Delete table row
-     * @return $this
      */
     public function deleteTableRow(string $table, string $idField, float|int|string|null $id, ?string $parentField = null, int|string $parentId = 0): static
     {
@@ -864,7 +853,6 @@ class Mage_Core_Model_Resource_Setup
      * Delete config field values
      *
      * @param ?string $scope (default|stores|websites|config)
-     * @return $this
      */
     public function deleteConfigData(string $path, ?string $scope = null): static
     {
@@ -878,7 +866,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Run plain SQL query(ies)
-     * @return $this
      */
     public function run(string $sql): static
     {
@@ -888,7 +875,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Prepare database before install/upgrade
-     * @return $this
      */
     public function startSetup(): static
     {
@@ -898,7 +884,6 @@ class Mage_Core_Model_Resource_Setup
 
     /**
      * Prepare database after install/upgrade
-     * @return $this
      */
     public function endSetup(): static
     {
@@ -942,7 +927,6 @@ class Mage_Core_Model_Resource_Setup
     /**
      * Run each time after applying of all updates,
      * if setup model set $_callAfterApplyAllUpdates flag to true
-     * @return $this
      */
     public function afterApplyAllUpdates(): static
     {

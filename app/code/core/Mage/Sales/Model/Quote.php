@@ -110,7 +110,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Declare quote store model
-     * @return $this
      */
     public function setStore(Mage_Core_Model_Store $store): static
     {
@@ -229,7 +228,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Save related items
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -267,7 +265,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Loading quote data by customer
-     * @return $this
      */
     public function loadByCustomer(Mage_Customer_Model_Customer|int $customer): static
     {
@@ -316,7 +313,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Assign customer model object data to quote
-     * @return $this
      */
     public function assignCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -327,7 +323,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * Assign customer model to quote with billing and shipping address change
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function assignCustomerWithAddressChange(
         Mage_Customer_Model_Customer    $customer,
@@ -365,7 +360,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Define customer object
-     * @return $this
      */
     public function setCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -531,9 +525,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return false;
     }
 
-    /**
-     * @return $this
-     */
     public function removeAddress(int $addressId): static
     {
         foreach ($this->getAddressesCollection() as $address) {
@@ -547,7 +538,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Leave no more than one billing and one shipping address, fill them with default data
-     * @return $this
      */
     public function removeAllAddresses(): static
     {
@@ -583,7 +573,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function addAddress(Mage_Sales_Model_Quote_Address $address): static
     {
@@ -594,27 +583,18 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setBillingAddress(Mage_Sales_Model_Quote_Address $address): static
     {
         $this->getBillingAddress()->addData($address->getData());
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setShippingAddress(Mage_Sales_Model_Quote_Address $address): static
     {
         $this->getShippingAddress()->addData($address->getData());
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addShippingAddress(Mage_Sales_Model_Quote_Address $address): static
     {
         $this->setShippingAddress($address);
@@ -722,7 +702,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Delete quote item. If it does not have identifier then it will be only removed from collection
-     * @return $this
      */
     public function deleteItem(Mage_Sales_Model_Quote_Item $item): static
     {
@@ -777,7 +756,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Mark all quote items as deleted (empty quote)
-     * @return $this
      */
     public function removeAllItems(): static
     {
@@ -793,7 +771,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Adding new item to quote
-     * @return $this
      */
     public function addItem(Mage_Sales_Model_Quote_Item $item): static
     {
@@ -1104,7 +1081,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function addPayment(Mage_Sales_Model_Quote_Payment $payment): static
     {
@@ -1125,9 +1101,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $payment;
     }
 
-    /**
-     * @return $this
-     */
     public function removePayment(): static
     {
         $this->getPayment()->isDeleted(true);
@@ -1136,7 +1109,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Collect totals
-     * @return $this
      */
     public function collectTotals(): static
     {
@@ -1259,9 +1231,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $sortedTotals;
     }
 
-    /**
-     * @return $this
-     */
     public function addMessage(?string $message, string $index = 'error'): static
     {
         $messages = $this->getData('messages');
@@ -1313,7 +1282,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Sets flag, whether this quote has some error associated with it.
-     * @return $this
      */
     protected function _setHasError(bool $flag): static
     {
@@ -1327,7 +1295,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * It's recommended to use addErrorInfo() instead - to be able to remove error statuses later.
      *
      * @see addErrorInfo()
-     * @return $this
      */
     public function setHasError(bool $flag): static
     {
@@ -1342,7 +1309,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
     /**
      * Clears list of errors, associated with this quote.
      * Also automatically removes error-flag from oneself.
-     * @return $this
      */
     protected function _clearErrorInfo(): static
     {
@@ -1360,7 +1326,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
      * @param int|null $code Error code, unique for origin, that sets it
      * @param string|null $message Error message
      * @param \Maho\DataObject|null $additionalData Any additional data, that caller would like to store
-     * @return $this
      */
     public function addErrorInfo(?string $type = 'error', ?string $origin = null, ?int $code = null, ?string $message = null, ?\Maho\DataObject $additionalData = null): static
     {
@@ -1410,7 +1375,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Removes message by text
-     * @return $this
      */
     public function removeMessageByText(string $type, string $text): static
     {
@@ -1436,7 +1400,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Generate new increment order id and associate it with current quote
-     * @return $this
      */
     public function reserveOrderId(): static
     {
@@ -1513,7 +1476,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Merge quotes
-     * @return $this
      */
     public function merge(Mage_Sales_Model_Quote $quote): static
     {
@@ -1575,9 +1537,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _validateCouponCode(): static
     {
         $code = $this->getCouponCode();
@@ -1643,7 +1602,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
 
     /**
      * Prevent quote from saving
-     * @return $this
      */
     public function preventSaving(): static
     {
@@ -1668,9 +1626,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return (string) $this->_getData('coupon_code');
     }
 
-    /**
-     * @return $this
-     */
     public function setCouponCode(?string $couponCode): static
     {
         return $this->setData('coupon_code', $couponCode);

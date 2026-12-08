@@ -22,7 +22,6 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Initialize unique fields
-     * @return $this
      */
     #[\Override]
     protected function _initUniqueFields(): static
@@ -343,7 +342,6 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
 
     /**
      * Fetch store ids in which tag visible
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static

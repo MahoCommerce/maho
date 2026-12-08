@@ -66,7 +66,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Declare checkout quote instance
-     * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
@@ -84,7 +83,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Initialize quote state to be valid for one page checkout
-     * @return $this
      */
     public function initCheckout(): static
     {
@@ -435,7 +433,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Prepare quote for guest checkout order submit
-     * @return $this
      */
     protected function _prepareGuestQuote(): static
     {
@@ -480,7 +477,6 @@ class Mage_Checkout_Model_Type_Onepage
     /**
      * Log in the customer who registered in the checkout, or tell the customer to confirm the email first.
      * Mage_Customer_Service_Customer::register() sends the email.
-     * @return $this
      */
     protected function _involveNewCustomer(): static
     {
@@ -505,7 +501,6 @@ class Mage_Checkout_Model_Type_Onepage
      * @param list<int|string>|null $agreementIds the agreements that the customer accepted, or null when the flow
      *                                            of the caller has no agreements step
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function saveOrder(?array $agreementIds = null): static
     {
@@ -597,7 +592,6 @@ class Mage_Checkout_Model_Type_Onepage
 
     /**
      * Sets cart coupon code from checkout to quote
-     * @return $this
      */
     protected function _setCartCouponCode(): static
     {

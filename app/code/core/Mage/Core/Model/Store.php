@@ -226,7 +226,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Loading store configuration data
-     * @return $this
      */
     public function loadConfig(string $code): static
     {
@@ -312,7 +311,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Set config value for CURRENT model
      *
      * This value don't save in config
-     * @return $this
      */
     public function setConfig(string $path, string|int|float|false|null $value): static
     {
@@ -648,7 +646,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * Records an explicit shopper choice: applied for this request and written
      * to the session. To apply a currency for this request alone, use
      * setRequestedCurrencyCode().
-     * @return $this
      */
     public function setCurrentCurrencyCode(string $code): static
     {
@@ -1067,7 +1064,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * rewrite in order to clear configuration cache
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(): static
@@ -1079,7 +1075,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Init indexing process after store delete commit
-     * @return $this
      */
     #[\Override]
     protected function _afterDeleteCommit(): static
@@ -1091,7 +1086,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
 
     /**
      * Reinit and reset Config Data
-     * @return $this
      */
     public function resetConfig(): static
     {

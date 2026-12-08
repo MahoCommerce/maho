@@ -131,7 +131,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Set the error messages scope for subscription
-     * @return $this
      */
     public function setMessagesScope(string $scope): static
     {
@@ -157,7 +156,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Set for status change flag
-     * @return $this
      */
     public function setIsStatusChanged(bool $value): static
     {
@@ -187,7 +185,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Load subscriber data from resource model by email
-     * @return $this
      */
     public function loadByEmail(?string $subscriberEmail): static
     {
@@ -197,7 +194,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Load subscriber info by customer
-     * @return $this
      */
     public function loadByCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -319,7 +315,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Saving customer subscription status
-     * @return $this
      */
     public function subscribeCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -411,7 +406,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Mark receiving subscriber of queue newsletter
-     * @return $this
      */
     public function received(Mage_Newsletter_Model_Queue $queue): static
     {
@@ -421,7 +415,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Sends out confirmation email
-     * @return $this
      */
     public function sendConfirmationRequestEmail(): static
     {
@@ -451,7 +444,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Sends out confirmation success email
-     * @return $this
      */
     public function sendConfirmationSuccessEmail(): static
     {
@@ -481,7 +473,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Sends out unsubsciption email
-     * @return $this
      */
     public function sendUnsubscriptionEmail(): static
     {

@@ -159,7 +159,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Initialize website values.
-     * @return $this
      */
     protected function _initWebsites(): static
     {
@@ -171,7 +170,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
 
     /**
      * Initialize stores hash.
-     * @return $this
      */
     protected function _initStores(): static
     {
@@ -298,7 +296,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @param string $errorCode Error code or simply column name
      * @param int $errorRowNum Row number.
-     * @return $this
      */
     public function addRowError(string $errorCode, int $errorRowNum): static
     {
@@ -314,7 +311,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      *
      * @param string $errorCode Error code
      * @param string $message Message template
-     * @return $this
      */
     public function addMessageTemplate(string $errorCode, string $message): static
     {

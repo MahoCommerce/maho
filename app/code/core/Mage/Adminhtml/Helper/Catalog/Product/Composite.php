@@ -16,7 +16,6 @@ class Mage_Adminhtml_Helper_Catalog_Product_Composite extends Mage_Core_Helper_A
     /**
      * Prepares and render result of composite product configuration update for a case
      * when single configuration submitted
-     * @return $this
      */
     public function renderUpdateResult(Mage_Adminhtml_Controller_Action $controller, \Maho\DataObject $updateResult): static
     {
@@ -30,7 +29,6 @@ class Mage_Adminhtml_Helper_Catalog_Product_Composite extends Mage_Core_Helper_A
      * $configureResult holds either:
      *  - 'ok' = true, and 'product_id', 'buy_request', 'current_store_id', 'current_customer' or 'current_customer_id'
      *  - 'error' = true, and 'message' to show
-     * @return $this
      */
     public function renderConfigureResult(Mage_Adminhtml_Controller_Action $controller, \Maho\DataObject $configureResult): static
     {

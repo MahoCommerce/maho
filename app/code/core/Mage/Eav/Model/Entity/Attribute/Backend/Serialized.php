@@ -12,7 +12,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
 {
     /**
      * Serialize before saving
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -28,7 +27,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
 
     /**
      * Unserialize after saving
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static
@@ -40,7 +38,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
 
     /**
      * Unserialize after loading
-     * @return $this
      */
     #[\Override]
     public function afterLoad(Maho\DataObject $object): static
@@ -52,7 +49,6 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Serialized extends Mage_Eav_Model_
 
     /**
      * Try to unserialize the attribute value
-     * @return $this
      */
     protected function _unserialize(\Maho\DataObject $object): static
     {

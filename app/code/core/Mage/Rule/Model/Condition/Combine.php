@@ -89,9 +89,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         }
     }
     /* start aggregator methods */
-    /**
-     * @return $this
-     */
     public function loadAggregatorOptions(): static
     {
         $this->setAggregatorOption([
@@ -143,9 +140,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
     }
     /* end aggregator methods */
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadValueOptions(): static
     {
@@ -156,9 +150,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addCondition(\Mage_Rule_Model_Condition_Abstract|true $condition): static
     {
         $condition->setRule($this->getRule());
@@ -357,7 +348,6 @@ class Mage_Rule_Model_Condition_Combine extends Mage_Rule_Model_Condition_Abstra
      * Set conditions, if current prefix is undefined use 'conditions' key
      *
      * @param array<int, Mage_Rule_Model_Condition_Abstract> $conditions
-     * @return $this
      */
     public function setConditions(?array $conditions): static
     {

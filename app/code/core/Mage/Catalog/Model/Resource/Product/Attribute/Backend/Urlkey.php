@@ -17,7 +17,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Urlkey extends Mage_
      * Before save
      *
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -39,7 +38,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Urlkey extends Mage_
      * Refresh product rewrites
      *
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static

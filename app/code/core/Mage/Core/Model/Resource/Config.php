@@ -18,7 +18,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Load configuration values into xml config object
-     * @return $this
      */
     public function loadToXml(Mage_Core_Model_Config $xmlConfig, ?string $condition = null): static
     {
@@ -143,7 +142,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Save config value
-     * @return $this
      */
     public function saveConfig(string $path, string $value, string $scope, ?int $scopeId): static
     {
@@ -173,7 +171,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Delete config value
-     * @return $this
      */
     public function deleteConfig(string $path, string $scope, int $scopeId): static
     {

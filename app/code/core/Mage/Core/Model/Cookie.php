@@ -27,7 +27,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Set Store object
-     * @return $this
      */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
     {
@@ -102,7 +101,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Set cookie lifetime
-     * @return $this
      */
     public function setLifetime(int $lifetime): static
     {
@@ -156,7 +154,6 @@ class Mage_Core_Model_Cookie
      * @param string $name The cookie name
      * @param false|string|null $value The cookie value
      * @param bool|int|null $period Lifetime period
-     * @return $this
      */
     public function set(string $name, false|string|null $value, bool|int|null $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static
     {
@@ -198,7 +195,6 @@ class Mage_Core_Model_Cookie
      *
      * @param string $name The cookie name
      * @param ?int $period Lifetime period
-     * @return $this
      */
     public function renew(string $name, ?int $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, ?bool $httponly = null, ?string $sameSite = null): static
     {
@@ -221,7 +217,6 @@ class Mage_Core_Model_Cookie
 
     /**
      * Delete cookie
-     * @return $this
      */
     public function delete(string $name, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, bool|int|null $httponly = null, ?string $sameSite = null): static
     {

@@ -60,7 +60,6 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
 
     /**
      * Delete entity
-     * @return $this
      */
     #[\Override]
     public function deleteEntity(Mage_Core_Model_Abstract $object): static

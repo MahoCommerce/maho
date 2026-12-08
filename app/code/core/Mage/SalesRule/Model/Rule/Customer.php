@@ -27,9 +27,6 @@ class Mage_SalesRule_Model_Rule_Customer extends Mage_Core_Model_Abstract
         $this->_init('salesrule/rule_customer');
     }
 
-    /**
-     * @return $this
-     */
     public function loadByCustomerRule(int $customerId, int $ruleId): static
     {
         $this->_getResource()->loadByCustomerRule($this, $customerId, $ruleId);

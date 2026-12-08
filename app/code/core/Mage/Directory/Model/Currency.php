@@ -78,7 +78,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      * Currency Rates setter
      *
      * @param array<string, mixed> $rates Currency Rates
-     * @return $this
      */
     public function setRates(array $rates): static
     {

@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_System_Currency_Edit_Tabs extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->addTab('general', [
             'label'     => Mage::helper('adminhtml')->__('General Information'),

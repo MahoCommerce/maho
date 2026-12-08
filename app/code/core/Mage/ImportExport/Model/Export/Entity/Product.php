@@ -113,7 +113,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize attribute sets code-to-id pairs.
-     * @return $this
      */
     protected function _initAttributeSets(): static
     {
@@ -128,7 +127,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize categories ID to text-path hash.
-     * @return $this
      */
     protected function _initCategories(): static
     {
@@ -155,7 +153,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
      * Initialize product type models.
      *
      * @throws Exception
-     * @return $this
      */
     protected function _initTypeModels(): static
     {
@@ -188,7 +185,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize website values.
-     * @return $this
      */
     #[\Override]
     protected function _initWebsites(): static
@@ -985,7 +981,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
 
     /**
      * Initialize attribute option values and types.
-     * @return $this
      */
     protected function _initAttributes(): static
     {

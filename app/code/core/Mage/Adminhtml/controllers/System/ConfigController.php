@@ -36,7 +36,6 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
     /**
      * Controller pre-dispatch method
      * Check if current section is found and is allowed
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static

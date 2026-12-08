@@ -111,7 +111,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Retrieve attribute configuration (deprecated)
-     * @return $this
      */
     public function getConfig(): static
     {
@@ -129,7 +128,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Specify attribute identifier
-     * @return $this
      */
     public function setAttributeId(int $data): static
     {
@@ -146,9 +144,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return $this
-     */
     public function setAttributeCode(string $data): static
     {
         return $this->setData('attribute_code', $data);
@@ -160,9 +155,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $this->_getData('attribute_code');
     }
 
-    /**
-     * @return $this
-     */
     public function setAttributeModel(string $data): static
     {
         return $this->setData('attribute_model', $data);
@@ -174,9 +166,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $value === null ? null : (string) $value;
     }
 
-    /**
-     * @return $this
-     */
     public function setBackendType(?string $data): static
     {
         return $this->setData('backend_type', $data);
@@ -188,9 +177,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $value === null ? null : (string) $value;
     }
 
-    /**
-     * @return $this
-     */
     public function setBackendModel(?string $data): static
     {
         return $this->setData('backend_model', $data);
@@ -202,9 +188,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $value === null ? null : (string) $value;
     }
 
-    /**
-     * @return $this
-     */
     public function setBackendTable(?string $data): static
     {
         return $this->setData('backend_table', $data);
@@ -228,9 +211,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return $this
-     */
     public function setAttributeSetId(?int $id): static
     {
         $this->_data['attribute_set_id'] = $id;
@@ -243,18 +223,12 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return $this
-     */
     public function setEntityTypeId(?int $id): static
     {
         $this->_data['entity_type_id'] = $id;
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setEntityType(Mage_Eav_Model_Entity_Type $type): static
     {
         $this->setData('entity_type', $type);
@@ -279,7 +253,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Set attribute name
-     * @return $this
      */
     public function setName(string $name): static
     {
@@ -296,7 +269,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
 
     /**
      * Set attribute entity instance
-     * @return $this
      */
     public function setEntity(Mage_Eav_Model_Entity_Abstract $entity): static
     {

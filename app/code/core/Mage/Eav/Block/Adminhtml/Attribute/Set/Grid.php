@@ -33,7 +33,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Grid extends Mage_Adminhtml_Block_W
 
     /**
      * @throws Exception
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

@@ -20,7 +20,6 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
 
     /**
      * Prepare form before rendering HTML
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

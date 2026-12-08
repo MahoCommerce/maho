@@ -65,7 +65,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Initialization translation data
-     * @return $this
      */
     public function init(string $area, bool $forceReload = false): static
     {
@@ -213,7 +212,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Loading current store translation from DB
-     * @return $this
      */
     protected function _loadDbTranslation(): static
     {
@@ -266,9 +264,6 @@ class Mage_Core_Model_Translate
         return $this->_locale;
     }
 
-    /**
-     * @return $this
-     */
     public function setLocale(?string $locale): static
     {
         $this->_locale = $locale;
@@ -436,7 +431,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Saving data cache
-     * @return $this
      */
     protected function _saveCache(): static
     {

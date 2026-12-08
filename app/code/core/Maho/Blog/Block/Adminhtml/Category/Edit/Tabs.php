@@ -31,7 +31,7 @@ class Maho_Blog_Block_Adminhtml_Category_Edit_Tabs extends Maho_Blog_Block_Admin
     }
 
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->addAttributeTabs();
         $this->addTab('posts_section', [

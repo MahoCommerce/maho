@@ -32,7 +32,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
 
     /**
      * Add not allowed layout handle pattern
-     * @return $this
      */
     public function addLayoutHandlePattern(string $pattern): static
     {

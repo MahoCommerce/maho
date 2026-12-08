@@ -34,7 +34,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Totals extends Mage_Adminhtml_
 
     /**
      * Initialize creditmemo totals array
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

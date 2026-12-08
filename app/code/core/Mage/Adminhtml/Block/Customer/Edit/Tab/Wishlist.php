@@ -61,7 +61,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Prepare customer wishlist product collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -93,7 +92,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Prepare Grid columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -237,7 +235,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
 
     /**
      * Adds product type helper depended on product type (used to show options in item cell)
-     * @return $this
      */
     public function addProductConfigurationHelper(string $productType, string $helperName): static
     {

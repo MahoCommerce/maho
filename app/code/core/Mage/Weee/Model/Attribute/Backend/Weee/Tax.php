@@ -34,7 +34,6 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * Validate data
      *
      * @param   Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function validate(Maho\DataObject $object): static
@@ -67,7 +66,6 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
      * Assign WEEE taxes to product data
      *
      * @param   Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function afterLoad(Maho\DataObject $object): static
@@ -100,7 +98,6 @@ class Mage_Weee_Model_Attribute_Backend_Weee_Tax extends Mage_Catalog_Model_Prod
 
     /**
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static

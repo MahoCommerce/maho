@@ -117,7 +117,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Set main collection table
-     * @return $this
      */
     public function setMainTable(string $table): static
     {
@@ -139,7 +138,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Init collection select
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -163,7 +161,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Init fields for select
-     * @return $this
      */
     protected function _initSelectFields(): static
     {
@@ -234,7 +231,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Initialize initial fields to select like id field
-     * @return $this
      */
     protected function _initInitialFieldsToSelect(): static
     {
@@ -249,7 +245,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Add field to select
      *
      * @param string|array<int|string, string> $field a field, or the fields by alias or by position
-     * @return $this
      */
     public function addFieldToSelect(string|array $field, ?string $alias = null): static
     {
@@ -290,7 +285,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * For some functions like SUM use groupByAttribute.
      *
      * @param string|array<string, string> $fields the field of each placeholder of $expression, by placeholder name
-     * @return $this
      */
     public function addExpressionFieldToSelect(string $alias, string $expression, string|array $fields): static
     {
@@ -313,7 +307,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Removes field from select
      *
      * @param bool $isAlias Alias identifier
-     * @return $this
      */
     public function removeFieldFromSelect(?string $field, bool $isAlias = false): static
     {
@@ -336,7 +329,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Removes all fields from select
-     * @return $this
      */
     public function removeAllFieldsFromSelect(): static
     {
@@ -358,7 +350,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Set model name for collection items
-     * @return $this
      */
     public function setModel(?string $model): static
     {
@@ -476,7 +467,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * @param  string|array<string, string> $table the table name, or the table name by alias
      * @param  string $cond Join on this condition
      * @param  array<int|string, string|Maho\Db\Expr|Maho\Db\Select|null>|string|Maho\Db\Expr $cols The columns to select from the joined table
-     * @return $this
      */
     public function join(array|string $table, string $cond, Maho\Db\Expr|array|string $cols = '*'): static
     {
@@ -500,7 +490,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Redeclare before load method for adding event
-     * @return $this
      */
     #[\Override]
     protected function _beforeLoad(): static
@@ -517,7 +506,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Set reset items data changed flag
-     * @return $this
      */
     public function setResetItemsDataChanged(bool $flag): static
     {
@@ -539,7 +527,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
 
     /**
      * Redeclare after load method for specifying collection items original data
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -596,7 +583,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      * Save collection data to cache
      *
      * @param list<array<string, DbValue>> $data
-     * @return $this
      */
     #[\Override]
     protected function _saveCache(array $data, Maho\Db\Select|string $select): static

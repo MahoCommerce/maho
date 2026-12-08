@@ -23,7 +23,6 @@ class Mage_Adminhtml_Model_Search_Catalog extends \Maho\DataObject
 {
     /**
      * Load search results
-     * @return $this
      */
     public function load(): static
     {

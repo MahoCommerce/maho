@@ -158,7 +158,6 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
 
     /**
      * add join to select only in stock products
-     * @return $this
      */
     public function setInStockFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {

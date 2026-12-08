@@ -278,7 +278,6 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
 
     /**
      * Apply price range filter to product collection
-     * @return $this
      */
     public function applyPriceRange(Mage_Catalog_Model_Layer_Filter_Price $filter): static
     {

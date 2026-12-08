@@ -41,7 +41,6 @@ class Mage_Core_Model_Log_Adapter
 
     /**
      * Perform forced log data to file
-     * @return $this
      */
     public function log(mixed $data = null): static
     {

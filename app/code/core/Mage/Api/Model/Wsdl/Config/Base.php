@@ -41,7 +41,6 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     /**
      * Set handler
-     * @return $this
      */
     public function setHandler(string $handler): static
     {
@@ -75,7 +74,6 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
 
     /**
      * @param string $file
-     * @return $this
      */
     public function addLoadedFile(mixed $file): static
     {
@@ -103,7 +101,6 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
      *
      * @param string $key Variable key
      * @param string $value Variable value
-     * @return $this
      */
     public function setWsdlVariable(string $key, string $value): static
     {

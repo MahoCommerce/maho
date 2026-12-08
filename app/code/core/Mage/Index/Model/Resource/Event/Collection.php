@@ -53,7 +53,6 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Join index_process_event table to event table
-     * @return $this
      */
     protected function _joinProcessEventTable(): static
     {
@@ -70,7 +69,6 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Reset collection state
-     * @return $this
      */
     public function reset(): static
     {

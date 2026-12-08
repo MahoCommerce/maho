@@ -165,7 +165,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set use_url_cache flag
-     * @return $this
      */
     public function setUseUrlCache(bool $flag): static
     {
@@ -175,7 +174,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set route front name
-     * @return $this
      */
     public function setRouteFrontName(?string $name): static
     {
@@ -210,7 +208,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set request
-     * @return $this
      */
     public function setRequest(Mage_Core_Controller_Request_Http $request): static
     {
@@ -272,7 +269,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set store entity
-     * @return $this
      */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $data): static
     {
@@ -426,7 +422,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set route name
-     * @return $this
      */
     public function setRouteName(?string $data): static
     {
@@ -467,7 +462,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * Set Controller Name
      *
      * Reset action name and route path if has change
-     * @return $this
      */
     public function setControllerName(?string $data): static
     {
@@ -489,7 +483,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
     /**
      * Set Action name
      * Reset route path if action name has changed
-     * @return $this
      */
     public function setActionName(?string $data): static
     {
@@ -727,7 +720,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set URL query param(s)
-     * @return $this
      */
     public function setQuery(string $data): static
     {
@@ -780,7 +772,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Purge Query params array
-     * @return $this
      */
     public function purgeQueryParams(): static
     {
@@ -813,7 +804,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      * Set query param
      *
      * @param array<mixed>|string|int|float|bool|null $data
-     * @return $this
      */
     public function setQueryParam(int|string|null $key, array|string|int|float|bool|null $data): static
     {
@@ -839,7 +829,6 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     /**
      * Set fragment to URL
-     * @return $this
      */
     public function setFragment(?string $data): static
     {

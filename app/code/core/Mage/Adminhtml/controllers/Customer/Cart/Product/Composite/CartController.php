@@ -29,7 +29,6 @@ class Mage_Adminhtml_Customer_Cart_Product_Composite_CartController extends Mage
 
     /**
      * Loads customer, quote and quote item by request params
-     * @return $this
      */
     protected function _initData(): static
     {
@@ -58,7 +57,6 @@ class Mage_Adminhtml_Customer_Cart_Product_Composite_CartController extends Mage
 
     /**
      * Ajax handler to response configuration fieldset of composite product in customer's cart
-     * @return $this
      */
     #[Maho\Config\Route('/admin/customer_cart_product_composite_cart/configure')]
     public function configureAction(): static

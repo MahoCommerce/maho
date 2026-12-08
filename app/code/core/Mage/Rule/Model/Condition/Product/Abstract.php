@@ -148,7 +148,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Load attribute options
-     * @return $this
      */
     #[\Override]
     public function loadAttributeOptions(): static
@@ -181,7 +180,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
      * Result is stored in following keys:
      *  'value_select_options' - normal select array: [['value' => $value, 'label' => $label], ...]
      *  'value_option' - hashed array: [$value => $label, ...],
-     * @return $this
      */
     protected function _prepareValueOptions(): static
     {
@@ -297,7 +295,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
 
     /**
      * Collect validated attributes
-     * @return $this
      */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static

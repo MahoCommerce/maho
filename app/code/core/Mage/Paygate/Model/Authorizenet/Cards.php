@@ -30,7 +30,6 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Set payment instance for storing credit card information and partial authorizations
-     * @return $this
      */
     public function setPayment(Mage_Payment_Model_Info $payment): static
     {
@@ -60,7 +59,6 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Save data from card object in cards storage
-     * @return $this
      */
     public function updateCard(Maho\DataObject $card): static
     {
@@ -133,7 +131,6 @@ class Mage_Paygate_Model_Authorizenet_Cards
 
     /**
      * Remove all cards from payment instance
-     * @return $this
      */
     public function flushCards(): static
     {

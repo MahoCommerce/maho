@@ -20,7 +20,6 @@ class Mage_Adminhtml_Block_System_Variable_Edit_Form extends Mage_Adminhtml_Bloc
 
     /**
      * Prepare form before rendering HTML
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

@@ -22,7 +22,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Initialize collection select
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -42,7 +41,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Add tag visibility on stores
-     * @return $this
      */
     public function addStoresVisibility(): static
     {
@@ -52,7 +50,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Add tag visibility on stores process
-     * @return $this
      */
     protected function _addStoresVisibility(): static
     {
@@ -87,7 +84,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Add group by tag
-     * @return $this
      */
     public function addGroupByTag(): static
     {
@@ -136,7 +132,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Set tag filter
-     * @return $this
      */
     public function addTagFilter(int|string|null $tagId): static
     {
@@ -147,7 +142,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Add tag status filter
-     * @return $this
      */
     public function addStatusFilter(int $status): static
     {
@@ -157,7 +151,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Set DESC order to collection
-     * @return $this
      */
     public function setDescOrder(string $dir = 'DESC'): static
     {
@@ -169,7 +162,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Add Popularity
-     * @return $this
      */
     public function addPopularity(?int $tagId, ?int $storeId = null): static
     {
@@ -207,7 +199,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
      * Add Popularity Filter
      *
      * @param array<string, int>|array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|int|null $condition
-     * @return $this
      */
     public function addPopularityFilter(array|int|null $condition): static
     {
@@ -236,7 +227,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Set tag active filter to collection
-     * @return $this
      */
     public function setActiveFilter(): static
     {
@@ -250,7 +240,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Add Product Tags
-     * @return $this
      */
     public function addProductTags(?int $storeId = null): static
     {
@@ -275,7 +264,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Join fields process
-     * @return $this
      */
     protected function _joinFields(): static
     {
@@ -313,7 +301,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * After load adding data
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -363,7 +350,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Treat "order by" items as attributes to sort
-     * @return $this
      */
     #[\Override]
     protected function _renderOrders(): static
@@ -390,7 +376,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
 
     /**
      * Set Id Fieldname as Tag Relation Id
-     * @return $this
      */
     public function setRelationId(): static
     {

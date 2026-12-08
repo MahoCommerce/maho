@@ -28,7 +28,6 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
 
     /**
      * Prepare Online visitors collection
-     * @return $this
      */
     public function prepare(): static
     {
@@ -46,7 +45,6 @@ class Mage_Log_Model_Visitor_Online extends Mage_Core_Model_Abstract
 
     /**
      * Set Prepare at timestamp (if time is null, set current timestamp)
-     * @return $this
      */
     public function setPrepareAt(?int $time = null): static
     {

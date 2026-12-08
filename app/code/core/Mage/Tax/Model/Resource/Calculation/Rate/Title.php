@@ -18,7 +18,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Title extends Mage_Core_Model_Res
 
     /**
      * Delete title by rate identifier
-     * @return $this
      */
     public function deleteByRateId(int $rateId): static
     {

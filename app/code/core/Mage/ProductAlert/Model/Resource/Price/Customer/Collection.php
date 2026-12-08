@@ -14,7 +14,6 @@ class Mage_ProductAlert_Model_Resource_Price_Customer_Collection extends Mage_Cu
 {
     /**
      * join productalert price data to customer collection
-     * @return $this
      */
     public function join(?int $productId, int $websiteId): static
     {

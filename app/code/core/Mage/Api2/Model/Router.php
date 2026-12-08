@@ -20,7 +20,6 @@ class Mage_Api2_Model_Router
 
     /**
      * Set routes
-     * @return $this
      */
     public function setRoutes(array $routes): static
     {
@@ -72,7 +71,6 @@ class Mage_Api2_Model_Router
      *
      * @param bool $trimApiTypePath OPTIONAL If TRUE - /api/:api_type part of request path info will be trimmed
      * @throws Mage_Api2_Exception
-     * @return $this
      */
     public function routeApiType(Mage_Api2_Model_Request $request, bool $trimApiTypePath = true): static
     {

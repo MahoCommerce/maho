@@ -20,7 +20,6 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Password extends Mage_Eav_M
      *
      * @param Mage_Customer_Model_Customer $object
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static

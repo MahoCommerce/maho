@@ -188,7 +188,6 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
      * automatic convert to serialize data
      *
      * @param array<string, mixed>|null $data
-     * @return $this
      */
     public function setParams(?array $data): static
     {

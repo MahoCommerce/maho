@@ -70,7 +70,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
 
     /**
      * @param array<string, mixed> $arr
-     * @return $this
      */
     public function loadArray(array $arr): static
     {
@@ -86,9 +85,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([]);
@@ -112,9 +108,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $this->getAttributeOption()[$this->getAttribute()] ?? null;
     }
 
-    /**
-     * @return $this
-     */
     public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
@@ -141,9 +134,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $this->getOperatorOption()[$this->getOperator()] ?? null;
     }
 
-    /**
-     * @return $this
-     */
     public function loadValueOptions(): static
     {
         $this->setValueOption([]);
@@ -274,9 +264,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }
 
-    /**
-     * @return $this
-     */
     public function process(): static
     {
         return $this;

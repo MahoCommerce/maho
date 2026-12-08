@@ -25,7 +25,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Grid extends Mage_Adminhtml_Block_Widget_G
 
     /**
      * Prepare collection
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -39,7 +38,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Grid extends Mage_Adminhtml_Block_Widget_G
 
     /**
      * Prepare columns
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

@@ -177,7 +177,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
      * Validate uploaded file
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     protected function _validateUploadedFile(): static
     {
@@ -611,7 +610,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Quote item to order item copy process
-     * @return $this
      */
     public function copyQuoteToOrder(): static
     {
@@ -779,7 +777,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
     /**
      * Set url to custom option download controller
-     * @return $this
      */
     public function setCustomOptionDownloadUrl(string $url): static
     {

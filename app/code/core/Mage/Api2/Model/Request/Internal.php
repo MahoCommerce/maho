@@ -47,7 +47,6 @@ class Mage_Api2_Model_Request_Internal extends Mage_Api2_Model_Request
 
     /**
      * Set HTTP request method for request emulation during internal call
-     * @return $this
      */
     public function setMethod(string $method): static
     {

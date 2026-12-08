@@ -49,7 +49,6 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
      * Set assigned Eav Entity types
      *
      * @param list<int|string> $entityTypes The entity type IDs
-     * @return $this
      */
     public function setEntityTypes(array $entityTypes): static
     {
@@ -59,7 +58,6 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
 
     /**
      * Assign Entity Type to Form Type
-     * @return $this
      */
     public function addEntityType(int $entityTypeId): static
     {
@@ -73,7 +71,6 @@ class Mage_Eav_Model_Form_Type extends Mage_Core_Model_Abstract
 
     /**
      * Copy Form Type properties from skeleton form type
-     * @return $this
      */
     public function createFromSkeleton(Mage_Eav_Model_Form_Type $skeleton): static
     {

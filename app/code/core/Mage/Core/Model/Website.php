@@ -416,7 +416,6 @@ class Mage_Core_Model_Website extends Mage_Core_Model_Abstract
 
     /**
      * rewrite in order to clear configuration cache
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(): static

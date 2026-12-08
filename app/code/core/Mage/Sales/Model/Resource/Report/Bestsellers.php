@@ -22,7 +22,6 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
 
     /**
      * Aggregate Orders data by order created at
-     * @return $this
      */
     public function aggregate(DateTime|DateTimeImmutable|int|string|null $from = null, DateTime|DateTimeImmutable|int|string|null $to = null): static
     {
@@ -241,7 +240,6 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
 
     /**
      * Aggregate Orders data for default store
-     * @return $this
      */
     protected function _aggregateDefault(?Maho\Db\Select $subSelect = null): static
     {
@@ -311,7 +309,6 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
      * Update rating position
      *
      * @param string $aggregation One of Mage_Sales_Model_Resource_Report_Bestsellers::AGGREGATION_XXX constants
-     * @return $this
      */
     protected function _updateRatingPos(string $aggregation): static
     {

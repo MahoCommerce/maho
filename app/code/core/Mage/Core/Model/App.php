@@ -350,7 +350,6 @@ class Mage_Core_Model_App
 
     /**
      * Initialize PHP environment
-     * @return $this
      */
     protected function _initEnvironment(): static
     {
@@ -362,7 +361,6 @@ class Mage_Core_Model_App
     /**
      * Initialize base system configuration (local.xml and config.xml files).
      * Base configuration provide ability initialize DB connection and cache backend
-     * @return $this
      */
     protected function _initBaseConfig(): static
     {
@@ -394,7 +392,6 @@ class Mage_Core_Model_App
 
     /**
      * Initialize active modules configuration and data
-     * @return $this
      */
     protected function _initModules(): static
     {
@@ -510,7 +507,6 @@ class Mage_Core_Model_App
 
     /**
      * Init request object
-     * @return $this
      */
     protected function _initRequest(): static
     {
@@ -566,7 +562,6 @@ class Mage_Core_Model_App
 
     /**
      * Check get store
-     * @return $this
      */
     protected function _checkGetStore(string $type): static
     {
@@ -614,7 +609,6 @@ class Mage_Core_Model_App
 
     /**
      * Check cookie store
-     * @return $this
      */
     protected function _checkCookieStore(string $type): static
     {
@@ -771,7 +765,6 @@ class Mage_Core_Model_App
 
     /**
      * Set current default store
-     * @return $this
      */
     public function setCurrentStore(string|bool|int|Mage_Core_Model_Store|null $store): static
     {
@@ -818,7 +811,6 @@ class Mage_Core_Model_App
 
     /**
      * Initialize application front controller
-     * @return $this
      */
     protected function _initFrontController(): static
     {
@@ -832,7 +824,6 @@ class Mage_Core_Model_App
 
     /**
      * Redeclare custom error handler
-     * @return $this
      */
     public function setErrorHandler(?callable $handler): static
     {
@@ -842,7 +833,6 @@ class Mage_Core_Model_App
 
     /**
      * Loading application area
-     * @return $this
      */
     public function loadArea(string $code): static
     {
@@ -852,7 +842,6 @@ class Mage_Core_Model_App
 
     /**
      * Loading part of area data
-     * @return $this
      */
     public function loadAreaPart(string $area, string $part): static
     {
@@ -1166,7 +1155,6 @@ class Mage_Core_Model_App
 
     /**
      * Remove cache
-     * @return $this
      */
     public function removeCache(string $id): static
     {
@@ -1230,7 +1218,6 @@ class Mage_Core_Model_App
 
     /**
      * Request setter
-     * @return $this
      */
     public function setRequest(Mage_Core_Controller_Request_Http $request): static
     {
@@ -1281,7 +1268,6 @@ class Mage_Core_Model_App
 
     /**
      * Response setter
-     * @return $this
      */
     public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {
@@ -1289,9 +1275,6 @@ class Mage_Core_Model_App
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addEventArea(?string $area): static
     {
         $this->_events[$area] ??= [];
@@ -1394,7 +1377,6 @@ class Mage_Core_Model_App
      * Performs non-existent observer method calls protection
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     protected function _callObserverMethod(object|false $object, string $method, \Maho\Event\Observer $observer, string $observerName = 'undefined'): static
     {
@@ -1495,7 +1477,6 @@ class Mage_Core_Model_App
 
     /**
      * Allow or disallow single store mode
-     * @return $this
      */
     public function setIsSingleStoreModeAllowed(bool $value): static
     {

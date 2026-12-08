@@ -250,7 +250,6 @@ class Mage_Tax_Model_Config
 
     /**
      * Declare shipping prices type
-     * @return $this
      */
     public function setShippingPriceIncludeTax(bool $flag): static
     {

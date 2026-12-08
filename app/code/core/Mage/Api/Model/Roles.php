@@ -29,9 +29,6 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
         $this->_init('api/roles');
     }
 
-    /**
-     * @return $this
-     */
     public function update(): static
     {
         $this->getResource()->update($this);
@@ -136,7 +133,6 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
 
     /**
      * Filter data before save
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -148,7 +144,6 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
 
     /**
      * Filter set data
-     * @return $this
      */
     public function filter(): static
     {

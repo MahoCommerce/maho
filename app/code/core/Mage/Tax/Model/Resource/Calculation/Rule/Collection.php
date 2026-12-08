@@ -23,7 +23,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
      * Join calculation data to result
      *
      * @param string $alias table alias
-     * @return $this
      */
     public function joinCalculationData(string $alias): static
     {
@@ -39,7 +38,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Join tax data to collection
-     * @return $this
      */
     protected function _add(string $itemTable, string $primaryJoinField, string $secondaryJoinField, string $titleField, string $dataField): static
     {
@@ -79,7 +77,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add product tax classes to result
-     * @return $this
      */
     public function addProductTaxClassesToResult(): static
     {
@@ -88,7 +85,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add customer tax classes to result
-     * @return $this
      */
     public function addCustomerTaxClassesToResult(): static
     {
@@ -97,7 +93,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add rates to result
-     * @return $this
      */
     public function addRatesToResult(): static
     {
@@ -108,7 +103,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
      * Add class type filter
      *
      * @throws Mage_Core_Exception
-     * @return $this
      */
     public function setClassTypeFilter(string $type, int $id): static
     {

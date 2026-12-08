@@ -31,7 +31,6 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      * Preparing global layout
      *
      * You can redefine this method in child classes for changin layout
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -75,7 +74,6 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
 
     /**
      * Set form object
-     * @return $this
      */
     public function setForm(\Maho\Data\Form $form): static
     {
@@ -87,7 +85,6 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare form before rendering HTML
-     * @return $this
      */
     protected function _prepareForm(): static
     {
@@ -96,10 +93,9 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
 
     /**
      * This method is called before rendering HTML
-     * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml(): ?static
+    protected function _beforeToHtml(): static
     {
         $this->_prepareForm();
         $this->_initFormValues();
@@ -192,7 +188,6 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
     /**
      * Initialize form fields values
      * Method will be called after prepareForm and can be used for field values initialization
-     * @return $this
      */
     protected function _initFormValues(): static
     {

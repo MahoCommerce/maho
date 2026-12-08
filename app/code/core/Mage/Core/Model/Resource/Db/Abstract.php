@@ -118,7 +118,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     /**
      * Set main entity table name and primary key field name
      * If field name is omitted {table_name}_id will be used
-     * @return $this
      */
     protected function _setMainTable(string $mainTable, ?string $idFieldName = null): static
     {
@@ -275,7 +274,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @param TModel $object
      * @param string|null $field field to load by (defaults to model id)
-     * @return $this
      */
     public function load(Mage_Core_Model_Abstract $object, int|string|null $value, ?string $field = null): static
     {
@@ -333,7 +331,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Save object object data
      *
      * @param TModel $object
-     * @return $this
      */
     public function save(Mage_Core_Model_Abstract $object): static
     {
@@ -392,7 +389,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @param TModel $object
      * @throws Exception
-     * @return $this
      */
     public function delete(Mage_Core_Model_Abstract $object): static
     {
@@ -409,7 +405,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Add unique field restriction
      *
      * @param UniqueField $field
-     * @return $this
      */
     public function addUniqueField(array $field): static
     {
@@ -424,7 +419,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Reset unique fields restrictions
-     * @return $this
      */
     public function resetUniqueField(): static
     {
@@ -447,7 +441,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
 
     /**
      * Initialize unique fields
-     * @return $this
      */
     protected function _initUniqueFields(): static
     {
@@ -525,7 +518,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      *
      * @param TModel $object
      * @throws Mage_Core_Exception_Conflict
-     * @return $this
      */
     protected function _checkUnique(Mage_Core_Model_Abstract $object): static
     {
@@ -585,7 +577,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Perform actions after object load
      *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
@@ -596,7 +588,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Perform actions before object save
      *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
@@ -607,7 +599,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Perform actions after object save
      *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
@@ -618,7 +610,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Perform actions before object delete
      *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
@@ -629,7 +621,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
      * Perform actions after object delete
      *
      * @param TModel $object
-     * @return $this
+     * @phpstan-impure
      */
     protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {

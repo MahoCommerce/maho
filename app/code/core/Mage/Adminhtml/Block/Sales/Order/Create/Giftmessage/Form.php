@@ -22,7 +22,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Set entity for form
-     * @return $this
      */
     public function setEntity(\Maho\DataObject $entity): static
     {
@@ -97,7 +96,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      * Prepares form
      *
      * @throws Exception
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static
@@ -144,7 +142,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     /**
      * Prepare form fieldset
      * All fields are hidden
-     * @return $this
      */
     protected function _prepareHiddenFields(\Maho\Data\Form\Element\Fieldset $fieldset): static
     {
@@ -176,7 +173,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     /**
      * Prepare form fieldset
      * All fields are visible
-     * @return $this
      */
     protected function _prepareVisibleFields(\Maho\Data\Form\Element\Fieldset $fieldset): static
     {
@@ -214,7 +210,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Initialize gift message for entity
-     * @return $this
      */
     protected function _initMessage(): static
     {
@@ -264,7 +259,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
      * Aplies posted data to gift message
      *
      * @throws Exception
-     * @return $this
      */
     protected function _applyPostData(): static
     {

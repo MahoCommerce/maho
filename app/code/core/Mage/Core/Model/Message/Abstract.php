@@ -77,18 +77,12 @@ abstract class Mage_Core_Model_Message_Abstract
         return $this->_type;
     }
 
-    /**
-     * @return $this
-     */
     public function setClass(string $class): static
     {
         $this->_class = $class;
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function setMethod(string $method): static
     {
         $this->_method = $method;

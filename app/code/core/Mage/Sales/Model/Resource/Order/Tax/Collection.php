@@ -20,7 +20,6 @@ class Mage_Sales_Model_Resource_Order_Tax_Collection extends Mage_Core_Model_Res
 
     /**
      * Load by order
-     * @return $this
      */
     public function loadByOrder(Mage_Sales_Model_Order $order): static
     {

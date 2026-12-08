@@ -13,9 +13,6 @@ class Mage_Adminhtml_Permissions_OrphanedResourceController extends Mage_Adminht
 {
     public const string ADMIN_RESOURCE = 'system/acl/orphaned_resources';
 
-    /**
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

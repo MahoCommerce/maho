@@ -13,7 +13,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     protected ?bool $_canReturnToStock = null;
     /**
      * Prepare child blocks
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static

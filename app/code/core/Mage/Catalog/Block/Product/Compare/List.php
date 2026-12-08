@@ -122,7 +122,6 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
 
     /**
      * Setter for customer id
-     * @return $this
      */
     public function setCustomerId(int $id): static
     {

@@ -33,7 +33,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * Load attribute data after product loaded
      *
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function afterLoad(Maho\DataObject $object): static
@@ -98,7 +97,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * @param Mage_Catalog_Model_Product $object
      * @throws Exception
-     * @return $this
      */
     #[\Override]
     public function beforeSave(Maho\DataObject $object): static
@@ -204,7 +202,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
     public function afterSave(Maho\DataObject $object): static
@@ -441,7 +438,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Remove image from gallery
-     * @return $this
      */
     public function removeImage(Mage_Catalog_Model_Product $product, string $file): static
     {
@@ -629,9 +625,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
         return $destFile;
     }
 
-    /**
-     * @return $this
-     */
     public function duplicate(Mage_Catalog_Model_Product $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();

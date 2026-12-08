@@ -21,7 +21,6 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
 
     /**
      * Load latest notice
-     * @return $this
      */
     public function loadLatestNotice(Mage_AdminNotification_Model_Inbox $object): static
     {

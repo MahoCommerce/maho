@@ -235,7 +235,6 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
 
     /**
      * Run profile
-     * @return $this
      */
     public function run(): static
     {

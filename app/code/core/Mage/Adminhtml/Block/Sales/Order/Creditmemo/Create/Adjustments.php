@@ -14,7 +14,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Adjustments extends Mag
 
     /**
      * Initialize creditmemo adjustment totals
-     * @return $this
      */
     public function initTotals(): static
     {

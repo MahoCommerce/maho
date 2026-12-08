@@ -45,7 +45,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Set data model to store data between installation steps
      *
      * @param Mage_Install_Model_Session|Mage_Install_Model_Installer_Data $model
-     * @return $this
      */
     public function setDataModel(Maho\DataObject $model): static
     {
@@ -99,7 +98,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Database installation
-     * @return $this
      */
     public function installDb(): static
     {

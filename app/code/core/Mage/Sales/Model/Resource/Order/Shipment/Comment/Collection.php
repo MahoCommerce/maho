@@ -29,7 +29,6 @@ class Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection extends Mage_S
 
     /**
      * Set shipment filter
-     * @return $this
      */
     public function setShipmentFilter(int $shipmentId): static
     {
