@@ -117,7 +117,7 @@ class Maho_SocialLogin_Service_Identity
             // pending email confirmation would prove; clear it so login can proceed.
             // The person who chose the password of a pending account did not prove the email, so the password stops working
             if ($customer->getConfirmation()) {
-                $customer->setPassword(Mage::helper('core')->getRandomString(32));
+                $customer->setPassword($customer->generatePassword(32));
             }
             $this->getAuthentication()->confirmVerified($customer);
             $this->createLink($customer, $websiteId, $provider, $claims);
