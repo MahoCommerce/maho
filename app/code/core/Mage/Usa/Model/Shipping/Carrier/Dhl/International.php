@@ -412,9 +412,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     }
 
     #[\Override]
-    public function getCodeValue(string $type, string $code): ?string
+    public function getCodeValue(string $type, int|string $code): ?string
     {
-        return parent::getCodeValue($type, strtoupper($code));
+        return parent::getCodeValue($type, strtoupper((string) $code));
     }
 
     /**

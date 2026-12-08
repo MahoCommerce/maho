@@ -873,8 +873,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param   bool $includeContainer   Enclose into <span class="price"><span>
      * @return  float|string The formatted string when $format is true
      */
-    public function convertPrice(?float $price, bool $format = false, bool $includeContainer = true): float|string
+    public function convertPrice(float|int|string|null $price, bool $format = false, bool $includeContainer = true): float|string
     {
+        $price = $price === null ? null : (float) $price;
         if ($this->getCurrentCurrency() && $this->getBaseCurrency()) {
             $value = (float) $price * $this->getCurrentCurrencyRate();
         } else {
