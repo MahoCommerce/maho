@@ -70,7 +70,7 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
     #[\Override]
     protected function _getEntityUrl(array $row, \Maho\DataObject $entity): string
     {
-        return empty($row['request_path']) ? 'catalog/product/view/id/' . $entity->getId() : $row['request_path'];
+        return empty($row['request_path']) ? 'catalog/product/view/id/' . $entity->getId() : (string) $row['request_path'];
     }
 
     /**

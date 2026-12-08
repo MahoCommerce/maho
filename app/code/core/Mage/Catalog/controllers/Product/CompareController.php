@@ -38,12 +38,12 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
     {
         $items = $this->getRequest()->getParam('items');
 
-        if ($beforeUrl = $this->getRequest()->getParam(self::PARAM_NAME_URL_ENCODED)) {
+        if (is_string($beforeUrl = $this->getRequest()->getParam(self::PARAM_NAME_URL_ENCODED)) && $beforeUrl) {
             Mage::getSingleton('catalog/session')
                 ->setBeforeCompareUrl(Mage::helper('core')->urlDecodeAndEscape($beforeUrl));
         }
 
-        if ($items) {
+        if ($items && is_string($items)) {
             $items = array_map(intval(...), explode(',', $items));
             $list = Mage::getSingleton('catalog/product_compare_list');
             $list->addProducts($items);

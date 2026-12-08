@@ -178,11 +178,11 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
                 $addressAttributes = [];
                 foreach ($this->_attributes as $attrAlias => $attrParams) {
-                    if (isset($rowData[$attrAlias]) && strlen($rowData[$attrAlias])) {
+                    if (isset($rowData[$attrAlias]) && strlen((string) $rowData[$attrAlias])) {
                         if ($attrParams['type'] === 'select') {
-                            $value = $attrParams['options'][strtolower($rowData[$attrAlias])];
+                            $value = $attrParams['options'][strtolower((string) $rowData[$attrAlias])];
                         } elseif ($attrParams['type'] === 'datetime') {
-                            $value = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, strtotime($rowData[$attrAlias]));
+                            $value = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, (int) strtotime((string) $rowData[$attrAlias]));
                         } elseif ($attrParams['type'] === 'multiselect') {
                             $ids = Mage_ImportExport_Model_Import_Entity_Abstract::multiselectOptionIds($attrParams['options'], $rowData[$attrAlias]) ?? [];
                             $multiSelect[$attrParams['id']] = array_merge($multiSelect[$attrParams['id']] ?? [], $ids);
@@ -231,8 +231,8 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
                     }
                     // let's try to find region ID
                     if (!empty($rowData[$regionColName])) {
-                        $countryNormalized = strtolower($rowData[$countryColName]);
-                        $regionNormalized  = strtolower($rowData[$regionColName]);
+                        $countryNormalized = strtolower((string) $rowData[$countryColName]);
+                        $regionNormalized  = strtolower((string) $rowData[$regionColName]);
 
                         if (isset($this->_countryRegions[$countryNormalized][$regionNormalized])) {
                             $regionId = $this->_countryRegions[$countryNormalized][$regionNormalized];
@@ -293,9 +293,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     protected function _initCountryRegions(): static
     {
         foreach (Mage::getResourceModel('directory/region_collection') as $regionRow) {
-            $countryNormalized = strtolower($regionRow['country_id']);
-            $regionCode = strtolower($regionRow['code']);
-            $regionName = strtolower($regionRow['default_name']);
+            $countryNormalized = strtolower((string) $regionRow['country_id']);
+            $regionCode = strtolower((string) $regionRow['code']);
+            $regionName = strtolower((string) $regionRow['default_name']);
             $regionId = (int) $regionRow['region_id'];
             $this->_countryRegions[$countryNormalized][$regionCode] = $regionId;
             $this->_countryRegions[$countryNormalized][$regionName] = $regionId;
@@ -311,7 +311,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      */
     protected function _isRowWithAddress(array $rowData): bool
     {
-        return array_any(array_keys($this->_attributes), fn(string $colName): bool => isset($rowData[$colName]) && strlen($rowData[$colName]));
+        return array_any(array_keys($this->_attributes), fn(string $colName): bool => isset($rowData[$colName]) && strlen((string) $rowData[$colName]));
     }
 
     /**
@@ -437,7 +437,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
 
         if ($this->_isRowWithAddress($rowData)) {
             foreach ($this->_attributes as $colName => $attrParams) {
-                if (isset($rowData[$colName]) && strlen($rowData[$colName])) {
+                if (isset($rowData[$colName]) && strlen((string) $rowData[$colName])) {
                     $rowIsValid = $this->_customer->isAttributeValid($colName, $attrParams, $rowData, $rowNum) && $rowIsValid;
                 } elseif ($attrParams['is_required']) {
                     $this->_customer->addRowError(
@@ -452,7 +452,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
             if ($rowIsValid) {
                 $regionColName  = self::getColNameForAttrCode('region');
                 $countryColName = self::getColNameForAttrCode('country_id');
-                $countryRegions = $this->_countryRegions[strtolower($rowData[$countryColName])] ?? [];
+                $countryRegions = $this->_countryRegions[strtolower((string) $rowData[$countryColName])] ?? [];
 
                 if (!empty($rowData[$regionColName])
                     && !empty($countryRegions)
@@ -472,9 +472,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
      */
     protected function _getRowScope(array $rowData): int
     {
-        if (strlen(trim($rowData[Mage_ImportExport_Model_Import_Entity_Customer::COL_EMAIL]))) {
+        if (strlen(trim((string) $rowData[Mage_ImportExport_Model_Import_Entity_Customer::COL_EMAIL]))) {
             $scope = Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_DEFAULT;
-        } elseif (strlen(trim($rowData[Mage_ImportExport_Model_Import_Entity_Customer::COL_POSTCODE]))) {
+        } elseif (strlen(trim((string) $rowData[Mage_ImportExport_Model_Import_Entity_Customer::COL_POSTCODE]))) {
             $scope = Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_ADDRESS;
         } else {
             $scope = Mage_ImportExport_Model_Import_Entity_Customer::SCOPE_OPTIONS;

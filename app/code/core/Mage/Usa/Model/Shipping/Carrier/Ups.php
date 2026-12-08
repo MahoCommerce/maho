@@ -1542,7 +1542,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
             $rate = Mage::getModel('shipping/rate_result_method');
             $rate->setCarrier('ups');
             $rate->setCarrierTitle($this->getConfigData('title'));
-            $rate->setMethod($method);
+            $rate->setMethod((string) $method);
             $rate->setMethodTitle($shipmentDescription);
             $rate->setCost($costArr[$method]);
             $rate->setPrice($price);

@@ -51,11 +51,13 @@ class Mage_ConfigurableSwatches_Helper_List_Price extends Mage_Core_Helper_Abstr
                 }
 
                 foreach ($attribute->getPrices() as $attributePrice) {
+                    $pricingValue = $attributePrice['pricing_value'] === null ? null : (float) $attributePrice['pricing_value'];
+                    $isPercent = $attributePrice['is_percent'] === null ? null : (bool) $attributePrice['is_percent'];
                     $product->setConfigurablePrice(
                         (float) $this->_getHelper()->preparePrice(
                             $product,
-                            $attributePrice['pricing_value'],
-                            $attributePrice['is_percent'],
+                            $pricingValue,
+                            $isPercent,
                             $storeId,
                         ),
                     );
@@ -69,8 +71,8 @@ class Mage_ConfigurableSwatches_Helper_List_Price extends Mage_Core_Helper_Abstr
                         'price' => $configurablePrice,
                         'oldPrice' => $this->_getHelper()->prepareOldPrice(
                             $product,
-                            $attributePrice['pricing_value'],
-                            $attributePrice['is_percent'],
+                            $pricingValue,
+                            $isPercent,
                             $storeId,
                         ),
                     ];

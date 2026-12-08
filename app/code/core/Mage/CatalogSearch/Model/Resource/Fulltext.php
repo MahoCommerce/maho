@@ -437,7 +437,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         }
 
         if ($where != '') {
-            $select->where($where);
+            $select->where((string) $where);
         }
 
         if ($boostSku) {
@@ -446,7 +446,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             $queryLower = mb_strtolower($queryText);
             foreach ($rows as $row) {
                 $relevance = (float) $row['relevance'];
-                $skuLower = mb_strtolower($row['sku']);
+                $skuLower = mb_strtolower((string) $row['sku']);
                 if ($skuLower === $queryLower) {
                     $relevance += 10000;
                 } elseif (str_starts_with($skuLower, $queryLower)) {
@@ -651,12 +651,12 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         if ($relation && $relation->getTable() && $relation->getParentFieldName() && $relation->getChildFieldName()) {
             $select = $this->_getReadAdapter()->select()
                 ->from(
-                    ['main' => $this->getTable($relation->getTable())],
+                    ['main' => $this->getTable((string) $relation->getTable())],
                     [$relation->getChildFieldName()],
                 )
                 ->where("main.{$relation->getParentFieldName()} = ?", $productId);
             if (!is_null($relation->getWhere())) {
-                $select->where($relation->getWhere());
+                $select->where((string) $relation->getWhere());
             }
 
             Mage::dispatchEvent('prepare_product_children_id_list_select', [
@@ -705,13 +705,13 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             $childField = $relation->getChildFieldName();
             $select = $adapter->select()
                 ->from(
-                    ['main' => $this->getTable($relation->getTable())],
+                    ['main' => $this->getTable((string) $relation->getTable())],
                     ['parent_id' => $parentField, 'child_id' => $childField],
                 )
                 ->where("main.{$parentField} IN (?)", $productIds)
                 ->order("main.{$childField}");
             if (!is_null($relation->getWhere())) {
-                $select->where($relation->getWhere());
+                $select->where((string) $relation->getWhere());
             }
 
             Mage::dispatchEvent('prepare_product_children_id_list_select', [
@@ -860,7 +860,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
                 }
             }
         } elseif ($attribute->getBackendType() === 'datetime') {
-            $value = $this->_getStoreDate($storeId, $value);
+            $value = $this->_getStoreDate($storeId, $value === null ? null : (string) $value);
         } else {
             $inputType = $attribute->getFrontend()->getInputType();
             if ($inputType === 'price') {
@@ -868,7 +868,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
             }
         }
 
-        $value = $value === null ? '' : preg_replace("#\s+#siu", ' ', trim(strip_tags($value)));
+        $value = $value === null ? '' : preg_replace("#\s+#siu", ' ', trim(strip_tags((string) $value)));
 
         return $value;
     }
@@ -904,7 +904,7 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
 
         // The value is a date of the catalog, so it keeps its day: the formatter does not convert the time zone
         $this->_dates[$storeId] ??= new IntlDateFormatter(
-            Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId),
+            (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId),
             IntlDateFormatter::SHORT,
             IntlDateFormatter::NONE,
             'UTC',

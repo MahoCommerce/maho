@@ -34,7 +34,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts_Stock extends Mage_Ad
         if ($this->isModuleEnabled('Mage_ProductAlert', 'catalog')) {
             $collection = Mage::getModel('productalert/stock')
                 ->getCustomerCollection()
-                ->join($productId, $websiteId);
+                ->join($productId === null ? null : (int) $productId, $websiteId);
+
             $this->setCollection($collection);
         }
         return parent::_prepareCollection();

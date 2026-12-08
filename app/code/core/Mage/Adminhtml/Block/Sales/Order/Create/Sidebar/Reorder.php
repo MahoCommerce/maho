@@ -100,6 +100,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Reorder extends Mage_Admin
     #[\Override]
     public function getIdentifierId(\Maho\DataObject $item): ?int
     {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 }

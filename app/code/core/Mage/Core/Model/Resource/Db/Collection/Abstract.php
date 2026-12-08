@@ -598,6 +598,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);
         }
-        return Mage::app()->getLocale()->formatDateForDb($date, $withTime);
+        return Mage::app()->getLocale()->formatDateForDb($date === false ? null : $date, $withTime);
     }
 }

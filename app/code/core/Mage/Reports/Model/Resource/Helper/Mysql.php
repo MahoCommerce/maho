@@ -83,7 +83,7 @@ class Mage_Reports_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_
         // against '0000-00-00', which strict mode rejects inside an INSERT ... SELECT, and
         // the ranking relied on an ORDER BY in a derived table, which is not guaranteed.
         $finalCols               = $columns;
-        $finalCols['period']     = new Maho\Db\Expr($periodCol);
+        $finalCols['period']     = new Maho\Db\Expr((string) $periodCol);
         $finalCols[$column]      = 't.total_qty';
         $finalCols['rating_pos'] = new Maho\Db\Expr(
             "ROW_NUMBER() OVER (PARTITION BY t.store_id, {$periodCol} ORDER BY {$orderExpr})",

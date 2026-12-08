@@ -17,7 +17,7 @@ class Mage_Admin_Helper_Auth extends Mage_Core_Helper_Abstract
     {
         return new WebAuthn(
             Mage::getStoreConfig('web/secure/name') ?: 'Maho',
-            parse_url(Mage::getBaseUrl(), PHP_URL_HOST),
+            (string) parse_url(Mage::getBaseUrl(), PHP_URL_HOST),
         );
     }
 

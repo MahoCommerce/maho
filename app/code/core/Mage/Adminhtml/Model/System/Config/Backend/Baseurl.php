@@ -18,7 +18,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Baseurl extends Mage_Core_Model
     #[\Override]
     protected function _beforeSave(): static
     {
-        $value = str_replace(' ', '', $this->getValue());
+        $value = str_replace(' ', '', (string) $this->getValue());
 
         if ($value === '') {
             $fieldConfig = $this->getFieldConfig();
@@ -52,7 +52,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_Baseurl extends Mage_Core_Model
     protected function _afterLoad(): static
     {
         $value = $this->getValue();
-        if (!preg_match('#^{{((un)?secure_)?base_url}}#', $value)) {
+        $value = $value === null ? null : (string) $value;
+        if (!preg_match('#^{{((un)?secure_)?base_url}}#', (string) $value)) {
+
             $value = Mage::helper('core/url')->decodePunycode($value);
         }
         $this->setValue($value);

@@ -244,7 +244,8 @@ Mage::getModel('cms/page')->setData($privacyPageData)->save();
 $footerLinksBlock = Mage::getModel('cms/block')->load('footer_links', 'identifier');
 
 if ($footerLinksBlock->getId()) {
-    $content = $footerLinksBlock->getContent();
+    $content = (string) $footerLinksBlock->getContent();
+
     if (preg_match('/<ul>(.*?)<\\/ul>/ims', $content, $matches)) {
         $content = preg_replace('/<li class="last">/ims', '<li>', $content);
         $replacment = '<li class="last privacy">'

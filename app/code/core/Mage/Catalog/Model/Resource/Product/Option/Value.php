@@ -209,7 +209,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
         $rowSet = $this->_getReadAdapter()->fetchAll($statement);
 
         foreach ($rowSet as $optionType) {
-            $this->deleteValues($optionType['option_type_id']);
+            $this->deleteValues((int) $optionType['option_type_id']);
         }
 
         $this->_getWriteAdapter()->delete(
@@ -271,7 +271,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
             // price
             $priceTable = $this->getTable('catalog/product_option_type_price');
             $columns = [
-                new Maho\Db\Expr($newTypeId),
+                new Maho\Db\Expr((string) $newTypeId),
                 'store_id', 'price', 'price_type',
             ];
 
@@ -289,7 +289,7 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
             // title
             $titleTable = $this->getTable('catalog/product_option_type_title');
             $columns = [
-                new Maho\Db\Expr($newTypeId),
+                new Maho\Db\Expr((string) $newTypeId),
                 'store_id', 'title',
             ];
 

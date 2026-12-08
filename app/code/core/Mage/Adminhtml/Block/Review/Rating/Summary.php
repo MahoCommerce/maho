@@ -38,7 +38,8 @@ class Mage_Adminhtml_Block_Review_Rating_Summary extends Mage_Adminhtml_Block_Te
     public function getRatingSummary(): Mage_Rating_Model_Rating
     {
         if (!$this->getRatingSummaryCache()) {
-            $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getReviewSummary($this->getReviewId()));
+            $this->setRatingSummaryCache(Mage::getModel('rating/rating')->getReviewSummary((int) $this->getReviewId())
+);
         }
 
         return $this->getRatingSummaryCache();

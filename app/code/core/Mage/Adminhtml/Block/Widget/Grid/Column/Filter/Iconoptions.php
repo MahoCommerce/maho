@@ -28,6 +28,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Iconoptions extends Mage_Ad
         }
 
         $value = $this->getValue();
+        $value = $value === null ? null : (string) $value;
+
 
         $html = '<select name="' . $this->_getHtmlName() . '" id="' . $this->_getHtmlId() . '" class="no-changes grid-icon-filter"' . $this->_getUnboundFormAttribute() . '>';
         $html .= '<button type="button"><selectedcontent></selectedcontent></button>';

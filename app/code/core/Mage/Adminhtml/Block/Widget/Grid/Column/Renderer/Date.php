@@ -22,7 +22,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Date extends Mage_Adminht
             Mage::app()->getLocale()->getLocaleCode(),
             IntlDateFormatter::MEDIUM,
             IntlDateFormatter::NONE,
-            Mage::app()->getStore()->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE),
+            (string) Mage::app()->getStore()->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE) ?: null,
+
         );
     }
 
@@ -34,7 +35,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Date extends Mage_Adminht
                 if ($this->getColumn()->getGmtoffset()) {
                     $dateObj = Mage::app()->getLocale()->utcToStore(null, $data);
                 } else {
-                    $dateObj = new DateTime($data);
+                    $dateObj = new DateTime((string) $data);
                 }
 
                 return $this->_getFormatter()->format($dateObj);
@@ -44,7 +45,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Date extends Mage_Adminht
                     if ($this->getColumn()->getTimezone()) {
                         $dateObj = Mage::app()->getLocale()->utcToStore(null, $data);
                     } else {
-                        $dateObj = new DateTime($data);
+                        $dateObj = new DateTime((string) $data);
                     }
                     return $dateObj->format('M j, Y');
                 } catch (Exception) {

@@ -47,7 +47,7 @@ class Mage_Dataflow_Model_Convert_Mapper_Column extends Mage_Dataflow_Model_Conv
         $batchExport = $this->getBatchExportModel();
 
         $batchExportIds = $batchExport
-            ->setBatchId($this->getBatchModel()->getId())
+            ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId())
             ->getIdCollection();
 
         $onlySpecified = (bool) $this->getVar('_only_specified') === true;
@@ -69,7 +69,7 @@ class Mage_Dataflow_Model_Convert_Mapper_Column extends Mage_Dataflow_Model_Conv
 
         if (!$attributesToSelect) {
             $this->getBatchExportModel()
-                ->setBatchId($this->getBatchModel()->getId())
+                ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId())
                 ->deleteCollection();
 
             throw new Exception(Mage::helper('dataflow')->__('Error in field mapping: field list for mapping is not defined.'));

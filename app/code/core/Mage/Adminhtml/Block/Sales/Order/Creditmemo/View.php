@@ -49,7 +49,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
             $this->_addButton('refund', [
                 'label'     => Mage::helper('sales')->__('Refund'),
                 'class'     => 'save',
-                'onclick'   => Mage::helper('core/js')->getSetLocationJs($this->getRefundUrl()),
+                'onclick'   => Mage::helper('core/js')->getSetLocationJs((string) $this->getRefundUrl()),
             ]);
         }
 
@@ -152,7 +152,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
                 return $this->_updateButton(
                     'back',
                     'onclick',
-                    Mage::helper('core/js')->getSetLocationJs($this->getCreditmemo()->getBackUrl()),
+                    Mage::helper('core/js')->getSetLocationJs((string) $this->getCreditmemo()->getBackUrl()),
                 );
             }
 

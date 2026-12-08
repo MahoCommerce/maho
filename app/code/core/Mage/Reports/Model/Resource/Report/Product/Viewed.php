@@ -168,7 +168,7 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed extends Mage_Sales_Model
 
         // The clear step deleted whole periods: rebuild every one of them, not only rows since $from
         if ($subSelect !== null) {
-            $select->where($this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
+            $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
         }
         $select->having($adapter->prepareSqlCondition((string) $viewsNumExpr, ['gt' => 0]));
 

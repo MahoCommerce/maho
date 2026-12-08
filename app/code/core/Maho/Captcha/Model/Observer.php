@@ -121,9 +121,10 @@ class Maho_Captcha_Model_Observer
         if ($url = $request->getParam(Mage_Core_Controller_Varien_Action::PARAM_NAME_REFERER_URL)) {
             $refererUrl = $url;
         } elseif ($url = $request->getParam(Mage_Core_Controller_Varien_Action::PARAM_NAME_BASE64_URL)) {
-            $refererUrl = Mage::helper('core')->urlDecodeAndEscape($url);
+            $refererUrl = Mage::helper('core')->urlDecodeAndEscape((string) $url);
         } elseif ($url = $request->getParam(Mage_Core_Controller_Varien_Action::PARAM_NAME_URL_ENCODED)) {
-            $refererUrl = Mage::helper('core')->urlDecodeAndEscape($url);
+            $refererUrl = Mage::helper('core')->urlDecodeAndEscape((string) $url);
+
         }
         $controller->getResponse()->setRedirect($refererUrl);
     }

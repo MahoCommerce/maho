@@ -346,7 +346,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         if (is_array($storeId)) {
             $names = [];
             foreach ($storeId as $id) {
-                $names[] = $this->getStoreNameWithWebsite($id);
+                $names[] = $this->getStoreNameWithWebsite((int) $id);
             }
             $name = implode(', ', $names);
         } else {
@@ -429,7 +429,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         if (is_array($storeId)) {
             $names = [];
             foreach ($storeId as $id) {
-                $names[] = $this->getStoreNamePath($id);
+                $names[] = $this->getStoreNamePath((int) $id);
+
             }
             $name = implode(', ', $names);
         } else {

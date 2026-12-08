@@ -34,7 +34,7 @@ class Mage_SalesRule_Model_Resource_Coupon extends Mage_Core_Model_Resource_Db_A
         $object->setExpirationDate($object->getExpirationDate() ?: null);
 
         // maintain single primary coupon per rule
-        $object->setIsPrimary($object->getIsPrimary() ? 1 : null);
+        $object->setIsPrimary($object->getIsPrimary() ? true : null);
 
         $code = (string) $object->getCode();
         if ($object->isObjectNew() || $object->dataHasChangedFor('code')) {

@@ -177,7 +177,7 @@ class Mage_Adminhtml_System_Convert_GuiController extends Mage_Adminhtml_System_
         }
 
         $request = $this->getRequest();
-        $action = strtolower($request->getActionName());
+        $action = strtolower((string) $request->getActionName());
         if ($action === 'batchrun' || $action === 'batchfinish') {
             $batchId = (int) ($action === 'batchrun' ? $request->getPost('batch_id') : $request->getParam('id'));
             return $batchId === 0 || $this->_isGuiBatch($this->_loadBatch($batchId));

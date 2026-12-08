@@ -20,7 +20,8 @@ class Mage_Customer_Model_Resource_Address_Attribute_Backend_Region extends Mage
     {
         $region = $object->getData('region');
         if (is_numeric($region)) {
-            $regionModel = Mage::getModel('directory/region')->load($region);
+            $regionModel = Mage::getModel('directory/region')->load((string) $region);
+
             if ($regionModel->getId() && $object->getCountryId() == $regionModel->getCountryId()) {
                 $object->setRegionId($regionModel->getId())
                     ->setRegion($regionModel->getName());

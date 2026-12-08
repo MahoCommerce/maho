@@ -38,7 +38,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         }
 
         if (!Mage::getStoreConfigFlag('customer/account/enabled_in_frontend')) {
-            $action = strtolower($this->getRequest()->getActionName());
+            $action = strtolower((string) $this->getRequest()->getActionName());
             if ($action === 'logout' || $action === 'logoutsuccess') {
                 return $this;
             }
@@ -47,7 +47,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             return $this;
         }
 
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         $openActions = [
             'create',
             'login',
@@ -243,7 +243,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 if ($referer) {
                     // Rebuild referer URL to handle the case when SID was changed
                     $referer = Mage::getModel('core/url')
-                        ->getRebuiltUrl(Mage::helper('core')->urlDecodeAndEscape($referer));
+                        ->getRebuiltUrl(Mage::helper('core')->urlDecodeAndEscape((string) $referer));
                     if ($this->_isUrlInternal($referer)) {
                         $session->setBeforeAuthUrl($referer);
                     }
@@ -480,8 +480,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             $errors = array_merge($errors, $addressErrors);
         }
         $address->setId(null)
-            ->setIsDefaultBilling($this->getRequest()->getParam('default_billing', false))
-            ->setIsDefaultShipping($this->getRequest()->getParam('default_shipping', false));
+            ->setIsDefaultBilling((bool) $this->getRequest()->getParam('default_billing', false))
+            ->setIsDefaultShipping((bool) $this->getRequest()->getParam('default_shipping', false));
         $addressForm->compactData($addressData);
         $customer->addAddress($address);
         return $errors;
@@ -545,7 +545,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 // log in and send greeting email, then die happy
                 $session->setCustomerAsLoggedIn($customer);
                 $successUrl = $this->_welcomeCustomer($customer, true);
-                $this->_redirectSuccess($backUrl ?: $successUrl);
+                $this->_redirectSuccess($backUrl ? (string) $backUrl : $successUrl);
+
                 return;
             }
 

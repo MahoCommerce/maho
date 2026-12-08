@@ -21,7 +21,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_Gatewayurl extends Mage_Core_Mo
     protected function _beforeSave(): static
     {
         if ($this->getValue()) {
-            $parsed = parse_url($this->getValue());
+            $parsed = parse_url((string) $this->getValue());
+
             if (!isset($parsed['scheme']) || (($parsed['scheme'] != 'https') && ($parsed['scheme'] != 'http'))) {
                 Mage::throwException(Mage::helper('core')->__('Invalid URL scheme.'));
             }

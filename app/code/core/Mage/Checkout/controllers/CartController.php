@@ -44,7 +44,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
     protected function _goBack(): static
     {
         $returnUrl = $this->getRequest()->getParam('return_url');
-        if ($returnUrl) {
+        if (is_string($returnUrl) && $returnUrl) {
             if (!$this->_isUrlInternal($returnUrl)) {
                 throw new Mage_Core_Exception('External urls redirect to "' . $returnUrl . '" denied!');
             }
@@ -57,7 +57,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         ) {
             $this->getResponse()->setRedirect($backUrl);
         } else {
-            if ((strtolower($this->getRequest()->getActionName()) == 'add')
+            if ((strtolower((string) $this->getRequest()->getActionName()) == 'add')
                 && !$this->getRequest()->getParam('in_cart')
             ) {
                 $this->_getSession()->setContinueShoppingUrl($this->_getRefererUrl());
@@ -156,8 +156,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $params = $this->getRequest()->getParams();
 
         try {
-            if (isset($params['qty'])) {
-                $params['qty'] = Mage::app()->getLocale()->normalizeNumber($params['qty']);
+            if (isset($params['qty']) && is_scalar($params['qty'])) {
+                $params['qty'] = Mage::app()->getLocale()->normalizeNumber((string) $params['qty']);
             }
 
             $product = $this->_initProduct();
@@ -179,7 +179,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             }
 
             $cart->addRequestedProduct($product, $params);
-            if (!empty($related)) {
+            if (!empty($related) && is_string($related)) {
                 $cart->addProductsByIds(explode(',', $related));
             }
 
@@ -341,8 +341,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 
         $params['options'] ??= [];
         try {
-            if (isset($params['qty'])) {
-                $params['qty'] = Mage::app()->getLocale()->normalizeNumber($params['qty']);
+            if (isset($params['qty']) && is_scalar($params['qty'])) {
+                $params['qty'] = Mage::app()->getLocale()->normalizeNumber((string) $params['qty']);
             }
 
             $quoteItem = $cart->getQuote()->getVisibleItemById($id);
@@ -356,7 +356,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             }
 
             $related = $this->getRequest()->getParam('related_product');
-            if (!empty($related)) {
+            if (!empty($related) && is_string($related)) {
                 $cart->addProductsByIds(explode(',', $related));
             }
 
@@ -455,8 +455,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             $cartData = $this->getRequest()->getParam('cart');
             if (is_array($cartData)) {
                 foreach ($cartData as $index => $data) {
-                    if (isset($data['qty'])) {
-                        $cartData[$index]['qty'] = (float) Mage::app()->getLocale()->normalizeNumber(trim($data['qty']));
+                    if (isset($data['qty']) && is_scalar($data['qty'])) {
+                        $cartData[$index]['qty'] = (float) Mage::app()->getLocale()->normalizeNumber(trim((string) $data['qty']));
                     }
                 }
                 $cart = $this->_getCart();
@@ -613,7 +613,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $removeType = $this->getRequest()->getParam('remove_type');
         $removeCode = $this->getRequest()->getParam('remove_code');
 
-        if ($removeType && $removeCode) {
+        if (is_string($removeType) && is_string($removeCode) && $removeType && $removeCode) {
             $this->_removePromoCode($removeType, $removeCode, $isAjax);
             return;
         }
@@ -776,8 +776,8 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         if ($id) {
             try {
                 $cart = $this->_getCart();
-                if (isset($qty)) {
-                    $qty = Mage::app()->getLocale()->normalizeNumber($qty);
+                if (isset($qty) && is_scalar($qty)) {
+                    $qty = Mage::app()->getLocale()->normalizeNumber((string) $qty);
                 }
 
                 $quoteItem = $cart->getQuote()->getVisibleItemById($id);

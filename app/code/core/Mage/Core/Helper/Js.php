@@ -191,7 +191,7 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
             $canUseCache = Mage::app()->useCache('config');
             $cachedXml = Mage::app()->loadCache(self::JAVASCRIPT_TRANSLATE_CONFIG_KEY);
             if ($canUseCache && $cachedXml) {
-                $xmlConfig->loadString($cachedXml);
+                $xmlConfig->loadString((string) $cachedXml);
             } else {
                 $xmlConfig->loadString('<?xml version="1.0"?><jstranslator></jstranslator>');
                 Mage::getConfig()->loadModulesConfiguration(self::JAVASCRIPT_TRANSLATE_CONFIG_FILENAME, $xmlConfig);

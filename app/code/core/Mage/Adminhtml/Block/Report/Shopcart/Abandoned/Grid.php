@@ -26,7 +26,7 @@ class Mage_Adminhtml_Block_Report_Shopcart_Abandoned_Grid extends Mage_Adminhtml
 
         $filter = $this->getParam($this->getVarNameFilter(), []);
         $data = [];
-        if ($filter) {
+        if ($filter && is_string($filter)) {
             parse_str(urldecode(base64_decode($filter)), $parsed);
             foreach (['customer_name', 'email'] as $key) {
                 if (isset($parsed[$key]) && is_string($parsed[$key])) {

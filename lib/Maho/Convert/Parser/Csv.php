@@ -18,9 +18,9 @@ class Csv extends AbstractParser
     #[\Override]
     public function parse(): static
     {
-        $fDel = $this->getVar('delimiter', ',');
-        $fEnc = $this->getVar('enclose', '"');
-        $fEsc = $this->getVar('escape', '\\');
+        $fDel = (string) $this->getVar('delimiter', ',');
+        $fEnc = (string) $this->getVar('enclose', '"');
+        $fEsc = (string) $this->getVar('escape', '\\');
 
         if ($fDel == '\\t') {
             $fDel = "\t";
@@ -30,7 +30,7 @@ class Csv extends AbstractParser
         setlocale(LC_ALL, \Mage::app()->getLocale()->getLocaleCode() . '.UTF-8');
 
         $fp = tmpfile();
-        fputs($fp, $this->getData());
+        fputs($fp, (string) $this->getData());
         fseek($fp, 0);
 
         $data = [];
@@ -59,9 +59,9 @@ class Csv extends AbstractParser
     // experimental code
     public function parseTest(): static
     {
-        $fDel = $this->getVar('delimiter', ',');
-        $fEnc = $this->getVar('enclose', '"');
-        $fEsc = $this->getVar('escape', '\\');
+        $fDel = (string) $this->getVar('delimiter', ',');
+        $fEnc = (string) $this->getVar('enclose', '"');
+        $fEsc = (string) $this->getVar('escape', '\\');
 
         if ($fDel == '\\t') {
             $fDel = "\t";
@@ -71,7 +71,7 @@ class Csv extends AbstractParser
         setlocale(LC_ALL, \Mage::app()->getLocale()->getLocaleCode() . '.UTF-8');
 
         $fp = tmpfile();
-        fputs($fp, $this->getData());
+        fputs($fp, (string) $this->getData());
         fseek($fp, 0);
 
         $sessionId = \Mage::registry('current_dataflow_session_id');
@@ -96,7 +96,7 @@ class Csv extends AbstractParser
             $map->map();
             $row = $map->getData();
             $import->setImportId(0);
-            $import->setSessionId($sessionId);
+            $import->setSessionId($sessionId === null ? null : (int) $sessionId);
             $import->setSerialNumber($i);
             $import->setValue(serialize($row[0]));
             $import->save();
@@ -109,9 +109,9 @@ class Csv extends AbstractParser
     #[\Override]
     public function unparse(): static
     {
-        $fDel = $this->getVar('delimiter', ',');
-        $fEnc = $this->getVar('enclose', '"');
-        $fEsc = $this->getVar('escape', '\\');
+        $fDel = (string) $this->getVar('delimiter', ',');
+        $fEnc = (string) $this->getVar('enclose', '"');
+        $fEsc = (string) $this->getVar('escape', '\\');
         $lDel = "\r\n";
 
         if ($fDel == '\\t') {
@@ -138,7 +138,7 @@ class Csv extends AbstractParser
                     echo str_replace('"', '\"',$tmp).'<br>';
                 }
                 */
-                $v = isset($row[$f]) ? str_replace(['"', '\\'], [$fEnc . '"', $fEsc . '\\'], $row[$f]) : '';
+                $v = isset($row[$f]) ? str_replace(['"', '\\'], [$fEnc . '"', $fEsc . '\\'], (string) $row[$f]) : '';
 
                 $line[] = $fEnc . $v . $fEnc;
             }

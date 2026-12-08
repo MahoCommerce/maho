@@ -45,7 +45,7 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
         }
 
         $session = Mage::getSingleton('admin/session');
-        return match (strtolower($this->getRequest()->getActionName())) {
+        return match (strtolower((string) $this->getRequest()->getActionName())) {
             'reviews' => $session->isAllowed('catalog/reviews_ratings/reviews/all'),
             'taggrid', 'tagcustomergrid' => $session->isAllowed('catalog/tag/all'),
             default => true,
@@ -515,10 +515,10 @@ class Mage_Adminhtml_Catalog_ProductController extends Mage_Adminhtml_Controller
             $product = Mage::getModel('catalog/product');
             $product->setData('_edit_mode', true);
             if ($storeId = $this->getRequest()->getParam('store')) {
-                $product->setStoreId($storeId);
+                $product->setStoreId((int) $storeId);
             }
             if ($setId = $this->getRequest()->getParam('set')) {
-                $product->setAttributeSetId($setId);
+                $product->setAttributeSetId((int) $setId);
             }
             if ($typeId = $this->getRequest()->getParam('type')) {
                 $product->setTypeId($typeId);

@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
         $this->setOrder($this->getParentBlock()->getOrder());
 
         foreach ($this->getParentBlock()->getOrderInfoData() as $k => $v) {
-            $this->setDataUsingMethod($k, $v);
+            $this->setDataUsingMethod((string) $k, $v);
         }
 
         return parent::_beforeToHtml();

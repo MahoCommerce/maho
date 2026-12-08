@@ -154,7 +154,7 @@ class Maho_Blog_Block_Adminhtml_Post_Grid extends Mage_Adminhtml_Block_Widget_Gr
     {
         $value = $column->getFilter()->getValue();
         if ($value) {
-            $collection->addStoreFilter($value);
+            $collection->addStoreFilter((int) $value);
         }
         return $this;
     }

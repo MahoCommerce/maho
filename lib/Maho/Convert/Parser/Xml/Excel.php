@@ -29,7 +29,7 @@ class Excel extends AbstractParser
         $this->validateDataString();
 
         $dom = new DOMDocument();
-        $dom->loadXML($this->getData());
+        $dom->loadXML((string) $this->getData());
 
         $worksheets = $dom->getElementsByTagName('Worksheet');
         $data = [];
@@ -124,7 +124,7 @@ class Excel extends AbstractParser
                         if (is_numeric($value)) {
                             $dataType = 'Number';
                             // is_numeric(' 96000') returns true, but Excel argues about space
-                            $value = trim($value);
+                            $value = trim((string) $value);
                         }
                         $xml .= '<ss:Cell><Data ss:Type="' . $dataType . '">' . $value . '</Data></ss:Cell>';
                     }
@@ -198,8 +198,9 @@ class Excel extends AbstractParser
         $xmlData[] = '<Row>';
         foreach ($row as $value) {
             $this->_xmlElement->row = htmlspecialchars((string) $value);
-            $value = str_replace($xmlHeader, '', $this->_xmlElement->asXML());
-            $value = preg_replace($xmlRegexp, '\\1', $value);
+            $value = str_replace($xmlHeader, '', (string) $this->_xmlElement->asXML());
+            $value = (string) preg_replace($xmlRegexp, '\\1', $value);
+
             $dataType = 'String';
             if (is_numeric($value)) {
                 $dataType = 'Number';

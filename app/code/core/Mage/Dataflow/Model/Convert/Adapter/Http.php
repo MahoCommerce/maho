@@ -21,7 +21,7 @@ class Mage_Dataflow_Model_Convert_Adapter_Http extends Mage_Dataflow_Model_Conve
             echo '</form>';
             exit;
         }
-        if (!empty($_FILES['io_file']['tmp_name'])) {
+        if (!empty($_FILES['io_file']['tmp_name']) && is_string($_FILES['io_file']['tmp_name'])) {
             $this->setData(file_get_contents($_FILES['io_file']['tmp_name']));
         }
         return $this;

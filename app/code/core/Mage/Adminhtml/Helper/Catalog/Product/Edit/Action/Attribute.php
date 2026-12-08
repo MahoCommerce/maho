@@ -60,7 +60,7 @@ class Mage_Adminhtml_Helper_Catalog_Product_Edit_Action_Attribute extends Mage_C
         /** @var Mage_Adminhtml_Model_Session $session */
         $session = Mage::getSingleton('adminhtml/session');
 
-        if ($this->_getRequest()->isPost() && strtolower($this->_getRequest()->getActionName()) === 'edit') {
+        if ($this->_getRequest()->isPost() && strtolower((string) $this->_getRequest()->getActionName()) === 'edit') {
             $productIds = $this->_getRequest()->getParam('product');
             $session->setProductIds(is_array($productIds)
                 ? array_values(array_map(intval(...), array_filter($productIds, is_numeric(...))))

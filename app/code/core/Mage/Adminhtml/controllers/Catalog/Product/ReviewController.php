@@ -314,7 +314,7 @@ class Mage_Adminhtml_Catalog_Product_ReviewController extends Mage_Adminhtml_Con
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'pending' => Mage::getSingleton('admin/session')->isAllowed('catalog/reviews_ratings/reviews/pending'),
             default => Mage::getSingleton('admin/session')->isAllowed('catalog/reviews_ratings/reviews/all'),

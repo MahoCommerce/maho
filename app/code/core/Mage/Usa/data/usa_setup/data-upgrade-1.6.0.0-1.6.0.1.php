@@ -77,7 +77,7 @@ foreach ($mapsOld as $mapOld) {
         $mapNew = $codes['method'][$mapOld['value']];
     } elseif (stripos($mapOld['path'], 'allowed_methods')) {
         $mapNew = [];
-        foreach (explode(',', $mapOld['value']) as $shippingMethod) {
+        foreach (explode(',', (string) $mapOld['value']) as $shippingMethod) {
             if (isset($codes['method'][$shippingMethod])) {
                 $mapNew[] = $codes['method'][$shippingMethod];
             } else {

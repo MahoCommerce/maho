@@ -31,7 +31,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         Mage::dispatchEvent('catalog_product_get_final_price', ['product' => $product, 'qty' => $qty]);
         $finalPrice = $product->getData('final_price');
 
-        $finalPrice += $this->getTotalConfigurableItemsPrice($product, $finalPrice);
+        $finalPrice += $this->getTotalConfigurableItemsPrice($product, $finalPrice === null ? null : (float) $finalPrice);
         $finalPrice += $this->_applyOptionsPrice($product, $qty, $basePrice) - $basePrice;
         $finalPrice = max(0, $finalPrice);
 

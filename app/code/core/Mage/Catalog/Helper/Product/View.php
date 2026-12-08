@@ -31,7 +31,7 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
         $settings = $design->getDesignSettings($product);
 
         if ($settings->getCustomDesign()) {
-            $design->applyCustomDesign($settings->getCustomDesign());
+            $design->applyCustomDesign((string) $settings->getCustomDesign());
         }
 
         $update = $controller->getLayout()->getUpdate();
@@ -56,7 +56,7 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
 
         // Apply custom layout (page) template once the blocks are generated
         if ($settings->getPageLayout()) {
-            $controller->getLayout()->helper('page/layout')->applyTemplate($settings->getPageLayout());
+            $controller->getLayout()->helper('page/layout')->applyTemplate((string) $settings->getPageLayout());
         }
 
         $currentCategory = Mage::registry('current_category');
@@ -108,7 +108,7 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
         }
 
         if ($params->hasConfigureMode()) {
-            $product->setConfigureMode($params->getConfigureMode());
+            $product->setConfigureMode((bool) $params->getConfigureMode());
         }
 
         Mage::dispatchEvent('catalog_controller_product_view', ['product' => $product]);
@@ -118,7 +118,7 @@ class Mage_Catalog_Helper_Product_View extends Mage_Core_Helper_Abstract
             Mage::getSingleton('catalog/session')->addNotice($notice);
         }
 
-        Mage::getSingleton('catalog/session')->setLastViewedProductId($product->getId());
+        Mage::getSingleton('catalog/session')->setLastViewedProductId($product->getId() === null ? null : (int) $product->getId());
 
         $this->initProductLayout($product, $controller);
 

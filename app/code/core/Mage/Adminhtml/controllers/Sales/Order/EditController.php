@@ -88,7 +88,7 @@ class Mage_Adminhtml_Sales_Order_EditController extends Mage_Adminhtml_Sales_Ord
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if ($action === 'reorder' || !Mage::getSingleton('admin/session')->isAllowed(self::ADMIN_RESOURCE)) {
             return false;
         }

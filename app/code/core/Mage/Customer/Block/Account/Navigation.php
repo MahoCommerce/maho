@@ -63,7 +63,8 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
         if (empty($this->_activeLink)) {
             $this->_activeLink = $this->getAction()->getFullActionName('/');
         }
-        if ($this->_completePath($link->getPath()) == $this->_activeLink) {
+        $path = $link->getPath();
+        if ($this->_completePath($path === null ? null : (string) $path) == $this->_activeLink) {
             return true;
         }
         return false;
@@ -71,7 +72,8 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
 
     protected function _completePath(?string $path): string
     {
-        $path = rtrim($path, '/');
+        $path = rtrim((string) $path, '/');
+
         switch (count(explode('/', $path))) {
             case 1:
                 $path .= '/index';

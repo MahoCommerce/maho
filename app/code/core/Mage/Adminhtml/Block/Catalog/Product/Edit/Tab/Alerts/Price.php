@@ -34,7 +34,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Alerts_Price extends Mage_Ad
         if ($this->isModuleEnabled('Mage_ProductAlert', 'catalog')) {
             $collection = Mage::getModel('productalert/price')
                 ->getCustomerCollection()
-                ->join($productId, $websiteId);
+                ->join($productId === null ? null : (int) $productId, $websiteId);
+
             $this->setCollection($collection);
         }
         return parent::_prepareCollection();

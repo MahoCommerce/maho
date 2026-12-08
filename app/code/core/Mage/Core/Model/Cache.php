@@ -66,7 +66,7 @@ class Mage_Core_Model_Cache
             $this->_idPrefix = $options['prefix'];
         }
         if (empty($this->_idPrefix)) {
-            $this->_idPrefix = substr(md5(Mage::getConfig()->getOptions()->getEtcDir()), 0, 3) . '_';
+            $this->_idPrefix = substr(md5((string) Mage::getConfig()->getOptions()->getEtcDir()), 0, 3) . '_';
         }
 
         $cacheAdapterOptions = $this->getCacheAdapterOptions($options);

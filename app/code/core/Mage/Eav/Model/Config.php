@@ -356,7 +356,7 @@ class Mage_Eav_Model_Config
             }
             $attribute
                 ->setEntityType($entityType)
-                ->setEntityTypeId($entityType->getId());
+                ->setEntityTypeId($entityType->getEntityTypeId());
         }
 
         return $attribute;
@@ -467,7 +467,7 @@ class Mage_Eav_Model_Config
                 $attribute = $attributeData;
             }
         } else {
-            $attribute = $this->_getDefaultAttributeIfExists($entityType, $code, $storeId);
+            $attribute = $this->_getDefaultAttributeIfExists($entityType, (string) $code, $storeId);
         }
 
         // return an empty model to avoid breaking compatibility
@@ -515,11 +515,11 @@ class Mage_Eav_Model_Config
     public function getEntityAttributeCodes(Mage_Eav_Model_Entity_Type|string|int $entityType, ?\Maho\DataObject $object = null): array
     {
         $entityType = $this->getEntityType($entityType);
-        $attributeSetId = $object?->getAttributeSetId() ?: 0;
+        $attributeSetId = (int) ($object?->getAttributeSetId() ?: 0);
 
         // Technically store id is irrelevant for attribute sets, they are the same in all store scopes.
         // Use current store id when not specified to avoid loading two store-scope attribute data sets from cache
-        $storeId = $object?->getStoreId() ?: $this->_storeId();
+        $storeId = $object?->getStoreId() ? (int) $object->getStoreId() : $this->_storeId();
         $this->_initializeStore($storeId);
 
         if ($attributeSetId) {

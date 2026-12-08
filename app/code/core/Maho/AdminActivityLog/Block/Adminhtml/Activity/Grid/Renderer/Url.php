@@ -18,7 +18,7 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_Url extends M
             return '';
         }
 
-        $parsedUrl = parse_url($value);
+        $parsedUrl = parse_url((string) $value);
         $path = $parsedUrl['path'] ?? '';
         $query = isset($parsedUrl['query']) ? '?' . $parsedUrl['query'] : '';
 

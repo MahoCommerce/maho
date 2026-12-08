@@ -300,7 +300,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
         if ($this->_useIncrementId && !$object->getIncrementId()) {
             /** @var Mage_Eav_Model_Entity_Type $entityType */
             $entityType = Mage::getSingleton('eav/config')->getEntityType($this->_entityTypeForIncrementId);
-            $object->setIncrementId($entityType->fetchNewIncrementId($object->getStoreId()));
+            $object->setIncrementId($entityType->fetchNewIncrementId($object->getStoreId() === null ? null : (int) $object->getStoreId()));
         }
         parent::_beforeSave($object);
         return $this;

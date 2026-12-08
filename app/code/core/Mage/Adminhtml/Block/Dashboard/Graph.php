@@ -194,7 +194,7 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
                         null,
                         new IntlDatePatternGenerator($localeCode)->getBestPattern('yyyyMM') ?: 'MM/yyyy',
                     );
-                    $this->_axisLabels['x'][$_index] = $monthFormatter->format(strtotime($_label)) ?: $_label;
+                    $this->_axisLabels['x'][$_index] = $monthFormatter->format((int) strtotime($_label)) ?: $_label;
                     break;
             }
         }

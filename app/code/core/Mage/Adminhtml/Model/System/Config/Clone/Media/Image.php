@@ -24,7 +24,8 @@ class Mage_Adminhtml_Model_System_Config_Clone_Media_Image extends Mage_Core_Mod
 
         /** @var Mage_Catalog_Model_Resource_Product_Attribute_Collection $collection */
         $collection = Mage::getResourceModel('catalog/product_attribute_collection');
-        $collection->setEntityTypeFilter($entityTypeId);
+        $collection->setEntityTypeFilter((int) $entityTypeId);
+
         $collection->setFrontendInputTypeFilter('media_image');
 
         $prefixes = [];

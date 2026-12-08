@@ -33,10 +33,13 @@ class Mage_SalesRule_Model_Rule_Condition_Product extends Mage_Rule_Model_Condit
             $product = Mage::getModel('catalog/product')->load($object->getProductId());
         }
 
+        $qty = $object->getQty();
+        $price = $object->getPrice();
+        $baseRowTotal = $object->getBaseRowTotal();
         $product
-            ->setQuoteItemQty($object->getQty())
-            ->setQuoteItemPrice($object->getPrice()) // possible bug: need to use $object->getBasePrice()
-            ->setQuoteItemRowTotal($object->getBaseRowTotal());
+            ->setQuoteItemQty($qty === null ? null : (int) $qty)
+            ->setQuoteItemPrice($price === null ? null : (float) $price) // possible bug: need to use $object->getBasePrice()
+            ->setQuoteItemRowTotal($baseRowTotal === null ? null : (float) $baseRowTotal);
 
         return parent::validate($product);
     }

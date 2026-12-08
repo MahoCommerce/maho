@@ -62,7 +62,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         $filter = $request->getParam($this->_requestVar);
 
         if ($this->isMultipleSelect()) {
-            return $this->_applyMultiple($filter);
+            return $this->_applyMultiple(is_array($filter) || $filter === null ? $filter : (string) $filter);
         }
 
         if (is_array($filter)) {
@@ -93,7 +93,7 @@ class Mage_Catalog_Model_Layer_Filter_Attribute extends Mage_Catalog_Model_Layer
         }
 
         if ($this->isMultipleSelect()) {
-            $values = $this->_parseRequestValues($filter);
+            $values = $this->_parseRequestValues(is_array($filter) ? $filter : (string) $filter);
             $rawValues = is_array($filter) ? array_values($filter) : explode(',', (string) $filter);
             if ($rawValues !== $values) {
                 return null;

@@ -100,7 +100,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
         }
         $this->loadLayout();
 
-        if (strpos($this->_getRefererUrl(), 'login')) {
+        if (strpos((string) $this->_getRefererUrl(), 'login')) {
             Mage::getSingleton('core/session')->addError(Mage::helper('wishlist')->__(
                 'Please add product to wishlist again.',
             ));
@@ -220,7 +220,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
                 $buyRequest->setQty($item->getQty());
             }
             if ($buyRequest->getQty() && !$item->getQty()) {
-                $item->setQty($buyRequest->getQty());
+                $item->setQty((float) $buyRequest->getQty());
                 Mage::helper('wishlist')->calculate();
             }
             $params->setBuyRequest($buyRequest);

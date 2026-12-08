@@ -182,7 +182,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
 
             // The clear step deleted whole periods: rebuild every one of them, not only rows since $from
             if ($subSelect !== null) {
-                $select->where($this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
+                $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
             }
 
             $select->useStraightJoin();  // important!
@@ -289,7 +289,7 @@ class Mage_Sales_Model_Resource_Report_Bestsellers extends Mage_Sales_Model_Reso
         );
 
         if ($subSelect !== null) {
-            $select->where($this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
+            $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
         }
 
         $select->group([

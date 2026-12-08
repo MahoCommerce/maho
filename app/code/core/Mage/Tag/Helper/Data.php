@@ -57,7 +57,7 @@ class Mage_Tag_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function extractTags(string $tagNamesInString): array
     {
-        return explode("\n", preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
+        return explode("\n", (string) preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
     }
 
     /**

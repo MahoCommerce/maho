@@ -140,7 +140,7 @@ class Mage_Payment_Adminhtml_Payment_RestrictionController extends Mage_Adminhtm
 
             // Load existing data if editing
             if ($id && $model->getConditionsSerialized()) {
-                $rule->setConditionsSerialized($model->getConditionsSerialized());
+                $rule->setConditionsSerialized((string) $model->getConditionsSerialized());
                 $rule->getConditions(); // This will deserialize existing conditions
             }
 
@@ -267,7 +267,7 @@ class Mage_Payment_Adminhtml_Payment_RestrictionController extends Mage_Adminhtm
     public function newConditionHtmlAction(): void
     {
         $id = $this->getRequest()->getParam('id');
-        $typeArr = explode('|', str_replace('-', '/', $this->getRequest()->getParam('type')));
+        $typeArr = explode('|', str_replace('-', '/', (string) $this->getRequest()->getParam('type')));
         $type = $typeArr[0];
 
         // Create the rule and ensure it has a form
@@ -286,7 +286,9 @@ class Mage_Payment_Adminhtml_Payment_RestrictionController extends Mage_Adminhtm
             if (!empty($typeArr[1])) {
                 $model->setData('attribute', $typeArr[1]);
             }
-            $model->setJsFormObject($this->getRequest()->getParam('form'));
+            $form = $this->getRequest()->getParam('form');
+            $model->setJsFormObject($form === null ? null : (string) $form);
+
             $html = $model->asHtmlRecursive();
         }
         $this->getResponse()->setBody($html);

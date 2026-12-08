@@ -182,7 +182,7 @@ class Mage_Adminhtml_Report_ProductController extends Mage_Adminhtml_Controller_
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'sold', 'exportsoldcsv', 'exportsoldexcel' => Mage::getSingleton('admin/session')->isAllowed('report/products/sold'),
             'viewed', 'exportviewedcsv', 'exportviewedexcel' => Mage::getSingleton('admin/session')->isAllowed('report/products/viewed'),

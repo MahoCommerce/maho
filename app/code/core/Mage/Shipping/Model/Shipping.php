@@ -294,11 +294,11 @@ class Mage_Shipping_Model_Shipping
                 foreach ($decimalItems as $decimalItem) {
                     $fullItems = array_merge(
                         $fullItems,
-                        array_fill(0, $decimalItem['qty'] * $qty, $decimalItem['weight']),
+                        array_fill(0, (int) ($decimalItem['qty'] * $qty), $decimalItem['weight']),
                     );
                 }
             } else {
-                $fullItems = array_merge($fullItems, array_fill(0, $qty, $itemWeight));
+                $fullItems = array_merge($fullItems, array_fill(0, (int) $qty, $itemWeight));
             }
         }
         sort($fullItems);
@@ -328,13 +328,15 @@ class Mage_Shipping_Model_Shipping
         $request = Mage::getModel('shipping/rate_request');
         $request->setAllItems($address->getAllItems());
         $request->setDestCountryId($address->getCountryId());
-        $request->setDestRegionId($address->getRegionId());
+        $regionId = $address->getRegionId();
+        $request->setDestRegionId($regionId === null ? null : (int) $regionId);
         $request->setDestPostcode($address->getPostcode());
-        $request->setPackageValue($address->getBaseSubtotal());
-        $request->setPackageValueWithDiscount($address->getBaseSubtotalWithDiscount());
-        $request->setPackageWeight($address->getWeight());
-        $request->setFreeMethodWeight($address->getFreeMethodWeight());
-        $request->setPackageQty($address->getItemQty());
+        $toFloat = fn(mixed $value): ?float => $value === null ? null : (float) $value;
+        $request->setPackageValue($toFloat($address->getBaseSubtotal()));
+        $request->setPackageValueWithDiscount($toFloat($address->getBaseSubtotalWithDiscount()));
+        $request->setPackageWeight($toFloat($address->getWeight()));
+        $request->setFreeMethodWeight($toFloat($address->getFreeMethodWeight()));
+        $request->setPackageQty($toFloat($address->getItemQty()));
         $request->setStoreId(Mage::app()->getStore()->getId());
         $request->setWebsiteId(Mage::app()->getStore()->getWebsiteId());
         $request->setBaseCurrency(Mage::app()->getStore()->getBaseCurrency());

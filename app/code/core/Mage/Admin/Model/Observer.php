@@ -37,7 +37,7 @@ class Mage_Admin_Model_Observer
         $request = Mage::app()->getRequest();
         $user = $session->getUser();
 
-        $requestedActionName = strtolower($request->getActionName());
+        $requestedActionName = strtolower((string) $request->getActionName());
         $openActions = [
             'passkeyloginstart',
             'forgotpassword',
@@ -61,7 +61,8 @@ class Mage_Admin_Model_Observer
                     /** @var Mage_Core_Model_Session $coreSession */
                     $coreSession = Mage::getSingleton('core/session');
 
-                    if ($coreSession->validateFormKey($request->getPost('form_key'))) {
+                    $formKey = $request->getPost('form_key');
+                    if ($coreSession->validateFormKey(is_string($formKey) ? $formKey : null)) {
                         $postLogin = $request->getPost('login');
                         $username = is_string($postLogin['username'] ?? null) ? $postLogin['username'] : '';
                         $password = is_string($postLogin['password'] ?? null) ? $postLogin['password'] : '';

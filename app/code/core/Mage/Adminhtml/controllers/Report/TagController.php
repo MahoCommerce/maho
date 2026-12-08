@@ -240,7 +240,7 @@ class Mage_Adminhtml_Report_TagController extends Mage_Adminhtml_Controller_Acti
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'customer', 'exportcustomercsv', 'exportcustomerexcel',
             'customerdetail', 'exportcustomerdetailcsv', 'exportcustomerdetailexcel' => Mage::getSingleton('admin/session')->isAllowed('report/tags/customer'),

@@ -29,7 +29,7 @@ class Mage_Adminhtml_Block_Permissions_User_Edit_Tab_Main extends Mage_Adminhtml
             ]);
         } else {
             if (!$model->hasData('is_active')) {
-                $model->setIsActive(1);
+                $model->setIsActive();
             }
         }
 

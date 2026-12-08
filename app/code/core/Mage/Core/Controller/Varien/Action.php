@@ -576,7 +576,7 @@ abstract class Mage_Core_Controller_Varien_Action
     protected function _redirectSuccess(?string $defaultUrl): static
     {
         $successUrl = $this->getRequest()->getParam(self::PARAM_NAME_SUCCESS_URL);
-        if (empty($successUrl)) {
+        if (empty($successUrl) || !is_string($successUrl)) {
             $successUrl = $defaultUrl;
         }
         if (!$this->_isUrlInternal($successUrl)) {
@@ -592,7 +592,7 @@ abstract class Mage_Core_Controller_Varien_Action
     protected function _redirectError(string $defaultUrl): static
     {
         $errorUrl = $this->getRequest()->getParam(self::PARAM_NAME_ERROR_URL);
-        if (empty($errorUrl)) {
+        if (empty($errorUrl) || !is_string($errorUrl)) {
             $errorUrl = $defaultUrl;
         }
         if (!$this->_isUrlInternal($errorUrl)) {
@@ -625,13 +625,13 @@ abstract class Mage_Core_Controller_Varien_Action
         if ($url = $this->getRequest()->getParam(self::PARAM_NAME_REFERER_URL)) {
             $refererUrl = $url;
         }
-        if ($url = $this->getRequest()->getParam(self::PARAM_NAME_BASE64_URL)) {
+        if (($url = $this->getRequest()->getParam(self::PARAM_NAME_BASE64_URL)) && is_string($url)) {
             $refererUrl = Mage::helper('core')->urlDecodeAndEscape($url);
         }
-        if ($url = $this->getRequest()->getParam(self::PARAM_NAME_URL_ENCODED)) {
+        if (($url = $this->getRequest()->getParam(self::PARAM_NAME_URL_ENCODED)) && is_string($url)) {
             $refererUrl = Mage::helper('core')->urlDecodeAndEscape($url);
         }
-        if (empty($refererUrl) || !$this->_isUrlInternal($refererUrl)) {
+        if (empty($refererUrl) || !is_string($refererUrl) || !$this->_isUrlInternal($refererUrl)) {
             $refererUrl = Mage::app()->getStore()->getBaseUrl();
         }
         return $refererUrl;
@@ -726,7 +726,7 @@ abstract class Mage_Core_Controller_Varien_Action
         if (!is_string($formKey) || $formKey === '') {
             return false;
         }
-        return hash_equals(Mage::getSingleton('core/session')->getFormKey(), $formKey);
+        return hash_equals((string) Mage::getSingleton('core/session')->getFormKey(), $formKey);
     }
 
     /**
@@ -780,7 +780,7 @@ abstract class Mage_Core_Controller_Varien_Action
             $titleBlock = $this->getLayout()->getBlock('head');
             if ($titleBlock) {
                 if (!$this->_removeDefaultTitle) {
-                    $title = trim($titleBlock->getTitle());
+                    $title = trim((string) $titleBlock->getTitle());
                     if ($title) {
                         array_unshift($this->_titles, $title);
                     }
@@ -821,8 +821,8 @@ abstract class Mage_Core_Controller_Varien_Action
 
         $filter = new \Maho\Data\Form\Filter\Datetime(Mage::app()->getLocale()->getDateTimeFormat(Mage_Core_Model_Locale::FORMAT_TYPE_SHORT));
         foreach ($dateFields as $dateField) {
-            if (!empty($dateField) && isset($array[$dateField]) && $array[$dateField] !== '') {
-                $array[$dateField] = $filter->inputFilter($array[$dateField]);
+            if (!empty($dateField) && isset($array[$dateField]) && is_scalar($array[$dateField]) && $array[$dateField] !== '') {
+                $array[$dateField] = $filter->inputFilter((string) $array[$dateField]);
             }
         }
 
@@ -872,7 +872,7 @@ abstract class Mage_Core_Controller_Varien_Action
             ->setHttpResponseCode(200)
             ->setHeader('Pragma', 'public', true)
             ->setHeader('Cache-Control', 'must-revalidate, post-check=0, pre-check=0', true)
-            ->setHeader('Content-type', $contentType, true)
+            ->setHeader('Content-type', (string) $contentType, true)
             ->setHeader('Content-Disposition', 'attachment; filename="' . $fileName . '"', true)
             ->setHeader('Last-Modified', date('r'), true);
         if (!$isStream || $contentLength !== null) {

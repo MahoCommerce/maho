@@ -108,7 +108,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
             $entityTypeId = $attributeSet->getEntityTypeId();
             $name = $attributeSet->getAttributeSetName();
             $this->_attributeSetsById[$entityTypeId][$id] = $name;
-            $this->_attributeSetsByName[$entityTypeId][strtolower($name)] = $id;
+            $this->_attributeSetsByName[$entityTypeId][strtolower((string) $name)] = $id;
         }
         return $this;
     }
@@ -149,7 +149,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
             $attributeSetId = $attributeGroup->getAttributeSetId();
             $name = $attributeGroup->getAttributeGroupName();
             $this->_attributeGroupsById[$attributeSetId][$id] = $name;
-            $this->_attributeGroupsByName[$attributeSetId][strtolower($name)] = $id;
+            $this->_attributeGroupsByName[$attributeSetId][strtolower((string) $name)] = $id;
         }
         return $this;
     }
@@ -360,6 +360,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     public function getProductListDefaultSortBy(?int $store = null): ?string
     {
-        return Mage::getStoreConfig(self::XML_PATH_LIST_DEFAULT_SORT_BY, $store);
+        $value = Mage::getStoreConfig(self::XML_PATH_LIST_DEFAULT_SORT_BY, $store);
+        return $value === null ? null : (string) $value;
     }
 }

@@ -115,7 +115,10 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getQueryText(): string
     {
-        $this->_queryText ??= $this->_cleanQueryText($this->_getRequest()->getParam($this->getQueryParamName()));
+        if ($this->_queryText === null) {
+            $text = $this->_getRequest()->getParam($this->getQueryParamName());
+            $this->_queryText = $this->_cleanQueryText(is_string($text) || is_array($text) ? $text : null);
+        }
         return $this->_queryText;
     }
 
@@ -144,7 +147,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         }
         /** @var Mage_Core_Helper_String $stringHelper */
         $stringHelper = Mage::helper('core/string');
-        $text = $stringHelper->cleanString(trim((string) $text));
+        $text = (string) $stringHelper->cleanString(trim((string) $text));
 
         // No search needs 4-byte characters such as emoji. Before ./maho migrate, the
         // utf8mb3 query column also refuses them, and the failed insert shows an error page.

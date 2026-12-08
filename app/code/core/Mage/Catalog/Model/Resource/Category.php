@@ -152,7 +152,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
         if (!$object->getId()) {
             $object->setPosition($this->_getMaxPosition($object->getPath()) + 1);
-            $path  = explode('/', $object->getPath());
+            $path  = explode('/', (string) $object->getPath());
             $level = count($path);
             $object->setLevel($level);
             if ($level) {
@@ -160,7 +160,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             }
             $object->setPath($object->getPath() . '/');
 
-            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn(string $v): bool => $v !== '');
+            $toUpdateChild = array_filter(explode('/', (string) $object->getPath()), fn(string $v): bool => $v !== '');
 
             if (!empty($toUpdateChild)) {
                 $this->_getWriteAdapter()->update(
@@ -185,7 +185,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         /**
          * Add identifier for new category
          */
-        if (str_ends_with($object->getPath(), '/')) {
+        if (str_ends_with((string) $object->getPath(), '/')) {
             $object->setPath($object->getPath() . $object->getId());
             $this->_savePath($object);
         }
@@ -222,7 +222,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     {
         $adapter = $this->getReadConnection();
         $positionField = $adapter->quoteIdentifier('position');
-        $level   = count(explode('/', $path));
+        $level   = count(explode('/', (string) $path));
         $bind = [
             'c_level' => $level,
             'c_path'  => $path . '/%',

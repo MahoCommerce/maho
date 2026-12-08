@@ -208,7 +208,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
         if ($templateCode === null) {
             return '';
         }
-        return addcslashes($this->escapeHtml($templateCode), "\"\r\n\\");
+        return addcslashes((string) $this->escapeHtml($templateCode), "\"\r\n\\");
     }
 
     /**

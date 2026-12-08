@@ -30,7 +30,9 @@ class Mage_Adminhtml_Block_Catalog_Helper_Form_Wysiwyg_Content extends Mage_Admi
         $config['use_container']         = true;
         $config['container_class']       = 'hor-scroll';
 
-        $form->addField($this->getData('editor_element_id'), 'editor', [
+        $editorElementId = $this->getData('editor_element_id');
+        $form->addField($editorElementId === null ? null : (string) $editorElementId, 'editor', [
+
             'name'      => 'content',
             'style'     => 'height:460px;width:100%',
             'required'  => true,

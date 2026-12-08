@@ -117,7 +117,7 @@ class Dbp extends Tree
             $parentPath = '';
 
             if ($parentNode instanceof Node) {
-                $parentPath = $parentNode->getData($this->_pathField);
+                $parentPath = (string) $parentNode->getData($this->_pathField);
                 $startLevel = $parentNode->getData($this->_levelField);
             }
 
@@ -138,7 +138,7 @@ class Dbp extends Tree
             $childrenItems = [];
 
             foreach ($arrNodes as $nodeInfo) {
-                $pathToParent = explode('/', $nodeInfo[$this->_pathField]);
+                $pathToParent = explode('/', (string) $nodeInfo[$this->_pathField]);
                 array_pop($pathToParent);
                 $pathToParent = implode('/', $pathToParent);
                 $childrenItems[$pathToParent][] = $nodeInfo;
@@ -167,8 +167,10 @@ class Dbp extends Tree
                 }
 
                 //$node->setLevel(count(explode('/', $node->getData($this->_pathField)))-1);
-                $node->setLevel($node->getData($this->_levelField));
-                $node->setPathId($node->getData($this->_pathField));
+                $nodeLevel = $node->getData($this->_levelField);
+                $nodePath = $node->getData($this->_pathField);
+                $node->setLevel($nodeLevel === null ? null : (int) $nodeLevel);
+                $node->setPathId($nodePath === null ? null : (string) $nodePath);
                 $this->addNode($node, $parentNode);
 
                 if ($path) {
@@ -226,7 +228,7 @@ class Dbp extends Tree
         $newPath = $newParent->getData($this->_pathField);
 
         $newPath = $newPath . '/' . $node->getId();
-        $oldPathLength = strlen($oldPath);
+        $oldPathLength = strlen((string) $oldPath);
 
         $newLevel = $newParent->getLevel() + 1;
         $levelDisposition = $newLevel - $node->getLevel();
@@ -271,7 +273,7 @@ class Dbp extends Tree
     {
         $pathIds = $category->getPathIds();
         $rootNodeId = $rootNode->getId();
-        $rootNodePath = $rootNode->getData($this->_pathField);
+        $rootNodePath = (string) $rootNode->getData($this->_pathField);
 
         $select = clone $this->_select;
         $select->order($this->_table . '.' . $this->_orderField . ' ASC');
@@ -291,7 +293,7 @@ class Dbp extends Tree
                     continue;
                 }
 
-                $pathToParent = explode('/', $nodeInfo[$this->_pathField]);
+                $pathToParent = explode('/', (string) $nodeInfo[$this->_pathField]);
                 array_pop($pathToParent);
                 $pathToParent = implode('/', $pathToParent);
                 $childrenItems[$pathToParent][] = $nodeInfo;
@@ -313,8 +315,10 @@ class Dbp extends Tree
                     $node->addData($child);
                 } else {
                     $node = new Node($child, $this->_idField, $this, $parentNode);
-                    $node->setLevel($node->getData($this->_levelField));
-                    $node->setPathId($node->getData($this->_pathField));
+                    $nodeLevel = $node->getData($this->_levelField);
+                    $nodePath = $node->getData($this->_pathField);
+                    $node->setLevel($nodeLevel === null ? null : (int) $nodeLevel);
+                    $node->setPathId($nodePath === null ? null : (string) $nodePath);
                     $this->addNode($node, $parentNode);
                 }
 

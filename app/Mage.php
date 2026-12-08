@@ -199,12 +199,12 @@ final class Mage
 
         if ($appRoot === '') {
             // automagically find application root by __DIR__ constant of Mage.php
-            $appRoot = dirname(getcwd());
+            $appRoot = dirname((string) getcwd());
         }
 
-        $appRoot = realpath($appRoot);
+        $appRoot = realpath((string) $appRoot);
 
-        if (is_dir($appRoot) && is_readable($appRoot)) {
+        if ($appRoot !== false && is_dir($appRoot) && is_readable($appRoot)) {
             self::$_appRoot = $appRoot;
         } else {
             self::throwException("$appRoot is not a directory or not readable by this user");

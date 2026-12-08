@@ -85,7 +85,7 @@ class Mage_Tag_IndexController extends Mage_Core_Controller_Front_Action
      */
     protected function _extractTags(string $tagNamesInString): array
     {
-        return explode("\n", preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
+        return explode("\n", (string) preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
     }
 
     /**

@@ -162,7 +162,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
 
                         $sampleModel->setData($fields)
                             ->setSampleType($sampleItem['type'])
-                            ->setProductId($product->getId())
+                            ->setProductId($product->getId() === null ? null : (int) $product->getId())
                             ->setStoreId($product->getStoreId());
 
                         if ($sampleModel->getSampleType() == Mage_Downloadable_Helper_Download::LINK_TYPE_FILE) {
@@ -211,7 +211,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
                         $linkModel = Mage::getModel('downloadable/link')
                             ->setData($fields)
                             ->setLinkType($linkItem['type'])
-                            ->setProductId($product->getId())
+                            ->setProductId($product->getId() === null ? null : (int) $product->getId())
                             ->setStoreId($product->getStoreId())
                             ->setWebsiteId($product->getStore()->getWebsiteId())
                             ->setProductWebsiteIds(array_map(intval(...), $product->getWebsiteIds()));
@@ -356,7 +356,7 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
         if ($linkIds = $this->getProduct($product)->getCustomOption('downloadable_link_ids')) {
             $linkOptions = [];
             $links = $this->getLinks($product);
-            foreach (explode(',', $linkIds->getValue()) as $linkId) {
+            foreach (explode(',', (string) $linkIds->getValue()) as $linkId) {
                 if (isset($links[$linkId])) {
                     $linkOptions[] = $linkId;
                 }
@@ -415,13 +415,13 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
         $product = $this->getProduct($product);
 
         $linkSearchData = Mage::getSingleton('downloadable/link')
-            ->getSearchableData($product->getId(), $product->getStoreId());
+            ->getSearchableData((int) $product->getId(), $product->getStoreId());
         if ($linkSearchData) {
             $searchData = array_merge($searchData, $linkSearchData);
         }
 
         $sampleSearchData = Mage::getSingleton('downloadable/sample')
-            ->getSearchableData($product->getId(), $product->getStoreId());
+            ->getSearchableData((int) $product->getId(), $product->getStoreId());
         if ($sampleSearchData) {
             $searchData = array_merge($searchData, $sampleSearchData);
         }

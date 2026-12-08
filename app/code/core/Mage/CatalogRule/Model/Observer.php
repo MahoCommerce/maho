@@ -161,7 +161,7 @@ class Mage_CatalogRule_Model_Observer
         $key = $this->_getRulePricesKey([$date, $wId, $gId, $pId]);
         if (!isset($this->_rulePrices[$key])) {
             $rulePrice = Mage::getResourceModel('catalogrule/rule')
-                ->getRulePrice($date, $wId, $gId, $pId);
+                ->getRulePrice($date, $wId === null ? null : (int) $wId, $gId === null ? null : (int) $gId, $pId);
             $this->_rulePrices[$key] = $rulePrice;
         }
         if ($this->_rulePrices[$key] !== false) {

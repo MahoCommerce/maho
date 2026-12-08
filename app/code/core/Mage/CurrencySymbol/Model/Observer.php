@@ -20,7 +20,7 @@ class Mage_CurrencySymbol_Model_Observer
     {
         $baseCode = $observer->getEvent()->getBaseCode();
         $currencyOptions = $observer->getEvent()->getCurrencyOptions();
-        $currencyOptions->setData(Mage::helper('currencysymbol')->getCurrencyOptions($baseCode));
+        $currencyOptions->setData(Mage::helper('currencysymbol')->getCurrencyOptions((string) $baseCode));
 
         return $this;
     }

@@ -19,7 +19,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Config_YearRange extends Mage_A
             ->setName($element->getName() . '[]');
 
         if ($element->getValue()) {
-            $values = explode(',', $element->getValue());
+            $values = explode(',', (string) $element->getValue());
+
         } else {
             $values = [];
         }

@@ -16,7 +16,7 @@ class Serialize extends AbstractParser
     #[\Override]
     public function parse(): static
     {
-        $this->setData(unserialize($this->getData(), ['allowed_classes' => false]));
+        $this->setData(unserialize((string) $this->getData(), ['allowed_classes' => false]));
         return $this;
     }
 

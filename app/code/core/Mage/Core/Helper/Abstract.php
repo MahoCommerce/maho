@@ -158,7 +158,7 @@ abstract class Mage_Core_Helper_Abstract
                 if (is_array($allowedTags) && !empty($allowedTags)) {
                     $allowed = implode('|', $allowedTags);
                     $result = preg_replace('/<([\/\s\r\n]*)(' . $allowed . ')([\/\s\r\n]*)>/si', '##$1$2$3##', $data);
-                    $result = htmlspecialchars($result, ENT_QUOTES, 'UTF-8', false);
+                    $result = htmlspecialchars((string) $result, ENT_QUOTES, 'UTF-8', false);
                     $result = preg_replace('/##([\/\s\r\n]*)(' . $allowed . ')([\/\s\r\n]*)##/si', '<$1$2$3>', $result);
                 } else {
                     $result = htmlspecialchars($data, ENT_QUOTES, 'UTF-8', false);
@@ -331,7 +331,7 @@ abstract class Mage_Core_Helper_Abstract
      */
     public function urlEncode(?string $url): string
     {
-        return strtr(base64_encode($url), '+/=', '-_,');
+        return strtr(base64_encode((string) $url), '+/=', '-_,');
     }
 
     /**
@@ -339,7 +339,7 @@ abstract class Mage_Core_Helper_Abstract
      */
     public function urlDecode(?string $url): string
     {
-        return base64_decode(strtr($url, '-_,', '+/='));
+        return base64_decode(strtr((string) $url, '-_,', '+/='));
     }
 
     /**
@@ -391,8 +391,8 @@ abstract class Mage_Core_Helper_Abstract
                     if ($this->hasTags($item, $arrayKeys, $skipTags)) {
                         return true;
                     }
-                } elseif ((bool) strcmp($item, $this->removeTags($item))
-                    || (bool) strcmp($key, $this->removeTags($key))
+                } elseif ((bool) strcmp((string) $item, $this->removeTags((string) $item))
+                    || (bool) strcmp((string) $key, $this->removeTags((string) $key))
                 ) {
                     if (!$skipTags && !in_array($key, $arrayKeys)) {
                         continue;
@@ -402,6 +402,6 @@ abstract class Mage_Core_Helper_Abstract
             }
             return false;
         }
-        return (bool) strcmp($data, $this->removeTags($data));
+        return (bool) strcmp((string) $data, $this->removeTags($data));
     }
 }

@@ -73,7 +73,7 @@ class Mage_Install_Model_Installer_Config extends Mage_Install_Model_Installer_A
 
         $this->_getInstaller()->getDataModel()->setConfigData($data);
 
-        $template = file_get_contents(Maho::findFile(Mage::getBaseDir('etc') . DS . 'local.xml.template'));
+        $template = (string) file_get_contents((string) Maho::findFile(Mage::getBaseDir('etc') . DS . 'local.xml.template'));
         foreach ($data as $index => $value) {
             $template = str_replace('{{' . $index . '}}', '<![CDATA[' . $value . ']]>', $template);
         }
@@ -157,7 +157,7 @@ class Mage_Install_Model_Installer_Config extends Mage_Install_Model_Installer_A
     public function replaceTmpInstallDate(?string $date = null): self
     {
         $stamp    = strtotime((string) $date);
-        $localXml = file_get_contents($this->_localConfigFile);
+        $localXml = (string) file_get_contents($this->_localConfigFile);
         $localXml = str_replace(self::TMP_INSTALL_DATE_VALUE, date('r', $stamp ?: time()), $localXml);
         file_put_contents($this->_localConfigFile, $localXml);
 
@@ -167,7 +167,7 @@ class Mage_Install_Model_Installer_Config extends Mage_Install_Model_Installer_A
     public function replaceTmpEncryptKey(): self
     {
         $key = Mage::generateEncryptionKeyAsHex();
-        $localXml = file_get_contents($this->_localConfigFile);
+        $localXml = (string) file_get_contents($this->_localConfigFile);
         $localXml = str_replace(self::TMP_ENCRYPT_KEY_VALUE, $key, $localXml);
         $localXml = str_replace('{{key_date}}', date(Mage_Core_Model_Locale::DATE_FORMAT), $localXml);
         file_put_contents($this->_localConfigFile, $localXml);

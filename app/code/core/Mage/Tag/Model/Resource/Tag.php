@@ -72,7 +72,7 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
         }
 
         if (Mage::helper('core/string')->strlen($object->getName()) > 255) {
-            $object->setName(Mage::helper('core/string')->substr($object->getName(), 0, 255));
+            $object->setName((string) Mage::helper('core/string')->substr($object->getName(), 0, 255));
         }
 
         return parent::_beforeSave($object);

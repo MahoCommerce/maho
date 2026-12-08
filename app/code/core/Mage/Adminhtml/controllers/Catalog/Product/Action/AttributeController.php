@@ -72,7 +72,7 @@ class Mage_Adminhtml_Catalog_Product_Action_AttributeController extends Mage_Adm
                                 );
                                 $timestamp = $formatter->parse($value);
                                 if ($timestamp !== false) {
-                                    $value = date(Mage_Core_Model_Locale::DATE_FORMAT, $timestamp);
+                                    $value = date(Mage_Core_Model_Locale::DATE_FORMAT, (int) $timestamp);
                                 } else {
                                     throw new Exception('Invalid date format');
                                 }

@@ -147,7 +147,8 @@ class Mage_Core_Model_Design_Package
             } elseif ($customPackage) {
                 $this->_name = $customPackage;
             } else {
-                $this->_name = Mage::getStoreConfig('design/package/name', $this->getStore());
+                $name = Mage::getStoreConfig('design/package/name', $this->getStore());
+                $this->_name = $name === null ? null : (string) $name;
             }
         } else {
             $this->_name = $name;
@@ -287,7 +288,8 @@ class Mage_Core_Model_Design_Package
             $this->_theme[$type] = $customThemeType;
         }
 
-        return $this->_theme[$type];
+        $theme = $this->_theme[$type];
+        return $theme === null ? null : (string) $theme;
     }
 
     /**
@@ -645,7 +647,7 @@ class Mage_Core_Model_Design_Package
     public static function getPackageByUserAgent(array $rules, string $regexpsConfigPath = 'path_mock'): string|false
     {
         foreach ($rules as $rule) {
-            $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+            $userAgent = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
             if (!empty(self::$_regexMatchCache[$rule['regexp']][$userAgent])) {
                 self::$_customThemeTypeCache[$regexpsConfigPath] = $rule['value'];
                 return $rule['value'];
@@ -681,7 +683,7 @@ class Mage_Core_Model_Design_Package
         if (!preg_match('/^https?:/i', $uri) && !preg_match('/^\//i', $uri)) {
             $fileDir = '';
             $pathParts = explode(DS, $uri);
-            $fileDirParts = explode(DS, $this->_callbackFileDir);
+            $fileDirParts = explode(DS, (string) $this->_callbackFileDir);
             $store = $this->getStore();
             if (is_int($store)) {
                 $store = Mage::app()->getStore($store);

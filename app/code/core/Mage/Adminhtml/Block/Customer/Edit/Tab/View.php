@@ -41,7 +41,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
     {
         if (!$this->_customerLog) {
             $this->_customerLog = Mage::getModel('log/customer')
-                ->loadByCustomer($this->getCustomer()->getId());
+                ->loadByCustomer((int) $this->getCustomer()->getId());
         }
         return $this->_customerLog;
     }

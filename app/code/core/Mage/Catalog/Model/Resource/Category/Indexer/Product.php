@@ -126,7 +126,7 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
         $pairs   = $adapter->fetchPairs($select);
         foreach ($pairs as $categoryId => $categoryPath) {
             $categoryIds[] = (int) $categoryId;
-            $allCategoryIds = array_merge($allCategoryIds, array_map(intval(...), explode('/', $categoryPath)));
+            $allCategoryIds = array_merge($allCategoryIds, array_map(intval(...), explode('/', (string) $categoryPath)));
         }
 
         $allCategoryIds = array_unique($allCategoryIds);
@@ -201,12 +201,12 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
         foreach ($paths as $path) {
             if ($checkRootCategories) {
                 foreach ($rootCategories as $rootCategoryId => $rootCategoryPath) {
-                    if (str_starts_with($path, $rootCategoryPath . '/') || $path == $rootCategoryPath) {
+                    if (str_starts_with((string) $path, $rootCategoryPath . '/') || $path == $rootCategoryPath) {
                         $affectedRootCategoryIds[$rootCategoryId] = $rootCategoryId;
                     }
                 }
             }
-            $allCategoryIds = array_merge($allCategoryIds, array_map(intval(...), explode('/', $path)));
+            $allCategoryIds = array_merge($allCategoryIds, array_map(intval(...), explode('/', (string) $path)));
         }
         $allCategoryIds = array_unique($allCategoryIds);
 

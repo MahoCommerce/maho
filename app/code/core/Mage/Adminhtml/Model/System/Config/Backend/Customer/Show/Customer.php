@@ -19,7 +19,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer extends 
 {
     protected function _getAttributeCode(): string
     {
-        return str_replace('_show', '', $this->getField());
+        return str_replace('_show', '', (string) $this->getField());
+
     }
 
     /**

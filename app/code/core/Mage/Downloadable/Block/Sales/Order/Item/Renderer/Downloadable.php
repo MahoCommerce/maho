@@ -30,6 +30,7 @@ class Mage_Downloadable_Block_Sales_Order_Item_Renderer_Downloadable extends Mag
         if ($this->_purchasedLinks->getLinkSectionTitle()) {
             return $this->_purchasedLinks->getLinkSectionTitle();
         }
-        return Mage::getStoreConfig(Mage_Downloadable_Model_Link::XML_PATH_LINKS_TITLE);
+        $title = Mage::getStoreConfig(Mage_Downloadable_Model_Link::XML_PATH_LINKS_TITLE);
+        return $title === null ? null : (string) $title;
     }
 }

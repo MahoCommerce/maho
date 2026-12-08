@@ -25,7 +25,8 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Config_DateFieldsOrder extends 
             ->setClass('select-date')
             ->setName($element->getName() . '[]');
         if ($element->getValue()) {
-            $values = explode(',', $element->getValue());
+            $values = explode(',', (string) $element->getValue());
+
         } else {
             $values = [];
         }

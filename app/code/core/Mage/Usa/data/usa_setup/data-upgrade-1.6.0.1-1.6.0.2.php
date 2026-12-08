@@ -76,7 +76,7 @@ foreach ($oldConfigValues as $oldValue) {
         $newValue = $oldToNewMethodCodesMap[$oldValue['value']];
     } elseif (stripos($oldValue['path'], 'allowed_methods')) {
         $newValue = [];
-        foreach (explode(',', $oldValue['value']) as $shippingMethod) {
+        foreach (explode(',', (string) $oldValue['value']) as $shippingMethod) {
             if (isset($oldToNewMethodCodesMap[$shippingMethod])) {
                 $newValue[] = $oldToNewMethodCodesMap[$shippingMethod];
             }

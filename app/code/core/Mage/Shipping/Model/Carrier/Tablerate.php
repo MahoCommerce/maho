@@ -130,11 +130,11 @@ class Mage_Shipping_Model_Carrier_Tablerate extends Mage_Shipping_Model_Carrier_
             if ($request->getFreeShipping() === true || ($request->getPackageQty() == $freeQty)) {
                 $shippingPrice = 0;
             } else {
-                $shippingPrice = $this->getFinalPriceWithHandlingFee($rate['price']);
+                $shippingPrice = $this->getFinalPriceWithHandlingFee((float) $rate['price']);
             }
 
             $method->setPrice($shippingPrice);
-            $method->setCost($rate['cost']);
+            $method->setCost((float) $rate['cost']);
 
             $result->append($method);
         } elseif (empty($rate) && $request->getFreeShipping() === true) {

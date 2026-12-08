@@ -21,10 +21,12 @@ class Mage_Adminhtml_Block_Sales_Totals extends Mage_Sales_Block_Order_Totals
         if (!$total->getIsFormated()) {
             /** @var Mage_Adminhtml_Helper_Sales $helper */
             $helper = $this->helper('adminhtml/sales');
+            $baseValue = $total->getBaseValue();
+            $value = $total->getValue();
             return $helper->displayPrices(
                 $this->getOrder(),
-                $total->getBaseValue(),
-                $total->getValue(),
+                $baseValue === null ? null : (float) $baseValue,
+                $value === null ? null : (float) $value,
             );
         }
         return $total->getValue();

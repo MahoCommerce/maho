@@ -423,7 +423,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         $collection = Mage::getResourceModel('catalog/category_collection')->addNameToResult();
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
         foreach ($collection as $category) {
-            $structure = explode('/', $category->getPath());
+            $structure = explode('/', (string) $category->getPath());
             $pathSize  = count($structure);
             if ($pathSize > 1) {
                 $path = [];
@@ -592,15 +592,15 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _isTierPriceValid(array $rowData, int $rowNum): bool
     {
-        if ((isset($rowData['_tier_price_website']) && strlen($rowData['_tier_price_website']))
-                || (isset($rowData['_tier_price_customer_group']) && strlen($rowData['_tier_price_customer_group']))
-                || (isset($rowData['_tier_price_qty']) && strlen($rowData['_tier_price_qty']))
-                || (isset($rowData['_tier_price_price']) && strlen($rowData['_tier_price_price']))
+        if ((isset($rowData['_tier_price_website']) && strlen((string) $rowData['_tier_price_website']))
+                || (isset($rowData['_tier_price_customer_group']) && strlen((string) $rowData['_tier_price_customer_group']))
+                || (isset($rowData['_tier_price_qty']) && strlen((string) $rowData['_tier_price_qty']))
+                || (isset($rowData['_tier_price_price']) && strlen((string) $rowData['_tier_price_price']))
         ) {
             if (!isset($rowData['_tier_price_website']) || !isset($rowData['_tier_price_customer_group'])
                     || !isset($rowData['_tier_price_qty']) || !isset($rowData['_tier_price_price'])
-                    || !strlen($rowData['_tier_price_website']) || !strlen($rowData['_tier_price_customer_group'])
-                    || !strlen($rowData['_tier_price_qty']) || !strlen($rowData['_tier_price_price'])) {
+                    || !strlen((string) $rowData['_tier_price_website']) || !strlen((string) $rowData['_tier_price_customer_group'])
+                    || !strlen((string) $rowData['_tier_price_qty']) || !strlen((string) $rowData['_tier_price_price'])) {
                 $this->addRowError(self::ERROR_TIER_DATA_INCOMPLETE, $rowNum);
                 return false;
             }
@@ -629,13 +629,13 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      */
     protected function _isGroupPriceValid(array $rowData, int $rowNum): bool
     {
-        if ((isset($rowData['_group_price_website']) && strlen($rowData['_group_price_website']))
-            || (isset($rowData['_group_price_customer_group']) && strlen($rowData['_group_price_customer_group']))
-            || (isset($rowData['_group_price_price']) && strlen($rowData['_group_price_price']))
+        if ((isset($rowData['_group_price_website']) && strlen((string) $rowData['_group_price_website']))
+            || (isset($rowData['_group_price_customer_group']) && strlen((string) $rowData['_group_price_customer_group']))
+            || (isset($rowData['_group_price_price']) && strlen((string) $rowData['_group_price_price']))
         ) {
             if (!isset($rowData['_group_price_website']) || !isset($rowData['_group_price_customer_group'])
-                || !strlen($rowData['_group_price_website']) || !strlen($rowData['_group_price_customer_group'])
-                || !strlen($rowData['_group_price_price'])) {
+                || !strlen((string) $rowData['_group_price_website']) || !strlen((string) $rowData['_group_price_customer_group'])
+                || !strlen((string) $rowData['_group_price_price'])) {
                 $this->addRowError(self::ERROR_GROUP_PRICE_DATA_INCOMPLETE, $rowNum);
                 return false;
             }
@@ -804,10 +804,10 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                                 if (array_key_exists($paramSuffix, $solidParams)) {
                                     $solidParams[$paramSuffix] = $data;
                                 } elseif ($paramSuffix === 'price') {
-                                    if (str_ends_with($data, '%')) {
+                                    if (str_ends_with((string) $data, '%')) {
                                         $priceTableRow['price_type'] = 'percent';
                                     }
-                                    $priceTableRow['price'] = (float) rtrim($data, '%');
+                                    $priceTableRow['price'] = (float) rtrim((string) $data, '%');
                                 }
                             }
                         }
@@ -1226,7 +1226,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                 $rowScope = $this->getRowScope($rowData);
 
                 if (self::SCOPE_DEFAULT == $rowScope) {
-                    $rowSku = $rowData[self::COL_SKU];
+                    $rowSku = (string) $rowData[self::COL_SKU];
                     $now = Mage::app()->getLocale()->formatDateForDb('now');
 
                     // 1. Entity phase
@@ -1394,8 +1394,8 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             $attrTable = $attribute->getBackend()->getTable();
             $storeIds = [0];
 
-            if ($attribute->getBackendType() === 'datetime' && strtotime($attrValue)) {
-                $attrValue = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, strtotime($attrValue));
+            if ($attribute->getBackendType() === 'datetime' && strtotime((string) $attrValue)) {
+                $attrValue = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, (int) strtotime((string) $attrValue));
             } elseif ($attribute->getAttributeCode() === 'url_key') {
                 if (empty($attrValue)) {
                     $attrValue = $product->formatUrlKey($product->getName());
@@ -1538,7 +1538,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     {
         try {
             $res = $this->_getUploader()->move($fileName);
-            return $res['file'];
+            return (string) $res['file'];
         } catch (Exception) {
             return '';
         }
@@ -1602,7 +1602,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
                                         ->from($mediaGalleryTableName, ['value', 'value_id'])
                                         ->where('entity_id IN (?)', $productId));
 
-                if (array_key_exists($insertValue['value'], $newMediaValues)) {
+                if (array_key_exists((string) $insertValue['value'], $newMediaValues)) {
                     $insertValue['value_id'] = $newMediaValues[$insertValue['value']];
                 }
 
@@ -1833,7 +1833,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
      */
     public function getRowScope(array $rowData): int
     {
-        if (isset($rowData[self::COL_SKU]) && strlen(trim($rowData[self::COL_SKU]))) {
+        if (isset($rowData[self::COL_SKU]) && strlen(trim((string) $rowData[self::COL_SKU]))) {
             return self::SCOPE_DEFAULT;
         }
         if (empty($rowData[self::COL_STORE])) {
@@ -1885,7 +1885,7 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         if (self::SCOPE_DEFAULT == $rowScope) { // SKU is specified, row is SCOPE_DEFAULT, new product block begins
             $this->_processedEntitiesCount++;
 
-            $sku = $rowData[self::COL_SKU];
+            $sku = (string) $rowData[self::COL_SKU];
 
             if (isset($this->_oldSku[$sku])) { // can we get all necessary data from existent DB product?
                 // check for supported type of existing product

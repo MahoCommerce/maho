@@ -25,7 +25,8 @@ class Mage_Adminhtml_Block_Tax_Class_Grid extends Mage_Adminhtml_Block_Widget_Gr
     {
         $collection = Mage::getModel('tax/class')
             ->getCollection()
-            ->setClassTypeFilter($this->getClassType());
+            ->setClassTypeFilter($this->getClassType() === null ? null : (string) $this->getClassType());
+
         $this->setCollection($collection);
         return parent::_prepareCollection();
     }

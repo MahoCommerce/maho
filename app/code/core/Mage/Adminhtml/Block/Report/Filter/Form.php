@@ -166,8 +166,8 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
         if (is_object($fieldset) && $fieldset instanceof \Maho\Data\Form\Element\Fieldset) {
             // apply field visibility
             foreach ($fieldset->getElements() as $field) {
-                if (!$this->getFieldVisibility($field->getId())) {
-                    $fieldset->removeField($field->getId());
+                if (!$this->getFieldVisibility((string) $field->getId())) {
+                    $fieldset->removeField((string) $field->getId());
                 }
             }
             // apply field options

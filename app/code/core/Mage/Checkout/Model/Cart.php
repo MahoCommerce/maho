@@ -222,7 +222,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
             throw $e;
         }
 
-        $this->getCheckoutSession()->setLastAddedProductId($product->getId());
+        $this->getCheckoutSession()->setLastAddedProductId($product->getId() === null ? null : (int) $product->getId());
         return $this;
     }
 
@@ -518,7 +518,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
             throw $e;
         }
 
-        $this->getCheckoutSession()->setLastAddedProductId($productId);
+        $this->getCheckoutSession()->setLastAddedProductId($productId === null ? null : (int) $productId);
         return $result;
     }
 }

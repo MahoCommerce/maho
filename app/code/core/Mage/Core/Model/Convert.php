@@ -21,7 +21,7 @@ class Mage_Core_Model_Convert extends Mage_Dataflow_Model_Convert_Profile_Collec
         $fileName = $etcDir . DS . 'convert.xml';
         if (is_readable($fileName)) {
             $data = file_get_contents($fileName);
-            $this->importXml($data);
+            $this->importXml((string) $data);
         }
     }
 

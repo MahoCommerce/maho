@@ -462,7 +462,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         $height = $this->convertDimensionToInches((float) ($r->getHeight() ?: 6));
 
         $request = [
-            'originZIPCode' => substr($r->getOrigPostal(), 0, 5),
+            'originZIPCode' => substr((string) $r->getOrigPostal(), 0, 5),
             'pricingOptions' => [
                 [
                     'priceType' => $this->getConfigData('commercial_pricing') ? 'COMMERCIAL' : 'RETAIL',
@@ -480,7 +480,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         // Add destination (domestic vs international)
         if ($this->_isUSCountry($r->getDestCountryId())) {
             // Domestic
-            $request['destinationZIPCode'] = substr($r->getDestPostal(), 0, 5);
+            $request['destinationZIPCode'] = substr((string) $r->getDestPostal(), 0, 5);
         } else {
             // International
             $request['destinationCountryCode'] = $r->getDestCountryId();
@@ -607,7 +607,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
             return $result;
         }
 
-        $allowedMethods = explode(',', $this->getConfigData('allowed_methods'));
+        $allowedMethods = explode(',', (string) $this->getConfigData('allowed_methods'));
 
         // Group rates by method code and keep only the lowest price for each
         $methodRates = [];
@@ -1189,7 +1189,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     #[\Override]
     public function getAllowedMethods(): array
     {
-        $allowed = explode(',', $this->getConfigData('allowed_methods'));
+        $allowed = explode(',', (string) $this->getConfigData('allowed_methods'));
         $arr = [];
         foreach ($allowed as $k) {
             $arr[$k] = (string) $this->getCodeValue('method', $k);
@@ -1595,7 +1595,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
                 'mailClass' => $mailClass,
                 'rateIndicator' => $this->getRateIndicator($serviceCode),
                 'weightUOM' => 'LB',
-                'weight' => round($weightInPounds, 2),
+                'weight' => round((float) $weightInPounds, 2),
                 'dimensionsUOM' => 'IN',
                 'length' => (float) $length,
                 'width' => (float) $width,
@@ -1676,7 +1676,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
                 'mailClass' => $mailClass,
                 'rateIndicator' => 'I',  // International rate indicator
                 'weightUOM' => 'LB',
-                'weight' => round($weightInPounds, 2),
+                'weight' => round((float) $weightInPounds, 2),
                 'dimensionsUOM' => 'IN',
                 'length' => (float) $length,
                 'width' => (float) $width,
@@ -1723,7 +1723,7 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         } else {
             foreach ($packageItems as $item) {
                 $items[] = [
-                    'description' => mb_strcut($item['name'], 0, 50, 'UTF-8'),
+                    'description' => mb_strcut((string) $item['name'], 0, 50, 'UTF-8'),
                     'quantity' => (int) $item['qty'],
                     'value' => (float) $item['customs_value'],
                     'weight' => (float) $item['weight'],

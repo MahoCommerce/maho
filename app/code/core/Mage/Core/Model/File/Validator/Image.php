@@ -89,11 +89,13 @@ class Mage_Core_Model_File_Validator_Image
 
         [$imageWidth, $imageHeight, $fileType] = \Maho\Io::getImageSize($filePath);
         if ($fileType) {
-            if ($this->isImageType($fileType)) {
+            if ($this->isImageType((int) $fileType)) {
                 $imageQuality = Mage::getStoreConfigAsInt('system/media_storage_configuration/image_quality');
                 //replace tmp image with re-sampled copy to exclude images with malicious data
-                $image = imagecreatefromstring(file_get_contents($filePath));
+                $image = imagecreatefromstring((string) file_get_contents($filePath));
                 if ($image !== false) {
+                    $imageWidth = max(1, (int) $imageWidth);
+                    $imageHeight = max(1, (int) $imageHeight);
                     $img = imagecreatetruecolor($imageWidth, $imageHeight);
                     imagealphablending($img, false);
                     imagecopyresampled($img, $image, 0, 0, 0, 0, $imageWidth, $imageHeight, $imageWidth, $imageHeight);

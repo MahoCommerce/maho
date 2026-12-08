@@ -874,6 +874,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
             $specialPriceFrom = $product->getSpecialFromDate();
             $specialPriceTo = $product->getSpecialToDate();
             $rulePrice = $product->getData('_rule_price');
+            $rulePrice = $rulePrice === null || $rulePrice === false ? $rulePrice : (float) $rulePrice;
 
             $finalPrice = $product->getPriceModel()->calculatePrice(
                 $basePrice,

@@ -20,7 +20,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Datetime extends Mage_Adm
             $locale ?? Mage::app()->getLocale()->getLocaleCode(),
             IntlDateFormatter::MEDIUM,
             IntlDateFormatter::MEDIUM,
-            Mage::app()->getStore()->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE),
+            (string) Mage::app()->getStore()->getConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_TIMEZONE) ?: null,
+
         );
     }
 
@@ -31,10 +32,12 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Datetime extends Mage_Adm
             try {
                 $useTimezone = $this->getColumn()->getUseTimezone() ?? true;
                 $locale = $this->getColumn()->getLocale();
+                $locale = $locale === null ? null : (string) $locale;
+
 
                 $dateObj = $useTimezone
                     ? Mage::app()->getLocale()->utcToStore(null, $data)
-                    : new DateTime($data);
+                    : new DateTime((string) $data);
 
                 return $this->_getFormatter($locale)->format($dateObj);
             } catch (Exception) {

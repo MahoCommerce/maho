@@ -102,7 +102,7 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
 
             $this->getBatchImportModel()
                 ->setId(null)
-                ->setBatchId($this->getBatchModel()->getId())
+                ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId())
                 ->setBatchData($itemData)
                 ->setStatus(1)
                 ->save();
@@ -155,7 +155,7 @@ class Mage_Dataflow_Model_Convert_Parser_Csv extends Mage_Dataflow_Model_Convert
     public function unparse(): static
     {
         $batchExport = $this->getBatchExportModel()
-            ->setBatchId($this->getBatchModel()->getId());
+            ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId());
         $fieldList = $this->getBatchModel()->getFieldList();
         $batchExportIds = $batchExport->getIdCollection();
 

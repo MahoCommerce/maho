@@ -122,7 +122,7 @@ class Tree
     {
         if ($node instanceof Node) {
         } elseif (is_numeric($node)) {
-            if ($_node = $this->getNodeById($node)) {
+            if ($_node = $this->getNodeById(is_float($node) ? (int) $node : $node)) {
                 return $_node->getPath();
             }
         }

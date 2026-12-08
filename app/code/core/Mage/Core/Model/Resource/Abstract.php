@@ -110,7 +110,7 @@ abstract class Mage_Core_Model_Resource_Abstract
         if ($date === true) {
             return Mage::app()->getLocale()->formatDateForDb('now', $withTime);
         }
-        return Mage::app()->getLocale()->formatDateForDb($date, $withTime);
+        return Mage::app()->getLocale()->formatDateForDb($date === false ? null : $date, $withTime);
     }
 
     /**

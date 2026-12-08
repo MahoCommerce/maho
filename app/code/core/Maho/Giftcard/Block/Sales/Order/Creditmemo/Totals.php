@@ -46,8 +46,8 @@ class Maho_Giftcard_Block_Sales_Order_Creditmemo_Totals extends Mage_Sales_Block
 
             $this->addTotalBefore(new Maho\DataObject([
                 'code'      => 'giftcard',
-                'value'     => -abs($giftcardAmount),
-                'base_value' => -abs($order->getBaseGiftcardAmount()),
+                'value'     => -abs((float) $giftcardAmount),
+                'base_value' => -abs((float) $order->getBaseGiftcardAmount()),
                 'label'     => $label,
                 'area'      => 'footer',
             ]), 'grand_total');

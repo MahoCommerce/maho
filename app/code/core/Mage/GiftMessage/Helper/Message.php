@@ -90,7 +90,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
                 );
             case self::TYPE_ORDER_ITEM:
                 return $this->_getDependenceFromStoreConfig(
-                    $entity->getGiftMessageAvailable(),
+                    $entity->getGiftMessageAvailable() === null ? null : (int) $entity->getGiftMessageAvailable(),
                     $store,
                 );
             default:
@@ -127,7 +127,7 @@ class Mage_GiftMessage_Helper_Message extends Mage_Core_Helper_Data
     {
         $message = $this->getGiftMessageForEntity($entity);
         if ($message) {
-            return nl2br($this->escapeHtml($message->getMessage()));
+            return nl2br((string) $this->escapeHtml($message->getMessage()));
         }
         return null;
     }

@@ -32,9 +32,10 @@ class Mage_Reports_Model_Event_Observer
         if (is_null($subjectId)) {
             if (Mage::getSingleton('customer/session')->isLoggedIn()) {
                 $customer = Mage::getSingleton('customer/session')->getCustomer();
-                $subjectId = $customer->getId();
+                $subjectId = (int) $customer->getId();
             } else {
-                $subjectId = Mage::getSingleton('log/visitor')->getId();
+                $visitorId = Mage::getSingleton('log/visitor')->getId();
+                $subjectId = $visitorId === null ? null : (int) $visitorId;
                 $subtype = 1;
             }
         }
@@ -65,7 +66,7 @@ class Mage_Reports_Model_Event_Observer
         $visitorId  = Mage::getSingleton('log/visitor')->getId();
         $customerId = Mage::getSingleton('customer/session')->getCustomerId();
         $eventModel = Mage::getModel('reports/event');
-        $eventModel->updateCustomerType($visitorId, $customerId);
+        $eventModel->updateCustomerType($visitorId === null ? null : (int) $visitorId, $customerId);
 
         Mage::getModel('reports/product_index_compared')
             ->updateCustomerFromVisitor()

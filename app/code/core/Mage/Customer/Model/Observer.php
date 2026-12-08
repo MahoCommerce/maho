@@ -204,9 +204,9 @@ class Mage_Customer_Model_Observer
                     );
 
                     if (!$validationMessage->getIsError()) {
-                        Mage::getSingleton('customer/session')->addSuccess($validationMessage->getMessage());
+                        Mage::getSingleton('customer/session')->addSuccess((string) $validationMessage->getMessage());
                     } else {
-                        Mage::getSingleton('customer/session')->addError($validationMessage->getMessage());
+                        Mage::getSingleton('customer/session')->addError((string) $validationMessage->getMessage());
                     }
                 }
             }
@@ -232,9 +232,11 @@ class Mage_Customer_Model_Observer
             return;
         }
 
+        $origGroupId = $customer->getOrigData('group_id');
         $customer->setGroupId(
-            $customer->getOrigData('group_id'),
+            $origGroupId === null ? null : (int) $origGroupId,
         );
+
         $customer->save();
     }
 

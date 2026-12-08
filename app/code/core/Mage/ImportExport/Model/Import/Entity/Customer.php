@@ -351,11 +351,11 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                         'store_id'   => empty($rowData[self::COL_STORE])
                                         ? 0 : $this->_storeCodeToId[$rowData[self::COL_STORE]],
                         'created_at' => empty($rowData['created_at'])
-                                        ? $now : gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, strtotime($rowData['created_at'])),
+                                        ? $now : gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, (int) strtotime((string) $rowData['created_at'])),
                         'updated_at' => $now,
                     ];
 
-                    $emailToLower = strtolower($rowData[self::COL_EMAIL]);
+                    $emailToLower = strtolower((string) $rowData[self::COL_EMAIL]);
                     if (isset($oldCustomersToLower[$emailToLower][$rowData[self::COL_WEBSITE]])) { // edit
                         $entityId = $oldCustomersToLower[$emailToLower][$rowData[self::COL_WEBSITE]];
                         $entityRow['entity_id'] = $entityId;
@@ -374,15 +374,15 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                     }
                     // attribute values
                     foreach (array_intersect_key($rowData, $this->_attributes) as $attrCode => $value) {
-                        if (!$this->_attributes[$attrCode]['is_static'] && strlen($value)) {
+                        if (!$this->_attributes[$attrCode]['is_static'] && strlen((string) $value)) {
                             $attribute  = $resource->getAttribute($attrCode);
                             $backModel  = $attribute->getBackendModel();
                             $attrParams = $this->_attributes[$attrCode];
 
                             if ($attrParams['type'] === 'select') {
-                                $value = $attrParams['options'][strtolower($value)];
+                                $value = $attrParams['options'][strtolower((string) $value)];
                             } elseif ($attrParams['type'] === 'datetime') {
-                                $value = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, strtotime($value));
+                                $value = gmdate(Mage_Core_Model_Locale::DATETIME_FORMAT, (int) strtotime((string) $value));
                             } elseif ($attrParams['type'] === 'multiselect') {
                                 $value = self::multiselectOptionIds($attrParams['options'], $value) ?? [];
                                 $attribute->getBackend()->beforeSave($resource->setData($attrCode, $value));
@@ -399,18 +399,18 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                         }
                     }
                     // password change/set
-                    if (isset($rowData['password']) && strlen($rowData['password'])) {
-                        $attributes[$passTable][$entityId][$passId] = $resource->hashPassword($rowData['password']);
+                    if (isset($rowData['password']) && strlen((string) $rowData['password'])) {
+                        $attributes[$passTable][$entityId][$passId] = $resource->hashPassword((string) $rowData['password']);
                     }
                 } elseif (self::SCOPE_OPTIONS == $this->getRowScope($rowData)) {
                     foreach (array_intersect_key($rowData, $this->_attributes) as $attrCode => $value) {
                         $attribute  = $resource->getAttribute($attrCode);
                         $attrParams = $this->_attributes[$attrCode];
                         if ($attrParams['type'] === 'multiselect') {
-                            if (!isset($attrParams['options'][strtolower($value)])) {
+                            if (!isset($attrParams['options'][strtolower((string) $value)])) {
                                 continue;
                             }
-                            $value = $attrParams['options'][strtolower($value)];
+                            $value = $attrParams['options'][strtolower((string) $value)];
                             if (isset($multiSelect[$entityId])) {
                                 $multiSelect[$entityId][] = $value;
                                 $value = $multiSelect[$entityId];
@@ -511,9 +511,9 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         }
 
         $scope = self::SCOPE_OPTIONS;
-        if (strlen(trim($rowData[self::COL_EMAIL]))) {
+        if (strlen(trim((string) $rowData[self::COL_EMAIL]))) {
             $scope = self::SCOPE_DEFAULT;
-        } elseif (!$foundOptions && strlen(trim($rowData[self::COL_POSTCODE]))) {
+        } elseif (!$foundOptions && strlen(trim((string) $rowData[self::COL_POSTCODE]))) {
             $scope = self::SCOPE_ADDRESS;
         }
         return $scope;
@@ -549,7 +549,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
         }
 
         $email        = $rowData[self::COL_EMAIL];
-        $emailToLower = strtolower($rowData[self::COL_EMAIL]);
+        $emailToLower = strtolower((string) $rowData[self::COL_EMAIL]);
         $website      = $rowData[self::COL_WEBSITE];
 
         $oldCustomersToLower = array_change_key_case($this->_oldCustomers, CASE_LOWER);
@@ -577,7 +577,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                     $this->addRowError(self::ERROR_INVALID_STORE, $rowNum);
                 }
                 // check password
-                if (isset($rowData['password']) && strlen($rowData['password'])
+                if (isset($rowData['password']) && strlen((string) $rowData['password'])
                     && Mage::helper('core/string')->strlen($rowData['password']) < self::MAX_PASSWD_LENGTH
                 ) {
                     $this->addRowError(self::ERROR_PASSWORD_LENGTH, $rowNum);
@@ -587,7 +587,7 @@ class Mage_ImportExport_Model_Import_Entity_Customer extends Mage_ImportExport_M
                     if (in_array($attrCode, $this->_ignoredAttributes)) {
                         continue;
                     }
-                    if (isset($rowData[$attrCode]) && strlen($rowData[$attrCode])) {
+                    if (isset($rowData[$attrCode]) && strlen((string) $rowData[$attrCode])) {
                         $this->isAttributeValid($attrCode, $attrParams, $rowData, $rowNum);
                     } elseif ($attrParams['is_required'] && !isset($oldCustomersToLower[$emailToLower][$website])) {
                         $this->addRowError(self::ERROR_VALUE_IS_REQUIRED, $rowNum, $attrCode);

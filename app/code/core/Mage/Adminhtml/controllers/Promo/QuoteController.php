@@ -188,7 +188,7 @@ class Mage_Adminhtml_Promo_QuoteController extends Mage_Adminhtml_Controller_Act
     public function newConditionHtmlAction(): void
     {
         $id = $this->getRequest()->getParam('id');
-        $typeArr = explode('|', str_replace('-', '/', $this->getRequest()->getParam('type')));
+        $typeArr = explode('|', str_replace('-', '/', (string) $this->getRequest()->getParam('type')));
         $type = $typeArr[0];
 
         if (!$this->_validateRequestParams([$id, $type])) {
@@ -208,7 +208,8 @@ class Mage_Adminhtml_Promo_QuoteController extends Mage_Adminhtml_Controller_Act
             if (!empty($typeArr[1])) {
                 $model->setAttribute($typeArr[1]);
             }
-            $model->setJsFormObject($this->getRequest()->getParam('form'));
+            $form = $this->getRequest()->getParam('form');
+            $model->setJsFormObject($form === null ? null : (string) $form);
             $html = $model->asHtmlRecursive();
         }
         $this->getResponse()->setBody($html);
@@ -218,7 +219,7 @@ class Mage_Adminhtml_Promo_QuoteController extends Mage_Adminhtml_Controller_Act
     public function newActionHtmlAction(): void
     {
         $id = $this->getRequest()->getParam('id');
-        $typeArr = explode('|', str_replace('-', '/', $this->getRequest()->getParam('type')));
+        $typeArr = explode('|', str_replace('-', '/', (string) $this->getRequest()->getParam('type')));
         $type = $typeArr[0];
 
         $model = Mage::getModel($type);
@@ -231,7 +232,8 @@ class Mage_Adminhtml_Promo_QuoteController extends Mage_Adminhtml_Controller_Act
             if (!empty($typeArr[1])) {
                 $model->setAttribute($typeArr[1]);
             }
-            $model->setJsFormObject($this->getRequest()->getParam('form'));
+            $form = $this->getRequest()->getParam('form');
+            $model->setJsFormObject($form === null ? null : (string) $form);
             $html = $model->asHtmlRecursive();
         }
         $this->getResponse()->setBody($html);

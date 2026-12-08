@@ -49,7 +49,7 @@ class Mage_Catalog_Model_Category_Attribute_Backend_Sortby extends Mage_Eav_Mode
         if ($attributeCode == 'default_sort_by') {
             if ($available = $object->getData('available_sort_by')) {
                 if (!is_array($available)) {
-                    $available = explode(',', $available);
+                    $available = explode(',', (string) $available);
                 }
                 $data = (in_array('default_sort_by', $postDataConfig)) ? Mage::getStoreConfig('catalog/frontend/default_sort_by')
                        : $object->getData($attributeCode);
@@ -92,7 +92,7 @@ class Mage_Catalog_Model_Category_Attribute_Backend_Sortby extends Mage_Eav_Mode
         $attributeCode = $this->getAttribute()->getName();
         if ($attributeCode == 'available_sort_by') {
             $data = $object->getData($attributeCode);
-            if ($data) {
+            if ($data && is_string($data)) {
                 $object->setData($attributeCode, explode(',', $data));
             }
         }

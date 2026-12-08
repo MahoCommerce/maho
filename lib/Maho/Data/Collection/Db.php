@@ -293,7 +293,8 @@ class Db extends Collection
                     $this->_select->where($filter['value']);
                     break;
                 case 'public':
-                    $field = $this->_getMappedField($filter['field']);
+                    $field = $this->_getMappedField((string) $filter['field']);
+
                     $condition = $filter['value'];
                     $this->_select->where(
                         $this->_getConditionSql($field, $condition),

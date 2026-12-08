@@ -641,7 +641,7 @@ class Mage_Core_Controller_Request_Http
 
     public function isFlashRequest(): bool
     {
-        $header = strtolower($this->getHeader('USER_AGENT'));
+        $header = strtolower((string) $this->getHeader('USER_AGENT'));
         return str_contains($header, ' flash');
     }
 
@@ -702,9 +702,9 @@ class Mage_Core_Controller_Request_Http
         if (!isset($_SERVER['HTTP_HOST'])) {
             return false;
         }
-        $host = $_SERVER['HTTP_HOST'];
+        $host = (string) $_SERVER['HTTP_HOST'];
         if ($trimPort) {
-            $hostParts = explode(':', $_SERVER['HTTP_HOST']);
+            $hostParts = explode(':', $host);
             $host = $hostParts[0];
         }
 

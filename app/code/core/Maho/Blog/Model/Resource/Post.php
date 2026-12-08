@@ -192,7 +192,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
         $object->setData('is_active', $isActive);
 
         // Validate publish_date and set to today (in store TZ — matches admin's view) if empty/invalid
-        if (!$object->hasData('publish_date') || empty($object->getData('publish_date')) || !$coreHelper->isValidDate($object->getData('publish_date'))) {
+        if (!$object->hasData('publish_date') || empty($object->getData('publish_date')) || !$coreHelper->isValidDate((string) $object->getData('publish_date'))) {
             $object->setData('publish_date', Mage::app()->getLocale()->utcToStore()->format(Mage_Core_Model_Locale::DATE_FORMAT));
         }
 
@@ -213,8 +213,8 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
                     }
                 }
             }
-            $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId);
-            $urlkey = Mage::getModel('catalog/product_url')->formatUrlKey($object->getData('title'), $locale);
+            $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId);
+            $urlkey = Mage::getModel('catalog/product_url')->formatUrlKey((string) $object->getData('title'), $locale);
             $object->setData('url_key', $urlkey);
         }
 

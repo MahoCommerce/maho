@@ -237,8 +237,8 @@ class Mage_Catalog_Model_Url
     protected function _refreshCategoryRewrites(\Maho\DataObject $category, ?string $parentPath = null, bool $refreshProducts = true): static
     {
         $idCategory = (int) $category->getId();
-        if ($idCategory != $this->getStores($category->getStoreId())->getRootCategoryId()) {
-            $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $category->getStoreId());
+        if ($idCategory != $this->getStores((int) $category->getStoreId())->getRootCategoryId()) {
+            $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $category->getStoreId());
             if ($category->getUrlKey() == '' || in_array($idCategory, self::$_mustCreateCategoryUrlkey)) {
                 if (!self::$_categoryResourceSingleton) {
                     self::$_categoryResourceSingleton = Mage::getResourceSingleton('catalog/category');
@@ -246,8 +246,8 @@ class Mage_Catalog_Model_Url
                 if (empty(self::$_categoryResourceSingleton->getAttributeRawValue($idCategory, 'url_key', 0))) { // set default value
                     self::$_mustCreateCategoryUrlkey[$idCategory] = $idCategory;
                     $urlKey = $this->getCategoryModel()->formatUrlKey(
-                        self::$_categoryResourceSingleton->getAttributeRawValue($idCategory, 'name', 0),
-                        Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 0),
+                        (string) self::$_categoryResourceSingleton->getAttributeRawValue($idCategory, 'name', 0),
+                        (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 0),
                     );
                     $default = clone $category;
                     $default->setStoreId(0);
@@ -255,9 +255,9 @@ class Mage_Catalog_Model_Url
                     $this->getResource()->saveCategoryAttribute($default, 'url_key');
                     unset($default);
                 }
-                $urlKey = $this->getCategoryModel()->formatUrlKey($category->getName(), $locale);
+                $urlKey = $this->getCategoryModel()->formatUrlKey((string) $category->getName(), $locale);
             } else {
-                $urlKey = $this->getCategoryModel()->formatUrlKey($category->getUrlKey(), $locale);
+                $urlKey = $this->getCategoryModel()->formatUrlKey((string) $category->getUrlKey(), $locale);
             }
 
             $idPath      = $this->generatePath('id', null, $category);
@@ -319,7 +319,7 @@ class Mage_Catalog_Model_Url
         }
 
         $idProduct = (int) $product->getId();
-        $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
+        $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
         if ($product->getUrlKey() == '' || in_array($idProduct, self::$_mustCreateProductUrlkey)) {
             if (!self::$_productResourceSingleton) {
                 self::$_productResourceSingleton = Mage::getResourceSingleton('catalog/product');
@@ -327,8 +327,8 @@ class Mage_Catalog_Model_Url
             if (empty(self::$_productResourceSingleton->getAttributeRawValue($idProduct, 'url_key', 0))) { // set default value
                 self::$_mustCreateProductUrlkey[$idProduct] = $idProduct;
                 $urlKey = $this->getProductModel()->formatUrlKey(
-                    self::$_productResourceSingleton->getAttributeRawValue($idProduct, 'name', 0),
-                    Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 0),
+                    (string) self::$_productResourceSingleton->getAttributeRawValue($idProduct, 'name', 0),
+                    (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, 0),
                 );
                 $default = clone $product;
                 $default->setStoreId(0);
@@ -336,9 +336,9 @@ class Mage_Catalog_Model_Url
                 $this->getResource()->saveProductAttribute($default, 'url_key');
                 unset($default);
             }
-            $urlKey = $this->getProductModel()->formatUrlKey($product->getName(), $locale);
+            $urlKey = $this->getProductModel()->formatUrlKey((string) $product->getName(), $locale);
         } else {
-            $urlKey = $this->getProductModel()->formatUrlKey($product->getUrlKey(), $locale);
+            $urlKey = $this->getProductModel()->formatUrlKey((string) $product->getUrlKey(), $locale);
         }
 
         $idPath      = $this->generatePath('id', $product, $category);
@@ -395,7 +395,7 @@ class Mage_Catalog_Model_Url
             }
 
             // Prepare rewrites for generation
-            $rootCategory = $this->getStoreRootCategory($category->getStoreId());
+            $rootCategory = $this->getStoreRootCategory((int) $category->getStoreId());
             $categoryIds = [(int) $category->getId(), (int) $rootCategory->getId()];
             $this->_rewrites = $this->getResource()->prepareRewrites(
                 (int) $category->getStoreId(),
@@ -576,7 +576,7 @@ class Mage_Catalog_Model_Url
                 $this->_refreshProductRewrite($product, $this->_categories[$storeRootCategoryId]);
                 foreach ($product->getCategoryIds() as $categoryId) {
                     if ($categoryId != $storeRootCategoryId && isset($this->_categories[$categoryId])) {
-                        if (!str_starts_with($this->_categories[$categoryId]['path'], $storeRootCategoryPath . '/')) {
+                        if (!str_starts_with((string) $this->_categories[$categoryId]['path'], $storeRootCategoryPath . '/')) {
                             continue;
                         }
                         $this->_refreshProductRewrite($product, $this->_categories[$categoryId]);
@@ -697,7 +697,7 @@ class Mage_Catalog_Model_Url
      */
     public function getCategoryRequestPath(Maho\DataObject $category, ?string $parentPath): ?string
     {
-        $storeId = $category->getStoreId();
+        $storeId = $category->getStoreId() === null ? null : (int) $category->getStoreId();
         $idPath  = $this->generatePath('id', null, $category);
 
         if (isset($this->_rewrites[$idPath])) {
@@ -707,11 +707,11 @@ class Mage_Catalog_Model_Url
             $this->_rewrite = null;
         }
 
-        $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $category->getStoreId());
+        $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId);
         if ($category->getUrlKey() == '' || in_array($category->getId(), self::$_mustCreateCategoryUrlkey)) {
-            $urlKey = $this->getCategoryModel()->formatUrlKey($category->getName(), $locale);
+            $urlKey = $this->getCategoryModel()->formatUrlKey((string) $category->getName(), $locale);
         } else {
-            $urlKey = $this->getCategoryModel()->formatUrlKey($category->getUrlKey(), $locale);
+            $urlKey = $this->getCategoryModel()->formatUrlKey((string) $category->getUrlKey(), $locale);
         }
 
         $categoryUrlSuffix = $this->getCategoryUrlSuffix($storeId);
@@ -723,7 +723,7 @@ class Mage_Catalog_Model_Url
 
         $requestPath = $parentPath . $urlKey;
         $regexp = '/^' . preg_quote($requestPath, '/') . '(\-[0-9]+)?' . preg_quote($categoryUrlSuffix, '/') . '$/i';
-        if (isset($existingRequestPath) && preg_match($regexp, $existingRequestPath)) {
+        if (isset($existingRequestPath) && preg_match($regexp, (string) $existingRequestPath)) {
             return $existingRequestPath;
         }
 
@@ -754,13 +754,13 @@ class Mage_Catalog_Model_Url
      */
     public function getProductRequestPath(Maho\DataObject $product, Maho\DataObject $category): ?string
     {
-        $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
+        $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
         if ($product->getUrlKey() == '' || in_array($product->getId(), self::$_mustCreateProductUrlkey)) {
-            $urlKey = $this->getProductModel()->formatUrlKey($product->getName(), $locale);
+            $urlKey = $this->getProductModel()->formatUrlKey((string) $product->getName(), $locale);
         } else {
-            $urlKey = $this->getProductModel()->formatUrlKey($product->getUrlKey(), $locale);
+            $urlKey = $this->getProductModel()->formatUrlKey((string) $product->getUrlKey(), $locale);
         }
-        $storeId = $category->getStoreId();
+        $storeId = $category->getStoreId() === null ? null : (int) $category->getStoreId();
         $suffix  = $this->getProductUrlSuffix($storeId);
         $idPath  = $this->generatePath('id', $product, $category);
         /**
@@ -770,7 +770,7 @@ class Mage_Catalog_Model_Url
             // To ensure, that category has path either from attribute or generated now
             $this->_addCategoryUrlPath($category);
             $categoryUrl = Mage::helper('catalog/category')->getCategoryUrlPath(
-                $category->getUrlPath(),
+                (string) $category->getUrlPath(),
                 false,
                 $storeId,
             );
@@ -789,21 +789,21 @@ class Mage_Catalog_Model_Url
          */
         if (isset($this->_rewrites[$idPath])) {
             $this->_rewrite = $this->_rewrites[$idPath];
-            $existingRequestPath = $this->_rewrites[$idPath]->getRequestPath();
+            $existingRequestPath = (string) $this->_rewrites[$idPath]->getRequestPath();
 
             $regexp = '/^' . preg_quote($requestPath, '/') . '(\-[0-9]+)?' . preg_quote($suffix, '/') . '$/i';
             if (preg_match($regexp, $existingRequestPath)) {
                 return $existingRequestPath;
             }
 
-            $existingRequestPath = preg_replace('/' . preg_quote($suffix, '/') . '$/', '', $existingRequestPath);
+            $existingRequestPath = (string) preg_replace('/' . preg_quote($suffix, '/') . '$/', '', $existingRequestPath);
             /**
              * Check if existing request past can be used
              */
             if ($product->getUrlKey() == '' && !empty($requestPath)
                 && str_starts_with($existingRequestPath, $requestPath)
             ) {
-                $existingRequestPath = preg_replace(
+                $existingRequestPath = (string) preg_replace(
                     '/^' . preg_quote($requestPath, '/') . '/',
                     '',
                     $existingRequestPath,
@@ -871,14 +871,15 @@ class Mage_Catalog_Model_Url
         if ($type === 'request') {
             // for category
             if (!$product) {
-                $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $category->getStoreId());
+                $storeId = $category->getStoreId() === null ? null : (int) $category->getStoreId();
+                $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $storeId);
                 if ($category->getUrlKey() == '' || in_array($category->getId(), self::$_mustCreateCategoryUrlkey)) {
-                    $urlKey = $this->getCategoryModel()->formatUrlKey($category->getName(), $locale);
+                    $urlKey = $this->getCategoryModel()->formatUrlKey((string) $category->getName(), $locale);
                 } else {
-                    $urlKey = $this->getCategoryModel()->formatUrlKey($category->getUrlKey(), $locale);
+                    $urlKey = $this->getCategoryModel()->formatUrlKey((string) $category->getUrlKey(), $locale);
                 }
 
-                $categoryUrlSuffix = $this->getCategoryUrlSuffix($category->getStoreId());
+                $categoryUrlSuffix = $this->getCategoryUrlSuffix($storeId);
                 if ($parentPath === null) {
                     $parentPath = $this->getResource()->getCategoryParentPath($category);
                 } elseif ($parentPath == '/') {
@@ -887,11 +888,11 @@ class Mage_Catalog_Model_Url
                 $parentPath = Mage::helper('catalog/category')->getCategoryUrlPath(
                     $parentPath,
                     true,
-                    $category->getStoreId(),
+                    $storeId,
                 );
 
                 return $this->getUnusedPathByUrlKey(
-                    $category->getStoreId(),
+                    $storeId,
                     $parentPath . $urlKey . $categoryUrlSuffix,
                     $this->generatePath('id', null, $category),
                     $urlKey,
@@ -903,24 +904,25 @@ class Mage_Catalog_Model_Url
                 Mage::throwException(Mage::helper('core')->__('A category object is required for determining the product request path.')); // why?
             }
 
-            $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
+            $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $product->getStoreId());
             if ($product->getUrlKey() == '' || in_array($product->getId(), self::$_mustCreateProductUrlkey)) {
-                $urlKey = $this->getProductModel()->formatUrlKey($product->getName(), $locale);
+                $urlKey = $this->getProductModel()->formatUrlKey((string) $product->getName(), $locale);
             } else {
-                $urlKey = $this->getProductModel()->formatUrlKey($product->getUrlKey(), $locale);
+                $urlKey = $this->getProductModel()->formatUrlKey((string) $product->getUrlKey(), $locale);
             }
 
-            $productUrlSuffix  = $this->getProductUrlSuffix($category->getStoreId());
+            $storeId = $category->getStoreId() === null ? null : (int) $category->getStoreId();
+            $productUrlSuffix  = $this->getProductUrlSuffix($storeId);
             if ($category->getLevel() > 1) {
                 // To ensure, that category has url path either from attribute or generated now
                 $this->_addCategoryUrlPath($category);
                 $categoryUrl = Mage::helper('catalog/category')->getCategoryUrlPath(
-                    $category->getUrlPath(),
+                    (string) $category->getUrlPath(),
                     false,
-                    $category->getStoreId(),
+                    $storeId,
                 );
                 return $this->getUnusedPathByUrlKey(
-                    $category->getStoreId(),
+                    $storeId,
                     $categoryUrl . '/' . $urlKey . $productUrlSuffix,
                     $this->generatePath('id', $product, $category),
                     $urlKey,
@@ -929,7 +931,7 @@ class Mage_Catalog_Model_Url
 
             // for product only
             return $this->getUnusedPathByUrlKey(
-                $category->getStoreId(),
+                $storeId,
                 $urlKey . $productUrlSuffix,
                 $this->generatePath('id', $product),
                 $urlKey,

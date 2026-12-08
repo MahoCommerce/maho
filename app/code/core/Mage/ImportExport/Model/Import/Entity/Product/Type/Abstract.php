@@ -159,7 +159,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
                         'options'          => $this->_entityModel
                                                   ->getAttributeOptions($attribute, $this->_indexValueAttributes),
                     ];
-                    $this->_addAttributeParams($attributeSet->getAttributeSetName(), $attributesCache[$attributeId]);
+                    $this->_addAttributeParams((string) $attributeSet->getAttributeSetName(), $attributesCache[$attributeId]);
                 }
             }
         }
@@ -216,7 +216,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
         if (Mage_ImportExport_Model_Import_Entity_Product::SCOPE_NULL != $rowScope) {
             foreach ($this->_getProductAttributes($rowData) as $attrCode => $attrParams) {
                 // check value for non-empty in the case of required attribute?
-                if (isset($rowData[$attrCode]) && strlen($rowData[$attrCode])) {
+                if (isset($rowData[$attrCode]) && strlen((string) $rowData[$attrCode])) {
                     $error |= !$this->_entityModel->isAttributeValid($attrCode, $attrParams, $rowData, $rowNum);
                 } elseif ($this->_isAttributeRequiredCheckNeeded($attrCode)
                     && $attrParams['is_required']
@@ -261,9 +261,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
         foreach ($this->_getProductAttributes($rowData) as $attrCode => $attrParams) {
             if (!$attrParams['is_static']) {
-                if (isset($rowData[$attrCode]) && strlen($rowData[$attrCode])) {
+                if (isset($rowData[$attrCode]) && strlen((string) $rowData[$attrCode])) {
                     $resultAttrs[$attrCode] = match ($attrParams['type']) {
-                        'select' => $attrParams['options'][strtolower($rowData[$attrCode])],
+                        'select' => $attrParams['options'][strtolower((string) $rowData[$attrCode])],
                         'multiselect' => implode(',', Mage_ImportExport_Model_Import_Entity_Abstract::multiselectOptionIds($attrParams['options'], $rowData[$attrCode]) ?? []),
                         default => $rowData[$attrCode],
                     };

@@ -62,7 +62,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals extends Mage_Adminhtml_Bloc
 
     public function renderTotal(\Maho\DataObject $total, ?string $area = null, int $colspan = 1): string
     {
-        return $this->_getTotalRenderer($total->getCode())
+        return $this->_getTotalRenderer((string) $total->getCode())
             ->setTotal($total)
             ->setColspan($colspan)
             ->setRenderingArea($area ?? -1)

@@ -31,7 +31,9 @@ class Mage_Payment_Model_Method_Purchaseorder extends Mage_Payment_Model_Method_
             $data = new \Maho\DataObject($data);
         }
 
-        $this->getInfoInstance()->setPoNumber($data->getPoNumber());
+        $poNumber = $data->getPoNumber();
+        $this->getInfoInstance()->setPoNumber($poNumber === null ? null : (string) $poNumber);
+
         return $this;
     }
 }

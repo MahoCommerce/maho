@@ -97,7 +97,7 @@ class File extends \Maho\Io
     public function streamOpen(string $fileName, string $mode = 'w+', int $chmod = 0666): bool
     {
         $writeableMode = preg_match('#^[wax]#i', $mode);
-        if ($writeableMode && !is_writeable($this->_cwd)) {
+        if ($writeableMode && !is_writeable((string) $this->_cwd)) {
             throw new \Exception('Permission denied for write to ' . $this->getFilteredPath((string) $this->_cwd));
         }
         if ($writeableMode) {
@@ -364,7 +364,7 @@ class File extends \Maho\Io
     public function cd(string $dir): bool
     {
         if (is_dir($dir)) {
-            @chdir($this->_iwd);
+            @chdir((string) $this->_iwd);
             $this->_cwd = realpath($dir);
             return true;
         }
@@ -383,15 +383,15 @@ class File extends \Maho\Io
     public function read(string $filename, mixed $dest = null): string|bool
     {
         if (!is_null($dest)) {
-            chdir($this->_cwd);
+            chdir((string) $this->_cwd);
             $result = @copy($filename, $dest);
-            chdir($this->_iwd);
+            chdir((string) $this->_iwd);
             return $result;
         }
 
-        chdir($this->_cwd);
+        chdir((string) $this->_cwd);
         $result = @file_get_contents($filename);
-        chdir($this->_iwd);
+        chdir((string) $this->_iwd);
 
         return $result;
     }
@@ -574,6 +574,7 @@ class File extends \Maho\Io
      */
     public function checkAndCreateFolder(string|int|true $folder, int $mode = 0777): bool
     {
+        $folder = (string) $folder;
         if (is_dir($folder)) {
             return true;
         }
@@ -629,7 +630,7 @@ class File extends \Maho\Io
         if ($this->_cwd) {
             @chdir($this->_cwd);
         }
-        $result = @copy($src, $dest);
+        $result = @copy((string) $src, $dest);
         if ($this->_iwd) {
             @chdir($this->_iwd);
         }
@@ -672,10 +673,10 @@ class File extends \Maho\Io
     {
         $ignoredDirectories = ['.', '..'];
 
-        if (is_dir($this->_cwd)) {
-            $dir = $this->_cwd;
-        } elseif (is_dir($this->_iwd)) {
-            $dir = $this->_iwd;
+        if (is_dir((string) $this->_cwd)) {
+            $dir = (string) $this->_cwd;
+        } elseif (is_dir((string) $this->_iwd)) {
+            $dir = (string) $this->_iwd;
         } else {
             throw new \Exception('Unable to list current working directory.');
         }

@@ -42,7 +42,7 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
                 return $types;
             }
         }
-        $decoded = Mage::helper('core')->jsonDecode($data);
+        $decoded = Mage::helper('core')->jsonDecode((string) $data);
         return is_array($decoded) ? $decoded : [];
     }
 

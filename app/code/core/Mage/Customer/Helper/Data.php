@@ -754,7 +754,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         $cachedResult = Mage::app()->getCache()->load($cacheKey);
 
         if ($cachedResult !== false) {
-            $result = new \Maho\DataObject(Mage::helper('core')->jsonDecode($cachedResult));
+            $result = new \Maho\DataObject(Mage::helper('core')->jsonDecode((string) $cachedResult));
             $result->setCached(true);
             return $result;
         }
@@ -949,7 +949,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         } else {
             $contactUsMessage = sprintf(
                 $this->__('If you believe this is an error, please contact us at %s'),
-                Mage::getStoreConfig(self::XML_PATH_SUPPORT_EMAIL),
+                (string) Mage::getStoreConfig(self::XML_PATH_SUPPORT_EMAIL),
             );
 
             $message = $this->__('Your Tax ID cannot be validated.') . ' '
@@ -1022,7 +1022,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      */
     protected function normalizeVatNumber(string $vatNumber): string
     {
-        return strtoupper(preg_replace('/[\s\-\.]/', '', $vatNumber));
+        return strtoupper((string) preg_replace('/[\s\-\.]/', '', $vatNumber));
+
     }
 
     /**

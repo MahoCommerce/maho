@@ -18,7 +18,7 @@ class Mage_Catalog_Model_System_Config_Backend_Catalog_Url_Rewrite_Suffix extend
     #[\Override]
     protected function _beforeSave(): static
     {
-        Mage::helper('core/url_rewrite')->validateSuffix($this->getValue());
+        Mage::helper('core/url_rewrite')->validateSuffix($this->getValue() === null ? null : (string) $this->getValue());
         return $this;
     }
 }

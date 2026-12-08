@@ -27,7 +27,7 @@ class Mage_Admin_Model_Config extends \Maho\Simplexml\Config
 
         $adminhtmlConfig = Mage::app()->loadCache($this->getCacheId());
         if ($adminhtmlConfig) {
-            $this->_adminhtmlConfig = new \Maho\Simplexml\Config($adminhtmlConfig);
+            $this->_adminhtmlConfig = new \Maho\Simplexml\Config((string) $adminhtmlConfig);
         } else {
             $adminhtmlConfig = new \Maho\Simplexml\Config();
             $adminhtmlConfig->loadString('<?xml version="1.0"?><config></config>');

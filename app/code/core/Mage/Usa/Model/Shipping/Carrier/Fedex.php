@@ -347,7 +347,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     protected function _getQuotes(): Mage_Shipping_Model_Rate_Result
     {
         $this->_result = Mage::getModel('shipping/rate_result');
-        $allowedMethods = explode(',', $this->getConfigData('allowed_methods'));
+        $allowedMethods = explode(',', (string) $this->getConfigData('allowed_methods'));
         if (in_array(self::RATE_REQUEST_SMARTPOST, $allowedMethods)) {
             $response = $this->_doRatesRequest(self::RATE_REQUEST_SMARTPOST);
             $preparedSmartpost = $this->_prepareRateResponse($response);
@@ -886,7 +886,7 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     #[\Override]
     public function getAllowedMethods(): array
     {
-        $allowed = explode(',', $this->getConfigData('allowed_methods'));
+        $allowed = explode(',', (string) $this->getConfigData('allowed_methods'));
         $arr = [];
         foreach ($allowed as $k) {
             $arr[$k] = (string) $this->getCodeValue('method', $k);

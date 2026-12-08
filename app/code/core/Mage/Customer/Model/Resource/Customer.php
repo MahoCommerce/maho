@@ -140,7 +140,8 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
                 $address->delete();
             } else {
                 if ($address->getParentId() != $customer->getId()) {
-                    $address->setParentId($customer->getId());
+                    $address->setParentId($customer->getId() === null ? null : (int) $customer->getId());
+
                 }
 
                 if ($address->hasDataChanges()) {

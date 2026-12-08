@@ -357,7 +357,7 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
 
         if (!empty($delete)) {
             foreach ($delete as $data) {
-                $this->_getResource()->deletePriceData($productId, null, $data['price_id']);
+                $this->_getResource()->deletePriceData($productId, null, $data['price_id'] === null ? null : (int) $data['price_id']);
                 $isChanged = true;
             }
         }

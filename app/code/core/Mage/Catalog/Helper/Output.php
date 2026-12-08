@@ -93,7 +93,7 @@ class Mage_Catalog_Helper_Output extends Mage_Core_Helper_Abstract
             }
             if ($attribute->getFrontendInput() == 'textarea') {
                 // Only add <br> if we don't already have HTML
-                if ($attributeHtml === strip_tags($attributeHtml)) {
+                if ($attributeHtml === strip_tags((string) $attributeHtml)) {
                     $attributeHtml = nl2br($attributeHtml);
                 }
             }

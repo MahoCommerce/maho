@@ -527,7 +527,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
     protected function _isAllowed(): bool
     {
         $session = Mage::getSingleton('admin/session');
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if ($action === 'loadblock' && !$this->_isLoadBlockAllowed()) {
             return false;
         }
@@ -575,7 +575,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      */
     protected function _getAclResourse(): string
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if (in_array($action, self::QUOTE_ACTIONS, true)) {
             $action = $this->_getSession()->getReordered() ? 'reorder' : ($this->_isOrderEditInProgress() ? 'edit' : 'index');
         }

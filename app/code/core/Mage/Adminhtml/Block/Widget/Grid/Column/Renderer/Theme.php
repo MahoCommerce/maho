@@ -24,7 +24,8 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Theme extends Mage_Adminh
             $value = 'all';
         }
 
-        $label = $this->_getValueLabel($options, $value);
+        $label = $this->_getValueLabel($options, (string) $value);
+
         return $label === false ? '' : $this->escapeHtml($label);
     }
 

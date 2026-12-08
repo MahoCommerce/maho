@@ -60,7 +60,7 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
 
     public function getImageWidth(): ?int
     {
-        $file = $this->getCurrentImage()->getPath();
+        $file = (string) $this->getCurrentImage()->getPath();
         if (file_exists($file)) {
             $size = \Maho\Io::getImageSize($file);
             if (isset($size[0])) {

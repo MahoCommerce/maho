@@ -162,7 +162,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
             foreach ($customer->getData() as $field => $value) {
                 if ($field == 'website_id') {
-                    $website = $this->getWebsiteById($value);
+                    $website = $this->getWebsiteById($value === null ? null : (int) $value);
                     if ($website === false) {
                         $website = $this->getWebsiteById(0);
                     }
@@ -174,7 +174,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                     continue;
                 }
 
-                $attribute = $this->getAttribute($field);
+                $attribute = $this->getAttribute((string) $field);
                 if (!$attribute) {
                     continue;
                 }
@@ -263,7 +263,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
 
             $this->getBatchExportModel()
                 ->setId(null)
-                ->setBatchId($this->getBatchModel()->getId())
+                ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId())
                 ->setBatchData($row)
                 ->setStatus(1)
                 ->save();
@@ -366,7 +366,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
     {
         $data = $this->getData();
 
-        $entityTypeId = Mage::getSingleton('eav/config')->getEntityType('customer')->getId();
+        $entityTypeId = Mage::getSingleton('eav/config')->getEntityType('customer')->getEntityTypeId();
         foreach ($data as $i => $row) {
             $this->setPosition('Line: ' . ($i + 1));
             try {
@@ -383,7 +383,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                 }
 
                 // get attribute_set_id, if not throw error
-                $row['attribute_set_id'] = $this->getAttributeSetId($entityTypeId, $row['attribute_set']);
+                $row['attribute_set_id'] = $this->getAttributeSetId($entityTypeId, (string) $row['attribute_set']);
                 if (!$row['attribute_set_id']) {
                     $this->addException(Mage::helper('customer')->__('Invalid attribute set specified, skipping the record.'), \Maho\Convert\Exception::ERROR);
                     continue;
@@ -404,7 +404,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                 }
 
                 // get store ids
-                $storeIds = $this->getStoreIds($row['store'] ?? $this->getVar('store'));
+                $storeIds = $this->getStoreIds($this->_toNullableString($row['store'] ?? $this->getVar('store')));
                 if (!$storeIds) {
                     $this->addException(Mage::helper('customer')->__('Invalid store specified, skipping the record.'), \Maho\Convert\Exception::ERROR);
                     continue;
@@ -459,7 +459,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                     }
 
                     $regions = Mage::getResourceModel('directory/region_collection')
-                        ->addRegionNameFilter($row['billing_region'])
+                        ->addRegionNameFilter($this->_toNullableString($row['billing_region']))
                         ->load();
                     if ($regions) {
                         /** @var Mage_Directory_Model_Region $region */
@@ -468,31 +468,31 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                         }
                     }
 
-                    $billingAddress->setFirstname($row['firstname']);
-                    $billingAddress->setLastname($row['lastname']);
-                    $billingAddress->setCity($row['billing_city']);
-                    $billingAddress->setRegion($row['billing_region']);
+                    $billingAddress->setFirstname($this->_toNullableString($row['firstname']));
+                    $billingAddress->setLastname($this->_toNullableString($row['lastname']));
+                    $billingAddress->setCity($this->_toNullableString($row['billing_city']));
+                    $billingAddress->setRegion($this->_toNullableString($row['billing_region']));
                     if (isset($regionId)) {
                         $billingAddress->setRegionId($regionId);
                     }
-                    $billingAddress->setCountryId($row['billing_country']);
-                    $billingAddress->setPostcode($row['billing_postcode']);
-                    $billingAddress->setStreet([$row['billing_street1'],$row['billing_street2']]);
+                    $billingAddress->setCountryId($this->_toNullableString($row['billing_country']));
+                    $billingAddress->setPostcode($this->_toNullableString($row['billing_postcode']));
+                    $billingAddress->setStreet([(string) $row['billing_street1'], (string) $row['billing_street2']]);
                     if (!empty($row['billing_telephone'])) {
-                        $billingAddress->setTelephone($row['billing_telephone']);
+                        $billingAddress->setTelephone($this->_toNullableString($row['billing_telephone']));
                     }
 
                     if (!$model->getDefaultBilling()) {
-                        $billingAddress->setCustomerId($model->getId());
+                        $billingAddress->setCustomerId($model->getEntityId());
                         $billingAddress->setIsDefaultBilling();
                         $billingAddress->save();
-                        $model->setDefaultBilling($billingAddress->getId());
+                        $model->setDefaultBilling($billingAddress->getEntityId());
                         $model->addAddress($billingAddress);
                         if ($customer->getDefaultBilling()) {
                             $model->setDefaultBilling($customer->getDefaultBilling());
                         } else {
                             $billingAddress->save();
-                            $model->setDefaultShipping($billingAddress->getId());
+                            $model->setDefaultShipping($billingAddress->getEntityId());
                             $model->addAddress($billingAddress);
                         }
                     }
@@ -506,7 +506,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                     }
 
                     $regions = Mage::getResourceModel('directory/region_collection')
-                        ->addRegionNameFilter($row['shipping_region'])
+                        ->addRegionNameFilter($this->_toNullableString($row['shipping_region']))
                         ->load();
                     $regionId = null;
                     if ($regions) {
@@ -515,17 +515,17 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                         }
                     }
 
-                    $shippingAddress->setFirstname($row['firstname']);
-                    $shippingAddress->setLastname($row['lastname']);
-                    $shippingAddress->setCity($row['shipping_city']);
-                    $shippingAddress->setRegion($row['shipping_region']);
+                    $shippingAddress->setFirstname($this->_toNullableString($row['firstname']));
+                    $shippingAddress->setLastname($this->_toNullableString($row['lastname']));
+                    $shippingAddress->setCity($this->_toNullableString($row['shipping_city']));
+                    $shippingAddress->setRegion($this->_toNullableString($row['shipping_region']));
                     $shippingAddress->setRegionId($regionId);
-                    $shippingAddress->setCountryId($row['shipping_country']);
-                    $shippingAddress->setPostcode($row['shipping_postcode']);
-                    $shippingAddress->setStreet([$row['shipping_street1'], $row['shipping_street2']]);
-                    $shippingAddress->setCustomerId($model->getId());
+                    $shippingAddress->setCountryId($this->_toNullableString($row['shipping_country']));
+                    $shippingAddress->setPostcode($this->_toNullableString($row['shipping_postcode']));
+                    $shippingAddress->setStreet([(string) $row['shipping_street1'], (string) $row['shipping_street2']]);
+                    $shippingAddress->setCustomerId($model->getEntityId());
                     if (!empty($row['shipping_telephone'])) {
-                        $shippingAddress->setTelephone($row['shipping_telephone']);
+                        $shippingAddress->setTelephone($this->_toNullableString($row['shipping_telephone']));
                     }
 
                     if (!$model->getDefaultShipping()) {
@@ -533,7 +533,7 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
                             $model->setDefaultShipping($customer->getDefaultShipping());
                         } else {
                             $shippingAddress->save();
-                            $model->setDefaultShipping($shippingAddress->getId());
+                            $model->setDefaultShipping($shippingAddress->getEntityId());
                             $model->addAddress($shippingAddress);
                         }
                         $shippingAddress->setIsDefaultShipping();
@@ -551,5 +551,10 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
         }
         $this->setData($this->_collections);
         return $this;
+    }
+
+    private function _toNullableString(mixed $value): ?string
+    {
+        return $value === null ? null : (string) $value;
     }
 }

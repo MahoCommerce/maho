@@ -37,7 +37,7 @@ class Mage_Catalog_Model_Category_Dynamic_Processor
         }
 
         try {
-            $rules = $this->getRulesForCategory($category->getId());
+            $rules = $this->getRulesForCategory((int) $category->getId());
             $productIds = $this->getMatchingProductIds($rules, $category);
             $this->updateCategoryProducts($category, $productIds);
         } catch (Exception $e) {

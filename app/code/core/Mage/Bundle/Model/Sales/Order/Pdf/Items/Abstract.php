@@ -205,7 +205,7 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
      */
     public function getValueHtml(Mage_Sales_Model_Order_DocumentItemInterface $item): string
     {
-        $result = strip_tags($item->getName());
+        $result = strip_tags((string) $item->getName());
         if (!$this->isShipmentSeparately($item)) {
             $attributes = $this->getSelectionAttributes($item);
             if ($attributes) {

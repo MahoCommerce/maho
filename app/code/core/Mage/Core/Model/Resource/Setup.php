@@ -630,8 +630,8 @@ class Mage_Core_Model_Resource_Setup
     protected function _modifyResourceDb(string $actionType, string|false $fromVersion, string $toVersion): string|false
     {
         $files = match ($actionType) {
-            self::TYPE_DB_INSTALL, self::TYPE_DB_UPGRADE => $this->_getAvailableDbFiles($actionType, $fromVersion, $toVersion),
-            self::TYPE_DATA_INSTALL, self::TYPE_DATA_UPGRADE => $this->_getAvailableDataFiles($actionType, $fromVersion, $toVersion),
+            self::TYPE_DB_INSTALL, self::TYPE_DB_UPGRADE => $this->_getAvailableDbFiles($actionType, (string) $fromVersion, $toVersion),
+            self::TYPE_DATA_INSTALL, self::TYPE_DATA_UPGRADE => $this->_getAvailableDataFiles($actionType, (string) $fromVersion, $toVersion),
             default => [],
         };
         if (empty($files) || !$this->getConnection()) {

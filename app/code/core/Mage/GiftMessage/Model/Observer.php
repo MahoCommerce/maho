@@ -160,7 +160,7 @@ class Mage_GiftMessage_Model_Observer extends \Maho\DataObject
             $giftMessage = Mage::getModel('giftmessage/message')->load($giftMessageId)
                 ->setId(null)
                 ->save();
-            $quoteItem->setGiftMessageId($giftMessage->getId());
+            $quoteItem->setGiftMessageId((int) $giftMessage->getId());
         }
         return $this;
     }

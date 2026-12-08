@@ -178,7 +178,7 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
         if ($this->_validated) {
             return;
         }
-        $filePath = $this->_file['tmp_name'];
+        $filePath = (string) $this->_file['tmp_name'];
         if (is_readable($filePath)) {
             $this->_fileExists = true;
         } else {
@@ -244,7 +244,7 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
     #[\Override]
     protected function _storeFile(\Maho\Storage\Mount $mount, string $path): bool
     {
-        $sourceFile = realpath($this->_file['tmp_name']);
+        $sourceFile = realpath((string) $this->_file['tmp_name']);
         if ($sourceFile === false) {
             return false;
         }

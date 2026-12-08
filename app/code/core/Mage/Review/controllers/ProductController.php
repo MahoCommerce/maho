@@ -21,7 +21,7 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
             return $this;
         }
 
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if ($action == 'post' && $this->getRequest()->isPost()
             && !$this->reviewService()->isGuestAllowed((int) Mage::app()->getStore()->getId())
         ) {

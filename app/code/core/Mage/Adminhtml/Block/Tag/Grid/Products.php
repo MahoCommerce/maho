@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Tag_Grid_Products extends Mage_Adminhtml_Block_Widget
             $collection->addTagFilter($tagId);
         }
         if ($customerId = $this->getRequest()->getParam('customer_id')) {
-            $collection->addCustomerFilter($customerId);
+            $collection->addCustomerFilter((int) $customerId);
         }
         $this->setCollection($collection);
 

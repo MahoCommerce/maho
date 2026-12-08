@@ -204,7 +204,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
             $info = [];
             foreach ($prices as $data) {
                 $qty    = $data['price_qty'] * 1;
-                $price  = $this->convertPrice($data['price']);
+                $price  = $this->convertPrice((float) $data['price']);
                 $info[] = $this->helper('sales')->__('Buy %s for price %s', $qty, $price);
             }
             return implode(', ', $info);
@@ -224,7 +224,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
             $info = [];
             foreach ($prices as $data) {
                 $qty    = $data['price_qty'] * 1;
-                $price  = $this->convertPrice($data['price']);
+                $price  = $this->convertPrice((float) $data['price']);
                 $info[] = $this->helper('sales')->__('%s for %s', $qty, $price);
             }
             $html = implode('<br>', $info);
@@ -241,7 +241,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         $this->_moveToCustomerStorage = true;
         $optionIds = $item->getOptionByCode('option_ids');
         if ($optionIds) {
-            foreach (explode(',', $optionIds->getValue()) as $optionId) {
+            foreach (explode(',', (string) $optionIds->getValue()) as $optionId) {
                 $option = $item->getProduct()->getOptionById($optionId);
                 if ($option) {
                     $optionStr .= $option->getTitle() . ':';

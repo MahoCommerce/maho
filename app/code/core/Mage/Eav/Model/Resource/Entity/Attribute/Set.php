@@ -70,7 +70,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
     {
         if ($object->getGroups()) {
             foreach ($object->getGroups() as $group) {
-                $group->setAttributeSetId($object->getId());
+                $group->setAttributeSetId((int) $object->getId());
                 if ($group->itemExists() && !$group->getId()) {
                     continue;
                 }

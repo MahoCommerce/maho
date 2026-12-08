@@ -119,7 +119,7 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
             . static::ENV_KEY_SEPARATOR . $sectionGroupFieldRegexp . '/';
         // /MAHO_CONFIG__(WEBSITES__[A-Z-_]+|DEFAULT|STORES__[A-Z-_]+)__([A-Z-_]*)__([A-Z-_]*)__([A-Z-_]*)/
 
-        return preg_match($regexp, $configKey);
+        return (bool) preg_match($regexp, $configKey);
     }
 
     /**

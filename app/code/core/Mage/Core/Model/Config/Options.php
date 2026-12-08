@@ -125,7 +125,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     public function getVarDir(): ?string
     {
         //$dir = $this->getDataSetDefault('var_dir', $this->getBaseDir().DS.'var');
-        $dir = $this->_data['var_dir'] ?? ($this->_data['base_dir'] . DS . self::VAR_DIRECTORY);
+        $dir = (string) ($this->_data['var_dir'] ?? ($this->_data['base_dir'] . DS . self::VAR_DIRECTORY));
         if (!$this->createDirIfNotExists($dir)) {
             $dir = $this->getSysTmpDir() . DS . 'magento' . DS . 'var';
             if (!$this->createDirIfNotExists($dir)) {
@@ -141,7 +141,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     public function getTmpDir(): ?string
     {
         //$dir = $this->getDataSetDefault('tmp_dir', $this->getVarDir().DS.'tmp');
-        $dir = $this->_data['tmp_dir'];
+        $dir = (string) $this->_data['tmp_dir'];
         if (!$this->createDirIfNotExists($dir)) {
             $dir = $this->getSysTmpDir() . DS . 'magento' . DS . 'tmp';
             if (!$this->createDirIfNotExists($dir)) {
@@ -154,7 +154,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     public function getCacheDir(): ?string
     {
         //$dir = $this->getDataSetDefault('cache_dir', $this->getVarDir().DS.'cache');
-        $dir = $this->_data['cache_dir'];
+        $dir = (string) $this->_data['cache_dir'];
         $this->createDirIfNotExists($dir);
         return $dir;
     }
@@ -162,7 +162,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     public function getLogDir(): ?string
     {
         //$dir = $this->getDataSetDefault('log_dir', $this->getVarDir().DS.'log');
-        $dir = $this->_data['log_dir'];
+        $dir = (string) $this->_data['log_dir'];
         $this->createDirIfNotExists($dir);
         return $dir;
     }
@@ -170,7 +170,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     public function getSessionDir(): ?string
     {
         //$dir = $this->getDataSetDefault('session_dir', $this->getVarDir().DS.'session');
-        $dir = $this->_data['session_dir'];
+        $dir = (string) $this->_data['session_dir'];
         $this->createDirIfNotExists($dir);
         return $dir;
     }
@@ -178,7 +178,7 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     public function getUploadDir(): ?string
     {
         //$dir = $this->getDataSetDefault('upload_dir', $this->getMediaDir().DS.'upload');
-        $dir = $this->_data['upload_dir'];
+        $dir = (string) $this->_data['upload_dir'];
         $this->createDirIfNotExists($dir);
         return $dir;
     }
@@ -186,13 +186,14 @@ class Mage_Core_Model_Config_Options extends \Maho\DataObject
     public function getExportDir(): ?string
     {
         //$dir = $this->getDataSetDefault('export_dir', $this->getVarDir().DS.'export');
-        $dir = $this->_data['export_dir'];
+        $dir = (string) $this->_data['export_dir'];
         $this->createDirIfNotExists($dir);
         return $dir;
     }
 
     public function createDirIfNotExists(?string $dir): bool
     {
+        $dir = (string) $dir;
         if (!empty($this->_dirExists[$dir])) {
             return true;
         }

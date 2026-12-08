@@ -289,8 +289,10 @@ class Mage_Checkout_Model_Type_Onepage
 
         if ($quote->getCheckoutMethod() == self::METHOD_REGISTER) {
             // set customer password
-            $customer->setPassword($customerRequest->getParam('customer_password'));
-            $customer->setPasswordConfirmation($customerRequest->getParam('confirm_password'));
+            $password = $customerRequest->getParam('customer_password');
+            $confirmation = $customerRequest->getParam('confirm_password');
+            $customer->setPassword(is_string($password) ? $password : '');
+            $customer->setPasswordConfirmation(is_string($confirmation) ? $confirmation : null);
         } else {
             // spoof customer password for guest
             $password = $customer->generatePassword();
@@ -521,7 +523,7 @@ class Mage_Checkout_Model_Type_Onepage
         // with setCanSendNewEmailFlag(false), and it dispatches checkout_submit_all_after.
         $afterSave = function (Mage_Sales_Model_Order $order) use ($quote): void {
             $this->_checkoutSession->setLastQuoteId($quote->getId())
-                ->setLastSuccessQuoteId($quote->getId())
+                ->setLastSuccessQuoteId($quote->getId() === null ? null : (int) $quote->getId())
                 ->clearHelperData();
 
             Mage::dispatchEvent('checkout_type_onepage_save_order_after', ['order' => $order, 'quote' => $quote]);

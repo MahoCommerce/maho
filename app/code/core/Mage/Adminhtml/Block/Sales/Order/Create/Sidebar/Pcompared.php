@@ -87,7 +87,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
     #[\Override]
     public function getIdentifierId(\Maho\DataObject $item): ?int
     {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**
@@ -96,6 +97,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
     #[\Override]
     public function getProductId(Maho\DataObject $item): ?int
     {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 }

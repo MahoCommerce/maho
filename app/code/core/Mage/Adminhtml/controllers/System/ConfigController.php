@@ -29,7 +29,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
             return false;
         }
 
-        return match (strtolower($this->getRequest()->getActionName())) {
+        return match (strtolower((string) $this->getRequest()->getActionName())) {
             'exporttablerates' => Mage::getSingleton('admin/session')->isAllowed('system/config/carriers'),
             default => true,
         };

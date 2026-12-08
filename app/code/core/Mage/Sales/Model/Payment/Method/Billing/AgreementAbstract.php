@@ -34,7 +34,7 @@ abstract class Mage_Sales_Model_Payment_Method_Billing_AgreementAbstract extends
         if (is_null($this->_isAvailable)) {
             if ($quote !== null) {
                 $availableBA = Mage::getModel('sales/billing_agreement')->getAvailableCustomerBillingAgreements(
-                    $quote->getCustomer()->getId(),
+                    $quote->getCustomer()->getId() === null ? null : (int) $quote->getCustomer()->getId(),
                 );
                 $isAvailableBA = count($availableBA) > 0;
                 $this->_canUseCheckout = $this->_canUseInternal = $isAvailableBA;

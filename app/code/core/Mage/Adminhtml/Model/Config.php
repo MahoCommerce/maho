@@ -76,7 +76,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         }
         $tags ??= $this->_cacheTags;
         $xmlString = $this->_config->getXmlString();
-        $this->_saveCache($xmlString, $this->getCacheId(), $tags, $this->getCacheLifetime());
+        $this->_saveCache((string) $xmlString, $this->getCacheId(), $tags, $this->getCacheLifetime());
         $this->setCacheSaved(true);
         return $this;
     }

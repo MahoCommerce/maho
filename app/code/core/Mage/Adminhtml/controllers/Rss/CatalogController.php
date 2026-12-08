@@ -16,7 +16,7 @@ class Mage_Adminhtml_Rss_CatalogController extends Mage_Adminhtml_Controller_Rss
     protected function _isAllowed(): bool
     {
         $path = '';
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if ($action == 'review') {
             $path = 'catalog/reviews_ratings';
         } elseif ($action == 'notifystock') {

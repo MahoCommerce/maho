@@ -26,7 +26,7 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_EntityName ex
         }
 
         // Convert newlines to <br> tags for HTML display
-        return nl2br($this->escapeHtml($entityName));
+        return nl2br((string) $this->escapeHtml($entityName));
     }
 
     #[\Override]

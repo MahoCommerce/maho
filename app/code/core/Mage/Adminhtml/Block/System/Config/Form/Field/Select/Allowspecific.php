@@ -36,6 +36,7 @@ class Mage_Adminhtml_Block_System_Config_Form_Field_Select_Allowspecific extends
 
     protected function _getSpecificCountryElementId(): string
     {
-        return substr($this->getId(), 0, strrpos($this->getId(), 'allowspecific')) . 'specificcountry';
+        $id = (string) $this->getId();
+        return substr($id, 0, (int) strrpos($id, 'allowspecific')) . 'specificcountry';
     }
 }

@@ -39,8 +39,9 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
         $reviewContBlock = $this->getLayout()->getBlock('product_review_list.count');
         $ratingHtml = '';
         if (Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            $productId = $this->getProduct()->getId();
             $ratingHtml = $this->getLayout()->createBlock('rating/entity_detailed')
-                ->setEntityId($this->getProduct()->getId())
+                ->setEntityId($productId === null ? null : (int) $productId)
                 ->toHtml();
         }
         return $ratingHtml

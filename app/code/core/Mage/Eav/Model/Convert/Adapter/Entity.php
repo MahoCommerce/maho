@@ -251,7 +251,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
                     $val['attribute'],
                     $val['bind'],
                     null,
-                    strtolower($val['joinType']),
+                    strtolower((string) $val['joinType']),
                     $val['storeId'],
                 );
             }

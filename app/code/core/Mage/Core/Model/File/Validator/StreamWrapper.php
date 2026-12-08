@@ -34,6 +34,7 @@ class Mage_Core_Model_File_Validator_StreamWrapper
      */
     public function validate(?string $filePath): bool
     {
+        $filePath = (string) $filePath;
         if (($pos = strpos($filePath, '://')) > 0) {
             $wrapper = substr($filePath, 0, $pos);
             if (!in_array($wrapper, $this->_allowedStreamWrappers)) {

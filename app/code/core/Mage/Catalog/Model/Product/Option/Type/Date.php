@@ -27,17 +27,17 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
         $dateValid = true;
         if ($this->_dateExists()) {
             // Check for native datetime-local input format (for datetime options)
-            if ($option->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE_TIME && isset($value['datetime'])) {
+            if ($option->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE_TIME && is_string($value['datetime'] ?? null)) {
                 $dateTime = DateTime::createFromFormat(Mage_Core_Model_Locale::HTML5_DATETIME_FORMAT, substr($value['datetime'], 0, 16));
                 $dateValid = $dateTime !== false;
             }
             // Check for native date input format (ISO 8601)
-            elseif (isset($value['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $value['date'])) {
+            elseif (is_string($value['date'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $value['date'])) {
                 $dateTime = DateTime::createFromFormat(Mage_Core_Model_Locale::DATE_FORMAT, $value['date']);
                 $dateValid = $dateTime !== false;
             }
             // Handle case where datetime value might be passed as 'date' field
-            elseif (isset($value['date']) && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value['date'])) {
+            elseif (is_string($value['date'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value['date'])) {
                 $dateTime = DateTime::createFromFormat(Mage_Core_Model_Locale::HTML5_DATETIME_FORMAT, substr($value['date'], 0, 16));
                 $dateValid = $dateTime !== false;
             } else {
@@ -49,7 +49,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
         // For datetime options, time is included in the datetime field, which is already validated above
         if ($this->_timeExists() && $option->getType() != Mage_Catalog_Model_Product_Option::OPTION_TYPE_DATE_TIME) {
             // For time-only options, check for native time input format
-            if ($option->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_TIME && isset($value['time'])) {
+            if ($option->getType() == Mage_Catalog_Model_Product_Option::OPTION_TYPE_TIME && is_string($value['time'] ?? null)) {
                 // Validate time format HH:mm
                 $timeParts = explode(':', $value['time']);
                 if (count($timeParts) === 2) {
@@ -104,20 +104,20 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
         $value = $this->getUserValue();
 
         if ($this->getIsValid() && $value !== null) {
-            if (isset($value['date_internal']) && $value['date_internal'] != '') {
+            if (is_string($value['date_internal'] ?? null) && $value['date_internal'] != '') {
                 $this->_setInternalInRequest($value['date_internal']);
                 return $value['date_internal'];
             }
 
             try {
                 // Check if datetime-local format from native input (for datetime options)
-                if (isset($value['datetime']) && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value['datetime'])) {
+                if (is_string($value['datetime'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value['datetime'])) {
                     // Parse ISO datetime-local format directly
                     $dateTime = DateTime::createFromFormat(Mage_Core_Model_Locale::HTML5_DATETIME_FORMAT, substr($value['datetime'], 0, 16));
                     $result = $dateTime->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
                 }
                 // Check if time-only format from native input
-                elseif (isset($value['time']) && preg_match('/^\d{2}:\d{2}/', $value['time'])) {
+                elseif (is_string($value['time'] ?? null) && preg_match('/^\d{2}:\d{2}/', $value['time'])) {
                     // For time-only options, use today's date with the specified time
                     $dateTime = new DateTime('today');
                     $timeParts = explode(':', $value['time']);
@@ -125,13 +125,13 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
                     $result = $dateTime->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
                 }
                 // Check if datetime-local format is passed in the 'date' field
-                elseif (isset($value['date']) && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value['date'])) {
+                elseif (is_string($value['date'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value['date'])) {
                     // Parse ISO datetime-local format directly
                     $dateTime = DateTime::createFromFormat(Mage_Core_Model_Locale::HTML5_DATETIME_FORMAT, substr($value['date'], 0, 16));
                     $result = $dateTime->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
                 }
                 // Check if date is in ISO format from native input
-                elseif (isset($value['date']) && preg_match('/^\d{4}-\d{2}-\d{2}/', $value['date'])) {
+                elseif (is_string($value['date'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}/', $value['date'])) {
                     // Parse ISO date format (date-only option)
                     $dateTime = new DateTime($value['date']);
                     $result = $dateTime->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
@@ -234,7 +234,7 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
         $confItem = $this->getConfigurationItem();
         $infoBuyRequest = $confItem->getOptionByCode('info_buyRequest');
         try {
-            $value = unserialize($infoBuyRequest->getValue(), ['allowed_classes' => false]);
+            $value = unserialize((string) $infoBuyRequest->getValue(), ['allowed_classes' => false]);
             if (is_array($value) && isset($value['options']) && isset($value['options'][$this->getOption()->getId()])) {
                 return $value['options'][$this->getOption()->getId()];
             }

@@ -50,7 +50,7 @@ abstract class Mage_Dataflow_Model_Convert_Adapter_Abstract extends Mage_Dataflo
         }
 
         if ($separator != '.') {
-            $number = str_replace($separator, '.', $number);
+            $number = str_replace((string) $separator, '.', $number);
         }
 
         return (float) $number;

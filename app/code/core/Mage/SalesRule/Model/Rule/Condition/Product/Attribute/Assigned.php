@@ -108,9 +108,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Attribute_Assigned extends Mag
         $attributes = $product->getAttributes();
 
         return $this->getOperator() == self::OPERATOR_ATTRIBUTE_IS_ASSIGNED
-            && array_key_exists($this->getAttribute(), $attributes)
+            && array_key_exists((string) $this->getAttribute(), $attributes)
             || $this->getOperator() == self::OPERATOR_ATTRIBUTE_IS_NOT_ASSIGNED
-            && !array_key_exists($this->getAttribute(), $attributes);
+            && !array_key_exists((string) $this->getAttribute(), $attributes);
     }
 
     /**

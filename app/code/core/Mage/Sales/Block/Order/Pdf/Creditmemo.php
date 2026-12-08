@@ -156,7 +156,7 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
         ];
 
         // Discount
-        if (abs($this->_creditmemo->getDiscountAmount()) > 0.01) {
+        if (abs((float) $this->_creditmemo->getDiscountAmount()) > 0.01) {
             $totals[] = [
                 'label' => $this->__('Discount'),
                 'value' => $this->formatPrice(-$this->_creditmemo->getDiscountAmount()),
@@ -164,7 +164,7 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
         }
 
         // Shipping
-        if (!$this->_order->getIsVirtual() && abs($this->_creditmemo->getShippingAmount()) > 0.01) {
+        if (!$this->_order->getIsVirtual() && abs((float) $this->_creditmemo->getShippingAmount()) > 0.01) {
             $totals[] = [
                 'label' => $this->__('Shipping & Handling'),
                 'value' => $this->formatPrice($this->_creditmemo->getShippingAmount()),
@@ -172,7 +172,7 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
         }
 
         // Adjustment Refund
-        if (abs($this->_creditmemo->getAdjustmentPositive()) > 0.01) {
+        if (abs((float) $this->_creditmemo->getAdjustmentPositive()) > 0.01) {
             $totals[] = [
                 'label' => $this->__('Adjustment Refund'),
                 'value' => $this->formatPrice($this->_creditmemo->getAdjustmentPositive()),
@@ -180,7 +180,7 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
         }
 
         // Adjustment Fee
-        if (abs($this->_creditmemo->getAdjustmentNegative()) > 0.01) {
+        if (abs((float) $this->_creditmemo->getAdjustmentNegative()) > 0.01) {
             $totals[] = [
                 'label' => $this->__('Adjustment Fee'),
                 'value' => $this->formatPrice($this->_creditmemo->getAdjustmentNegative()),
@@ -188,7 +188,7 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
         }
 
         // Tax
-        if (abs($this->_creditmemo->getTaxAmount()) > 0.01) {
+        if (abs((float) $this->_creditmemo->getTaxAmount()) > 0.01) {
             $totals[] = [
                 'label' => $this->__('Tax'),
                 'value' => $this->formatPrice($this->_creditmemo->getTaxAmount()),
@@ -207,7 +207,7 @@ class Mage_Sales_Block_Order_Pdf_Creditmemo extends Mage_Sales_Block_Order_Pdf_A
             }
             $totals[] = [
                 'label' => $label,
-                'value' => $this->formatPrice(-abs($this->_creditmemo->getGiftcardAmount())),
+                'value' => $this->formatPrice(-abs((float) $this->_creditmemo->getGiftcardAmount())),
             ];
         }
 

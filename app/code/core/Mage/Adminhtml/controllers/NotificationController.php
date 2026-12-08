@@ -144,7 +144,7 @@ class Mage_Adminhtml_NotificationController extends Mage_Adminhtml_Controller_Ac
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         $acl = match ($action) {
             'massmarkasread', 'markasread' => 'system/adminnotification/mark_as_read',
             'massremove', 'remove' => 'system/adminnotification/remove',

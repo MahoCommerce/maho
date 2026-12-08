@@ -22,7 +22,10 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     public function getFeedUrl(): ?string
     {
-        $this->_feedUrl ??= Mage::getStoreConfig(self::XML_FEED_URL_PATH);
+        if ($this->_feedUrl === null) {
+            $feedUrl = Mage::getStoreConfig(self::XML_FEED_URL_PATH);
+            $this->_feedUrl = $feedUrl === null ? null : (string) $feedUrl;
+        }
         return $this->_feedUrl;
     }
 
@@ -65,7 +68,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      */
     public function getDate(string $rssDate): string
     {
-        return gmdate(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT, strtotime($rssDate));
+        return gmdate(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT, (int) strtotime($rssDate));
     }
 
     /**

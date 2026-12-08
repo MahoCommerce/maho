@@ -343,7 +343,8 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
      */
     public function getCustomer(): ?object
     {
-        return Mage::objects()->load(Mage::registry('Object_Cache_Customer'));
+        $id = Mage::registry('Object_Cache_Customer');
+        return Mage::objects()->load($id === null ? null : (string) $id);
     }
 
     /**
@@ -423,7 +424,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
             Mage::throwException($message);
         }
 
-        $customer->setWebsiteId($website->getId())
+        $customer->setWebsiteId($website->getWebsiteId())
             ->loadByEmail($importData['email']);
         if (!$customer->getId()) {
             $customerGroups = $this->getCustomerGroups();
@@ -444,7 +445,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
                 }
             }
 
-            $customer->setWebsiteId($website->getId());
+            $customer->setWebsiteId($website->getWebsiteId());
 
             if (empty($importData['created_in']) || !$this->getStoreByCode($importData['created_in'])) {
                 $customer->setStoreId(0);
@@ -488,7 +489,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
             $setValue = $value;
 
             if ($attribute->getFrontendInput() == 'multiselect') {
-                $value = explode(self::MULTI_DELIMITER, $value);
+                $value = explode(self::MULTI_DELIMITER, (string) $value);
                 $isArray = true;
                 $setValue = [];
             }
@@ -578,7 +579,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
             }
 
             foreach ($this->_billingFields as $field) {
-                $cleanField = Mage::helper('core/string')->substr($field, 8);
+                $cleanField = (string) Mage::helper('core/string')->substr($field, 8);
 
                 if (isset($importData[$field])) {
                     $billingAddress->setDataUsingMethod($cleanField, $importData[$field]);
@@ -607,13 +608,13 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
             }
 
             if ($customer->getId()) {
-                $billingAddress->setCustomerId($customer->getId());
+                $billingAddress->setCustomerId($customer->getEntityId());
 
                 $billingAddress->save();
-                $customer->setDefaultBilling($billingAddress->getId());
+                $customer->setDefaultBilling($billingAddress->getEntityId());
 
                 if ($onlyAddress) {
-                    $customer->setDefaultShipping($billingAddress->getId());
+                    $customer->setDefaultShipping($billingAddress->getEntityId());
                 }
 
                 $savedBillingAddress = true;
@@ -632,7 +633,7 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
             }
 
             foreach ($this->_shippingFields as $field) {
-                $cleanField = Mage::helper('core/string')->substr($field, 9);
+                $cleanField = (string) Mage::helper('core/string')->substr($field, 9);
 
                 if (isset($importData[$field])) {
                     $shippingAddress->setDataUsingMethod($cleanField, $importData[$field]);
@@ -661,9 +662,9 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
             }
 
             if ($customer->getId()) {
-                $shippingAddress->setCustomerId($customer->getId());
+                $shippingAddress->setCustomerId($customer->getEntityId());
                 $shippingAddress->save();
-                $customer->setDefaultShipping($shippingAddress->getId());
+                $customer->setDefaultShipping($shippingAddress->getEntityId());
 
                 $savedShippingAddress = true;
             }
@@ -678,18 +679,18 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
 
         if ($importBillingAddress && !$savedBillingAddress) {
             $saveCustomer = true;
-            $billingAddress->setCustomerId($customer->getId());
+            $billingAddress->setCustomerId($customer->getEntityId());
             $billingAddress->save();
-            $customer->setDefaultBilling($billingAddress->getId());
+            $customer->setDefaultBilling($billingAddress->getEntityId());
             if ($onlyAddress) {
-                $customer->setDefaultShipping($billingAddress->getId());
+                $customer->setDefaultShipping($billingAddress->getEntityId());
             }
         }
         if ($importShippingAddress && !$savedShippingAddress) {
             $saveCustomer = true;
-            $shippingAddress->setCustomerId($customer->getId());
+            $shippingAddress->setCustomerId($customer->getEntityId());
             $shippingAddress->save();
-            $customer->setDefaultShipping($shippingAddress->getId());
+            $customer->setDefaultShipping($shippingAddress->getEntityId());
         }
         if ($saveCustomer) {
             $customer->save();

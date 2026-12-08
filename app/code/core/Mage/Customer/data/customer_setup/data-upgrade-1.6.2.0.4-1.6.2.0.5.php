@@ -29,11 +29,12 @@ $attributes = Mage::getResourceModel('eav/entity_attribute_collection')
 foreach ($attributes as $attribute) {
     $entityTypeId = $attribute->getEntityTypeId();
     $attributeId = $attribute->getId();
-    $attributeTableOld = $installer->getAttributeTable($entityTypeId, $attributeId);
+    $attributeTableOld = (string) $installer->getAttributeTable($entityTypeId, $attributeId);
 
     $installer->updateAttribute($entityTypeId, $attributeId, 'backend_type', 'text');
 
-    $attributeTableNew = $installer->getAttributeTable($entityTypeId, $attributeId);
+    $attributeTableNew = (string) $installer->getAttributeTable($entityTypeId, $attributeId);
+
 
     if ($attributeTableOld != $attributeTableNew) {
         $connection->disableTableKeys($attributeTableOld)

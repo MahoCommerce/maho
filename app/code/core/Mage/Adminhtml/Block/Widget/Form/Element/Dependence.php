@@ -189,7 +189,9 @@ class Mage_Adminhtml_Block_Widget_Form_Element_Dependence extends Mage_Adminhtml
     public function setRawFieldDependence(string $targetField, array $condition): static
     {
         // Complex conditions must be wrapped in an array
-        if ($this->isLogicalOperator($condition['operator'] ?? null) && is_array($condition['condition'] ?? null)) {
+        $operator = $condition['operator'] ?? null;
+        if (is_string($operator) && $this->isLogicalOperator($operator) && is_array($condition['condition'] ?? null)) {
+
             $condition = [$condition];
         }
         $this->_depends[$targetField] = $condition;

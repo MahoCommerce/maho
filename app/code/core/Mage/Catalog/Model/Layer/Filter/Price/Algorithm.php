@@ -182,7 +182,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     public function getIntervalsNumber(): int
     {
         if (!is_null($this->_intervalsNumber)) {
-            return $this->_intervalsNumber;
+            return (int) $this->_intervalsNumber;
         }
 
         return 1;
@@ -280,7 +280,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
             $intervalPricesCount += $offset;
             $prices = array_slice(
                 $this->_prices,
-                $this->_lastPriceLimiter[0] + $offset - $this->_quantileInterval[0],
+                (int) ($this->_lastPriceLimiter[0] + $offset - $this->_quantileInterval[0]),
                 -$offset,
             );
             $offset = 0;

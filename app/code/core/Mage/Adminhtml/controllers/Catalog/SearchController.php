@@ -99,7 +99,7 @@ class Mage_Adminhtml_Catalog_SearchController extends Mage_Adminhtml_Controller_
 
             try {
                 if ($queryText) {
-                    $model->setStoreId($storeId);
+                    $model->setStoreId((int) $storeId);
                     $model->loadByQueryText($queryText);
                     if ($model->getId() && $model->getId() != $queryId) {
                         Mage::throwException(

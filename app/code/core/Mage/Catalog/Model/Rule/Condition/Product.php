@@ -74,7 +74,7 @@ class Mage_Catalog_Model_Rule_Condition_Product extends Mage_Rule_Model_Conditio
             if (!$value) {
                 return null;
             }
-            $value = strtotime($value);
+            $value = strtotime((string) $value);
         }
         return $value;
     }
@@ -83,7 +83,7 @@ class Mage_Catalog_Model_Rule_Condition_Product extends Mage_Rule_Model_Conditio
     {
         $attribute = $object->getResource()->getAttribute($this->getAttribute());
         if ($attribute && $attribute->getFrontendInput() == 'multiselect') {
-            $value = $value === null || $value === '' ? [] : explode(',', $value);
+            $value = $value === null || $value === '' ? [] : (is_array($value) ? $value : explode(',', (string) $value));
         }
         return $value;
     }

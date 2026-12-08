@@ -274,7 +274,7 @@ class Config
             $this->_saveCache($this->getCacheChecksum(), $this->getCacheChecksumId(), $tags, $this->getCacheLifetime());
         }
 
-        $xmlString = $this->getXmlString();
+        $xmlString = (string) $this->getXmlString();
         $this->_saveCache($xmlString, $this->getCacheId(), $tags, $this->getCacheLifetime());
 
         $this->setCacheSaved(true);
@@ -332,15 +332,16 @@ class Config
          * 3rd party modules we will alternatively use Maho::findFile()
          */
         if (!is_readable($filePath)) {
-            $filePath = Maho::findFile($filePath);
+            $filePath = (string) Maho::findFile($filePath);
             if (!is_readable($filePath)) {
                 //throw new Exception('Can not read xml file '.$filePath);
                 return false;
             }
         }
 
-        $fileData = file_get_contents($filePath);
+        $fileData = (string) file_get_contents($filePath);
         if (strlen($fileData) == 0) {
+
             return true;
         }
 

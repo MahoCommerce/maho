@@ -61,7 +61,7 @@ class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model
     #[\Override]
     protected function _init(): static
     {
-        $this->_fileHandler = fopen($this->_destination, 'w');
+        $this->_fileHandler = fopen((string) $this->_destination, 'w');
         return $this;
     }
 
@@ -106,9 +106,9 @@ class Mage_ImportExport_Model_Export_Adapter_Csv extends Mage_ImportExport_Model
         fputcsv(
             $this->_fileHandler,
             $data,
-            $this->_delimiter,
-            $this->_enclosure,
-            $this->_escape,
+            (string) $this->_delimiter,
+            (string) $this->_enclosure,
+            (string) $this->_escape,
         );
 
         $this->_rowsCount++;

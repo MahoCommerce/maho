@@ -43,8 +43,10 @@ class Mage_Adminhtml_Block_Dashboard_Sales extends Mage_Adminhtml_Block_Dashboar
         $collection->load();
         $sales = $collection->getFirstItem();
 
-        $this->addTotal($this->__('Average'), $sales->getAverage());
-        $this->addTotal($this->__('Lifetime'), $sales->getLifetime());
+        $average = $sales->getAverage();
+        $lifetime = $sales->getLifetime();
+        $this->addTotal($this->__('Average'), $average === null ? null : (float) $average);
+        $this->addTotal($this->__('Lifetime'), $lifetime === null ? null : (float) $lifetime);
         return $this;
     }
 }

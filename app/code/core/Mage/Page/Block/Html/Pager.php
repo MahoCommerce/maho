@@ -302,7 +302,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     public function getFrameStart(): int
     {
         $this->_initFrame();
-        return $this->_frameStart;
+        return (int) $this->_frameStart;
     }
 
     /**
@@ -311,7 +311,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     public function getFrameEnd(): int
     {
         $this->_initFrame();
-        return $this->_frameEnd;
+        return (int) $this->_frameEnd;
     }
 
     /**

@@ -166,7 +166,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
         if ($collection && $value) {
             match ($column->getId()) {
                 'product_name' => $collection->addProductNameFilter($value),
-                'store' => $collection->addStoreFilter($value),
+                'store' => $collection->addStoreFilter((int) $value),
                 'days' => $collection->addDaysFilter($value),
                 default => $collection->addFieldToFilter($column->getIndex(), $column->getFilter()->getCondition()),
             };

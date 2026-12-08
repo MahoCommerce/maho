@@ -110,7 +110,7 @@ class Mage_Adminhtml_Sales_TransactionsController extends Mage_Adminhtml_Control
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'fetch' => Mage::getSingleton('admin/session')->isAllowed('sales/transactions/fetch'),
             default => Mage::getSingleton('admin/session')->isAllowed('sales/transactions'),

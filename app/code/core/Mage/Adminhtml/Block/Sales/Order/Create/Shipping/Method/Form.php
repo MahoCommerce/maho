@@ -105,7 +105,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
 
     public function getShippingPrice(?float $price, bool $flag): string
     {
-        return $this->getQuote()->getStore()->convertPrice(
+        return (string) $this->getQuote()->getStore()->convertPrice(
             Mage::helper('tax')->getShippingPrice(
                 $price,
                 $flag,

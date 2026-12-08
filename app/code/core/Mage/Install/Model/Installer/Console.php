@@ -186,7 +186,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     protected function _checkFlag(string|true|null $value): bool
     {
         return ($value == 1)
-            || preg_match('/^(yes|y|true)$/i', $value);
+            || preg_match('/^(yes|y|true)$/i', (string) $value);
     }
 
     /**
@@ -245,8 +245,8 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
             'unsecure_base_url'   => $this->_args['url'],
             'secure_base_url'     => $this->_args['secure_base_url'],
             'use_secure_admin'    => $this->_checkFlag($this->_args['use_secure_admin']),
-            'session_save'        => $this->_checkSessionSave($this->_args['session_save']),
-            'admin_frontname'     => $this->_checkAdminFrontname($this->_args['admin_frontname']),
+            'session_save'        => $this->_checkSessionSave((string) $this->_args['session_save']),
+            'admin_frontname'     => $this->_checkAdminFrontname((string) $this->_args['admin_frontname']),
         ]);
 
         /**
@@ -395,7 +395,7 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
         }
         if (is_null($url)) {
             $url = preg_replace('/install\.php/i', '', Mage::getBaseUrl());
-            $url = preg_replace('/\/\/$/', '/', $url);
+            $url = preg_replace('/\/\/$/', '/', (string) $url);
         }
         header('Location: ' . $url);
         return false;

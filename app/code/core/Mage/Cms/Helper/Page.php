@@ -26,7 +26,8 @@ class Mage_Cms_Helper_Page extends Mage_Core_Helper_Abstract
      */
     public function renderPage(Mage_Core_Controller_Front_Action $action, int|string|null $pageId = null): bool
     {
-        return $this->_renderPage($action, $pageId);
+        return $this->_renderPage($action, $pageId === null ? null : (string) $pageId);
+
     }
 
     /**

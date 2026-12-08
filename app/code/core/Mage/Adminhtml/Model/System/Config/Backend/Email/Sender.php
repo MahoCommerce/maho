@@ -18,8 +18,9 @@ class Mage_Adminhtml_Model_System_Config_Backend_Email_Sender extends Mage_Core_
     #[\Override]
     protected function _beforeSave(): static
     {
-        $value = $this->getValue();
-        if (!preg_match("/^[\S ]+$/", $value)) {
+        $value = (string) $this->getValue();
+        if (!preg_match(
+"/^[\S ]+$/", $value)) {
             Mage::throwException(Mage::helper('adminhtml')->__('Invalid sender name "%s". Please use only visible characters and spaces.', $value));
         }
 
