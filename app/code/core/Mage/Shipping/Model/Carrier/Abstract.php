@@ -555,7 +555,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Log debug data to file
      *
-     * @param array<mixed>|string $debugData
+     * @param array<string, mixed>|string $debugData
      */
     protected function _debug(array|string $debugData): void
     {
@@ -576,7 +576,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
 
     /**
      * Used to call debug method from not Payment Method context
-     * @param array<mixed>|string $debugData
+     * @param array<string, mixed>|string $debugData
      */
     public function debugData(array|string $debugData): void
     {

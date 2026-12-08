@@ -14,7 +14,7 @@
 class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
 {
     /**
-     * @var array<mixed>
+     * @var array<string, string>
      */
     protected array $_filtersMap = [
         'product_id' => 'entity_id',
@@ -23,7 +23,7 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     ];
 
     /**
-     * @var array<mixed>
+     * @var list<string>
      */
     protected array $_defaultProductAttributeList = [
         'type_id',
@@ -66,10 +66,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Retrieve list of products with basic info (id, sku, type, set, name)
-     *
-     * @param string|int $store
      */
-    public function items(array|object|null $filters = null, mixed $store = null): array
+    public function items(array|object|null $filters = null, int|string|null $store = null): array
     {
         $collection = Mage::getModel('catalog/product')->getCollection()
             ->setStoreId($this->_getStoreId($store))
@@ -103,12 +101,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Retrieve product info
      *
-     * @param int|string $productId
-     * @param string|int $store
      * @param array      $attributes
-     * @param string     $identifierType
      */
-    public function info(mixed $productId, mixed $store = null, mixed $attributes = null, mixed $identifierType = null): array
+    public function info(int|string $productId, int|string|null $store = null, mixed $attributes = null, ?string $identifierType = null): array
     {
         // make sku flag case-insensitive
         if (!empty($identifierType)) {
@@ -140,13 +135,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Create new product.
      *
-     * @param string $type
-     * @param int $set
-     * @param string $sku
      * @param array $productData
-     * @param string $store
      */
-    public function create(mixed $type, mixed $set, mixed $sku, mixed $productData, mixed $store = null): int
+    public function create(string $type, int $set, string $sku, mixed $productData, ?string $store = null): int
     {
         if (!$type || !$set || !$sku) {
             $this->_fault('data_invalid');
@@ -290,13 +281,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Update product special price
-     *
-     * @param float $specialPrice
-     * @param string $fromDate
-     * @param string $toDate
-     * @param string|int $store
      */
-    public function setSpecialPrice(int|string $productId, mixed $specialPrice = null, mixed $fromDate = null, mixed $toDate = null, mixed $store = null): bool
+    public function setSpecialPrice(int|string $productId, ?float $specialPrice = null, ?string $fromDate = null, ?string $toDate = null, int|string|null $store = null): bool
     {
         return $this->update($productId, [
             'special_price'     => $specialPrice,
@@ -307,10 +293,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Retrieve product special price
-     *
-     * @param string|int $store
      */
-    public function getSpecialPrice(int|string $productId, mixed $store = null): array
+    public function getSpecialPrice(int|string $productId, int|string|null $store = null): array
     {
         $product = $this->_getProduct($productId, $store);
 
@@ -324,10 +308,9 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Delete product
      *
-     * @param int|string $productId
      * @throws Mage_Api_Exception
      */
-    public function delete(mixed $productId, ?string $identifierType = null): bool
+    public function delete(int|string $productId, ?string $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, null, $identifierType);
 
@@ -342,11 +325,8 @@ class Mage_Catalog_Model_Product_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Get list of additional attributes which are not in default create/update list
-     *
-     * @param  string $productType
-     * @param  int $attributeSetId
      */
-    public function getAdditionalAttributes(mixed $productType, mixed $attributeSetId): array
+    public function getAdditionalAttributes(string $productType, int $attributeSetId): array
     {
         $this->_checkProductTypeExists($productType);
         $this->_checkProductAttributeSet($attributeSetId);

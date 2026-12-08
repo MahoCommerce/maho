@@ -107,7 +107,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set store ids
      *
-     * @param array<mixed>|int|null $storeIds (null, int|string, array, array may contain null)
+     * @param array<int|string|null>|int|null $storeIds (null, int|string, array, array may contain null)
      */
     public function addStoreFilter(array|int|null $storeIds): static
     {

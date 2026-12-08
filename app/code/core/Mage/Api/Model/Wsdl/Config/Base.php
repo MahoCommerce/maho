@@ -66,10 +66,7 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
         return $template->filter($text);
     }
 
-    /**
-     * @param string $file
-     */
-    public function addLoadedFile(mixed $file): static
+    public function addLoadedFile(string $file): static
     {
         if (!in_array($file, $this->_loadedFiles)) {
             $this->_loadedFiles[] = $file;

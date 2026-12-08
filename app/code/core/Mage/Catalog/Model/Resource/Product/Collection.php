@@ -299,7 +299,7 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     /**
      * Add collection filters by identifiers
      *
-     * @param array<mixed>|float|int|string|null $productId
+     * @param array<int|string>|float|int|string|null $productId
      */
     public function addIdFilter(array|float|int|string|null $productId, bool $exclude = false): static
     {

@@ -700,7 +700,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
      * Returns node found by the $path and scope info
      *
      * @return Mage_Core_Model_Config_Element|false
-     * @param array<mixed>|string|null $path
+     * @param array<string>|string|null $path
      */
     #[\Override]
     public function getNode(array|string|null $path = null, ?string $scope = '', int|string|null $scopeCode = null): \Maho\Simplexml\Element|false

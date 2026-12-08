@@ -421,7 +421,7 @@ class Maho_Paypal_Model_Api_Client
     }
 
     /**
-     * @return array<mixed>
+     * @return array<string, mixed>
      * @throws Maho_Paypal_Model_Api_Exception When PayPal answers with an error status
      */
     protected function _decodeResponse(ApiResponse $response, string $operation): array

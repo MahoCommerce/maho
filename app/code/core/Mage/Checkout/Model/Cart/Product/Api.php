@@ -22,11 +22,9 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
     }
 
     /**
-     * @param  int $quoteId
      * @param  array $productsData
-     * @param  string|int $store
      */
-    public function add(mixed $quoteId, mixed $productsData, mixed $store = null): bool
+    public function add(int $quoteId, mixed $productsData, int|string|null $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -74,11 +72,9 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
     }
 
     /**
-     * @param  int $quoteId
      * @param  array $productsData
-     * @param  string|int $store
      */
-    public function update(mixed $quoteId, mixed $productsData, mixed $store = null): bool
+    public function update(int $quoteId, mixed $productsData, int|string|null $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -130,11 +126,9 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
     }
 
     /**
-     * @param  int $quoteId
      * @param  array $productsData
-     * @param  string|int $store
      */
-    public function remove(mixed $quoteId, mixed $productsData, mixed $store = null): bool
+    public function remove(int $quoteId, mixed $productsData, int|string|null $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -186,11 +180,7 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
         return true;
     }
 
-    /**
-     * @param  int $quoteId
-     * @param  string|int $store
-     */
-    public function items(mixed $quoteId, mixed $store = null): array
+    public function items(int $quoteId, int|string|null $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
         if (empty($store)) {
@@ -219,11 +209,9 @@ class Mage_Checkout_Model_Cart_Product_Api extends Mage_Checkout_Model_Api_Resou
     }
 
     /**
-     * @param  int $quoteId
      * @param  array $productsData
-     * @param  string|int $store
      */
-    public function moveToCustomerQuote(mixed $quoteId, mixed $productsData, mixed $store = null): bool
+    public function moveToCustomerQuote(int $quoteId, mixed $productsData, int|string|null $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
 

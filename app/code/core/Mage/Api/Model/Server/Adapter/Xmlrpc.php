@@ -90,12 +90,9 @@ class Mage_Api_Model_Server_Adapter_Xmlrpc extends \Maho\DataObject implements M
 
     /**
      * Dispatch webservice fault
-     *
-     * @param int $code
-     * @param string $message
      */
     #[\Override]
-    public function fault(mixed $code, mixed $message): never
+    public function fault(int $code, string $message): never
     {
         throw new Laminas\XmlRpc\Server\Exception\RuntimeException($message, $code);
     }

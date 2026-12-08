@@ -71,8 +71,8 @@ class Mage_Catalog_Helper_Image extends Mage_Core_Helper_Abstract implements \St
     /**
      * Replace each deprecated role or attribute in $types with the attribute that replaces it.
      *
-     * @param array<mixed> $types
-     * @return list<mixed>
+     * @param array<string> $types
+     * @return list<string>
      */
     public static function mapDeprecatedRoles(array $types): array
     {

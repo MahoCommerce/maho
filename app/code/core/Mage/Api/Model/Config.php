@@ -115,9 +115,8 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      * Load Acl resources from config
      *
      * @param Mage_Core_Model_Config_Element $resource
-     * @param string $parentName
      */
-    public function loadAclResources(Mage_Api_Model_Acl $acl, mixed $resource = null, mixed $parentName = null): static
+    public function loadAclResources(Mage_Api_Model_Acl $acl, mixed $resource = null, ?string $parentName = null): static
     {
         $resourceName = null;
         if (is_null($resource)) {

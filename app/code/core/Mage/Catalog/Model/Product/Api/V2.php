@@ -16,13 +16,10 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Retrieve product info
      *
-     * @param int|string $productId
-     * @param string|int $store
      * @param stdClass   $attributes
-     * @param string     $identifierType
      */
     #[\Override]
-    public function info(mixed $productId, mixed $store = null, mixed $attributes = null, mixed $identifierType = null): array
+    public function info(int|string $productId, int|string|null $store = null, mixed $attributes = null, ?string $identifierType = null): array
     {
         // make sku flag case-insensitive
         if (!empty($identifierType)) {
@@ -79,14 +76,10 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Create new product.
      *
-     * @param string $type
-     * @param int $set
-     * @param string $sku
      * @param array|stdClass $productData
-     * @param string $store
      */
     #[\Override]
-    public function create(mixed $type, mixed $set, mixed $sku, mixed $productData, mixed $store = null): int
+    public function create(string $type, int $set, string $sku, mixed $productData, ?string $store = null): int
     {
         if (!$type || !$set || !$sku || !is_object($productData)) {
             $this->_fault('data_invalid');
@@ -173,11 +166,9 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Update multiple products information at once
      *
-     * @param string|int $store
-     * @param string     $identifierType
      * @return true|void
      */
-    public function multiUpdate(array|\stdClass $productIds, array|\stdClass $productData, mixed $store = null, mixed $identifierType = null): bool
+    public function multiUpdate(array|\stdClass $productIds, array|\stdClass $productData, int|string|null $store = null, ?string $identifierType = null): bool
     {
         if (count($productIds) != count($productData)) {
             $this->_fault('multi_update_not_match');
@@ -284,20 +275,16 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Update product special priceim
      *
-     * @param float $specialPrice
-     * @param string $fromDate
-     * @param string $toDate
-     * @param string|int $store
      * @param ?string $identifierType OPTIONAL If 'sku' - search product by SKU, if any except for NULL - search by ID,
      *                                        otherwise - try to determine identifier type automatically
      */
     #[\Override]
     public function setSpecialPrice(
         string|int $productId,
-        mixed $specialPrice = null,
-        mixed $fromDate = null,
-        mixed $toDate = null,
-        mixed $store = null,
+        ?float $specialPrice = null,
+        ?string $fromDate = null,
+        ?string $toDate = null,
+        int|string|null $store = null,
         ?string $identifierType = null,
     ): bool {
         $obj = new stdClass();

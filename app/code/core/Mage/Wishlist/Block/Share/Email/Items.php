@@ -37,7 +37,7 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Product View URL
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
     public function getProductUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product, array $additional = []): string
@@ -49,7 +49,7 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve URL for add product to shopping cart
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
     public function getAddToCartUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
@@ -86,7 +86,7 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve URL for add product to shopping cart with or without Form Key
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
     public function getAddToCartUrlCustom(?Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string

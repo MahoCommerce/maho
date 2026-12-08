@@ -336,7 +336,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve store name with website and website store
      *
-     * @param  int|array<mixed> $storeId
+     * @param  int|array<int|string> $storeId
      **/
     public function getStoreNameWithWebsite(array|int $storeId): string
     {
@@ -419,7 +419,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     /**
      * Retrieve store path with website and website store
      *
-     * @param  int|array<mixed> $storeId
+     * @param  int|array<int|string> $storeId
      **/
     public function getStoreNamePath(array|int $storeId): string
     {

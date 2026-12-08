@@ -109,10 +109,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Retrieve full order information
-     *
-     * @param string $orderIncrementId
      */
-    public function info(mixed $orderIncrementId): array
+    public function info(string $orderIncrementId): array
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -151,13 +149,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Add comment to order
-     *
-     * @param string $orderIncrementId
-     * @param string $status
-     * @param string $comment
-     * @param bool $notify
      */
-    public function addComment(mixed $orderIncrementId, mixed $status, mixed $comment = '', mixed $notify = false): bool
+    public function addComment(string $orderIncrementId, string $status, string $comment = '', bool $notify = false): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 
@@ -221,10 +214,8 @@ class Mage_Sales_Model_Order_Api extends Mage_Sales_Model_Api_Resource
 
     /**
      * Cancel order
-     *
-     * @param string $orderIncrementId
      */
-    public function cancel(mixed $orderIncrementId): bool
+    public function cancel(string $orderIncrementId): bool
     {
         $order = $this->_initOrder($orderIncrementId);
 

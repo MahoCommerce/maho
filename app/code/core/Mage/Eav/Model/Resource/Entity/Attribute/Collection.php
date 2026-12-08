@@ -93,7 +93,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Collection extends Mage_Core_Mode
     /**
      * Specify attribute set filter
      *
-     * @param int|array<mixed> $setId
+     * @param int|array<int|string> $setId
      */
     public function setAttributeSetFilter(array|int|string|null $setId): static
     {

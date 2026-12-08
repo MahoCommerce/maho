@@ -95,7 +95,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     }
 
     /**
-     * @return string|bool|array<mixed>
+     * @return string|bool|array<string>
      */
     public function getIndexOptionText(int|string|null $value): array|bool|string
     {

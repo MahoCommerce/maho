@@ -1432,7 +1432,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get attribute text by its code
      *
-     * @return string|array<mixed>
+     * @return string|array<string>
      */
     public function getAttributeText(?string $attributeCode): array|false|string
     {

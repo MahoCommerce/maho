@@ -96,10 +96,9 @@ class Mage_Api2_Model_Dispatcher
     /**
      * Get correct version of the resource model
      *
-     * @param string $resourceType
      * @throws Mage_Api2_Exception
      */
-    public function getVersion(mixed $resourceType, bool|string $requestedVersion): int
+    public function getVersion(string $resourceType, bool|string $requestedVersion): int
     {
         if ($requestedVersion !== false && !preg_match('/^[1-9]\d*$/', $requestedVersion)) {
             throw new Mage_Api2_Exception(

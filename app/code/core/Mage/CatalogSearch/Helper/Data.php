@@ -133,7 +133,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      * Return the text $text without the characters that a search cannot use, and not longer than the maximum
      * length. A request parameter can be an array: the result is then an empty string.
      *
-     * @param array<mixed>|string|null $text
+     * @param array<string>|string|null $text
      */
     protected function _cleanQueryText(array|string|null $text): string
     {

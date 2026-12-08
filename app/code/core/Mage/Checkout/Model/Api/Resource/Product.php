@@ -23,10 +23,8 @@ class Mage_Checkout_Model_Api_Resource_Product extends Mage_Checkout_Model_Api_R
      * Return loaded product instance
      *
      * @param  int|string $productId (SKU or ID)
-     * @param  int|string $store
-     * @param  string $identifierType
      */
-    protected function _getProduct(mixed $productId, mixed $store = null, mixed $identifierType = null): Mage_Catalog_Model_Product
+    protected function _getProduct(int|string $productId, int|string|null $store = null, ?string $identifierType = null): Mage_Catalog_Model_Product
     {
         return Mage::helper('catalog/product')->getProduct(
             $productId,

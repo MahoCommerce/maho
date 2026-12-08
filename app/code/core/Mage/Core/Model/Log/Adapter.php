@@ -86,8 +86,8 @@ class Mage_Core_Model_Log_Adapter
     /**
      * Recursive filter data by private conventions
      *
-     * @param array<mixed>|null $debugData
-     * @return array<mixed>|null
+     * @param array<string, mixed>|null $debugData
+     * @return array<string, mixed>|null
      */
     protected function _filterDebugData(?array $debugData): ?array
     {

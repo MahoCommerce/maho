@@ -68,7 +68,7 @@ class Mage_Core_Model_Resource_Website_Collection extends Mage_Core_Model_Resour
     /**
      * Add website filter to collection
      *
-     * @param int|array<mixed> $ids|array
+     * @param int|array<int|string> $ids
      */
     public function addIdFilter(array|int|null $ids): static
     {

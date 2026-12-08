@@ -223,7 +223,7 @@ class Db extends Collection
     /**
      * Add select order
      *
-     * @param   array<mixed>|string|null $field
+     * @param   array<string>|string|null $field
      */
     #[\Override]
     public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static

@@ -135,10 +135,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * End web service session
-     *
-     * @param string $sessionId
      */
-    public function endSession(mixed $sessionId): stdClass|true
+    public function endSession(string $sessionId): stdClass|true
     {
         $this->_startSession($sessionId);
         $this->_getSession()->clear();
@@ -155,11 +153,8 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
 
     /**
      * Login user and Retrieve session id
-     *
-     * @param string $username
-     * @param string $apiKey
      */
-    public function login(#[\SensitiveParameter] mixed $username, #[\SensitiveParameter] mixed $apiKey = null): stdClass|string|null
+    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] ?string $apiKey = null): stdClass|string|null
     {
         if (!is_string($username) || $username === '' || !is_string($apiKey) || $apiKey === '') {
             $this->_fault('invalid_request_param');
@@ -179,11 +174,10 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
     /**
      * Call resource functionality
      *
-     * @param string $sessionId
      * @param array  $args
      * @return mixed|void
      */
-    public function call(mixed $sessionId, string $apiPath, mixed $args = []): mixed
+    public function call(string $sessionId, string $apiPath, mixed $args = []): mixed
     {
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);

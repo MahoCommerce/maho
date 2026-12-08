@@ -36,7 +36,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
      * EUR-based rates from a decoded service response, or null when the response reports an
      * error (the reason having been pushed onto the message stack).
      *
-     * @param array<mixed> $response The decoded JSON body of the service
+     * @param array<string, mixed> $response The decoded JSON body of the service
      * @return array<string, mixed>|null The rates by currency code, as the service sent them
      */
     abstract protected function _extractRates(array $response): ?array;
@@ -162,7 +162,7 @@ abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Direct
     /**
      * Get response from external service
      *
-     * @return array<mixed>
+     * @return array<string, mixed>
      */
     protected function _getServiceResponse(string $url, int $retry = 0): array
     {

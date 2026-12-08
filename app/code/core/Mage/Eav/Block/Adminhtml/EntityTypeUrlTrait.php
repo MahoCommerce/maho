@@ -13,7 +13,7 @@ declare(strict_types=1);
 trait Mage_Eav_Block_Adminhtml_EntityTypeUrlTrait
 {
     /**
-     * @param array<mixed> $params The route parameters, such as _query, _secure or _store
+     * @param array<string, mixed> $params The route parameters, such as _query, _secure or _store
      */
     #[\Override]
     public function getUrl(?string $route = '', array $params = []): string

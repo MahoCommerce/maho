@@ -27,19 +27,15 @@ class Mage_Sales_Model_Order_Shipment_Api_V2 extends Mage_Sales_Model_Order_Ship
     /**
      * Create new shipment for order
      *
-     * @param string $orderIncrementId
      * @param array $itemsQty
-     * @param string $comment
-     * @param bool $notifyCustomer
-     * @param bool $includeComment
      */
     #[\Override]
     public function create(
-        mixed $orderIncrementId,
+        string $orderIncrementId,
         mixed $itemsQty = [],
-        mixed $comment = null,
-        mixed $notifyCustomer = false,
-        mixed $includeComment = false,
+        ?string $comment = null,
+        bool $notifyCustomer = false,
+        bool $includeComment = false,
     ): ?string {
         $order = Mage::getModel('sales/order')->loadByIncrementId($orderIncrementId);
         $itemsQty = $this->_prepareItemQtyData($itemsQty);

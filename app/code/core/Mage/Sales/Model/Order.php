@@ -1881,7 +1881,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * @return array<mixed>
+     * @return list<array<string, mixed>>
      */
     public function getFullTaxInfo(): array
     {

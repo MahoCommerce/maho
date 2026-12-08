@@ -43,10 +43,9 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
     /**
      * Add message to response
      *
-     * @param string $code
      * return Mage_Api2_Model_Response
      */
-    public function addMessage(string $message, mixed $code, array $params = [], string $type = self::MESSAGE_TYPE_ERROR): static
+    public function addMessage(string $message, string $code, array $params = [], string $type = self::MESSAGE_TYPE_ERROR): static
     {
         $params['message'] = $message;
         $params['code'] = $code;

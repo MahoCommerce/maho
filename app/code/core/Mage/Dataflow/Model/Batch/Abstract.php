@@ -27,7 +27,7 @@ abstract class Mage_Dataflow_Model_Batch_Abstract extends Mage_Core_Model_Abstra
      * Set batch data
      * automatic convert to serialize data
      *
-     * @param array<mixed> $data
+     * @param array<string, mixed> $data
      */
     public function setBatchData(array $data): static
     {
@@ -46,7 +46,7 @@ abstract class Mage_Dataflow_Model_Batch_Abstract extends Mage_Core_Model_Abstra
      * Retrieve batch data
      * return unserialize data
      *
-     * @return array<mixed>
+     * @return array<string, mixed>
      */
     public function getBatchData(): array
     {

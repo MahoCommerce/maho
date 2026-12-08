@@ -148,10 +148,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Get user's name
-     *
-     * @param string $separator
      */
-    public function getName(mixed $separator = ' '): string
+    public function getName(string $separator = ' '): string
     {
         return $this->getFirstname() . $separator . $this->getLastname();
     }

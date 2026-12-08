@@ -20,24 +20,18 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
 
     /**
      * Manage Stock flag
-     *
-     * @var bool|array<mixed>
      */
-    protected array|bool|string|null $_isConfigManageStock = null;
+    protected bool $_isConfigManageStock = false;
 
     /**
-     * Backorders
-     *
-     * @var bool|array<mixed>
+     * Backorders mode, one of the Mage_CatalogInventory_Model_Stock::BACKORDERS_* constants
      */
-    protected array|bool|string|null $_isConfigBackorders = null;
+    protected int $_isConfigBackorders = 0;
 
     /**
      * Minimum quantity allowed in shopping card
-     *
-     * @var int|array<mixed>
      */
-    protected array|int|string|null $_configMinQty = null;
+    protected float $_configMinQty = 0.0;
 
     /**
      * Product types that could have quantities
@@ -49,7 +43,7 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     /**
      * Notify for quantity below _configNotifyStockQty value
      */
-    protected ?string $_configNotifyStockQty = null;
+    protected float $_configNotifyStockQty = 0.0;
 
     /**
      * Catalog Inventory Stock instance
@@ -187,16 +181,10 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     protected function _initConfig(): void
     {
         if (!$this->_isConfig) {
-            $configMap = [
-                '_isConfigManageStock'  => Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MANAGE_STOCK,
-                '_isConfigBackorders'   => Mage_CatalogInventory_Model_Stock_Item::XML_PATH_BACKORDERS,
-                '_configMinQty'         => Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_QTY,
-                '_configNotifyStockQty' => Mage_CatalogInventory_Model_Stock_Item::XML_PATH_NOTIFY_STOCK_QTY,
-            ];
-
-            foreach ($configMap as $field => $const) {
-                $this->$field = Mage::getStoreConfig($const);
-            }
+            $this->_isConfigManageStock = Mage::getStoreConfigFlag(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MANAGE_STOCK);
+            $this->_isConfigBackorders = (int) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_BACKORDERS);
+            $this->_configMinQty = (float) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_MIN_QTY);
+            $this->_configNotifyStockQty = (float) Mage::getStoreConfig(Mage_CatalogInventory_Model_Stock_Item::XML_PATH_NOTIFY_STOCK_QTY);
 
             $this->_isConfig = true;
             $this->_stock = Mage::getModel('cataloginventory/stock');
@@ -225,12 +213,12 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
             . ' AND is_in_stock = 1'
             . ' AND ((use_config_manage_stock = 1 AND 1 = %2$d) OR (use_config_manage_stock = 0 AND manage_stock = 1))'
             . ' AND ((use_config_backorders = 1 AND %3$d = %4$d) OR (use_config_backorders = 0 AND backorders = %3$d))'
-            . ' AND ((use_config_min_qty = 1 AND qty <= %5$d) OR (use_config_min_qty = 0 AND qty <= min_qty))'
+            . ' AND ((use_config_min_qty = 1 AND qty <= %5$F) OR (use_config_min_qty = 0 AND qty <= min_qty))'
             . ' AND product_id IN (%6$s)',
             $this->_stock->getId(),
             (int) $this->_isConfigManageStock,
             Mage_CatalogInventory_Model_Stock::BACKORDERS_NO,
-            (int) $this->_isConfigBackorders,
+            $this->_isConfigBackorders,
             $this->_configMinQty,
             $select->assemble(),
         );
@@ -258,7 +246,7 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
             . ' AND is_in_stock = 0'
             . ' AND stock_status_changed_auto = 1'
             . ' AND ((use_config_manage_stock = 1 AND 1 = %2$d) OR (use_config_manage_stock = 0 AND manage_stock = 1))'
-            . ' AND ((use_config_min_qty = 1 AND qty > %3$d) OR (use_config_min_qty = 0 AND qty > min_qty))'
+            . ' AND ((use_config_min_qty = 1 AND qty > %3$F) OR (use_config_min_qty = 0 AND qty > min_qty))'
             . ' AND product_id IN (%4$s)',
             $this->_stock->getId(),
             (int) $this->_isConfigManageStock,
@@ -312,13 +300,13 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
         $adapter = $collection->getSelect()->getAdapter();
         $qtyIf = $adapter->getCheckSql(
             'invtr.use_config_notify_stock_qty',
-            $this->_configNotifyStockQty,
+            (string) $this->_configNotifyStockQty,
             'invtr.notify_stock_qty',
         );
         $conditions = [
             [
                 $adapter->prepareSqlCondition('invtr.use_config_manage_stock', 1),
-                $adapter->prepareSqlCondition((string) $this->_isConfigManageStock, 1),
+                $adapter->prepareSqlCondition((string) (int) $this->_isConfigManageStock, 1),
                 $adapter->prepareSqlCondition('invtr.qty', ['lt' => $qtyIf]),
             ],
             [

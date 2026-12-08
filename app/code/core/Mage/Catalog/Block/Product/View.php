@@ -87,7 +87,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve url for direct adding product to cart
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      * @throws Exception
      */
     #[\Override]
@@ -195,7 +195,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve url for direct adding product to cart with or without Form Key
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      * @throws Exception
      */
     #[\Override]

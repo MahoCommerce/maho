@@ -26,10 +26,8 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
 
     /**
      * Retrieve rules by role
-     *
-     * @param string $id
      */
-    public function getByRoles(mixed $id): static
+    public function getByRoles(string $id): static
     {
         $this->getSelect()->where('role_id = ?', (int) $id);
         return $this;

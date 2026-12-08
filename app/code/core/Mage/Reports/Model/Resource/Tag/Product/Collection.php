@@ -89,7 +89,7 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
     }
 
     /**
-     * @param array<mixed>|string|null $attribute
+     * @param array<string>|string|null $attribute
      */
     #[\Override]
     public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static

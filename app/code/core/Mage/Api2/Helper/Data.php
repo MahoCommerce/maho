@@ -111,10 +111,9 @@ class Mage_Api2_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Get allowed attributes of a rule
      *
-     * @param string $resourceId
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operation
      */
-    public function getAllowedAttributes(string $userType, mixed $resourceId, string $operation): array
+    public function getAllowedAttributes(string $userType, string $resourceId, string $operation): array
     {
         /** @var Mage_Api2_Model_Resource_Acl_Filter_Attribute $resource */
         $resource = Mage::getResourceModel('api2/acl_filter_attribute');

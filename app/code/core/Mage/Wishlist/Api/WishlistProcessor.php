@@ -184,7 +184,7 @@ final class WishlistProcessor extends \Maho\ApiPlatform\Processor
      * Send the wishlist to $emails. Return a placeholder with the ID of the wishlist, because the operation
      * returns one resource.
      *
-     * @param array<mixed> $emails
+     * @param array<string> $emails
      * @param array<array-key, mixed> $fields the body, in which the CAPTCHA module finds its token
      */
     private function shareWishlist(array $emails, string $message, array $fields): WishlistItem

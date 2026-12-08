@@ -252,7 +252,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Set order to attribute
      *
-     * @param array<mixed>|string|null $attribute
+     * @param array<string>|string|null $attribute
      */
     #[\Override]
     public function setOrder(array|string|null $attribute, string $dir = 'DESC'): static

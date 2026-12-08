@@ -8,6 +8,8 @@
  * @package Mage_Api2
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -24,10 +26,8 @@ class Mage_Api2_Model_Resource_Acl_Global_Rule_Collection extends Mage_Core_Mode
 
     /**
      * Add filtering by role ID
-     *
-     * @param int $roleId
      */
-    public function addFilterByRoleId(mixed $roleId): static
+    public function addFilterByRoleId(int $roleId): static
     {
         $this->addFilter('role_id', $roleId, 'public');
         return $this;

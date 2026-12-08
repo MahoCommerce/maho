@@ -140,7 +140,7 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
     /**
      * Retrieve url for direct adding product to cart
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
     public function getAddToCartUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
@@ -193,7 +193,7 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
     /**
      * Retrieve url for direct adding product to cart with or without Form Key
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
     public function getAddToCartUrlCustom(?Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string

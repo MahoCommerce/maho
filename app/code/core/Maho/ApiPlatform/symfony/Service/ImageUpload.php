@@ -31,7 +31,7 @@ final class ImageUpload
      * for that file to $save. The temporary file is always deleted.
      *
      * @template T
-     * @param array<mixed> $body the request body
+     * @param array<string, mixed> $body the request body
      * @param list<string> $allowedExtensions the file extensions that the backend accepts
      * @param callable(\Mage_Core_Model_File_Uploader): T $save saves the file of the uploader
      * @return T the return value of $save

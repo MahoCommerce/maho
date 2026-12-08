@@ -219,7 +219,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
     }
 
     /**
-     * @param array<mixed> $params2
+     * @param array<string, mixed> $params2
      */
     #[\Override]
     public function getUrl(?string $params = '', array $params2 = []): string

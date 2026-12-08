@@ -15,10 +15,8 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
 {
     /**
      * Retrieve list of tags for specified product
-     *
-     * @param string|int $store
      */
-    public function items(int $productId, mixed $store = null): array
+    public function items(int $productId, int|string|null $store = null): array
     {
         $result = [];
         // fields list to return
@@ -122,11 +120,9 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Change existing tag information
      *
-     * @param int $tagId
      * @param array $data
-     * @param string|int $store
      */
-    public function update(mixed $tagId, mixed $data, mixed $store): bool
+    public function update(int $tagId, mixed $data, int|string $store): bool
     {
         $data = $this->_prepareDataForUpdate($data);
         $storeId = $this->_getStoreId($store);
@@ -165,10 +161,8 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
 
     /**
      * Remove existing tag
-     *
-     * @param int $tagId
      */
-    public function remove(mixed $tagId): bool
+    public function remove(int $tagId): bool
     {
         /** @var Mage_Tag_Model_Tag $tag */
         $tag = Mage::getModel('tag/tag')->load($tagId);

@@ -29,7 +29,7 @@ class Mage_Api2_Model_Resource_Acl_Global_Role extends Mage_Core_Model_Resource_
      * @param int $adminId Admin user id
      * @param int $roleId API2 role id
      */
-    public function saveAdminToRoleRelation(mixed $adminId, mixed $roleId): static
+    public function saveAdminToRoleRelation(int $adminId, int $roleId): static
     {
         if (Mage_Api2_Model_Acl_Global_Role::ROLE_GUEST_ID == $roleId
             || Mage_Api2_Model_Acl_Global_Role::ROLE_CUSTOMER_ID == $roleId

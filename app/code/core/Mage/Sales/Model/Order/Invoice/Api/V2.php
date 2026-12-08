@@ -16,14 +16,10 @@ class Mage_Sales_Model_Order_Invoice_Api_V2 extends Mage_Sales_Model_Order_Invoi
     /**
      * Create new invoice for order
      *
-     * @param string $invoiceIncrementId
      * @param array $itemsQty
-     * @param string $comment
-     * @param bool $notifyCustomer
-     * @param bool $includeComment
      */
     #[\Override]
-    public function create(mixed $invoiceIncrementId, mixed $itemsQty = [], mixed $comment = null, mixed $notifyCustomer = false, mixed $includeComment = false): ?string
+    public function create(string $invoiceIncrementId, mixed $itemsQty = [], ?string $comment = null, bool $notifyCustomer = false, bool $includeComment = false): ?string
     {
         $order = Mage::getModel('sales/order')->loadByIncrementId($invoiceIncrementId);
         $itemsQty = $this->_prepareItemQtyData($itemsQty);

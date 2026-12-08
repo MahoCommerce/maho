@@ -303,7 +303,7 @@ class Mage_Adminhtml_Controller_Action extends Mage_Core_Controller_Varien_Actio
      *
      * @param ?string $password - current password
      *
-     * @return array<mixed>|true - returns true or array of errors
+     * @return list<string>|true - returns true or array of errors
      */
     protected function _validateCurrentPassword(#[\SensitiveParameter] ?string $password): array|true
     {

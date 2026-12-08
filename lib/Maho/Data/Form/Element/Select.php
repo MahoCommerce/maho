@@ -70,7 +70,7 @@ class Select extends AbstractElement
 
     /**
      * @param array<string, mixed> $option
-     * @param string|array<mixed> $selected
+     * @param string|array<int|string> $selected
      */
     protected function _optionToHtml(?array $option, string|array $selected): string
     {

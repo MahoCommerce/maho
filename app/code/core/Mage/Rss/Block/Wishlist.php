@@ -174,7 +174,7 @@ class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Product View URL
      *
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
     public function getProductUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product, array $additional = []): string

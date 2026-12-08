@@ -132,7 +132,7 @@ class Multiselect extends AbstractElement
 
     /**
      * @param array<string, mixed> $option
-     * @param array<mixed> $selected
+     * @param array<int|string> $selected
      */
     protected function _optionToHtml(array|\Maho\DataObject|null $option, array $selected): string
     {

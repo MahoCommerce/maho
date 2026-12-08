@@ -233,7 +233,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Return codes of all product attributes currently used in promo rules for specified customer group and website
      *
-     * @return array<mixed>
+     * @return list<array<string, mixed>>
      */
     public function getActiveAttributes(?int $websiteId, int $customerGroupId): array
     {

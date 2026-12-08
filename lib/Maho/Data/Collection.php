@@ -411,7 +411,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Setting data for all collection items
      *
-     * @param   array<mixed>|int|string $key
+     * @param   array<string, mixed>|int|string $key
      */
     public function setDataToAll(array|int|string $key, mixed $value = null): static
     {
@@ -445,7 +445,7 @@ class Collection implements IteratorAggregate, Countable
     /**
      * Set select order
      *
-     * @param   string|array<mixed> $field
+     * @param   string|array<string> $field
      */
     public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
     {

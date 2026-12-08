@@ -89,7 +89,7 @@ class Config
      * Returns node found by the $path
      *
      * @see     Element::descend
-     * @param   string|array<mixed> $path
+     * @param   string|array<string> $path
      */
     public function getNode(array|string|null $path = null): Element|false
     {

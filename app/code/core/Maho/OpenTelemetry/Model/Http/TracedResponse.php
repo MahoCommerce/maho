@@ -93,7 +93,7 @@ class Maho_OpenTelemetry_Model_Http_TracedResponse implements ResponseInterface,
     }
 
     /**
-     * @return array<mixed>
+     * @return array<string, mixed>
      */
     #[\Override]
     public function toArray(bool $throw = true): array

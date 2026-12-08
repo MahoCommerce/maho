@@ -40,7 +40,7 @@ class Mage_ProductAlert_Model_Resource_Stock_Collection extends Mage_Core_Model_
     }
 
     /**
-     * @param array<mixed>|int|Mage_Core_Model_Website|string|null $website
+     * @param array<int|string>|int|Mage_Core_Model_Website|string|null $website
      */
     public function addWebsiteFilter(array|int|Mage_Core_Model_Website|string|null $website): static
     {

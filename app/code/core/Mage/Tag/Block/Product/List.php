@@ -26,7 +26,7 @@ class Mage_Tag_Block_Product_List extends Mage_Core_Block_Template
     }
 
     /**
-     * @return array<mixed>
+     * @return array<int|string, Mage_Core_Model_Abstract>
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getTags(): array

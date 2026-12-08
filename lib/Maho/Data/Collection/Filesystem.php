@@ -325,7 +325,7 @@ class Filesystem extends Collection
      * Set select order
      * Currently supports only sorting by one column
      *
-     * @param   array<mixed>|string|null $field
+     * @param   array<string>|string|null $field
      */
     #[\Override]
     public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
@@ -588,7 +588,7 @@ class Filesystem extends Collection
     /**
      * Callback method for 'in' fancy filter
      *
-     * @param array<mixed> $filterValue
+     * @param array<int|string> $filterValue
      * @param FileRow $row
      * @see addFieldToFilter()
      * @see addCallbackFilter()

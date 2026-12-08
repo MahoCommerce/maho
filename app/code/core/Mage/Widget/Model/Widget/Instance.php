@@ -496,7 +496,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      *
      * The admin form and _beforeSave() use this check, so that both skip or refuse the same entries.
      *
-     * @return array<mixed>|null the data of the page group, or null when the entry holds no data
+     * @return array<string, mixed>|null the data of the page group, or null when the entry holds no data
      * @throws Mage_Core_Exception when the entry is not valid
      */
     public function validatePageGroup(mixed $pageGroup): ?array
@@ -527,7 +527,7 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param array<mixed> $pageGroupData
+     * @param array<string, mixed> $pageGroupData
      * @throws Mage_Core_Exception
      */
     protected function _validatePageGroupData(string $code, array $pageGroupData): void

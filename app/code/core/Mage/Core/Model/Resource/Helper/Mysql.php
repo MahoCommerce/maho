@@ -233,7 +233,7 @@ class Mage_Core_Model_Resource_Helper_Mysql extends Mage_Core_Model_Resource_Hel
      * Add prepared column group_concat expression
      *
      * @param string $fieldAlias Field alias which will be added with column group_concat expression
-     * @param string|array<mixed> $fields
+     * @param string|array<string> $fields
      */
     public function addGroupConcatColumn(Maho\Db\Select $select, string $fieldAlias, array|string $fields, string $groupConcatDelimiter = ',', string $fieldsDelimiter = '', string $additionalWhere = ''): Maho\Db\Select
     {

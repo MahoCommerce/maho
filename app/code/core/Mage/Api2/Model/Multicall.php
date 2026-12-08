@@ -19,10 +19,8 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Multicall to subresources of specified resource
-     *
-     * @param string $parentResourceName
      */
-    public function call(string $parentResourceId, mixed $parentResourceName, Mage_Api2_Model_Request $parentCallRequest): Mage_Api2_Model_Response
+    public function call(string $parentResourceId, string $parentResourceName, Mage_Api2_Model_Request $parentCallRequest): Mage_Api2_Model_Response
     {
         $this->_parentResourceId = $parentResourceId;
         $this->_parentCallRequest = $parentCallRequest;

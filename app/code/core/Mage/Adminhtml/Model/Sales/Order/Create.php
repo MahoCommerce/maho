@@ -737,7 +737,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
      * $product can be either product id or product model
      * $config can be either buyRequest config, or just qty
      *
-     * @param \Maho\DataObject|array<mixed>|int|float|string|null $config
+     * @param \Maho\DataObject|array<string, mixed>|int|float|string|null $config
      */
     #[\Override]
     public function addProduct(Mage_Catalog_Model_Product|int $product, Maho\DataObject|array|string|int|float|null $config = 1): static
