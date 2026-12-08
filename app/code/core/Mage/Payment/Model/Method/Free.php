@@ -31,11 +31,9 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
 
     /**
      * Check whether method is available
-     *
-     * @param Mage_Sales_Model_Quote|null $quote
      */
     #[\Override]
-    public function isAvailable($quote = null): bool
+    public function isAvailable(?Mage_Sales_Model_Quote $quote = null): bool
     {
         return parent::isAvailable($quote) && !empty($quote)
             && Mage::app()->getStore()->roundPrice($quote->getGrandTotal()) == 0;
@@ -47,7 +45,6 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
      * isAvailable() runs only when the payment data is imported. The order can be placed later
      * without a new import, after the cart total went up.
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -69,11 +66,9 @@ class Mage_Payment_Model_Method_Free extends Mage_Payment_Model_Method_Abstract
 
     /**
      * Get config payment action, do nothing if status is pending
-     *
-     * @return string|null
      */
     #[\Override]
-    public function getConfigPaymentAction()
+    public function getConfigPaymentAction(): ?string
     {
         return $this->getConfigData('order_status') == 'pending' ? null : parent::getConfigPaymentAction();
     }

@@ -20,9 +20,6 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
      */
     protected ?Mage_Catalog_Model_Product_Option $_option = null;
 
-    /**
-     * Set Product object
-     */
     #[\Override]
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -30,31 +27,18 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
         return $this;
     }
 
-    /**
-     * Retrieve Product object
-     *
-     * @return Mage_Catalog_Model_Product
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->_product;
     }
 
-    /**
-     * Set option
-     */
     public function setOption(Mage_Catalog_Model_Product_Option $option): Mage_Catalog_Block_Product_View_Options_Abstract
     {
         $this->_option = $option;
         return $this;
     }
 
-    /**
-     * Get option
-     *
-     * @return Mage_Catalog_Model_Product_Option
-     */
-    public function getOption()
+    public function getOption(): ?Mage_Catalog_Model_Product_Option
     {
         return $this->_option;
     }
@@ -121,12 +105,9 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
     /**
      * Get price with including/excluding tax
      *
-     * @param float $price
-     * @param bool $includingTax
      * @throws Mage_Core_Model_Store_Exception
-     * @return float
      */
-    public function getPrice($price, $includingTax = null)
+    public function getPrice(float $price, ?bool $includingTax = null): float
     {
         if (!is_null($includingTax)) {
             $price = Mage::helper('tax')->getPrice($this->getProduct(), $price, true);
@@ -138,11 +119,8 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
 
     /**
      * Returns price converted to current currency rate
-     *
-     * @param float $price
-     * @return float
      */
-    public function getCurrencyPrice($price)
+    public function getCurrencyPrice(float $price): ?float
     {
         /** @var Mage_Core_Helper_Data $helper */
         $helper = $this->helper('core');

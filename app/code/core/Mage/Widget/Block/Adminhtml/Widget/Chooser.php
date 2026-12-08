@@ -27,20 +27,16 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Chooser source URL getter
-     *
-     * @return string
      */
-    public function getSourceUrl()
+    public function getSourceUrl(): ?string
     {
         return $this->_getData('source_url');
     }
 
     /**
      * Chooser form element getter
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
      */
-    public function getElement()
+    public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
         return $this->_getData('element');
     }
@@ -87,20 +83,16 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
 
     /**
      * Unique identifier for block that uses Chooser
-     *
-     * @return string
      */
-    public function getUniqId()
+    public function getUniqId(): ?string
     {
         return $this->_getData('uniq_id');
     }
 
     /**
      * Form element fieldset id getter for working with form in chooser
-     *
-     * @return string
      */
-    public function getFieldsetId()
+    public function getFieldsetId(): ?string
     {
         return $this->_getData('fieldset_id');
     }

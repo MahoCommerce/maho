@@ -14,7 +14,7 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
 
     /** The link of a notice from the message queue has no secret key: the grid only reads. */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected array $_publicActions = ['index'];
 
     /**
      * Dirty rules notice message
@@ -238,17 +238,11 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
         $this->_redirect('*/*');
     }
 
-    /**
-     * Set dirty rules notice message
-     */
     public function setDirtyRulesNoticeMessage(string $dirtyRulesNoticeMessage): void
     {
         $this->_dirtyRulesNoticeMessage = $dirtyRulesNoticeMessage;
     }
 
-    /**
-     * Get dirty rules notice message
-     */
     public function getDirtyRulesNoticeMessage(): string
     {
         $defaultMessage = Mage::helper('catalogrule')->__('There are rules that have been changed but were not applied. Please, click Apply Rules in order to see immediate effect in the catalog.');

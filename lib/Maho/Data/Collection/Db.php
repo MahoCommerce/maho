@@ -55,7 +55,7 @@ class Db extends Collection
      *
      * @var array<string, BindValue>
      */
-    protected $_bindParams = [];
+    protected array $_bindParams = [];
 
     /**
      * All collection data array
@@ -63,7 +63,7 @@ class Db extends Collection
      *
      * @var list<array<string, DbValue>>|null
      */
-    protected $_data = null;
+    protected ?array $_data = null;
 
     /**
      * Fields map for correlation names & real selected fields
@@ -92,11 +92,8 @@ class Db extends Collection
 
     /**
      * Add variable to bind list
-     *
-     * @param mixed $value
-     * @return $this
      */
-    public function addBindParam(string $name, $value): static
+    public function addBindParam(string $name, int|string|null $value): static
     {
         $this->_bindParams[$name] = $value;
         return $this;
@@ -119,8 +116,6 @@ class Db extends Collection
 
     /**
      * Specify collection objects id field name
-     *
-     * @return $this
      */
     protected function _setIdFieldName(string $fieldName): static
     {
@@ -128,23 +123,16 @@ class Db extends Collection
         return $this;
     }
 
-    /**
-     * Id field name getter
-     *
-     * @return string
-     */
-    public function getIdFieldName()
+    public function getIdFieldName(): ?string
     {
         return $this->_idFieldName;
     }
 
     /**
      * Get collection item identifier
-     *
-     * @return int|string|null
      */
     #[\Override]
-    protected function _getItemId(\Maho\DataObject $item)
+    protected function _getItemId(\Maho\DataObject $item): int|string|null
     {
         if ($field = $this->getIdFieldName()) {
             return $item->getData($field);
@@ -156,7 +144,6 @@ class Db extends Collection
      * Set database connection adapter
      *
      * @param AdapterInterface $conn
-     * @return $this
      */
     public function setConnection(\Maho\Db\Adapter\AdapterInterface|false $conn): static
     {
@@ -172,20 +159,13 @@ class Db extends Collection
 
     /**
      * Get Select instance
-     *
-     * @return Select
      */
-    public function getSelect()
+    public function getSelect(): ?Select
     {
         return $this->_select;
     }
 
-    /**
-     * Retrieve connection object
-     *
-     * @return AdapterInterface
-     */
-    public function getConnection()
+    public function getConnection(): ?AdapterInterface
     {
         return $this->_conn;
     }
@@ -220,7 +200,7 @@ class Db extends Collection
             $countSelect->reset(Select::GROUP);
             $countSelect->distinct(true);
             $group = $this->getSelect()->getPart(Select::GROUP);
-            $group = array_map(fn($identifier) => $this->getSelect()->getAdapter()->quoteIdentifier($identifier, true), $group);
+            $group = array_map(fn(Expr|string $identifier): string => $this->getSelect()->getAdapter()->quoteIdentifier($identifier, true), $group);
             $countSelect->columns('COUNT(DISTINCT ' . implode(', ', $group) . ')');
         } else {
             $countSelect->columns('COUNT(*)');
@@ -231,10 +211,8 @@ class Db extends Collection
 
     /**
      * Get sql select string or object
-     *
-     * @return  string|Select
      */
-    public function getSelectSql(bool $stringMode = false)
+    public function getSelectSql(bool $stringMode = false): Select|string|null
     {
         if ($stringMode) {
             return $this->_select->__toString();
@@ -245,20 +223,16 @@ class Db extends Collection
     /**
      * Add select order
      *
-     * @param   string $field
-     * @param   string $direction
-     * @return  $this
+     * @param   array<string>|string|null $field
      */
     #[\Override]
-    public function setOrder($field, $direction = self::SORT_ORDER_DESC)
+    public function setOrder(array|string|null $field, string $direction = self::SORT_ORDER_DESC): static
     {
         return $this->_setOrder($field, $direction);
     }
 
     /**
      * self::setOrder() alias
-     *
-     * @return $this
      */
     public function addOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
     {
@@ -267,8 +241,6 @@ class Db extends Collection
 
     /**
      * Add select order to the beginning
-     *
-     * @return $this
      */
     public function unshiftOrder(string $field, string $direction = self::SORT_ORDER_DESC): static
     {
@@ -277,8 +249,6 @@ class Db extends Collection
 
     /**
      * Add ORDERBY to the end or to the beginning
-     *
-     * @return $this
      */
     private function _setOrder(string $field, string $direction, bool $unshift = false): static
     {
@@ -301,8 +271,6 @@ class Db extends Collection
 
     /**
      * Render sql select conditions
-     *
-     * @return  $this
      */
     #[\Override]
     protected function _renderFilters(): static
@@ -352,9 +320,8 @@ class Db extends Collection
      *
      * @param   string|list<string> $field
      * @param   int|string|SqlCondition|null $condition
-     * @return  $this
      */
-    public function addFieldToFilter(string|array|null $field, $condition = null)
+    public function addFieldToFilter(string|array|null $field, array|int|string|null $condition = null): static
     {
         if (!is_array($field)) {
             $resultCondition = $this->_translateCondition($field, $condition);
@@ -378,10 +345,9 @@ class Db extends Collection
     /**
      * Build sql where condition part
      *
-     * @param   string $field
      * @param   int|string|SqlCondition|null $condition
      */
-    protected function _translateCondition(?string $field, $condition): string
+    protected function _translateCondition(?string $field, array|int|string|null $condition): string
     {
         $mappedField = $this->_getMappedField($field);
 
@@ -395,11 +361,8 @@ class Db extends Collection
 
     /**
      * Try to get mapped field name for filter to collection
-     *
-     * @param   string $field
-     * @return  string
      */
-    protected function _getMappedField($field)
+    protected function _getMappedField(?string $field): Expr|string
     {
         $mapper = $this->_getMapper();
 
@@ -413,8 +376,6 @@ class Db extends Collection
     }
 
     /**
-     * Retrieve mapper data
-     *
      * @return array<string, array<string, string|Expr>>|bool|null
      */
     protected function _getMapper(): array|bool|null
@@ -449,10 +410,10 @@ class Db extends Collection
      * If non matched - sequential array is expected and OR conditions
      * will be built using above mentioned structure
      *
-     * @param string $fieldName Field name must be already escaped with AdapterInterface::quoteIdentifier()
+     * @param Expr|string|null $fieldName Field name must be already escaped with AdapterInterface::quoteIdentifier()
      * @param integer|string|SqlCondition|null $condition
      */
-    protected function _getConditionSql($fieldName, $condition): string
+    protected function _getConditionSql(Expr|string|null $fieldName, array|int|string|null $condition): string
     {
         return $this->getConnection()->prepareSqlCondition($fieldName, $condition);
     }
@@ -464,8 +425,6 @@ class Db extends Collection
 
     /**
      * Render sql select orders
-     *
-     * @return  $this
      */
     #[\Override]
     protected function _renderOrders(): static
@@ -482,8 +441,6 @@ class Db extends Collection
 
     /**
      * Render sql select limit
-     *
-     * @return  $this
      */
     #[\Override]
     protected function _renderLimit(): static
@@ -497,13 +454,9 @@ class Db extends Collection
 
     /**
      * Set select distinct
-     *
-     * @param   bool $flag
-     *
-     * @return  $this
      */
     #[\Override]
-    public function distinct($flag): static
+    public function distinct(bool $flag): static
     {
         $this->_select->distinct($flag);
         return $this;
@@ -512,23 +465,15 @@ class Db extends Collection
     /**
      * Before load action
      *
-     * @return $this
+     * @phpstan-impure
      */
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         return $this;
     }
 
-    /**
-     * Load data
-     *
-     * @param   bool $printQuery
-     * @param   bool $logQuery
-     *
-     * @return  $this
-     */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -544,16 +489,14 @@ class Db extends Collection
         $data = $this->getData();
         $this->resetData();
 
-        if (is_array($data)) {
-            foreach ($data as $row) {
-                $item = $this->getNewEmptyItem();
-                if ($this->getIdFieldName()) {
-                    $item->setIdFieldName($this->getIdFieldName());
-                }
-                $item->addData($row);
-                $item->setDataChanges(false);
-                $this->addItem($item);
+        foreach ($data as $row) {
+            $item = $this->getNewEmptyItem();
+            if ($this->getIdFieldName()) {
+                $item->setIdFieldName($this->getIdFieldName());
             }
+            $item->addData($row);
+            $item->setDataChanges(false);
+            $this->addItem($item);
         }
 
         $this->_setIsLoaded();
@@ -572,7 +515,7 @@ class Db extends Collection
         $this->_fetchStmt ??= $this->getConnection()
             ->query($this->getSelect());
         $data = $this->_fetchStmt->fetch();
-        if (!empty($data) && is_array($data)) {
+        if (!empty($data)) {
             $item = $this->getNewEmptyItem();
             if ($this->getIdFieldName()) {
                 $item->setIdFieldName($this->getIdFieldName());
@@ -611,7 +554,7 @@ class Db extends Collection
      *
      * @return list<array<string, DbValue>>
      */
-    public function getData()
+    public function getData(): array
     {
         if ($this->_data === null) {
             $this->_renderFilters()
@@ -625,8 +568,6 @@ class Db extends Collection
 
     /**
      * Process loaded collection data
-     *
-     * @return $this
      */
     protected function _afterLoadData(): static
     {
@@ -635,8 +576,6 @@ class Db extends Collection
 
     /**
      * Reset loaded for collection data array
-     *
-     * @return $this
      */
     public function resetData(): static
     {
@@ -644,31 +583,20 @@ class Db extends Collection
         return $this;
     }
 
-    /**
-     * @return $this
-     */
-    protected function _afterLoad()
+    /** @phpstan-impure */
+    protected function _afterLoad(): static
     {
         return $this;
     }
 
-    /**
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
-     */
     #[\Override]
-    public function loadData($printQuery = false, $logQuery = false): static
+    public function loadData(bool $printQuery = false, bool $logQuery = false): static
     {
         return $this->load($printQuery, $logQuery);
     }
 
     /**
      * Print and/or log query
-     *
-     * @param   string $sql
-     *
-     * @return  $this
      */
     public function printLogQuery(bool $printQuery = false, bool $logQuery = false, ?string $sql = null): static
     {
@@ -684,18 +612,14 @@ class Db extends Collection
 
     /**
      * Add the FROM part to the select. A subclass that has a main table overrides this method.
-     *
-     * @return $this
      */
-    protected function _initSelect()
+    protected function _initSelect(): static
     {
         return $this;
     }
 
     /**
      * Reset collection
-     *
-     * @return $this
      */
     protected function _reset(): static
     {
@@ -710,10 +634,9 @@ class Db extends Collection
     /**
      * Fetch collection data
      *
-     * @param   Select|string $select
      * @return  list<array<string, DbValue>>
      */
-    protected function _fetchAll($select)
+    protected function _fetchAll(Select|string|null $select): array
     {
         if ($this->_canUseCache()) {
             $data = $this->_loadCache($select);
@@ -731,11 +654,8 @@ class Db extends Collection
 
     /**
      * Load cached data for select
-     *
-     * @param Select $select
-     * @return string|false
      */
-    protected function _loadCache($select)
+    protected function _loadCache(Select|string $select): string|false
     {
         $data = false;
         $object = $this->getCache();
@@ -749,10 +669,8 @@ class Db extends Collection
      * Save collection data to cache
      *
      * @param list<array<string, DbValue>> $data
-     * @param Select $select
-     * @return $this
      */
-    protected function _saveCache(array $data, $select): static
+    protected function _saveCache(array $data, Select|string $select): static
     {
         $object = $this->getCache();
         $object->save(serialize($data), $this->_getSelectCacheId($select), $this->_getCacheTags());
@@ -789,20 +707,15 @@ class Db extends Collection
      *
      * @return list<string>
      */
-    protected function _getCacheTags()
+    protected function _getCacheTags(): array
     {
         return $this->_cacheConf['tags'] ?? [];
     }
 
     /**
-     * Add filter to Map
-     *
-     * @param string $filter
      * @param string $group default 'fields'
-     *
-     * @return $this
      */
-    public function addFilterToMap($filter, string $alias, string $group = 'fields'): static
+    public function addFilterToMap(string $filter, string $alias, string $group = 'fields'): static
     {
         if (is_null($this->_map)) {
             $this->_map = [$group => []];

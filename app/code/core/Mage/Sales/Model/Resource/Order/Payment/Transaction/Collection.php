@@ -41,10 +41,8 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Payment ID filter
-     *
-     * @var int
      */
-    protected $_paymentId              = null;
+    protected ?int $_paymentId              = null;
 
     /**
      * Parent ID filter
@@ -99,8 +97,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Order ID filter setter
-     *
-     * @return $this
      */
     public function addOrderIdFilter(int $orderId): static
     {
@@ -111,11 +107,8 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
     /**
      * Payment ID filter setter
      * Can take either the integer id or the payment instance
-     *
-     * @param Mage_Sales_Model_Order_Payment|int $payment
-     * @return $this
      */
-    public function addPaymentIdFilter($payment): static
+    public function addPaymentIdFilter(Mage_Sales_Model_Order_Payment|int $payment): static
     {
         $id = $payment;
         if (is_object($payment)) {
@@ -127,8 +120,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Parent ID filter setter
-     *
-     * @return $this
      */
     public function addParentIdFilter(int $parentId): static
     {
@@ -159,8 +150,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
 
     /**
      * Prepare filters
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeLoad(): static
@@ -209,7 +198,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction_Collection extends Mag
      * Unserialize additional_information in each item
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         foreach ($this->_items as $item) {
             $this->getResource()->unserializeFields($item);

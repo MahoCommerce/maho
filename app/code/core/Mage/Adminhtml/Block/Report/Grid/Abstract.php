@@ -8,8 +8,10 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
- * @template TCollection of Mage_Sales_Model_Resource_Report_Collection_Abstract = Mage_Sales_Model_Resource_Report_Collection_Abstract
+ * @template TCollection of Mage_Reports_Model_Resource_Report_Collection_Abstract = Mage_Sales_Model_Resource_Report_Collection_Abstract
  * @phpstan-import-type GridColumnData from Mage_Adminhtml_Block_Widget_Grid_Column
  */
 class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Widget_Grid
@@ -210,7 +212,7 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     }
 
     #[\Override]
-    public function getCountTotals()
+    public function getCountTotals(): bool
     {
         if (!$this->getTotals()) {
             $filterData = $this->getFilterData();
@@ -277,10 +279,8 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
 
     /**
      * Get currency rate (base to given currency)
-     *
-     * @param string|Mage_Directory_Model_Currency $toCurrency
      */
-    public function getRate($toCurrency): ?float
+    public function getRate(Mage_Directory_Model_Currency|string|null $toCurrency): ?float
     {
         return Mage::helper('directory')->getRate(
             Mage::app()->getStore()->getBaseCurrencyCode(),
@@ -289,15 +289,13 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     }
 
     /**
-     * Add order status filter
-     *
-     * @param Mage_Sales_Model_Resource_Report_Collection_Abstract $collection
-     * @param \Maho\DataObject $filterData
-     * @return $this
+     * @param TCollection $collection
      */
-    protected function _addOrderStatusFilter($collection, $filterData): static
+    protected function _addOrderStatusFilter(Mage_Reports_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
     {
-        $collection->addOrderStatusFilter($filterData->getData('order_statuses'));
+        if ($collection instanceof Mage_Sales_Model_Resource_Report_Collection_Abstract) {
+            $collection->addOrderStatusFilter($filterData?->getData('order_statuses'));
+        }
         return $this;
     }
 
@@ -306,10 +304,8 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
      * Can be overridden in child classes if custom filter needed
      *
      * @param TCollection $collection
-     * @param \Maho\DataObject $filterData
-     * @return $this
      */
-    protected function _addCustomFilter($collection, $filterData): static
+    protected function _addCustomFilter(Mage_Reports_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
     {
         return $this;
     }

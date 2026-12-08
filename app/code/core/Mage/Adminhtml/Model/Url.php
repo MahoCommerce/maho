@@ -23,14 +23,13 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
 
     /**
      * Retrieve is secure mode for ULR logic
-     *
-     * @return bool
      */
     #[\Override]
-    public function getSecure()
+    public function getSecure(): ?bool
     {
         if ($this->hasData('secure_is_forced')) {
-            return $this->getData('secure');
+            $value = $this->getData('secure');
+            return $value === null ? null : (bool) $value;
         }
         return Mage::getStoreConfigFlag(Mage_Core_Model_Store::XML_PATH_SECURE_IN_ADMINHTML);
     }
@@ -98,11 +97,8 @@ class Mage_Adminhtml_Model_Url extends Mage_Core_Model_Url
      *
      * $formKey overrides the current session's form key as the salt; pass it to mint a key
      * for a different session (e.g. tests deep-linking with a browser session's form key).
-     *
-     * @param string $controller Controller name
-     * @param string $action Action name
      */
-    public function getSecretKey($controller = null, $action = null, ?string $formKey = null): string
+    public function getSecretKey(?string $controller = null, ?string $action = null, ?string $formKey = null): string
     {
         $salt = $formKey ?? Mage::getSingleton('core/session')->getFormKey();
 

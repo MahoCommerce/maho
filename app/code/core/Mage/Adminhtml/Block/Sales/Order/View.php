@@ -183,22 +183,19 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
 
     /**
      * Retrieve order model object
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('sales_order');
     }
 
     /**
      * Retrieve Order Identifier
-     *
-     * @return int
      */
-    public function getOrderId()
+    public function getOrderId(): ?int
     {
-        return $this->getOrder()->getId();
+        $id = $this->getOrder()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     #[\Override]
@@ -222,11 +219,10 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
     }
 
     /**
-     * @param string $params
-     * @param array<mixed> $params2
+     * @param array<string, mixed> $params2
      */
     #[\Override]
-    public function getUrl($params = '', $params2 = []): string
+    public function getUrl(?string $params = '', array $params2 = []): string
     {
         $params2['order_id'] = $this->getOrderId();
         return parent::getUrl($params, $params2);
@@ -305,10 +301,7 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
         return $this->getUrl('*/*/');
     }
 
-    /**
-     * @param string $action
-     */
-    public function getReviewPaymentUrl($action): string
+    public function getReviewPaymentUrl(string $action): string
     {
         return $this->getUrl('*/*/reviewPayment', ['action' => $action]);
     }

@@ -36,11 +36,9 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @param string $expr
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setCronExpr($expr): static
+    public function setCronExpr(?string $expr): static
     {
         $e = preg_split('#\s+#', $expr, -1, PREG_SPLIT_NO_EMPTY);
         if ($e === false || count($e) < 5 || count($e) > 6) {
@@ -97,7 +95,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
 
         // handle multiple options
         if (str_contains($expr, ',')) {
-            return array_any(explode(',', $expr), fn(string $e) => $this->matchCronExpression($e, $num));
+            return array_any(explode(',', $expr), fn(string $e): bool => $this->matchCronExpression($e, $num));
         }
 
         // handle modulus
@@ -139,11 +137,7 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
         return ($num >= $from) && ($num <= $to) && ($num % $mod === 0);
     }
 
-    /**
-     * @param int|string $value
-     * @return int|string|false
-     */
-    public function getNumeric($value)
+    public function getNumeric(string $value): int|false
     {
         static $data = [
             'jan' => 1,
@@ -169,29 +163,19 @@ class Mage_Cron_Model_Schedule extends Mage_Core_Model_Abstract
         ];
 
         if (is_numeric($value)) {
-            return $value;
+            return (int) $value;
         }
 
-        if (is_string($value)) {
-            $value = strtolower(substr($value, 0, 3));
-            if (isset($data[$value])) {
-                return $data[$value];
-            }
-        }
-
-        return false;
+        return $data[strtolower(substr($value, 0, 3))] ?? false;
     }
 
     /**
      * Sets a job to STATUS_RUNNING only if it is currently in STATUS_PENDING.
      * Returns true if status was changed and false otherwise.
      *
-     * @param string $oldStatus
      * This is used to implement locking for cron jobs.
-     *
-     * @return bool
      */
-    public function tryLockJob(string $oldStatus = self::STATUS_PENDING)
+    public function tryLockJob(string $oldStatus = self::STATUS_PENDING): bool
     {
         $result = $this->_getResource()->trySetJobStatusAtomic($this->getId(), self::STATUS_RUNNING, $oldStatus);
         if ($result) {

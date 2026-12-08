@@ -23,7 +23,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Grid extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Widget_Model_Resource_Widget_Instance_Collection $collection */
         $collection = Mage::getModel('widget/widget_instance')->getCollection();
@@ -32,7 +32,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Grid extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('instance_id', [
             'header'    => Mage::helper('widget')->__('Widget ID'),

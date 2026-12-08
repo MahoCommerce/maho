@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 class Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     #[\Override]
@@ -18,11 +20,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set_Collection extends Mage_Core_
 
     /**
      * Add filter by entity type id to collection
-     *
-     * @param int $typeId
-     * @return $this
      */
-    public function setEntityTypeFilter($typeId): static
+    public function setEntityTypeFilter(int|string|null $typeId): static
     {
         return $this->addFieldToFilter('entity_type_id', $typeId);
     }

@@ -28,19 +28,14 @@ class Mage_Core_Model_File_Validator_Image
 
     /**
      * Setter for original filename
-     *
-     * @param string $filename
-     * @return $this
      */
-    public function setOriginalFileName($filename): static
+    public function setOriginalFileName(?string $filename): static
     {
         $this->_originalFileName = $filename;
         return $this;
     }
 
     /**
-     * Setter for allowed image types
-     *
      * @param list<string> $imageFileExtensions
      */
     public function setAllowedImageTypes(array $imageFileExtensions = []): static
@@ -146,9 +141,8 @@ class Mage_Core_Model_File_Validator_Image
 
     /**
      * Returns is image by image type
-     * @param int $nImageType
      */
-    protected function isImageType($nImageType): bool
+    protected function isImageType(?int $nImageType): bool
     {
         return in_array($nImageType, $this->_allowedImageTypes);
     }

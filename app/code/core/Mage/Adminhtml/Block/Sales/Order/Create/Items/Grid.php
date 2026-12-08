@@ -25,8 +25,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     }
 
     /**
-     * Returns the items
-     *
      * @return list<Mage_Sales_Model_Quote_Item>
      */
     public function getItems(): array
@@ -57,42 +55,35 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the item's calculation price
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
-     * @return float
      */
-    public function getItemEditablePrice($item): int|float
+    public function getItemEditablePrice(Mage_Sales_Model_Quote_Item $item): float
     {
-        return $item->getCalculationPrice() * 1;
+        return (float) $item->getCalculationPrice();
     }
 
     /**
      * Returns the item's original editable price
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
-     * @return float
      */
-    public function getOriginalEditablePrice($item): int|float
+    public function getOriginalEditablePrice(Mage_Sales_Model_Quote_Item $item): float
     {
         if ($item->hasOriginalCustomPrice()) {
-            $result = $item->getOriginalCustomPrice() * 1;
-        } elseif ($item->hasCustomPrice()) {
-            $result = $item->getCustomPrice() * 1;
-        } elseif (Mage::helper('tax')->priceIncludesTax($this->getStore())) {
-            $result = $item->getPriceInclTax() * 1;
-        } else {
-            $result = $item->getOriginalPrice() * 1;
+            return (float) $item->getOriginalCustomPrice();
         }
-        return $result;
+        if ($item->hasCustomPrice()) {
+            return (float) $item->getCustomPrice();
+        }
+        if (Mage::helper('tax')->priceIncludesTax($this->getStore())) {
+            return (float) $item->getPriceInclTax();
+        }
+        return (float) $item->getOriginalPrice();
     }
 
     /**
      * Returns the item's original price
      *
-     * @param Mage_Sales_Model_Quote_Item $item
      * @return double
      */
-    public function getItemOrigPrice($item): float|string
+    public function getItemOrigPrice(Mage_Sales_Model_Quote_Item $item): float|string
     {
         return $this->convertPrice($item->getPrice());
     }
@@ -135,11 +126,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
             || Mage::getSingleton('tax/config')->displayCartSubtotalBoth($this->getStore());
     }
 
-    /**
-     * Returns the subtotal
-     *
-     * @return float
-     */
     public function getSubtotal(): float|int|null
     {
         $address = $this->getQuoteAddress();
@@ -175,19 +161,11 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         return Mage::getSingleton('tax/config')->priceIncludesTax($this->getStore());
     }
 
-    /**
-     * Returns the discount amount
-     *
-     * @return float
-     */
     public function getDiscountAmount(): ?float
     {
         return $this->getQuote()->getShippingAddress()->getDiscountAmount();
     }
 
-    /**
-     * Retrieve quote address
-     */
     public function getQuoteAddress(): \Mage_Sales_Model_Quote_Address
     {
         if ($this->getQuote()->isVirtual()) {
@@ -216,10 +194,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the string that contains the 'quantity' title
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function getQtyTitle($item): string
+    public function getQtyTitle(Mage_Sales_Model_Quote_Item $item): string
     {
         $prices = $item->getProduct()->getTierPrice();
         if ($prices) {
@@ -237,10 +213,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the HTML string for the tiered pricing
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function getTierHtml($item): string
+    public function getTierHtml(Mage_Sales_Model_Quote_Item $item): string
     {
         $html = '';
         $prices = $item->getProduct()->getTierPrice();
@@ -293,10 +267,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the item's subtotal that includes tax
-     *
-     * @return string
      */
-    public function displaySubtotalInclTax(Mage_Sales_Model_Quote_Item $item)
+    public function displaySubtotalInclTax(Mage_Sales_Model_Quote_Item $item): string
     {
         if ($item->getTaxBeforeDiscount()) {
             $tax = $item->getTaxBeforeDiscount();
@@ -322,10 +294,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Returns the item's row total with any discount and also with any tax
-     *
-     * @return string
      */
-    public function displayRowTotalWithDiscountInclTax(Mage_Sales_Model_Quote_Item $item)
+    public function displayRowTotalWithDiscountInclTax(Mage_Sales_Model_Quote_Item $item): string
     {
         $tax = ($item->getTaxAmount() ?: 0);
         return $this->formatPrice($item->getRowTotal() - $item->getDiscountAmount() + $tax);
@@ -343,9 +313,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         return Mage::helper('sales')->__('* Enter custom price excluding tax');
     }
 
-    /**
-     * Returns the store
-     */
     #[\Override]
     public function getStore(): Mage_Core_Model_Store
     {
@@ -354,11 +321,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Return html button which calls configure window
-     *
-     * @param  Mage_Sales_Model_Quote_Item $item
-     * @return string
      */
-    public function getConfigureButtonHtml($item)
+    public function getConfigureButtonHtml(Mage_Sales_Model_Quote_Item $item): string
     {
         $product = $item->getProduct();
 
@@ -377,10 +341,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
 
     /**
      * Get order item extra info block
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
      */
-    public function getItemExtraInfo($item): Mage_Core_Block_Abstract
+    public function getItemExtraInfo(Mage_Sales_Model_Quote_Item $item): Mage_Core_Block_Abstract
     {
         return $this->getLayout()
             ->getBlock('order_item_extra_info')
@@ -399,9 +361,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
      * Retrieve collection of customer wishlists
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Wishlist_Model_Resource_Wishlist_Collection
      */
-    public function getCustomerWishlists()
+    public function getCustomerWishlists(): Mage_Wishlist_Model_Resource_Wishlist_Collection
     {
         return Mage::getModel('wishlist/wishlist')->getCollection()
             ->filterByCustomerId((int) $this->getCustomerId());

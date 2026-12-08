@@ -13,8 +13,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     protected ?bool $_canReturnToStock = null;
     /**
      * Prepare child blocks
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -71,13 +69,8 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
         return $this->getCreditmemo()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
-     */
     #[\Override]
-    public function getSource()
+    public function getSource(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return $this->getCreditmemo();
     }
@@ -111,7 +104,7 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Create_Items extends Mage_Admi
     }
 
     #[\Override]
-    public function canEditQty()
+    public function canEditQty(): bool
     {
         if ($this->getCreditmemo()->getOrder()->getPayment()->canRefund()) {
             return $this->getCreditmemo()->getOrder()->getPayment()->canRefundPartialPerInvoice();

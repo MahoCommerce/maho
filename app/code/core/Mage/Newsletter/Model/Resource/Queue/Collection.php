@@ -30,9 +30,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
         $this->_init('newsletter/queue');
     }
 
-    /**
-     * @return $this
-     */
     public function addTemplateInfo(): static
     {
         $this->getSelect()->joinLeft(
@@ -46,8 +43,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 
     /**
      * Adds subscribers info to selelect
-     *
-     * @return $this
      */
     protected function _addSubscriberInfoToSelect(): static
     {
@@ -122,18 +117,17 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * Adds subscribers info to select and loads collection
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->_addSubscribersFlag && !$this->isLoaded()) {
             $this->_addSubscriberInfoToSelect();
         }
-        return parent::load($printQuery, $logQuery);
+        parent::load($printQuery, $logQuery);
+        return $this;
     }
 
     /**
      * Joines subscribers information
-     *
-     * @return $this
      */
     public function addSubscribersInfo(): static
     {
@@ -147,7 +141,7 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * @param list<string>|string|null $field
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null)
+    public function addFieldToFilter(array|string|null $field, array|string|int|null $condition = null): static
     {
         if (in_array($field, ['subscribers_total', 'subscribers_sent'])) {
             $this->addFieldToFilter('main_table.queue_id', ['in' => $this->_getIdsFromLink($field, $condition)]);
@@ -161,9 +155,10 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
      * grid displays: counting queue_link rows here would hide every campaign
      * that has not started yet, the ones showing a projected audience.
      *
+     * @param array<int|string, mixed>|string|int|null $condition the condition, as addFieldToFilter() takes it
      * @return list<int>
      */
-    protected function _getIdsFromLink(string $field, mixed $condition): array
+    protected function _getIdsFromLink(string $field, array|string|int|null $condition): array
     {
         $expr = $field === 'subscribers_sent'
             ? $this->_getSubscribersSentExpr('q.queue_id')
@@ -203,8 +198,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 
     /**
      * Add filter by only ready for sending item
-     *
-     * @return $this
      */
     public function addOnlyForSendingFilter(): static
     {
@@ -219,8 +212,6 @@ class Mage_Newsletter_Model_Resource_Queue_Collection extends Mage_Core_Model_Re
 
     /**
      * Add filter by only not sent items
-     *
-     * @return $this
      */
     public function addOnlyUnsentFilter(): static
     {

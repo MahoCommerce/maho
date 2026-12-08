@@ -31,33 +31,28 @@ interface Mage_Eav_Model_Entity_Attribute_Backend_Interface
 
     /**
      * @param TModel $object
-     * @return mixed
      */
-    public function afterLoad($object);
+    public function afterLoad(Maho\DataObject $object): static;
 
     /**
      * @param TModel $object
-     * @return mixed
      */
-    public function beforeSave($object);
+    public function beforeSave(Maho\DataObject $object): static;
 
     /**
      * @param TModel $object
-     * @return mixed
      */
-    public function afterSave($object);
+    public function afterSave(Maho\DataObject $object): static;
 
     /**
      * @param TModel $object
-     * @return mixed
      */
-    public function beforeDelete($object);
+    public function beforeDelete(Maho\DataObject $object): static;
 
     /**
      * @param TModel $object
-     * @return mixed
      */
-    public function afterDelete($object);
+    public function afterDelete(Maho\DataObject $object): static;
 
     public function getEntityValueId(?\Maho\DataObject $entity): ?int;
 

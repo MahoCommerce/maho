@@ -56,11 +56,9 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Set element's HTML ID
-     *
-     * @return $this
      */
     #[\Override]
-    public function setId($id): static
+    public function setId(mixed $id): static
     {
         $this->setData('id', $id);
         return $this;
@@ -68,11 +66,8 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Set element's HTML title
-     *
-     * @param string $title Title
-     * @return $this
      */
-    public function setTitle($title): static
+    public function setTitle(string $title): static
     {
         $this->setData('title', $title);
         return $this;
@@ -80,31 +75,26 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * HTML ID of the element
-     *
-     * @return string
      */
     #[\Override]
-    public function getId()
+    public function getId(): ?string
     {
-        return $this->getData('id');
+        $value = $this->getData('id');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * CSS class of the element
-     *
-     * @return string
      */
-    public function getClass()
+    public function getClass(): ?string
     {
         return $this->getData('class');
     }
 
     /**
      * Returns HTML title of the element
-     *
-     * @return string
      */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         return $this->getData('title');
     }
@@ -115,9 +105,7 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
     #[\Override]
     protected function _toHtml(): string
     {
-        if (!$this->_beforeToHtml()) {
-            return '';
-        }
+        $this->_beforeToHtml();
 
         $html = '<select name="' . $this->escapeHtml((string) $this->getName()) . '" id="' . $this->escapeHtml((string) $this->getId())
             . '" class="' . $this->escapeHtml((string) $this->getClass()) . '" title="' . $this->escapeHtml((string) $this->getTitle()) . '" '
@@ -211,20 +199,16 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
 
     /**
      * Alias for toHtml()
-     *
-     * @return string
      */
-    public function getHtml()
+    public function getHtml(): string
     {
         return $this->toHtml();
     }
 
     /**
      * Calculate CRC32 hash for option value
-     *
-     * @param string $optionValue Value of the option
      */
-    public function calcOptionHash($optionValue): string
+    public function calcOptionHash(int|string|null $optionValue): string
     {
         return sprintf('%u', crc32($this->getName() . $this->getId() . $optionValue));
     }

@@ -19,13 +19,7 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
         $this->_init('customer/group');
     }
 
-    /**
-     * Set tax group filter
-     *
-     * @param mixed $classId
-     * @return $this
-     */
-    public function setTaxGroupFilter($classId): static
+    public function setTaxGroupFilter(int $classId): static
     {
         $this->getSelect()->joinLeft(
             ['tax_class_group' => $this->getTable('tax/tax_class_group')],
@@ -36,8 +30,6 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
     }
 
     /**
-     * Set ignore ID filter
-     *
      * @param array<int> $indexes
      */
     public function setIgnoreIdFilter(array $indexes): static
@@ -48,21 +40,11 @@ class Mage_Customer_Model_Resource_Group_Collection extends Mage_Core_Model_Reso
         return $this;
     }
 
-    /**
-     * Set real groups filter
-     *
-     * @return $this
-     */
     public function setRealGroupsFilter(): static
     {
         return $this->addFieldToFilter('customer_group_id', ['gt' => 0]);
     }
 
-    /**
-     * Add tax class
-     *
-     * @return $this
-     */
     public function addTaxClass(): static
     {
         $this->getSelect()->joinLeft(

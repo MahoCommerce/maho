@@ -33,8 +33,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Declare Shipment instance
-     *
-     * @return  $this
      */
     public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
@@ -44,8 +42,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Retrieve Shipment instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
     public function getShipment(): ?\Mage_Sales_Model_Order_Shipment
     {
@@ -54,8 +50,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Declare order item instance
-     *
-     * @return  $this
      */
     public function setOrderItem(Mage_Sales_Model_Order_Item $item): static
     {
@@ -68,11 +62,9 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Retrieve order item instance
-     *
-     * @return Mage_Sales_Model_Order_Item
      */
     #[\Override]
-    public function getOrderItem()
+    public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         if (is_null($this->_orderItem)) {
             if ($this->getShipment()) {
@@ -86,13 +78,9 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
     }
 
     /**
-     * Declare qty
-     *
-     * @param float $qty
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    public function setQty($qty): static
+    public function setQty(?float $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
             $qty = (float) $qty;
@@ -115,8 +103,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Applying qty to order item
-     *
-     * @return $this
      */
     public function register(): static
     {
@@ -128,10 +114,8 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
 
     /**
      * Reverting qty from order item
-     *
-     * @return $this
      */
-    public function cancel(): self
+    public function cancel(): static
     {
         $this->getOrderItem()->setQtyShipped(
             $this->getOrderItem()->getQtyShipped() - $this->getQty(),
@@ -139,11 +123,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
         return $this;
     }
 
-    /**
-     * Before object save
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _beforeSave(): static
     {

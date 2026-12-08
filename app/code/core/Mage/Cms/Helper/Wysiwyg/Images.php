@@ -31,18 +31,10 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Currently selected store ID if applicable
-     *
-     * @var int
      */
-    protected $_storeId = null;
+    protected ?int $_storeId = null;
 
-    /**
-     * Set a specified store ID value
-     *
-     * @param int $store
-     * @return $this
-     */
-    public function setStoreId($store): static
+    public function setStoreId(?int $store): static
     {
         $this->_storeId = $store;
         return $this;
@@ -171,9 +163,9 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      * Prepare Image insertion declaration for Wysiwyg or textarea(as_is mode)
      *
      * @param string $filename Filename transferred via Ajax
-     * @param string $alt Alt text for the image
+     * @param ?string $alt Alt text for the image
      */
-    public function getImageHtmlDeclaration(string $filename, $alt = ''): string
+    public function getImageHtmlDeclaration(string $filename, ?string $alt = ''): string
     {
         $fileurl = $this->getCurrentUrl() . $filename;
         $mediaPath = $this->getCurrentPath() . '/' . $filename;
@@ -246,10 +238,8 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
 
     /**
      * Revert operation to idEncode
-     *
-     * @param string $string
      */
-    public function idDecode($string): string
+    public function idDecode(?string $string): string
     {
         $string = strtr($string, ':_-', '+/=');
         return base64_decode($string);
@@ -258,11 +248,10 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
     /**
      * Reduce filename by replacing some characters with dots
      *
-     * @param string $filename
      * @param int $maxLength Maximum filename
      * @return string Truncated filename
      */
-    public function getShortFilename($filename, int $maxLength = 20)
+    public function getShortFilename(?string $filename, int $maxLength = 20): string
     {
         if (strlen($filename) <= $maxLength) {
             return $filename;

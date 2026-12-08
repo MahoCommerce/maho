@@ -62,9 +62,6 @@ class Mage_Api_Model_Acl extends \Laminas\Permissions\Acl\Acl
         return $this->_roleRegistry;
     }
 
-    /**
-     * Add parent to role object
-     */
     public function addRoleParent(
         \Laminas\Permissions\Acl\Role\RoleInterface|string $role,
         array|\Laminas\Permissions\Acl\Role\RoleInterface|string $parent,

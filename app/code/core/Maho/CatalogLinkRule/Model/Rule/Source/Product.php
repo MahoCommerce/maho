@@ -31,7 +31,7 @@ class Maho_CatalogLinkRule_Model_Rule_Source_Product extends Mage_CatalogRule_Mo
     }
 
     #[\Override]
-    protected function _prepareValueOptions()
+    protected function _prepareValueOptions(): static
     {
         if ($this->getAttribute() === 'stock_status' && !$this->getData('value_select_options')) {
             $options = Mage::getSingleton('cataloginventory/source_stock')->toOptionArray();
@@ -59,7 +59,7 @@ class Maho_CatalogLinkRule_Model_Rule_Source_Product extends Mage_CatalogRule_Mo
      * all its children are. A product is in stock when it is in stock in one of its websites.
      */
     #[\Override]
-    public function collectValidatedAttributes($productCollection)
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         if ($this->getAttribute() !== 'stock_status') {
             return parent::collectValidatedAttributes($productCollection);

@@ -51,11 +51,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
         return str_starts_with($attributeCode, 'quote_item_');
     }
 
-    /**
-     * Add an attribute condition to the conditions group
-     *
-     * @return $this
-     */
     protected function _addAttributeToConditionGroup(string $conditionType, string $conditionModel, string $attributeCode, string $attributeLabel): static
     {
         if (!array_key_exists($conditionType, $this->_productAttributesInfo)) {
@@ -87,7 +82,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * CHeck whether the product attribute information exists and initialize it if missing
-     * @return $this
      */
     protected function _initializeProductAttributesInfo(): static
     {
@@ -137,7 +131,7 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
      * @return list<ChildSelectOption>
      */
     #[\Override]
-    public function getNewChildSelectOptions()
+    public function getNewChildSelectOptions(): array
     {
         $conditions = parent::getNewChildSelectOptions();
         $conditions = array_merge_recursive(
@@ -164,13 +158,8 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
         return $conditions;
     }
 
-    /**
-     * Collect all validated attributes
-     * @param Mage_Catalog_Model_Resource_Product_Collection $productCollection
-     * @return $this
-     */
     #[\Override]
-    public function collectValidatedAttributes($productCollection): static
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         foreach ($this->getConditions() as $condition) {
             $condition->collectValidatedAttributes($productCollection);
@@ -180,11 +169,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
     /**
      * Validate a condition with the checking of the child value
-     *
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product = $object->getProduct();

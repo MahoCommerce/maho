@@ -180,8 +180,6 @@ class Mage_Adminhtml_Promo_QuoteController extends Mage_Adminhtml_Controller_Act
     }
 
     /**
-     * New condition HTML action
-     *
      * @throws Mage_Core_Exception
      */
     #[Maho\Config\Route('/admin/promo_quote/newConditionHtml')]
@@ -294,9 +292,6 @@ class Mage_Adminhtml_Promo_QuoteController extends Mage_Adminhtml_Controller_Act
         }
     }
 
-    /**
-     * Coupons mass delete action
-     */
     #[Maho\Config\Route('/admin/promo_quote/couponsMassDelete')]
     public function couponsMassDeleteAction(): void
     {

@@ -29,33 +29,21 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Render given element (return html of element)
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $this->setElement($element);
         return $this->toHtml();
     }
 
-    /**
-     * Setter
-     *
-     * @return $this
-     */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
         return $this;
     }
 
-    /**
-     * Getter
-     *
-     * @return \Maho\Data\Form\Element\AbstractElement
-     */
-    public function getElement()
+    public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
         return $this->_element;
     }
@@ -94,10 +82,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Create and return html of select box Display On
-     *
-     * @return string
      */
-    public function getDisplayOnSelectHtml()
+    public function getDisplayOnSelectHtml(): string
     {
         $selectBlock = $this->getLayout()->createBlock('core/html_select')
             ->setName('widget_instance[{{id}}][page_group]')
@@ -214,10 +200,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
 
     /**
      * Retrieve layout select chooser html
-     *
-     * @return string
      */
-    public function getLayoutsChooser()
+    public function getLayoutsChooser(): string
     {
         $layouts = $this->getLayout()
             ->createBlock('widget/adminhtml_widget_instance_edit_chooser_layout')
@@ -228,12 +212,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
         return $layouts->toHtml();
     }
 
-    /**
-     * Retrieve add layout button html
-     *
-     * @return string
-     */
-    public function getAddLayoutButtonHtml()
+    public function getAddLayoutButtonHtml(): string
     {
         $button = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([
@@ -244,12 +223,7 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
         return $button->toHtml();
     }
 
-    /**
-     * Retrieve remove layout button html
-     *
-     * @return string
-     */
-    public function getRemoveLayoutButtonHtml()
+    public function getRemoveLayoutButtonHtml(): string
     {
         $button = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([

@@ -10,20 +10,13 @@
 
 class Mage_Adminhtml_Block_System_Variable_Edit_Form extends Mage_Adminhtml_Block_Widget_Form
 {
-    /**
-     * Getter
-     *
-     * @return Mage_Core_Model_Variable
-     */
-    public function getVariable()
+    public function getVariable(): ?Mage_Core_Model_Variable
     {
         return Mage::registry('current_variable');
     }
 
     /**
      * Prepare form before rendering HTML
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

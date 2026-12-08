@@ -326,7 +326,6 @@ class Mysql extends AbstractPdoAdapter
      *
      * @throws \PDOException
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_query(string $sql): \Maho\Db\Statement\Pdo\Mysql
     {
         $lostConnectionMessage = 'SQLSTATE[HY000]: General error: 2013 Lost connection to MySQL server during query';
@@ -359,10 +358,8 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Run RAW query and Fetch First row
      *
-     * @param string|int $field
      * @return array<string, DbValue>|string|int|false
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_fetchRow(string $sql, string|int|null $field = null): array|string|int|false
     {
         $result = $this->raw_query($sql);
@@ -451,12 +448,10 @@ class Mysql extends AbstractPdoAdapter
      * (e.g. "foo:bar"). And also changes named bind to positional one, because underlying library has problems
      * with named binds.
      *
-     * @param \Maho\Db\Select|string $sql
-     * @param mixed $bind
+     * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
-     * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -516,9 +511,8 @@ class Mysql extends AbstractPdoAdapter
      * This method requires further normalizing, if bind array is positional.
      *
      * @param array<int, string> $matches
-     * @return string
      */
-    public function proccessBindCallback(array $matches)
+    public function proccessBindCallback(array $matches): string
     {
         if (isset($matches[6])
             && (
@@ -555,11 +549,9 @@ class Mysql extends AbstractPdoAdapter
      * Normalizes mixed positional-named bind to positional bind, and replaces named placeholders in query to
      * '?' placeholders.
      *
-     * @param string $sql
      * @param array<int|string, BindValue> $bind
-     * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind): static
+    protected function _convertMixedBind(string &$sql, array &$bind): static
     {
         $positions  = [];
         $offset     = 0;
@@ -637,7 +629,6 @@ class Mysql extends AbstractPdoAdapter
      *
      * @return list<\Maho\Db\Statement\Pdo\Mysql>
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function multi_query(string $sql): array
     {
         ##$result = $this->raw_query($sql);
@@ -754,7 +745,7 @@ class Mysql extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn(array $column) => $column['COLUMN_NAME'] == $columnName);
+        return array_any($describe, fn(array $column): bool => $column['COLUMN_NAME'] == $columnName);
     }
 
     /**
@@ -953,9 +944,6 @@ class Mysql extends AbstractPdoAdapter
         }
     }
 
-    /**
-     * Show table status
-     */
     #[\Override]
     public function showTableStatus(string $tableName, ?string $schemaName = null): array|false
     {
@@ -1012,7 +1000,7 @@ class Mysql extends AbstractPdoAdapter
         }
 
         return array_map(
-            fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name) => $name->getUnqualifiedName()->getValue(),
+            fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name): string => $name->getUnqualifiedName()->getValue(),
             $tableNames,
         );
     }
@@ -1214,7 +1202,7 @@ class Mysql extends AbstractPdoAdapter
      * Logging debug information (MySQL-specific format with PID and row count)
      */
     #[\Override]
-    protected function _debugStat(int $type, string $sql, array $bind = [], mixed $result = null): static
+    protected function _debugStat(int $type, string $sql, array $bind = [], ?\Maho\Db\Statement\StatementInterface $result = null): static
     {
         if (!$this->_debug) {
             return $this;
@@ -1326,9 +1314,6 @@ class Mysql extends AbstractPdoAdapter
         return $this->_connection->quote($value);
     }
 
-    /**
-     * Retrieve Id for cache
-     */
     protected function _getCacheId(string $tableKey, int $ddlType): string
     {
         return sprintf('%s_%s_%s', self::DDL_CACHE_PREFIX, $tableKey, $ddlType);
@@ -1712,12 +1697,9 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Modify the column definition by data from describe table
-     *
-     * @param string $schemaName
-     * @return $this
      */
     #[\Override]
-    public function modifyColumnByDdl(string $tableName, string $columnName, array|string $definition, bool $flushData = false, ?string $schemaName = null): self
+    public function modifyColumnByDdl(string $tableName, string $columnName, array|string $definition, bool $flushData = false, ?string $schemaName = null): static
     {
         if (is_string($definition)) {
             // If definition is a string, pass it directly to modifyColumn
@@ -1739,7 +1721,7 @@ class Mysql extends AbstractPdoAdapter
      * Retrieve column data type by data from describe table
      */
     #[\Override]
-    protected function _getColumnTypeByDdl(array $column): ?string
+    protected function _getColumnTypeByDdl(array $column): string
     {
         $dataType = strtolower($column['DATA_TYPE'] ?? '');
         switch ($dataType) {
@@ -1803,8 +1785,6 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Change table storage engine
-     *
-     * @param string $schemaName
      */
     public function changeTableEngine(string $tableName, string $engine, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
@@ -1814,11 +1794,8 @@ class Mysql extends AbstractPdoAdapter
         return $this->raw_query($sql);
     }
 
-    /**
-     * Change table comment
-     */
     #[\Override]
-    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed
+    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql   = sprintf("ALTER TABLE %s COMMENT='%s'", $table, $comment);
@@ -1826,9 +1803,6 @@ class Mysql extends AbstractPdoAdapter
         return $this->raw_query($sql);
     }
 
-    /**
-     * Change table auto increment value
-     */
     #[\Override]
     public function changeTableAutoIncrement(string $tableName, int $increment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
@@ -2129,8 +2103,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Create table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2160,8 +2132,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Create temporary table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2350,7 +2320,7 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param  ColumnDescription $options
      */
-    public function getColumnDefinitionFromDescribe($options, ?string $ddlType = null): string
+    public function getColumnDefinitionFromDescribe(array $options, ?string $ddlType = null): string
     {
         $columnInfo = $this->getColumnCreateByDescribe($options);
         foreach ($columnInfo['options'] as $key => $value) {
@@ -2363,11 +2333,11 @@ class Mysql extends AbstractPdoAdapter
      * Retrieve column definition fragment
      *
      * @param array<string, scalar|\Maho\Db\Expr|array<string, bool|int|string>|null> $options
-     * @param string $ddlType Table DDL Column type constant
+     * @param ?string $ddlType Table DDL Column type constant
      * @throws \Maho\Exception
      * @throws \Maho\Db\Exception
      */
-    protected function _getColumnDefinition($options, ?string $ddlType = null): string
+    protected function _getColumnDefinition(array $options, ?string $ddlType = null): string
     {
         // convert keys to uppercase
         $options    = array_change_key_case($options, CASE_UPPER);
@@ -2529,8 +2499,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Truncate a table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2547,9 +2515,6 @@ class Mysql extends AbstractPdoAdapter
         return $this;
     }
 
-    /**
-     * Check is a table exists
-     */
     #[\Override]
     public function isTableExists(string $tableName, ?string $schemaName = null): bool
     {
@@ -2572,8 +2537,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Rename table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2917,10 +2880,8 @@ class Mysql extends AbstractPdoAdapter
      * Transforms sql condition key 'seq' / 'sneq' that is used for comparing string values to its analog:
      * - 'null' / 'notnull' for empty strings
      * - 'eq' / 'neq' for non-empty strings
-     *
-     * @param mixed $value
      */
-    protected function _transformStringSqlCondition(string $conditionKey, $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
@@ -3022,9 +2983,6 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Generate fragment of SQL, that check condition and return true or false value
-     *
-     * @param string $true  true value
-     * @param string $false false value
      */
     #[\Override]
     public function getCheckSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, \Maho\Db\Expr|string $true, \Maho\Db\Expr|string $false): \Maho\Db\Expr
@@ -3099,7 +3057,7 @@ class Mysql extends AbstractPdoAdapter
      *
      * @param string $valueName Name of value to check
      * @param array<int|string, string|int|float|\Maho\Db\Expr> $casesResults Cases and results
-     * @param string $defaultValue value to use if value doesn't conform to any cases
+     * @param ?string $defaultValue value to use if value doesn't conform to any cases
      */
     #[\Override]
     public function getCaseSql(string $valueName, array $casesResults, ?string $defaultValue = null): \Maho\Db\Expr
@@ -3133,7 +3091,6 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Get Interval Unit SQL fragment
      *
-     * @param int $interval
      * @throws \Maho\Db\Exception
      */
     protected function _getIntervalUnitSql(int|string $interval, string $unit): string
@@ -3151,7 +3108,6 @@ class Mysql extends AbstractPdoAdapter
      * @see INTERVAL_ constants for $unit
      *
      * @param \Maho\Db\Expr|string $date   quoted field name or SQL statement
-     * @param int $interval
      */
     #[\Override]
     public function getDateAddSql(\Maho\Db\Expr|string $date, int|string $interval, string $unit): \Maho\Db\Expr
@@ -3175,8 +3131,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Format date as specified
-     *
      * Supported format Specifier
      *
      * %H   Hour (00..23)
@@ -3186,7 +3140,7 @@ class Mysql extends AbstractPdoAdapter
      * %m   Month, numeric (00..12)
      * %Y   Year, numeric, four digits
      *
-     * @param string $date  quoted date value or non quoted SQL statement(field)
+     * @param \Maho\Db\Expr|string $date  quoted date value or non quoted SQL statement(field)
      */
     #[\Override]
     public function getDateFormatSql(\Maho\Db\Expr|string $date, string $format): \Maho\Db\Expr
@@ -3371,12 +3325,9 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Stop updating indexes
-     *
-     * @param string $schemaName
-     * @return $this
      */
     #[\Override]
-    public function disableTableKeys(string $tableName, ?string $schemaName = null): self
+    public function disableTableKeys(string $tableName, ?string $schemaName = null): static
     {
         $tableName = $this->_getTableName($tableName, $schemaName);
         $query     = sprintf('ALTER TABLE %s DISABLE KEYS', $this->quoteIdentifier($tableName));
@@ -3387,12 +3338,9 @@ class Mysql extends AbstractPdoAdapter
 
     /**
      * Re-create missing indexes
-     *
-     * @param string $schemaName
-     * @return $this
      */
     #[\Override]
-    public function enableTableKeys(string $tableName, ?string $schemaName = null): self
+    public function enableTableKeys(string $tableName, ?string $schemaName = null): static
     {
         $tableName = $this->_getTableName($tableName, $schemaName);
         $query     = sprintf('ALTER TABLE %s ENABLE KEYS', $this->quoteIdentifier($tableName));
@@ -3722,7 +3670,6 @@ class Mysql extends AbstractPdoAdapter
      * Calculate checksum for table or for group of tables
      *
      * @param list<string>|string $tableNames array of tables names | table name
-     * @param string $schemaName schema name
      */
     #[\Override]
     public function getTablesChecksum(array|string $tableNames, ?string $schemaName = null): array
@@ -3751,12 +3698,9 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Adds order by random to select object
      * Possible using integer field for optimization
-     *
-     * @param string $field
-     * @return $this
      */
     #[\Override]
-    public function orderRand(\Maho\Db\Select $select, ?string $field = null): self
+    public function orderRand(\Maho\Db\Select $select, ?string $field = null): static
     {
         if ($field !== null) {
             $expression = new \Maho\Db\Expr(sprintf('RAND() * %s', $this->quoteIdentifier($field)));
@@ -3780,8 +3724,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Return insert sql query
-     *
      * @param array<string> $columns
      * @param array<string> $values
      */
@@ -3801,8 +3743,7 @@ class Mysql extends AbstractPdoAdapter
     /**
      * Try to find installed primary key name, if not - format new one.
      *
-     * @param string $tableName Table name
-     * @param string $schemaName OPTIONAL
+     * @param ?string $schemaName OPTIONAL
      * @return string Primary Key name
      */
     #[\Override]
@@ -3815,9 +3756,6 @@ class Mysql extends AbstractPdoAdapter
         return 'PK_' . strtoupper($tableName);
     }
 
-    /**
-     * Drop trigger
-     */
     #[\Override]
     public function dropTrigger(string $triggerName): self
     {

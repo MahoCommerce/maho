@@ -180,9 +180,6 @@ class Mage_Adminhtml_Tax_RateController extends Mage_Adminhtml_Controller_Action
         $this->_prepareDownloadResponse(...$grid->getExcelFile('rates.xml', -1));
     }
 
-    /**
-     * Initialize action
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()
@@ -297,7 +294,7 @@ class Mage_Adminhtml_Tax_RateController extends Mage_Adminhtml_Controller_Action
     }
 
     #[\Override]
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         $action = strtolower($this->getRequest()->getActionName());
         return match ($action) {

@@ -19,10 +19,8 @@ class Mage_Core_Model_Factory
 
     /**
      * Config instance
-     *
-     * @var Mage_Core_Model_Config
      */
-    protected $_config;
+    protected ?Mage_Core_Model_Config $_config = null;
 
     /**
      * Initialize factory
@@ -35,12 +33,10 @@ class Mage_Core_Model_Factory
     }
 
     /**
-     * Retrieve model object
-     *
      * @param array<mixed>|object $arguments The one argument of the model constructor.
-     * @return bool|Mage_Core_Model_Abstract
+     * @return Mage_Core_Model_Abstract|false
      */
-    public function getModel(string $modelClass = '', array|object $arguments = [])
+    public function getModel(string $modelClass = '', array|object $arguments = []): object|false
     {
         return Mage::getModel($modelClass, $arguments);
     }
@@ -51,38 +47,31 @@ class Mage_Core_Model_Factory
      * @param array<mixed> $arguments The one argument of the model constructor.
      * @return Mage_Core_Model_Abstract
      */
-    public function getSingleton(string $modelClass = '', array $arguments = [])
+    public function getSingleton(string $modelClass = '', array $arguments = []): false|object
     {
         return Mage::getSingleton($modelClass, $arguments);
     }
 
     /**
-     * Retrieve object of resource model
-     *
      * @param array<mixed> $arguments The one argument of the resource model constructor.
-     * @return Object
      */
-    public function getResourceModel(string $modelClass, array $arguments = [])
+    public function getResourceModel(string $modelClass, array $arguments = []): false|object
     {
         return Mage::getResourceModel($modelClass, $arguments);
     }
 
     /**
      * Retrieve helper instance
-     *
-     * @return Mage_Core_Helper_Abstract
      */
-    public function getHelper(string $helperClass)
+    public function getHelper(string $helperClass): Mage_Core_Helper_Abstract|false
     {
         return Mage::helper($helperClass);
     }
 
     /**
      * Get config instance
-     *
-     * @return Mage_Core_Model_Config
      */
-    public function getConfig()
+    public function getConfig(): ?Mage_Core_Model_Config
     {
         return $this->_config;
     }

@@ -10,10 +10,7 @@
 
 class Mage_Adminhtml_Model_System_Config_Backend_Catalog_Inventory_Managestock extends Mage_Core_Model_Config_Data
 {
-    /**
-     * @var Mage_CatalogInventory_Model_Stock_Status
-     */
-    protected $_stockStatusModel;
+    protected ?Mage_CatalogInventory_Model_Stock_Status $_stockStatusModel = null;
 
     /**
      * @param array{stock_status_model?: Mage_CatalogInventory_Model_Stock_Status} $parameters
@@ -31,8 +28,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Catalog_Inventory_Managestock e
 
     /**
      * After change Catalog Inventory Manage value process
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static

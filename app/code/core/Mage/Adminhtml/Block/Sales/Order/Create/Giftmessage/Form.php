@@ -22,8 +22,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Set entity for form
-     *
-     * @return $this
      */
     public function setEntity(\Maho\DataObject $entity): static
     {
@@ -33,10 +31,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Retrieve entity for form
-     *
-     * @return \Maho\DataObject
      */
-    public function getEntity()
+    public function getEntity(): ?Maho\DataObject
     {
         return $this->_entity;
     }
@@ -48,10 +44,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Retrieve default value for giftmessage sender
-     *
-     * @return string
      */
-    public function getDefaultSender()
+    public function getDefaultSender(): ?string
     {
         if (!$this->getEntity()) {
             return '';
@@ -72,10 +66,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Retrieve default value for giftmessage recipient
-     *
-     * @return string
      */
-    public function getDefaultRecipient()
+    public function getDefaultRecipient(): ?string
     {
         if (!$this->getEntity()) {
             return '';
@@ -101,9 +93,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     }
 
     /**
-     * Prepares form
-     *
-     * @return $this
      * @throws Exception
      */
     #[\Override]
@@ -151,8 +140,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     /**
      * Prepare form fieldset
      * All fields are hidden
-     *
-     * @return $this
      */
     protected function _prepareHiddenFields(\Maho\Data\Form\Element\Fieldset $fieldset): static
     {
@@ -184,8 +171,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     /**
      * Prepare form fieldset
      * All fields are visible
-     *
-     * @return $this
      */
     protected function _prepareVisibleFields(\Maho\Data\Form\Element\Fieldset $fieldset): static
     {
@@ -223,8 +208,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Initialize gift message for entity
-     *
-     * @return $this
      */
     protected function _initMessage(): static
     {
@@ -236,10 +219,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
 
     /**
      * Retrieve gift message for entity
-     *
-     * @return Mage_GiftMessage_Model_Message
      */
-    public function getMessage()
+    public function getMessage(): ?Mage_GiftMessage_Model_Message
     {
         if (is_null($this->_giftMessage)) {
             $this->_initMessage();
@@ -275,7 +256,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     /**
      * Aplies posted data to gift message
      *
-     * @return $this
      * @throws Exception
      */
     protected function _applyPostData(): static

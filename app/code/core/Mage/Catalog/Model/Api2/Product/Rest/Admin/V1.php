@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      * Add special fields to product get response
      */
     #[\Override]
-    protected function _prepareProductForResponse(Mage_Catalog_Model_Product $product)
+    protected function _prepareProductForResponse(Mage_Catalog_Model_Product $product): void
     {
         $pricesFilterKeys = ['price_id', 'all_groups', 'website_price'];
         $groupPrice = $product->getData('group_price');
@@ -88,7 +88,7 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    protected function _delete()
+    protected function _delete(): mixed
     {
         $product = $this->_getProduct();
         try {
@@ -99,6 +99,7 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
             Mage::logException($e);
             $this->_critical(self::RESOURCE_INTERNAL_ERROR);
         }
+        return null;
     }
 
     /**
@@ -165,7 +166,7 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
      * Update product by its ID
      */
     #[\Override]
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $product = $this->_getProduct();
         /** @var Mage_Catalog_Model_Api2_Product_Validator_Product $validator */
@@ -229,11 +230,11 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
     /**
      * Set additional data before product save
      */
-    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array $productData)
+    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array $productData): void
     {
         if (isset($productData['stock_data'])) {
             if (!$product->isObjectNew() && !isset($productData['stock_data']['manage_stock'])) {
-                $productData['stock_data']['manage_stock'] = $product->getStockItem()->getManageStock();
+                $productData['stock_data']['manage_stock'] = (int) $product->getStockItem()->getManageStock();
             }
             $this->_filterStockData($productData['stock_data']);
         } else {
@@ -294,10 +295,9 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
     }
 
     /**
-     * Filter stock data values
      * @param array $stockData
      */
-    protected function _filterStockData(&$stockData)
+    protected function _filterStockData(mixed &$stockData): void
     {
         $fieldsWithPossibleDefautlValuesInConfig = ['manage_stock', 'min_sale_qty', 'max_sale_qty', 'backorders',
             'qty_increments', 'notify_stock_qty', 'min_qty', 'enable_qty_increments'];
@@ -326,10 +326,8 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Filter out fields if Use Config Settings option used
-     *
-     * @param array $data
      */
-    protected function _filterConfigValueUsed(&$data, array $fields)
+    protected function _filterConfigValueUsed(array &$data, array $fields): void
     {
         foreach ($fields as $field) {
             if ($this->_isConfigValueUsed($data, $field)) {
@@ -340,8 +338,6 @@ class Mage_Catalog_Model_Api2_Product_Rest_Admin_V1 extends Mage_Catalog_Model_A
 
     /**
      * Check if attribute is allowed
-     *
-     * @param array $attributes
      */
     protected function _isAllowedAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?array $attributes = null): bool
     {

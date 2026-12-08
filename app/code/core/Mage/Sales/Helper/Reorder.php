@@ -22,10 +22,8 @@ class Mage_Sales_Helper_Reorder extends Mage_Core_Helper_Data
 
     /**
      * Check if reorder is allowed for given store
-     *
-     * @param Mage_Core_Model_Store|int|null $store
      */
-    public function isAllowed($store = null): bool
+    public function isAllowed(Mage_Core_Model_Store|int|null $store = null): bool
     {
         if (Mage::getStoreConfig(self::XML_PATH_SALES_REORDER_ALLOW, $store)) {
             return true;

@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Mage_Directory_Block_Adminhtml_Country_Edit_Tab_Main extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $country = Mage::registry('current_country');
         $isUpdate = (bool) $country->getOrigData('country_id');

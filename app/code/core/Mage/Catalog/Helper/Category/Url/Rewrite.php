@@ -12,10 +12,8 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
 {
     /**
      * Adapter instance
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_connection;
+    protected false|Maho\Db\Adapter\AdapterInterface|null $_connection = null;
 
     /**
      * Resource instance
@@ -36,8 +34,6 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
 
     /**
      * Join url rewrite table to eav collection
-     *
-     * @return $this
      */
     #[\Override]
     public function joinTableToEavCollection(Mage_Eav_Model_Entity_Collection_Abstract $collection, int $storeId): static
@@ -58,8 +54,6 @@ class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract
 
     /**
      * Join url rewrite to select
-     *
-     * @return $this
      */
     #[\Override]
     public function joinTableToSelect(\Maho\Db\Select $select, int $storeId): static

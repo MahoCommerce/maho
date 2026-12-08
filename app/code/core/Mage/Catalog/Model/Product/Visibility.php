@@ -29,9 +29,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         $this->setIdFieldName('visibility_id');
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInCatalogIds()) instead')]
     public function addVisibleInCatalogFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
@@ -39,9 +36,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInSearchIds()) instead')]
     public function addVisibleInSearchFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
@@ -49,9 +43,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Deprecated(message: 'since 26.5 Use $collection->setVisibility($this->getVisibleInSiteIds()) instead')]
     public function addVisibleInSiteFilterToCollection(Mage_Catalog_Model_Resource_Product_Collection $collection): static
     {
@@ -90,8 +81,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     }
 
     /**
-     * Retrieve option array
-     *
      * @return array<int, string> the labels, by visibility
      */
     public static function getOptionArray(): array
@@ -113,8 +102,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     }
 
     /**
-     * Retrieve all options
-     *
      * @return array<int, array{value: '', label: ''}|string>
      */
     public static function getAllOption(): array
@@ -142,13 +129,7 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         return $res;
     }
 
-    /**
-     * Retrieve option text
-     *
-     * @param int $optionId
-     * @return string
-     */
-    public static function getOptionText($optionId)
+    public static function getOptionText(int $optionId): ?string
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;
@@ -156,10 +137,8 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
 
     /**
      * Set attribute instance
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      */
-    public function setAttribute($attribute): static
+    public function setAttribute(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): static
     {
         $this->_attribute = $attribute;
         return $this;
@@ -167,10 +146,8 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
         return $this->_attribute;
     }

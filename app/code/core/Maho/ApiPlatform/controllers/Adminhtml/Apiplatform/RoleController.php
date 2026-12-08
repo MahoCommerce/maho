@@ -254,7 +254,7 @@ class Maho_ApiPlatform_Adminhtml_Apiplatform_RoleController extends Mage_Adminht
             // Filter out intermediate group/resource node IDs
             $leafPermissions = array_values(array_filter(
                 explode(',', $treeValue),
-                fn(string $id) => !str_starts_with($id, 'group_') && !str_starts_with($id, 'section_') && !str_starts_with($id, 'resource_'),
+                fn(string $id): bool => !str_starts_with($id, 'group_') && !str_starts_with($id, 'section_') && !str_starts_with($id, 'resource_'),
             ));
             // Validate against the permission registry
             $validPermissions = new \Maho\ApiPlatform\Security\ApiPermissionRegistry()->getPermissionIds();

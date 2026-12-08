@@ -20,10 +20,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 {
     /**
      * Shopping cart items summary quantity(s)
-     *
-     * @var int|null
      */
-    protected $_summaryQty;
+    protected ?float $_summaryQty = null;
 
     /**
      * List of product ids in shopping cart
@@ -95,11 +93,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get quote object associated with cart. By default it is current customer session quote
-     *
-     * @return Mage_Sales_Model_Quote
      */
     #[\Override]
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         if (!$this->hasData('quote')) {
             $this->setData('quote', $this->getCheckoutSession()->getQuote());
@@ -109,8 +105,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Set quote object associated with the cart
-     *
-     * @return $this
      */
     #[\Override]
     public function setQuote(Mage_Sales_Model_Quote $quote): static
@@ -121,8 +115,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Initialize cart quote state to be able use it on cart page
-     *
-     * @return $this
      */
     public function init(): static
     {
@@ -144,11 +136,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
     /**
      * Convert order item to quote item
      *
-     * @param Mage_Sales_Model_Order_Item $orderItem
      * @param float|null $qtyFlag if is null set product qty like in order
-     * @return $this
      */
-    public function addOrderItem($orderItem, ?float $qtyFlag = null): static
+    public function addOrderItem(?Mage_Sales_Model_Order_Item $orderItem, ?float $qtyFlag = null): static
     {
         if (is_null($orderItem->getParentItem())) {
             $product = Mage::getModel('catalog/product')
@@ -173,10 +163,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get product object based on requested product information
-     *
-     * @param   mixed $productInfo
      */
-    protected function _getProduct($productInfo): Mage_Catalog_Model_Product
+    protected function _getProduct(int|Mage_Catalog_Model_Product $productInfo): Mage_Catalog_Model_Product
     {
         if ($productInfo instanceof Mage_Catalog_Model_Product) {
             return $productInfo;
@@ -186,10 +174,9 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get request for product add to cart procedure
-     *
-     * @param   mixed $requestInfo
+     * @param \Maho\DataObject|array<string, mixed>|float|int|string|null $requestInfo
      */
-    protected function _getProductRequest($requestInfo): \Maho\DataObject
+    protected function _getProductRequest(\Maho\DataObject|array|float|int|string|null $requestInfo): \Maho\DataObject
     {
         if ($requestInfo instanceof \Maho\DataObject) {
             $request = $requestInfo;
@@ -207,11 +194,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * adds the product as it is, also a product that the storefront does not show (a gift, a fee). For a product
      * that the shopper names, use addRequestedProduct().
      *
-     * @param   int|Mage_Catalog_Model_Product $productInfo
-     * @param   mixed $requestInfo
+     * @param   \Maho\DataObject|array<string, mixed>|int|float|numeric-string|null $requestInfo
      */
     #[\Override]
-    public function addProduct($productInfo, $requestInfo = null): static
+    public function addProduct(Mage_Catalog_Model_Product|int $productInfo, Maho\DataObject|array|string|int|float|null $requestInfo = null): static
     {
         $product = $this->_getProduct($productInfo);
         $request = $this->_getProductRequest($requestInfo);
@@ -242,10 +228,10 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Add the product that the shopper names to the cart of the session, with the checks of
      * Mage_Checkout_Service_Cart::getRequestedProduct(). A variant goes to the cart as its configurable parent.
      *
-     * @param mixed $requestInfo
+     * @param array<string, mixed>|null $requestInfo
      * @throws Mage_Core_Exception
      */
-    public function addRequestedProduct(int|Mage_Catalog_Model_Product $productInfo, $requestInfo = null): static
+    public function addRequestedProduct(int|Mage_Catalog_Model_Product $productInfo, ?array $requestInfo = null): static
     {
         $request = $this->_getProductRequest($requestInfo);
         $product = $this->_getService()->getRequestedProduct($this->getQuote(), $this->_getProduct($productInfo), $request);
@@ -259,7 +245,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Adding products to cart by ids
      *
      * @param list<int|string> $productIds
-     * @return $this
      */
     public function addProductsByIds(array $productIds): static
     {
@@ -345,7 +330,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
      * Update cart items information
      *
      * @param array<int, CartUpdateRow> $data the rows of the cart form by quote item ID
-     * @return $this
      */
     public function updateItems(array $data): static
     {
@@ -392,10 +376,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Remove item from cart
-     *
-     * @param   int $itemId
      */
-    public function removeItem($itemId): static
+    public function removeItem(int $itemId): static
     {
         try {
             $this->_getService()->removeItem($this->getQuote(), (int) $itemId);
@@ -407,8 +389,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Save cart
-     *
-     * @return $this
      */
     public function save(): static
     {
@@ -436,8 +416,6 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Mark all quote items as deleted (empty shopping cart)
-     *
-     * @return $this
      */
     public function truncate(): static
     {
@@ -464,10 +442,8 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
     /**
      * Get shopping cart items summary (includes config settings)
-     *
-     * @return int|float
      */
-    public function getSummaryQty()
+    public function getSummaryQty(): float
     {
         $quoteId = Mage::getSingleton('checkout/session')->getQuoteId();
 
@@ -481,18 +457,16 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
 
         if ($quoteId && $this->_summaryQty === null) {
             if (Mage::getStoreConfig('checkout/cart_link/use_qty')) {
-                $this->_summaryQty = $this->getItemsQty();
+                $this->_summaryQty = (float) $this->getItemsQty();
             } else {
-                $this->_summaryQty = $this->getItemsCount();
+                $this->_summaryQty = (float) $this->getItemsCount();
             }
         }
-        return $this->_summaryQty;
+        return (float) $this->_summaryQty;
     }
 
     /**
      * Get shopping cart items count
-     *
-     * @return int
      */
     public function getItemsCount(): int|float
     {

@@ -72,11 +72,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Rate result data
-     *
-     * @var Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
      */
     #[\Override]
-    protected $_result = null;
+    protected Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null $_result = null;
 
     /**
      * Tracking result data
@@ -107,7 +105,7 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     protected array $_customizableContainerTypes = ['CP', 'CSP'];
 
     #[\Override]
-    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|bool|null
+    public function collectRates(Mage_Shipping_Model_Rate_Request $request): Mage_Shipping_Model_Rate_Result|false|null
     {
         if (!$this->getConfigFlag($this->_activeFlag)) {
             return false;
@@ -123,8 +121,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Prepare and set request to this instance
-     *
-     * @return $this
      */
     public function setRequest(Mage_Shipping_Model_Rate_Request $request): static
     {
@@ -257,8 +253,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * Get correct weight.
-     *
      * Namely:
      * Checks the current weight to comply with the minimum weight standards set by the carrier.
      * Then strictly rounds the weight up until the first significant digit after the decimal point.
@@ -279,10 +273,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Get result of request
-     *
-     * @return Mage_Shipping_Model_Rate_Result|null
      */
-    public function getResult()
+    public function getResult(): ?Mage_Shipping_Model_Rate_Result
     {
         return $this->_result;
     }
@@ -296,9 +288,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return $this->_getRestQuotes();
     }
 
-    /**
-     * Set free method request
-     */
     #[\Override]
     protected function _setFreeMethodRequest(string $freeMethod): void
     {
@@ -609,9 +598,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return $codes[$type] ?? [];
     }
 
-    /**
-     * Get base currency rate
-     */
     protected function _getBaseCurrencyRate(string $code): ?float
     {
         $baseCode = (string) $this->_request->getBaseCurrency()->getCode();
@@ -624,11 +610,9 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * Get tracking
-     *
-     * @param mixed $trackings
+     * @param array<string>|string|null $trackings
      */
-    public function getTracking($trackings): ?Mage_Shipping_Model_Tracking_Result
+    public function getTracking(array|string|null $trackings): ?Mage_Shipping_Model_Tracking_Result
     {
         if (!is_array($trackings)) {
             $trackings = [$trackings];
@@ -639,8 +623,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * Get REST tracking
-     *
      * @param string[] $trackings
      */
     protected function _getRestTracking(array $trackings): ?Mage_Shipping_Model_Tracking_Result
@@ -700,11 +682,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return $this->_trackingResult;
     }
 
-    /**
-     * Parse REST tracking response
-     *
-     * @param string $jsonResponse
-     */
     protected function _parseRestTrackingResponse(string $trackingValue, string|true $jsonResponse): void
     {
         $errorTitle = 'For some reason we can\'t retrieve tracking info right now.';
@@ -963,12 +940,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
 
     /**
      * Return country code according to UPS
-     *
-     * @param string|null $countryCode
-     * @param string $regionCode
-     * @param string $postCode
      */
-    private function getNormalizedCountryCode($countryCode, $regionCode, $postCode): ?string
+    private function getNormalizedCountryCode(?string $countryCode, ?string $regionCode, ?string $postCode): ?string
     {
         //for UPS, puerto rico state for US will assume as puerto rico country
         if ($countryCode == self::USA_COUNTRY_ID && ($postCode == '00912' || $regionCode == self::PUERTORICO_COUNTRY_ID)) {
@@ -1322,10 +1295,8 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     /**
      * Get delivery confirmation level based on origin/destination
      * Return null if delivery confirmation is not acceptable
-     *
-     * @param string $countyDest
      */
-    protected function _getDeliveryConfirmationLevel($countyDest = null): ?int
+    protected function _getDeliveryConfirmationLevel(?string $countyDest = null): ?int
     {
         if (is_null($countyDest)) {
             return null;

@@ -37,7 +37,10 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
         };
     }
 
-    protected function getEqualityOperator(mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function getEqualityOperator(array|bool|float|int|string|null $value): string
     {
         if (is_array($value) && count($value) > 1) {
             return 'IN';
@@ -45,7 +48,10 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
         return '=';
     }
 
-    protected function getInequalityOperator(mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function getInequalityOperator(array|bool|float|int|string|null $value): string
     {
         if (is_array($value) && count($value) > 1) {
             return 'NOT IN';
@@ -53,11 +59,15 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
         return '!=';
     }
 
-    public function prepareValueForSql(mixed $value, string $operator): mixed
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     * @return array<int|string>|bool|float|int|string|null
+     */
+    public function prepareValueForSql(array|bool|float|int|string|null $value, string $operator): array|bool|float|int|string|null
     {
         return match ($operator) {
-            'LIKE', 'NOT LIKE' => '%' . $value . '%',
-            'IN', 'NOT IN' => is_array($value) ? array_map(trim(...), $value) : array_map(trim(...), explode(',', $value)),
+            'LIKE', 'NOT LIKE' => '%' . (is_array($value) ? implode(',', $value) : (string) $value) . '%',
+            'IN', 'NOT IN' => array_map(trim(...), is_array($value) ? $value : explode(',', (string) $value)),
             default => $value,
         };
     }
@@ -65,12 +75,15 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
     /**
      * Prepare numeric value for SQL (cast string to float for SQLite compatibility)
      */
-    protected function prepareNumericValue(mixed $value): float|int
+    protected function prepareNumericValue(float|int|string|null $value): float|int
     {
         return str_contains((string) $value, '.') ? (float) $value : (int) $value;
     }
 
-    protected function buildSqlCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildSqlCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $field, string $operator, array|bool|float|int|string|null $value): string
     {
         if (empty($operator)) {
             $operator = '=';
@@ -83,7 +96,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
             // The adapter ignores case on every engine: a plain LIKE does on MySQL and SQLite, but not on PostgreSQL.
             'LIKE' => $adapter->prepareSqlCondition($field, ['like' => $value]),
             'NOT LIKE' => $adapter->prepareSqlCondition($field, ['nlike' => $value]),
-            'IS', 'IS NOT' => "{$field} {$operator} {$value}",
+            'IS', 'IS NOT' => "{$field} {$operator} " . (is_array($value) ? '' : (string) $value),
             default => $adapter->quoteInto("{$field} {$operator} ?", $value),
         };
     }
@@ -372,7 +385,7 @@ abstract class Maho_CustomerSegmentation_Model_Segment_Condition_Abstract extend
      * @param array<string, mixed> $arr
      */
     #[\Override]
-    public function loadArray($arr, string $key = 'conditions'): self
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         $this->setData($key, $arr);
 

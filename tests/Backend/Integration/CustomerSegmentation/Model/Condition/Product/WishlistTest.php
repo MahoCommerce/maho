@@ -864,7 +864,7 @@ function setupWishlistTestData(): array
         if (!isset($customerData['create_wishlist']) || $customerData['create_wishlist'] !== false) {
             // Create wishlist
             $wishlist = Mage::getModel('wishlist/wishlist');
-            $wishlist->setCustomerId($customer->getId());
+            $wishlist->setCustomerId((int) $customer->getId());
             $wishlist->setShared((bool) $customerData['wishlist_shared']);
             $wishlist->save();
 

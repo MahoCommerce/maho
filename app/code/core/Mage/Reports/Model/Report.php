@@ -16,10 +16,7 @@
  */
 class Mage_Reports_Model_Report extends Mage_Core_Model_Abstract
 {
-    /**
-     * @var Maho\Data\Collection&Mage_Reports_Model_Report_CollectionInterface
-     */
-    protected $_reportModel;
+    protected (Maho\Data\Collection&Mage_Reports_Model_Report_CollectionInterface)|null $_reportModel = null;
 
     public function initCollection(string $modelClass): static
     {

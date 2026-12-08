@@ -20,10 +20,9 @@ class Mage_Api2_Model_Multicall
     /**
      * Multicall to subresources of specified resource
      *
-     * @param string $parentResourceId
      * @param string $parentResourceName
      */
-    public function call($parentResourceId, $parentResourceName, Mage_Api2_Model_Request $parentCallRequest): Mage_Api2_Model_Response
+    public function call(string $parentResourceId, mixed $parentResourceName, Mage_Api2_Model_Request $parentCallRequest): Mage_Api2_Model_Response
     {
         $this->_parentResourceId = $parentResourceId;
         $this->_parentCallRequest = $parentCallRequest;
@@ -37,8 +36,6 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Make call to specified subresource with data from request
-     *
-     * @return $this
      */
     protected function _callSubresource(Mage_Core_Model_Config_Element $subresource): static
     {
@@ -69,8 +66,6 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Make internal call to specified subresource on with specified data via API2 server
-     *
-     * @return $this
      */
     protected function _internalCall(Mage_Core_Model_Config_Element $subresource, array $requestData): static
     {
@@ -139,8 +134,6 @@ class Mage_Api2_Model_Multicall
 
     /**
      * Generate subresource uri
-     *
-     * @param string $parentResourceIdFieldName
      */
     protected function _createSubresourceUri(string $subresourceName, ?string $parentResourceIdFieldName = null): string
     {
@@ -195,7 +188,7 @@ class Mage_Api2_Model_Multicall
     /**
      * Add internal call response to global response
      */
-    protected function _aggregateResponse(Mage_Api2_Model_Response $response)
+    protected function _aggregateResponse(Mage_Api2_Model_Response $response): void
     {
         if ($response->isException()) {
             $errors = $response->getException();

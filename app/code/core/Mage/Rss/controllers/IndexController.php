@@ -20,9 +20,6 @@ class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
      */
     protected ?Mage_Customer_Model_Customer $_customer = null;
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/rss', name: 'rss.index', methods: ['GET'])]
     public function indexAction(): void
     {
@@ -80,9 +77,6 @@ class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
         }
     }
 
-    /**
-     * Show wishlist rss
-     */
     protected function _showWishlistRss(): void
     {
         $this->getResponse()->setHeader('Content-type', 'text/xml; charset=UTF-8');

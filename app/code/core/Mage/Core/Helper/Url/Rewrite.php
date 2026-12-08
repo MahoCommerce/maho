@@ -68,9 +68,8 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
      * Either returns TRUE (success) or throws error (validation failed)
      *
      * @throws Mage_Core_Exception|Exception
-     * @param string $suffix
      */
-    public function validateSuffix($suffix): bool
+    public function validateSuffix(?string $suffix): bool
     {
         try {
             $this->_validateRequestPath($suffix); // Suffix itself must be a valid request path

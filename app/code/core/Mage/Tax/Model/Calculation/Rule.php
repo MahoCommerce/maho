@@ -76,7 +76,7 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Input with one error for each invalid field
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $helper = Mage::helper('tax');
         $errors = new Mage_Core_Exception_Input();
@@ -128,8 +128,6 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
     /**
      * After save rule
      * Re - declared for populate rate calculations
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -147,15 +145,12 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
      * Redeclared for dispatch tax_settings_change_after event
      */
     #[\Override]
-    protected function _afterDelete()
+    protected function _afterDelete(): static
     {
         Mage::dispatchEvent('tax_settings_change_after');
         return parent::_afterDelete();
     }
 
-    /**
-     * Saves the Calculation Data
-     */
     public function saveCalculationData(): void
     {
         $ctc = $this->getData('tax_customer_class');

@@ -19,7 +19,7 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
      * Prepare children blocks
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $helper = $this->helper('payment');
 
@@ -38,10 +38,8 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
 
     /**
      * Check payment method model
-     *
-     * @return bool
      */
-    protected function _canUseMethod(Mage_Payment_Model_Method_Abstract $method)
+    protected function _canUseMethod(Mage_Payment_Model_Method_Abstract $method): bool
     {
         return $method->isApplicableToQuote($this->getQuote(), Mage_Payment_Model_Method_Abstract::CHECK_USE_FOR_COUNTRY
             | Mage_Payment_Model_Method_Abstract::CHECK_USE_FOR_CURRENCY
@@ -52,8 +50,6 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
      * Check and prepare payment method model
      *
      * Redeclare this method in child classes for declaring method info instance
-     *
-     * @return $this
      */
     protected function _assignMethod(Mage_Payment_Model_Method_Abstract $method): static
     {
@@ -63,12 +59,8 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
 
     /**
      * Declare template for payment method form block
-     *
-     * @param   string $method
-     * @param   string $template
-     * @return  $this
      */
-    public function setMethodFormTemplate($method = '', $template = ''): static
+    public function setMethodFormTemplate(?string $method = '', ?string $template = ''): static
     {
         if (!empty($method) && !empty($template)) {
             if ($block = $this->getChild('payment.method.' . $method)) {
@@ -107,17 +99,15 @@ class Mage_Payment_Block_Form_Container extends Mage_Core_Block_Template
 
     /**
      * Retrieve code of current payment method
-     *
-     * @return string|false
      */
-    public function getSelectedMethodCode()
+    public function getSelectedMethodCode(): ?string
     {
         $methods = $this->getMethods();
         if (!empty($methods)) {
             reset($methods);
             return current($methods)->getCode();
         }
-        return false;
+        return null;
     }
 
     public function getQuote(): ?Mage_Sales_Model_Quote

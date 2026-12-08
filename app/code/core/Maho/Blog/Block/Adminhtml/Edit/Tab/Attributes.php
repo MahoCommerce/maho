@@ -33,7 +33,7 @@ class Maho_Blog_Block_Adminhtml_Edit_Tab_Attributes extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form();
         $form->setHtmlIdPrefix('group_' . $this->getGroup()->getId() . '_');
@@ -53,13 +53,13 @@ class Maho_Blog_Block_Adminhtml_Edit_Tab_Attributes extends Mage_Adminhtml_Block
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('blog')->__((string) $this->getGroup()->getAttributeGroupName());
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return $this->getTabLabel();
     }

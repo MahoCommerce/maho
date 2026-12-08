@@ -230,7 +230,6 @@ class Maho_CatalogLinkRule_Model_Processor
      * Manual links (rule_id IS NULL) are never touched. Each delete is a standalone atomic
      * statement, so a failure here cannot strand a matched product mid-recompute.
      *
-     * @param Maho\Db\Adapter\AdapterInterface $adapter
      * @param int[] $coveredProductIds
      */
     protected function purgeOrphanRuleLinks(\Maho\Db\Adapter\AdapterInterface|false $adapter, string $linkTable, int $linkTypeId, array $coveredProductIds): void
@@ -259,7 +258,6 @@ class Maho_CatalogLinkRule_Model_Processor
      * Load existing links for a batch of products, keyed by product ID.
      * Returns ['targets' => int[], 'max_position' => int] per product.
      *
-     * @param Maho\Db\Adapter\AdapterInterface $adapter
      * @param list<int> $productIds
      * @return array<int, array{targets: list<int>, max_position: int}>
      */
@@ -300,7 +298,6 @@ class Maho_CatalogLinkRule_Model_Processor
      * Apply a rule to a single product. A target must share a website with the source product:
      * $websiteIds are the websites of the source product, and null applies no website filter.
      *
-     * @param Maho\Db\Adapter\AdapterInterface $adapter
      * @param list<int> $existingTargetIds
      * @param int[]|null $websiteIds
      */

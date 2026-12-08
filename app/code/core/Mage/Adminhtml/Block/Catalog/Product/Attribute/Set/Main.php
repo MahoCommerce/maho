@@ -35,7 +35,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Set_Main extends Mage_Eav_B
     }
 
     #[\Override]
-    protected function _getHeader()
+    protected function _getHeader(): string
     {
         return Mage::helper('catalog')->__("Edit Attribute Set '%s'", $this->_getAttributeSet()->getAttributeSetName());
     }
@@ -54,7 +54,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Attribute_Set_Main extends Mage_Eav_B
     }
 
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('adminhtml_catalog_product_attribute_set_main_html_before', ['block' => $this]);
         return parent::_toHtml();

@@ -54,7 +54,7 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $guiData = '';
         $storedGuiData = $this->getGuiData();
@@ -111,7 +111,8 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
             $this->setGuiData(serialize($this->getGuiData()));
         }
 
-        if ($this->_getResource()->isProfileExists($this->getName(), $this->getId())) {
+        $id = $this->getId();
+        if ($this->_getResource()->isProfileExists($this->getName(), $id === null ? null : (int) $id)) {
             Mage::throwException(Mage::helper('dataflow')->__('Profile with the same name already exists.'));
         }
         return $this;
@@ -234,8 +235,6 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
 
     /**
      * Run profile
-     *
-     * @return $this
      */
     public function run(): static
     {
@@ -494,12 +493,9 @@ class Mage_Dataflow_Model_Profile extends Mage_Core_Model_Abstract
     /**
      * Get node from xml object
      *
-     * @param object $xmlObject
-     * @param string $nodeName
-     * @return object
      * @throws Exception
      */
-    protected function getNode($xmlObject, $nodeName)
+    protected function getNode(?object $xmlObject, string $nodeName): ?object
     {
         if ($xmlObject != null) {
             return $xmlObject->getElementsByTagName($nodeName);

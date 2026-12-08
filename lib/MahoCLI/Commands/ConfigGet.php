@@ -112,20 +112,9 @@ class ConfigGet extends BaseMahoCommand
         return preg_match('/^[A-Za-z0-9+\/]+=*$/', $value) && strlen($value) > 20;
     }
 
-    private function formatValue(mixed $value): string
+    private function formatValue(?string $value): string
     {
-        if (is_array($value)) {
-            return json_encode($value, JSON_PRETTY_PRINT);
-        }
-
-        if (is_bool($value)) {
-            return $value ? 'true' : 'false';
-        }
-
-        if ($value === null) {
-            return 'null';
-        }
-
-        return (string) $value;
+        return $value ?? 'null';
     }
+
 }

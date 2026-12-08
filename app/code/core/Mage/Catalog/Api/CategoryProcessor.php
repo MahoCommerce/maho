@@ -139,8 +139,11 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
     /**
      * Convert a value of the request into the value of the model attribute $code: an empty value clears the
      * attribute. The service checks the value.
+     *
+     * @param array<mixed>|bool|float|int|string $value
+     * @return array<mixed>|bool|float|int|string|null
      */
-    private function toModelValue(string $code, mixed $value): mixed
+    private function toModelValue(string $code, array|bool|float|int|string $value): array|bool|float|int|string|null
     {
         return match ($code) {
             'is_anchor', 'custom_use_parent_settings', 'custom_apply_to_products' => $value ? 1 : 0,
@@ -154,18 +157,22 @@ final class CategoryProcessor extends \Maho\ApiPlatform\Processor
         };
     }
 
-    private function scalarValue(string $code, mixed $value): string
+    /**
+     * @param array<mixed>|bool|float|int|string $value
+     */
+    private function scalarValue(string $code, array|bool|float|int|string $value): string
     {
-        if ($value !== null && !is_scalar($value)) {
+        if (!is_scalar($value)) {
             throw new BadRequestHttpException("Attribute '{$code}' must be a scalar value");
         }
         return (string) $value;
     }
 
     /**
+     * @param array<mixed>|bool|float|int|string $value
      * @return list<mixed>
      */
-    private function toSortByCodes(mixed $value): array
+    private function toSortByCodes(array|bool|float|int|string $value): array
     {
         if (is_array($value)) {
             return array_values($value);

@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar extends Mage_Adminhtml_Block_Sales_Order_Create_Abstract
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($this->getCustomerId()) {
             $button = $this->getLayout()->createBlock('adminhtml/widget_button')->setData([

@@ -33,7 +33,6 @@ class Mage_Cms_Model_Block extends Mage_Core_Model_Abstract
      * Prevent blocks recursion
      *
      * @throws Mage_Core_Exception_Input
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

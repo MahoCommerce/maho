@@ -20,7 +20,7 @@ class Maho_Giftcard_Block_Sales_Order_Item_Renderer extends Mage_Sales_Block_Ord
      * @return array{value: string|list<string>, full_view?: string}
      */
     #[\Override]
-    public function getFormatedOptionValue($optionValue): array
+    public function getFormatedOptionValue(array|string $optionValue): array
     {
         // Extract value from option array if needed
         $value = is_array($optionValue) && isset($optionValue['value']) ? $optionValue['value'] : $optionValue;

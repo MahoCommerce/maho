@@ -23,12 +23,12 @@ interface Mage_Dataflow_Model_Convert_Action_Interface
 
     public function importXml(\Maho\Simplexml\Element $actionNode): static;
 
-    public function getParam(string $key, mixed $default = null): mixed;
+    public function getParam(string $key, ?string $default = null): ?string;
 
     /**
      * @param array<string, string>|string $key
      */
-    public function setParam(array|string $key, mixed $value = null): static;
+    public function setParam(array|string $key, ?string $value = null): static;
 
     public function getContainer(string|int|null $name = null): Mage_Dataflow_Model_Convert_Container_Interface;
 

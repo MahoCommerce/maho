@@ -20,7 +20,7 @@
  *     _type?: string,
  *     _area?: string,
  *     _package?: string,
- *     _theme?: string,
+ *     _theme?: string|null,
  *     _store?: Mage_Core_Model_Store|int|string|null,
  *     _default?: bool|string,
  *     _relative?: bool|string,
@@ -60,10 +60,8 @@ class Mage_Core_Model_Design_Package
 
     /**
      * Package name
-     *
-     * @var string
      */
-    protected $_name;
+    protected ?string $_name = null;
 
     /**
      * Package theme of each type: layout, template, skin, locale and default
@@ -100,12 +98,6 @@ class Mage_Core_Model_Design_Package
         ]);
     }
 
-    /**
-     * Set store
-     *
-     * @param  string|int|Mage_Core_Model_Store $store
-     * @return $this
-     */
     public function setStore(string|int|\Mage_Core_Model_Store|null $store): static
     {
         if ($this->_fallback) {
@@ -115,20 +107,13 @@ class Mage_Core_Model_Design_Package
         return $this;
     }
 
-    /**
-     * Retrieve store
-     *
-     * @return string|integer|Mage_Core_Model_Store
-     */
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store|int|string
     {
         return $this->_store ?? Mage::app()->getStore();
     }
 
     /**
      * Set package area
-     *
-     * @return $this
      */
     public function setArea(string $area): static
     {
@@ -148,11 +133,8 @@ class Mage_Core_Model_Design_Package
     /**
      * Set package name
      * In case of any problem, the default will be set.
-     *
-     * @param  string $name
-     * @return $this
      */
-    public function setPackageName($name = ''): static
+    public function setPackageName(?string $name = ''): static
     {
         if (empty($name)) {
             // see, if exceptions for user-agents defined in config
@@ -241,24 +223,15 @@ class Mage_Core_Model_Design_Package
         return $this;
     }
 
-    /**
-     * Retrieve package name
-     *
-     * @return string
-     */
-    public function getPackageName()
+    public function getPackageName(): string
     {
         if ($this->_name === null) {
             $this->setPackageName();
         }
-        return $this->_name;
+        return (string) $this->_name;
     }
 
-    /**
-     * @param string $packageName
-     * @param string $area
-     */
-    public function designPackageExists($packageName, $area = self::DEFAULT_AREA): bool
+    public function designPackageExists(?string $packageName, string $area = self::DEFAULT_AREA): bool
     {
         return true;
     }
@@ -268,8 +241,6 @@ class Mage_Core_Model_Design_Package
      * Polymorph method:
      * 1) if 1 parameter specified, sets everything to this value
      * 2) if 2 parameters, treats 1st as key and 2nd as value
-     *
-     * @return $this
      */
     public function setTheme(): static
     {
@@ -290,11 +261,7 @@ class Mage_Core_Model_Design_Package
         return $this;
     }
 
-    /**
-     * @param string $type
-     * @return string
-     */
-    public function getTheme($type)
+    public function getTheme(string $type): ?string
     {
         if (empty($this->_theme[$type])) {
             $this->_theme[$type] = Mage::getStoreConfig('design/theme/' . $type, $this->getStore());

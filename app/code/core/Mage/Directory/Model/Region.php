@@ -30,21 +30,14 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
      * Retrieve region name
      *
      * If name is no declared, then default_name is used
-     *
-     * @return string
      */
-    public function getName()
+    public function getName(): ?string
     {
         $name = $this->getData('name');
         $name ??= $this->getData('default_name');
-        return $name;
+        return $name === null ? null : (string) $name;
     }
 
-    /**
-     * @param string $code
-     * @param string $countryId
-     * @return $this
-     */
     public function loadByCode(?string $code, ?string $countryId): static
     {
         if ($code) {
@@ -53,9 +46,6 @@ class Mage_Directory_Model_Region extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function loadByName(string $name, string $countryId): static
     {
         $this->_getResource()->loadByName($this, $name, $countryId);

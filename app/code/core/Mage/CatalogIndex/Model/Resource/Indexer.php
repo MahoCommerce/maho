@@ -43,10 +43,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
         $this->_init('catalog/product', 'entity_id');
     }
 
-    /**
-     * @return Mage_Eav_Model_Entity_Attribute
-     */
-    protected function _loadAttribute(int $id)
+    protected function _loadAttribute(int $id): Mage_Eav_Model_Entity_Attribute
     {
         $this->_attributeCache[$id] ??= Mage::getModel('eav/entity_attribute')->load($id);
 
@@ -348,8 +345,6 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Reindex attributes data
-     *
      * @param list<int> $products the product IDs
      * @param list<int> $attributeIds
      * @param int|null $forcedId the ID of the parent product, to index the data of the children under it
@@ -460,8 +455,6 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Get data for products
-     *
      * @param array<string, list<int>> $products the product IDs by product type
      * @param list<int> $attributeIds
      * @return list<AttributeValueRow>
@@ -492,8 +485,6 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
 
     /**
      * Put data into table
-     *
-     * @return $this
      */
     protected function _commitInsert(string $table, bool $forced = true): static
     {

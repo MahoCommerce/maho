@@ -16,11 +16,6 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
         $this->_init('customer/customer_group', 'customer_group_id');
     }
 
-    /**
-     * Initialize unique fields
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -74,7 +69,6 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
 
     /**
      * @throws Mage_Core_Exception
-     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(Mage_Core_Model_Abstract $group): static
@@ -86,8 +80,6 @@ class Mage_Customer_Model_Resource_Group extends Mage_Core_Model_Resource_Db_Abs
 
     /**
      * Method set default group id to the customers collection
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(Mage_Core_Model_Abstract $group): static

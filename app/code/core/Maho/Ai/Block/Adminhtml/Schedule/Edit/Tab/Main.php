@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Maho_Ai_Block_Adminhtml_Schedule_Edit_Tab_Main extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $helper = Mage::helper('ai');
         /** @var Maho_Ai_Model_Task_Schedule $schedule */

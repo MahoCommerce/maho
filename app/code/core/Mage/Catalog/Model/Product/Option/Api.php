@@ -16,12 +16,9 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
     /**
      * Add custom option to product
      *
-     * @param string $productId
-     * @param array $data
-     * @param int|string|null $store
      * @return bool $isAdded
      */
-    public function add($productId, $data, $store = null): bool
+    public function add(string $productId, array $data, int|string|null $store = null): bool
     {
         $product = $this->_getProduct($productId, $store);
         if (!(is_array($data['additional_fields']) && count($data['additional_fields']))) {
@@ -77,12 +74,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Update product custom option data
-     *
-     * @param string $optionId
-     * @param array $data
-     * @param int|string|null $store
      */
-    public function update($optionId, $data, $store = null): bool
+    public function update(string $optionId, array $data, int|string|null $store = null): bool
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);
@@ -112,10 +105,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Prepare custom option data for saving by model. Used for custom option add and update
-     *
-     * @param array $data
      */
-    protected function _prepareAdditionalFields(&$data, string $groupType)
+    protected function _prepareAdditionalFields(array &$data, string $groupType): void
     {
         if (is_array($data['additional_fields'])) {
             if ($groupType != Mage_Catalog_Model_Product_Option::OPTION_GROUP_SELECT) {
@@ -155,11 +146,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Save product custom option data. Used for custom option add and update.
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array $data
      */
-    protected function _saveProductCustomOption($product, $data)
+    protected function _saveProductCustomOption(Mage_Catalog_Model_Product $product, array $data): void
     {
         foreach ($data as $key => $value) {
             if (is_string($value)) {
@@ -213,9 +201,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      * Get full information about custom option in product
      *
      * @param int|string $optionId
-     * @param  int|string|null $store
      */
-    public function info($optionId, $store = null): array
+    public function info(mixed $optionId, int|string|null $store = null): array
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);
@@ -270,11 +257,8 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
 
     /**
      * Retrieve list of product custom options
-     *
-     * @param  string $productId
-     * @param  int|string|null $store
      */
-    public function items($productId, $store = null): array
+    public function items(string $productId, int|string|null $store = null): array
     {
         $result = [];
         $product = $this->_getProduct($productId, $store);
@@ -296,7 +280,7 @@ class Mage_Catalog_Model_Product_Option_Api extends Mage_Catalog_Model_Api_Resou
      *
      * @param string $optionId
      */
-    public function remove($optionId): bool
+    public function remove(mixed $optionId): bool
     {
         /** @var Mage_Catalog_Model_Product_Option $option */
         $option = Mage::getModel('catalog/product_option')->load($optionId);

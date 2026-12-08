@@ -33,8 +33,6 @@ class Mage_Adminhtml_Block_Report_Product_Viewed_Grid extends Mage_Adminhtml_Blo
 
     /**
      * Custom columns preparation
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -86,13 +84,9 @@ class Mage_Adminhtml_Block_Report_Product_Viewed_Grid extends Mage_Adminhtml_Blo
 
     /**
      * Don't use orders in collection
-     *
-     * @param Mage_Reports_Model_Resource_Report_Collection_Abstract $collection
-     * @param \Maho\DataObject $filterData
-     * @return $this
      */
     #[\Override]
-    protected function _addOrderStatusFilter($collection, $filterData): static
+    protected function _addOrderStatusFilter(Mage_Reports_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
     {
         return $this;
     }

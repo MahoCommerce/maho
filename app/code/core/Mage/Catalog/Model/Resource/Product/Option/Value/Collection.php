@@ -21,11 +21,8 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
 
     /**
      * Add price, title to result
-     *
-     * @param int $storeId
-     * @return $this
      */
-    public function getValues($storeId): static
+    public function getValues(?int $storeId): static
     {
         $this->addPriceToResult($storeId)
              ->addTitleToResult($storeId);
@@ -33,11 +30,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
         return $this;
     }
 
-    /**
-     * Add titles to result
-     *
-     * @return $this
-     */
     public function addTitlesToResult(int $storeId): static
     {
         $adapter = $this->getConnection();
@@ -100,12 +92,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
         return $this;
     }
 
-    /**
-     * Add title result
-     *
-     * @param int $storeId
-     * @return $this
-     */
     public function addTitleToResult(?int $storeId): static
     {
         $optionTitleTable = $this->getTable('catalog/product_option_type_title');
@@ -133,12 +119,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
         return $this;
     }
 
-    /**
-     * Add price to result
-     *
-     * @param int $storeId
-     * @return $this
-     */
     public function addPriceToResult(?int $storeId): static
     {
         $optionTypeTable = $this->getTable('catalog/product_option_type_price');
@@ -190,8 +170,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value_Collection extends Mage_C
     }
 
     /**
-     * Add option to filter
-     *
      * @param list<int>|Mage_Catalog_Model_Product_Option $option the option, or a list of option IDs
      */
     public function addOptionToFilter(array|Mage_Catalog_Model_Product_Option $option): static

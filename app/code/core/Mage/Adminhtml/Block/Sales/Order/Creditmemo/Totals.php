@@ -10,15 +10,9 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Totals extends Mage_Adminhtml_Block_Sales_Totals
 {
-    /**
-     * @var Mage_Sales_Model_Order_Creditmemo|null
-     */
-    protected $_creditmemo;
+    protected ?Mage_Sales_Model_Order_Creditmemo $_creditmemo = null;
 
-    /**
-     * @return Mage_Sales_Model_Order_Creditmemo|null
-     */
-    public function getCreditmemo()
+    public function getCreditmemo(): ?Mage_Sales_Model_Order_Creditmemo
     {
         if ($this->_creditmemo === null) {
             if ($this->hasData('creditmemo')) {
@@ -40,8 +34,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_Totals extends Mage_Adminhtml_
 
     /**
      * Initialize creditmemo totals array
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

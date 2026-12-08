@@ -19,18 +19,14 @@ class Mage_Adminhtml_Block_Sales_Order_Address_Form extends Mage_Adminhtml_Block
 
     /**
      * Order address getter
-     *
-     * @return Mage_Sales_Model_Order_Address
      */
-    protected function _getAddress()
+    protected function _getAddress(): ?Mage_Sales_Model_Order_Address
     {
         return Mage::registry('order_address');
     }
 
     /**
      * Define form attributes (id, method, action)
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

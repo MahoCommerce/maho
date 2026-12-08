@@ -44,17 +44,12 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Retrieve total code name
-     *
-     * @return string
      */
-    public function getCode()
+    public function getCode(): ?string
     {
         return $this->_code;
     }
 
-    /**
-     * Label getter
-     */
     public function getLabel(): string
     {
         return '';
@@ -62,8 +57,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Collect totals process.
-     *
-     * @return $this
      */
     public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
@@ -78,8 +71,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Add the totals of this collector to $address
-     *
-     * @return $this
      */
     public function fetch(Mage_Sales_Model_Quote_Address $address): static
     {
@@ -100,9 +91,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
      * Get quote address object
      *
      * @throw   Mage_Core_Exception if address not declared
-     * @return  Mage_Sales_Model_Quote_Address
      */
-    protected function _getAddress()
+    protected function _getAddress(): Mage_Sales_Model_Quote_Address
     {
         if ($this->_address === null) {
             Mage::throwException(
@@ -114,10 +104,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Set total model amount value to address
-     *
-     * @param   float $amount
      */
-    protected function _setAmount(float|string $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
+    protected function _setAmount(float $amount): Mage_Sales_Model_Quote_Address_Total_Abstract
     {
         if ($this->_canSetAddressAmount) {
             $this->_getAddress()->setTotalAmount($this->getCode(), $amount);
@@ -161,17 +149,15 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     /**
      * @return Mage_Sales_Model_Quote_Item[]
      */
-    protected function _getAddressItems(Mage_Sales_Model_Quote_Address $address)
+    protected function _getAddressItems(Mage_Sales_Model_Quote_Address $address): array
     {
         return $address->getAllItems();
     }
 
     /**
      * Getter for row default total
-     *
-     * @return float
      */
-    public function getItemRowTotal(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function getItemRowTotal(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
     {
         if (!$this->_itemRowTotalKey) {
             return 0;
@@ -181,10 +167,8 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
 
     /**
      * Getter for row default base total
-     *
-     * @return float
      */
-    public function getItemBaseRowTotal(Mage_Sales_Model_Quote_Item_Abstract $item)
+    public function getItemBaseRowTotal(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
     {
         if (!$this->_itemRowTotalKey) {
             return 0;

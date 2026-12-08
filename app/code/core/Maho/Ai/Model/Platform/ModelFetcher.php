@@ -184,7 +184,7 @@ class Maho_Ai_Model_Platform_ModelFetcher
             }
         }
 
-        usort($models, fn(array $a, array $b) => strcmp($a['value'], $b['value']));
+        usort($models, fn(array $a, array $b): int => strcmp($a['value'], $b['value']));
         return $models;
     }
 
@@ -217,7 +217,7 @@ class Maho_Ai_Model_Platform_ModelFetcher
         }
 
         // Most recent first (Anthropic returns them sorted already, but ensure it)
-        usort($models, fn(array $a, array $b) => strcmp($b['value'], $a['value']));
+        usort($models, fn(array $a, array $b): int => strcmp($b['value'], $a['value']));
         return $models;
     }
 
@@ -249,7 +249,7 @@ class Maho_Ai_Model_Platform_ModelFetcher
             $models[] = ['value' => $id, 'label' => $model['displayName'] ?? $id];
         }
 
-        usort($models, fn(array $a, array $b) => strcmp($a['value'], $b['value']));
+        usort($models, fn(array $a, array $b): int => strcmp($a['value'], $b['value']));
         return $models;
     }
 
@@ -279,7 +279,7 @@ class Maho_Ai_Model_Platform_ModelFetcher
             $models[] = ['value' => $id, 'label' => $id];
         }
 
-        usort($models, fn(array $a, array $b) => strcmp($a['value'], $b['value']));
+        usort($models, fn(array $a, array $b): int => strcmp($a['value'], $b['value']));
         return $models;
     }
 
@@ -300,7 +300,7 @@ class Maho_Ai_Model_Platform_ModelFetcher
             $models[] = ['value' => $id, 'label' => $name];
         }
 
-        usort($models, fn(array $a, array $b) => strcmp($a['value'], $b['value']));
+        usort($models, fn(array $a, array $b): int => strcmp($a['value'], $b['value']));
         return $models;
     }
 
@@ -321,7 +321,7 @@ class Maho_Ai_Model_Platform_ModelFetcher
             $models[] = ['value' => $id, 'label' => $id];
         }
 
-        usort($models, fn(array $a, array $b) => strcmp($a['value'], $b['value']));
+        usort($models, fn(array $a, array $b): int => strcmp($a['value'], $b['value']));
         return $models;
     }
 

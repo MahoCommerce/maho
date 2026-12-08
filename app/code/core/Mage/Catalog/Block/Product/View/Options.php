@@ -13,10 +13,7 @@
  */
 class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 {
-    /**
-     * @var Mage_Catalog_Model_Product
-     */
-    protected $_product;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /** @var array<string, OptionRender> */
     protected array $_optionRenders = [];
@@ -31,12 +28,7 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
         );
     }
 
-    /**
-     * Retrieve product object
-     *
-     * @return Mage_Catalog_Model_Product
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->_product) {
             if (Mage::registry('current_product')) {
@@ -48,9 +40,6 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
         return $this->_product;
     }
 
-    /**
-     * Set product object
-     */
     #[\Override]
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -81,10 +70,7 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
         return $this->_optionRenders[$type] ?? $this->_optionRenders['default'];
     }
 
-    /**
-     * @param string $type
-     */
-    public function getGroupOfOption($type): string
+    public function getGroupOfOption(?string $type): string
     {
         $group = Mage::getSingleton('catalog/product_option')->getGroupByType($type);
 
@@ -110,8 +96,6 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
     }
 
     /**
-     * Get price configuration
-     *
      * @return array{price: float, oldPrice: float, priceValue: float|int, type: ?string, excludeTax: float, includeTax: float}
      */
     protected function _getPriceConfiguration(Mage_Catalog_Model_Product_Option_Value|Mage_Catalog_Model_Product_Option $option): array
@@ -153,10 +137,8 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
 
     /**
      * Get option html block
-     *
-     * @return string
      */
-    public function getOptionHtml(Mage_Catalog_Model_Product_Option $option)
+    public function getOptionHtml(Mage_Catalog_Model_Product_Option $option): string
     {
         $renderer = $this->getOptionRender(
             $this->getGroupOfOption($option->getType()),

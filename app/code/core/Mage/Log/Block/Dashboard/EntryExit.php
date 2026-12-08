@@ -34,8 +34,6 @@ class Mage_Log_Block_Dashboard_EntryExit extends Mage_Adminhtml_Block_Dashboard_
     }
 
     /**
-     * Get exit pages
-     *
      * @return ExitPages
      */
     public function getExitPages(): array

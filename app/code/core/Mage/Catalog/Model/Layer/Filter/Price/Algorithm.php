@@ -47,7 +47,7 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
      *
      * @var null|int
      */
-    protected $_intervalsNumber = null;
+    protected float|int|null $_intervalsNumber = null;
 
     /**
      * Upper limits of skipped quantiles
@@ -99,8 +99,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Set lower and upper limit for algorithm
-     *
-     * @return $this
      */
     public function setLimits(float|string|null $lowerLimit = null, float|string|null $upperLimit = null): static
     {
@@ -146,8 +144,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Set prices statistics
-     *
-     * @return $this
      */
     public function setStatistics(float $min, float $max, float $standardDeviation, int $count): static
     {
@@ -172,11 +168,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
         return $this;
     }
 
-    /**
-     * Set prices model
-     *
-     * @return $this
-     */
     public function setPricesModel(Mage_Catalog_Model_Layer_Filter_Price $pricesModel): static
     {
         $this->_pricesModel = $pricesModel;
@@ -185,10 +176,8 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
 
     /**
      * Get amount of segmentation intervals
-     *
-     * @return int
      */
-    public function getIntervalsNumber()
+    public function getIntervalsNumber(): int
     {
         if (!is_null($this->_intervalsNumber)) {
             return $this->_intervalsNumber;
@@ -206,8 +195,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     }
 
     /**
-     * Get quantile
-     *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
      */
     protected function _getQuantile(int $quantileNumber): int|float
@@ -220,8 +207,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     }
 
     /**
-     * Get quantile interval
-     *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
      * @return array{float|int, float|int}|null [floatMin,floatMax]
      */

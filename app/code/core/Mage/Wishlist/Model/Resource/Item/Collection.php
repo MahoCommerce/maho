@@ -61,7 +61,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
      *
      * @var int|null
      */
-    protected $_itemsQty;
+    protected float|int|null $_itemsQty = null;
 
     /**
      * Whether product name attribute value table is joined in select
@@ -87,8 +87,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * After load processing
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -108,8 +106,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add options to items
-     *
-     * @return $this
      */
     protected function _assignOptions(): static
     {
@@ -130,8 +126,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add products to items and item options
-     *
-     * @return $this
      */
     protected function _assignProducts(): static
     {
@@ -199,10 +193,8 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Set Wishlist object to Collection
-     *
-     * @return $this
      */
-    public function setWishlist(Mage_Wishlist_Model_Wishlist $wishlist): self
+    public function setWishlist(Mage_Wishlist_Model_Wishlist $wishlist): static
     {
         $this->wishlist = $wishlist;
         $wishlistId     = $wishlist->getId();
@@ -217,8 +209,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add filtration by customer id
-     *
-     * @return $this
      */
     public function addCustomerIdFilter(int $customerId): static
     {
@@ -250,8 +240,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Add items store data to collection
-     *
-     * @return $this
      */
     public function addStoreData(): static
     {
@@ -263,11 +251,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Reset sort order
-     *
-     * @return $this
-     */
     public function resetSortOrder(): static
     {
         $this->getSelect()->reset(Maho\Db\Select::ORDER);
@@ -276,8 +259,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Set product Visibility Filter to product collection flag
-     *
-     * @return $this
      */
     public function setVisibilityFilter(bool $flag = true): static
     {
@@ -288,8 +269,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Set Salable Filter.
      * This filter apply Salable Product Types Filter to product collection.
-     *
-     * @return $this
      */
     public function setSalableFilter(bool $flag = true): static
     {
@@ -300,8 +279,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
     /**
      * Set In Stock Filter.
      * This filter remove items with no salable product.
-     *
-     * @return $this
      */
     public function setInStockFilter(bool $flag = true): static
     {
@@ -318,12 +295,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Calculate days in wishlist
-     *
-     * @return $this
-     */
-    protected function calculateDaysInWishlist(): self
+    protected function calculateDaysInWishlist(): static
     {
         if ($this->_addDaysInWishlist !== true) {
             return $this;
@@ -367,8 +339,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Joins product name attribute value to use it in WHERE and ORDER clauses
-     *
-     * @return $this
      */
     protected function _joinProductNameTable(): static
     {
@@ -395,13 +365,7 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Adds filter on product name
-     *
-     * @param string $productName
-     * @return $this
-     */
-    public function addProductNameFilter($productName): static
+    public function addProductNameFilter(?string $productName): static
     {
         $this->_joinProductNameTable();
         $this->getSelect()
@@ -412,9 +376,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Sets ordering by product name
-     *
-     * @param string $dir
-     * @return $this
      */
     public function setOrderByProductName(?string $dir): static
     {
@@ -440,9 +401,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Setter for $_websiteId
-     *
-     * @param int $websiteId
-     * @return $this
      */
     public function setWebsiteId(?int $websiteId): static
     {
@@ -452,8 +410,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
 
     /**
      * Setter for $_customerGroupId
-     *
-     * @return $this
      */
     public function setCustomerGroupId(int $customerGroupId): static
     {

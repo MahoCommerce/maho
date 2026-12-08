@@ -30,8 +30,6 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
 
     /**
      * Declare Shipment instance
-     *
-     * @return  $this
      */
     public function setShipment(Mage_Sales_Model_Order_Shipment $shipment): static
     {
@@ -41,21 +39,14 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
 
     /**
      * Retrieve Shipment instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return $this->_shipment;
     }
 
-    /**
-     * Get store object
-     *
-     * @return Mage_Core_Model_Store
-     */
     #[\Override]
-    public function getStore()
+    public function getStore(): Mage_Core_Model_Store
     {
         if ($this->getShipment()) {
             return $this->getShipment()->getStore();
@@ -63,11 +54,6 @@ class Mage_Sales_Model_Order_Shipment_Comment extends Mage_Sales_Model_Abstract
         return Mage::app()->getStore();
     }
 
-    /**
-     * Before object save
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _beforeSave(): static
     {

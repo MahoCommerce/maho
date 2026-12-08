@@ -29,8 +29,6 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Add child HTML to layout
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -44,9 +42,6 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
         return $this;
     }
 
-    /**
-     * Retrieve Header text
-     */
     #[\Override]
     public function getHeaderText(): string
     {
@@ -93,9 +88,6 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
         return $this->getChildHtml('tag_assign_accordion');
     }
 
-    /**
-     * Retrieve Store Switcher HTML
-     */
     public function getStoreSwitcherHtml(): string
     {
         return $this->getChildHtml('store_switcher');
@@ -103,10 +95,8 @@ class Mage_Adminhtml_Block_Tag_Edit extends Mage_Adminhtml_Block_Widget_Form_Con
 
     /**
      * Check whether it is single store mode
-     *
-     * @return bool
      */
-    public function isSingleStoreMode()
+    public function isSingleStoreMode(): bool
     {
         return Mage::app()->isSingleStoreMode();
     }

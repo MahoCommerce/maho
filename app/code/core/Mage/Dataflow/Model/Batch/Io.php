@@ -40,8 +40,6 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Init model (required)
-     *
-     * @return $this
      */
     public function init(Mage_Dataflow_Model_Batch $object): static
     {
@@ -102,10 +100,8 @@ class Mage_Dataflow_Model_Batch_Io
 
     /**
      * Write string
-     *
-     * @param string $string
      */
-    public function write($string): int|false
+    public function write(string $string): int|false
     {
         $this->_fileSize += strlen($string);
         return $this->getIoAdapter()->streamWrite($string);

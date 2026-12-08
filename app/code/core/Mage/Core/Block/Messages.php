@@ -38,7 +38,7 @@ class Mage_Core_Block_Messages extends Mage_Core_Block_Template
     protected array $_usedStorageTypes = ['core/session'];
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->addMessages(Mage::getSingleton('core/session')->getMessages(true));
         return parent::_prepareLayout();

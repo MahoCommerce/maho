@@ -13,9 +13,6 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
-    /**
-     * Retrieve current url
-     */
     public function getCurrentUrl(): string
     {
         $request = Mage::app()->getRequest();
@@ -39,12 +36,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
         return $this->urlEncode($this->getCurrentUrl());
     }
 
-    /**
-     * Return encoded url
-     *
-     * @param null|string $url
-     */
-    public function getEncodedUrl($url = null): string
+    public function getEncodedUrl(?string $url = null): string
     {
         if (!$url) {
             $url = $this->getCurrentUrl();
@@ -141,7 +133,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
     /**
      * Add or update varien route param in URL
      */
-    public function addRouteParam(string $url, string $paramKey, mixed $value): string
+    public function addRouteParam(string $url, string $paramKey, string|int|float|bool|null $value): string
     {
         return $this->setRouteParams($url, [$paramKey => $value]);
     }
@@ -317,11 +309,8 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve encoding domain name in punycode
-     *
-     * @param string $url encode url to Punycode
-     * @return string
      */
-    public function encodePunycode($url)
+    public function encodePunycode(string $url): string
     {
         $parsedUrl = parse_url($url);
         if (!$this->_isPunycode($parsedUrl['host'])) {
@@ -335,11 +324,10 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
     /**
      * Retrieve decoding domain name from punycode
      *
-     * @param string $url decode url from Punycode
+     * @param ?string $url decode url from Punycode
      * @throws Exception
-     * @return string
      */
-    public function decodePunycode($url)
+    public function decodePunycode(?string $url): string
     {
         $parsedUrl = parse_url($url);
         if ($this->_isPunycode($parsedUrl['host'])) {

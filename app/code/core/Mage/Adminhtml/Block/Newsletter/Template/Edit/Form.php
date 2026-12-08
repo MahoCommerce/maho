@@ -12,18 +12,14 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit_Form extends Mage_Adminhtml_
 {
     /**
      * Retrieve template object
-     *
-     * @return Mage_Newsletter_Model_Template
      */
-    public function getModel()
+    public function getModel(): ?Mage_Newsletter_Model_Template
     {
         return Mage::registry('_current_template');
     }
 
     /**
      * Prepare form before rendering HTML
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

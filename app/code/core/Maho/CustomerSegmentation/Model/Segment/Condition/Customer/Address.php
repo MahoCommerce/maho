@@ -18,7 +18,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'firstname' => Mage::helper('customersegmentation')->__('First Name'),
@@ -127,7 +127,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
         return $this->buildAddressAttributeCondition($adapter, $attribute, $operator, $value);
     }
 
-    protected function buildAddressAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, mixed $value): string|false
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildAddressAttributeCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $attributeCode, string $operator, array|bool|float|int|string|null $value): string|false
     {
         $attributeData = $this->getCustomerAddressAttributeTable($attributeCode);
         if (!$attributeData) {
@@ -142,7 +145,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
         return 'e.entity_id IN (SELECT ca.parent_id FROM ' . $this->getCustomerAddressTable() . ' ca WHERE ca.entity_id IN (' . $subselect . '))';
     }
 
-    protected function buildRegionCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string|false
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildRegionCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string|false
     {
         // Handle region field which can be either text (EAV varchar attribute) or region_id (EAV int attribute)
         $regionAttributeData = $this->getCustomerAddressAttributeTable('region');
@@ -198,11 +204,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Address extends
         return Mage::helper('customersegmentation')->__('Address') . ': ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $this->loadAttributeOptions();

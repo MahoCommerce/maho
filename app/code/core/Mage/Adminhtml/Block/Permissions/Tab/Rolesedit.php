@@ -20,18 +20,12 @@
  */
 class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * Get tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('adminhtml')->__('Role Resources');
     }
 
-    /**
-     * Get tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {
@@ -119,8 +113,6 @@ class Mage_Adminhtml_Block_Permissions_Tab_Rolesedit extends Mage_Adminhtml_Bloc
     }
 
     /**
-     * Get Node Json
-     *
      * @param int<0, max> $level
      * @return ($level is 0 ? AclNode|array{} : AclNode)
      */

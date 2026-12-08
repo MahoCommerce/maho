@@ -15,10 +15,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Use absolute links flag
-     *
-     * @var bool
      */
-    protected $_useAbsoluteLinks = false;
+    protected ?bool $_useAbsoluteLinks = false;
 
     /**
      * Modifier Callbacks
@@ -32,10 +30,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     protected bool $_plainTemplateMode = false;
 
-    /**
-     * @var bool|string
-     */
-    protected $_inlineCssFile = false;
+    protected bool|string $_inlineCssFile = false;
 
     protected ?Mage_Admin_Model_Variable $_permissionVariable = null;
 
@@ -53,9 +48,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Set use absolute links flag
-     *
-     * @param bool $flag
-     * @return $this
      */
     public function setUseAbsoluteLinks(?bool $flag): static
     {
@@ -63,20 +55,12 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         return $this;
     }
 
-    /**
-     * Setter
-     *
-     * @return $this
-     */
     public function setPlainTemplateMode(bool $plainTemplateMode): static
     {
         $this->_plainTemplateMode = (bool) $plainTemplateMode;
         return $this;
     }
 
-    /**
-     * Getter
-     */
     public function getPlainTemplateMode(): bool
     {
         return $this->_plainTemplateMode;
@@ -229,8 +213,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     }
 
     /**
-     * Retrieve block parameters
-     *
      * @return array<string, string> the parameter values, by parameter name
      */
     protected function _getBlockParameters(string $value): array
@@ -395,12 +377,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Apply modifiers one by one, with specified params
      *
      * Modifier syntax: modifier1[:param1:param2:...][|modifier2:...]
-     *
-     * @param string $value
-     * @param string $modifiers
-     * @return string
      */
-    protected function _amplifyModifiers($value, $modifiers)
+    protected function _amplifyModifiers(string $value, string $modifiers): ?string
     {
         foreach (explode('|', $modifiers) as $part) {
             if (empty($part)) {
@@ -522,11 +500,8 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
     /**
      * Set filename of CSS file to inline
-     *
-     * @param string $filename
-     * @return $this
      */
-    protected function _setInlineCssFile($filename): static
+    protected function _setInlineCssFile(?string $filename): static
     {
         $this->_inlineCssFile = $filename;
         return $this;
@@ -543,11 +518,9 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     /**
      * Filter the string as template.
      * Rewritten for logging exceptions
-     *
-     * @param string $value
      */
     #[\Override]
-    public function filter($value): string
+    public function filter(?string $value): string
     {
         try {
             $value = parent::filter($value);
@@ -562,11 +535,10 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
      * Return variable value for var construction
      *
      * @param string $value raw parameters
-     * @param string|null $default default value
-     * @return string
+     * @return mixed The value of the variable: a scalar, an array or an object
      */
     #[\Override]
-    protected function _getVariable($value, $default = '{no_value_defined}')
+    protected function _getVariable(string $value, ?string $default = '{no_value_defined}'): mixed
     {
         try {
             return parent::_getVariable($value, $default);

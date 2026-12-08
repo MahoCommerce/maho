@@ -48,7 +48,7 @@ class Mage_Adminhtml_Block_Report_Refresh_Statistics_Grid extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = new \Maho\Data\Collection();
 
@@ -115,7 +115,7 @@ class Mage_Adminhtml_Block_Report_Refresh_Statistics_Grid extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('report', [
             'header'    => Mage::helper('reports')->__('Report'),
@@ -143,9 +143,6 @@ class Mage_Adminhtml_Block_Report_Refresh_Statistics_Grid extends Mage_Adminhtml
         return parent::_prepareColumns();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareMassaction(): static
     {

@@ -39,7 +39,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_indexValueAttributes = ['display_mode'];
+    protected array $_indexValueAttributes = ['display_mode'];
 
     /**
      * Attribute code to ID mapping for faster lookups.
@@ -63,7 +63,7 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
      * @var list<string>
      */
     #[\Override]
-    protected $_disabledAttrs = [
+    protected array $_disabledAttrs = [
         'all_children',
         'children',
         'children_count',
@@ -114,10 +114,8 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Initialize category parent relationships.
-     *
-     * @return $this
      */
-    protected function _initCategoryParents(): self
+    protected function _initCategoryParents(): static
     {
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
         $collection = Mage::getResourceModel('catalog/category_collection');
@@ -134,10 +132,8 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Initialize attribute code to ID mapping for faster lookups.
-     *
-     * @return $this
      */
-    protected function _initAttributeMapping(): self
+    protected function _initAttributeMapping(): static
     {
         foreach ($this->getAttributeCollection() as $attribute) {
             $this->_attributeCodeToId[$attribute->getAttributeCode()] = (int) $attribute->getAttributeId();
@@ -148,10 +144,8 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Initialize boolean attributes that should export values instead of labels
-     *
-     * @return $this
      */
-    protected function _initBooleanAttributes(): self
+    protected function _initBooleanAttributes(): static
     {
         foreach ($this->getAttributeCollection() as $attribute) {
             // Check if attribute uses boolean source model or has only Yes/No options
@@ -214,9 +208,6 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
         ];
     }
 
-    /**
-     * Export categories data.
-     */
     protected function _exportCategories(): void
     {
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
@@ -340,10 +331,8 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
 
     /**
      * Refresh category paths after import or changes.
-     *
-     * @return $this
      */
-    public function refreshCategoryParents(): self
+    public function refreshCategoryParents(): static
     {
         $this->_categoryParents = [];
         $this->_initCategoryParents();

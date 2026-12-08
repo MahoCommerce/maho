@@ -47,9 +47,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
         $this->_init('catalogsearch/query');
     }
 
-    /**
-     * Retrieve search collection
-     */
     public function getSearchCollection(): Mage_CatalogSearch_Model_Resource_Search_Collection
     {
         return Mage::getResourceModel('catalogsearch/search_collection');
@@ -57,10 +54,8 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve collection of search results
-     *
-     * @return Mage_Eav_Model_Entity_Collection_Abstract
      */
-    public function getResultCollection()
+    public function getResultCollection(): ?Mage_Eav_Model_Entity_Collection_Abstract
     {
         $collection = $this->getData('result_collection');
         if (is_null($collection)) {
@@ -82,10 +77,8 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve collection of suggest queries
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Query_Collection
      */
-    public function getSuggestCollection()
+    public function getSuggestCollection(): ?Mage_CatalogSearch_Model_Resource_Query_Collection
     {
         $collection = $this->getData('suggest_collection');
         if (is_null($collection)) {
@@ -99,8 +92,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Load Query object by query string
-     *
-     * @return $this
      */
     public function loadByQuery(string $text): static
     {
@@ -112,11 +103,8 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
 
     /**
      * Load Query object only by query text (skip 'synonym For')
-     *
-     * @param string $text
-     * @return $this
      */
-    public function loadByQueryText($text): static
+    public function loadByQueryText(?string $text): static
     {
         $this->_getResource()->loadByQueryText($this, $text);
         $this->_afterLoad();
@@ -124,57 +112,41 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Set Store Id
-     *
-     * @param int $storeId
-     */
-    public function setStoreId($storeId): void
+    public function setStoreId(?int $storeId): void
     {
         $this->setData('store_id', $storeId);
     }
 
-    /**
-     * Retrieve store Id
-     *
-     * @return int
-     */
-    public function getStoreId()
+    public function getStoreId(): int
     {
         if (!$storeId = $this->getData('store_id')) {
             $storeId = Mage::app()->getStore()->getId();
         }
-        return $storeId;
+        return (int) $storeId;
     }
 
     /**
-     * Retrieve minimum query length
-     *
-     * @return int
+     * Retrieve minimum query length, or null when the configuration sets none
      */
-    public function getMinQueryLength()
+    public function getMinQueryLength(): ?int
     {
-        return Mage::getStoreConfig(self::XML_PATH_MIN_QUERY_LENGTH, $this->getStoreId());
+        return Mage::helper('catalogsearch')->getMinQueryLength($this->getStoreId());
     }
 
     /**
-     * Retrieve maximum query length
-     *
-     * @return int
+     * Retrieve maximum query length, or null when the configuration sets none
      */
-    public function getMaxQueryLength()
+    public function getMaxQueryLength(): ?int
     {
-        return Mage::getStoreConfig(self::XML_PATH_MAX_QUERY_LENGTH, $this->getStoreId());
+        return Mage::helper('catalogsearch')->getMaxQueryLength($this->getStoreId());
     }
 
     /**
-     * Retrieve maximum query words for like search
-     *
-     * @return int
+     * Retrieve maximum query words for like search, or null when the configuration sets none
      */
-    public function getMaxQueryWords()
+    public function getMaxQueryWords(): ?int
     {
-        return Mage::getStoreConfig(self::XML_PATH_MAX_QUERY_WORDS, $this->getStoreId());
+        return Mage::helper('catalogsearch')->getMaxQueryWords($this->getStoreId());
     }
 
     /**

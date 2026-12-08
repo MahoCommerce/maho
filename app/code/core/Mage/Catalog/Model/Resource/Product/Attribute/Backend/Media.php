@@ -66,8 +66,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     }
 
     /**
-     * Remove duplicates
-     *
      * @param array<int, GalleryRow> $result
      * @param-out list<GalleryRow> $result
      */
@@ -152,12 +150,8 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
 
     /**
      * Delete gallery value for store in db
-     *
-     * @param int $valueId
-     * @param int $storeId
-     * @return $this
      */
-    public function deleteGalleryValueInStore($valueId, $storeId): static
+    public function deleteGalleryValueInStore(int $valueId, int $storeId): static
     {
         $adapter = $this->_getWriteAdapter();
 
@@ -253,11 +247,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
             ->order(new Maho\Db\Expr($positionCheckSql . ' ' . Maho\Db\Select::SQL_ASC));
     }
 
-    /**
-     * Get attribute ID
-     *
-     * @return int
-     */
     protected function _getAttributeId(): ?int
     {
         if (is_null($this->_attributeId)) {

@@ -26,11 +26,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
             ->setDefaultDir(Maho\Db\Select::SQL_DESC);
     }
 
-    /**
-     * Prepare collection
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -44,11 +39,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
         return $this;
     }
 
-    /**
-     * Prepare columns
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _prepareColumns(): static
     {
@@ -90,39 +80,24 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
         return $this;
     }
 
-    /**
-     * Get grid URL
-     */
     #[\Override]
     public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }
 
-    /**
-     * Get revoke URL
-     *
-     * @param Mage_Oauth_Model_Token $row
-     */
-    public function getRevokeUrl($row): ?string
+    public function getRevokeUrl(Mage_Oauth_Model_Token $row): ?string
     {
         return $this->getUrl('*/*/revoke', ['id' => $row->getId()]);
     }
 
-    /**
-     * Get delete URL
-     *
-     * @param Mage_Oauth_Model_Token $row
-     */
-    public function getDeleteUrl($row): ?string
+    public function getDeleteUrl(Mage_Oauth_Model_Token $row): ?string
     {
         return $this->getUrl('*/*/delete', ['id' => $row->getId()]);
     }
 
     /**
      * Add mass-actions to grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static
@@ -153,14 +128,8 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
 
     /**
      * Decorate user type column
-     *
-     * @param string $value
-     * @param Mage_Oauth_Model_Token $row
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @param bool $isExport
-     * @return mixed
      */
-    public function decorateUserType($value, $row, $column, $isExport)
+    public function decorateUserType(string $value, Mage_Oauth_Model_Token $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): mixed
     {
         $options = $column->getOptions();
 
@@ -170,14 +139,8 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
 
     /**
      * Decorate user type column
-     *
-     * @param string $value
-     * @param Mage_Oauth_Model_Token $row
-     * @param Mage_Adminhtml_Block_Widget_Grid_Column $column
-     * @param bool $isExport
-     * @return mixed
      */
-    public function decorateUserId($value, $row, $column, $isExport)
+    public function decorateUserId(string $value, Mage_Oauth_Model_Token $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): ?int
     {
         $value = $row->getCustomerId() ?: $row->getAdminId();
         return $value;

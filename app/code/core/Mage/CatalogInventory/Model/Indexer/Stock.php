@@ -70,11 +70,9 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
 
     /**
      * Retrieve Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): string
     {
         return Mage::helper('cataloginventory')->__('Stock Status');
     }
@@ -91,15 +89,13 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
     /**
      * Check if event can be matched by process.
      * Overwrote for specific config save, store and store groups save matching
-     *
-     * @return bool
      */
     #[\Override]
-    public function matchEvent(Mage_Index_Model_Event $event)
+    public function matchEvent(Mage_Index_Model_Event $event): bool
     {
         $data = $event->getNewData();
         if (isset($data[self::EVENT_MATCH_RESULT_KEY])) {
-            return $data[self::EVENT_MATCH_RESULT_KEY];
+            return (bool) $data[self::EVENT_MATCH_RESULT_KEY];
         }
 
         $entity = $event->getEntity();
@@ -128,7 +124,7 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
                 $result = false;
             }
         } else {
-            $result = parent::matchEvent($event);
+            $result = (bool) parent::matchEvent($event);
         }
 
         $event->addNewData(self::EVENT_MATCH_RESULT_KEY, $result);
@@ -210,8 +206,6 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
 
     /**
      * Register data required by stock item save process in event object
-     *
-     * @return $this
      */
     protected function _registerStockItemSaveEvent(Mage_Index_Model_Event $event): static
     {
@@ -239,8 +233,6 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
 
     /**
      * Register data required by product delete process in event object
-     *
-     * @return $this
      */
     protected function _registerCatalogProductDeleteEvent(Mage_Index_Model_Event $event): static
     {
@@ -257,8 +249,6 @@ class Mage_CatalogInventory_Model_Indexer_Stock extends Mage_Index_Model_Indexer
 
     /**
      * Register data required by product mass action process in event object
-     *
-     * @return $this
      */
     protected function _registerCatalogProductMassActionEvent(Mage_Index_Model_Event $event): static
     {

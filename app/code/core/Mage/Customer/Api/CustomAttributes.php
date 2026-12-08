@@ -179,7 +179,7 @@ final class CustomAttributes
             ->setEntity($entity)
             ->ignoreInvisible(!str_starts_with($formCode, 'adminhtml_'));
         $attributes = $form->getUserAttributes();
-        $values = array_map(fn(mixed $value): mixed => is_bool($value) ? (int) $value : $value, $values);
+        $values = array_map(fn(string|int|float|bool|array|null $value): string|int|float|array|null => is_bool($value) ? (int) $value : $value, $values);
         // Send each JSON number as a string, as an HTML form does: the date check of the form accepts only a string
         $toText = static fn(string|int|float|bool|array|null $item): string|array|null => is_scalar($item) ? (string) (is_bool($item) ? (int) $item : $item) : $item;
         $request = $form->prepareRequest(array_map(

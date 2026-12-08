@@ -34,8 +34,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
 
     /**
      * Init attribute set from skeleton (another attribute set)
-     *
-     * @return $this
      */
     public function initFromSkeleton(int $skeletonId): static
     {
@@ -64,7 +62,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
                 $newAttribute = Mage::getModel('eav/entity_attribute')
                     ->setId($attribute->getId())
                     //->setAttributeGroupId($newGroup->getId())
-                    ->setAttributeSetId($this->getId())
+                    ->setAttributeSetId((int) $this->getId())
                     ->setEntityTypeId($this->getEntityTypeId())
                     ->setSortOrder($attribute->getSortOrder());
                 $newAttributes[] = $newAttribute;
@@ -83,9 +81,8 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * group that the editor added is not a number.
      *
      * @param SetTree $data
-     * @return $this
      */
-    public function organizeData($data): static
+    public function organizeData(array $data): static
     {
         $modelGroupArray = [];
         $modelAttributeArray = [];
@@ -117,7 +114,7 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
                             // A group that the editor added has no ID yet: its save sets the ID on its attributes
                             $modelAttribute->setId($attribute[0])
                                 ->setAttributeGroupId(is_numeric($attribute[1]) ? (int) $attribute[1] : null)
-                                ->setAttributeSetId($this->getId())
+                                ->setAttributeSetId((int) $this->getId())
                                 ->setEntityTypeId($this->getEntityTypeId())
                                 ->setSortOrder($attribute[2]);
                             $modelAttributeArray[] = $modelAttribute;
@@ -177,8 +174,6 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
      * Add set info to attributes
      *
      * @param array<Mage_Eav_Model_Entity_Attribute_Abstract|int|string> $attributes
-     * @param int $setId
-     * @return $this
      */
     public function addSetInfo(string|Mage_Eav_Model_Entity_Type $entityType, array $attributes, ?int $setId = null): static
     {
@@ -232,11 +227,8 @@ class Mage_Eav_Model_Entity_Attribute_Set extends Mage_Core_Model_Abstract
 
     /**
      * Return default Group Id for current or defined Attribute Set
-     *
-     * @param int $setId
-     * @return string|null
      */
-    public function getDefaultGroupId($setId = null)
+    public function getDefaultGroupId(?int $setId = null): ?string
     {
         $setId ??= $this->getId();
         if ($setId) {

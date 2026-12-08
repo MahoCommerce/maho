@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      * Class constructor
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('widget/form.phtml');
@@ -31,11 +31,9 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
      * Preparing global layout
      *
      * You can redefine this method in child classes for changin layout
-     *
-     * @return $this
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $renderer = $this->getLayout()->createBlock('adminhtml/widget_form_renderer_element');
         if ($renderer instanceof \Maho\Data\Form\Element\Renderer\RendererInterface) {
@@ -55,19 +53,11 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
         return parent::_prepareLayout();
     }
 
-    /**
-     * Get form object
-     *
-     * @return \Maho\Data\Form
-     */
-    public function getForm()
+    public function getForm(): ?Maho\Data\Form
     {
         return $this->_form;
     }
 
-    /**
-     * Get form HTML
-     */
     public function getFormHtml(): string
     {
         if (is_object($this->getForm())) {
@@ -76,11 +66,6 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
         return '';
     }
 
-    /**
-     * Set form object
-     *
-     * @return $this
-     */
     public function setForm(\Maho\Data\Form $form): static
     {
         $this->_form = $form;
@@ -91,21 +76,17 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare form before rendering HTML
-     *
-     * @return $this
      */
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         return $this;
     }
 
     /**
      * This method is called before rendering HTML
-     *
-     * @return $this
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->_prepareForm();
         $this->_initFormValues();
@@ -120,7 +101,7 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml(string $html): string
     {
         return parent::_afterToHtml($html) . $this->getAttributeDependenceHtml();
     }
@@ -198,10 +179,8 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
     /**
      * Initialize form fields values
      * Method will be called after prepareForm and can be used for field values initialization
-     *
-     * @return $this
      */
-    protected function _initFormValues()
+    protected function _initFormValues(): static
     {
         return $this;
     }

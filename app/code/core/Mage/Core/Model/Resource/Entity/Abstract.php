@@ -18,14 +18,14 @@ abstract class Mage_Core_Model_Resource_Entity_Abstract
      *
      * @var \Maho\Simplexml\Config|array{}
      */
-    protected $_config = [];
+    protected array|Maho\Simplexml\Config|null $_config = [];
 
     /**
      * Set config
      *
-     * @param \Maho\Simplexml\Config $config
+     * @param \Maho\Simplexml\Config|array<mixed> $config
      */
-    public function __construct($config)
+    public function __construct(array|Maho\Simplexml\Config|null $config)
     {
         $this->_config = $config;
     }
@@ -33,10 +33,9 @@ abstract class Mage_Core_Model_Resource_Entity_Abstract
     /**
      * Get config by key
      *
-     * @param string $key
      * @return \Maho\Simplexml\Config|array{}|string|false
      */
-    public function getConfig($key = '')
+    public function getConfig(string $key = ''): array|false|Maho\Simplexml\Config|string|null
     {
         if ($key === '') {
             return $this->_config;

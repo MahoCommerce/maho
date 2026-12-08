@@ -22,18 +22,15 @@ class Text extends AbstractElement
      * Text constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('text');
         $this->setExtType('textfield');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getHtml()
+    public function getHtml(): string
     {
         $this->addClass('input-text');
         return parent::getHtml();

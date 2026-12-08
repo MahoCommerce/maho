@@ -92,8 +92,6 @@ class Mage_Core_Model_Input_Filter
     protected array $_filters = [];
 
     /**
-     * Add filter
-     *
      * @param InputFilter $filter
      */
     public function addFilter(string $name, callable|string|array $filter, string $placement = 'append'): static
@@ -128,8 +126,6 @@ class Mage_Core_Model_Input_Filter
     }
 
     /**
-     * Add filters
-     *
      * Filters data must be has view as
      *      [
      *          'key1' => $filters,
@@ -146,8 +142,6 @@ class Mage_Core_Model_Input_Filter
     }
 
     /**
-     * Set filters
-     *
      * @param array<string, InputFilterChain> $filters
      */
     public function setFilters(array $filters): static
@@ -157,8 +151,6 @@ class Mage_Core_Model_Input_Filter
     }
 
     /**
-     * Get filters
-     *
      * @param string|null $name     Get filter for selected name
      * @return ($name is null ? array<string, InputFilterChain> : InputFilterChain|null)
      */
@@ -171,8 +163,6 @@ class Mage_Core_Model_Input_Filter
     }
 
     /**
-     * Filter data
-     *
      * @param array<string, mixed> $data
      * @return array<string, mixed>    Return filtered data
      */

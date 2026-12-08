@@ -20,24 +20,22 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
 
     /**
      * Validator product
-     *
-     * @var Mage_Catalog_Model_Product
      */
-    protected $_product = null;
+    protected ?Mage_Catalog_Model_Product $_product = null;
 
     /**
      * Validation operation
      *
-     * @var string
+     * @var string|null
      */
-    protected $_operation = null;
+    protected mixed $_operation = null;
 
     /**
      * Mage_Catalog_Model_Api2_Product_Validator_Product constructor.
      * @param array $options
      * @throws Exception
      */
-    public function __construct($options)
+    public function __construct(mixed $options)
     {
         if (isset($options['product'])) {
             if ($options['product'] instanceof Mage_Catalog_Model_Product) {
@@ -105,7 +103,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Collect required EAV attributes, validate applicable attributes and validate source attributes values
      */
-    protected function _validateAttributes(array $data, Mage_Eav_Model_Entity_Type $productEntity)
+    protected function _validateAttributes(array $data, Mage_Eav_Model_Entity_Type $productEntity): void
     {
         if (!isset($data['attribute_set_id']) || empty($data['attribute_set_id'])) {
             $this->_critical('Missing "attribute_set_id" in request.', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
@@ -208,12 +206,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         }
     }
 
-    /**
-     * Validate product type
-     *
-     * @return true|void
-     */
-    protected function _validateProductType(array $data)
+    protected function _validateProductType(array $data): ?true
     {
         if ($this->_isUpdate()) {
             return true;
@@ -224,14 +217,10 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         if (!array_key_exists($data['type_id'], Mage_Catalog_Model_Product_Type::getTypes())) {
             $this->_critical('Invalid product type.', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
         }
+        return null;
     }
 
-    /**
-     * Validate attribute set
-     *
-     * @return true|void
-     */
-    protected function _validateAttributeSet(array $data, Mage_Eav_Model_Entity_Type $productEntity)
+    protected function _validateAttributeSet(array $data, Mage_Eav_Model_Entity_Type $productEntity): ?true
     {
         if ($this->_isUpdate()) {
             return true;
@@ -244,14 +233,10 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         if (!$attributeSet->getId() || $productEntity->getEntityTypeId() != $attributeSet->getEntityTypeId()) {
             $this->_critical('Invalid attribute set.', Mage_Api2_Model_Server::HTTP_BAD_REQUEST);
         }
+        return null;
     }
 
-    /**
-     * Validate SKU
-     *
-     * @return true|void
-     */
-    protected function _validateSku(array $data)
+    protected function _validateSku(array $data): ?true
     {
         if ($this->_isUpdate() && !isset($data['sku'])) {
             return true;
@@ -259,12 +244,13 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         if (strlen((string) $data['sku']) > 64) {
             $this->_addError('SKU length should be 64 characters maximum.');
         }
+        return null;
     }
 
     /**
      * Validate product gift options data
      */
-    protected function _validateGiftOptions(array $data)
+    protected function _validateGiftOptions(array $data): void
     {
         if (isset($data['gift_wrapping_price'])) {
             if (!(is_numeric($data['gift_wrapping_price']) && $data['gift_wrapping_price'] >= 0)) {
@@ -276,7 +262,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Validate Group Price complex attribute
      */
-    protected function _validateGroupPrice(array $data)
+    protected function _validateGroupPrice(array $data): void
     {
         if (isset($data['group_price']) && is_array($data['group_price'])) {
             $groupPrices = $data['group_price'];
@@ -292,7 +278,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Validate Tier Price complex attribute
      */
-    protected function _validateTierPrice(array $data)
+    protected function _validateTierPrice(array $data): void
     {
         if (isset($data['tier_price']) && is_array($data['tier_price'])) {
             $tierPrices = $data['tier_price'];
@@ -309,7 +295,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Check if website id is appropriate according to price scope settings
      */
-    protected function _validateWebsiteIdForGroupPrice(array $data, string $fieldSet)
+    protected function _validateWebsiteIdForGroupPrice(array $data, string $fieldSet): void
     {
         if (!isset($data['website_id'])) {
             $this->_addError(sprintf('The "website_id" value in the "%s" set is a required field.', $fieldSet));
@@ -328,7 +314,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Validate product inventory data
      */
-    protected function _validateStockData(array $data)
+    protected function _validateStockData(array $data): void
     {
         if (isset($data['stock_data']) && is_array($data['stock_data'])) {
             $stockData = $data['stock_data'];
@@ -383,7 +369,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Validate Customer Group field
      */
-    protected function _validateCustomerGroup(array $data, string $fieldSet)
+    protected function _validateCustomerGroup(array $data, string $fieldSet): void
     {
         if (!isset($data['cust_group'])) {
             $this->_addError(sprintf('The "cust_group" value in the "%s" set is a required field.', $fieldSet));
@@ -409,7 +395,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         bool $required = true,
         bool $equalsZero = false,
         bool $skipIfConfigValueUsed = false,
-    ) {
+    ): void {
         // in case when 'Use Config Settings' is selected no validation needed
         if (!($skipIfConfigValueUsed && $this->_isConfigValueUsed($data, $field))) {
             if (!isset($data[$field]) && $required) {
@@ -437,7 +423,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         string $field,
         bool $required = false,
         bool $skipIfConfigValueUsed = false,
-    ) {
+    ): void {
         // in case when 'Use Config Settings' is selected no validation needed
         if (!($skipIfConfigValueUsed && $this->_isConfigValueUsed($data, $field))) {
             if (!isset($data[$field]) && $required) {
@@ -454,7 +440,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Validate field to be a number
      */
-    protected function _validateNumeric(array $data, string $fieldSet, string $field, bool $required = false, bool $skipIfConfigValueUsed = false)
+    protected function _validateNumeric(array $data, string $fieldSet, string $field, bool $required = false, bool $skipIfConfigValueUsed = false): void
     {
         // in case when 'Use Config Settings' is selected no validation needed
         if (!($skipIfConfigValueUsed && $this->_isConfigValueUsed($data, $field))) {
@@ -475,7 +461,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Validate dropdown fields value
      */
-    protected function _validateSource(array $data, string $fieldSet, string $field, string $sourceModelName, bool $skipIfConfigValueUsed = false)
+    protected function _validateSource(array $data, string $fieldSet, string $field, string $sourceModelName, bool $skipIfConfigValueUsed = false): void
     {
         // in case when 'Use Config Settings' is selected no validation needed
         if (!($skipIfConfigValueUsed && $this->_isConfigValueUsed($data, $field))) {
@@ -495,7 +481,7 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
     /**
      * Validate boolean fields value
      */
-    protected function _validateBoolean(array $data, string $fieldSet, string $field, bool $skipIfConfigValueUsed = false)
+    protected function _validateBoolean(array $data, string $fieldSet, string $field, bool $skipIfConfigValueUsed = false): void
     {
         // in case when 'Use Config Settings' is selected no validation needed
         if (!($skipIfConfigValueUsed && $this->_isConfigValueUsed($data, $field))) {

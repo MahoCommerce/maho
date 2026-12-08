@@ -18,8 +18,6 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
 
     /**
      * Process tag save
-     *
-     * @return $this
      */
     public function tagSave(Mage_Index_Model_Event $event): static
     {
@@ -32,8 +30,6 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
 
     /**
      * Process tag relation save
-     *
-     * @return $this
      */
     public function tagRelationSave(Mage_Index_Model_Event $event): static
     {
@@ -47,8 +43,6 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
     /**
      * Process product save.
      * Method is responsible for index support when product was saved.
-     *
-     * @return $this
      */
     public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
@@ -67,8 +61,6 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
     /**
      * Process product delete.
      * Method is responsible for index support when product was deleted
-     *
-     * @return $this
      */
     public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
@@ -81,8 +73,6 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
 
     /**
      * Process product massaction
-     *
-     * @return $this
      */
     public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
@@ -95,8 +85,6 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
 
     /**
      * Reindex all tags
-     *
-     * @return $this
      */
     #[\Override]
     public function reindexAll(): static
@@ -108,7 +96,6 @@ class Mage_Tag_Model_Resource_Indexer_Summary extends Mage_Catalog_Model_Resourc
      * Aggregate tags by specified ids
      *
      * @param int|list<int>|null $tagIds
-     * @return $this
      */
     public function aggregate(int|array|null $tagIds = null): static
     {

@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Catalog_Block_Product_View_Options_Type_Date extends Mage_Catalog_Block_Product_View_Options_Abstract
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         if ($head = $this->getLayout()->getBlock('head')) {
             $head->setCanLoadCalendarJs(true);

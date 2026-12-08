@@ -16,9 +16,6 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
     protected ?Mage_Catalog_Model_Resource_Product_Collection $_itemCollection = null;
     protected ?Mage_Catalog_Model_Product $_product = null;
 
-    /**
-     * @return $this
-     */
     protected function _prepareData(): static
     {
         $collection = Mage::getModel('catalog/product')->getResourceCollection()
@@ -47,9 +44,6 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _beforeToHtml(): static
     {
@@ -96,10 +90,7 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
         reset($this->_items);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getIterableItem()
+    public function getIterableItem(): Mage_Catalog_Model_Product|false
     {
         $item = current($this->_items);
         next($this->_items);
@@ -108,11 +99,9 @@ class Mage_Bundle_Block_Catalog_Product_List_Partof extends Mage_Catalog_Block_P
 
     /**
      * Get current product from registry
-     *
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->_product) {
             $this->_product = Mage::registry('product');

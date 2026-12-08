@@ -21,12 +21,10 @@ class Mage_Page_Block_Js_Cookie extends Mage_Core_Block_Template
     }
     /**
      * Get configured cookie domain
-     *
-     * @return string
      */
-    public function getDomain()
+    public function getDomain(): string
     {
-        $domain = $this->getCookie()->getDomain();
+        $domain = (string) $this->getCookie()->getDomain();
         if (!empty($domain[0]) && ($domain[0] !== '.')) {
             $domain = '.' . $domain;
         }
@@ -35,10 +33,8 @@ class Mage_Page_Block_Js_Cookie extends Mage_Core_Block_Template
 
     /**
      * Get configured cookie path
-     *
-     * @return string
      */
-    public function getPath()
+    public function getPath(): string
     {
         return $this->getCookie()->getPath();
     }

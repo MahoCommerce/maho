@@ -37,9 +37,9 @@ class Customers extends AbstractImportExportImporter
         if (!\Mage::helper('core')->isValidEmail($row['email'])) {
             $this->fail($file, $line, "email '{$row['email']}' is not valid");
         }
-        $this->at($file, $line, fn() => $this->resolver->websiteId($this->requireValue($file, $line, $row, '_website')));
+        $this->at($file, $line, fn(): int => $this->resolver->websiteId($this->requireValue($file, $line, $row, '_website')));
         if (($row['_store'] ?? '') !== '') {
-            $this->at($file, $line, fn() => $this->resolver->storeId($row['_store']));
+            $this->at($file, $line, fn(): int => $this->resolver->storeId($row['_store']));
         }
     }
 }

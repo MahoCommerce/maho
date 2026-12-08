@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Maho_ApiPlatform_Block_Adminhtml_Apiplatform_Oauth_Consent extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected $_template = 'apiplatform/oauth/consent.phtml';
+    protected ?string $_template = 'apiplatform/oauth/consent.phtml';
 
     /**
      * @param array{client: Maho_ApiPlatform_Model_Oauth_Client, redirect_uri: string, scope: string, resource: string, code_challenge: string, state: string} $request

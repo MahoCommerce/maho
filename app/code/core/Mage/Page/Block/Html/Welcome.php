@@ -22,11 +22,9 @@ class Mage_Page_Block_Html_Welcome extends Mage_Core_Block_Template
 
     /**
      * Get block message
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (empty($this->_data['welcome'])) {
             if (Mage::isInstalled() && $this->_getSession()->isLoggedIn()) {
@@ -36,7 +34,7 @@ class Mage_Page_Block_Html_Welcome extends Mage_Core_Block_Template
             }
         }
 
-        return $this->_data['welcome'];
+        return (string) $this->_data['welcome'];
     }
 
     /**

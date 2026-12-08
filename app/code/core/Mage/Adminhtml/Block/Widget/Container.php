@@ -41,8 +41,6 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     protected string $_headerText = 'Container Widget Header';
 
     /**
-     * Add a button
-     *
      * @param ButtonData $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
      */
@@ -72,8 +70,6 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Remove existing button
-     *
-     * @return $this
      */
     protected function _removeButton(string $id): static
     {
@@ -87,8 +83,6 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Public wrapper for the _removeButton() method
-     *
-     * @return $this
      */
     public function removeButton(string $id): static
     {
@@ -96,12 +90,11 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     }
 
     /**
-     * Update specified button property
+     * Set the property $key of the button $id to $data, or replace the whole button when $key is empty
      *
-     * @param mixed $data
-     * @return $this
+     * @param array<string, string|int|bool|null>|int|string $data
      */
-    protected function _updateButton(string $id, string $key, $data): static
+    protected function _updateButton(string $id, string $key, array|int|string $data): static
     {
         foreach ($this->_buttons as $level => $buttons) {
             if (isset($buttons[$id])) {
@@ -127,16 +120,15 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     /**
      * Public wrapper for protected _updateButton method
      *
-     * @param mixed $data
-     * @return $this
+     * @param array<string, string|int|bool|null>|int|string $data
      */
-    public function updateButton(string $id, string $key, $data): static
+    public function updateButton(string $id, string $key, array|int|string $data): static
     {
         return $this->_updateButton($id, $key, $data);
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         foreach ($this->_buttons as $buttons) {
             foreach ($buttons as $id => $data) {
@@ -167,11 +159,8 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Produce buttons HTML
-     *
-     * @param string $area
-     * @return string
      */
-    public function getButtonsHtml($area = null)
+    public function getButtonsHtml(?string $area = null): string
     {
         $out = '';
         foreach ($this->_buttons as $cachedButtons) {
@@ -204,27 +193,16 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
         return $out;
     }
 
-    /**
-     * Get header text
-     *
-     * @return string
-     */
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return $this->_headerText;
     }
 
-    /**
-     * Get header CSS class
-     */
     public function getHeaderCssClass(): string
     {
         return 'head-' . strtr($this->_controller, '_', '-');
     }
 
-    /**
-     * Get header HTML
-     */
     public function getHeaderHtml(): string
     {
         return '<h3 class="' . $this->getHeaderCssClass() . '">' . $this->getHeaderText() . '</h3>';
@@ -247,11 +225,9 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
 
     /**
      * Prepare html output
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('adminhtml_widget_container_html_before', ['block' => $this]);
         return parent::_toHtml();

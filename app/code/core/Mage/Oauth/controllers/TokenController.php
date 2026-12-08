@@ -21,13 +21,13 @@ class Mage_Oauth_TokenController extends Mage_Core_Controller_Front_Action
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected ?array $_publicActions = ['index'];
 
     /**
      * Dispatch event before action
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->setFlag('', self::FLAG_NO_START_SESSION, true);
         $this->setFlag('', self::FLAG_NO_CHECK_INSTALLATION, true);

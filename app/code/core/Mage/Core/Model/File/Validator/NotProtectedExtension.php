@@ -39,10 +39,8 @@ class Mage_Core_Model_File_Validator_NotProtectedExtension
 
     /**
      * Initialize message templates with translating
-     *
-     * @return $this
      */
-    protected function _initMessageTemplates(): self
+    protected function _initMessageTemplates(): static
     {
         if (!$this->_messageTemplates) {
             $this->_messageTemplates = [
@@ -52,12 +50,7 @@ class Mage_Core_Model_File_Validator_NotProtectedExtension
         return $this;
     }
 
-    /**
-     * Initialize protected file extensions
-     *
-     * @return $this
-     */
-    protected function _initProtectedFileExtensions(): self
+    protected function _initProtectedFileExtensions(): static
     {
         if (!$this->_protectedFileExtensions) {
             $this->_protectedFileExtensions = Mage::helper('core')->getProtectedFileExtensions();

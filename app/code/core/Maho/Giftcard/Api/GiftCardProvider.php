@@ -25,7 +25,7 @@ final class GiftCardProvider extends CrudProvider
     protected array $defaultSort = ['created_at' => 'DESC'];
 
     #[\Override]
-    protected function handleOperation(string $name, array $context, array $uriVariables): mixed
+    protected function handleOperation(string $name, array $context, array $uriVariables): ?GiftCard
     {
         if ($name === 'checkBalance') {
             $giftcard = \Mage::getService('giftcard/giftcard')->checkBalance(

@@ -55,11 +55,9 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Retrieve Indexer name
-     *
-     * @return string
      */
     #[\Override]
-    public function getName()
+    public function getName(): string
     {
         return Mage::helper('catalog')->__('Product Attributes');
     }
@@ -144,8 +142,6 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Register data required by process in event object
-     *
-     * @return $this
      */
     protected function _registerCatalogProductSaveEvent(Mage_Index_Model_Event $event): static
     {
@@ -172,15 +168,13 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Register data required by process in event object
-     *
-     * @return $this
      */
     protected function _registerCatalogProductDeleteEvent(Mage_Index_Model_Event $event): static
     {
         /** @var Mage_Catalog_Model_Product $product */
         $product    = $event->getDataObject();
 
-        $parentIds  = $this->_getResource()->getRelationsByChild($product->getId());
+        $parentIds  = $this->_getResource()->getRelationsByChild((int) $product->getId());
         if ($parentIds) {
             $event->addNewData('reindex_eav_parent_ids', $parentIds);
         }
@@ -190,8 +184,6 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Register data required by process in event object
-     *
-     * @return $this
      */
     protected function _registerCatalogProductMassActionEvent(Mage_Index_Model_Event $event): static
     {
@@ -229,8 +221,6 @@ class Mage_Catalog_Model_Product_Indexer_Eav extends Mage_Index_Model_Indexer_Ab
 
     /**
      * Register data required by process attribute save in event object
-     *
-     * @return $this
      */
     protected function _registerCatalogAttributeSaveEvent(Mage_Index_Model_Event $event): static
     {

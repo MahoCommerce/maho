@@ -26,7 +26,6 @@ class Maho_FeedManager_Model_DynamicRule_Evaluator
      * Evaluate the rule against a product
      *
      * @param array<string, mixed> $rawData Product data array (for backward compatibility)
-     * @param Mage_Catalog_Model_Product|null $product Product model
      * @return mixed The computed output value, or null if conditions don't match
      */
     public function evaluate(array $rawData, ?Mage_Catalog_Model_Product $product = null): mixed

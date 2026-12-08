@@ -32,9 +32,9 @@ class Mage_Core_Model_Resource
     /**
      * Instances of actual connections
      *
-     * @var array<Maho\Db\Adapter\AdapterInterface>|false
+     * @var array<string, Maho\Db\Adapter\AdapterInterface|false>
      */
-    protected $_connections        = [];
+    protected array $_connections = [];
 
     /**
      * Names of actual connections that wait to set cache
@@ -52,10 +52,8 @@ class Mage_Core_Model_Resource
 
     /**
      * Creates a connection to resource whenever needed
-     *
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
-    public function getConnection(string $name)
+    public function getConnection(string $name): Maho\Db\Adapter\AdapterInterface|false
     {
         if (isset($this->_connections[$name])) {
             $connection = $this->_connections[$name];
@@ -103,9 +101,9 @@ class Mage_Core_Model_Resource
     /**
      * Get Instances of actual connections
      *
-     * @return Maho\Db\Adapter\AdapterInterface[]|false
+     * @return array<string, Maho\Db\Adapter\AdapterInterface|false>
      */
-    public function getConnections()
+    public function getConnections(): array
     {
         return $this->_connections;
     }
@@ -125,7 +123,7 @@ class Mage_Core_Model_Resource
      * @param callable(Maho\Db\Adapter\AdapterInterface): T $callback
      * @return T
      */
-    public function runOutsideTransaction(callable $callback, string $name = self::DEFAULT_WRITE_RESOURCE)
+    public function runOutsideTransaction(callable $callback, string $name = self::DEFAULT_WRITE_RESOURCE): mixed
     {
         $shared = $this->getConnection($name);
         if (!$shared instanceof Maho\Db\Adapter\AdapterInterface || $shared->getTransactionLevel() === 0) {
@@ -296,8 +294,6 @@ class Mage_Core_Model_Resource
 
     /**
      * Retrieve default connection name by required connection name
-     *
-     * @return Maho\Db\Adapter\AdapterInterface|false
      */
     protected function _getDefaultConnection(string $requiredConnectionName): Maho\Db\Adapter\AdapterInterface|false
     {
@@ -308,13 +304,9 @@ class Mage_Core_Model_Resource
     }
 
     /**
-     * Get connection type instance
-     *
      * Creates new if doesn't exist
-     *
-     * @return Mage_Core_Model_Resource_Type_Db
      */
-    public function getConnectionTypeInstance(string $type)
+    public function getConnectionTypeInstance(string $type): ?Mage_Core_Model_Resource_Type_Db
     {
         if (!isset($this->_connectionTypes[$type])) {
             $config = Mage::getConfig()->getResourceTypeConfig($type);
@@ -326,10 +318,8 @@ class Mage_Core_Model_Resource
 
     /**
      * Get resource entity
-     *
-     * @return SimpleXMLElement|\Maho\Simplexml\Config
      */
-    public function getEntity(string $model, string $entity)
+    public function getEntity(string $model, string $entity): ?\Maho\Simplexml\Element
     {
         return Mage::getConfig()->getNode()->global->models->$model->entities->{$entity};
     }
@@ -386,23 +376,13 @@ class Mage_Core_Model_Resource
         return $this->getConnection(self::DEFAULT_READ_RESOURCE)->getTableName($tableName);
     }
 
-    /**
-     * Set mapped table name
-     *
-     * @return $this
-     */
     public function setMappedTableName(string $tableName, string $mappedName): static
     {
         $this->_mappedTableNames[$tableName] = $mappedName;
         return $this;
     }
 
-    /**
-     * Get mapped table name
-     *
-     * @return bool|string
-     */
-    public function getMappedTableName(string $tableName)
+    public function getMappedTableName(string $tableName): string|false
     {
         return $this->_mappedTableNames[$tableName] ?? false;
     }
@@ -436,11 +416,7 @@ class Mage_Core_Model_Resource
         #return Mage::app()->loadCache(self::AUTO_UPDATE_CACHE_KEY);
     }
 
-    /**
-     * @param mixed $value
-     * @return $this
-     */
-    public function setAutoUpdate($value): static
+    public function setAutoUpdate(int $value): static
     {
         #Mage::app()->saveCache($value, self::AUTO_UPDATE_CACHE_KEY);
         return $this;

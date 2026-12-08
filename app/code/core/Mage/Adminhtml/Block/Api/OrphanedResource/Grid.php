@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Api_OrphanedResource_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('api/rules')->getOrphanedResourcesCollection();
 
@@ -40,7 +40,7 @@ class Mage_Adminhtml_Block_Api_OrphanedResource_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('resource_id', [
             'header' => Mage::helper('adminhtml')->__('Orphaned API Role Resource'),

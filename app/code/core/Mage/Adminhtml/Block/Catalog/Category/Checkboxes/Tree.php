@@ -11,7 +11,7 @@
 class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     /** @var list<int> */
-    protected $_selectedIds = [];
+    protected array $_selectedIds = [];
 
     #[\Override]
     protected function _prepareLayout(): static
@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     /**
      * @return list<int>
      */
-    public function getCategoryIds()
+    public function getCategoryIds(): array
     {
         return $this->_selectedIds;
     }
@@ -44,7 +44,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Checkboxes_Tree extends Mage_Adminht
     }
 
     #[\Override]
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null)
+    public function getRoot(Mage_Catalog_Model_Category|string|int|null $parentNodeCategory = null, ?int $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if ($parentNodeCategory === null && $this->getCategoryIds()) {
             return $this->getRootByIds($this->getCategoryIds(), $recursionLevel);

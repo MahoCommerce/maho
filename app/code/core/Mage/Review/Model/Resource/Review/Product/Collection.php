@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SqlCondition from \Maho\Db\Adapter\AdapterInterface
  */
@@ -46,11 +48,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         $this->_initTables();
     }
 
-    /**
-     * init select
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -61,20 +58,15 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Adds store filter into array
-     *
-     * @param mixed $storeId
-     * @return $this
      */
     #[\Override]
-    public function addStoreFilter($storeId = null): static
+    public function addStoreFilter(Mage_Core_Model_Store|string|int|bool|null $storeId = null): static
     {
         $storeId ??= $this->getStoreId();
 
         parent::addStoreFilter($storeId);
 
-        if (!is_array($storeId)) {
-            $storeId = [$storeId];
-        }
+        $storeId = [$storeId];
 
         if (!empty($this->_storesIds)) {
             $this->_storesIds = array_intersect($this->_storesIds, $storeId);
@@ -111,8 +103,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Applies all store filters in one place to prevent multiple joins in select
-     *
-     * @return $this
      */
     protected function _applyStoresFilterToSelect(?\Maho\Db\Select $select = null): static
     {
@@ -143,22 +133,12 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add stores data
-     *
-     * @return $this
-     */
     public function addStoreData(): static
     {
         $this->_addStoreDataFlag = true;
         return $this;
     }
 
-    /**
-     * Add customer filter
-     *
-     * @return $this
-     */
     public function addCustomerFilter(int $customerId): static
     {
         $this->getSelect()
@@ -166,11 +146,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add entity filter
-     *
-     * @return $this
-     */
     public function addEntityFilter(int $entityId): static
     {
         $this->getSelect()
@@ -178,11 +153,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add status filter
-     *
-     * @return $this
-     */
     public function addStatusFilter(int $status): static
     {
         $this->getSelect()
@@ -190,22 +160,12 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Set date order
-     *
-     * @return $this
-     */
     public function setDateOrder(string $dir = 'DESC'): static
     {
         $this->setOrder('rt.created_at', $dir);
         return $this;
     }
 
-    /**
-     * Add review summary
-     *
-     * @return $this
-     */
     public function addReviewSummary(): static
     {
         if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
@@ -221,8 +181,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Add rote votes
-     *
-     * @return $this
      */
     public function addRateVotes(): static
     {
@@ -242,8 +200,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * join fields to entity
-     *
-     * @return $this
      */
     protected function _joinFields(): static
     {
@@ -268,7 +224,7 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     }
 
     #[\Override]
-    public function getAllIds($limit = null, $offset = null): array
+    public function getAllIds(?int $limit = null, ?int $offset = null): array
     {
         $idsSelect = clone $this->getSelect();
         $idsSelect->reset(Maho\Db\Select::ORDER);
@@ -296,12 +252,10 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     /**
      * Set order to attribute
      *
-     * @param string $attribute
-     * @param string $dir
-     * @return $this
+     * @param array<string>|string|null $attribute
      */
     #[\Override]
-    public function setOrder($attribute, $dir = 'DESC'): static
+    public function setOrder(array|string|null $attribute, string $dir = 'DESC'): static
     {
         switch ($attribute) {
             case 'rt.review_id':
@@ -325,15 +279,11 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     }
 
     /**
-     * Add attribute to filter
-     *
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
-     * @param int|string|SqlCondition|null $condition
-     * @param string $joinType
-     * @return $this
+     * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
      */
     #[\Override]
-    public function addAttributeToFilter($attribute, $condition = null, $joinType = 'inner'): static
+    public function addAttributeToFilter(Mage_Eav_Model_Entity_Attribute_Interface|array|string|int|null $attribute, array|string|int|float|bool|null $condition = null, string $joinType = 'inner'): static
     {
         switch ($attribute) {
             case 'rt.review_id':
@@ -375,13 +325,10 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     }
 
     /**
-     * Retrieves column values
-     *
-     * @param string $colName
      * @return list<mixed>
      */
     #[\Override]
-    public function getColumnValues($colName): array
+    public function getColumnValues(string $colName): array
     {
         $col = [];
         foreach ($this->getItems() as $item) {
@@ -392,8 +339,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Action after load
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -405,9 +350,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add store data
-     */
     protected function _addStoreData(): void
     {
         $adapter = $this->getConnection();
@@ -439,8 +381,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
 
     /**
      * Redeclare parent method for store filters applying
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeLoad(): static

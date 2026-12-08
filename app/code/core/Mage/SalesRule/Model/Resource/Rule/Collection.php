@@ -49,8 +49,6 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      * Involved sorting by sort_order column.
      *
      * @uses Mage_SalesRule_Model_Resource_Rule_Collection::addWebsiteGroupDateFilter()
-     *
-     * @return $this
      */
     public function setValidationFilter(int $websiteId, int $customerGroupId, string $couponCode = '', ?string $now = null): static
     {
@@ -114,8 +112,6 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
      * Sorting is not involved
      *
      * @uses Mage_SalesRule_Model_Resource_Rule_Collection::addWebsiteFilter()
-     *
-     * @return $this
      */
     public function addWebsiteGroupDateFilter(int $websiteId, int $customerGroupId, ?string $now = null): static
     {
@@ -154,8 +150,6 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
 
     /**
      * Add primary coupon to collection
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -172,10 +166,6 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
 
     /**
      * Find product attribute in conditions or actions
-     *
-     * @param string $attributeCode
-     *
-     * @return $this
      */
     public function addAttributeInConditionFilter(?string $attributeCode): static
     {
@@ -192,8 +182,6 @@ class Mage_SalesRule_Model_Resource_Rule_Collection extends Mage_Rule_Model_Reso
 
     /**
      * Excludes price rules with generated specific coupon codes from collection
-     *
-     * @return $this
      */
     public function addAllowedSalesRulesFilter(): static
     {

@@ -18,7 +18,7 @@ class Mage_Api2_Model_Auth_User
      *
      * @param bool $asOptionArray OPTIONAL If TRUE - return an options array, plain array - otherwise
      */
-    public static function getUserTypes($asOptionArray = false): array
+    public static function getUserTypes(bool $asOptionArray = false): array
     {
         $userTypes = [];
 

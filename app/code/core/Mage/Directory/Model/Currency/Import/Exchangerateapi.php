@@ -25,7 +25,7 @@ class Mage_Directory_Model_Currency_Import_Exchangerateapi extends Mage_Director
     }
 
     #[\Override]
-    protected function _buildRequestUrl(array $symbols): ?string
+    protected function _buildRequestUrl(array $symbols): string
     {
         return $this->_url;
     }

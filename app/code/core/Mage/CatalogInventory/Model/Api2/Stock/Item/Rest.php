@@ -49,7 +49,7 @@ abstract class Mage_CatalogInventory_Model_Api2_Stock_Item_Rest extends Mage_Cat
      *
      * @throws Mage_Api2_Exception
      */
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $stockItem = $this->_loadStockItemById($this->getRequest()->getParam('id'));
 
@@ -79,7 +79,7 @@ abstract class Mage_CatalogInventory_Model_Api2_Stock_Item_Rest extends Mage_Cat
     /**
      * Update specified stock items
      */
-    protected function _multiUpdate(array $data)
+    protected function _multiUpdate(array $data): void
     {
         foreach ($data as $itemData) {
             try {

@@ -35,11 +35,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
         $this->_regionNameTable = $this->getTable('directory/country_region_name');
     }
 
-    /**
-     * Initialize select object
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -61,9 +56,8 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
      * Filter by country_id
      *
      * @param string|array<string>|null $countryId
-     * @return $this
      */
-    public function addCountryFilter($countryId): static
+    public function addCountryFilter(array|string|null $countryId): static
     {
         if (!empty($countryId)) {
             if (is_array($countryId)) {
@@ -77,8 +71,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
 
     /**
      * Filter by country code (ISO 3)
-     *
-     * @return $this
      */
     public function addCountryCodeFilter(string $countryCode): static
     {
@@ -93,10 +85,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Filter by Region code
-     *
      * @param string|array<string> $regionCode
-     * @return $this
      */
     public function addRegionCodeFilter(array|string $regionCode): static
     {
@@ -111,12 +100,9 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Filter by region name
-     *
-     * @param string|array<string> $regionName
-     * @return $this
+     * @param string|array<string>|null $regionName
      */
-    public function addRegionNameFilter($regionName): static
+    public function addRegionNameFilter(array|string|null $regionName): static
     {
         if (!empty($regionName)) {
             if (is_array($regionName)) {
@@ -129,10 +115,7 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Filter region by its code or name
-     *
      * @param string|array<string> $region
-     * @return $this
      */
     public function addRegionCodeOrNameFilter(array|string $region): static
     {

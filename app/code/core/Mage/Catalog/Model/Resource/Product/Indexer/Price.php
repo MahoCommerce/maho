@@ -12,10 +12,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 {
     /**
      * Default Product Type Price indexer resource model
-     *
-     * @var string
      */
-    protected $_defaultPriceIndexer    = 'catalog/product_indexer_price_default';
+    protected string $_defaultPriceIndexer    = 'catalog/product_indexer_price_default';
 
     /**
      * Product Type Price indexer resource models
@@ -54,8 +52,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
     /**
      * Process produce delete
      * If the deleted product was found in a composite product(s) update it
-     *
-     * @return $this
      */
     public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
@@ -119,8 +115,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
      * Process product save.
      * Method is responsible for index support
      * when product was saved and changed attribute(s) has an effect on price.
-     *
-     * @return $this
      */
     public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
@@ -178,8 +172,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Process product mass update action
-     *
-     * @return $this
      */
     public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
@@ -342,8 +334,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Rebuild all index data
-     *
-     * @return $this
      */
     #[\Override]
     public function reindexAll(): static
@@ -369,20 +359,16 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Retrieve table name for product tier price index
-     *
-     * @return string
      */
-    protected function _getTierPriceIndexTable()
+    protected function _getTierPriceIndexTable(): string
     {
         return $this->getTable('catalog/product_index_tier_price');
     }
 
     /**
      * Retrieve table name for product group price index
-     *
-     * @return string
      */
-    protected function _getGroupPriceIndexTable()
+    protected function _getGroupPriceIndexTable(): string
     {
         return $this->getTable('catalog/product_index_group_price');
     }
@@ -506,19 +492,12 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Retrieve website current dates table name
-     *
-     * @return string
      */
-    protected function _getWebsiteDateTable()
+    protected function _getWebsiteDateTable(): string
     {
         return $this->getTable('catalog/product_index_website');
     }
 
-    /**
-     * Prepare website current dates table
-     *
-     * @return $this
-     */
     protected function _prepareWebsiteDateTable(): static
     {
         $write = $this->_getWriteAdapter();
@@ -538,9 +517,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
         $data = [];
         foreach ($write->fetchAll($select) as $item) {
             $store = Mage::app()->getStore($item['store_id']);
-            if (!$store) {
-                continue;
-            }
 
             // Every price indexer inner joins this table: a website with no rate sells nothing,
             // so leaving its row out drops its catalog from the index in one place
@@ -576,11 +552,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
     /**
      * Retrieve temporary index table name
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_idx');

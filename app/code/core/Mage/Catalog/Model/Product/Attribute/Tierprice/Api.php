@@ -22,10 +22,9 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
 
     /**
      * @param int $productId
-     * @param string|null $identifierType
      * @throws Mage_Core_Exception
      */
-    public function info($productId, $identifierType = null): array
+    public function info(mixed $productId, ?string $identifierType = null): array
     {
         $product = $this->_initProduct($productId, $identifierType);
         $tierPrices = $product->getData(self::ATTRIBUTE_CODE);
@@ -58,10 +57,9 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
      *
      * @param int|string $productId
      * @param array $tierPrices
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      */
-    public function update($productId, $tierPrices, $identifierType = null): bool
+    public function update(mixed $productId, mixed $tierPrices, ?string $identifierType = null): bool
     {
         $product = $this->_initProduct($productId, $identifierType);
 
@@ -91,10 +89,9 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
     /**
      *  Prepare tier prices for save
      *
-     *  @param      Mage_Catalog_Model_Product $product
      *  @param      array $tierPrices
      */
-    public function prepareTierPrices($product, $tierPrices = null): ?array
+    public function prepareTierPrices(Mage_Catalog_Model_Product $product, mixed $tierPrices = null): ?array
     {
         if (!is_array($tierPrices)) {
             return null;
@@ -146,7 +143,7 @@ class Mage_Catalog_Model_Product_Attribute_Tierprice_Api extends Mage_Catalog_Mo
      * @param int $productId
      * @param  string $identifierType
      */
-    protected function _initProduct($productId, $identifierType = null): Mage_Catalog_Model_Product
+    protected function _initProduct(mixed $productId, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, $this->_getStoreId(), $identifierType);
         if (!$product->getId()) {

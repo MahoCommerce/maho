@@ -25,7 +25,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'delete_button',
@@ -69,10 +69,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
 
     /**
      * Check block is readonly.
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         $customer = Mage::registry('current_customer');
         return $customer->isReadonly();
@@ -84,9 +82,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
     }
 
     /**
-     * Initialize form object
-     *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     public function initForm(): static
@@ -313,9 +308,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         return Mage::helper('core')->jsonEncode($result);
     }
 
-    /**
-     * Add specified values to name prefix element values
-     */
     public function addValuesToNamePrefixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('prefix')) {
@@ -324,9 +316,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         return $this;
     }
 
-    /**
-     * Add specified values to name suffix element values
-     */
     public function addValuesToNameSuffixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('suffix')) {

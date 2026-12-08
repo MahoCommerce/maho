@@ -8,6 +8,8 @@
  * @package Mage_Api
  */
 
+declare(strict_types=1);
+
 use Laminas\Soap\Server as LaminasSoapServer;
 use Laminas\Soap\Exception\ExceptionInterface as LaminasSoapException;
 
@@ -35,9 +37,6 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
         $this->wsdlConfig = $this->_getWsdlConfig();
     }
 
-    /**
-     * Get wsdl config
-     */
     protected function _getWsdlConfig(): \Maho\DataObject|Mage_Api_Model_Wsdl_Config
     {
         $wsdlConfig = new \Maho\DataObject();
@@ -54,12 +53,9 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Set handler class name for webservice
-     *
-     * @param string $handler
-     * @return $this
      */
     #[\Override]
-    public function setHandler($handler): static
+    public function setHandler(string $handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -71,15 +67,13 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): mixed
     {
         return $this->getData('handler');
     }
 
     /**
      * Set webservice api controller
-     *
-     * @return $this
      */
     #[\Override]
     public function setController(Mage_Api_Controller_Action $controller): static
@@ -90,11 +84,9 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
 
     /**
      * Retrieve webservice api controller. If no controller have been set - emulate it by the use of \Maho\DataObject
-     *
-     * @return \Maho\DataObject
      */
     #[\Override]
-    public function getController()
+    public function getController(): Mage_Api_Controller_Action|\Maho\DataObject
     {
         $controller = $this->getData('controller');
 
@@ -111,7 +103,6 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
     /**
      * Run webservice
      *
-     * @return $this
      * @throws SoapFault
      */
     #[\Override]
@@ -169,7 +160,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * @param string $message
      */
     #[\Override]
-    public function fault($code, $message): void
+    public function fault(mixed $code, mixed $message): void
     {
         if ($this->_extensionLoaded()) {
             throw new SoapFault($code, $message);
@@ -196,9 +187,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      * Transform wsdl url if $_SERVER["PHP_AUTH_USER"] is set
      *
      * @param array $params
-     * @param bool $withAuth
      */
-    protected function getWsdlUrl($params = null, $withAuth = true): string
+    protected function getWsdlUrl(mixed $params = null, bool $withAuth = true): string
     {
         $urlModel = Mage::getModel('core/url')
             ->setUseSession(false);
@@ -208,8 +198,8 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
             : Mage::helper('api')->getServiceUrl('*/*/*');
 
         if ($withAuth) {
-            $phpAuthUser = rawurlencode($this->getController()->getRequest()->getServer('PHP_AUTH_USER', false));
-            $phpAuthPw = rawurlencode($this->getController()->getRequest()->getServer('PHP_AUTH_PW', false));
+            $phpAuthUser = rawurlencode((string) $this->getController()->getRequest()->getServer('PHP_AUTH_USER', ''));
+            $phpAuthPw = rawurlencode((string) $this->getController()->getRequest()->getServer('PHP_AUTH_PW', ''));
             $scheme = rawurlencode($this->getController()->getRequest()->getScheme());
 
             if ($phpAuthUser && $phpAuthPw) {
@@ -232,7 +222,7 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
      *
      * @throws SoapFault
      */
-    protected function _instantiateServer()
+    protected function _instantiateServer(): void
     {
         $apiConfigCharset = Mage::getStoreConfig('api/config/charset');
         $wsdlCacheEnabled = Mage::getStoreConfigFlag('api/config/wsdl_cache_enabled');

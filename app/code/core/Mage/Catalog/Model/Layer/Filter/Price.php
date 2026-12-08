@@ -65,10 +65,8 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get price range for building filter steps
-     *
-     * @return int
      */
-    public function getPriceRange()
+    public function getPriceRange(): float
     {
         $range = $this->getData('price_range');
         if (!$range) {
@@ -97,15 +95,13 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
             $this->setData('price_range', $range);
         }
 
-        return $range;
+        return (float) $range;
     }
 
     /**
      * Get maximum price from layer products set
-     *
-     * @return float
      */
-    public function getMaxPriceInt()
+    public function getMaxPriceInt(): ?float
     {
         $maxPrice = $this->getData('max_price_int');
         if (is_null($maxPrice)) {
@@ -150,13 +146,11 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Prepare text of range label
-     *
-     * @return string
      */
-    protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice)
+    protected function _renderRangeLabel(float|string $fromPrice, float|string $toPrice): string
     {
         $store      = Mage::app()->getStore();
-        $formattedFromPrice  = $store->formatPrice($fromPrice);
+        $formattedFromPrice  = (string) $store->formatPrice($fromPrice);
         if ($toPrice === '') {
             return Mage::helper('catalog')->__('%s and above', $formattedFromPrice);
         }
@@ -270,8 +264,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Apply price range filter to collection
-     *
-     * @return $this
      */
     protected function _applyPriceRange(): static
     {
@@ -376,33 +368,25 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Retrieve active customer group id
-     *
-     * @return int
      */
-    public function getCustomerGroupId()
+    public function getCustomerGroupId(): int
     {
-        $customerGroupId = $this->_getData('customer_group_id');
-        $customerGroupId ??= Mage::helper('customer')->getCurrentGroupId();
-        return $customerGroupId;
+        $customerGroupId = $this->getData('customer_group_id');
+        return $customerGroupId === null ? Mage::helper('customer')->getCurrentGroupId() : (int) $customerGroupId;
     }
 
     /**
      * Set active customer group id for filter
-     *
-     * @param int $customerGroupId
-     * @return $this
      */
-    public function setCustomerGroupId($customerGroupId): static
+    public function setCustomerGroupId(int $customerGroupId): static
     {
         return $this->setData('customer_group_id', $customerGroupId);
     }
 
     /**
      * Retrieve active currency rate for filter
-     *
-     * @return float
      */
-    public function getCurrencyRate()
+    public function getCurrencyRate(): ?float
     {
         $rate = $this->_getData('currency_rate');
         $rate ??= Mage::app()->getStore($this->getStoreId())->getCurrentCurrencyRate();
@@ -411,11 +395,8 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Set active currency rate for filter
-     *
-     * @param float $rate
-     * @return $this
      */
-    public function setCurrencyRate($rate): static
+    public function setCurrencyRate(float $rate): static
     {
         return $this->setData('currency_rate', $rate);
     }
@@ -428,9 +409,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
         return (int) Mage::app()->getStore()->getConfig(self::XML_PATH_RANGE_MAX_INTERVALS);
     }
 
-    /**
-     * Get interval division limit
-     */
     public function getIntervalDivisionLimit(): int
     {
         return (int) Mage::app()->getStore()->getConfig(self::XML_PATH_INTERVAL_DIVISION_LIMIT);
@@ -438,11 +416,9 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get filter value for reset current filter state
-     *
-     * @return null|string
      */
     #[\Override]
-    public function getResetValue()
+    public function getResetValue(): ?string
     {
         $priorIntervals = $this->getPriorIntervals();
         $value = [];
@@ -457,8 +433,6 @@ class Mage_Catalog_Model_Layer_Filter_Price extends Mage_Catalog_Model_Layer_Fil
 
     /**
      * Get 'clear price' link text
-     *
-     * @return false|string
      */
     #[\Override]
     public function getClearLinkText(): false|string

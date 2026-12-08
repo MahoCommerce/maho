@@ -53,10 +53,9 @@ class Csv
     /**
      * Retrieve CSV file data as array
      *
-     * @param   string $file
      * @return  list<list<string|null>>
      */
-    public function getData($file): array
+    public function getData(?string $file): array
     {
         $data = [];
         if (!file_exists($file)) {

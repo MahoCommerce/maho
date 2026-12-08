@@ -18,10 +18,8 @@ class Maho_Giftcard_Model_Resource_Giftcard_Collection extends Mage_Core_Model_R
 
     /**
      * Filter by active status
-     *
-     * @return $this
      */
-    public function addActiveFilter(): self
+    public function addActiveFilter(): static
     {
         $this->addFieldToFilter('status', Maho_Giftcard_Model_Giftcard::STATUS_ACTIVE);
         return $this;
@@ -29,19 +27,14 @@ class Maho_Giftcard_Model_Resource_Giftcard_Collection extends Mage_Core_Model_R
 
     /**
      * Filter by order ID
-     *
-     * @return $this
      */
-    public function addOrderFilter(int $orderId): self
+    public function addOrderFilter(int $orderId): static
     {
         $this->addFieldToFilter('purchase_order_id', $orderId);
         return $this;
     }
 
-    /**
-     * @return $this
-     */
-    public function addWebsiteFilter(int $websiteId): self
+    public function addWebsiteFilter(int $websiteId): static
     {
         return $this->addWebsiteIdsFilter([$websiteId]);
     }
@@ -51,9 +44,8 @@ class Maho_Giftcard_Model_Resource_Giftcard_Collection extends Mage_Core_Model_R
      * addFieldToFilter). An empty list matches nothing, not everything.
      *
      * @param int[] $websiteIds
-     * @return $this
      */
-    public function addWebsiteIdsFilter(array $websiteIds): self
+    public function addWebsiteIdsFilter(array $websiteIds): static
     {
         $this->getSelect()->where(
             'main_table.giftcard_id IN (SELECT giftcard_id FROM '
@@ -68,10 +60,8 @@ class Maho_Giftcard_Model_Resource_Giftcard_Collection extends Mage_Core_Model_R
      * getWebsiteIds() parses, avoiding a junction query per loaded card.
      * Correlated subquery (not a join + GROUP BY) so paging and the pager's
      * count query stay on plain rows; orphaned cards still appear (NULL alias).
-     *
-     * @return $this
      */
-    public function addWebsiteIdsToSelect(): self
+    public function addWebsiteIdsToSelect(): static
     {
         $adapter = $this->getConnection();
         $this->getSelect()->columns([

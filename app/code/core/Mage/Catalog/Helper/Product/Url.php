@@ -51,12 +51,8 @@ class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
 
     /**
      * Process string based on conversion table
-     *
-     * @param   string $string
-     * @param   null|string $locale
-     * @param   bool $lower
      */
-    public function format($string, $locale = null, $lower = true): string
+    public function format(?string $string, ?string $locale = null, ?bool $lower = true): string
     {
         if ($string === null) {
             return '';

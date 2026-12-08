@@ -12,9 +12,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
 {
     public const string ADMIN_RESOURCE = 'system/acl/variables';
 
-    /**
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()
@@ -25,9 +22,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/index')]
     public function indexAction(): void
     {
@@ -41,18 +35,12 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
             ->renderLayout();
     }
 
-    /**
-     * New action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/new')]
     public function newAction(): void
     {
         $this->_forward('edit');
     }
 
-    /**
-     * Edit action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/edit')]
     public function editAction(): void
     {
@@ -96,13 +84,8 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
         $this->renderLayout();
     }
 
-    /**
-     * Save action
-     *
-     * @return $this|void
-     */
     #[Maho\Config\Route('/admin/permissions_variable/save')]
-    public function saveAction()
+    public function saveAction(): ?static
     {
         if ($data = $this->getRequest()->getPost()) {
             $id = (int) $this->getRequest()->getParam('variable_id');
@@ -110,7 +93,7 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
             if (!$model->getId() && $id) {
                 Mage::getSingleton('adminhtml/session')->addError($this->__('This variable no longer exists.'));
                 $this->_redirect('*/*/');
-                return;
+                return null;
             }
 
             $model->setData($data);
@@ -134,7 +117,7 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
                 Mage::getSingleton('adminhtml/session')->setFormData(false);
 
                 $this->_redirect('*/*/');
-                return;
+                return null;
             } catch (Exception $e) {
                 // display error message
                 Mage::getSingleton('adminhtml/session')->addError($e->getMessage());
@@ -142,15 +125,13 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
                 Mage::getSingleton('adminhtml/session')->setFormData($data);
                 // redirect to edit form
                 $this->_redirect('*/*/edit', ['variable_id' => $id]);
-                return;
+                return null;
             }
         }
         $this->_redirect('*/*/');
+        return null;
     }
 
-    /**
-     * Delete action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/delete')]
     public function deleteAction(): void
     {
@@ -173,9 +154,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
         $this->_redirect('*/*/');
     }
 
-    /**
-     * Grid action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/variableGrid')]
     public function variableGridAction(): void
     {

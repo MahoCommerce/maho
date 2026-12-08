@@ -33,9 +33,6 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         $this->setTemplate('system/convert/profile/wizard.phtml');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -70,13 +67,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_attributes[$entityType];
     }
 
-    /**
-     * @param string $key
-     * @param string $default
-     * @param string|null $defaultNew
-     * @return string
-     */
-    public function getValue($key, $default = '', $defaultNew = null)
+    public function getValue(string $key, string $default = '', ?string $defaultNew = null): string
     {
         if ($defaultNew !== null) {
             if ($this->getProfileId() == 0) {
@@ -85,14 +76,10 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         }
 
         $value = $this->getData($key);
-        return $this->escapeHtml($value !== null && (string) $value !== '' ? $value : $default);
+        return (string) $this->escapeHtml($value !== null && (string) $value !== '' ? (string) $value : $default);
     }
 
-    /**
-     * @param string $key
-     * @param string|bool|int $value
-     */
-    public function getSelected($key, $value): string
+    public function getSelected(string $key, string $value): string
     {
         return $this->getData($key) == $value ? 'selected="selected"' : '';
     }
@@ -111,10 +98,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $maps ?: [];
     }
 
-    /**
-     * @return string
-     */
-    public function getAddMapButtonHtml()
+    public function getAddMapButtonHtml(): string
     {
         if (!$this->_addMapButtonHtml) {
             $this->_addMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')
@@ -124,10 +108,7 @@ class Mage_Adminhtml_Block_System_Convert_Gui_Edit_Tab_Wizard extends Mage_Admin
         return $this->_addMapButtonHtml;
     }
 
-    /**
-     * @return string
-     */
-    public function getRemoveMapButtonHtml()
+    public function getRemoveMapButtonHtml(): string
     {
         if (!$this->_removeMapButtonHtml) {
             $this->_removeMapButtonHtml = $this->getLayout()->createBlock('adminhtml/widget_button')->setType('button')

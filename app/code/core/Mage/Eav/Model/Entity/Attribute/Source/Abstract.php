@@ -24,12 +24,10 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
      *
      * @var list<SourceOption>|null
      */
-    protected $_options = null;
+    protected ?array $_options = null;
 
     /**
      * Set attribute instance
-     *
-     * @return $this
      */
     public function setAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
     {
@@ -39,22 +37,17 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
 
     /**
      * Get attribute instance
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttribute()
+    public function getAttribute(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return $this->_attribute;
     }
 
     /**
-     * Get a text for option value
-     *
-     * @param  string|int $value
      * @return string|list<string>|false
      */
     #[\Override]
-    public function getOptionText($value)
+    public function getOptionText(int|string|null $value): array|string|false
     {
         $options = $this->getAllOptions();
         // Fixed for tax_class_id and custom_design
@@ -69,9 +62,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     }
 
     /**
-     * @return string|null
+     * @return string|null|array<mixed>
      */
-    public function getOptionId(string $value)
+    public function getOptionId(string $value): array|int|string|null
     {
         $bcWarning = false;
         foreach ($this->getAllOptions() as $option) {
@@ -102,12 +95,9 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     }
 
     /**
-     * Get a text for index option value
-     *
-     * @param string|int $value
-     * @return string|bool
+     * @return string|bool|array<string>
      */
-    public function getIndexOptionText($value)
+    public function getIndexOptionText(int|string|null $value): array|bool|string
     {
         return $this->getOptionText($value);
     }

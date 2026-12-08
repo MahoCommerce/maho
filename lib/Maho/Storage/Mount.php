@@ -32,7 +32,7 @@ use League\Flysystem\UrlGeneration\TemporaryUrlGenerator;
 final class Mount extends Filesystem
 {
     /**
-     * @param array<mixed> $config Flysystem defaults for every write, such as `visibility`
+     * @param array<string, mixed> $config Flysystem defaults for every write, such as `visibility`
      */
     public function __construct(
         private readonly string $name,
@@ -74,10 +74,12 @@ final class Mount extends Filesystem
     }
 
     /**
+     * Write the stream $contents, a resource, to $location
+     *
      * @param array<mixed> $config
      */
     #[\Override]
-    public function writeStream(string $location, $contents, array $config = []): void
+    public function writeStream(string $location, mixed $contents, array $config = []): void
     {
         parent::writeStream($location, $contents, $config);
         $this->dispatchChange([$location]);
@@ -162,7 +164,7 @@ final class Mount extends Filesystem
      * delete, slower and not atomic.
      *
      * @param string|resource $contents
-     * @param array<mixed> $config
+     * @param array<string, mixed> $config
      */
     public function moveAtomic(string $path, mixed $contents, array $config = []): void
     {
@@ -274,7 +276,7 @@ final class Mount extends Filesystem
 
     /**
      * @param string|resource $contents
-     * @param array<mixed> $config
+     * @param array<string, mixed> $config
      */
     private function writeAny(string $path, mixed $contents, array $config): void
     {

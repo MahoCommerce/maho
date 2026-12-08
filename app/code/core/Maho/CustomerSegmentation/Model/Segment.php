@@ -55,7 +55,7 @@ class Maho_CustomerSegmentation_Model_Segment extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    public function getConditions()
+    public function getConditions(): ?Mage_Rule_Model_Condition_Combine
     {
         if (!$this->_conditions) {
             $this->_resetConditions();
@@ -191,7 +191,7 @@ class Maho_CustomerSegmentation_Model_Segment extends Mage_Rule_Model_Abstract
     }
 
     #[\Override]
-    protected function _afterLoad(): self
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
 
@@ -248,7 +248,7 @@ class Maho_CustomerSegmentation_Model_Segment extends Mage_Rule_Model_Abstract
      * @throws Mage_Core_Exception_Input with the errors of getFieldErrors()
      */
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         Mage_Core_Exception_Input::assertValid($this->getFieldErrors(), 'segment');
         $this->setName(trim((string) $this->getName()));

@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends Mage_Adminhtml_Block_Widget
 {
     public function __construct()
@@ -17,7 +19,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'delete_button',
@@ -40,17 +42,11 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
         return parent::_prepareLayout();
     }
 
-    /**
-     * Retrieve HTML of delete button
-     */
     public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
 
-    /**
-     * Retrieve HTML of add button
-     */
     public function getAddNewButtonHtml(): string
     {
         return $this->getChildHtml('add_button');
@@ -58,10 +54,8 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
 
     /**
      * Retrieve stores collection with default store
-     *
-     * @return Mage_Core_Model_Resource_Store_Collection
      */
-    public function getStores()
+    public function getStores(): ?Mage_Core_Model_Resource_Store_Collection
     {
         $stores = $this->getData('stores');
         if (is_null($stores)) {
@@ -79,7 +73,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
      *
      * @return list<\Maho\DataObject>
      */
-    public function getOptionValues()
+    public function getOptionValues(): ?array
     {
         $attributeType = $this->getAttributeObject()->getFrontendInput();
         $defaultValues = $this->getAttributeObject()->getDefaultValue();
@@ -136,7 +130,7 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
      *
      * @return array<int|string, ?string> The labels by store ID
      */
-    public function getLabelValues()
+    public function getLabelValues(): array
     {
         $values = [];
         $frontendLabel = $this->getAttributeObject()->getFrontend()->getLabel();
@@ -156,10 +150,9 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
     /**
      * Retrieve attribute option values for given store id
      *
-     * @param int $storeId
      * @return array<int|string, ?string> The option labels of the store by option ID
      */
-    public function getStoreOptionValues($storeId)
+    public function getStoreOptionValues(?int $storeId): ?array
     {
         $values = $this->getData('store_option_values_' . $storeId);
         if (is_null($values)) {
@@ -179,10 +172,8 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
 
     /**
      * Retrieve attribute object from registry
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract
      */
-    public function getAttributeObject()
+    public function getAttributeObject(): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
         return Mage::registry('entity_attribute');
     }

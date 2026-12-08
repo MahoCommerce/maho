@@ -87,7 +87,7 @@ class Cache
      *
      * @var array<string, list<array{file: string|null, line: int|null, function: string}>>
      */
-    protected $_debug = [];
+    protected array $_debug = [];
 
     /**
      * Singleton factory
@@ -102,12 +102,8 @@ class Cache
 
     /**
      * Load an object from registry
-     *
-     * @param string|object $idx
-     * @param object $default
-     * @return object
      */
-    public function load($idx, $default = null)
+    public function load(?string $idx, ?object $default = null): ?object
     {
         if (isset($this->_references[$idx])) {
             $idx = $this->_references[$idx];
@@ -118,12 +114,9 @@ class Cache
     /**
      * Save an object entry
      *
-     * @param object $object
-     * @param string $idx
      * @param array<string>|string $tags
-     * @return string|false
      */
-    public function save($object, $idx = null, $tags = null)
+    public function save(?object $object, ?string $idx = null, array|string|null $tags = null): false|string
     {
         //Maho\Profiler::start('OBJECT_SAVE');
         if (!is_object($object)) {
@@ -191,10 +184,8 @@ class Cache
 
     /**
      * Delete an object from registry
-     *
-     * @param string|object $idx
      */
-    public function delete($idx): bool
+    public function delete(object|string $idx): bool
     {
         //Maho\Profiler::start("OBJECT_DELETE");
         if (is_object($idx)) {
@@ -306,8 +297,6 @@ class Cache
     }
 
     /**
-     * Find objects by tags
-     *
      * @param array<string>|string $tags
      * @return array<string, object>
      */
@@ -377,8 +366,6 @@ class Cache
     }
 
     /**
-     * Get all objects
-     *
      * @return array<string, object>
      */
     public function getAllObjects(): array
@@ -387,8 +374,6 @@ class Cache
     }
 
     /**
-     * Get all tags
-     *
      * @return array<string, array<string, true>>
      */
     public function getAllTags(): array
@@ -397,8 +382,6 @@ class Cache
     }
 
     /**
-     * Get all tags by object
-     *
      * @return array<string, array<string, true>>
      */
     public function getAllTagsByObject(): array
@@ -407,8 +390,6 @@ class Cache
     }
 
     /**
-     * Get all references
-     *
      * @return array<string, string>
      */
     public function getAllReferences(): array
@@ -417,8 +398,6 @@ class Cache
     }
 
     /**
-     * Get all references by object
-     *
      * @return array<string, array<string, true>>
      */
     public function getAllReferencesByObject(): array

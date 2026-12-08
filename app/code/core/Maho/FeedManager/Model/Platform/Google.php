@@ -709,7 +709,7 @@ class Maho_FeedManager_Model_Platform_Google extends Maho_FeedManager_Model_Plat
      * Transform stock status to Google availability (uses underscore format)
      */
     #[\Override]
-    protected function _transformAvailability(mixed $value, bool $useUnderscore = true): string
+    protected function _transformAvailability(bool|float|int|string|null $value, bool $useUnderscore = true): string
     {
         return parent::_transformAvailability($value, true);
     }

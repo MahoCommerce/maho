@@ -67,9 +67,6 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
         return $id ? (int) $id : $region;
     }
 
-    /**
-     * Load customer address by id
-     */
     protected function _loadCustomerAddressById(int $id): Mage_Customer_Model_Address
     {
         /** @var Mage_Customer_Model_Address $address */
@@ -84,8 +81,6 @@ class Mage_Customer_Model_Api2_Customer_Address extends Mage_Api2_Model_Resource
     }
 
     /**
-     * Load customer by id
-     *
      * @throws Mage_Api2_Exception
      */
     protected function _loadCustomerById(int $id): Mage_Customer_Model_Customer

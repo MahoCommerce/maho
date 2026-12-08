@@ -55,7 +55,7 @@ it('gives the active cart of the customer without a masked ID, and null when the
 
     $this->carts = [$customerCart = $this->service->create((int) $this->customer->getId(), 1)];
 
-    expect((int) $this->service->mergeAtLogin(42, (int) $this->customer->getId())?->getId())->toBe((int) $customerCart->getId());
+    expect((int) $this->service->mergeAtLogin('42', (int) $this->customer->getId())?->getId())->toBe((int) $customerCart->getId());
 });
 
 it('keeps the login going when the guest cart belongs to another customer', function (): void {

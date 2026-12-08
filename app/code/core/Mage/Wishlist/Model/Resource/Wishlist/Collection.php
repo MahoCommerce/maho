@@ -30,8 +30,6 @@ class Mage_Wishlist_Model_Resource_Wishlist_Collection extends Mage_Core_Model_R
 
     /**
      * Filter collection by customer
-     *
-     * @return $this
      */
     public function filterByCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -40,8 +38,6 @@ class Mage_Wishlist_Model_Resource_Wishlist_Collection extends Mage_Core_Model_R
 
     /**
      * Filter collection by customer id
-     *
-     * @return $this
      */
     public function filterByCustomerId(int $customerId): static
     {

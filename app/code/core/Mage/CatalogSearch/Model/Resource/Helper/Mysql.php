@@ -49,7 +49,7 @@ class Mage_CatalogSearch_Model_Resource_Helper_Mysql extends Mage_Eav_Model_Reso
         if ($maxWordLength && count($terms) > $maxWordLength) {
             $terms = array_slice($terms, 0, $maxWordLength);
         }
-        return [array_map(fn(string $term) => '"' . $term . '"', array_values($terms)), $terms];
+        return [array_map(fn(string $term): string => '"' . $term . '"', array_values($terms)), $terms];
     }
 
     /**
@@ -66,8 +66,6 @@ class Mage_CatalogSearch_Model_Resource_Helper_Mysql extends Mage_Eav_Model_Reso
     }
 
     /**
-     * Get field expression for order by
-     *
      * @param list<int> $orderedIds the IDs, in the order of the result
      */
     public function getFieldOrderExpression(string $fieldName, array $orderedIds): string

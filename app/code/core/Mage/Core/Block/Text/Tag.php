@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Core_Block_Text_Tag extends Mage_Core_Block_Text
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTagParams([]);
@@ -27,18 +27,14 @@ class Mage_Core_Block_Text_Tag extends Mage_Core_Block_Text
         return $this;
     }
 
-    /**
-     * @param string $text
-     * @return $this
-     */
-    public function setContents($text): static
+    public function setContents(string $text): static
     {
         $this->setTagContents($text);
         return $this;
     }
 
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->setText('<' . $this->getTagName() . ' ');
         if ($this->getTagParams()) {

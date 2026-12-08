@@ -49,7 +49,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         /**
          * Check path is allowed (must be within the sitemaps mount, the public directory by default)
@@ -169,7 +169,6 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
     /**
      * Generate XML file
      *
-     * @return $this
      * @throws Throwable
      */
     public function generateXml(): static
@@ -192,7 +191,7 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
         $this->generatePagesSitemap($storeId, $baseUrl, $date, $maxUrlsPerFile);
 
         // Dispatch event for other modules (like blog) to add their sitemaps, with Mage::getUrl() on the sitemap store
-        Mage::app()->withStore($storeId, fn() => Mage::dispatchEvent('sitemap_urlset_generating_before', [
+        Mage::app()->withStore($storeId, fn(): Mage_Core_Model_App => Mage::dispatchEvent('sitemap_urlset_generating_before', [
             'sitemap' => $this,
             'base_url' => $baseUrl,
             'date' => $date,
@@ -209,9 +208,6 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Get sitemap row
-     */
     protected function getSitemapRow(string $url, ?string $lastmod = null, ?string $changefreq = null, ?float $priority = null, ?string $imageUrl = null, ?string $imageTitle = null): string
     {
         $row = '<loc>' . htmlspecialchars($url) . '</loc>';

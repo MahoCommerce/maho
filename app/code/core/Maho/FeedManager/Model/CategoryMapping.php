@@ -31,9 +31,6 @@ class Maho_FeedManager_Model_CategoryMapping extends Mage_Core_Model_Abstract
         $this->_init('feedmanager/categoryMapping');
     }
 
-    /**
-     * Load by platform and category
-     */
     public function loadByPlatformAndCategory(string $platform, int $categoryId): self
     {
         $this->_getResource()->loadByPlatformAndCategory($this, $platform, $categoryId);

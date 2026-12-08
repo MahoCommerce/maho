@@ -18,11 +18,6 @@ class Mage_Adminhtml_Tax_RuleController extends Mage_Adminhtml_Controller_Action
         $this->setUsedModuleName('Mage_Tax');
     }
 
-    /**
-     * Index action
-     *
-     * @return $this
-     */
     #[Maho\Config\Route('/admin/tax_rule/index')]
     public function indexAction(): static
     {
@@ -45,9 +40,6 @@ class Mage_Adminhtml_Tax_RuleController extends Mage_Adminhtml_Controller_Action
         $this->_forward('edit');
     }
 
-    /**
-     * Edit action
-     */
     #[Maho\Config\Route('/admin/tax_rule/edit')]
     public function editAction(): void
     {
@@ -160,9 +152,6 @@ class Mage_Adminhtml_Tax_RuleController extends Mage_Adminhtml_Controller_Action
         return Mage::getService('tax/rule');
     }
 
-    /**
-     * Initialize action
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

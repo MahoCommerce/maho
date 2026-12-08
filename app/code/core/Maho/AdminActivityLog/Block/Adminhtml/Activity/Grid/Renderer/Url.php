@@ -29,7 +29,7 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_Url extends M
     }
 
     #[\Override]
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): string
     {
         $value = $row->getData($this->getColumn()->getIndex());
         if (!$value) {
@@ -37,6 +37,6 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_Url extends M
         }
 
         // Return the full URL for CSV export - no truncation, no HTML
-        return $value;
+        return (string) $value;
     }
 }

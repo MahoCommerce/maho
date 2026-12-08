@@ -19,7 +19,7 @@ class Mage_Adminhtml_Block_Permissions_User_Edit_Tabs extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->addTab('main_section', [
             'label'     => Mage::helper('adminhtml')->__('User Info'),

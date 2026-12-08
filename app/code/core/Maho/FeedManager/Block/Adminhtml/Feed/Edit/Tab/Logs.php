@@ -21,7 +21,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Logs extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $feed = $this->_getFeed();
         $collection = Mage::getResourceModel('feedmanager/log_collection')
@@ -32,7 +32,7 @@ class Maho_FeedManager_Block_Adminhtml_Feed_Edit_Tab_Logs extends Mage_Adminhtml
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('log_id', [
             'header' => $this->__('ID'),

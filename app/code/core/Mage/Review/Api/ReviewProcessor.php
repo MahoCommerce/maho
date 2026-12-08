@@ -27,11 +27,8 @@ final class ReviewProcessor extends \Maho\ApiPlatform\Processor
         'not_approved' => \Mage_Review_Model_Review::STATUS_NOT_APPROVED,
     ];
 
-    /**
-     * @return Review
-     */
     #[\Override]
-    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): mixed
+    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): Review
     {
         StoreContext::ensureStore();
 

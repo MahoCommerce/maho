@@ -27,11 +27,6 @@ class Mage_Sales_Model_Resource_Order_Shipment_Item_Collection extends Mage_Sale
         $this->_init('sales/order_shipment_item');
     }
 
-    /**
-     * Set shipment filter
-     *
-     * @return $this
-     */
     public function setShipmentFilter(int $shipmentId): static
     {
         $this->addFieldToFilter('parent_id', $shipmentId);

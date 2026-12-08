@@ -35,7 +35,7 @@ class CmsBlocks extends AbstractCmsImporter
                 $this->fail($file, $line, "identifier '$identifier' must be lowercase letters, digits, dashes or underscores");
             }
             $row['store_ids'] = $this->storeIds($file, $line, $row);
-            $row['is_active'] = $this->at($file, $line, fn() => CsvFile::bool($row['is_active'] ?? '', true));
+            $row['is_active'] = $this->at($file, $line, fn(): bool => CsvFile::bool($row['is_active'] ?? '', true));
             $row['block_id'] = $this->find($identifier, $row['store_ids']);
             $row['body'] = $this->content($file, $line, $row, $options, $row['block_id'] === null);
             if ($row['block_id'] === null && ($row['title'] ?? '') === '') {

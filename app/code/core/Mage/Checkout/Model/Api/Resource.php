@@ -57,8 +57,6 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
     /**
      * Retrieves store id from store code, if no store id specified,
      * it uses set session or admin store
-     *
-     * @param string|int $store
      */
     protected function _getStoreId(string|int|null $store = null): int
     {
@@ -80,7 +78,7 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      * @param int $quoteId
      * @param string|int $store
      */
-    protected function _getQuote($quoteId, $store = null): Mage_Sales_Model_Quote
+    protected function _getQuote(mixed $quoteId, mixed $store = null): Mage_Sales_Model_Quote
     {
         /** @var Mage_Sales_Model_Quote $quote */
         $quote = Mage::getModel('sales/quote');
@@ -114,8 +112,6 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
 
     /**
      * Update attributes for entity
-     *
-     * @return $this
      */
     protected function _updateAttributes(array $data, Mage_Core_Model_Abstract $object, string $type, ?array $attributes = null): static
     {
@@ -133,7 +129,7 @@ class Mage_Checkout_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      *
      * @param Mage_Core_Model_Abstract $object
      */
-    protected function _getAttributes($object, string $type, ?array $attributes = null): array
+    protected function _getAttributes(mixed $object, string $type, ?array $attributes = null): array
     {
         $result = [];
 

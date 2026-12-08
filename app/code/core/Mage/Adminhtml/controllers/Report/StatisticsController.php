@@ -14,7 +14,7 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
 
     /** The link of a notice from the message queue has no secret key: the grid only reads. */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected array $_publicActions = ['index'];
 
     /**
      * Admin session model
@@ -53,8 +53,6 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
 
     /**
      * Refresh statistics for last 25 hours
-     *
-     * @return $this
      */
     #[Maho\Config\Route('/admin/report_statistics/refreshRecent')]
     public function refreshRecentAction(): static
@@ -79,8 +77,6 @@ class Mage_Adminhtml_Report_StatisticsController extends Mage_Adminhtml_Controll
 
     /**
      * Queue the refresh of the statistics for all periods, one message for each report
-     *
-     * @return $this
      */
     #[Maho\Config\Route('/admin/report_statistics/refreshLifetime')]
     public function refreshLifetimeAction(): static

@@ -125,7 +125,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
      *
      * @var array<string, int>
      */
-    protected $_storeCodeToId = [];
+    protected array $_storeCodeToId = [];
 
     protected Mage_ImportExport_Model_Category_KeyMap $_keyMap;
 
@@ -206,7 +206,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
      * A file needs category_id or parent_id for the ID columns, or _root for the key columns.
      */
     #[\Override]
-    public function validateData()
+    public function validateData(): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         $columns = $this->_getSource()->getColNames();
         if (!array_intersect([self::COL_CATEGORY_ID, self::COL_PARENT_ID, self::COL_ROOT], $columns)) {
@@ -626,7 +626,7 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
         }
     }
 
-    protected function _convertValue(string $attrCode, string $value): mixed
+    protected function _convertValue(string $attrCode, string $value): int|string
     {
         if (in_array($attrCode, self::FLAG_ATTRIBUTES, true)) {
             return in_array(strtolower($value), ['1', 'true', 'yes'], true) ? 1 : 0;
@@ -799,9 +799,9 @@ class Mage_ImportExport_Model_Import_Entity_Category extends Mage_ImportExport_M
     /**
      * Convert export labels back to database values.
      */
-    protected function _convertLabelToValue(string $attrCode, mixed $value): mixed
+    protected function _convertLabelToValue(string $attrCode, string $value): int|string
     {
-        if (empty($value) || !is_string($value)) {
+        if (empty($value)) {
             return $value;
         }
 

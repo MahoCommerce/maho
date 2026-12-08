@@ -217,7 +217,7 @@ it('writes the actual package weights into the DHL quote XML', function (
         }
 
         #[\Override]
-        protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = false): float
+        protected function _getWeight($weight, $maxWeight = false, $configWeightUnit = null): float
         {
             $convertedWeight = parent::_getWeight($weight, $maxWeight, $configWeightUnit);
             return $maxWeight ? $convertedWeight : $convertedWeight * $this->weightMultiplier;
@@ -230,7 +230,7 @@ it('writes the actual package weights into the DHL quote XML', function (
         }
 
         #[\Override]
-        public function getConfigData($field): ?string
+        public function getConfigData(string $field): ?string
         {
             return match ($field) {
                 'unit_of_measure' => $this->storeUnit,
@@ -322,11 +322,11 @@ it('quotes USPS packages using the same unit for validation and packing', functi
             }
 
             #[\Override]
-            public function getConfigData(mixed $field): int|string|null
+            public function getConfigData(string $field): ?string
             {
                 return match ($field) {
-                    'shipment_requesttype', 'size', 'showmethod' => 1,
-                    'max_package_weight' => 70,
+                    'shipment_requesttype', 'size', 'showmethod' => '1',
+                    'max_package_weight' => '70',
                     'allowed_methods' => '1',
                     default => null,
                 };
@@ -383,12 +383,12 @@ it('does not refuse a bundle selection outside its quantity increments for the w
     }
     $carrier = new class extends Mage_Usa_Model_Shipping_Carrier_Fedex {
         #[\Override]
-        public function getConfigData(mixed $field): string|float|bool|null
+        public function getConfigData(string $field): ?string
         {
             return match ($field) {
-                'max_package_weight' => 150.0,
+                'max_package_weight' => '150',
                 'specificerrmsg' => 'Package exceeds the weight limit.',
-                'showmethod' => true,
+                'showmethod' => '1',
                 default => null,
             };
         }

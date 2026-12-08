@@ -14,8 +14,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
 
     /**
      * Prepare child blocks
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeToHtml(): static
@@ -121,7 +119,7 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Items extends Mage_Adminht
     }
 
     #[\Override]
-    public function canEditQty()
+    public function canEditQty(): bool
     {
         if ($this->getInvoice()->getOrder()->getPayment()->canCapture()) {
             return $this->getInvoice()->getOrder()->getPayment()->canCapturePartial();

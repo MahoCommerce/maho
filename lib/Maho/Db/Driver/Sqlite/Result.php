@@ -72,7 +72,7 @@ final class Result implements ResultInterface
         if ($scale === null) {
             return $values;
         }
-        return array_map(fn(mixed $value): mixed => $this->formatValue($value, $scale), $values);
+        return array_map(fn(int|float|string|null $value): int|float|string|null => $this->formatValue($value, $scale), $values);
     }
 
     #[\Override]
@@ -175,7 +175,7 @@ final class Result implements ResultInterface
      * Only int and float values change. NULL stays NULL, and a string stays as SQLite stored it,
      * because a NUMERIC column keeps a value it cannot convert to a number as text.
      */
-    private function formatValue(mixed $value, ?int $scale): mixed
+    private function formatValue(int|float|string|null $value, ?int $scale): int|float|string|null
     {
         if ($scale === null) {
             return $value;

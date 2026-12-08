@@ -19,7 +19,7 @@ class Mage_GiftMessage_Model_Api_V2 extends Mage_GiftMessage_Model_Api
      * @param object|array $data
      */
     #[\Override]
-    protected function _prepareData($data): array
+    protected function _prepareData(array|\stdClass $data): array
     {
         if (is_object($data)) {
             $arr = get_object_vars($data);
@@ -56,13 +56,9 @@ class Mage_GiftMessage_Model_Api_V2 extends Mage_GiftMessage_Model_Api
 
     /**
      * Raise event for setting a giftMessage.
-     *
-     * @param String $entityId
-     * @param Mage_Core_Controller_Request_Http $request
-     * @param Mage_Sales_Model_Quote $quote
      */
     #[\Override]
-    protected function _setGiftMessage($entityId, $request, $quote): \stdClass
+    protected function _setGiftMessage(string $entityId, Mage_Core_Controller_Request_Http $request, Mage_Sales_Model_Quote $quote): \stdClass
     {
         $response = new stdClass();
         $response->entityId = $entityId;

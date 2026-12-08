@@ -19,10 +19,9 @@ class Mage_Customer_Model_Resource_Address_Attribute_Backend_Street extends Mage
      * Prepare object for save
      *
      * @param Mage_Customer_Model_Address_Abstract $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $street = $object->getStreet(-1);
         if ($street) {

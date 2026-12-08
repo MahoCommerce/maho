@@ -28,7 +28,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Save the gift messages of the session quote and of its items. Skip the messages of other types.
      *
-     * @return $this
      * @throws Throwable
      */
     public function saveAllInQuote(): static
@@ -48,7 +47,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Save the gift messages of an order and of its items. Skip the messages of other types.
      *
-     * @return $this
      * @throws Throwable
      */
     public function saveAllInOrder(): static
@@ -150,7 +148,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
     /**
      * Delete a single gift message from entity
      *
-     * @return $this
      * @throws Throwable
      */
     protected function _deleteOne(Mage_Core_Model_Abstract $entityModel, ?Mage_GiftMessage_Model_Message $giftmessageModel = null): static
@@ -176,8 +173,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Add allowed quote item for gift messages
-     *
-     * @return $this
      */
     public function addAllowQuoteItem(int $item): static
     {
@@ -220,10 +215,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Checks allowed quote item for gift messages
-     *
-     * @param \Maho\DataObject $item
      */
-    public function getIsAllowedQuoteItem($item): bool
+    public function getIsAllowedQuoteItem(Maho\DataObject $item): bool
     {
         if (!in_array($item->getId(), $this->getAllowQuoteItems())) {
             if ($item->getGiftMessageId() && $this->isGiftMessagesAvailable($item)) {
@@ -238,10 +231,8 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Retrieve is gift message available for item (product)
-     *
-     * @param \Maho\DataObject $item
      */
-    public function isGiftMessagesAvailable($item): bool
+    public function isGiftMessagesAvailable(Maho\DataObject $item): bool
     {
         return Mage::helper('giftmessage/message')->getIsMessagesAvailable(
             'item',
@@ -284,8 +275,6 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
 
     /**
      * Retrieve mapped type for entity
-     *
-     * @return string
      */
     protected function _getMappedType(string $type): ?string
     {
@@ -299,20 +288,12 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
         return $map[$type] ?? null;
     }
 
-    /**
-     * Retrieve session object
-     */
     protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }
 
-    /**
-     * Retrieve quote object
-     *
-     * @return Mage_Sales_Model_Quote
-     */
-    protected function _getQuote()
+    protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_getSession()->getQuote();
     }

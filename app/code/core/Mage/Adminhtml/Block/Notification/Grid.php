@@ -26,7 +26,7 @@ class Mage_Adminhtml_Block_Notification_Grid extends Mage_Adminhtml_Block_Widget
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getModel('adminnotification/inbox')
             ->getCollection()
@@ -37,7 +37,7 @@ class Mage_Adminhtml_Block_Notification_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('severity', [
             'header'    => Mage::helper('adminnotification')->__('Severity'),
@@ -70,7 +70,6 @@ class Mage_Adminhtml_Block_Notification_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare mass action
-     * @return $this
      */
     #[\Override]
     protected function _prepareMassaction(): static

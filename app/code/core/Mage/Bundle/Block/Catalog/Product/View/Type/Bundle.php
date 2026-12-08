@@ -291,9 +291,6 @@ class Mage_Bundle_Block_Catalog_Product_View_Type_Bundle extends Mage_Catalog_Bl
         $this->_optionRenderers[$type] = $block;
     }
 
-    /**
-     * Get option html
-     */
     public function getOptionHtml(Mage_Bundle_Model_Option $option): string
     {
         if (!isset($this->_optionRenderers[$option->getType()])) {

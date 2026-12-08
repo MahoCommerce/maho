@@ -52,7 +52,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit_History extends Maho_Giftcard_
      * rather than listing every history row.
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $model = Mage::registry('current_giftcard');
         $cardId = $model && $model->getId() ? (int) $model->getId() : 0;

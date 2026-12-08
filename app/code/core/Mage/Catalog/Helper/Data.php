@@ -48,18 +48,10 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Currently selected store ID if applicable
-     *
-     * @var int
      */
-    protected $_storeId = null;
+    protected ?int $_storeId = null;
 
-    /**
-     * Set a specified store ID value
-     *
-     * @param int $store
-     * @return $this
-     */
-    public function setStoreId($store): static
+    public function setStoreId(?int $store): static
     {
         $this->_storeId = $store;
         return $this;
@@ -98,9 +90,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_categoryPath;
     }
 
-    /**
-     * Check is category link
-     */
     protected function _isCategoryLink(int $categoryId): bool
     {
         if ($this->getProduct()) {
@@ -112,30 +101,18 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
         return false;
     }
 
-    /**
-     * Return current category object
-     *
-     * @return Mage_Catalog_Model_Category|null
-     */
-    public function getCategory()
+    public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('current_category');
     }
 
-    /**
-     * Retrieve current Product object
-     *
-     * @return Mage_Catalog_Model_Product|null
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
     /**
      * Retrieve Visitor/Customer Last Viewed URL
-     *
-     * @return string
      */
     public function getLastViewedUrl(): ?string
     {
@@ -169,8 +146,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve attribute hidden fields
-     *
      * @return array<string, list<string>> the hidden fields of the attribute form, by input type
      */
     public function getAttributeHiddenFields(): array
@@ -182,8 +157,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve attribute disabled types
-     *
      * @return array<string, list<string>> the input types that the attribute form disables, by input type
      */
     public function getAttributeDisabledTypes(): array
@@ -196,17 +169,12 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve Catalog Price Scope
-     *
-     * @return int
      */
-    public function getPriceScope()
+    public function getPriceScope(): int
     {
-        return Mage::getStoreConfig(self::XML_PATH_PRICE_SCOPE);
+        return (int) Mage::getStoreConfig(self::XML_PATH_PRICE_SCOPE);
     }
 
-    /**
-     * Is Global Price
-     */
     public function isPriceGlobal(): bool
     {
         return $this->getPriceScope() == self::PRICE_SCOPE_GLOBAL;
@@ -329,7 +297,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
             }
         }
         $websiteCurrencies = array_map(
-            fn(Mage_Core_Model_Website $website) => $website->getBaseCurrencyCode(),
+            fn(Mage_Core_Model_Website $website): string => $website->getBaseCurrencyCode(),
             Mage::app()->getWebsites(),
         );
 
@@ -383,10 +351,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Indicate whether to save URL Rewrite History or not (create redirects to old URLs)
-     *
-     * @param null|string|bool|int|Mage_Core_Model_Store $storeId Store View
      */
-    public function shouldSaveUrlRewritesHistory($storeId = null): bool
+    public function shouldSaveUrlRewritesHistory(Mage_Core_Model_Store|int|string|null $storeId = null): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_SEO_SAVE_HISTORY, $storeId);
     }
@@ -445,10 +411,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return MAP display actual type
-     *
-     * @return null|string
      */
-    public function getMsrpDisplayActualPriceType()
+    public function getMsrpDisplayActualPriceType(): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_MSRP_DISPLAY_ACTUAL_PRICE_TYPE, $this->_storeId);
     }
@@ -463,26 +427,22 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Return MAP explanation message
-     *
-     * @return string
      */
-    public function getMsrpExplanationMessage()
+    public function getMsrpExplanationMessage(): string
     {
-        return $this->escapeHtml(
-            Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE, $this->_storeId),
+        return (string) $this->escapeHtml(
+            (string) Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE, $this->_storeId),
             ['b','br','strong','i','u', 'p', 'span'],
         );
     }
 
     /**
      * Return MAP explanation message for "What's This" window
-     *
-     * @return string
      */
-    public function getMsrpExplanationMessageWhatsThis()
+    public function getMsrpExplanationMessageWhatsThis(): string
     {
-        return $this->escapeHtml(
-            Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE_WHATS_THIS, $this->_storeId),
+        return (string) $this->escapeHtml(
+            (string) Mage::getStoreConfig(self::XML_PATH_MSRP_EXPLANATION_MESSAGE_WHATS_THIS, $this->_storeId),
             ['b','br','strong','i','u', 'p', 'span'],
         );
     }
@@ -491,12 +451,9 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      * Check if can apply Minimum Advertise price to product
      * in specific visibility
      *
-     * @param int|Mage_Catalog_Model_Product $product
      * @param int|string|null $visibility Check displaying price in concrete place (by default generally)
-     * @param bool $checkAssociatedItems
-     * @return bool
      */
-    public function canApplyMsrp($product, $visibility = null, $checkAssociatedItems = true)
+    public function canApplyMsrp(Mage_Catalog_Model_Product|int $product, int|string|null $visibility = null, bool $checkAssociatedItems = true): bool
     {
         if (!$this->isMsrpEnabled()) {
             return false;
@@ -539,7 +496,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
             }
         }
 
-        return $result;
+        return (bool) $result;
     }
 
     /**
@@ -572,10 +529,8 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check is product need gesture to show price
-     *
-     * @return bool
      */
-    public function isShowPriceOnGesture(Mage_Catalog_Model_Product $product)
+    public function isShowPriceOnGesture(Mage_Catalog_Model_Product $product): bool
     {
         return $this->canApplyMsrp(
             $product,
@@ -585,7 +540,7 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Whether to display items count for each filter option
-     * @param int $storeId Store view ID
+     * @param ?int $storeId Store view ID
      */
     public function shouldDisplayProductCountOnLayer(?int $storeId = null): bool
     {
@@ -593,8 +548,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Validate file extensions against forbidden list
-     *
      * @param string $extensions Comma-separated list of extensions
      * @return array{allowed: list<string>, forbidden: list<string>, original: string}
      */

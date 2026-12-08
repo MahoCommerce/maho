@@ -13,8 +13,6 @@ class Mage_Catalog_Model_Resource_Category_Attribute_Collection extends Mage_Eav
     /**
      * Main select object initialization.
      * Joins catalog/eav_attribute table
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -30,8 +28,6 @@ class Mage_Catalog_Model_Resource_Category_Attribute_Collection extends Mage_Eav
 
     /**
      * Specify attribute entity type filter
-     *
-     * @return $this
      */
     #[\Override]
     public function setEntityTypeFilter(Mage_Eav_Model_Entity_Type|int $typeId): static
@@ -41,8 +37,6 @@ class Mage_Catalog_Model_Resource_Category_Attribute_Collection extends Mage_Eav
 
     /**
      * Specify filter by "is_visible" field
-     *
-     * @return $this
      */
     public function addVisibleFilter(): static
     {

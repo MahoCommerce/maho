@@ -19,10 +19,8 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
 {
     /**
      * MySQL adapter instance
-     *
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_adapter;
+    protected ?Maho\Db\Adapter\AdapterInterface $_adapter = null;
 
     /**
      * Types of column we process for foreign keys
@@ -215,10 +213,8 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
 
     /**
      * Trims and lowercases identifier, to make common view of all of them
-     *
-     * @param string $identifier
      */
-    protected function _prepareIdentifier($identifier): string
+    protected function _prepareIdentifier(?string $identifier): string
     {
         return strtolower(trim($identifier, "`\n\r\t"));
     }

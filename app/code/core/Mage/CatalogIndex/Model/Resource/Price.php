@@ -41,10 +41,7 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
         $this->_customerGroupId = $customerGroupId;
     }
 
-    /**
-     * @return int
-     */
-    public function getCustomerGroupId()
+    public function getCustomerGroupId(): ?int
     {
         return $this->_customerGroupId;
     }
@@ -132,9 +129,6 @@ class Mage_CatalogIndex_Model_Resource_Price extends Mage_CatalogIndex_Model_Res
         return $this->_getReadAdapter()->fetchCol($select);
     }
 
-    /**
-     * @return $this
-     */
     public function applyFilterToCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection, Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index, string $tableName = 'price_table'): static
     {
         /**

@@ -12,8 +12,6 @@ class Mage_Payment_Model_Observer
 {
     /**
      * Set forced canCreditmemo flag
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('sales_order_save_before')]
     public function salesOrderBeforeSave(Maho\Event\Observer $observer): static

@@ -110,9 +110,6 @@ class Mage_Adminhtml_Tax_Class_CustomerController extends Mage_Adminhtml_Control
         $this->_redirect('*/*/edit/', ['id' => $classId]);
     }
 
-    /**
-     * Initialize action
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

@@ -80,10 +80,8 @@ class Mage_Core_Model_Layout_Validator
 
     /**
      * Initialize messages templates with translating
-     *
-     * @return $this
      */
-    protected function _initMessageTemplates(): self
+    protected function _initMessageTemplates(): static
     {
         if (!$this->_messageTemplates) {
             $this->_messageTemplates = [
@@ -238,7 +236,7 @@ class Mage_Core_Model_Layout_Validator
     {
         return array_any(
             $xml->xpath('//@method') ?: [],
-            fn(\Maho\Simplexml\Element $method) => $this->getMethodName((string) $method) === 'setarea',
+            fn(\Maho\Simplexml\Element $method): bool => $this->getMethodName((string) $method) === 'setarea',
         );
     }
 
@@ -371,7 +369,7 @@ class Mage_Core_Model_Layout_Validator
         if (!$this->isClassName($className)) {
             return false;
         }
-        return array_any($this->adminhtmlBlockClasses, fn(string $adminhtmlBlockClass) => is_a($className, $adminhtmlBlockClass, true));
+        return array_any($this->adminhtmlBlockClasses, fn(string $adminhtmlBlockClass): bool => is_a($className, $adminhtmlBlockClass, true));
     }
 
     /**
@@ -468,17 +466,11 @@ class Mage_Core_Model_Layout_Validator
         return $this;
     }
 
-    /**
-     * Get XPath validation expression
-     */
     public function getXpathValidationExpression(): string
     {
         return $this->_getXpathValidationExpression();
     }
 
-    /**
-     * Get XPath block validation expression
-     */
     #[\Deprecated(message: 'isValid() checks the blocks with _hasDisallowedBlock()', since: '26.11')]
     public function getXpathBlockValidationExpression(): string
     {

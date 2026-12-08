@@ -15,17 +15,12 @@
  */
 class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer extends Mage_Core_Model_Config_Data
 {
-    /**
-     * Retrieve attribute code
-     */
     protected function _getAttributeCode(): string
     {
         return str_replace('_show', '', $this->getField());
     }
 
     /**
-     * Retrieve attribute objects
-     *
      * @return list<Mage_Eav_Model_Entity_Attribute_Abstract|false>
      */
     protected function _getAttributeObjects(): array
@@ -37,8 +32,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer extends 
 
     /**
      * Actions after save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static
@@ -78,8 +71,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer extends 
 
     /**
      * Processing object after delete data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(): static

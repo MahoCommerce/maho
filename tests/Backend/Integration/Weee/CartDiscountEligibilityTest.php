@@ -347,7 +347,7 @@ it('discounts fixed product taxes for only the current rule ids recorded by a re
         }
 
         #[\Override]
-        protected function _getRules()
+        protected function _getRules(): ?\Mage_SalesRule_Model_Resource_Rule_Collection
         {
             return $this->rewriteRules
                 ? Mage::getResourceModel('salesrule/rule_collection')->addFieldToFilter('rule_id', $this->ruleId)

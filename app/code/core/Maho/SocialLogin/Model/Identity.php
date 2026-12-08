@@ -88,7 +88,7 @@ class Maho_SocialLogin_Model_Identity extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         if (!$this->getId() && !$this->_getData('created_at')) {
             $this->setData('created_at', Mage_Core_Model_Locale::nowUtc());

@@ -26,7 +26,7 @@ final class FedexFreeMethodQuoteProbe extends Mage_Usa_Model_Shipping_Carrier_Fe
     }
 
     #[\Override]
-    public function getConfigData($field)
+    public function getConfigData($field): ?string
     {
         $values = [
             'client_id' => 'synthetic-id',
@@ -34,12 +34,12 @@ final class FedexFreeMethodQuoteProbe extends Mage_Usa_Model_Shipping_Carrier_Fe
             'account' => 'synthetic-account',
             'dropoff' => 'USE_SCHEDULED_PICKUP',
             'packaging' => 'YOUR_PACKAGING',
-            'max_package_weight' => 0,
+            'max_package_weight' => '0',
             'allowed_methods' => 'SMART_POST,FEDEX_GROUND',
             'free_method' => 'FEDEX_GROUND',
             'title' => 'Synthetic FedEx',
             'specificerrmsg' => 'Synthetic unavailable',
-            'handling_fee' => 0,
+            'handling_fee' => '0',
             'handling_type' => 'F',
             'handling_action' => 'O',
         ];
@@ -51,7 +51,7 @@ final class FedexFreeMethodQuoteProbe extends Mage_Usa_Model_Shipping_Carrier_Fe
     }
 
     #[\Override]
-    public function getConfigFlag($field)
+    public function getConfigFlag($field): bool
     {
         return match ($field) {
             'active' => true,

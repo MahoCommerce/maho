@@ -23,13 +23,10 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Type_Configurable
     /**
      * Load unique entities records into items
      *
-     * @param bool $printQuery
-     * @param bool $logQuery
      * @throws Exception
-     * @return $this
      */
     #[\Override]
-    public function _loadEntities($printQuery = false, $logQuery = false): static
+    public function _loadEntities(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->_pageSize) {
             $this->getSelect()->limitPage($this->getCurPage(), $this->_pageSize);

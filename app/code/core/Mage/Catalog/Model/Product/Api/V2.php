@@ -22,7 +22,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @param string     $identifierType
      */
     #[\Override]
-    public function info($productId, $store = null, $attributes = null, $identifierType = null): array
+    public function info(mixed $productId, mixed $store = null, mixed $attributes = null, mixed $identifierType = null): array
     {
         // make sku flag case-insensitive
         if (!empty($identifierType)) {
@@ -86,7 +86,7 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
      * @param string $store
      */
     #[\Override]
-    public function create($type, $set, $sku, $productData, $store = null): int
+    public function create(mixed $type, mixed $set, mixed $sku, mixed $productData, mixed $store = null): int
     {
         if (!$type || !$set || !$sku || !is_object($productData)) {
             $this->_fault('data_invalid');
@@ -138,15 +138,11 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Update product data
      *
-     * @param int|string $productId
-     * @param array|stdClass $productData
-     * @param string|int $store
-     * @param string|null $identifierType
      * @throws Mage_Api_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function update($productId, $productData, $store = null, $identifierType = null): bool
+    public function update(string|int $productId, array|\stdClass $productData, string|int|null $store = null, ?string $identifierType = null): bool
     {
         $product = $this->_getProduct($productId, $store, $identifierType);
 
@@ -177,13 +173,11 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Update multiple products information at once
      *
-     * @param array      $productIds
-     * @param array      $productData
      * @param string|int $store
      * @param string     $identifierType
      * @return true|void
      */
-    public function multiUpdate($productIds, $productData, $store = null, $identifierType = null): bool
+    public function multiUpdate(array|\stdClass $productIds, array|\stdClass $productData, mixed $store = null, mixed $identifierType = null): bool
     {
         if (count($productIds) != count($productData)) {
             $this->_fault('multi_update_not_match');
@@ -210,13 +204,11 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      *  Set additional data before product saved
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array|stdClass $productData
      * @throws Mage_Api_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareDataForSave($product, $productData)
+    protected function _prepareDataForSave(Mage_Catalog_Model_Product $product, array|\stdClass $productData): void
     {
         if (!is_object($productData)) {
             $this->_fault('data_invalid');
@@ -292,22 +284,21 @@ class Mage_Catalog_Model_Product_Api_V2 extends Mage_Catalog_Model_Product_Api
     /**
      * Update product special priceim
      *
-     * @param int|string $productId
      * @param float $specialPrice
      * @param string $fromDate
      * @param string $toDate
      * @param string|int $store
-     * @param string $identifierType OPTIONAL If 'sku' - search product by SKU, if any except for NULL - search by ID,
+     * @param ?string $identifierType OPTIONAL If 'sku' - search product by SKU, if any except for NULL - search by ID,
      *                                        otherwise - try to determine identifier type automatically
      */
     #[\Override]
     public function setSpecialPrice(
-        $productId,
-        $specialPrice = null,
-        $fromDate = null,
-        $toDate = null,
-        $store = null,
-        $identifierType = null,
+        string|int $productId,
+        mixed $specialPrice = null,
+        mixed $fromDate = null,
+        mixed $toDate = null,
+        mixed $store = null,
+        ?string $identifierType = null,
     ): bool {
         $obj = new stdClass();
         $obj->special_price = $specialPrice;

@@ -120,9 +120,10 @@ class Mage_Rule_Model_Condition_TreeWriter
     }
 
     /**
+     * @param array<mixed>|bool|float|int|string|null $value
      * @return string|list<string>|null
      */
-    protected function toWireValue(mixed $value, bool $isList): string|array|null
+    protected function toWireValue(array|bool|float|int|string|null $value, bool $isList): string|array|null
     {
         if ($value === null || $value === false) {
             return $isList ? [] : null;
@@ -136,15 +137,19 @@ class Mage_Rule_Model_Condition_TreeWriter
         return is_array($value) ? implode(',', array_map($this->toText(...), $value)) : $this->toText($value);
     }
 
-    protected function toText(mixed $value): string
+    /**
+     * @param array<mixed>|bool|float|int|string|null $value
+     */
+    protected function toText(array|bool|float|int|string|null $value): string
     {
         return is_scalar($value) ? trim((string) $value) : '';
     }
 
     /**
+     * @param array<mixed>|bool|float|int|string|null $value
      * @param array<string, mixed> $description
      */
-    protected function toWireCombineValue(mixed $value, array $description): bool|string|null
+    protected function toWireCombineValue(array|bool|float|int|string|null $value, array $description): bool|string|null
     {
         $options = array_column($description['value']['options'] ?? [], 'value');
         if ($options !== [] && array_filter($options, is_string(...)) === $options) {

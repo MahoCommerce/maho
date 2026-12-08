@@ -11,7 +11,6 @@
 class Mage_Adminhtml_Model_System_Config_Backend_Baseurl extends Mage_Core_Model_Config_Data
 {
     /**
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -48,7 +47,7 @@ class Mage_Adminhtml_Model_System_Config_Backend_Baseurl extends Mage_Core_Model
     }
 
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         $value = $this->getValue();
         if (!preg_match('#^{{((un)?secure_)?base_url}}#', $value)) {

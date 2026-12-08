@@ -11,7 +11,7 @@
 class Mage_Index_Block_Adminhtml_Process_Edit_Tab_Main extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $model = Mage::registry('current_index_process');
         $form = new \Maho\Data\Form();

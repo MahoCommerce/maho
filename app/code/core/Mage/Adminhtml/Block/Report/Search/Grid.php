@@ -22,8 +22,6 @@ class Mage_Adminhtml_Block_Report_Search_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare Search Report collection for grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -36,8 +34,6 @@ class Mage_Adminhtml_Block_Report_Search_Grid extends Mage_Adminhtml_Block_Widge
 
     /**
      * Prepare Grid columns
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

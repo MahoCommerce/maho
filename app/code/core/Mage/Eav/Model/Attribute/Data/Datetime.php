@@ -12,11 +12,9 @@ class Mage_Eav_Model_Attribute_Data_Datetime extends Mage_Eav_Model_Attribute_Da
 {
     /**
      * Return Data Form Input/Output Filter
-     *
-     * @return \Maho\Data\Form\Filter\FilterInterface|false
      */
     #[\Override]
-    protected function _getFormFilter()
+    protected function _getFormFilter(): \Maho\Data\Form\Filter\FilterInterface|false
     {
         $filterCode = $this->getAttribute()->getInputFilter();
         if ($filterCode) {
@@ -34,9 +32,6 @@ class Mage_Eav_Model_Attribute_Data_Datetime extends Mage_Eav_Model_Attribute_Da
         return false;
     }
 
-    /**
-     * Get Locale
-     */
     protected function _getLocale(): Mage_Core_Model_Locale
     {
         return Mage::app()->getLocale();

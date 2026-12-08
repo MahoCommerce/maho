@@ -33,17 +33,13 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Elements container
-     *
-     * @var AbstractForm
      */
-    private $_container;
+    private ?AbstractForm $_container = null;
 
     /**
      * Class constructor
-     *
-     * @param AbstractForm $container
      */
-    public function __construct($container)
+    public function __construct(AbstractForm $container)
     {
         $this->_elements = [];
         $this->_container = $container;
@@ -111,10 +107,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Add element to collection
-     *
-     * @param string|false $after
      */
-    public function add(AbstractElement $element, $after = false): AbstractElement
+    public function add(AbstractElement $element, string|false $after = false): AbstractElement
     {
         // Set the Form for the node
         if ($this->_container->getForm() instanceof Form) {
@@ -145,10 +139,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Sort elements by values using a user-defined comparison function
-     *
-     * @param mixed $callback
      */
-    public function usort($callback): static
+    public function usort(callable $callback): static
     {
         usort($this->_elements, $callback);
         return $this;
@@ -156,10 +148,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Remove element from collection
-     *
-     * @param mixed $elementId
      */
-    public function remove($elementId): static
+    public function remove(?string $elementId): static
     {
         foreach ($this->_elements as $index => $element) {
             if ($elementId == $element->getId()) {
@@ -182,10 +172,8 @@ class Collection implements ArrayAccess, IteratorAggregate, Countable
 
     /**
      * Find element by ID
-     *
-     * @return AbstractElement|null
      */
-    public function searchById(string $elementId)
+    public function searchById(string $elementId): ?AbstractElement
     {
         foreach ($this->_elements as $element) {
             if ($element->getId() == $elementId) {

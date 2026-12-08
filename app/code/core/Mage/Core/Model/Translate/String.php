@@ -23,23 +23,14 @@ class Mage_Core_Model_Translate_String extends Mage_Core_Model_Abstract
         $this->_init('core/translate_string');
     }
 
-    /**
-     * @param string $string
-     * @return $this
-     */
-    public function setString($string): static
+    public function setString(string $string): static
     {
         $this->setData('string', $string);
         //$this->setData('string', strtolower($string));
         return $this;
     }
 
-    /**
-     * Retrieve string
-     *
-     * @return string
-     */
-    public function getString()
+    public function getString(): ?string
     {
         //return strtolower($this->getData('string'));
         return $this->getData('string');

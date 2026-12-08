@@ -14,8 +14,6 @@
 class Mage_Catalog_Model_Api2_Product_Website extends Mage_Api2_Model_Resource
 {
     /**
-     * Load product by id
-     *
      * @throws Mage_Api2_Exception
      */
     protected function _loadProductById(int $id): Mage_Catalog_Model_Product
@@ -29,8 +27,6 @@ class Mage_Catalog_Model_Api2_Product_Website extends Mage_Api2_Model_Resource
     }
 
     /**
-     * Load website by id
-     *
      * @throws Mage_Api2_Exception
      */
     protected function _loadWebsiteById(int $id): Mage_Core_Model_Website

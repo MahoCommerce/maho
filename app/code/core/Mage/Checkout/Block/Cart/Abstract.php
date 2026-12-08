@@ -78,10 +78,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         $this->_customer ??= Mage::getSingleton('customer/session')->getCustomer();
         return $this->_customer;
@@ -98,10 +96,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get active quote
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         $this->_quote ??= $this->getCheckout()->getQuote();
         return $this->_quote;
@@ -119,10 +115,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Get item row html
-     *
-     * @return  string
      */
-    public function getItemHtml(Mage_Sales_Model_Quote_Item $item)
+    public function getItemHtml(Mage_Sales_Model_Quote_Item $item): string
     {
         $renderer = $this->getItemRenderer($item->getProductType())->setItem($item);
         return $renderer->toHtml();
@@ -149,10 +143,8 @@ abstract class Mage_Checkout_Block_Cart_Abstract extends Mage_Core_Block_Templat
 
     /**
      * Check if can apply msrp to totals
-     *
-     * @return bool
      */
-    public function canApplyMsrp()
+    public function canApplyMsrp(): ?bool
     {
         if (!$this->getQuote()->hasCanApplyMsrp() && Mage::helper('catalog')->isMsrpEnabled()) {
             $this->getQuote()->collectTotals();

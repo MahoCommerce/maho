@@ -29,7 +29,7 @@ final class LayerStateSwatchTest_DataHelper extends Mage_ConfigurableSwatches_He
 final class LayerStateSwatchTest_ProductimgHelper extends Mage_ConfigurableSwatches_Helper_Productimg
 {
     #[\Override]
-    public function getGlobalSwatchUrl($object, $value, $width = self::SWATCH_DEFAULT_WIDTH, $height = self::SWATCH_DEFAULT_HEIGHT, $fileExt = null)
+    public function getGlobalSwatchUrl($object, $value, $width = self::SWATCH_DEFAULT_WIDTH, $height = self::SWATCH_DEFAULT_HEIGHT, $fileExt = null): string
     {
         return $value === 'Yellow' ? 'https://example.com/media/yellow.webp' : '';
     }

@@ -8,6 +8,8 @@
  * @package Mage_Widget
  */
 
+declare(strict_types=1);
+
 /**
  * A widget type that the admin can insert, with these keys.
  * - name: the label of the widget
@@ -54,9 +56,9 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * The type is compared as a string and never goes into an XPath expression.
      *
-     * @param string $type Widget type
+     * @param ?string $type Widget type
      */
-    public function getXmlElementByType($type): ?\Maho\Simplexml\Element
+    public function getXmlElementByType(?string $type): ?\Maho\Simplexml\Element
     {
         if (!is_string($type) || $type === '') {
             return null;
@@ -81,9 +83,9 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * The result for each type stays for the rest of the request. resetDeclaredTypes() clears it.
      */
-    public function isWidgetTypeDeclared(mixed $type): bool
+    public function isWidgetTypeDeclared(?string $type): bool
     {
-        if (!is_string($type) || $type === '') {
+        if ($type === null || $type === '') {
             return false;
         }
 
@@ -104,7 +106,7 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * @param string $type Widget type
      */
-    public function getConfigAsXml($type): ?\Maho\Simplexml\Element
+    public function getConfigAsXml(string $type): ?\Maho\Simplexml\Element
     {
         return $this->getXmlElementByType($type);
     }
@@ -114,7 +116,7 @@ class Mage_Widget_Model_Widget extends \Maho\DataObject
      *
      * @param string $type Widget type
      */
-    public function getConfigAsObject($type): \Maho\DataObject
+    public function getConfigAsObject(string $type): \Maho\DataObject
     {
         $xml = $this->getConfigAsXml($type);
 

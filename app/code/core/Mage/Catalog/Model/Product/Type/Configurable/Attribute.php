@@ -56,10 +56,8 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
 
     /**
      * Retrieve attribute label
-     *
-     * @return string
      */
-    public function getLabel()
+    public function getLabel(): ?string
     {
         if ($this->getData('use_default') && $this->getProductAttribute()) {
             return $this->getProductAttribute()->getStoreLabel();
@@ -73,8 +71,6 @@ class Mage_Catalog_Model_Product_Type_Configurable_Attribute extends Mage_Core_M
 
     /**
      * After save process
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(): static

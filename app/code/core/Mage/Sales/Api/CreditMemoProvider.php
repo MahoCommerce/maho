@@ -120,7 +120,7 @@ final class CreditMemoProvider extends CrudProvider
         if ($creditmemos === []) {
             return;
         }
-        $creditmemoIds = array_map(static fn($creditmemo): int => (int) $creditmemo->getId(), $creditmemos);
+        $creditmemoIds = array_map(static fn(\Mage_Sales_Model_Order_Creditmemo $creditmemo): int => (int) $creditmemo->getId(), $creditmemos);
 
         $itemsByCreditmemo = [];
         $itemCollection = \Mage::getResourceModel('sales/order_creditmemo_item_collection')

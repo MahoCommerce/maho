@@ -34,7 +34,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
     protected ?Maho_FeedManager_Model_Writer_WriterInterface $_writer = null;
 
     /** @var resource|null File handle for XML direct modes */
-    protected $_outputHandle = null;
+    protected mixed $_outputHandle = null;
 
     protected string $_outputMode = 'writer';
     protected int $_productCount = 0;
@@ -568,7 +568,7 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
         );
 
         if (is_array($value)) {
-            $value = implode(',', array_filter($value, fn($v) => $v !== null && $v !== ''));
+            $value = implode(',', array_filter($value, fn(mixed $v): bool => $v !== null && $v !== ''));
         }
 
         return (string) ($value ?? '');
@@ -695,9 +695,6 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
         return $formattedPrice . ' ' . $currency;
     }
 
-    /**
-     * Format date value
-     */
     protected function _formatDate(string $value): string
     {
         if (empty($value)) {

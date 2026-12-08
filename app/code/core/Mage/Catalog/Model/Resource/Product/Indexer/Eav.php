@@ -56,8 +56,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
      * Process product save.
      * Method is responsible for index support
      * when product was saved and assigned categories was changed.
-     *
-     * @return $this
      */
     public function catalogProductSave(Mage_Index_Model_Event $event): static
     {
@@ -81,8 +79,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
     /**
      * Process Product Delete
-     *
-     * @return $this
      */
     public function catalogProductDelete(Mage_Index_Model_Event $event): static
     {
@@ -101,8 +97,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
     /**
      * Process Product Mass Update
-     *
-     * @return $this
      */
     public function catalogProductMassAction(Mage_Index_Model_Event $event): static
     {
@@ -132,8 +126,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
     /**
      * Process Catalog Eav Attribute Save
-     *
-     * @return $this
      */
     public function catalogEavAttributeSave(Mage_Index_Model_Event $event): static
     {
@@ -151,8 +143,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
     /**
      * Rebuild all index data
-     *
-     * @return $this
      */
     #[\Override]
     public function reindexAll(): static
@@ -168,11 +158,9 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Eav extends Mage_Catalog_Model
 
     /**
      * Retrieve temporary source index table name
-     *
-     * @return string
      */
     #[\Override]
-    public function getIdxTable(?string $table = null)
+    public function getIdxTable(?string $table = null): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_eav_indexer_idx');

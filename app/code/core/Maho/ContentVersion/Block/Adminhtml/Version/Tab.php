@@ -52,13 +52,13 @@ class Maho_ContentVersion_Block_Adminhtml_Version_Tab extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('contentversion')->__('Versions');
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('contentversion')->__('Content Version History');
     }

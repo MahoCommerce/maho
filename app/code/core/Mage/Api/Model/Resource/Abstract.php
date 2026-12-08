@@ -86,8 +86,6 @@ class Mage_Api_Model_Resource_Abstract
 
     /**
      * Set configuration for api resource
-     *
-     * @return $this
      */
     public function setResourceConfig(\Maho\Simplexml\Element $xml): static
     {

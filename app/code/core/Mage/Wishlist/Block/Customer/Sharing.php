@@ -8,6 +8,8 @@
  * @package Mage_Wishlist
  */
 
+declare(strict_types=1);
+
 class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
 {
     /**
@@ -19,8 +21,6 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
 
     /**
      * Prepare Global Layout
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -42,11 +42,8 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
 
     /**
      * Retrieve Entered Data by key
-     *
-     * @param string $key
-     * @return mixed
      */
-    public function getEnteredData($key)
+    public function getEnteredData(string $key): ?string
     {
         $this->_enteredData ??= Mage::getSingleton('wishlist/session')
             ->getData('sharing_form', true);
@@ -54,7 +51,7 @@ class Mage_Wishlist_Block_Customer_Sharing extends Mage_Core_Block_Template
         if (!$this->_enteredData || !isset($this->_enteredData[$key])) {
             return null;
         }
-        return $this->escapeHtml($this->_enteredData[$key]);
+        return $this->escapeHtml((string) $this->_enteredData[$key]);
     }
 
     /**

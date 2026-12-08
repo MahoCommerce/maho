@@ -142,12 +142,9 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     }
 
     /**
-     * Get product identifier by sku
-     *
-     * @param string $sku
-     * @return string
+     * Get product identifier by sku, or false when no product has the sku
      */
-    public function getIdBySku($sku)
+    public function getIdBySku(string $sku): int|false
     {
         $adapter = $this->_getReadAdapter();
 
@@ -155,22 +152,23 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
             ->from($this->getEntityTable(), 'entity_id')
             ->where('sku = :sku');
 
-        $bind = [':sku' => (string) $sku];
+        $bind = [':sku' => $sku];
 
-        return $adapter->fetchOne($select, $bind);
+        $id = $adapter->fetchOne($select, $bind);
+        return $id === false || $id === null ? false : (int) $id;
     }
 
     /**
      * @param Mage_Catalog_Model_Product $object
      */
     #[\Override]
-    protected function _beforeSave(\Maho\DataObject $object)
+    protected function _beforeSave(\Maho\DataObject $object): static
     {
         /**
          * Try to detect product id by sku if id is not declared
          */
         if (!$object->getId() && $object->getSku()) {
-            $object->setId($this->getIdBySku($object->getSku()));
+            $object->setId($this->getIdBySku($object->getSku()) ?: null);
         }
 
         /**
@@ -192,7 +190,7 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
      * @param Mage_Catalog_Model_Product $product
      */
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $product)
+    protected function _afterSave(\Maho\DataObject $product): static
     {
         $this->_saveWebsiteIds($product)
             ->_saveCategories($product);
@@ -202,8 +200,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Save product website relations
-     *
-     * @return $this
      */
     protected function _saveWebsiteIds(Mage_Catalog_Model_Product $product): static
     {
@@ -249,8 +245,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Save product category relations
-     *
-     * @return $this
      */
     protected function _saveCategories(\Maho\DataObject $object): static
     {
@@ -450,9 +444,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
-    /**
-     * Get default attribute source model
-     */
     #[\Override]
     public function getDefaultAttributeSourceModel(): string
     {
@@ -461,10 +452,8 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Check availability display product in category
-     *
-     * @return string
      */
-    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, int $categoryId)
+    public function canBeShowInCategory(Mage_Catalog_Model_Product $product, int $categoryId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('catalog/category_product_index'), 'product_id')
@@ -560,10 +549,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
 
     /**
      * Duplicate product store values
-     *
-     * @param int $oldId
-     * @param int $newId
-     * @return $this
      */
     public function duplicate(int|string|null $oldId, int|string|null $newId): static
     {
@@ -632,8 +617,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     }
 
     /**
-     * Retrieve product entities info
-     *
      * @param list<string>|string|null $columns the columns of the product table, or null for the default columns
      * @return list<array<string, DbValue>> a row of the product table for each product, with the columns $columns
      */

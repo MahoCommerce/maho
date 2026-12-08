@@ -16,7 +16,7 @@ abstract class Mage_Adminhtml_Block_Uploader_Abstract extends Mage_Adminhtml_Blo
     public const string DROP_ZONE_ID_SUFFIX = 'dropzone';
 
     #[\Override]
-    protected $_template = 'media/uploader.phtml';
+    protected ?string $_template = 'media/uploader.phtml';
 
     protected ?Mage_Adminhtml_Model_Uploader_Config_Uploader $_uploaderConfig = null;
 
@@ -65,7 +65,7 @@ abstract class Mage_Adminhtml_Block_Uploader_Abstract extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'browse_button',

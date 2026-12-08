@@ -26,7 +26,7 @@ class Mage_Eav_Model_Entity_Attribute_Source_Table extends Mage_Eav_Model_Entity
      *
      * @var array<int, list<SourceOption>>
      */
-    protected $_optionsDefault = [];
+    protected array $_optionsDefault = [];
 
     #[\Override]
     public function getAllOptions(bool $withEmpty = true, bool $defaultValues = false): array
@@ -57,15 +57,13 @@ class Mage_Eav_Model_Entity_Attribute_Source_Table extends Mage_Eav_Model_Entity
     }
 
     /**
-     * Get a text for option value
-     *
-     * @param string|int $value
      * @return string|list<string>|false
      */
     #[\Override]
-    public function getOptionText($value)
+    public function getOptionText(int|string|null $value): array|string|false
     {
         $isMultiple = false;
+        $value = (string) $value;
         if ($value && strpos($value, ',')) {
             $isMultiple = true;
             $value = explode(',', $value);

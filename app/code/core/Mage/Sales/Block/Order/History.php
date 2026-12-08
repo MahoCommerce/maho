@@ -44,26 +44,17 @@ class Mage_Sales_Block_Order_History extends Mage_Core_Block_Template
         return $this->getChildHtml('pager');
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getViewUrl($order): string
+    public function getViewUrl(Mage_Sales_Model_Order $order): string
     {
         return $this->getUrl('*/*/view', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getTrackUrl($order): string
+    public function getTrackUrl(Mage_Sales_Model_Order $order): string
     {
         return $this->getUrl('*/*/track', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getReorderUrl($order): string
+    public function getReorderUrl(Mage_Sales_Model_Order $order): string
     {
         return $this->getUrl('*/*/reorder', ['order_id' => $order->getId()]);
     }

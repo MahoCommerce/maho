@@ -15,7 +15,7 @@ use Maho_PrivacyCenter_Block_Adminhtml_Request_Grid as Grid;
 class Maho_PrivacyCenter_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected $_template = 'privacycenter/notifications.phtml';
+    protected ?string $_template = 'privacycenter/notifications.phtml';
 
     /**
      * The notices to show, each with its text and the URL of the grid that lists its requests.

@@ -145,9 +145,6 @@ class Sqlite implements StatementInterface
         return $this->_result;
     }
 
-    /**
-     * Get the adapter
-     */
     public function getAdapter(): \Maho\Db\Adapter\Pdo\Sqlite
     {
         return $this->_adapter;

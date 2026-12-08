@@ -38,10 +38,7 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         return Mage_Core_Controller_Varien_Action::PARAM_NAME_URL_ENCODED;
     }
 
-    /**
-     * @return string
-     */
-    public function getLanguageSelect()
+    public function getLanguageSelect(): ?string
     {
         $locale  = Mage::app()->getLocale();
         $cacheId = self::LOCALE_CACHE_KEY . $locale->getLocaleCode();
@@ -62,9 +59,6 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         return $html;
     }
 
-    /**
-     * @return $this
-     */
     public function setReportIssuesUrl(string $url): static
     {
         return $this->setData('report_issues_url', $url);
@@ -75,9 +69,6 @@ class Mage_Adminhtml_Block_Page_Footer extends Mage_Adminhtml_Block_Template
         return (string) $this->_getData('report_issues_url');
     }
 
-    /**
-     * @return $this
-     */
     public function setMahoProjectUrl(string $url): static
     {
         return $this->setData('maho_project_url', $url);

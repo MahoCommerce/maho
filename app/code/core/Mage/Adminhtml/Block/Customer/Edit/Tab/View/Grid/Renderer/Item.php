@@ -15,23 +15,18 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
 {
     /**
      * Constructor to set default template
-     *
-     * @return $this
      */
     #[\Override]
-    protected function _construct(): static
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('customer/edit/tab/view/grid/item.phtml');
-        return $this;
     }
 
     /**
      * Returns helper for product type
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    protected function _getProductHelper($product): Mage_Catalog_Helper_Product_Configuration_Interface
+    protected function _getProductHelper(?Mage_Catalog_Model_Product $product): Mage_Catalog_Helper_Product_Configuration_Interface
     {
         // Retrieve whole array of renderers
         $productHelpers = $this->getProductHelpers();
@@ -60,10 +55,8 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
 
     /**
      * Returns product associated with this block
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->getItem()->getProduct();
     }
@@ -73,7 +66,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
      *
      * @return list<ItemOption>
      */
-    protected function getOptionList()
+    protected function getOptionList(): array
     {
         $item = $this->getItem();
         $product = $item->getProduct();
@@ -87,7 +80,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View_Grid_Renderer_Item extends Mag
      * @param ItemOption $option
      * @return array{value: string|list<string>, full_view?: string}
      */
-    protected function getFormattedOptionValue($option): array
+    protected function getFormattedOptionValue(?array $option): array
     {
         $params = [
             'max_length' => 55,

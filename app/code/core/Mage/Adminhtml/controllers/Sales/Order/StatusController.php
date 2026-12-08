@@ -24,7 +24,7 @@ class Mage_Adminhtml_Sales_Order_StatusController extends Mage_Adminhtml_Control
     /**
      * Initialize status model based on status code in request
      *
-     * @return Mage_Sales_Model_Order_Status | false
+     * @return Mage_Sales_Model_Order_Status|false | false
      */
     protected function _initStatus(): Mage_Sales_Model_Order_Status|false
     {

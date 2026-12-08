@@ -26,8 +26,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
     protected ?Mage_Core_Model_Layout $_layout = null;
 
     /**
-     * Retrieve PDF
-     *
      * @param array<TDocument>|\Maho\Data\Collection<TDocument> $documents
      */
     abstract public function getPdf(array|\Maho\Data\Collection $documents = []): string;
@@ -145,8 +143,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Get total list
-     *
      * @return list<Mage_Sales_Model_Order_Pdf_Total_Default>
      */
     protected function _getTotalsList(Mage_Sales_Model_Abstract $source): array

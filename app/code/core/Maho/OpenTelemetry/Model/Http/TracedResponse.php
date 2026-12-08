@@ -93,7 +93,7 @@ class Maho_OpenTelemetry_Model_Http_TracedResponse implements ResponseInterface,
     }
 
     /**
-     * @return array<mixed>
+     * @return array<string, mixed>
      */
     #[\Override]
     public function toArray(bool $throw = true): array
@@ -126,7 +126,7 @@ class Maho_OpenTelemetry_Model_Http_TracedResponse implements ResponseInterface,
      * @return resource
      */
     #[\Override]
-    public function toStream(bool $throw = true)
+    public function toStream(bool $throw = true): mixed
     {
         if (!$this->_response instanceof StreamableInterface) {
             throw new \LogicException(sprintf('%s cannot be converted to a stream.', get_debug_type($this->_response)));

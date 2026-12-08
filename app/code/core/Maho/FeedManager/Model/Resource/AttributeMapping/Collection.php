@@ -16,9 +16,6 @@ class Maho_FeedManager_Model_Resource_AttributeMapping_Collection extends Mage_C
         $this->_init('feedmanager/attributeMapping');
     }
 
-    /**
-     * Filter by feed
-     */
     public function addFeedFilter(int $feedId): self
     {
         return $this->addFieldToFilter('feed_id', $feedId);

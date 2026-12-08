@@ -21,8 +21,6 @@ class Mage_Rss_OrderController extends Mage_Rss_Controller_Abstract
 
     /**
      * Controller pre-dispatch method to change area for some specific action.
-     *
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static

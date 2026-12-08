@@ -46,7 +46,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
      *
      * @var Mage_Core_Model_Config_Element|null
      */
-    protected $_configRoot;
+    protected false|Mage_Core_Model_Config_Element|null $_configRoot = null;
 
     /**
      * Save config section
@@ -257,7 +257,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
         $fieldConfig = count($parts) === 3 ? $sections->descend("{$parts[0]}/groups/{$parts[1]}/fields/{$parts[2]}") : false;
         $fieldConfig = $fieldConfig ?: current(array_filter(
             $sections->xpath('*/groups/*/fields/*[config_path]') ?: [],
-            static fn($node) => (string) $node->config_path === $path,
+            static fn(Maho\Simplexml\Element $node): bool => (string) $node->config_path === $path,
         ));
         $backendClass = $fieldConfig ? Mage::helper('adminhtml/config')->getBackendModelByFieldConfig($fieldConfig) : null;
         $dataObject = $backendClass ? Mage::getModel($backendClass) : false;
@@ -287,7 +287,7 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 
         return $dataObject
             ->setField($field)
-            ->setGroups([$group => ['fields' => array_map(static fn(string|array|null $fieldValue) => ['value' => $fieldValue], $fields)]])
+            ->setGroups([$group => ['fields' => array_map(static fn(string|array|null $fieldValue): array => ['value' => $fieldValue], $fields)]])
             ->setGroupId($group)
             ->setStoreCode($store?->getCode())
             ->setWebsiteCode($website?->getCode())
@@ -431,14 +431,10 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     }
 
     /**
-     * Get config data value
-     *
-     * @param null|bool $inherit
      * @param array<string, ?string>|null $configData the config values, by path
      * @param-out bool $inherit
-     * @return \Maho\Simplexml\Element
      */
-    public function getConfigDataValue(string $path, &$inherit = null, ?array $configData = null)
+    public function getConfigDataValue(string $path, ?bool &$inherit = null, ?array $configData = null): false|Maho\Simplexml\Element|string|null
     {
         $this->load();
         $configData ??= $this->_configData;
@@ -455,10 +451,8 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
 
     /**
      * Get config root node for current scope
-     *
-     * @return Mage_Core_Model_Config_Element
      */
-    public function getConfigRoot()
+    public function getConfigRoot(): false|Mage_Core_Model_Config_Element
     {
         if (is_null($this->_configRoot)) {
             $this->load();
@@ -468,8 +462,6 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     }
 
     /**
-     * Secure set groups
-     *
      * @param ConfigGroups $groups
      * @throws Mage_Core_Exception
      */

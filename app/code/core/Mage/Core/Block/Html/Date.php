@@ -63,7 +63,7 @@ class Mage_Core_Block_Html_Date extends Mage_Core_Block_Template
     /**
      * @param null $index deprecated
      */
-    public function getEscapedValue($index = null): string
+    public function getEscapedValue(null $index = null): string
     {
         if ($this->getFormat() && $this->getValue()) {
             return date($this->getFormat(), strtotime($this->getValue()));
@@ -72,10 +72,7 @@ class Mage_Core_Block_Html_Date extends Mage_Core_Block_Template
         return htmlspecialchars($this->getValue());
     }
 
-    /**
-     * @return string
-     */
-    public function getHtml()
+    public function getHtml(): string
     {
         return $this->toHtml();
     }

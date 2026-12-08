@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Invoices extends Mage_Adminhtml_
         $this->setUseAjax();
     }
 
-    /**
-     * Retrieve collection class
-     */
     protected function _getCollectionClass(): string
     {
         return 'sales/order_invoice_grid_collection';
@@ -29,7 +26,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Invoices extends Mage_Adminhtml_
      * @throws \RuntimeException
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel($this->_getCollectionClass());
         if (!$collection instanceof Mage_Sales_Model_Resource_Order_Collection_Abstract) {
@@ -53,7 +50,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Invoices extends Mage_Adminhtml_
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('increment_id', [
             'header'    => Mage::helper('sales')->__('Invoice #'),
@@ -91,10 +88,8 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Invoices extends Mage_Adminhtml_
 
     /**
      * Retrieve order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -118,19 +113,19 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Invoices extends Mage_Adminhtml_
     }
 
     #[\Override]
-    public function getTabLabel()
+    public function getTabLabel(): string
     {
         return Mage::helper('sales')->__('Invoices');
     }
 
     #[\Override]
-    public function getTabTitle()
+    public function getTabTitle(): string
     {
         return Mage::helper('sales')->__('Invoices');
     }
 
     #[\Override]
-    public function canShowTab()
+    public function canShowTab(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed('sales/invoice');
     }

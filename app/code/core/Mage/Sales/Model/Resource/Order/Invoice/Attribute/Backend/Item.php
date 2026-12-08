@@ -12,12 +12,9 @@ class Mage_Sales_Model_Resource_Order_Invoice_Attribute_Backend_Item extends Mag
 {
     /**
      * Method is invoked after save
-     *
-     * @param \Maho\DataObject $object
-     * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         if ($object->getOrderItem()) {
             $object->getOrderItem()->save();

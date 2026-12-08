@@ -28,10 +28,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_B
         $this->setUseAjax();
     }
 
-    /**
-     * @return Mage_Catalog_Model_Category
-     */
-    public function getCategory()
+    public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('category');
     }
@@ -60,7 +57,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_B
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         if ($this->getCategory()->getId()) {
             $this->setDefaultFilter(['in_category' => 1]);
@@ -94,7 +91,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Product extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         if (!$this->getCategory()->getProductsReadonly()) {
             $this->addColumn('in_category', [

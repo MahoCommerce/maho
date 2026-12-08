@@ -161,7 +161,7 @@ describe('the admin order page', function () {
             public ?Mage_Sales_Model_Quote $quote = null;
 
             #[\Override]
-            protected function _getQuote()
+            protected function _getQuote(): \Mage_Sales_Model_Quote
             {
                 return $this->quote;
             }

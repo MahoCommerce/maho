@@ -33,11 +33,8 @@ final class WishlistProcessor extends \Maho\ApiPlatform\Processor
         $this->wishlistService = \Mage::getService('wishlist/wishlist');
     }
 
-    /**
-     * @return WishlistItem|null
-     */
     #[\Override]
-    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): mixed
+    public function process(mixed $data, Operation $operation, array $uriVariables = [], array $context = []): ?WishlistItem
     {
         StoreContext::ensureStore();
         $operationName = $operation->getName();
@@ -187,7 +184,7 @@ final class WishlistProcessor extends \Maho\ApiPlatform\Processor
      * Send the wishlist to $emails. Return a placeholder with the ID of the wishlist, because the operation
      * returns one resource.
      *
-     * @param array<mixed> $emails
+     * @param array<string> $emails
      * @param array<array-key, mixed> $fields the body, in which the CAPTCHA module finds its token
      */
     private function shareWishlist(array $emails, string $message, array $fields): WishlistItem

@@ -25,8 +25,6 @@ class Maho_FeedManager_Model_Cron
     public const int HUNG_FEED_TIMEOUT_MINUTES = 30;
 
     /**
-     * Generate all scheduled feeds
-     *
      * Called by cron every hour (configurable in config.xml)
      */
     #[Maho\Config\CronJob('feedmanager_generate_scheduled', schedule: '0 * * * *')]

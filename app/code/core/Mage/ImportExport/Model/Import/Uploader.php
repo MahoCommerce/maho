@@ -30,9 +30,9 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
 
     /**
      * Mage_ImportExport_Model_Import_Uploader constructor.
-     * @param string|null $filePath
+     * @param array<mixed>|string|null $filePath
      */
-    public function __construct($filePath = null)
+    public function __construct(array|string|null $filePath = null)
     {
         parent::__construct();
         if (!is_null($filePath)) {
@@ -142,10 +142,8 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
 
     /**
      * Prepare information about the file for moving
-     *
-     * @param string $filePath
      */
-    protected function _setUploadFile($filePath): void
+    protected function _setUploadFile(string $filePath): void
     {
         if (!is_readable($filePath)) {
             Mage::throwException("File '{$filePath}' was not found or has read restriction.");
@@ -154,8 +152,6 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
     }
 
     /**
-     * Reads file info
-     *
      * @return array{name: string, type: string, tmp_name: string, error: int, size: int|false}
      */
     protected function _readFileInfo(string $filePath): array

@@ -33,23 +33,13 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
         $this->_init('sales/order_address');
     }
 
-    /**
-     * Set order
-     *
-     * @return $this
-     */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         return $this;
     }
 
-    /**
-     * Get order
-     *
-     * @return Mage_Sales_Model_Order
-     */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         if (!$this->_order) {
             $this->_order = Mage::getModel('sales/order')->load($this->getParentId());
@@ -59,8 +49,6 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
 
     /**
      * Before object save manipulations
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

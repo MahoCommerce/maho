@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
 {
     /**
      * Prepares layout of block
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -33,10 +31,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
     }
@@ -49,9 +45,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
         return $this->getUrl('*/*/addTrack/', ['shipment_id' => $this->getShipment()->getId()]);
     }
 
-    /**
-     * Retrieve save button html
-     */
     public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
@@ -93,13 +86,10 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
         return $carriers;
     }
 
-    /**
-     * @return false|string
-     */
-    public function getCarrierTitle(?string $code)
+    public function getCarrierTitle(?string $code): string
     {
         if ($carrier = Mage::getSingleton('shipping/config')->getCarrierInstance($code)) {
-            return $carrier->getConfigData('title');
+            return (string) $carrier->getConfigData('title');
         }
         return Mage::helper('sales')->__('Custom Value');
     }

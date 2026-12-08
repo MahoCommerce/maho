@@ -33,8 +33,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Assign parent items on after collection load
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -53,8 +51,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Set random items order
-     *
-     * @return $this
      */
     public function setRandomOrder(): static
     {
@@ -65,10 +61,9 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
     /**
      * Set filter by item id
      *
-     * @param mixed $item
-     * @return $this
+     * @param array<int|string>|Mage_Sales_Model_Order_Item|int $item
      */
-    public function addIdFilter($item): static
+    public function addIdFilter(array|Mage_Sales_Model_Order_Item|int $item): static
     {
         if (is_array($item)) {
             $this->addFieldToFilter('item_id', ['in' => $item]);
@@ -93,8 +88,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Filter collection by parent_item_id
-     *
-     * @return $this
      */
     public function filterByParent(?int $parentId = null): static
     {
@@ -108,8 +101,6 @@ class Mage_Sales_Model_Resource_Order_Item_Collection extends Mage_Sales_Model_R
 
     /**
      * Filter only available items.
-     *
-     * @return $this
      */
     public function addAvailableFilter(): static
     {

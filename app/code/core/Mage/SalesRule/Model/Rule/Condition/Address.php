@@ -19,9 +19,6 @@ declare(strict_types=1);
  */
 class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condition_Abstract
 {
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -73,7 +70,7 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
      * @return list<ValueSelectOption>
      */
     #[\Override]
-    public function getValueSelectOptions()
+    public function getValueSelectOptions(): ?array
     {
         if (!$this->hasData('value_select_options')) {
             $options = match ($this->getAttribute()) {
@@ -96,7 +93,7 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
      * Validate Address Rule Condition
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         $address = $object;
         if (!$address instanceof Mage_Sales_Model_Quote_Address) {

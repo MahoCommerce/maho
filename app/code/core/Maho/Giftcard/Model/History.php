@@ -27,9 +27,6 @@ class Maho_Giftcard_Model_History extends Mage_Core_Model_Abstract
         return Mage::getModel('giftcard/giftcard')->load($this->getGiftcardId());
     }
 
-    /**
-     * Get order
-     */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
         if (!$this->getOrderId()) {

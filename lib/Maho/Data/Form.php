@@ -40,7 +40,7 @@ class Form extends AbstractForm
     /**
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->_allElements = new ElementCollection($this);
@@ -97,12 +97,10 @@ class Form extends AbstractForm
     /**
      * Add form element
      *
-     * @param string|false $after
-     * @return $this
      * @throws \Exception
      */
     #[\Override]
-    public function addElement(Form\Element\AbstractElement $element, $after = false): static
+    public function addElement(Form\Element\AbstractElement $element, string|false $after = false): static
     {
         $this->checkElementId((string) $element->getId());
         parent::addElement($element, $after);
@@ -144,9 +142,6 @@ class Form extends AbstractForm
         return true;
     }
 
-    /**
-     * @return $this
-     */
     public function getForm(): static
     {
         return $this;
@@ -159,9 +154,8 @@ class Form extends AbstractForm
 
     /**
      * @param array<string, mixed> $values
-     * @return $this
      */
-    public function setValues($values): static
+    public function setValues(?array $values): static
     {
         foreach ($this->_allElements as $element) {
             if (isset($values[$element->getId()])) {
@@ -175,9 +169,8 @@ class Form extends AbstractForm
 
     /**
      * @param array<string, mixed> $values
-     * @return $this
      */
-    public function addValues($values): static
+    public function addValues(?array $values): static
     {
         if (!is_array($values)) {
             return $this;
@@ -204,10 +197,7 @@ class Form extends AbstractForm
         return $this;
     }
 
-    /**
-     * @param string $name
-     */
-    public function addSuffixToName($name, string $suffix): string
+    public function addSuffixToName(?string $name, string $suffix): string
     {
         if (!$name) {
             return $suffix;
@@ -223,30 +213,20 @@ class Form extends AbstractForm
         return $newName;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
-    public function removeField(?string $elementId): self
+    public function removeField(?string $elementId): static
     {
         unset($this->_elementsIndex[(string) $elementId]);
         return $this;
     }
 
-    /**
-     * @param string $prefix
-     * @return $this
-     */
-    public function setFieldContainerIdPrefix($prefix): static
+    public function setFieldContainerIdPrefix(string $prefix): static
     {
         $this->setData('field_container_id_prefix', $prefix);
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getFieldContainerIdPrefix()
+    public function getFieldContainerIdPrefix(): ?string
     {
         return $this->getData('field_container_id_prefix');
     }

@@ -39,10 +39,10 @@ class Maho_Giftcard_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Reso
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array<mixed> $entityIds
+     * @param array<int> $entityIds the product IDs
      */
     #[\Override]
-    public function reindexEntity($entityIds): static
+    public function reindexEntity(array $entityIds): static
     {
         $this->_prepareGiftcardPriceData($entityIds);
         $this->_applyCustomOption();
@@ -58,7 +58,7 @@ class Maho_Giftcard_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Reso
      * their price from giftcard_amounts (comma-separated values) or
      * giftcard_min_amount/giftcard_max_amount for custom amounts.
      *
-     * @param int|array<mixed>|null $entityIds
+     * @param int|array<int|string>|null $entityIds
      */
     protected function _prepareGiftcardPriceData(int|array|null $entityIds = null): self
     {
@@ -177,7 +177,7 @@ class Maho_Giftcard_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Reso
     /**
      * Update gift card prices based on their allowed amounts
      *
-     * @param int|array<mixed>|null $entityIds
+     * @param int|array<int|string>|null $entityIds
      */
     protected function _updateGiftcardPrices(int|array|null $entityIds = null): void
     {
@@ -218,7 +218,7 @@ class Maho_Giftcard_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Reso
             $amounts = $product->getData('giftcard_amounts');
             if ($amounts) {
                 $amountsArray = array_map(trim(...), explode(',', $amounts));
-                $amountsArray = array_filter($amountsArray, fn($a) => is_numeric($a) && $a > 0);
+                $amountsArray = array_filter($amountsArray, fn(string $a): bool => is_numeric($a) && $a > 0);
                 if ($amountsArray !== []) {
                     $amountsArray = array_map(floatval(...), $amountsArray);
                     $minPrice = min($amountsArray);

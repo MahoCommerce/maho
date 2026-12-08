@@ -25,7 +25,7 @@ class Mage_Payment_Block_Adminhtml_Payment_Restriction_Grid extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getModel('payment/restriction')->getCollection();
         $this->setCollection($collection);
@@ -33,7 +33,7 @@ class Mage_Payment_Block_Adminhtml_Payment_Restriction_Grid extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('restriction_id', [
             'header'    => Mage::helper('payment')->__('ID'),
@@ -89,7 +89,7 @@ class Mage_Payment_Block_Adminhtml_Payment_Restriction_Grid extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('restriction_id');
         $this->getMassactionBlock()->setFormFieldName('restriction');

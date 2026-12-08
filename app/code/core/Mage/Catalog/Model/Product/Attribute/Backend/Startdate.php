@@ -18,12 +18,9 @@
 class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Model_Entity_Attribute_Backend_Datetime
 {
     /**
-     * Get attribute value for save.
-     *
-     * @param \Maho\DataObject $object
-     * @return string|bool
+     * Get attribute value for save, or false to skip the attribute.
      */
-    protected function _getValueForSave($object)
+    protected function _getValueForSave(Maho\DataObject $object): string|false|null
     {
         $attributeName  = $this->getAttribute()->getName();
         $startDate      = $object->getData($attributeName);
@@ -33,12 +30,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
     /**
      * Before save hook.
      * Prepare attribute value for save
-     *
-     * @param \Maho\DataObject $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $startDate = $this->_getValueForSave($object);
         if ($startDate === false) {
@@ -56,7 +50,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
      * @throws Mage_Eav_Model_Entity_Attribute_Exception
      */
     #[\Override]
-    public function validate($object): bool
+    public function validate(Maho\DataObject $object): bool
     {
         $attr      = $this->getAttribute();
         $maxDate   = $attr->getMaxValue();

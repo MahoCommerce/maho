@@ -29,7 +29,7 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
     }
 
     #[\Override]
-    protected function _getWishlist()
+    protected function _getWishlist(): Mage_Wishlist_Model_Wishlist
     {
         return $this->_wishlist ?? parent::_getWishlist();
     }
@@ -37,11 +37,10 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve Product View URL
      *
-     * @param Mage_Wishlist_Model_Item|Mage_Catalog_Model_Product $product
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
-    public function getProductUrl($product, $additional = []): string
+    public function getProductUrl(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $product, array $additional = []): string
     {
         $additional['_store_to_url'] = true;
         return parent::getProductUrl($product, $additional);
@@ -50,11 +49,10 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve URL for add product to shopping cart
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      */
     #[\Override]
-    public function getAddToCartUrl($product, $additional = []): string
+    public function getAddToCartUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -63,10 +61,8 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
      * Retrieve URL of the shared wishlist page, where the recipient can add the item to the cart.
      *
      * An email cannot carry a form key, so it links to the page instead of the add-to-cart action.
-     *
-     * @param Mage_Wishlist_Model_Item $item
      */
-    public function getSharedWishlistUrl($item): string
+    public function getSharedWishlistUrl(Mage_Wishlist_Model_Item $item): string
     {
         if ($this->_wishlist) {
             return Mage::getUrl('wishlist/shared/index', ['code' => $this->_wishlist->getSharingCode()]);
@@ -76,11 +72,9 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
 
     /**
      * Check whether wishlist item has description
-     *
-     * @param Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item
      */
     #[\Override]
-    public function hasDescription($item): bool
+    public function hasDescription(Mage_Catalog_Model_Product|Mage_Wishlist_Model_Item $item): bool
     {
         $hasDescription = parent::hasDescription($item);
         if ($hasDescription) {
@@ -92,13 +86,10 @@ class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
     /**
      * Retrieve URL for add product to shopping cart with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array<mixed> $additional
-     * @param bool $addFormKey
-     * @return string
+     * @param array<string, mixed> $additional
      */
     #[\Override]
-    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true)
+    public function getAddToCartUrlCustom(?Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
         $additional['nocookie'] = 1;
         $additional['_store_to_url'] = true;

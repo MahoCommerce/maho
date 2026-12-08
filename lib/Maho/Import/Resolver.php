@@ -179,7 +179,7 @@ final class Resolver
     {
         return match ($name) {
             'attribute_id' => (string) $this->attributeId($argument),
-            'attribute_ids' => implode(',', array_map(fn(string $code) => (string) $this->attributeId(trim($code)), explode(',', $argument))),
+            'attribute_ids' => implode(',', array_map(fn(string $code): string => (string) $this->attributeId(trim($code)), explode(',', $argument))),
             'category_id' => (string) ($this->categoryByArgument($argument) ?? throw new \InvalidArgumentException("unknown category '$argument'")),
             'cms_block_id' => (string) ($this->cmsBlockId($argument) ?? throw new \InvalidArgumentException("unknown cms block '$argument'")),
             'store_id' => (string) $this->storeId($argument),

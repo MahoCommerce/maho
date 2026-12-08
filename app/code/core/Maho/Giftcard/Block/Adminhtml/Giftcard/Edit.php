@@ -54,7 +54,7 @@ class Maho_Giftcard_Block_Adminhtml_Giftcard_Edit extends Mage_Adminhtml_Block_W
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('current_giftcard') && Mage::registry('current_giftcard')->getId()) {
             return Mage::helper('giftcard')->__(

@@ -49,10 +49,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
 
     /**
      * Retrieve table name for custom option temporary aggregation data
-     *
-     * @return string
      */
-    protected function _getConfigurableOptionAggregateTable()
+    protected function _getConfigurableOptionAggregateTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_cfg_option_aggregate_idx');
@@ -62,10 +60,8 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
 
     /**
      * Retrieve table name for custom option prices data
-     *
-     * @return string
      */
-    protected function _getConfigurableOptionPriceTable()
+    protected function _getConfigurableOptionPriceTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('catalog/product_price_indexer_cfg_option_idx');
@@ -75,8 +71,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
 
     /**
      * Prepare table structure for custom option temporary aggregation data
-     *
-     * @return $this
      */
     protected function _prepareConfigurableOptionAggregateTable(): static
     {
@@ -86,8 +80,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
 
     /**
      * Prepare table structure for custom option prices data
-     *
-     * @return $this
      */
     protected function _prepareConfigurableOptionPriceTable(): static
     {
@@ -98,8 +90,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price_Configurable extends Mag
     /**
      * Calculate minimal and maximal prices for configurable product options
      * and apply it to final price
-     *
-     * @return $this
      */
     protected function _applyConfigurableOption(): static
     {

@@ -8,14 +8,14 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Log_Adapter
 {
     /**
      * Store log file name
-     *
-     * @var string
      */
-    protected $_logFileName = '';
+    protected string $_logFileName = '';
 
     /**
      * Data to log
@@ -33,21 +33,16 @@ class Mage_Core_Model_Log_Adapter
 
     /**
      * Set log file name
-     *
-     * @param string $fileName
      */
-    public function __construct($fileName)
+    public function __construct(string $fileName)
     {
         $this->_logFileName = $fileName;
     }
 
     /**
      * Perform forced log data to file
-     *
-     * @param mixed $data
-     * @return $this
      */
-    public function log($data = null): static
+    public function log(mixed $data = null): static
     {
         if ($data === null) {
             $data = $this->_data;
@@ -91,10 +86,10 @@ class Mage_Core_Model_Log_Adapter
     /**
      * Recursive filter data by private conventions
      *
-     * @param mixed $debugData
-     * @return mixed
+     * @param array<string, mixed>|null $debugData
+     * @return array<string, mixed>|null
      */
-    protected function _filterDebugData($debugData)
+    protected function _filterDebugData(?array $debugData): ?array
     {
         if (is_array($debugData)) {
             foreach (array_keys($debugData) as $key) {

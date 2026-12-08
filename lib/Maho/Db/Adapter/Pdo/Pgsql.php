@@ -212,7 +212,6 @@ class Pgsql extends AbstractPdoAdapter
      *
      * @throws \PDOException
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_query(string $sql): \Maho\Db\Statement\Pdo\Pgsql
     {
         $tries = 0;
@@ -245,10 +244,8 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Run RAW query and Fetch First row
      *
-     * @param string|int $field
      * @return array<string, DbValue>|string|int|false
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function raw_fetchRow(string $sql, string|int|null $field = null): array|string|int|false
     {
         $result = $this->raw_query($sql);
@@ -328,12 +325,10 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Prepares SQL query by normalizing bind parameters
      *
-     * @param \Maho\Db\Select|string $sql
-     * @param mixed $bind
+     * @param array<mixed>|float|int|string $bind
      * @param-out string $sql
-     * @return $this
      */
-    protected function _prepareQuery(&$sql, &$bind = []): static
+    protected function _prepareQuery(\Maho\Db\Select|string &$sql, array|float|int|string &$bind = []): static
     {
         $sql = (string) $sql;
         if (!is_array($bind)) {
@@ -384,11 +379,9 @@ class Pgsql extends AbstractPdoAdapter
     /**
      * Normalizes mixed positional-named bind to positional bind
      *
-     * @param string $sql
      * @param array<int|string, BindValue> $bind
-     * @return $this
      */
-    protected function _convertMixedBind(&$sql, &$bind): static
+    protected function _convertMixedBind(string &$sql, array &$bind): static
     {
         $positions = [];
         $offset = 0;
@@ -775,7 +768,7 @@ class Pgsql extends AbstractPdoAdapter
             ));
         }
 
-        $escapedKeys = array_map(fn($k) => str_replace("'", "''", $k), $keys);
+        $escapedKeys = array_map(fn(string $k): string => str_replace("'", "''", $k), $keys);
         $pgPath = '{' . implode(',', $escapedKeys) . '}';
         return new \Maho\Db\Expr(sprintf(
             "%s::jsonb #>> '%s'",
@@ -822,7 +815,7 @@ class Pgsql extends AbstractPdoAdapter
             if (count($keys) === 1) {
                 $extract = sprintf('%s::jsonb -> %s', $column, $this->quote($keys[0]));
             } else {
-                $escapedKeys = array_map(fn(string $k) => str_replace("'", "''", $k), $keys);
+                $escapedKeys = array_map(fn(string $k): string => str_replace("'", "''", $k), $keys);
                 $pgPath = '{' . implode(',', $escapedKeys) . '}';
                 $extract = sprintf("%s::jsonb #> '%s'", $column, $pgPath);
             }
@@ -1624,7 +1617,7 @@ class Pgsql extends AbstractPdoAdapter
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool
     {
         $describe = $this->describeTable($tableName, $schemaName);
-        return array_any($describe, fn(array $column) => $column['COLUMN_NAME'] == $columnName);
+        return array_any($describe, fn(array $column): bool => $column['COLUMN_NAME'] == $columnName);
     }
 
     /**
@@ -2244,8 +2237,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Drop trigger
-     *
      * PostgreSQL requires the table name to drop a trigger. This implementation
      * queries the system catalog to find the table associated with the trigger.
      */
@@ -2734,8 +2725,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Truncate a table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2753,8 +2742,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Rename table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -3060,10 +3047,7 @@ class Pgsql extends AbstractPdoAdapter
         return $query;
     }
 
-    /**
-     * Transform string sql condition
-     */
-    protected function _transformStringSqlCondition(string $conditionKey, mixed $value): string
+    protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);
         if ($value == '') {
@@ -3236,7 +3220,7 @@ class Pgsql extends AbstractPdoAdapter
      * Change table comment (PostgreSQL uses COMMENT ON syntax)
      */
     #[\Override]
-    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed
+    public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Pgsql
     {
         $table = $this->quoteIdentifier($this->_getTableName($tableName, $schemaName));
         $sql = sprintf('COMMENT ON TABLE %s IS %s', $table, $this->quote($comment));

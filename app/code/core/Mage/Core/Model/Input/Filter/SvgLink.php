@@ -37,13 +37,13 @@ class Mage_Core_Model_Input_Filter_SvgLink implements AttributeSanitizerInterfac
     private static ?Url $base = null;
 
     #[\Override]
-    public function getSupportedElements(): ?array
+    public function getSupportedElements(): array
     {
         return self::ELEMENTS;
     }
 
     #[\Override]
-    public function getSupportedAttributes(): ?array
+    public function getSupportedAttributes(): array
     {
         return self::ATTRIBUTES;
     }

@@ -47,7 +47,7 @@ abstract class Resource
                 $data[$key] = $value->toArray();
             } elseif (is_array($value)) {
                 $data[$key] = array_map(
-                    fn($v) => $v instanceof self ? $v->toArray() : $v,
+                    fn(mixed $v): mixed => $v instanceof self ? $v->toArray() : $v,
                     $value,
                 );
             } else {

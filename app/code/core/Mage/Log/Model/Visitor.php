@@ -21,25 +21,13 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     protected bool $_skipRequestLogging = false;
 
-    /**
-     * @var Mage_Log_Helper_Data
-     */
-    protected $_logCondition;
+    protected ?Mage_Log_Helper_Data $_logCondition = null;
 
-    /**
-     * @var Mage_Core_Helper_Http
-     */
-    protected $_httpHelper;
+    protected ?Mage_Core_Helper_Http $_httpHelper = null;
 
-    /**
-     * @var Mage_Core_Model_Config
-     */
-    protected $_config;
+    protected ?Mage_Core_Model_Config $_config = null;
 
-    /**
-     * @var Mage_Core_Model_Session
-     */
-    protected $_session;
+    protected ?Mage_Core_Model_Session $_session = null;
 
     /**
      * @param array{http_helper?: Mage_Core_Helper_Http, config?: Mage_Core_Model_Config, log_condition?: Mage_Log_Helper_Data, session?: Mage_Core_Model_Session, ...<string, mixed>} $data
@@ -79,20 +67,13 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         }
     }
 
-    /**
-     * Retrieve session object
-     *
-     * @return Mage_Core_Model_Session_Abstract
-     */
-    protected function _getSession()
+    protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         return $this->_session;
     }
 
     /**
      * Initialize visitor information from server data
-     *
-     * @return $this
      */
     public function initServerData(): static
     {
@@ -113,8 +94,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return Online Minutes Interval
-     *
      * @return int Minutes Interval
      */
     public static function getOnlineMinutesInterval(): int
@@ -148,34 +127,28 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $url;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getFirstVisitAt()
+    public function getFirstVisitAt(): ?string
     {
         if (!$this->hasData('first_visit_at')) {
             $this->setData('first_visit_at', Mage::app()->getLocale()->formatDateForDb('now'));
         }
-        return $this->getData('first_visit_at');
+        $value = $this->getData('first_visit_at');
+        return $value === null ? null : (string) $value;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getLastVisitAt()
+    public function getLastVisitAt(): ?string
     {
         if (!$this->hasData('last_visit_at')) {
             $this->setData('last_visit_at', Mage::app()->getLocale()->formatDateForDb('now'));
         }
-        return $this->getData('last_visit_at');
+        $value = $this->getData('last_visit_at');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * Initialization visitor information by request
      *
      * Used in event "controller_action_predispatch"
-     *
-     * @return  $this
      */
     #[Maho\Config\Observer('controller_action_predispatch', area: 'frontend', type: 'singleton')]
     public function initByRequest(Maho\Event\Observer $observer): static
@@ -201,9 +174,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Check is session new
-     */
     protected function _isVisitorSessionNew(): bool
     {
         $visitorData = $this->_session->getVisitorData();
@@ -218,8 +188,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * Saving visitor information by request
      *
      * Used in event "controller_action_postdispatch"
-     *
-     * @return  $this
      */
     #[Maho\Config\Observer('controller_action_postdispatch', area: 'frontend', type: 'singleton')]
     public function saveByRequest(Maho\Event\Observer $observer): static
@@ -245,8 +213,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * Bind customer data when customer login
      *
      * Used in event "customer_login"
-     *
-     * @return  $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend', type: 'singleton')]
     public function bindCustomerLogin(Maho\Event\Observer $observer): static
@@ -272,8 +238,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
      * Bind customer data when customer logout
      *
      * Used in event "customer_logout"
-     *
-     * @return  $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend', type: 'singleton')]
     public function bindCustomerLogout(Maho\Event\Observer $observer): static
@@ -284,9 +248,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[Maho\Config\Observer('sales_quote_save_after', area: 'frontend', type: 'singleton')]
     public function bindQuoteCreate(Maho\Event\Observer $observer): static
     {
@@ -301,9 +262,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[Maho\Config\Observer('checkout_quote_destroy', area: 'frontend', type: 'singleton')]
     public function bindQuoteDestroy(Maho\Event\Observer $observer): static
     {
@@ -317,7 +275,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
 
     /**
      * Methods for research (depends from customer online admin section)
-     * @return $this
      */
     public function addIpData(Maho\DataObject $data): static
     {
@@ -326,9 +283,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addCustomerData(Maho\DataObject $data): static
     {
         $customerId = $data->getCustomerId();
@@ -345,9 +299,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addQuoteData(Maho\DataObject $data): static
     {
         $quoteId = $data->getQuoteId();
@@ -358,10 +309,7 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @param \Maho\Event\Observer $observer
-     */
-    public function isModuleIgnored($observer): bool
+    public function isModuleIgnored(?Maho\Event\Observer $observer): bool
     {
         $ignores = $this->_config->getNode('global/ignoredModules/entities')->asArray();
 

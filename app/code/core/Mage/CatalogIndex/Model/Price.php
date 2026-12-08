@@ -31,12 +31,7 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
         $this->_getResource()->setCustomerGroupId(Mage::helper('customer')->getCurrentGroupId());
     }
 
-    /**
-     * @param Mage_Eav_Model_Entity_Attribute $attribute
-     * @param Maho\Db\Select $entityIdsFilter
-     * @return float|int
-     */
-    public function getMaxValue($attribute, $entityIdsFilter)
+    public function getMaxValue(Mage_Eav_Model_Entity_Attribute $attribute, Maho\Db\Select $entityIdsFilter): float
     {
         return $this->_getResource()->getMaxValue($attribute, $entityIdsFilter);
     }
@@ -60,10 +55,7 @@ class Mage_CatalogIndex_Model_Price extends Mage_Core_Model_Abstract
         return $this->_getResource()->getFilteredEntities($range, $index, $attribute, $entityIdsFilter);
     }
 
-    /**
-     * @return Mage_CatalogIndex_Model_Resource_Price
-     */
-    public function applyFilterToCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection, Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index)
+    public function applyFilterToCollection(Mage_Eav_Model_Resource_Entity_Attribute_Collection $collection, Mage_Eav_Model_Entity_Attribute $attribute, int $range, int $index): ?Mage_CatalogIndex_Model_Resource_Price
     {
         return $this->_getResource()->applyFilterToCollection($collection, $attribute, $range, $index);
     }

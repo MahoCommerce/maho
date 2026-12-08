@@ -19,10 +19,8 @@ class Mage_Checkout_Block_Onepage_Success extends Mage_Core_Block_Template
 {
     /**
      * Get url for view order details
-     *
-     * @return string
      */
-    public function getViewOrderUrl()
+    public function getViewOrderUrl(): ?string
     {
         return $this->_getData('view_order_id');
     }
@@ -39,7 +37,7 @@ class Mage_Checkout_Block_Onepage_Success extends Mage_Core_Block_Template
      * Initialize data and prepare it for output
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->_prepareLastOrder();
         $this->_prepareLastBillingAgreement();

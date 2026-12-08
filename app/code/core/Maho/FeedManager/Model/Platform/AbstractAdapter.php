@@ -234,7 +234,7 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
             // Parse line - format depends on taxonomy file
             // Google format: "id - Category > Subcategory > ..." or just "Category > Subcategory > ..."
             $lineLower = strtolower($line);
-            $allMatch = array_all($queryParts, fn(string $part) => str_contains($lineLower, $part));
+            $allMatch = array_all($queryParts, fn(string $part): bool => str_contains($lineLower, $part));
 
             if ($allMatch) {
                 // Extract ID and path
@@ -296,9 +296,6 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
         return mb_substr($text, 0, $maxLength) . $suffix;
     }
 
-    /**
-     * Format price value
-     */
     protected function _formatPrice(float $price, string $currencyCode = ''): string
     {
         $formatted = number_format($price, 2, '.', '');
@@ -311,7 +308,7 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
     /**
      * Transform condition value to platform format
      */
-    protected function _transformCondition(mixed $value): string
+    protected function _transformCondition(bool|float|int|string|null $value): string
     {
         $map = [
             'new' => 'new',
@@ -328,7 +325,7 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
     /**
      * Transform gender value to platform format
      */
-    protected function _transformGender(mixed $value): string
+    protected function _transformGender(bool|float|int|string|null $value): string
     {
         $map = [
             'male' => 'male',
@@ -348,7 +345,7 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
     /**
      * Transform age group value to platform format
      */
-    protected function _transformAgeGroup(mixed $value): string
+    protected function _transformAgeGroup(bool|float|int|string|null $value): string
     {
         $map = [
             'newborn' => 'newborn',
@@ -369,7 +366,7 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
     /**
      * Transform boolean value to yes/no format
      */
-    protected function _transformBoolean(mixed $value): string
+    protected function _transformBoolean(bool|float|int|string|null $value): string
     {
         if (is_bool($value)) {
             return $value ? 'yes' : 'no';
@@ -382,11 +379,11 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
     /**
      * Transform availability value to platform format
      *
-     * @param mixed $value Raw availability value (qty, boolean, string)
+     * @param bool|float|int|string|null $value Raw availability value (qty, boolean, string)
      * @param bool $useUnderscore Use underscore format (in_stock) vs space format (in stock)
      * @return string Normalized availability string
      */
-    protected function _transformAvailability(mixed $value, bool $useUnderscore = false): string
+    protected function _transformAvailability(bool|float|int|string|null $value, bool $useUnderscore = false): string
     {
         $inStock = $useUnderscore ? 'in_stock' : 'in stock';
         $outOfStock = $useUnderscore ? 'out_of_stock' : 'out of stock';

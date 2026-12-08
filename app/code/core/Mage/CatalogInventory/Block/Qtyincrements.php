@@ -17,32 +17,17 @@ class Mage_CatalogInventory_Block_Qtyincrements extends Mage_Core_Block_Template
      */
     protected float|false|null $_qtyIncrements = null;
 
-    /**
-     * Retrieve current product object
-     *
-     * @return Mage_Catalog_Model_Product
-     */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
-    /**
-     * Retrieve current product name
-     *
-     * @return string
-     */
-    public function getProductName()
+    public function getProductName(): ?string
     {
         return $this->_getProduct()->getName();
     }
 
-    /**
-     * Retrieve product qty increments
-     *
-     * @return float|false
-     */
-    public function getProductQtyIncrements()
+    public function getProductQtyIncrements(): false|float
     {
         if ($this->_qtyIncrements === null) {
             $this->_qtyIncrements = $this->_getProduct()->getStockItem()->getQtyIncrements();

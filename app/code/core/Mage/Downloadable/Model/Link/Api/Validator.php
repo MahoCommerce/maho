@@ -54,8 +54,6 @@ class Mage_Downloadable_Model_Link_Api_Validator
     ];
 
     /**
-     * Get resource types
-     *
      * @return list<string>
      */
     public function getResourceTypes(): array
@@ -65,12 +63,11 @@ class Mage_Downloadable_Model_Link_Api_Validator
 
     /**
      * Validate resourceType, it should be one of (links|samples|link_samples)
-     *
-     * @param string $type
      */
-    public function validateType($type): bool
+    public function validateType(string $type): bool
     {
-        if (!in_array($type, $this->getResourceTypes())) {
+        if (!in_array($type, $this->getResourceTypes(), true)) {
+
             throw new Exception('unknown_resource_type');
         }
         return true;
@@ -123,10 +120,8 @@ class Mage_Downloadable_Model_Link_Api_Validator
 
     /**
      * Validate variable, in case of fault throw exception
-     *
-     * @param mixed $var
      */
-    public function validateFileDetails(&$var): void
+    public function validateFileDetails(mixed &$var): void
     {
         if (!isset($var['name']) || !is_string($var['name']) || $var['name'] === '') {
             throw new Exception('no_filename');
@@ -163,7 +158,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      *
      * @param string $var
      */
-    public function validateTitle(&$var): void
+    public function validateTitle(mixed &$var): void
     {
         if (!is_string($var) || $var === '') {
             throw new Exception('no_title');
@@ -175,7 +170,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      *
      * @param float $var
      */
-    public function validatePrice(&$var): void
+    public function validatePrice(mixed &$var): void
     {
         $var = is_numeric($var) ? (float) $var : (float) 0;
     }
@@ -185,7 +180,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      *
      * @param int $var
      */
-    public function validateNumOfDownloads(&$var): void
+    public function validateNumOfDownloads(mixed &$var): void
     {
         $var = is_numeric($var) ? (int) $var : 0;
     }
@@ -196,7 +191,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      * @param int|bool $var
      * @param-out int $var
      */
-    public function validateUnlimited(&$var): void
+    public function validateUnlimited(mixed &$var): void
     {
         $var = ((is_numeric($var) && $var >= 0 && $var <= 1) || (is_bool($var))) ? (int) $var : 0;
     }
@@ -206,7 +201,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      *
      * @param int $var
      */
-    public function validateShareable(&$var): void
+    public function validateShareable(mixed &$var): void
     {
         $var = (is_numeric($var) && $var >= 0 && $var <= 2) ? (int) $var : 2;
     }
@@ -224,7 +219,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      *
      * @param string $var
      */
-    public function validateUrl(&$var): void
+    public function validateUrl(mixed &$var): void
     {
         if (is_string($var) && $var !== '') {
             try {
@@ -242,7 +237,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      *
      * @param int $var
      */
-    public function validateOrder(&$var): void
+    public function validateOrder(mixed &$var): void
     {
         $var = is_numeric($var) ? (int) $var : 0;
     }
@@ -252,7 +247,7 @@ class Mage_Downloadable_Model_Link_Api_Validator
      *
      * @param string $var
      */
-    public function validateUploadType(&$var): void
+    public function validateUploadType(mixed &$var): void
     {
         $var = in_array($var, $this->_uploadTypes) ? $var : 'file';
     }

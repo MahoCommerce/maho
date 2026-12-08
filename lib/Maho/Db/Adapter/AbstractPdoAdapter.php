@@ -26,6 +26,7 @@ use Maho\Db\Statement\Pdo\Mysql as Statement;
  * Platform-specific functionality is implemented in concrete adapter classes.
  *
  * @phpstan-import-type BindValue from AdapterInterface
+ * @phpstan-import-type QuoteValue from AdapterInterface
  * @phpstan-import-type InsertRow from AdapterInterface
  * @phpstan-import-type SqlCondition from AdapterInterface
  * @phpstan-import-type ColumnInfo from AdapterInterface
@@ -701,8 +702,10 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     /**
      * An array value is one value list for one placeholder: substituted into several it
      * builds SQL no engine parses. An explicit $count is the opt-in for filling each of them.
+     *
+     * @param QuoteValue $value
      */
-    protected function _assertArrayFitsPlaceholders(string $text, mixed $value, ?int $count): void
+    protected function _assertArrayFitsPlaceholders(string $text, Select|Expr|array|int|string|float|bool|null $value, ?int $count): void
     {
         if ($count !== null || !is_array($value)) {
             return;
@@ -735,9 +738,10 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
      * Put $fieldName and the quoted $value into the placeholders of the condition $text in one pass.
      * strtr() does not read the inserted text again, so a value that contains "{{fieldName}}" stays in its string.
      *
+     * @param QuoteValue $value
      * @param string|array<string> $fieldName
      */
-    protected function _prepareQuotedSqlCondition(string $text, mixed $value, string|array $fieldName): string
+    protected function _prepareQuotedSqlCondition(string $text, Select|Expr|array|int|string|float|bool|null $value, string|array $fieldName): string
     {
         $value = is_string($value) ? str_replace("\0", '', $value) : $value;
         return strtr($text, [
@@ -842,8 +846,10 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
 
     /**
      * Convert an array, string, or Expr object into a WHERE clause string.
+     *
+     * @param string|array<int|string, QuoteValue> $where
      */
-    protected function _whereExpr(mixed $where): string
+    protected function _whereExpr(string|array $where): string
     {
         if (empty($where)) {
             return '';
@@ -971,7 +977,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             // Use DBAL Platform for platform-agnostic concatenation
             // MySQL uses CONCAT(), PostgreSQL uses ||
             // Convert Expr objects to strings as DBAL expects string arguments
-            $strings = array_map(fn(string|\Maho\Db\Expr $item) => (string) $item, $data);
+            $strings = array_map(fn(string|\Maho\Db\Expr $item): string => (string) $item, $data);
             return new Expr($this->getPlatform()->getConcatExpression(...$strings));
         }
         // CONCAT_WS not in DBAL - use platform-specific implementation
@@ -1266,7 +1272,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
      *
      * @param array<int|string, BindValue> $bind
      */
-    protected function _debugStat(int $type, string $sql, array $bind = [], mixed $result = null): static
+    protected function _debugStat(int $type, string $sql, array $bind = [], ?\Maho\Db\Statement\StatementInterface $result = null): static
     {
         if (!$this->_debug) {
             return $this;
@@ -1622,11 +1628,11 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     /**
      * Prepare row data for insert
      *
-     * @param BindValue|array<int|string, BindValue> $row Row data
-     * @param array<int, BindValue> $bind Bind array (passed by reference)
+     * @param array<int|string, BindValue>|Expr|string|int|float|bool|null $row Row data
+     * @param array<int, mixed> $bind Bind array (passed by reference)
      * @return string Prepared value string
      */
-    protected function _prepareInsertData(mixed $row, array &$bind): string
+    protected function _prepareInsertData(array|Expr|string|int|float|bool|null $row, array &$bind): string
     {
         if (is_array($row)) {
             $line = [];
@@ -1650,9 +1656,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     }
 
     /**
-     * Return insert sql query
-     *
-     * @param string $tableName Table name
      * @param array<string> $columns Column names
      * @param array<string> $values Value strings
      * @return string SQL query
@@ -1757,7 +1760,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             if ($primaryKeyConstraint !== null) {
                 // getColumnNames() returns array of UnqualifiedName objects
                 $primaryColumns = array_map(
-                    fn($col) => strtolower($col->getIdentifier()->getValue()),
+                    fn(\Doctrine\DBAL\Schema\Name\UnqualifiedName $col): string => strtolower($col->getIdentifier()->getValue()),
                     $primaryKeyConstraint->getColumnNames(),
                 );
             }
@@ -1840,7 +1843,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
             $pkName = $primaryKey->getObjectName();
             $pkNameStr = $pkName ? $pkName->getIdentifier()->getValue() : $tableName . '_pkey';
             $pkColumns = array_map(
-                fn($col) => $col->getIdentifier()->getValue(),
+                fn(\Doctrine\DBAL\Schema\Name\UnqualifiedName $col): string => $col->getIdentifier()->getValue(),
                 $primaryKey->getColumnNames(),
             );
             $result['PRIMARY'] = [
@@ -1870,7 +1873,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
 
             $keyName = strtoupper($indexNameStr);
             $columns = array_map(
-                fn($col) => $col->getColumnName()->getIdentifier()->getValue(),
+                fn(\Doctrine\DBAL\Schema\Index\IndexedColumn $col): string => $col->getColumnName()->getIdentifier()->getValue(),
                 $index->getIndexedColumns(),
             );
 
@@ -1972,7 +1975,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
         $schemaManager = $this->_connection->createSchemaManager();
         $names = $schemaManager->introspectTableNames();
         // Use getUnqualifiedName()->getValue() to get unquoted table name
-        return array_map(fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name) => $name->getUnqualifiedName()->getValue(), $names);
+        return array_map(fn(\Doctrine\DBAL\Schema\Name\OptionallyQualifiedName $name): string => $name->getUnqualifiedName()->getValue(), $names);
     }
 
     /**
@@ -2025,8 +2028,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     }
 
     /**
-     * Prepare SQL date condition
-     *
      * @param SqlCondition $condition
      */
     protected function _prepareSqlDateCondition(array $condition, string $key): \Maho\Db\Expr|int|string
@@ -2284,7 +2285,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
      * Change table comment - must be implemented by platform-specific adapter
      * as the syntax varies between databases
      */
-    abstract public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): mixed;
+    abstract public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): ?\Maho\Db\Statement\StatementInterface;
 
     /**
      * Start an OpenTelemetry span for a database query

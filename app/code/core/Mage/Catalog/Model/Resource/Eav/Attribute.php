@@ -47,13 +47,12 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * Processing object before save data
      *
      * @throws Mage_Core_Exception_Conflict when the scope changes on an attribute of configurable products
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
     {
         $this->setData('modulePrefix', self::MODULE_NAME);
-        if (Mage::getModel('catalog/product')->isReservedAttribute($this)) {
+        if (is_string($this->_data['attribute_code'] ?? null) && Mage::getModel('catalog/product')->isReservedAttribute($this)) {
             throw new Mage_Core_Exception(Mage::helper('catalog')->__('The attribute code \'%s\' is reserved by system. Please try another attribute code', $this->getAttributeCode()));
         }
         if (isset($this->_origData['is_global'])) {
@@ -78,7 +77,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         /**
          * Fix saving attribute in admin
@@ -92,7 +91,7 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
      * Register indexing event before delete catalog eav attribute
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         if ($this->_getResource()->isUsedBySuperProducts($this)) {
             throw new Mage_Core_Exception_Conflict(Mage::helper('catalog')->__('This attribute is used in configurable products.'));
@@ -107,8 +106,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Init indexing process after catalog eav attribute delete commit
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterDeleteCommit(): static
@@ -123,12 +120,11 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Return is attribute global
-     *
-     * @return int
      */
-    public function getIsGlobal()
+    public function getIsGlobal(): ?int
     {
-        return $this->_getData('is_global');
+        $value = $this->getData('is_global');
+        return $value === null ? null : (int) $value;
     }
 
     /**
@@ -155,9 +151,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         return !$this->isScopeGlobal() && !$this->isScopeWebsite();
     }
 
-    /**
-     * Retrieve store id
-     */
     #[\Override]
     public function getStoreId(): ?int
     {
@@ -298,9 +291,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         return [];
     }
 
-    /**
-     * Retrieve source model
-     */
     #[\Override]
     public function getSourceModel(): ?string
     {
@@ -383,8 +373,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Retrieve index type for indexable attribute
-     *
-     * @return string|false
      */
     public function getIndexType(): false|string
     {
@@ -400,8 +388,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
 
     /**
      * Callback function which called after transaction commit in resource model
-     *
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static

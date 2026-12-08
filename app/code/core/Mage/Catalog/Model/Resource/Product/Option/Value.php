@@ -19,8 +19,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
     /**
      * Proceed operations after object is saved
      * Save options store data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $object): static
@@ -199,9 +197,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
 
     /**
      * Delete values by option id
-     *
-     * @param int|string $optionId
-     * @return $this
      */
     public function deleteValue(int|string|null $optionId): static
     {
@@ -227,10 +222,8 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
 
     /**
      * Delete values by option type
-     *
-     * @param int $optionTypeId
      */
-    public function deleteValues($optionTypeId): void
+    public function deleteValues(int|string $optionTypeId): void
     {
         $condition = [
             'option_type_id = ?' => $optionTypeId,
@@ -249,11 +242,8 @@ class Mage_Catalog_Model_Resource_Product_Option_Value extends Mage_Core_Model_R
 
     /**
      * Duplicate product options value
-     *
-     * @param int $oldOptionId
-     * @param int $newOptionId
      */
-    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, $oldOptionId, int|string $newOptionId): Mage_Catalog_Model_Product_Option_Value
+    public function duplicate(Mage_Catalog_Model_Product_Option_Value $object, int $oldOptionId, int|string $newOptionId): Mage_Catalog_Model_Product_Option_Value
     {
         $writeAdapter = $this->_getWriteAdapter();
         $readAdapter  = $this->_getReadAdapter();

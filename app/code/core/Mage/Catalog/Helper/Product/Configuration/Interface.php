@@ -20,5 +20,5 @@ interface Mage_Catalog_Helper_Product_Configuration_Interface
      *
      * @return list<ItemOption>
      */
-    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item);
+    public function getOptions(Mage_Catalog_Model_Product_Configuration_Item_Interface $item): array;
 }

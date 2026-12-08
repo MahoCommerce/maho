@@ -14,7 +14,7 @@ class ObjectFilter
     /**
      * @var list<callable|object>
      */
-    protected $_filters = [];
+    protected array $_filters = [];
     /**
      * @var array<string, list<callable|object>>
      */

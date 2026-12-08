@@ -28,14 +28,13 @@ class Mage_Sales_Model_Resource_Order_Invoice_Collection extends Mage_Sales_Mode
     protected string $_orderField     = 'order_id';
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('sales/order_invoice');
     }
 
     /**
      * Used to emulate after load functionality for each item without loading them
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static

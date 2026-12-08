@@ -54,8 +54,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set current store before save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -68,11 +66,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Save object data
-     *
-     * @return $this
-     */
     #[\Override]
     public function save(): static
     {
@@ -96,9 +89,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Add customer data from customer object
-     */
     public function addCustomerData(Mage_Customer_Model_Customer $customer): static
     {
         $customerId = $customer->getId();
@@ -115,11 +105,8 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Load compare item by product
-     *
-     * @param mixed $product
-     * @return $this
      */
-    public function loadByProduct($product): static
+    public function loadByProduct(int|Mage_Catalog_Model_Product $product): static
     {
         $this->_getResource()->loadByProduct($this, $product);
         return $this;
@@ -127,8 +114,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Set product data
-     *
-     * @return $this
      */
     public function addProductData(int|\Mage_Catalog_Model_Product $product): static
     {
@@ -142,8 +127,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve data for save
-     *
      * @return array{customer_id: ?int, visitor_id: ?int, product_id: ?int}
      */
     public function getDataForSave(): array
@@ -159,8 +142,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Customer login bind process
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('customer_login', area: 'frontend')]
     public function bindCustomerLogin(): static
@@ -173,8 +154,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Customer logout bind process
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('customer_logout', area: 'frontend')]
     public function bindCustomerLogout(?\Maho\Event\Observer $observer = null): static
@@ -187,8 +166,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Clean compare items
-     *
-     * @return $this
      */
     public function clean(): static
     {
@@ -198,30 +175,25 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve Customer Id if loggined
-     *
-     * @return int
      */
-    public function getCustomerId()
+    public function getCustomerId(): ?int
     {
         if (!$this->hasData('customer_id')) {
             $customerId = Mage::getSingleton('customer/session')->getCustomerId();
             $this->setData('customer_id', $customerId);
         }
-        return $this->getData('customer_id');
+        $value = $this->getData('customer_id');
+        return $value === null ? null : (int) $value;
     }
 
-    /**
-     * Retrieve Visitor Id
-     *
-     * @return int
-     */
-    public function getVisitorId()
+    public function getVisitorId(): ?int
     {
         if (!$this->hasData('visitor_id')) {
             $visitorId = Mage::getSingleton('log/visitor')->getVisitorId();
             $this->setData('visitor_id', $visitorId);
         }
-        return $this->getData('visitor_id');
+        $value = $this->getData('visitor_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function setCustomerId(?int $value): static

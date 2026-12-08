@@ -166,10 +166,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve logged in customer
-     *
-     * @return Mage_Customer_Model_Customer
      */
-    public function getCustomer()
+    public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (empty($this->_customer)) {
             $this->_customer = Mage::getSingleton('customer/session')->getCustomer();
@@ -198,8 +196,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer groups collection
-     *
-     * @return Mage_Customer_Model_Resource_Group_Collection
      */
     public function getGroups(): ?\Mage_Customer_Model_Resource_Group_Collection
     {
@@ -255,9 +251,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return $name;
     }
 
-    /**
-     * Retrieve current customer name
-     */
     public function getCustomerName(): string
     {
         return $this->getCustomer()->getName();
@@ -450,9 +443,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return (int) Mage::getStoreConfig(Mage_Customer_Service_Authentication::XML_PATH_MAGIC_LINK_IP_RATE_LIMIT);
     }
 
-    /**
-     * Get magic link registration mode
-     */
     public function getMagicLinkRegistrationMode(): string
     {
         // If magic link is disabled, always require password regardless of configuration
@@ -464,11 +454,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
             ?: Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD;
     }
 
-    /**
-     * Retrieve confirmation URL for Email
-     *
-     * @param string $email
-     */
     public function getEmailConfirmationUrl(#[\SensitiveParameter] ?string $email = null): string
     {
         return $this->_getUrl('customer/account/confirmation', ['email' => $email]);
@@ -476,10 +461,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check whether customers registration is allowed
-     *
-     * @return bool
      */
-    public function isRegistrationAllowed()
+    public function isRegistrationAllowed(): ?bool
     {
         $result = new \Maho\DataObject(['is_allowed' => true]);
         Mage::dispatchEvent('customer_registration_is_allowed', ['result' => $result]);
@@ -598,7 +581,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
      * Return whether the confirmation is pending. The key itself lets the holder confirm the account and log in as
      * the customer, so an API read never returns it.
      */
-    public function prepareApiConfirmationForRead(mixed $confirmation): bool
+    public function prepareApiConfirmationForRead(?string $confirmation): bool
     {
         return (bool) $confirmation;
     }
@@ -639,11 +622,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return Mage::getStoreConfigFlag(self::XML_PATH_CUSTOMER_REQUIRE_ADMIN_USER_TO_CHANGE_USER_PASSWORD);
     }
 
-    /**
-     * Get default customer group id
-     *
-     * @param Mage_Core_Model_Store|string|int $store
-     */
     public function getDefaultCustomerGroupId(Mage_Core_Model_Store|string|int|null $store = null): int
     {
         return Mage::getStoreConfigAsInt(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $store);
@@ -697,11 +675,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve customer group ID based on his VAT number
-     *
-     * @param string $customerCountryCode
-     * @param Mage_Core_Model_Store|string|int $store
      */
-    public function getCustomerGroupIdBasedOnVatNumber($customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): ?int
+    public function getCustomerGroupIdBasedOnVatNumber(?string $customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): ?int
     {
         $groupId = null;
 
@@ -723,9 +698,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Validate a VAT number with format pre-check, caching, and VIES service call
-     *
-     * @param string $countryCode
-     * @param string $vatNumber
      */
     public function checkVatNumber(?string $countryCode, ?string $vatNumber, string $requesterCountryCode = '', string $requesterVatNumber = ''): \Maho\DataObject
     {
@@ -920,11 +892,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return $result;
     }
 
-    /**
-     * Get VAT class
-     *
-     * @param string $customerCountryCode
-     */
     public function getCustomerVatClass(?string $customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): string
     {
         $isVatNumberValid = $vatValidationResult->getIsValid();
@@ -998,11 +965,8 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get customer password creation timestamp or customer account creation timestamp
-     *
-     * @param int $customerId
-     * @return int
      */
-    public function getPasswordTimestamp($customerId)
+    public function getPasswordTimestamp(?int $customerId): false|int
     {
         return Mage::getResourceModel('customer/customer')->getPasswordTimestamp((int) $customerId);
     }

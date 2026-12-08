@@ -30,7 +30,7 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * Add meta information from product to head block
      */
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->getLayout()->createBlock('catalog/breadcrumbs');
 
@@ -72,11 +72,10 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve current product model
      *
-     * @return Mage_Catalog_Model_Product
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!Mage::registry('product') && $this->getProductId()) {
             $product = Mage::getModel('catalog/product')->load($this->getProductId());
@@ -88,12 +87,11 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve url for direct adding product to cart
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array<mixed> $additional
+     * @param array<string, mixed> $additional
      * @throws Exception
      */
     #[\Override]
-    public function getAddToCartUrl($product, $additional = []): string
+    public function getAddToCartUrl(Mage_Catalog_Model_Product $product, array $additional = []): string
     {
         return $this->getAddToCartUrlCustom($product, $additional);
     }
@@ -171,11 +169,9 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
      * Get default qty - either as preconfigured, or as 1.
      * Also restricts it by minimal qty.
      *
-     * @param null|Mage_Catalog_Model_Product $product
-     * @return int|float
      * @throws Mage_Core_Exception
      */
-    public function getProductDefaultQty($product = null)
+    public function getProductDefaultQty(?Mage_Catalog_Model_Product $product = null): float
     {
         if (!$product) {
             $product = $this->getProduct();
@@ -199,13 +195,11 @@ class Mage_Catalog_Block_Product_View extends Mage_Catalog_Block_Product_Abstrac
     /**
      * Retrieve url for direct adding product to cart with or without Form Key
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param array<mixed> $additional
-     * @param bool $addFormKey
+     * @param array<string, mixed> $additional
      * @throws Exception
      */
     #[\Override]
-    public function getAddToCartUrlCustom($product, $additional = [], $addFormKey = true): string
+    public function getAddToCartUrlCustom(?Mage_Catalog_Model_Product $product, array $additional = [], bool $addFormKey = true): string
     {
         if (!$addFormKey && $this->hasCustomAddToCartPostUrl()) {
             return $this->getCustomAddToCartPostUrl();

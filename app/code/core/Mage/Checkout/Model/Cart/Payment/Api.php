@@ -85,7 +85,7 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
      * @param int $quoteId
      * @param int $store
      */
-    public function getPaymentMethodsList($quoteId, $store = null): array
+    public function getPaymentMethodsList(mixed $quoteId, mixed $store = null): array
     {
         $quote = $this->_getQuote($quoteId, $store);
         $store = $quote->getStoreId();
@@ -116,7 +116,7 @@ class Mage_Checkout_Model_Cart_Payment_Api extends Mage_Checkout_Model_Api_Resou
      * @param  array $paymentData
      * @param  string|int $store
      */
-    public function setPaymentMethod($quoteId, $paymentData, $store = null): bool
+    public function setPaymentMethod(mixed $quoteId, mixed $paymentData, mixed $store = null): bool
     {
         $quote = $this->_getQuote($quoteId, $store);
         $store = $quote->getStoreId();

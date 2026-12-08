@@ -10,9 +10,6 @@
 
 class Mage_Cms_Controller_Router extends Mage_Core_Controller_Varien_Router_Abstract
 {
-    /**
-     * Initialize Controller Router
-     */
     #[Maho\Config\Observer('controller_front_init_routers')]
     public function initControllerRouters(Maho\Event\Observer $observer): void
     {

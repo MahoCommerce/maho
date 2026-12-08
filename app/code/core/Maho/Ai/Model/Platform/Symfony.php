@@ -301,7 +301,9 @@ class Maho_Ai_Model_Platform_Symfony implements
         $dispatcher->addListener(
             \Symfony\AI\Platform\Event\InvocationEvent::class,
             // Do not add max_tokens here. The bridge prefers it, so it replaces the limit of the caller.
-            static fn(\Symfony\AI\Platform\Event\InvocationEvent $event) => $event->setOptions($event->getOptions() + [PlatformOptions::MAX_OUTPUT_TOKENS => 32000]),
+            static function (\Symfony\AI\Platform\Event\InvocationEvent $event): void {
+                $event->setOptions($event->getOptions() + [PlatformOptions::MAX_OUTPUT_TOKENS => 32000]);
+            },
         );
         return $dispatcher;
     }

@@ -68,11 +68,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Checkbox extends Mage_Adm
 
     /**
      * Renders header of the column
-     *
-     * @return string
      */
     #[\Override]
-    public function renderHeader()
+    public function renderHeader(): string
     {
         if ($this->getColumn()->getHeader()) {
             return parent::renderHeader();

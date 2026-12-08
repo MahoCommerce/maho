@@ -44,10 +44,8 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
      * If a $uri is passed, the object will attempt to populate itself using
      * that information.
      * Override parent class to allow object instance get via Mage::getSingleton()
-     *
-     * @param string $uri
      */
-    public function __construct($uri = null)
+    public function __construct(Symfony\Component\HttpFoundation\Request|string|null $uri = null)
     {
         parent::__construct($uri ?: null);
     }
@@ -147,10 +145,8 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get filter settings passed by API user
-     *
-     * @return mixed
      */
-    public function getFilter()
+    public function getFilter(): mixed
     {
         return $this->getQuery(self::QUERY_PARAM_FILTER);
     }
@@ -160,7 +156,7 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
      *
      * @return string|null
      */
-    public function getModel()
+    public function getModel(): mixed
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
         return $this->_params['model'] ?? null;
@@ -189,40 +185,32 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get sort order direction requested by API user
-     *
-     * @return mixed
      */
-    public function getOrderDirection()
+    public function getOrderDirection(): mixed
     {
         return $this->getQuery(self::QUERY_PARAM_ORDER_DIR);
     }
 
     /**
      * Get sort order field requested by API user
-     *
-     * @return mixed
      */
-    public function getOrderField()
+    public function getOrderField(): mixed
     {
         return $this->getQuery(self::QUERY_PARAM_ORDER_FIELD);
     }
 
     /**
      * Retrieve page number requested by API user
-     *
-     * @return mixed
      */
-    public function getPageNumber()
+    public function getPageNumber(): mixed
     {
         return $this->getQuery(self::QUERY_PARAM_PAGE_NUM);
     }
 
     /**
      * Retrieve page size requested by API user
-     *
-     * @return mixed
      */
-    public function getPageSize()
+    public function getPageSize(): mixed
     {
         return $this->getQuery(self::QUERY_PARAM_PAGE_SIZE);
     }
@@ -241,11 +229,6 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
         return array_map(trim(...), $include);
     }
 
-    /**
-     * Retrieve resource type
-     *
-     * @return string
-     */
     public function getResourceType(): ?string
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
@@ -254,17 +237,12 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
 
     /**
      * Get Version header from headers
-     *
-     * @return string
      */
     public function getVersion(): string|false
     {
         return $this->getHeader('Version');
     }
 
-    /**
-     * Retrieve action type
-     */
     public function getActionType(): ?string
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST

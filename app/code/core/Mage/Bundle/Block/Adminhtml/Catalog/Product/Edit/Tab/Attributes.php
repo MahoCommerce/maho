@@ -17,8 +17,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Attributes extends Ma
 {
     /**
      * Prepare attributes form of bundle product
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static
@@ -144,10 +142,8 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Attributes extends Ma
 
     /**
      * Get current product from registry
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->getData('product')) {
             $this->setData('product', Mage::registry('product'));

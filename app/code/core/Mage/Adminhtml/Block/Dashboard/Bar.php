@@ -17,7 +17,7 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
     protected ?Mage_Directory_Model_Currency $_currentCurrencyCode = null;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('dashboard/bar.phtml');
@@ -44,21 +44,14 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
 
     /**
      * Formatting value specific for this store
-     *
-     * @param float $price
-     * @return string
      */
-    public function format($price)
+    public function format(?float $price): string
     {
         $formatted = $this->getCurrency()->format($price, [], false);
         $formatter = new NumberFormatter(Mage::app()->getLocale()->getLocaleCode(), NumberFormatter::DECIMAL);
         $decimalSeparator = $formatter->getSymbol(NumberFormatter::DECIMAL_SEPARATOR_SYMBOL) ?: '.';
 
-        if (str_contains($formatted, $decimalSeparator)) {
-            $formatted = strstr($formatted, $decimalSeparator, true);
-        }
-
-        return $formatted;
+        return explode($decimalSeparator, $formatted, 2)[0];
     }
 
     /**
@@ -71,10 +64,8 @@ class Mage_Adminhtml_Block_Dashboard_Bar extends Mage_Adminhtml_Block_Dashboard_
 
     /**
      * Retrieve currency model if not set then return currency model for current store
-     *
-     * @return Mage_Directory_Model_Currency
      */
-    public function getCurrency()
+    public function getCurrency(): Mage_Directory_Model_Currency
     {
         if (is_null($this->_currentCurrencyCode)) {
             if ($this->getRequest()->getParam('store')) {

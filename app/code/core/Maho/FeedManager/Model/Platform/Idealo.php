@@ -301,7 +301,7 @@ class Maho_FeedManager_Model_Platform_Idealo extends Maho_FeedManager_Model_Plat
      * Idealo uses 'true'/'false' instead of 'yes'/'no'
      */
     #[\Override]
-    protected function _transformBoolean(mixed $value): string
+    protected function _transformBoolean(bool|float|int|string|null $value): string
     {
         if (is_bool($value)) {
             return $value ? 'true' : 'false';
@@ -315,7 +315,7 @@ class Maho_FeedManager_Model_Platform_Idealo extends Maho_FeedManager_Model_Plat
      * Idealo uses uppercase gender values and includes German terms
      */
     #[\Override]
-    protected function _transformGender(mixed $value): string
+    protected function _transformGender(bool|float|int|string|null $value): string
     {
         $map = [
             'male' => 'MALE',

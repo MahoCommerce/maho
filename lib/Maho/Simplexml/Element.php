@@ -22,10 +22,8 @@ class Element extends SimpleXMLElement
      * Would keep reference to parent node
      *
      * If SimpleXMLElement would support complicated attributes
-     *
-     * @var Element
      */
-    protected $_parent = null;
+    protected ?Element $_parent = null;
 
     /**
      * For future use
@@ -72,9 +70,8 @@ class Element extends SimpleXMLElement
      * Find a descendant of a node by path
      *
      * @param   array<string>|string $path Example: "child/grand@attrName=attrValue/subGrand" (to make it faster without regex)
-     * @return  Element|false
      */
-    public function descend($path)
+    public function descend(array|string $path): Element|false
     {
         # $node = $this->xpath($path);
         # return $node[0];
@@ -130,9 +127,9 @@ class Element extends SimpleXMLElement
     /**
      * Returns the node and children as an array
      *
-     * @return array<int|string, array<mixed>|string>
+     * @return array<int|string, array<mixed>|string>|string
      */
-    public function asArray()
+    public function asArray(): array|string
     {
         return $this->_asArray();
     }
@@ -237,10 +234,8 @@ class Element extends SimpleXMLElement
 
     /**
      * Converts meaningful xml characters to xml entities
-     *
-     * @param  string $value
      */
-    public function xmlentities($value = null): string
+    public function xmlentities(Element|string|null $value = null): string
     {
         $value ??= $this;
         $value = (string) $value;
@@ -350,7 +345,7 @@ class Element extends SimpleXMLElement
         return $this;
     }
 
-    public function setNode(string $path, mixed $value, bool $overwrite = true): static
+    public function setNode(string $path, string|int|float|bool|null $value, bool $overwrite = true): static
     {
         $arr1 = explode('/', $path);
         $arr = [];

@@ -25,15 +25,12 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
     /**
      * Get product collection array
      *
-     * @return array<int, \Maho\DataObject>|false
+     * @return array<int, \Maho\DataObject>
      */
     #[\Override]
-    public function getCollection(int $storeId): array|false
+    public function getCollection(int $storeId): array
     {
         $store = Mage::app()->getStore($storeId);
-        if (!$store) {
-            return false;
-        }
 
         $this->_select = $this->_getWriteAdapter()->select()
             ->from(['main_table' => $this->getMainTable()], [$this->getIdFieldName()])
@@ -66,8 +63,6 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
     }
 
     /**
-     * Retrieve entity url
-     *
      * @param array<string, DbValue> $row
      */
     #[\Override]
@@ -78,11 +73,9 @@ class Mage_Sitemap_Model_Resource_Catalog_Product extends Mage_Sitemap_Model_Res
 
     /**
      * Loads product attribute by given attribute code
-     *
-     * @param string $attributeCode
      */
     #[\Override]
-    protected function _loadAttribute($attributeCode): static
+    protected function _loadAttribute(string $attributeCode): static
     {
         $attribute = Mage::getSingleton('catalog/product')->getResource()->getAttribute($attributeCode);
 

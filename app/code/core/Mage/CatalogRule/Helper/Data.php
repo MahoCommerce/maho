@@ -17,21 +17,15 @@ class Mage_CatalogRule_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Algorithm for calculating price rule
-     *
-     * @param  string $actionOperator
-     * @param  int $ruleAmount
-     * @return float|int
      */
-    public function calcPriceRule($actionOperator, $ruleAmount, float $price)
+    public function calcPriceRule(?string $actionOperator, float $ruleAmount, float $price): float
     {
-        $priceRule = 0;
-        $priceRule = match ($actionOperator) {
+        return match ($actionOperator) {
             'to_fixed' => min($ruleAmount, $price),
             'to_percent' => $price * $ruleAmount / 100,
-            'by_fixed' => max(0, $price - $ruleAmount),
+            'by_fixed' => max(0.0, $price - $ruleAmount),
             'by_percent' => $price * (1 - $ruleAmount / 100),
-            default => $priceRule,
+            default => 0.0,
         };
-        return $priceRule;
     }
 }

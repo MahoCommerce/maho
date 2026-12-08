@@ -22,7 +22,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      *
      * @var array<int|string, array<string, array<string, DbValue>>>
      */
-    protected static $_entityAttributes     = [];
+    protected static array $_entityAttributes = [];
 
     #[\Override]
     protected function _construct(): void
@@ -30,9 +30,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         $this->_init('eav/attribute', 'attribute_id');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -45,8 +42,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Load all entity type attributes
-     *
-     * @return $this
      */
     protected function _loadTypeAttributes(int $entityTypeId): static
     {
@@ -111,11 +106,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return 0;
     }
 
-    /**
-     * Delete entity
-     *
-     * @return $this
-     */
     public function deleteEntity(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getEntityAttributeId()) {
@@ -136,7 +126,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @throws Mage_Core_Exception_Conflict
      */
     #[\Override]
-    protected function _beforeDelete(Mage_Core_Model_Abstract $object)
+    protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
     {
         $isUserDefined = $this->_getReadAdapter()->fetchOne(
             $this->_getReadAdapter()->select()
@@ -154,7 +144,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param TModel $object
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $frontendLabel = $object->getFrontendLabel();
         if (is_array($frontendLabel)) {
@@ -180,7 +170,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * @param TModel $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $this->_saveStoreLabels($object)
              ->_saveAdditionalAttributeData($object)
@@ -190,11 +180,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return parent::_afterSave($object);
     }
 
-    /**
-     * Save store labels
-     *
-     * @return $this
-     */
     protected function _saveStoreLabels(Mage_Core_Model_Abstract $object): static
     {
         $storeLabels = $object->getStoreLabels();
@@ -220,11 +205,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return $this;
     }
 
-    /**
-     * Save additional data of attribute
-     *
-     * @return $this
-     */
     protected function _saveAdditionalAttributeData(Mage_Core_Model_Abstract $object): static
     {
         $additionalTable = $this->getAdditionalAttributeTable((int) $object->getEntityTypeId());
@@ -247,11 +227,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return $this;
     }
 
-    /**
-     * Save in set including
-     *
-     * @return $this
-     */
     public function saveInSetIncluding(Mage_Core_Model_Abstract $object): static
     {
         $attributeId = (int) $object->getId();
@@ -285,8 +260,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      *  Save attribute options
-     *
-     * @return $this
      */
     protected function _saveOption(Mage_Core_Model_Abstract $object): static
     {
@@ -402,12 +375,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Retrieve attribute id by entity type code and attribute code
-     *
-     * @param string $entityType
-     * @param string $code
-     * @return string
      */
-    public function getIdByCode($entityType, $code)
+    public function getIdByCode(?string $entityType, string $code): ?string
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [
@@ -430,10 +399,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     /**
      * Retrieve attribute codes by front-end type
      *
-     * @param string $frontendType
      * @return list<string>
      */
-    public function getAttributeCodesByFrontendType($frontendType)
+    public function getAttributeCodesByFrontendType(string $frontendType): array
     {
         $adapter = $this->_getReadAdapter();
         $bind    = [':frontend_input' => $frontendType];
@@ -456,10 +424,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
 
     /**
      * Retrieve additional attribute table name for specified entity type
-     *
-     * @return string
      */
-    public function getAdditionalAttributeTable(int $entityTypeId)
+    public function getAdditionalAttributeTable(int $entityTypeId): string
     {
         return Mage::getResourceSingleton('eav/entity_type')->getAdditionalAttributeTable($entityTypeId);
     }
@@ -469,7 +435,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
      * Load label of current active store
      *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
@@ -499,11 +464,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Retrieve store labels by given attribute id
-     *
      * @return array<int|string, ?string> The labels by store ID
      */
-    public function getStoreLabelsByAttributeId(int $attributeId)
+    public function getStoreLabelsByAttributeId(int $attributeId): array
     {
         $adapter   = $this->_getReadAdapter();
         $bind      = [':attribute_id' => $attributeId];

@@ -21,7 +21,7 @@ declare(strict_types=1);
 class Mage_Core_ImageController extends Mage_Core_Controller_Front_Action
 {
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->setFlag('', self::FLAG_NO_START_SESSION, true);
         $this->setFlag('', self::FLAG_NO_PRE_DISPATCH, true);

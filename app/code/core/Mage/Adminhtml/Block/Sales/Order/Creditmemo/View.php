@@ -71,17 +71,12 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
 
     /**
      * Retrieve creditmemo model instance
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
      */
-    public function getCreditmemo()
+    public function getCreditmemo(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return Mage::registry('current_creditmemo');
     }
 
-    /**
-     * Retrieve text for header
-     */
     #[\Override]
     public function getHeaderText(): string
     {
@@ -103,9 +98,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
         );
     }
 
-    /**
-     * Retrieve back url
-     */
     #[\Override]
     public function getBackUrl(): string
     {
@@ -118,33 +110,21 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
         );
     }
 
-    /**
-     * Retrieve capture url
-     */
     public function getCaptureUrl(): string
     {
         return $this->getUrl('*/*/capture', ['creditmemo_id' => $this->getCreditmemo()->getId()]);
     }
 
-    /**
-     * Retrieve void url
-     */
     public function getVoidUrl(): string
     {
         return $this->getUrl('*/*/void', ['creditmemo_id' => $this->getCreditmemo()->getId()]);
     }
 
-    /**
-     * Retrieve cancel url
-     */
     public function getCancelUrl(): string
     {
         return $this->getUrl('*/*/cancel', ['creditmemo_id' => $this->getCreditmemo()->getId()]);
     }
 
-    /**
-     * Retrieve email url
-     */
     public function getEmailUrl(): string
     {
         return $this->getUrl('*/*/email', [
@@ -153,9 +133,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View extends Mage_Adminhtml_Bl
         ]);
     }
 
-    /**
-     * Retrieve print url
-     */
     public function getPrintUrl(): string
     {
         return $this->getUrl('*/*/print', [

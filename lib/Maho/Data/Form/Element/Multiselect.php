@@ -22,7 +22,7 @@ class Multiselect extends AbstractElement
      * Multiselect constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('select');
@@ -30,11 +30,8 @@ class Multiselect extends AbstractElement
         $this->setSize(10);
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if (!str_contains((string) $name, '[]')) {
@@ -135,9 +132,9 @@ class Multiselect extends AbstractElement
 
     /**
      * @param array<string, mixed> $option
-     * @param array<mixed> $selected
+     * @param array<int|string> $selected
      */
-    protected function _optionToHtml($option, array $selected): string
+    protected function _optionToHtml(array|\Maho\DataObject|null $option, array $selected): string
     {
         $html = '<option value="' . $this->_escape($option['value']) . '"';
         $html .= isset($option['title']) ? 'title="' . $this->_escape($option['title']) . '"' : '';

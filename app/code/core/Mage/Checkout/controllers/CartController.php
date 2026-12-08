@@ -37,7 +37,6 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
     /**
      * Set back redirect url to response
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     protected function _goBack(): static
@@ -68,8 +67,6 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 
     /**
      * Initialize product instance from request data
-     *
-     * @return Mage_Catalog_Model_Product|false
      */
     protected function _initProduct(): Mage_Catalog_Model_Product|false
     {
@@ -94,8 +91,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $cart = $this->_getCart();
         if ($cart->getQuote()->getItemsCount()) {
             $cart->init();
-            if ($cart->getQuote()->getShippingAddress()
-                && $this->_getSession()->getEstimatedShippingAddressData()
+            if ($this->_getSession()->getEstimatedShippingAddressData()
                 && $couponCode = $this->_getSession()->getCartCouponCode()
             ) {
                 $estimatedSessionAddressData = $this->_getSession()->getEstimatedShippingAddressData();
@@ -111,7 +107,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
 
             if (!$this->_getQuote()->validateMinimumAmount()) {
                 $minimumAmount = Mage::app()->getLocale()->currency(Mage::app()->getStore()->getCurrentCurrencyCode())
-                    ->format(Mage::getStoreConfig('sales/minimum_order/amount'));
+                    ->format((float) Mage::getStoreConfig('sales/minimum_order/amount'));
 
                 $warning = Mage::getStoreConfig('sales/minimum_order/description') ?: Mage::helper('checkout')->__('Minimum order amount is %s', $minimumAmount);
 
@@ -201,7 +197,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                 $this->getResponse()->setBodyJson([
                     'success' => true,
                     'message' => $message,
-                    'qty' => $this->_getCart()->getSummaryQty() ?? 0,
+                    'qty' => $this->_getCart()->getSummaryQty(),
                     'content' => $this->getLayout()->getBlock('minicart_content')->toHtml(),
                 ]);
                 return;
@@ -378,7 +374,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
                 $this->getResponse()->setBodyJson([
                     'success' => true,
                     'message' => $message,
-                    'qty' => $this->_getCart()->getSummaryQty() ?? 0,
+                    'qty' => $this->_getCart()->getSummaryQty(),
                     'content' => $this->getLayout()->getBlock('minicart_content')->toHtml(),
                 ]);
                 return;
@@ -571,9 +567,6 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $this->_goBack();
     }
 
-    /**
-     * Estimate update action
-     */
     #[Maho\Config\Route('/checkout/cart/estimateUpdatePost', name: 'checkout.cart.estimateUpdatePost', methods: ['POST'])]
     public function estimateUpdatePostAction(): void
     {
@@ -831,7 +824,7 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
             ->setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate', true)
             ->setBodyJson([
                 'success' => 1,
-                'qty' => $this->_getCart()->getSummaryQty() ?? 0,
+                'qty' => $this->_getCart()->getSummaryQty(),
                 'content' => $this->getLayout()->getBlock('minicart_content')->toHtml(),
             ]);
     }

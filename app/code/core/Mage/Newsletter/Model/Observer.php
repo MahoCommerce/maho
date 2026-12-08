@@ -37,9 +37,6 @@ class Mage_Newsletter_Model_Observer
         $headers->setData('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
     }
 
-    /**
-     * @return $this
-     */
     #[Maho\Config\Observer('customer_save_after')]
     public function subscribeCustomer(\Maho\Event\Observer $observer): static
     {
@@ -52,8 +49,6 @@ class Mage_Newsletter_Model_Observer
 
     /**
      * Customer delete handler
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('customer_delete_after')]
     public function customerDeleted(\Maho\Event\Observer $observer): static

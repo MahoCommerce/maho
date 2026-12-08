@@ -33,10 +33,10 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
     /**
      * Reindex temporary (price result data) for defined product(s)
      *
-     * @param int|array<mixed> $entityIds
+     * @param array<int> $entityIds the product IDs
      */
     #[\Override]
-    public function reindexEntity($entityIds): static
+    public function reindexEntity(array $entityIds): static
     {
         $this->_prepareBundlePrice(array_values(array_map(intval(...), (array) $entityIds)));
 
@@ -45,10 +45,8 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Retrieve temporary price index table name for fixed bundle products
-     *
-     * @return string
      */
-    protected function _getBundlePriceTable()
+    protected function _getBundlePriceTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('bundle/price_indexer_idx');
@@ -58,10 +56,8 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Retrieve table name for temporary bundle selection prices index
-     *
-     * @return string
      */
-    protected function _getBundleSelectionTable()
+    protected function _getBundleSelectionTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('bundle/selection_indexer_idx');
@@ -71,10 +67,8 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Retrieve table name for temporary bundle option prices index
-     *
-     * @return string
      */
-    protected function _getBundleOptionTable()
+    protected function _getBundleOptionTable(): string
     {
         if ($this->useIdxTable()) {
             return $this->getTable('bundle/option_indexer_idx');
@@ -84,8 +78,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Prepare temporary price index table for fixed bundle products
-     *
-     * @return $this
      */
     protected function _prepareBundlePriceTable(): static
     {
@@ -95,8 +87,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Prepare table structure for temporary bundle selection prices index
-     *
-     * @return $this
      */
     protected function _prepareBundleSelectionTable(): static
     {
@@ -106,8 +96,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Prepare table structure for temporary bundle option prices index
-     *
-     * @return $this
      */
     protected function _prepareBundleOptionTable(): static
     {
@@ -276,8 +264,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Calculate fixed bundle product selections price
-     *
-     * @return $this
      */
     protected function _calculateBundleOptionPrice(): static
     {
@@ -367,8 +353,6 @@ class Mage_Bundle_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resour
 
     /**
      * Calculate bundle product selections price by product type
-     *
-     * @return $this
      */
     protected function _calculateBundleSelectionPrice(int $priceType): static
     {

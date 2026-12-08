@@ -30,9 +30,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
         $this->_init('api/user');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function save(): static
     {
@@ -80,7 +77,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Delete user
      *
-     * @return $this|Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -95,7 +91,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Save relations for users
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     public function saveRelations(): static
@@ -114,8 +109,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Delete user from role
-     *
-     * @return $this
      */
     public function deleteFromRole(): static
     {
@@ -123,9 +116,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Check is user role exists
-     */
     public function roleUserExists(): bool
     {
         $result = $this->_getResource()->roleUserExists($this);
@@ -134,8 +124,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Add user
-     *
-     * @return $this
      */
     public function add(): static
     {
@@ -163,7 +151,7 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @param string $separator
      */
-    public function getName($separator = ' '): string
+    public function getName(mixed $separator = ' '): string
     {
         return $this->getFirstname() . $separator . $this->getLastname();
     }
@@ -190,11 +178,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Authenticate user name and api key and save loaded record
      *
-     * @param string $username
-     * @param string $apiKey
      * @throws Exception
      */
-    public function authenticate(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey): bool
+    public function authenticate(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $apiKey): bool
     {
         $this->loadByUsername($username);
         if (!$this->getId()) {
@@ -212,11 +198,9 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
     /**
      * Login user
      *
-     * @param string $username
-     * @param string $apiKey
      * @throws Exception
      */
-    public function login(#[\SensitiveParameter] $username, #[\SensitiveParameter] $apiKey): static
+    public function login(#[\SensitiveParameter] string $username, #[\SensitiveParameter] string $apiKey): static
     {
         $sessId = $this->getSessid();
         if ($this->authenticate($username, $apiKey)) {
@@ -235,8 +219,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Reload user
-     *
-     * @return $this
      */
     public function reload(): static
     {
@@ -256,11 +238,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Load user by session id
-     *
-     * @param string $sessId
-     * @return $this
      */
-    public function loadBySessId($sessId): static
+    public function loadBySessId(string $sessId): static
     {
         $session = $this->getResource()->loadBySessId($sessId);
         if ($session) {
@@ -271,11 +250,8 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Logout user by session id
-     *
-     * @param string $sessid
-     * @return $this
      */
-    public function logoutBySessId($sessid): static
+    public function logoutBySessId(string $sessid): static
     {
         $this->getResource()->clearBySessId($sessid);
         return $this;
@@ -286,14 +262,11 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
      *
      * @param int|Mage_Core_Model_Abstract $user
      */
-    public function hasAssigned2Role($user): ?array
+    public function hasAssigned2Role(mixed $user): ?array
     {
         return $this->getResource()->hasAssigned2Role($user);
     }
 
-    /**
-     * Retrieve encoded api key
-     */
     protected function _getEncodedApiKey(#[\SensitiveParameter] string $apiKey): string
     {
         return Mage::helper('core')->getHashPassword($apiKey);
@@ -301,8 +274,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
 
     /**
      * Validate user attribute values.
-     *
-     * @return array|true
      */
     public function validate(): true|array
     {
@@ -359,9 +330,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
         return (array) $errors;
     }
 
-    /**
-     * Get min customer password length
-     */
     protected function _getMinCustomerPasswordLength(): int
     {
         return Mage::getSingleton('customer/customer')->getMinPasswordLength();

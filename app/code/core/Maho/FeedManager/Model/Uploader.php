@@ -572,8 +572,6 @@ class Maho_FeedManager_Model_Uploader
     }
 
     /**
-     * Test Google API connection
-     *
      * @return array{success: bool, message: string}
      */
     protected function _testGoogleApiConnection(): array
@@ -583,8 +581,6 @@ class Maho_FeedManager_Model_Uploader
     }
 
     /**
-     * Test Facebook API connection
-     *
      * @return array{success: bool, message: string}
      */
     protected function _testFacebookApiConnection(): array

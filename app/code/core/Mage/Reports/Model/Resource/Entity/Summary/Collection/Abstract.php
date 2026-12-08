@@ -19,41 +19,26 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
 
     /**
      * Filters the summaries by some period
-     *
-     * @return $this
      */
     public function setSelectPeriod(string $periodType, int|string|null $customStart = null, int|string|null $customEnd = null): static
     {
         return $this;
     }
 
-    /**
-     * Set date period
-     *
-     * @return $this
-     */
     public function setDatePeriod(int $period): static
     {
         return $this;
     }
 
-    /**
-     * Set store filter
-     *
-     * @param int $storeId
-     * @return $this
-     */
-    public function setStoreFilter($storeId): static
+    public function setStoreFilter(int $storeId): static
     {
         return $this;
     }
 
     /**
      * Return collection for summaries
-     *
-     * @return Mage_Eav_Model_Entity_Collection_Abstract
      */
-    public function getCollection()
+    public function getCollection(): ?Mage_Eav_Model_Entity_Collection_Abstract
     {
         if (empty($this->_entityCollection)) {
             $this->_initCollection();
@@ -61,11 +46,6 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
         return $this->_entityCollection;
     }
 
-    /**
-     * Init collection
-     *
-     * @return $this
-     */
     protected function _initCollection(): static
     {
         return $this;

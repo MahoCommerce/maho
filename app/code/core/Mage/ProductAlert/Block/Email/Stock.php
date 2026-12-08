@@ -18,9 +18,6 @@ class Mage_ProductAlert_Block_Email_Stock extends Mage_ProductAlert_Block_Email_
         $this->setTemplate('email/productalert/stock.phtml');
     }
 
-    /**
-     * Retrieve unsubscribe url for product
-     */
     public function getProductUnsubscribeUrl(int $productId): string
     {
         $params = $this->_getUrlParams();

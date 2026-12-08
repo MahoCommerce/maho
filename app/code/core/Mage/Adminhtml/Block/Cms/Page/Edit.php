@@ -69,7 +69,7 @@ class Mage_Adminhtml_Block_Cms_Page_Edit extends Mage_Adminhtml_Block_Widget_For
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $tabsBlock = $this->getLayout()->getBlock('cms_page_edit_tabs');
         if ($tabsBlock) {

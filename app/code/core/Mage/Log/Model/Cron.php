@@ -24,8 +24,6 @@ class Mage_Log_Model_Cron extends Mage_Core_Model_Abstract
 
     /**
      * Send Log Clean Warnings
-     *
-     * @return $this
      */
     protected function _sendLogCleanEmail(): static
     {
@@ -50,11 +48,6 @@ class Mage_Log_Model_Cron extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Clean logs
-     *
-     * @return $this
-     */
     #[Maho\Config\CronJob('log_clean', configPath: 'crontab/jobs/log_clean/schedule/cron_expr')]
     public function logClean(): static
     {

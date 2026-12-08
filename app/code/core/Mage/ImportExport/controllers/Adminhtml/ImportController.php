@@ -14,7 +14,7 @@ class Mage_ImportExport_Adminhtml_ImportController extends Mage_Adminhtml_Contro
 
     /** The link of a notice from the message queue has no secret key: the page only reads. */
     #[\Override]
-    protected $_publicActions = ['index'];
+    protected array $_publicActions = ['index'];
 
     /**
      * Custom constructor.
@@ -28,8 +28,6 @@ class Mage_ImportExport_Adminhtml_ImportController extends Mage_Adminhtml_Contro
 
     /**
      * Initialize layout.
-     *
-     * @return $this
      */
     protected function _initAction(): static
     {
@@ -41,9 +39,6 @@ class Mage_ImportExport_Adminhtml_ImportController extends Mage_Adminhtml_Contro
         return $this;
     }
 
-    /**
-     * Index action.
-     */
     #[Maho\Config\Route('/admin/import/index')]
     public function indexAction(): void
     {

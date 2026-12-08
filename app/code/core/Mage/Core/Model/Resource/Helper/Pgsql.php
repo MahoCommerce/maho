@@ -14,11 +14,9 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
     /**
      * Returns expression for field unification.
      * For PostgreSQL, we cast TEXT fields to ensure consistent handling.
-     *
-     * @param Maho\Db\Expr|string $field
      */
     #[\Override]
-    public function castField($field): \Maho\Db\Expr
+    public function castField(Maho\Db\Expr|string $field): \Maho\Db\Expr
     {
         return new Maho\Db\Expr($field . '::text');
     }
@@ -27,7 +25,6 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * Returns analytic expression for database column
      *
      * @param string|array<string|Maho\Db\Expr>|null $groupAliasName
-     * @param string $orderBy
      */
     public function prepareColumn(string $column, string|array|null $groupAliasName = null, ?string $orderBy = null): \Maho\Db\Expr
     {
@@ -180,7 +177,7 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      *         when the select has no FROM part
      * @throws Mage_Core_Exception
      */
-    public function prepareColumnsList(\Maho\Db\Select $select, ?string $groupByCondition = null)
+    public function prepareColumnsList(\Maho\Db\Select $select, ?string $groupByCondition = null): array
     {
         if (!count($select->getPart(Maho\Db\Select::FROM))) {
             return $select->getPart(Maho\Db\Select::COLUMNS);
@@ -225,9 +222,9 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
      * PostgreSQL uses STRING_AGG instead of GROUP_CONCAT.
      *
      * @param string $fieldAlias Field alias which will be added with column group_concat expression
-     * @param string $fields
+     * @param string|array<string> $fields
      */
-    public function addGroupConcatColumn(Maho\Db\Select $select, string $fieldAlias, $fields, string $groupConcatDelimiter = ',', string $fieldsDelimiter = '', string $additionalWhere = ''): Maho\Db\Select
+    public function addGroupConcatColumn(Maho\Db\Select $select, string $fieldAlias, array|string $fields, string $groupConcatDelimiter = ',', string $fieldsDelimiter = '', string $additionalWhere = ''): Maho\Db\Select
     {
         if (is_array($fields)) {
             $fieldExpr = $this->_getReadAdapter()->getConcatSql($fields, $fieldsDelimiter);

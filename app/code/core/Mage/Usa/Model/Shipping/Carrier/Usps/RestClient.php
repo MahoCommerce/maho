@@ -117,8 +117,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     }
 
     /**
-     * Create domestic label
-     *
      * @param UspsRequest $labelData
      * @return UspsResponse
      */
@@ -137,8 +135,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps_RestClient
     }
 
     /**
-     * Create international label
-     *
      * @param UspsRequest $labelData
      * @return UspsResponse
      */

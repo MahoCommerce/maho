@@ -30,7 +30,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search 
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'grid',
@@ -43,7 +43,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search 
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->getChild('grid')->setIndex($this->getIndex())
             ->setFirstShow($this->getFirstShow());
@@ -51,10 +51,7 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option_Search 
         return parent::_beforeToHtml();
     }
 
-    /**
-     * @return string
-     */
-    public function getButtonsHtml()
+    public function getButtonsHtml(): string
     {
         $addButtonData = [
             'id'    => 'add_button_' . $this->getIndex(),

@@ -22,11 +22,6 @@ class Mage_Eav_Model_Entity_Store extends Mage_Core_Model_Abstract
         $this->_init('eav/entity_store');
     }
 
-    /**
-     * Load entity by store
-     *
-     * @return $this
-     */
     public function loadByEntityStore(int $entityTypeId, int $storeId): static
     {
         $this->_getResource()->loadByEntityStore($this, $entityTypeId, $storeId);

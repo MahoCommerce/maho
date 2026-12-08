@@ -29,7 +29,7 @@ class Mage_Sales_Model_Resource_Order_Payment_Collection extends Mage_Sales_Mode
      * Unserialize additional_information in each item
      */
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         foreach ($this->_items as $item) {
             $this->getResource()->unserializeFields($item);

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * A file that the cart saves after it adds the product. File options of the product add it, and processFileQueue()
  * saves it.
@@ -108,11 +110,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Retrieve catalog product object
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct($product = null)
+    public function getProduct(?Mage_Catalog_Model_Product $product = null): ?Mage_Catalog_Model_Product
     {
         if (is_object($product)) {
             return $product;
@@ -157,7 +156,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Get array of product set attributes
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
     public function getSetAttributes(?Mage_Catalog_Model_Product $product = null): array
@@ -209,9 +207,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Retrieve product attribute by identifier
-     *
-     * @param int|string $attributeId
-     * @param Mage_Catalog_Model_Product $product
      */
     public function getAttributeById(int|string|null $attributeId, ?Mage_Catalog_Model_Product $product = null): ?Mage_Eav_Model_Entity_Attribute_Abstract
     {
@@ -225,19 +220,14 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Check is virtual product
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return bool
      */
-    public function isVirtual($product = null)
+    public function isVirtual(?Mage_Catalog_Model_Product $product = null): ?bool
     {
         return false;
     }
 
     /**
      * Check is product available for sale
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function isSalable(?Mage_Catalog_Model_Product $product = null): ?bool
     {
@@ -306,7 +296,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
             $optionIds = array_keys($options);
             $product->addCustomOption('option_ids', implode(',', $optionIds));
             foreach ($options as $optionId => $optionValue) {
-                $product->addCustomOption(self::OPTION_PREFIX . $optionId, $optionValue);
+                $product->addCustomOption(self::OPTION_PREFIX . $optionId, $optionValue === null ? null : (string) $optionValue);
             }
         }
 
@@ -322,7 +312,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Process product configuration
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
     public function processConfiguration(
@@ -341,7 +330,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
      * Initialize product(s) for add to cart process.
      * Advanced version of func to prepare product for cart - processMode can be specified there.
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
     public function prepareForCartAdvanced(\Maho\DataObject $buyRequest, ?Mage_Catalog_Model_Product $product = null, ?string $processMode = null): array|string
@@ -357,17 +345,13 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Initialize product(s) for add to cart process
      *
-     * @param Mage_Catalog_Model_Product $product
      * @return list<Mage_Catalog_Model_Product>|string The products to add, or an error message
      */
-    public function prepareForCart(\Maho\DataObject $buyRequest, $product = null): array|string
+    public function prepareForCart(\Maho\DataObject $buyRequest, ?Mage_Catalog_Model_Product $product = null): array|string
     {
         return $this->prepareForCartAdvanced($buyRequest, $product, self::PROCESS_MODE_FULL);
     }
 
-    /**
-     * Process File Queue
-     */
     public function processFileQueue(): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (empty($this->_fileQueue)) {
@@ -441,14 +425,14 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Process custom defined options for product
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @param string $processMode
      * @return array<int, int|string> the value of each custom option by option ID
      */
-    protected function _prepareOptions(\Maho\DataObject $buyRequest, $product, $processMode)
+    protected function _prepareOptions(\Maho\DataObject $buyRequest, Mage_Catalog_Model_Product $product, string $processMode): array|string
     {
         $transport = new stdClass();
         $transport->options = [];
+        $requestOptions = $buyRequest->getOptions();
+        $requestOptions = is_array($requestOptions) ? $requestOptions : [];
         foreach ($this->getProduct($product)->getOptions() as $option) {
             /** @var Mage_Catalog_Model_Product_Option $option */
             $group = $option->groupFactory($option->getType())
@@ -456,7 +440,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
                 ->setProduct($this->getProduct($product))
                 ->setRequest($buyRequest)
                 ->setProcessMode($processMode)
-                ->validateUserValue($buyRequest->getOptions());
+                ->validateUserValue($requestOptions);
+
 
             $preparedValue = $group->prepareForCart();
             if ($preparedValue !== null) {
@@ -519,7 +504,7 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
                     $group = $option->groupFactory($option->getType())
                         ->setOption($option)
-                        ->setProduct($this->getProduct())
+                        ->setProduct($this->getProduct($product))
                         ->setConfigurationItemOption($confItemOption);
 
                     $optionArr['options'][] = [
@@ -558,18 +543,15 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Save type related data
      *
-     * @param Mage_Catalog_Model_Product $product
-     * @return $this
+     * @phpstan-impure
      */
-    public function save($product = null): static
+    public function save(?Mage_Catalog_Model_Product $product = null): static
     {
         return $this;
     }
 
     /**
      * Remove don't applicable attributes data
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     protected function _removeNotApplicableAttributes(?Mage_Catalog_Model_Product $product = null): void
     {
@@ -590,10 +572,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Before save type related data
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
-    public function beforeSave($product = null): Mage_Catalog_Model_Product_Type_Abstract
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
     {
         $this->_removeNotApplicableAttributes($product);
         $this->getProduct($product)->canAffectOptions(true);
@@ -651,8 +631,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Check if product is composite (grouped, configurable, etc)
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function isComposite(?Mage_Catalog_Model_Product $product = null): bool
     {
@@ -661,8 +639,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Check if product is configurable
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function canConfigure(?Mage_Catalog_Model_Product $product = null): bool
     {
@@ -679,10 +655,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Default action to get sku of product
-     *
-     * @return string
      */
-    public function getSku(?Mage_Catalog_Model_Product $product = null)
+    public function getSku(?Mage_Catalog_Model_Product $product = null): ?string
     {
         $sku = $this->getProduct($product)->getData('sku');
         if ($this->getProduct($product)->getCustomOption('option_ids')) {
@@ -694,11 +668,10 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Default action to get sku of product with option
      *
-     * @param Mage_Catalog_Model_Product $product Product with Custom Options
-     * @param string $sku Product SKU without option
-     * @return string
+     * @param ?Mage_Catalog_Model_Product $product Product with Custom Options
+     * @param ?string $sku Product SKU without option
      */
-    public function getOptionSku($product = null, $sku = '')
+    public function getOptionSku(?Mage_Catalog_Model_Product $product = null, ?string $sku = ''): ?string
     {
         $skuDelimiter = '-';
         if (empty($sku)) {
@@ -730,18 +703,15 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     }
     /**
      * Default action to get weight of product
-     *
-     * @return float
      */
-    public function getWeight(?Mage_Catalog_Model_Product $product = null)
+    public function getWeight(?Mage_Catalog_Model_Product $product = null): ?float
     {
-        return $this->getProduct($product)->getData('weight');
+        $value = $this->getProduct($product)->getData('weight');
+        return $value === null || $value === '' ? null : (float) $value;
     }
 
     /**
      * Return true if product has options
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function hasOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
@@ -763,8 +733,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Check if product has required options
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     public function hasRequiredOptions(?Mage_Catalog_Model_Product $product = null): bool
     {
@@ -776,11 +744,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Retrieve store filter for associated products
-     *
-     * @param Mage_Catalog_Model_Product|null $product
-     * @return Mage_Core_Model_Store|int|null
      */
-    public function getStoreFilter($product = null)
+    public function getStoreFilter(?Mage_Catalog_Model_Product $product = null): int|Mage_Core_Model_Store|null
     {
         $cacheKey = '_cache_instance_store_filter';
         return $this->getProduct($product)->getData($cacheKey);
@@ -788,12 +753,8 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Set store filter for associated products
-     *
-     * @param int|Mage_Core_Model_Store $store
-     * @param Mage_Catalog_Model_Product|null $product
-     * @return $this
      */
-    public function setStoreFilter($store = null, $product = null): static
+    public function setStoreFilter(int|Mage_Core_Model_Store|null $store = null, ?Mage_Catalog_Model_Product $product = null): static
     {
         $cacheKey = '_cache_instance_store_filter';
         $this->getProduct($product)->setData($cacheKey, $store);
@@ -820,9 +781,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     /**
      * Implementation of product specify logic of which product needs to be assigned to option.
      * For example if product which was added to option already removed from catalog.
-     *
-     * @param Mage_Catalog_Model_Product $optionProduct
-     * @param Mage_Catalog_Model_Product $product
      */
     public function assignProductToOption(?\Mage_Catalog_Model_Product $optionProduct, Mage_Sales_Model_Quote_Item_Option $option, ?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Product_Type_Abstract
     {
@@ -923,8 +881,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
 
     /**
      * Check if Minimum advertise price is enabled at least in one option
-     *
-     * @param int $visibility
      */
     public function isMapEnabledInOptions(Mage_Catalog_Model_Product $product, int|string|null $visibility = null): ?bool
     {

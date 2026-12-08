@@ -21,13 +21,9 @@ class Mage_Review_Block_Helper extends Mage_Core_Block_Template
     ];
 
     /**
-     * @param Mage_Catalog_Model_Product $product
-     * @param string $templateType
-     * @param bool $displayIfNoReviews
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getSummaryHtml($product, $templateType, $displayIfNoReviews)
+    public function getSummaryHtml(Mage_Catalog_Model_Product $product, string $templateType, bool $displayIfNoReviews): string
     {
         // pick template among available
         if (empty($this->_availableTemplates[$templateType])) {
@@ -46,18 +42,12 @@ class Mage_Review_Block_Helper extends Mage_Core_Block_Template
         return $this->toHtml();
     }
 
-    /**
-     * @return int
-     */
-    public function getRatingSummary()
+    public function getRatingSummary(): ?int
     {
         return $this->getProduct()->getRatingSummary()->getRatingSummary();
     }
 
-    /**
-     * @return int
-     */
-    public function getReviewsCount()
+    public function getReviewsCount(): ?int
     {
         return $this->getProduct()->getRatingSummary()->getReviewsCount();
     }

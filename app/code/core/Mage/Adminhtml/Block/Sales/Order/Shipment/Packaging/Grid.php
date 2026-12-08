@@ -59,10 +59,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
     }
@@ -86,11 +84,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
         return false;
     }
 
-    /**
-     * Format price
-     *
-     * @param   float $value
-     */
     public function formatPrice(?float $value): string
     {
         return sprintf('%.2F', $value);

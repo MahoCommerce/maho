@@ -92,11 +92,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items extends Mage_Adminhtml_Block
 
     /**
      * Return HTML code of the block
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getStoreId()) {
             return parent::_toHtml();

@@ -98,7 +98,7 @@ class Mage_Reports_Model_Analytics_Runner
             $errors->throwIfErrors();
 
             // The validator checks the period, the scope, the stores and the filters as for a report of one metric
-            $metric = $dataset === null ? [] : [array_key_first(array_filter($dataset->getMetrics(), static fn($m): bool => !$m->hidden))];
+            $metric = $dataset === null ? [] : [array_key_first(array_filter($dataset->getMetrics(), static fn(Maho\Report\Definition\Metric $m): bool => !$m->hidden))];
             [$plan, $context] = $this->prepare($request->with(['metrics' => $metric, 'dimensions' => [], 'sort' => null, 'limit' => 1, 'offset' => 0]), $access, self::maxRows());
             if ($records === null || $dataset === null) {
                 throw new LogicException('The validator accepted a dataset without records.');

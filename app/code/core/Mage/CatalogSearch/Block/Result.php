@@ -34,7 +34,7 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_CatalogSearch_Helper_Data $helper */
         $helper = $this->helper('catalogsearch');
@@ -72,18 +72,14 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve search list toolbar block
-     *
-     * @return Mage_Catalog_Block_Product_List
      */
-    public function getListBlock()
+    public function getListBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getChild('search_result_list');
     }
 
     /**
      * Set search available list orders
-     *
-     * @return $this
      */
     public function setListOrders(): static
     {
@@ -106,8 +102,6 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Set available view mode
-     *
-     * @return $this
      */
     public function setListModes(): static
     {
@@ -120,8 +114,6 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Set Search Result collection
-     *
-     * @return $this
      */
     public function setListCollection(): static
     {
@@ -148,10 +140,8 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve search result count
-     *
-     * @return string
      */
-    public function getResultCount()
+    public function getResultCount(): ?string
     {
         if (!$this->getData('result_count')) {
             $size = $this->_getProductCollection()->getSize();
@@ -163,10 +153,8 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
 
     /**
      * Retrieve No Result or Minimum query length Text
-     *
-     * @return string
      */
-    public function getNoResultText()
+    public function getNoResultText(): ?string
     {
         if (Mage::helper('catalogsearch')->isMinQueryLength()) {
             return Mage::helper('catalogsearch')->__(
@@ -178,8 +166,6 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve Note messages
-     *
      * @return list<string>
      */
     public function getNoteMessages(): array

@@ -27,12 +27,7 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /** @var list<array{alias: string, attribute: string, field: ?string, bind: string, cond: ?string, joinType: ?string}> */
     protected array $_joinField = [];
 
-    /**
-     * Retrieve store Id
-     *
-     * @return int
-     */
-    public function getStoreId()
+    public function getStoreId(): ?int
     {
         if (is_null($this->_store)) {
             try {
@@ -65,7 +60,6 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /**
      * @param array<string, string|array{type: string, bind?: string}> $attrFilterArray The filter type of each field
      * @param array<string, string>|null $attrToDb The attribute of each field
-     * @return $this
      * @throws Exception
      */
     public function setFilter(array $attrFilterArray, ?array $attrToDb = null, ?string $bind = null, ?string $joinType = null): static
@@ -198,18 +192,16 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      * @param array{alias?: string, attribute?: string, bind?: string, joinType?: string, storeId?: int|string|null} $joinAttr
      * @throws Exception
      */
-    public function setJoinAttr($joinAttr): void
+    public function setJoinAttr(array $joinAttr): void
     {
-        if (is_array($joinAttr)) {
-            $joinArrAttr = [];
-            $joinArrAttr['attribute'] = $joinAttr['attribute'] ?? null;
-            $joinArrAttr['alias'] = isset($joinAttr['attribute']) ? str_replace('/', '_', $joinAttr['attribute']) : null;
-            $joinArrAttr['bind'] = $joinAttr['bind'] ?? null;
-            $joinArrAttr['joinType'] = $joinAttr['joinType'] ?? null;
-            $storeId = $joinAttr['storeId'] ?? $this->getStoreId();
-            $joinArrAttr['storeId'] = $storeId === null ? null : (int) $storeId;
-            $this->_joinAttr[] = $joinArrAttr;
-        }
+        $joinArrAttr = [];
+        $joinArrAttr['attribute'] = $joinAttr['attribute'] ?? null;
+        $joinArrAttr['alias'] = isset($joinAttr['attribute']) ? str_replace('/', '_', $joinAttr['attribute']) : null;
+        $joinArrAttr['bind'] = $joinAttr['bind'] ?? null;
+        $joinArrAttr['joinType'] = $joinAttr['joinType'] ?? null;
+        $storeId = $joinAttr['storeId'] ?? $this->getStoreId();
+        $joinArrAttr['storeId'] = $storeId === null ? null : (int) $storeId;
+        $this->_joinAttr[] = $joinArrAttr;
     }
 
     /**
@@ -231,11 +223,9 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
      *         ]
      *     NOTE: Optional key must be have NULL at least
      */
-    public function setJoinField($joinField): void
+    public function setJoinField(array $joinField): void
     {
-        if (is_array($joinField)) {
-            $this->_joinField[] = $joinField;
-        }
+        $this->_joinField[] = $joinField;
     }
 
     /**
@@ -301,12 +291,9 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     }
 
     /**
-     * Retrieve collection for load
-     *
-     * @param string $entityType
      * @return Mage_Eav_Model_Entity_Collection_Abstract|false
      */
-    protected function _getCollectionForLoad($entityType)
+    protected function _getCollectionForLoad(?string $entityType): false|object
     {
         return Mage::getResourceModel($entityType . '_collection');
     }

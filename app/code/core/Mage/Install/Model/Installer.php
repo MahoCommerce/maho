@@ -8,6 +8,8 @@
  * @package Mage_Install
  */
 
+declare(strict_types=1);
+
 class Mage_Install_Model_Installer extends Maho\DataObject
 {
     /**
@@ -28,11 +30,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
         return Mage::isInstalled();
     }
 
-    /**
-     * Get data model
-     *
-     * @return Mage_Install_Model_Session|Mage_Install_Model_Installer_Data
-     */
     public function getDataModel(): \Mage_Install_Model_Session|\Mage_Install_Model_Installer_Data|null
     {
         if (is_null($this->_dataModel)) {
@@ -45,7 +42,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
      * Set data model to store data between installation steps
      *
      * @param Mage_Install_Model_Session|Mage_Install_Model_Installer_Data $model
-     * @return $this
      */
     public function setDataModel(Maho\DataObject $model): static
     {
@@ -72,10 +68,8 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Retrieve server checking result status
-     *
-     * @return bool
      */
-    public function getServerCheckStatus()
+    public function getServerCheckStatus(): ?bool
     {
         $status = $this->getData('server_check_status');
         $status ??= $this->checkServer();
@@ -101,8 +95,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
 
     /**
      * Database installation
-     *
-     * @return $this
      */
     public function installDb(): static
     {

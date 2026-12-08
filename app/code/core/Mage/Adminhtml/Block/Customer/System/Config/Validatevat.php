@@ -12,8 +12,6 @@ class Mage_Adminhtml_Block_Customer_System_Config_Validatevat extends Mage_Admin
 {
     /**
      * Set template to itself
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -27,11 +25,9 @@ class Mage_Adminhtml_Block_Customer_System_Config_Validatevat extends Mage_Admin
 
     /**
      * Unset some non-related element parameters
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $element->unsScope()->unsCanUseWebsiteValue()->unsCanUseDefaultValue();
         return parent::render($element);
@@ -39,11 +35,9 @@ class Mage_Adminhtml_Block_Customer_System_Config_Validatevat extends Mage_Admin
 
     /**
      * Get the button and scripts contents
-     *
-     * @return string
      */
     #[\Override]
-    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element)
+    protected function _getElementHtml(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $originalData = $element->getOriginalData();
         $this->addData([

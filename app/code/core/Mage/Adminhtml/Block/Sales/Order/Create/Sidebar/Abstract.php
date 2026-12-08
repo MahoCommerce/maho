@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @template TItem of \Maho\DataObject = \Maho\DataObject
  */
@@ -58,30 +60,25 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
      * Retrieve item identifier of block item
      *
      * @param   TItem $item
-     * @return  int
      */
-    public function getItemId($item)
+    public function getItemId(Maho\DataObject $item): ?int
     {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**
      * Retrieve product identifier linked with item
      *
      * @param   TItem $item
-     * @return  int
      */
-    public function getProductId($item)
+    public function getProductId(Maho\DataObject $item): ?int
     {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 
-    /**
-     * Retrieve item count
-     *
-     * @return int
-     */
-    public function getItemCount()
+    public function getItemCount(): ?int
     {
         $count = $this->getData('item_count');
         if (is_null($count)) {
@@ -92,8 +89,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
     }
 
     /**
-     * Retrieve all items
-     *
      * @return array<array-key, \Maho\DataObject>
      */
     public function getItems(): array
@@ -138,11 +133,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
     }
 
     /**
-     * Retrieve item collection
-     *
-     * @return mixed
+     * @return \Maho\Data\Collection<TItem>|array<TItem>|false
      */
-    public function getItemCollection()
+    public function getItemCollection(): \Maho\Data\Collection|array|false
     {
         return false;
     }

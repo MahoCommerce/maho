@@ -30,7 +30,7 @@ function checkoutOnepagePost(Mage_Sales_Model_Quote $quote, string $action, arra
     Mage::app()->setRequest($request);
     $controller = new class ($request, new Mage_Core_Controller_Response_Http()) extends Mage_Checkout_OnepageController {
         #[\Override]
-        public function loadLayout($handles = null, $generateBlocks = true, $generateXml = true)
+        public function loadLayout($handles = null, $generateBlocks = true, $generateXml = true): static
         {
             return $this;
         }
@@ -54,7 +54,7 @@ function checkoutOnepagePost(Mage_Sales_Model_Quote $quote, string $action, arra
         }
 
         #[\Override]
-        protected function _getReviewHtml()
+        protected function _getReviewHtml(): string
         {
             return '';
         }

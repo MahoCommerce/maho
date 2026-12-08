@@ -41,10 +41,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Entity adapter.
-     *
-     * @var Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    protected $_entityAdapter;
+    protected ?Mage_ImportExport_Model_Import_Entity_Abstract $_entityAdapter = null;
 
     /**
      * Entity invalidated indexes.
@@ -63,9 +61,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * Create instance of entity adapter and returns it.
      *
      * @throws Mage_Core_Exception
-     * @return Mage_ImportExport_Model_Import_Entity_Abstract
      */
-    protected function _getEntityAdapter()
+    protected function _getEntityAdapter(): Mage_ImportExport_Model_Import_Entity_Abstract
     {
         if (!$this->_entityAdapter) {
             $validTypes = Mage_ImportExport_Model_Config::getModels(self::CONFIG_KEY_ENTITIES);
@@ -108,8 +105,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     }
 
     /**
-     * Returns source adapter object.
-     *
      * @param string|ArraySource $source Full path to source file or array data
      */
     protected function _getSourceAdapter(string|array $source): Mage_ImportExport_Model_Import_Adapter_Abstract
@@ -122,8 +117,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     }
 
     /**
-     * Return operation result messages
-     *
      * @return list<string>
      */
     public function getOperationResultMessages(bool $validationResult): array
@@ -166,10 +159,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Get attribute type for upcoming validation.
-     *
-     * @return string
      */
-    public static function getAttributeType(Mage_Eav_Model_Entity_Attribute $attribute)
+    public static function getAttributeType(Mage_Eav_Model_Entity_Attribute $attribute): ?string
     {
         if ($attribute->usesSource()) {
             return $attribute->getFrontendInput() == 'multiselect'
@@ -205,9 +196,8 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
      * Override standard entity getter.
      *
      * @throw Mage_Core_Exception
-     * @return string
      */
-    public function getEntity()
+    public function getEntity(): ?string
     {
         if (empty($this->_data['entity'])) {
             Mage::throwException(Mage::helper('importexport')->__('Entity is unknown'));
@@ -233,17 +223,11 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
         return $this->_getEntityAdapter()->getErrorsCount();
     }
 
-    /**
-     * Returns error limit value.
-     */
     public function getErrorsLimit(): int
     {
         return $this->_getEntityAdapter()->getErrorsLimit();
     }
 
-    /**
-     * Returns invalid rows count.
-     */
     public function getInvalidRowsCount(): int
     {
         return $this->_getEntityAdapter()->getInvalidRowsCount();
@@ -470,8 +454,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
 
     /**
      * Invalidate indexes by process codes.
-     *
-     * @return $this
      */
     public function invalidateIndex(): static
     {

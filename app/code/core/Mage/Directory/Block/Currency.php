@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
 {
     /**
@@ -26,7 +28,7 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
      *
      * @return array<string, string>
      */
-    public function getCurrencies()
+    public function getCurrencies(): ?array
     {
         $currencies = $this->getData('currencies');
         if (is_null($currencies)) {
@@ -53,21 +55,14 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
     }
 
     /**
-     * Return URL for specified currency to switch
-     *
      * @param string $code Currency code
      */
-    public function getSwitchCurrencyUrl($code): string
+    public function getSwitchCurrencyUrl(string $code): string
     {
         return Mage::helper('directory/url')->getSwitchCurrencyUrl(['currency' => $code]);
     }
 
-    /**
-     * Retrieve Current Currency code
-     *
-     * @return string
-     */
-    public function getCurrentCurrencyCode()
+    public function getCurrentCurrencyCode(): ?string
     {
         if (is_null($this->_getData('current_currency_code'))) {
             $this->setData('current_currency_code', Mage::app()->getStore()->getCurrentCurrencyCode());

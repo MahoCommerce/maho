@@ -67,9 +67,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Return Attribute instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Eav_Model_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): ?Mage_Eav_Model_Attribute
     {
         if (!$this->_attribite) {
             Mage::throwException(Mage::helper('eav')->__('Attribute object is undefined'));
@@ -77,12 +76,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
         return $this->_attribite;
     }
 
-    /**
-     * Set Request scope
-     *
-     * @param string $scope
-     * @return $this
-     */
     public function setRequestScope(?string $scope): static
     {
         $this->_requestScope = $scope;
@@ -92,8 +85,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Set scope visibility
      * Search value only in scope or search value in scope and global
-     *
-     * @return $this
      */
     public function setRequestScopeOnly(bool $flag): static
     {
@@ -103,8 +94,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set entity instance
-     *
-     * @return $this
      */
     public function setEntity(Mage_Core_Model_Abstract $entity): static
     {
@@ -114,10 +103,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Returns entity instance
-     *
-     * @return Mage_Core_Model_Abstract
      */
-    public function getEntity()
+    public function getEntity(): Mage_Core_Model_Abstract
     {
         if (!$this->_entity) {
             Mage::throwException(Mage::helper('eav')->__('Entity object is undefined'));
@@ -129,7 +116,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      * Set array of full extracted data
      *
      * @param array<string, mixed> $data The data of the entity, which the conditions of the attributes read
-     * @return $this
      */
     public function setExtractedData(array $data): static
     {
@@ -137,12 +123,7 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
         return $this;
     }
 
-    /**
-     * Return extracted data
-     *
-     * @return mixed
-     */
-    public function getExtractedData(?string $index = null)
+    public function getExtractedData(?string $index = null): mixed
     {
         if (!is_null($index)) {
             return $this->_extractedData[$index] ?? null;
@@ -194,11 +175,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Apply attribute input filter to value
-     *
-     * @param string $value
-     * @return false|string
      */
-    protected function _applyInputFilter($value)
+    protected function _applyInputFilter(false|string|null $value): false|string|null
     {
         if ($value === false) {
             return false;
@@ -214,10 +192,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Return Data Form Input/Output Filter
-     *
-     * @return \Maho\Data\Form\Filter\FilterInterface|false
      */
-    protected function _getFormFilter()
+    protected function _getFormFilter(): \Maho\Data\Form\Filter\FilterInterface|false
     {
         $filterCode = $this->getAttribute()->getInputFilter();
         if ($filterCode) {
@@ -234,10 +210,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Get/Set/Reset date filter format
-     *
-     * @return $this|string
      */
-    protected function _dateFilterFormat(false|string|null $format = null)
+    protected function _dateFilterFormat(false|string|null $format = null): static|string
     {
         if (is_null($format)) {
             $this->_dateFilterFormat ??= Mage_Core_Model_Locale::FORMAT_TYPE_SHORT;
@@ -255,11 +229,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Apply attribute output filter to value
-     *
-     * @param string $value
-     * @return string
      */
-    protected function _applyOutputFilter($value)
+    protected function _applyOutputFilter(?string $value): ?string
     {
         $filter = $this->_getFormFilter();
         if ($filter) {
@@ -272,10 +243,9 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     /**
      * Validate value by attribute input validation rule
      *
-     * @param string $value
      * @return list<string>|true
      */
-    protected function _validateInputRule($value): array|true
+    protected function _validateInputRule(?string $value): array|true
     {
         // skip validate empty value
         if (empty($value)) {
@@ -345,8 +315,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Set is AJAX Request flag
-     *
-     * @return $this
      */
     public function setIsAjaxRequest(bool $flag = true): static
     {
@@ -354,9 +322,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
         return $this;
     }
 
-    /**
-     * Return is AJAX Request
-     */
     public function getIsAjaxRequest(): bool
     {
         return $this->_isAjax;
@@ -364,10 +329,8 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
 
     /**
      * Return Original Attribute value from Request
-     *
-     * @return mixed
      */
-    protected function _getRequestValue(Mage_Core_Controller_Request_Http $request)
+    protected function _getRequestValue(Mage_Core_Controller_Request_Http $request): mixed
     {
         $attrCode  = $this->getAttribute()->getAttributeCode();
         if ($this->_requestScope) {
@@ -397,38 +360,33 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
      *
      * @return InputValue
      */
-    abstract public function extractValue(Mage_Core_Controller_Request_Http $request);
+    abstract public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null;
 
     /**
-     * Validate data
-     *
      * @param InputValue $value
      * @throws Mage_Core_Exception
      * @return true|list<string>
      */
-    abstract public function validateValue($value): true|array;
+    abstract public function validateValue(array|bool|float|int|string|null $value): true|array;
 
     /**
      * Export attribute value to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
-    abstract public function compactValue($value);
+    abstract public function compactValue(array|bool|float|int|string|null $value): static;
 
     /**
      * Restore attribute value from SESSION to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
-    abstract public function restoreValue($value): static;
+    abstract public function restoreValue(array|bool|float|int|string|null $value): static;
 
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
      * @return OutputValue
      */
-    abstract public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT);
+    abstract public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null;
 }

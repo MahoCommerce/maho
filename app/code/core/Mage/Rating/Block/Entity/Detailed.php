@@ -19,14 +19,13 @@ class Mage_Rating_Block_Entity_Detailed extends Mage_Core_Block_Template
     }
 
     /**
-     * @return string
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
-        $entityId = Mage::app()->getRequest()->getParam('id');
-        if ((int) $entityId <= 0) {
+        $entityId = (int) Mage::app()->getRequest()->getParam('id');
+        if ($entityId <= 0) {
             return '';
         }
 
@@ -45,9 +44,7 @@ class Mage_Rating_Block_Entity_Detailed extends Mage_Core_Block_Template
             ->addRatingPerStoreName(Mage::app()->getStore()->getId())
             ->load();
 
-        if ($entityId) {
-            $ratingCollection->addEntitySummaryToItem($entityId, Mage::app()->getStore()->getId());
-        }
+        $ratingCollection->addEntitySummaryToItem($entityId, Mage::app()->getStore()->getId());
 
         $this->assign('collection', $ratingCollection);
         return parent::_toHtml();

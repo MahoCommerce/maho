@@ -22,10 +22,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Grouped extends Mage_Checkout_Block
 
     /**
      * Get item grouped product
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getGroupedProduct()
+    public function getGroupedProduct(): ?Mage_Catalog_Model_Product
     {
         $option = $this->getItem()->getOptionByCode('product_type');
         if ($option) {
@@ -57,11 +55,9 @@ class Mage_Checkout_Block_Cart_Item_Renderer_Grouped extends Mage_Checkout_Block
      * Prepare item html
      *
      * This method uses renderer for real product type
-     *
-     * @return string
      */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $renderer = $this->getRenderedBlock()->getItemRenderer($this->getItem()->getRealProductType());
         $renderer->setItem($this->getItem());

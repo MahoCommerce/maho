@@ -28,7 +28,7 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_EntityName ex
     }
 
     #[\Override]
-    public function renderExport(\Maho\DataObject $row)
+    public function renderExport(\Maho\DataObject $row): string
     {
         $entityName = $row->getData($this->getColumn()->getIndex());
 
@@ -37,6 +37,6 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_EntityName ex
         }
 
         // Return plain text for CSV export - replace line breaks with spaces
-        return str_replace(["\n", "\r"], ' ', $entityName);
+        return str_replace(["\n", "\r"], ' ', (string) $entityName);
     }
 }

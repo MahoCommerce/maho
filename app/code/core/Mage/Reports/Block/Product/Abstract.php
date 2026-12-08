@@ -24,10 +24,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Product Index Collection
-     *
-     * @var Mage_Reports_Model_Resource_Product_Index_Collection_Abstract|null
      */
-    protected $_collection;
+    protected ?Mage_Reports_Model_Resource_Product_Index_Collection_Abstract $_collection = null;
 
     /**
      * Defines whether specified products ids order should be used
@@ -40,15 +38,10 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     #[\Override]
     protected int $_defaultColumnCount = 5;
 
-    /**
-     * Retrieve page size
-     *
-     * @return int
-     */
-    public function getPageSize()
+    public function getPageSize(): int
     {
         if ($this->hasData('page_size')) {
-            return $this->getData('page_size');
+            return (int) $this->getData('page_size');
         }
         return 5;
     }
@@ -87,20 +80,16 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Public method for retrieve Product Index model
-     *
-     * @return Mage_Reports_Model_Product_Index_Abstract
      */
-    public function getModel()
+    public function getModel(): ?Mage_Reports_Model_Product_Index_Abstract
     {
         return $this->_getModel();
     }
 
     /**
      * Retrieve Index Product Collection
-     *
-     * @return Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
      */
-    public function getItemsCollection()
+    public function getItemsCollection(): Mage_Reports_Model_Resource_Product_Index_Collection_Abstract
     {
         if (is_null($this->_collection)) {
             $attributes = Mage::getSingleton('catalog/config')->getProductAttributes();
@@ -148,10 +137,8 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
 
     /**
      * Retrieve count of product index items
-     *
-     * @return int
      */
-    public function getCount()
+    public function getCount(): int
     {
         if (!$this->_getModel()->getCount()) {
             return 0;

@@ -20,7 +20,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * @return InputValue
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request)
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null
     {
         $value = $this->_getRequestValue($request);
         return $this->_applyInputFilter($value);
@@ -34,7 +34,7 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value): true|array
+    public function validateValue(array|string|int|float|bool|null $value): true|array
     {
         $errors     = [];
         $attribute  = $this->getAttribute();
@@ -85,10 +85,9 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * Export attribute value to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     #[\Override]
-    public function compactValue($value)
+    public function compactValue(array|string|int|float|bool|null $value): static
     {
         if ($value !== false) {
             // An empty form field of a numeric attribute holds no value, and a typed setter rejects ''
@@ -104,10 +103,9 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
      * Restore attribute value from SESSION to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     #[\Override]
-    public function restoreValue($value): static
+    public function restoreValue(array|string|int|float|bool|null $value): static
     {
         return $this->compactValue($value);
     }
@@ -115,11 +113,10 @@ class Mage_Eav_Model_Attribute_Data_Text extends Mage_Eav_Model_Attribute_Data_A
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
      * @return OutputValue
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT)
+    public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|false|float|int|string|null
     {
         $value = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());
         $value = $this->_applyOutputFilter($value);

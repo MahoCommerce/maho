@@ -24,18 +24,14 @@ class Mage_Catalog_Block_Product_Send extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * @return string
      * @throws Exception
      */
-    public function getProductId()
+    public function getProductId(): ?string
     {
         return $this->getRequest()->getParam('id');
     }
 
-    /**
-     * @return int
-     */
-    public function getMaxRecipients()
+    public function getMaxRecipients(): ?int
     {
         $sendToFriendModel = Mage::registry('send_to_friend_model');
         return $sendToFriendModel->getMaxRecipients();

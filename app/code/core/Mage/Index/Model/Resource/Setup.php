@@ -12,8 +12,6 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
 {
     /**
      * Apply Index module DB updates and sync indexes declaration
-     *
-     * @return $this
      */
     #[\Override]
     public function applyUpdates(): static
@@ -26,8 +24,6 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
 
     /**
      * Sync indexes declarations in config and in DB
-     *
-     * @return $this
      */
     protected function _syncIndexes(): static
     {
@@ -57,9 +53,7 @@ class Mage_Index_Model_Resource_Setup extends Mage_Core_Model_Resource_Setup
                     'status' => Mage_Index_Model_Process::STATUS_REQUIRE_REINDEX,
                 ];
             }
-            if (method_exists($connection, 'insertArray')) {
-                $connection->insertArray($table, ['indexer_code', 'status'], $insertData);
-            }
+            $connection->insertArray($table, ['indexer_code', 'status'], $insertData);
         }
 
         return $this;

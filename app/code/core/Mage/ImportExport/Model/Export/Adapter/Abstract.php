@@ -14,9 +14,9 @@
 abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 {
     /**
-     * @var resource
+     * @var resource|null
      */
-    protected $_fileHandler;
+    protected mixed $_fileHandler = null;
 
     protected ?string $_delimiter = null;
 
@@ -26,10 +26,8 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Destination file path.
-     *
-     * @var string
      */
-    protected $_destination;
+    protected ?string $_destination = null;
 
     /**
      * Header columns names.
@@ -46,10 +44,10 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
     /**
      * Adapter object constructor.
      *
-     * @param string $destination OPTIONAL Destination file path.
+     * @param string|array<mixed> $destination OPTIONAL Destination file path.
      * @throws Exception
      */
-    final public function __construct($destination = null)
+    final public function __construct(array|string|null $destination = null)
     {
         if (!$destination) {
             $destination = tempnam(sys_get_temp_dir(), 'importexport_');
@@ -90,10 +88,8 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Get contents of export file.
-     *
-     * @return string
      */
-    public function getContents()
+    public function getContents(): false|string
     {
         return file_get_contents($this->_destination);
     }
@@ -144,9 +140,8 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
 
     /**
      * Returns destination path
-     * @return string
      */
-    public function getDestination()
+    public function getDestination(): string
     {
         return $this->_destination;
     }

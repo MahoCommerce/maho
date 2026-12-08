@@ -23,14 +23,14 @@ class Maho_AccessibilityScan_Block_Adminhtml_Dashboard_Grid extends Mage_Adminht
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $this->setCollection(Mage::getResourceModel('accessibilityscan/scan_collection'));
         return parent::_prepareCollection();
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $helper = Mage::helper('accessibilityscan');
 

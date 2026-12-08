@@ -12,11 +12,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Region extends Mage_Adminhtml_
 {
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory|null
      */
     #[\Override]
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, ...<string, mixed>} $args
@@ -29,11 +27,9 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Region extends Mage_Adminhtml_
 
     /**
      * Output the region element and javasctipt that makes it dependent from country element
-     *
-     * @return string
      */
     #[\Override]
-    public function render(\Maho\Data\Form\Element\AbstractElement $element)
+    public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $country = $element->getForm()->getElement('country_id');
         if (is_null($country)) {

@@ -29,9 +29,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Custom path to download attached file
-     * @var string
      */
-    protected $_customOptionDownloadUrl = 'wishlist/index/downloadCustomOption';
+    protected string $_customOptionDownloadUrl = 'wishlist/index/downloadCustomOption';
 
     /**
      * Prefix of model events names
@@ -82,11 +81,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Set quantity. If quantity is less than 0 - set it to 1
-     *
-     * @param float $qty
-     * @return $this
      */
-    public function setQty($qty): static
+    public function setQty(?float $qty): static
     {
         $this->setData('qty', ($qty >= 0) ? $qty : 1);
         return $this;
@@ -125,8 +121,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Register option code
-     *
-     * @return  $this
      */
     protected function _addOptionCode(Mage_Wishlist_Model_Item_Option $option): static
     {
@@ -141,11 +135,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Checks that item model has data changes.
      * Call save item options if model isn't need to save in DB
-     *
-     * @return bool
      */
     #[\Override]
-    protected function _hasModelChanged()
+    protected function _hasModelChanged(): bool
     {
         if (!$this->hasDataChanges()) {
             return false;
@@ -154,11 +146,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
         return $this->_getResource()->hasDataChanged($this);
     }
 
-    /**
-     * Save item options
-     *
-     * @return $this
-     */
     protected function _saveItemOptions(): static
     {
         foreach ($this->_options as $index => $option) {
@@ -199,7 +186,7 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Save item options after item saved
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $this->_saveItemOptions();
         return parent::_afterSave();
@@ -224,8 +211,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Check required data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -266,10 +251,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
      * Retrieve item product instance
      *
      * @throws Mage_Core_Exception
-     * @return Mage_Catalog_Model_Product
      */
     #[\Override]
-    public function getProduct()
+    public function getProduct(): Mage_Catalog_Model_Product
     {
         $product = $this->_getData('product');
         if (is_null($product)) {
@@ -379,10 +363,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
     /**
      * Set buy request - object, holding request received from
      * product view page with keys and options for configured product
-     * @param \Maho\DataObject $buyRequest
-     * @return $this
      */
-    public function setBuyRequest($buyRequest): static
+    public function setBuyRequest(Maho\DataObject $buyRequest): static
     {
         $buyRequest->setId($this->getId());
         $request = Mage::helper('core')->jsonEncode($buyRequest->getData());
@@ -392,11 +374,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Check product representation in item
-     *
-     * @param   Mage_Catalog_Model_Product $product
-     * @param \Maho\DataObject $buyRequest
      */
-    public function isRepresent($product, $buyRequest): bool
+    public function isRepresent(Mage_Catalog_Model_Product $product, ?\Maho\DataObject $buyRequest): bool
     {
         if ($this->getProductId() != $product->getId()) {
             return false;
@@ -535,8 +514,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      *Remove option from item options
-     *
-     * @return $this
      */
     public function removeOption(string $code): static
     {
@@ -549,12 +526,9 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Get item option by code
-     *
-     * @param   string $code
-     * @return  Mage_Wishlist_Model_Item_Option|null
      */
     #[\Override]
-    public function getOptionByCode($code)
+    public function getOptionByCode(string $code): ?Mage_Wishlist_Model_Item_Option
     {
         if (isset($this->_optionsByCode[$code]) && !$this->_optionsByCode[$code]->isDeleted()) {
             return $this->_optionsByCode[$code];
@@ -578,9 +552,8 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
 
     /**
      * Sets custom option download url
-     * @param string $url
      */
-    public function setCustomDownloadUrl($url): void
+    public function setCustomDownloadUrl(string $url): void
     {
         $this->_customOptionDownloadUrl = $url;
     }

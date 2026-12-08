@@ -92,8 +92,6 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
      *
      * Uses a subquery instead of GROUP BY to stay compatible with
      * ONLY_FULL_GROUP_BY (MySQL strict mode) and PostgreSQL.
-     *
-     * @return $this
      */
     public function showCustomersOnly(): static
     {
@@ -115,7 +113,7 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
      * @param list<string>|string|null $fieldName
      */
     #[\Override]
-    public function addFieldToFilter($fieldName, $condition = null)
+    public function addFieldToFilter(array|string|null $fieldName, array|string|int|null $condition = null): static
     {
         if ($fieldName == 'type' && is_array($condition) && isset($condition['eq'])) {
             $fieldName = 'customer_id';
@@ -130,24 +128,14 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Return field with table prefix
-     *
-     * @param string $fieldName
-     * @return string
      */
-    protected function _getFieldMap($fieldName)
+    protected function _getFieldMap(string $fieldName): string
     {
         return $this->_fieldMap[$fieldName] ?? ('main_table.' . $fieldName);
     }
 
-    /**
-     * Load data
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
-     */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;

@@ -34,22 +34,13 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
         }
     }
 
-    /**
-     * Tag ID getter
-     *
-     * @return int
-     */
-    protected function _getTagId()
+    protected function _getTagId(): ?int
     {
-        return $this->_currentTagModel->getId();
+        $id = $this->_currentTagModel->getId();
+        return $id === null ? null : (int) $id;
     }
 
-    /**
-     * Store getter
-     *
-     * @return Mage_Core_Model_Store
-     */
-    protected function _getStore()
+    protected function _getStore(): ?Mage_Core_Model_Store
     {
         $storeId = (int) $this->getRequest()->getParam('store', 0);
         return Mage::app()->getStore($storeId);
@@ -80,8 +71,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
 
     /**
      * Retrieve Products Collection
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -122,7 +111,7 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('in_products', [
             'header_css_class'  => 'a-center',
@@ -243,9 +232,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
         return array_values(array_map(intval(...), array_filter($products, is_string(...))));
     }
 
-    /**
-     * Retrieve Grid Url
-     */
     #[\Override]
     public function getGridUrl(): string
     {
@@ -253,8 +239,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Retrieve related products
-     *
      * @return list<int>
      */
     public function getRelatedProducts(): array

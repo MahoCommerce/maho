@@ -30,17 +30,13 @@ class Dbp extends Tree
 
     /**
      * DB connection
-     *
-     * @var AdapterInterface
      */
-    protected $_conn;
+    protected ?AdapterInterface $_conn = null;
 
     /**
      * Data table name
-     *
-     * @var string
      */
-    protected $_table;
+    protected ?string $_table = null;
 
     protected bool $_loaded = false;
 
@@ -51,10 +47,8 @@ class Dbp extends Tree
 
     /**
      * Tree ctructure field names
-     *
-     * @var string
      */
-    protected $_idField;
+    protected ?string $_idField = null;
     protected ?string $_pathField = null;
     protected ?string $_orderField = null;
     protected ?string $_levelField = null;
@@ -69,11 +63,9 @@ class Dbp extends Tree
      *      self::LEVEL_FIELD    => string
      * )
      *
-     * @param AdapterInterface $connection
-     * @param string $table
      * @param array<string, string> $fields
      */
-    public function __construct($connection, $table, $fields)
+    public function __construct(AdapterInterface|false $connection, string $table, array $fields)
     {
         parent::__construct();
 
@@ -97,25 +89,16 @@ class Dbp extends Tree
         $this->_orderField  = $fields[self::ORDER_FIELD];
         $this->_levelField  = $fields[self::LEVEL_FIELD];
 
-        /** @var Select $select */
         $select = $this->_conn->select();
         $this->_select = $select;
         $this->_select->from($this->_table);
     }
 
-    /**
-     * Retrieve current select object
-     *
-     * @return Select
-     */
-    public function getDbSelect()
+    public function getDbSelect(): ?Select
     {
         return $this->_select;
     }
 
-    /**
-     * Set Select object
-     */
     public function setDbSelect(\Maho\Db\Select $select): void
     {
         $this->_select = $select;
@@ -123,12 +106,9 @@ class Dbp extends Tree
 
     /**
      * Load tree
-     *
-     * @param int|Node $parentNode
-     * @param int $recursionLevel
      */
     #[\Override]
-    public function load($parentNode = null, $recursionLevel = 0): static
+    public function load(?\Maho\Data\Tree\Node $parentNode = null, ?int $recursionLevel = 0): static
     {
         if (!$this->_loaded) {
             $startLevel = 1;
@@ -137,19 +117,6 @@ class Dbp extends Tree
             if ($parentNode instanceof Node) {
                 $parentPath = $parentNode->getData($this->_pathField);
                 $startLevel = $parentNode->getData($this->_levelField);
-            } elseif (is_numeric($parentNode)) {
-                $select = $this->_conn->select()
-                    ->from($this->_table, [$this->_pathField, $this->_levelField])
-                    ->where("{$this->_idField} = ?", $parentNode);
-                $parent = $this->_conn->fetchRow($select);
-
-                $startLevel = $parent[$this->_levelField];
-                $parentPath = $parent[$this->_pathField];
-                $parentNode = null;
-            } elseif (is_string($parentNode)) {
-                $parentPath = $parentNode;
-                $startLevel = count(explode('/', $parentPath)) - 1;
-                $parentNode = null;
             }
 
             $select = clone $this->_select;
@@ -185,9 +152,8 @@ class Dbp extends Tree
 
     /**
      * @param Node|array<array-key, list<array<string, mixed>>> $children
-     * @param string $path
      */
-    public function addChildNodes(Node|array $children, $path, ?Node $parentNode, int $level = 0): void
+    public function addChildNodes(Node|array $children, ?string $path, ?Node $parentNode, int $level = 0): void
     {
         if (isset($children[$path])) {
             foreach ($children[$path] as $child) {
@@ -216,42 +182,26 @@ class Dbp extends Tree
         }
     }
 
-    /**
-     * @param int|string $nodeId
-     */
     #[\Override]
-    public function loadNode($nodeId): Node
+    public function loadNode(int $nodeId): Node
     {
         $select = clone $this->_select;
-        if (is_numeric($nodeId)) {
-            $condField = $this->_conn->quoteIdentifier([$this->_table, $this->_idField]);
-        } else {
-            $condField = $this->_conn->quoteIdentifier([$this->_table, $this->_pathField]);
-        }
+        $condField = $this->_conn->quoteIdentifier([$this->_table, $this->_idField]);
 
         $select->where("{$condField} = ?", $nodeId);
 
-        $node = new Node($this->_conn->fetchRow($select), $this->_idField, $this);
+        $node = new Node($this->_conn->fetchRow($select) ?: [], $this->_idField, $this);
         $this->addNode($node);
         return $node;
     }
 
     /**
-     * @param Node $node
-     * @param bool $recursive
-     * @param list<mixed> $result
-     * @return list<mixed>
+     * @param list<int|string|null> $result
+     * @return list<int|string|null>
      */
     #[\Override]
-    public function getChildren($node, $recursive = true, $result = []): array
+    public function getChildren(\Maho\Data\Tree\Node $node, bool $recursive = true, array $result = []): array
     {
-        if (is_numeric($node)) {
-            $node = $this->getNodeById($node);
-        }
-        if (!$node) {
-            return $result;
-        }
-
         foreach ($node->getChildren() as $child) {
             if ($recursive) {
                 if ($child->getChildren()) {
@@ -267,7 +217,6 @@ class Dbp extends Tree
      * Move tree node
      *
      * @todo Use adapter for generate conditions
-     * @param Node $prevNode
      */
     public function move(Node|\Maho\DataObject $node, Node $newParent, ?Node $prevNode = null): void
     {
@@ -352,9 +301,8 @@ class Dbp extends Tree
 
     /**
      * @param Node|array<array-key, list<array<string, mixed>>> $children
-     * @param string $path
      */
-    protected function _addChildNodes(Node|array $children, $path, Node $parentNode, bool $withChildren = false, int $level = 0): void
+    protected function _addChildNodes(Node|array $children, ?string $path, Node $parentNode, bool $withChildren = false, int $level = 0): void
     {
         if (isset($children[$path])) {
             foreach ($children[$path] as $child) {

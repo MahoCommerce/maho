@@ -23,7 +23,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'back_button',
@@ -175,8 +175,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Return edit flag for block
-     *
-     * @return int|string
      */
     public function getEditMode(): int|string|null
     {
@@ -233,10 +231,8 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Retrieve email template model
-     *
-     * @return Mage_Core_Model_Email_Template
      */
-    public function getEmailTemplate()
+    public function getEmailTemplate(): ?Mage_Core_Model_Email_Template
     {
         return Mage::registry('current_email_template');
     }
@@ -328,11 +324,9 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
                     switch ($pathData['scope']) {
                         case 'stores':
                             $store = Mage::app()->getStore($pathData['scope_id']);
-                            if ($store) {
-                                $urlParams['website'] = $store->getWebsite()->getCode();
-                                $urlParams['store'] = $store->getCode();
-                                $scopeLabel = $store->getWebsite()->getName() . '/' . $store->getName();
-                            }
+                            $urlParams['website'] = $store->getWebsite()->getCode();
+                            $urlParams['store'] = $store->getCode();
+                            $scopeLabel = $store->getWebsite()->getName() . '/' . $store->getName();
                             break;
                         case 'websites':
                             $website = Mage::app()->getWebsite($pathData['scope_id']);
@@ -365,8 +359,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit extends Mage_Adminhtml_Blo
 
     /**
      * Return original template code of current template
-     *
-     * @return string
      */
     public function getOrigTemplateCode(): ?string
     {

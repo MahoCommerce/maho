@@ -32,7 +32,7 @@ class Maho_Blog_Block_Adminhtml_Category_Edit extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         if (Mage::registry('blog_category')->getId()) {
             return Mage::helper('blog')->__("Edit Category '%s'", $this->escapeHtml(Mage::registry('blog_category')->getName()));

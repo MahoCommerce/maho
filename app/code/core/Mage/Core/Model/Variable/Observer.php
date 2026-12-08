@@ -12,8 +12,6 @@ class Mage_Core_Model_Variable_Observer
 {
     /**
      * Add variable wysiwyg plugin config
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('cms_wysiwyg_config_prepare', area: 'adminhtml')]
     public function prepareWysiwygPluginConfig(\Maho\Event\Observer $observer): static

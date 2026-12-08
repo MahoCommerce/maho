@@ -40,8 +40,6 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
 
     /**
      * Add website ids to rules data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -70,10 +68,8 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      * Limit rules collection by specific websites
      *
      * @param int|string|SqlCondition|Mage_Core_Model_Website|null $websiteId
-     *
-     * @return $this
      */
-    public function addWebsiteFilter($websiteId): static
+    public function addWebsiteFilter(Mage_Core_Model_Website|array|int|string|null $websiteId): static
     {
         $entityInfo = $this->_getAssociatedEntityInfo('website');
         if (!$this->getFlag('is_website_table_joined')) {
@@ -98,11 +94,9 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
-     *
-     * @return $this
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null): static
+    public function addFieldToFilter(array|string|null $field, array|string|int|null $condition = null): static
     {
         if ($field == 'website_ids') {
             return $this->addWebsiteFilter($condition);
@@ -130,7 +124,7 @@ abstract class Mage_Rule_Model_Resource_Rule_Collection_Abstract extends Mage_Co
      *
      * @return AssociatedEntityInfo
      */
-    protected function _getAssociatedEntityInfo(string $entityType)
+    protected function _getAssociatedEntityInfo(string $entityType): array
     {
         if (isset($this->_associatedEntitiesMap[$entityType])) {
             return $this->_associatedEntitiesMap[$entityType];

@@ -23,10 +23,8 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Cached result
-     *
-     * @var Mage_Shipping_Model_Rate_Result|null
      */
-    protected $_result = null;
+    protected ?Mage_Shipping_Model_Rate_Result $_result = null;
 
     /**
      * Part of carrier xml config path
@@ -47,8 +45,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Reset cached result
-     *
-     * @return $this
      */
     public function resetResult(): static
     {
@@ -66,8 +62,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Retrieve all methods for supplied shipping data
-     *
-     * @return $this
      */
     public function collectRates(Mage_Shipping_Model_Rate_Request $request): static
     {
@@ -103,13 +97,7 @@ class Mage_Shipping_Model_Shipping
         return $this;
     }
 
-    /**
-     * Collect rates of given carrier
-     *
-     * @param string                           $carrierCode
-     * @return $this
-     */
-    public function collectCarrierRates($carrierCode, Mage_Shipping_Model_Rate_Request $request): static
+    public function collectCarrierRates(?string $carrierCode, Mage_Shipping_Model_Rate_Request $request): static
     {
         $carrier = $this->getCarrierByCode($carrierCode, $request->getStoreId());
         if (!$carrier) {
@@ -330,8 +318,6 @@ class Mage_Shipping_Model_Shipping
     }
 
     /**
-     * Collect rates by address
-     *
      * @param list<string>|string|null $limitCarrier
      */
     public function collectRatesByAddress(\Maho\DataObject $address, array|string|null $limitCarrier = null): static
@@ -361,8 +347,6 @@ class Mage_Shipping_Model_Shipping
 
     /**
      * Set part of carrier xml config path
-     *
-     * @return $this
      */
     public function setCarrierAvailabilityConfigField(string $code = 'active'): static
     {
@@ -370,11 +354,6 @@ class Mage_Shipping_Model_Shipping
         return $this;
     }
 
-    /**
-     * Get carrier by its code
-     *
-     * @return Mage_Shipping_Model_Carrier_Abstract|false
-     */
     public function getCarrierByCode(string $carrierCode, ?int $storeId = null): false|\Mage_Shipping_Model_Carrier_Abstract
     {
         if (!Mage::getStoreConfigFlag('carriers/' . $carrierCode . '/' . $this->_availabilityConfigField, $storeId)) {

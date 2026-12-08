@@ -14,11 +14,9 @@ class Mage_Catalog_Model_Product_Type_Virtual extends Mage_Catalog_Model_Product
 {
     /**
      * Check is virtual product
-     *
-     * @param Mage_Catalog_Model_Product $product
      */
     #[\Override]
-    public function isVirtual($product = null): bool
+    public function isVirtual(?Mage_Catalog_Model_Product $product = null): bool
     {
         return true;
     }

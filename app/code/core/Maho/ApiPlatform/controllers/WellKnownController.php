@@ -18,7 +18,7 @@ class Maho_ApiPlatform_WellKnownController extends Mage_Core_Controller_Front_Ac
      * Agents poll these files, and none of them depends on who is asking.
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->setFlag('', self::FLAG_NO_START_SESSION, true);
         return parent::preDispatch();

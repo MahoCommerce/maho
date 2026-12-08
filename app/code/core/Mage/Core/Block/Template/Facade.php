@@ -21,11 +21,8 @@ class Mage_Core_Block_Template_Facade extends Mage_Core_Block_Template
      *
      * This method is to be used in layout.
      * In layout it can be understood better, than setSomeKeyBlahBlah()
-     *
-     * @param string $key
-     * @param string $value
      */
-    public function setDataByKey($key, $value): void
+    public function setDataByKey(string $key, ?string $value): void
     {
         $this->_data[$key] = $value;
     }

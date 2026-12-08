@@ -64,11 +64,6 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
         return $res;
     }
 
-    /**
-     * Set first store flag
-     *
-     * @return $this
-     */
     public function setFirstStoreFlag(bool $flag = false): static
     {
         $this->_previewFlag = $flag;
@@ -76,7 +71,7 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
     }
 
     #[\Override]
-    protected function _afterLoad()
+    protected function _afterLoad(): static
     {
         if ($this->_previewFlag) {
             $items = $this->getColumnValues('page_id');
@@ -110,13 +105,9 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
     }
 
     /**
-     * Add filter by store
-     *
      * @param int|int[]|Mage_Core_Model_Store $store
-     * @param bool $withAdmin
-     * @return $this
      */
-    public function addStoreFilter($store, $withAdmin = true): static
+    public function addStoreFilter(array|int|Mage_Core_Model_Store|null $store, bool $withAdmin = true): static
     {
         if (!$this->getFlag('store_filter_added')) {
             if ($store instanceof Mage_Core_Model_Store) {

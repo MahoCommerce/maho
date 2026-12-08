@@ -151,7 +151,7 @@ class Mage_Oauth_Model_Server
      * @param Mage_Core_Controller_Request_Http $request OPTIONAL Request object (If not specified - use singleton)
      * @throws Exception
      */
-    public function __construct($request = null)
+    public function __construct(mixed $request = null)
     {
         if (is_object($request)) {
             if (!$request instanceof Mage_Core_Controller_Request_Http) {
@@ -167,7 +167,6 @@ class Mage_Oauth_Model_Server
      * Retrieve protocol and request parameters from request object
      *
      * @link http://tools.ietf.org/html/rfc5849#section-3.5
-     * @return $this
      */
     protected function _fetchParams(): static
     {
@@ -223,8 +222,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Retrieve protocol parameters from query string
-     *
-     * @return $this
      */
     protected function _fetchProtocolParamsFromQuery(): static
     {
@@ -236,9 +233,6 @@ class Mage_Oauth_Model_Server
         return $this;
     }
 
-    /**
-     * Retrieve response object
-     */
     protected function _getResponse(): Mage_Core_Controller_Response_Http
     {
         if ($this->_response === null) {
@@ -247,10 +241,7 @@ class Mage_Oauth_Model_Server
         return $this->_response;
     }
 
-    /**
-     * Initialize consumer
-     */
-    protected function _initConsumer()
+    protected function _initConsumer(): void
     {
         $this->_consumer = Mage::getModel('oauth/consumer');
 
@@ -263,8 +254,6 @@ class Mage_Oauth_Model_Server
 
     /**
      * Load token object, validate it depending on request type, set access data and save
-     *
-     * @return $this
      */
     protected function _initToken(): static
     {
@@ -323,7 +312,6 @@ class Mage_Oauth_Model_Server
      * Extract parameters from sources (GET, FormBody, Authorization header), decode them and validate
      *
      * @param string $requestType Request type - one of REQUEST_... class constant
-     * @return $this
      * @throws Mage_Core_Exception
      */
     protected function _processRequest(string $requestType): static
@@ -358,10 +346,7 @@ class Mage_Oauth_Model_Server
         return $this;
     }
 
-    /**
-     * Save token
-     */
-    protected function _saveToken()
+    protected function _saveToken(): void
     {
         if (self::REQUEST_INITIATE == $this->_requestType) {
             if (self::CALLBACK_ESTABLISHED == $this->_protocolParams['oauth_callback']
@@ -391,7 +376,7 @@ class Mage_Oauth_Model_Server
     /**
      * Check for 'oauth_callback' parameter
      */
-    protected function _validateCallbackUrlParam()
+    protected function _validateCallbackUrlParam(): void
     {
         if (!isset($this->_protocolParams['oauth_callback'])) {
             $this->_throwException('oauth_callback', self::ERR_PARAMETER_ABSENT);
@@ -414,10 +399,9 @@ class Mage_Oauth_Model_Server
     /**
      * Validate nonce request data
      *
-     * @param string $nonce Nonce string
      * @param string|int $timestamp UNIX Timestamp
      */
-    protected function _validateNonce(string $nonce, string|int $timestamp)
+    protected function _validateNonce(string $nonce, string|int $timestamp): void
     {
         $timestamp = (int) $timestamp;
 
@@ -440,7 +424,7 @@ class Mage_Oauth_Model_Server
     /**
      * Validate protocol parameters
      */
-    protected function _validateProtocolParams()
+    protected function _validateProtocolParams(): void
     {
         // validate version if specified
         if (isset($this->_protocolParams['oauth_version']) && $this->_protocolParams['oauth_version'] != '1.0') {
@@ -478,10 +462,7 @@ class Mage_Oauth_Model_Server
         }
     }
 
-    /**
-     * Validate signature
-     */
-    protected function _validateSignature()
+    protected function _validateSignature(): void
     {
         $calculatedSign = $this->_sign(
             array_merge($this->_params, $this->_protocolParams),
@@ -502,10 +483,8 @@ class Mage_Oauth_Model_Server
      *
      * @param array $params All request parameters (including oauth_* parameters)
      * @param string $signatureMethod Signature method (HMAC-SHA1, RSA-SHA1, or PLAINTEXT)
-     * @param string $consumerSecret Consumer secret key
      * @param string|null $tokenSecret Token secret key (optional)
      * @param string|null $method HTTP method (GET, POST, etc.)
-     * @param string|null $url Request URL
      * @return string Generated signature
      */
     protected function _sign(
@@ -532,10 +511,7 @@ class Mage_Oauth_Model_Server
      * Sign using HMAC-SHA1 method
      *
      * @param array $params Request parameters
-     * @param string $consumerSecret Consumer secret
-     * @param string|null $tokenSecret Token secret
      * @param string|null $method HTTP method
-     * @param string|null $url Request URL
      * @param string|null $hashAlgo Hash algorithm (e.g., 'SHA1')
      * @return string Base64-encoded signature
      */
@@ -561,7 +537,6 @@ class Mage_Oauth_Model_Server
      * @param array $params Request parameters
      * @param string $privateKey PEM-encoded private key
      * @param string|null $method HTTP method
-     * @param string|null $url Request URL
      * @param string|null $hashAlgo Hash algorithm (e.g., 'SHA1')
      * @return string Base64-encoded signature
      */
@@ -588,8 +563,6 @@ class Mage_Oauth_Model_Server
     /**
      * Sign using PLAINTEXT method
      *
-     * @param string $consumerSecret Consumer secret
-     * @param string|null $tokenSecret Token secret
      * @return string Signature (consumer_secret&token_secret)
      */
     protected function _signPlaintext(string $consumerSecret, ?string $tokenSecret): string
@@ -604,8 +577,6 @@ class Mage_Oauth_Model_Server
     /**
      * Assemble signing key from consumer and token secrets
      *
-     * @param string $consumerSecret Consumer secret
-     * @param string|null $tokenSecret Token secret
      * @return string Encoded key (consumer_secret&token_secret)
      */
     protected function _assembleSignatureKey(string $consumerSecret, ?string $tokenSecret): string
@@ -623,7 +594,6 @@ class Mage_Oauth_Model_Server
      *
      * @param array $params Request parameters
      * @param string|null $method HTTP method
-     * @param string|null $url Request URL
      * @return string Base signature string (METHOD&URL&PARAMS)
      */
     protected function _getBaseSignatureString(array $params, ?string $method, ?string $url): string
@@ -727,7 +697,7 @@ class Mage_Oauth_Model_Server
     /**
      * Check for 'oauth_token' parameter
      */
-    protected function _validateTokenParam()
+    protected function _validateTokenParam(): void
     {
         if (empty($this->_protocolParams['oauth_token'])) {
             $this->_throwException('oauth_token', self::ERR_PARAMETER_ABSENT);
@@ -743,7 +713,7 @@ class Mage_Oauth_Model_Server
     /**
      * Check for 'oauth_verifier' parameter
      */
-    protected function _validateVerifierParam()
+    protected function _validateVerifierParam(): void
     {
         if (empty($this->_protocolParams['oauth_verifier'])) {
             $this->_throwException('oauth_verifier', self::ERR_PARAMETER_ABSENT);
@@ -872,11 +842,6 @@ class Mage_Oauth_Model_Server
         return 'oauth_problem=' . $errorMsg;
     }
 
-    /**
-     * Set response object
-     *
-     * @return $this
-     */
     public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {
         $this->_response = $response;

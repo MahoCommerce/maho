@@ -25,11 +25,12 @@ describe('Mage_ImportExport_Model_Import_Entity_Product getAffectedEntityIds()',
                 public function seed(array $bunch, array $newSku): void
                 {
                     $this->_newSku = $newSku;
-                    $this->_dataSourceModel = new class ($bunch) {
+                    $this->_dataSourceModel = new class ($bunch) extends Mage_ImportExport_Model_Resource_Import_Data {
                         private bool $served = false;
 
                         public function __construct(private readonly array $bunch) {}
 
+                        #[\Override]
                         public function getNextBunch(): ?array
                         {
                             if ($this->served) {

@@ -49,10 +49,8 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Tax helper
-     *
-     * @var Mage_Tax_Helper_Data
      */
-    protected $_taxHelper;
+    protected ?Mage_Tax_Helper_Data $_taxHelper = null;
 
     /**
      * Initialize resource
@@ -111,8 +109,6 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve Weee tax attribute codes
-     *
      * @return list<string>
      */
     public function getWeeeTaxAttributeCodes(bool $forceEnabled = false): array
@@ -241,8 +237,6 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Get discount percentage for a product
-     *
-     * @return int
      */
     protected function _getDiscountPercentForProduct(Mage_Catalog_Model_Product $product): int|float
     {
@@ -260,8 +254,6 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Update discounts for FPT amounts of all products
-     *
-     * @return $this
      */
     public function updateDiscountPercents(): static
     {
@@ -271,11 +263,8 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
 
     /**
      * Update discounts for FPT amounts base on products condiotion
-     *
-     * @param  mixed $products
-     * @return $this
      */
-    public function updateProductsDiscountPercent($products): static
+    public function updateProductsDiscountPercent(Mage_Catalog_Model_Product|Mage_Catalog_Model_Product_Condition_Interface|int $products): static
     {
         $this->getResource()->updateProductsDiscountPercent($products);
         return $this;

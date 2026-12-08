@@ -10,7 +10,6 @@
 
 /**
  * @phpstan-import-type InputValue from Mage_Eav_Model_Attribute_Data_Abstract
- * @phpstan-import-type OutputValue from Mage_Eav_Model_Attribute_Data_Abstract
  */
 class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_Abstract
 {
@@ -22,10 +21,10 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
     /**
      * Extract data from request and return value
      *
-     * @return InputValue
+     * @return array<int|string, scalar|null>|false
      */
     #[\Override]
-    public function extractValue(Mage_Core_Controller_Request_Http $request)
+    public function extractValue(Mage_Core_Controller_Request_Http $request): array|false
     {
         if ($this->getIsAjaxRequest()) {
             return false;
@@ -81,7 +80,7 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * @param array<int|string, bool|int|string> $value An upload of $_FILES
      * @return list<string>
      */
-    protected function _validateByRules($value): array
+    protected function _validateByRules(array $value): array
     {
         $label  = $this->getAttribute()->getStoreLabel();
         $rules  = $this->getAttribute()->getValidateRules();
@@ -125,14 +124,12 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
     }
 
     /**
-     * Validate data
-     *
      * @param InputValue $value
      * @throws Mage_Core_Exception
      * @return true|list<string>
      */
     #[\Override]
-    public function validateValue($value): true|array
+    public function validateValue(array|string|int|float|bool|null $value): true|array
     {
         if ($this->getIsAjaxRequest()) {
             return true;
@@ -176,11 +173,10 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * Export attribute value to entity model
      *
      * @param InputValue $value
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function compactValue($value): static
+    public function compactValue(array|string|int|float|bool|null $value): static
     {
         if ($this->getIsAjaxRequest()) {
             return $this;
@@ -238,10 +234,9 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
      * Restore attribute value from SESSION to entity model
      *
      * @param InputValue $value
-     * @return $this
      */
     #[\Override]
-    public function restoreValue($value): static
+    public function restoreValue(array|string|int|float|bool|null $value): static
     {
         return $this;
     }
@@ -249,12 +244,11 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
     /**
      * Return formatted attribute value from entity model
      *
-     * @param string $format
-     * @return OutputValue
+     * @return array<int|string, int|string>|string
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function outputValue($format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT)
+    public function outputValue(string $format = Mage_Eav_Model_Attribute_Data::OUTPUT_FORMAT_TEXT): array|string
     {
         $output = '';
         $value  = $this->getEntity()->getData($this->getAttribute()->getAttributeCode());

@@ -36,7 +36,7 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
      *
      * @var string[]
      */
-    protected $_publicActions = [];
+    protected ?array $_publicActions = [];
 
     /**
      * Currently used area
@@ -52,11 +52,9 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Predispatch: should set layout area
-     *
-     * @return $this
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->getLayout()->setArea($this->_currentArea);
 
@@ -134,8 +132,6 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
 
     /**
      * Postdispatch: should set last visited url
-     *
-     * @return $this
      */
     #[\Override]
     public function postDispatch(): static
@@ -161,18 +157,15 @@ class Mage_Core_Controller_Front_Action extends Mage_Core_Controller_Varien_Acti
     /**
      * Declare headers and content file in response for file download
      *
-     * @param string $fileName
-     * @param string|DownloadContent $content
-     * @param string|true $contentType
+     * @param array{type: 'filename', value: string, rm?: bool}|array{type: 'stream', value: resource}|string|null $content
      * @param int|null $contentLength    explicit content length, if strlen($content) isn't applicable
-     * @return $this
      */
     #[\Override]
     protected function _prepareDownloadResponse(
-        $fileName,
-        $content,
-        $contentType = 'application/octet-stream',
-        $contentLength = null,
+        string $fileName,
+        array|string|null $content,
+        string|true $contentType = 'application/octet-stream',
+        ?int $contentLength = null,
     ): static {
         $session = Mage::getSingleton('admin/session');
         if ($session->isFirstPageAfterLogin()) {

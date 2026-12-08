@@ -158,7 +158,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Product type instance
      */
-    protected Mage_Catalog_Model_Product_Type_Abstract|false|null $_typeInstance            = null;
+    protected ?Mage_Catalog_Model_Product_Type_Abstract $_typeInstance            = null;
 
     /**
      * Product type instance as singleton
@@ -199,10 +199,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Flag for get Price function
-     *
-     * @var bool
      */
-    protected $_calculatePrice = true;
+    protected bool $_calculatePrice = true;
 
     protected ?Mage_CatalogInventory_Model_Stock_Item $_stockItem = null;
 
@@ -215,16 +213,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Initialize resources
      */
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->_init('catalog/product');
     }
 
-    /**
-     * Retrieve Store Id
-     *
-     * @return int
-     */
     #[\Override]
     public function getStoreId(): ?int
     {
@@ -313,7 +306,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Validate Product Data
      *
-     * @return $this
      * @throws Mage_Eav_Model_Entity_Attribute_Exception when the backend of an attribute refuses its value
      * @throws Mage_Core_Exception_Input when a date range starts after it ends
      */
@@ -357,12 +349,11 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product name
-     *
-     * @return string|null
      */
-    public function getName()
+    public function getName(): ?string
     {
-        return $this->_getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -414,11 +405,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Set Price calculation flag
-     *
-     * @param bool $calculate
-     * @return $this
      */
-    public function setPriceCalculation($calculate = true): static
+    public function setPriceCalculation(bool $calculate = true): static
     {
         $this->_calculatePrice = $calculate;
         return $this;
@@ -426,36 +414,29 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product type identifier
-     *
-     * @return string|null
      */
-    public function getTypeId()
+    public function getTypeId(): ?string
     {
-        return $this->_getData('type_id');
+        $value = $this->getData('type_id');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * Get product status
-     *
-     * @return int
      */
-    public function getStatus()
+    public function getStatus(): ?int
     {
         if (is_null($this->_getData('status'))) {
             $this->setData('status', Mage_Catalog_Model_Product_Status::STATUS_ENABLED);
         }
-        return $this->_getData('status');
+        $value = $this->getData('status');
+        return $value === null ? null : (int) $value;
     }
 
     /**
-     * Retrieve type instance
-     *
      * Type instance implement type depended logic
-     *
-     * @param  bool $singleton
-     * @return Mage_Catalog_Model_Product_Type_Abstract
      */
-    public function getTypeInstance($singleton = false)
+    public function getTypeInstance(bool $singleton = false): Mage_Catalog_Model_Product_Type_Abstract
     {
         if ($singleton === true) {
             $this->_typeInstanceSingleton ??= Mage::getSingleton('catalog/product_type')
@@ -471,11 +452,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Set type instance for external
      *
-     * @param Mage_Catalog_Model_Product_Type_Abstract $instance  Product type instance
      * @param bool                                     $singleton Whether instance is singleton
-     * @return $this
      */
-    public function setTypeInstance($instance, $singleton = false): static
+    public function setTypeInstance(Mage_Catalog_Model_Product_Type_Abstract $instance, bool $singleton = false): static
     {
         if ($singleton === true) {
             $this->_typeInstanceSingleton = $instance;
@@ -485,9 +464,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve link instance
-     */
     public function getLinkInstance(): Mage_Catalog_Model_Product_Link
     {
         if (!$this->_linkInstance) {
@@ -497,35 +473,28 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve product id by sku
-     *
-     * @param   string $sku
-     * @return  string
+     * Retrieve product id by sku, or false when no product has the sku
      */
-    public function getIdBySku($sku)
+    public function getIdBySku(int|string|null $sku): int|false
     {
-        return $this->_getResource()->getIdBySku($sku);
+        return $sku === null ? false : $this->_getResource()->getIdBySku((string) $sku);
     }
 
     /**
      * Retrieve product category id
-     *
-     * @return int|false
      */
-    public function getCategoryId()
+    public function getCategoryId(): ?int
     {
         if ($category = Mage::registry('current_category')) {
             return $category->getId();
         }
-        return false;
+        return null;
     }
 
     /**
      * Retrieve product category
-     *
-     * @return Mage_Catalog_Model_Category
      */
-    public function getCategory()
+    public function getCategory(): ?Mage_Catalog_Model_Category
     {
         $category = $this->getData('category');
         if (is_null($category) && $this->getCategoryId()) {
@@ -573,10 +542,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve product categories
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCategoryCollection()
+    public function getCategoryCollection(): Mage_Catalog_Model_Resource_Category_Collection
     {
         return $this->_getResource()->getCategoryCollection($this);
     }
@@ -642,10 +609,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return (string) $this->_getData('links_title');
     }
 
-    /**
-     * @return Mage_CatalogInventory_Model_Stock_Item
-     */
-    public function getStockItem()
+    public function getStockItem(): ?Mage_CatalogInventory_Model_Stock_Item
     {
         return $this->_stockItem;
     }
@@ -655,11 +619,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return (bool) $this->_stockItem;
     }
 
-    /**
-     * @param Mage_CatalogInventory_Model_Stock_Item $stockItem
-     * @return $this
-     */
-    public function setStockItem($stockItem): static
+    public function setStockItem(Mage_CatalogInventory_Model_Stock_Item $stockItem): static
     {
         $this->_stockItem = $stockItem;
         return $this;
@@ -671,7 +631,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->validateRecord()->throwIfErrors();
         $this->cleanCache();
@@ -752,7 +712,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Saving product type related data and init index
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         $this->getLinkInstance()->saveProductRelations($this);
         $this->getTypeInstance(true)->save($this);
@@ -771,7 +731,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * Register indexing event before delete product
      */
     #[\Override]
-    protected function _beforeDelete()
+    protected function _beforeDelete(): static
     {
         $this->_protectFromNonAdmin();
         $this->cleanCache();
@@ -796,8 +756,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Load product options if they exists
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -836,10 +794,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get product group price
-     *
-     * @return float
      */
-    public function getGroupPrice()
+    public function getGroupPrice(): ?float
     {
         return $this->getPriceModel()->getGroupPrice($this);
     }
@@ -851,8 +807,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      */
     public function getTierPrice(?float $qty = null): float|array|null
     {
-        $price = $this->getPriceModel()->getTierPrice($qty, $this);
-        return is_string($price) ? (float) $price : $price;
+        return $this->getPriceModel()->getTierPrice($qty, $this);
     }
 
     /**
@@ -887,11 +842,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * This func is equal to magic 'setFinalPrice()', but added as a separate func, because in cart with bundle
      * products it's called very often in Item->getProduct(). So removing chain of magic with more cpu consuming
      * algorithms gives nice optimization boost.
-     *
-     * @param float|null $price Price amount
-     * @return $this
      */
-    public function setFinalPrice($price): static
+    public function setFinalPrice(?float $price): static
     {
         $this->_data['final_price'] = $price;
         return $this;
@@ -903,30 +855,22 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @param double $qty
      * @return double
      */
-    public function getFinalPrice($qty = null)
+    public function getFinalPrice(?float $qty = null): ?float
     {
-        $price = $this->_getData('final_price');
-        return $price ?? $this->getPriceModel()->getFinalPrice($qty, $this);
+        $price = $this->getData('final_price') ?? $this->getPriceModel()->getFinalPrice($qty, $this);
+        return $price === null ? null : (float) $price;
     }
 
-    /**
-     * Returns calculated final price
-     *
-     * @return float|null
-     */
-    public function getCalculatedFinalPrice()
+    public function getCalculatedFinalPrice(): ?float
     {
-        return $this->_getData('calculated_final_price');
+        $value = $this->getData('calculated_final_price');
+        return $value === null ? null : (float) $value;
     }
 
-    /**
-     * Returns minimal price
-     *
-     * @return float
-     */
-    public function getMinimalPrice()
+    public function getMinimalPrice(): ?float
     {
-        return max($this->_getData('minimal_price'), 0);
+        $value = $this->_getData('minimal_price');
+        return $value === null ? null : max((float) $value, 0.0);
     }
 
     /**
@@ -950,22 +894,20 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Returns starting date of the special price
-     *
-     * @return mixed
      */
-    public function getSpecialFromDate()
+    public function getSpecialFromDate(): ?string
     {
-        return $this->_getData('special_from_date');
+        $value = $this->getData('special_from_date');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * Returns end date of the special price
-     *
-     * @return mixed
      */
-    public function getSpecialToDate()
+    public function getSpecialToDate(): ?string
     {
-        return $this->_getData('special_to_date');
+        $value = $this->getData('special_to_date');
+        return $value === null ? null : (string) $value;
     }
 
     /*******************************************************************************
@@ -1006,9 +948,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('related_product_ids') ?? [];
     }
 
-    /**
-     * Retrieve collection related product
-     */
     public function getRelatedProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useRelatedLinks()
@@ -1018,9 +957,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection related link
-     */
     public function getRelatedLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useRelatedLinks()
@@ -1066,9 +1002,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('up_sell_product_ids') ?? [];
     }
 
-    /**
-     * Retrieve collection up sell product
-     */
     public function getUpSellProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useUpSellLinks()
@@ -1078,9 +1011,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection up sell link
-     */
     public function getUpSellLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useUpSellLinks()
@@ -1126,9 +1056,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('cross_sell_product_ids') ?? [];
     }
 
-    /**
-     * Retrieve collection cross sell product
-     */
     public function getCrossSellProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useCrossSellLinks()
@@ -1138,9 +1065,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection cross sell link
-     */
     public function getCrossSellLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useCrossSellLinks()
@@ -1152,9 +1076,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection grouped link
-     */
     public function getGroupedLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useGroupedLinks()
@@ -1188,12 +1109,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('media_attributes') ?? [];
     }
 
-    /**
-     * Retrieve media gallery images
-     *
-     * @return \Maho\Data\Collection
-     */
-    public function getMediaGalleryImages()
+    public function getMediaGalleryImages(): ?Maho\Data\Collection
     {
         $gallery = $this->getMediaGallery();
         if (!$this->hasData('media_gallery_images') && is_array($gallery['images'] ?? null)) {
@@ -1214,8 +1130,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Add image to media gallery
-     *
      * @param string             $file           file path of image in file system
      * @param array<string>|null $mediaAttribute codes of attributes with type 'media_image',
      *                                           leave blank if image should be only in gallery
@@ -1390,8 +1304,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve visible statuses
-     *
      * @return list<int>
      */
     public function getVisibleStatuses(): array
@@ -1408,8 +1320,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve visible in site visibilities
-     *
      * @return list<int>
      */
     public function getVisibleInSiteVisibilities(): array
@@ -1435,11 +1345,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Set is duplicable flag
-     *
-     * @param bool $value
-     * @return $this
      */
-    public function setIsDuplicable($value): static
+    public function setIsDuplicable(bool $value): static
     {
         $this->_isDuplicable = (bool) $value;
         return $this;
@@ -1447,10 +1354,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Check is product available for sale
-     *
-     * @return bool
      */
-    public function isSalable()
+    public function isSalable(): ?bool
     {
         Mage::dispatchEvent('catalog_product_is_salable_before', [
             'product'   => $this,
@@ -1484,17 +1389,16 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Is product salable detecting by product type
-     *
-     * @return bool
      */
-    public function getIsSalable()
+    public function getIsSalable(): ?bool
     {
         $productType = $this->getTypeInstance(true);
         if (method_exists($productType, 'getIsSalable')) {
             return $productType->getIsSalable($this);
         }
         if ($this->hasData('is_salable')) {
-            return $this->getData('is_salable');
+            $value = $this->getData('is_salable');
+            return $value === null ? null : (bool) $value;
         }
 
         return $this->isSalable();
@@ -1511,10 +1415,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Alias for isSalable()
-     *
-     * @return bool
      */
-    public function isSaleable()
+    public function isSaleable(): bool
     {
         return $this->isSalable();
     }
@@ -1530,10 +1432,9 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Get attribute text by its code
      *
-     * @param string $attributeCode of the attribute
-     * @return string
+     * @return string|array<string>
      */
-    public function getAttributeText($attributeCode)
+    public function getAttributeText(?string $attributeCode): array|false|string
     {
         return $this->getResource()
             ->getAttribute($attributeCode)
@@ -1555,17 +1456,12 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $result;
     }
 
-    /**
-     * Retrieve Product URL
-     */
     public function getProductUrl(): string
     {
         return $this->getUrlModel()->getProductUrl($this);
     }
 
     /**
-     * Retrieve URL in current store
-     *
      * @param array<string, mixed> $params the route params
      */
     public function getUrlInStore(array $params = []): string
@@ -1573,24 +1469,15 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getUrlModel()->getUrlInStore($this, $params);
     }
 
-    /**
-     * Formats URL key
-     *
-     * @param string $str
-     * @param null|string $locale
-     */
-    public function formatUrlKey($str, $locale = null): string
+    public function formatUrlKey(?string $str, ?string $locale = null): string
     {
         return $this->getUrlModel()->formatUrlKey($str, $locale);
     }
 
     /**
      * Retrieve Product Url Path (include category)
-     *
-     * @param Mage_Catalog_Model_Category $category
-     * @return string
      */
-    public function getUrlPath($category = null)
+    public function getUrlPath(?Mage_Catalog_Model_Category $category = null): string
     {
         return $this->getUrlModel()->getUrlPath($this, $category);
     }
@@ -1600,9 +1487,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @param string $code  Attribute code
      * @param mixed  $value New attribute value
-     * @param int    $store Store ID
      */
-    public function addAttributeUpdate(string $code, $value, int $store): void
+    public function addAttributeUpdate(string $code, mixed $value, int $store): void
     {
         $oldValue = $this->getData($code);
         $oldStore = $this->getStoreId();
@@ -1622,7 +1508,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      * @return array<string, mixed>
      */
     #[\Override]
-    public function toArray(array $arrAttributes = [])
+    public function toArray(array $arrAttributes = []): array
     {
         $data = parent::toArray($arrAttributes);
         if ($stock = $this->getStockItem()) {
@@ -1654,8 +1540,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Delete product
-     *
-     * @return $this
      */
     #[\Override]
     public function delete(): static
@@ -1665,12 +1549,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this;
     }
 
-    /**
-     * Returns request path
-     *
-     * @return string
-     */
-    public function getRequestPath()
+    public function getRequestPath(): ?string
     {
         if (!$this->_getData('request_path')) {
             $this->getProductUrl();
@@ -1680,22 +1559,17 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Custom function for other modules
-     * @return int
      */
 
-    public function getGiftMessageAvailable()
+    public function getGiftMessageAvailable(): ?int
     {
-        return $this->_getData('gift_message_available');
+        $value = $this->getData('gift_message_available');
+        return $value === null || $value === '' ? null : (int) $value;
     }
 
-    /**
-     * Returns rating summary
-     *
-     * @return mixed
-     */
-    public function getRatingSummary()
+    public function getRatingSummary(): ?\Maho\DataObject
     {
-        return $this->_getData('rating_summary');
+        return $this->getData('rating_summary');
     }
 
     /**
@@ -1717,10 +1591,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve sku through type instance
-     *
-     * @return string
      */
-    public function getSku()
+    public function getSku(): ?string
     {
         return $this->getTypeInstance(true)->getSku($this);
     }
@@ -1731,9 +1603,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (float) $value;
     }
 
-    /**
-     * Retrieve option instance
-     */
     public function getOptionInstance(): \Mage_Catalog_Model_Product_Option
     {
         if (!$this->_optionInstance) {
@@ -1742,9 +1611,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->_optionInstance;
     }
 
-    /**
-     * Retrieve options collection of product
-     */
     public function getProductOptionsCollection(): Mage_Catalog_Model_Resource_Product_Option_Collection
     {
         return $this->getOptionInstance()
@@ -1753,8 +1619,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Add option to array of product options
-     *
-     * @return $this
      */
     public function addOption(Mage_Catalog_Model_Product_Option $option): static
     {
@@ -1764,11 +1628,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get option from options array of product by given option id
-     *
-     * @param string $optionId
-     * @return Mage_Catalog_Model_Product_Option|null
      */
-    public function getOptionById($optionId)
+    public function getOptionById(int|string $optionId): ?Mage_Catalog_Model_Product_Option
     {
         return $this->_options[$optionId] ?? null;
     }
@@ -1785,10 +1646,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Retrieve is a virtual product
-     *
-     * @return bool
      */
-    public function getIsVirtual()
+    public function getIsVirtual(): bool
     {
         return $this->getTypeInstance(true)->isVirtual($this);
     }
@@ -1853,10 +1712,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Check availability display product in category
-     *
-     * @return  string
      */
-    public function canBeShowInCategory(int $categoryId)
+    public function canBeShowInCategory(int $categoryId): string
     {
         return $this->_getResource()->canBeShowInCategory($this, $categoryId);
     }
@@ -1893,11 +1750,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return array_map(\intval(...), $this->_getResource()->getAvailableInCategories($this));
     }
 
-    /**
-     * Retrieve default attribute set id
-     *
-     * @return int
-     */
     public function getDefaultAttributeSetId(): ?int
     {
         return $this->getResource()->getEntityType()->getDefaultAttributeSetId();
@@ -1947,7 +1799,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      *  @param Mage_Eav_Model_Entity_Attribute_Abstract $attribute Attribute model object
      */
-    public function isReservedAttribute($attribute): bool
+    public function isReservedAttribute(object $attribute): bool
     {
         return $attribute->getIsUserDefined()
             && in_array($attribute->getAttributeCode(), $this->getReservedAttributes());
@@ -1955,8 +1807,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Reset all model data
-     *
-     * @return $this
      */
     public function reset(): static
     {
@@ -1982,8 +1832,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Remove model object related cache
-     *
-     * @return $this
      */
     #[\Override]
     public function cleanModelCache(): static
@@ -2001,7 +1849,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     {
         $products = $this->_getResource()->getProductsSku($productIds);
         if (count($products)) {
-            return array_all($products, fn($product) => $product['sku'] !== '');
+            return array_all($products, fn(array $product): bool => $product['sku'] !== '');
         }
         return null;
     }
@@ -2037,10 +1885,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Get preconfigured values from product
-     *
-     * @return \Maho\DataObject
      */
-    public function getPreconfiguredValues()
+    public function getPreconfiguredValues(): ?Maho\DataObject
     {
         $preconfiguredValues = $this->getData('preconfigured_values');
         if (!$preconfiguredValues) {
@@ -2053,8 +1899,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     /**
      * Prepare product custom options.
      * To be sure that all product custom options does not has ID and has product instance
-     *
-     * @return $this
      */
     public function prepareCustomOptions(): static
     {
@@ -2069,8 +1913,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Clearing references on product
-     *
-     * @return $this
      */
     #[\Override]
     protected function _clearReferences(): static
@@ -2081,8 +1923,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Clearing product's data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _clearData(): static
@@ -2116,8 +1956,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Clearing references to product from product's options
-     *
-     * @return $this
      */
     protected function _clearOptionReferences(): static
     {
@@ -2155,8 +1993,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Callback function which called after transaction commit in resource model
-     *
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static
@@ -2172,10 +2008,8 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
 
     /**
      * Checks event attribute for initialization as an event object
-     *
-     * @return bool
      */
-    public function getEvent()
+    public function getEvent(): ?bool
     {
         $event = parent::getEvent();
         if (is_string($event)) {
@@ -2185,11 +2019,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $event;
     }
 
-    /**
-     * @param int $storeId
-     * @return Mage_Review_Model_Review_Summary
-     */
-    public function getReviewSummary($storeId = null)
+    public function getReviewSummary(?int $storeId = null): Mage_Review_Model_Review_Summary
     {
         $storeId ??= Mage::app()->getStore()->getId();
         if (empty($this->_reviewSummary[$storeId])) {

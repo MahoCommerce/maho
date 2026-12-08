@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Dashboard_Visitors extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         // Tabs in alphabetical order
         $this->addTab('devices_browsers', [

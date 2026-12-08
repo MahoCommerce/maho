@@ -110,7 +110,7 @@ describe('Free shipping of a cart rule on a quote with billing and shipping addr
         expect($this->quote->getShippingAddress()->getFreeShipping())->toBeFalse();
 
         new ReflectionProperty(Mage_SalesRule_Model_Validator::class, '_rules')
-            ->setValue(Mage::getSingleton('salesrule/validator'), null);
+            ->setValue(Mage::getSingleton('salesrule/validator'), []);
         $this->quote = Mage::getModel('sales/quote')->setStoreId(1)->load($this->quote->getId());
 
         $this->quote->getAllVisibleItems()[0]->setQty(2);

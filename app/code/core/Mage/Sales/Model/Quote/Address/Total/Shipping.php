@@ -17,8 +17,6 @@ class Mage_Sales_Model_Quote_Address_Total_Shipping extends Mage_Sales_Model_Quo
 
     /**
      * Collect totals information about shipping
-     *
-     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address): static
@@ -41,7 +39,7 @@ class Mage_Sales_Model_Quote_Address_Total_Shipping extends Mage_Sales_Model_Quo
         if ($method) {
             foreach ($address->getAllShippingRates() as $rate) {
                 if ($rate->getCode() == $method && $rate->isSelectable()) {
-                    $amountPrice = $address->getQuote()->getStore()->convertPrice($rate->getPrice(), false);
+                    $amountPrice = (float) $address->getQuote()->getStore()->convertPrice($rate->getPrice(), false);
                     $this->_setAmount($amountPrice);
                     $this->_setBaseAmount($rate->getPrice());
                     $shippingDescription = $rate->getCarrierTitle() . ' - ' . $rate->getMethodTitle();
@@ -56,8 +54,6 @@ class Mage_Sales_Model_Quote_Address_Total_Shipping extends Mage_Sales_Model_Quo
 
     /**
      * Add shipping totals information to address object
-     *
-     * @return $this
      */
     #[\Override]
     public function fetch(Mage_Sales_Model_Quote_Address $address): static

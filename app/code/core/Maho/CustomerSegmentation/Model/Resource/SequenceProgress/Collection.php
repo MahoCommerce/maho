@@ -43,18 +43,12 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress_Collection exten
         return $this;
     }
 
-    /**
-     * Filter by status
-     */
     public function addStatusFilter(string $status): self
     {
         $this->addFieldToFilter('status', $status);
         return $this;
     }
 
-    /**
-     * Filter by trigger type
-     */
     public function addTriggerTypeFilter(string $triggerType): self
     {
         $this->addFieldToFilter('trigger_type', $triggerType);
@@ -101,9 +95,6 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress_Collection exten
         return $this;
     }
 
-    /**
-     * Join with customer data
-     */
     public function joinCustomerData(): self
     {
         $this->getSelect()->join(
@@ -114,9 +105,6 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress_Collection exten
         return $this;
     }
 
-    /**
-     * Join with segment data
-     */
     public function joinSegmentData(): self
     {
         $this->getSelect()->join(
@@ -127,9 +115,6 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress_Collection exten
         return $this;
     }
 
-    /**
-     * Join with sequence data
-     */
     public function joinSequenceData(): self
     {
         $this->getSelect()->join(
@@ -173,9 +158,6 @@ class Maho_CustomerSegmentation_Model_Resource_SequenceProgress_Collection exten
         return $this;
     }
 
-    /**
-     * Add date range filter
-     */
     public function addDateRangeFilter(?string $from = null, ?string $to = null): self
     {
         if ($from) {

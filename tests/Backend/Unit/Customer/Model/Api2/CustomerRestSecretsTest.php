@@ -16,7 +16,7 @@ function customerRestResource(mixed $filter = null): Mage_Customer_Model_Api2_Cu
         public mixed $testFilter = null;
 
         #[\Override]
-        public function getFilter()
+        public function getFilter(): mixed
         {
             return $this->testFilter;
         }
@@ -76,7 +76,7 @@ it('refuses a secret filter when it builds the REST collection', function (): vo
     // A role that allows the attribute, so that only the secret check can refuse the filter
     $resource->setFilter(new class ($resource) extends Mage_Api2_Model_Acl_Filter {
         #[\Override]
-        public function getAllowedAttributes($operationType = null)
+        public function getAllowedAttributes($operationType = null): array
         {
             return ['email', 'password_hash'];
         }

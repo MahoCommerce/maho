@@ -36,11 +36,6 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
         $this->_init('newsletter/problem');
     }
 
-    /**
-     * Adds subscribers info
-     *
-     * @return $this
-     */
     public function addSubscriberInfo(): static
     {
         $this->getSelect()->joinLeft(
@@ -54,11 +49,6 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
         return $this;
     }
 
-    /**
-     * Adds queue info
-     *
-     * @return $this
-     */
     public function addQueueInfo(): static
     {
         $this->getSelect()->joinLeft(
@@ -109,13 +99,9 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
 
     /**
      * Loads collection and adds customers info
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         parent::load($printQuery, $logQuery);
         if ($this->_subscribersInfoJoinedFlag && !$this->isLoaded()) {

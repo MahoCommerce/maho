@@ -14,7 +14,7 @@ class Maho_Paypal_Block_Paylater_Message extends Mage_Core_Block_Template
     protected ?Maho_Paypal_Model_Config $_paypalConfig = null;
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $result = parent::_beforeToHtml();
 

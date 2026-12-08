@@ -17,10 +17,9 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
      * Product image add
      *
      * @throws Mage_Api2_Exception
-     * @return string|void
      */
     #[\Override]
-    protected function _create(array $data)
+    protected function _create(array $data): ?string
     {
         /** @var Mage_Catalog_Model_Api2_Product_Image_Validator_Image $validator */
         $validator = Mage::getModel('catalog/api2_product_image_validator_image');
@@ -76,6 +75,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
             Mage::logException($e);
             $this->_critical(self::RESOURCE_UNKNOWN_ERROR);
         }
+        return null;
     }
 
     /**
@@ -133,7 +133,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    protected function _update(array $data)
+    protected function _update(array $data): void
     {
         $imageId = (int) $this->getRequest()->getParam('image');
         $imageFileUri = $this->_getImageFileById($imageId);
@@ -164,7 +164,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
      * @throws Mage_Api2_Exception
      */
     #[\Override]
-    protected function _delete()
+    protected function _delete(): mixed
     {
         $imageId = (int) $this->getRequest()->getParam('image');
         $product = $this->_getProduct();
@@ -178,6 +178,7 @@ class Mage_Catalog_Model_Api2_Product_Image_Rest_Admin_V1 extends Mage_Catalog_M
             Mage::logException($e);
             $this->_critical(self::RESOURCE_INTERNAL_ERROR);
         }
+        return null;
     }
 
     /**

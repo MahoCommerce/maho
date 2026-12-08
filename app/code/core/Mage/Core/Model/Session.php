@@ -31,10 +31,8 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
      *
      * A session that has no stored key gets a key derived from its id, so a lazy session that Maho
      * did not save still accepts the key of its first page on the next request.
-     *
-     * @return string
      */
-    public function getFormKey()
+    public function getFormKey(): ?string
     {
         if (!$this->getData('_form_key')) {
             $sessionId = $this->getSessionId();
@@ -61,12 +59,7 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
         $this->setData('_form_key', Mage::helper('core')->getRandomString(16));
     }
 
-    /**
-     * Validates Form key
-     *
-     * @param string|null $formKey
-     */
-    public function validateFormKey($formKey): bool
+    public function validateFormKey(?string $formKey): bool
     {
         return is_string($formKey) && hash_equals($this->getFormKey(), $formKey);
     }

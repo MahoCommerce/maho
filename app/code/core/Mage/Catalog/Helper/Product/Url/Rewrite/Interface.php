@@ -16,8 +16,6 @@ interface Mage_Catalog_Helper_Product_Url_Rewrite_Interface
      * Prepare and return select
      *
      * @param list<int> $productIds
-     * @param int $categoryId
-     * @param int $storeId
      */
     public function getTableSelect(array $productIds, int|string $categoryId, ?int $storeId): Maho\Db\Select;
 

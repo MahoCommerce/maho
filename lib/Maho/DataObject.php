@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho;
 
 use ArrayAccess;
@@ -23,7 +25,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      *
      * @var array<array-key, mixed>|null
      */
-    protected $_data = [];
+    protected ?array $_data = [];
 
     /**
      * Data changes flag (true after setData|unsetData call)
@@ -32,10 +34,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Name of object id field
-     *
-     * @var string
      */
-    protected $_idFieldName = null;
+    protected ?string $_idFieldName = null;
 
     /**
      * Setter/Getter underscore transformation cache
@@ -112,8 +112,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Called after old fields are inited. Forms synchronization map to sync old fields and new fields
      * between each other.
-     *
-     * @return $this
      */
     protected function _prepareSyncFieldsMap(): static
     {
@@ -125,10 +123,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Internal constructor not depended on params. Can be used for object initialization
-     *
-     * @return void
      */
-    protected function _construct() {}
+    protected function _construct(): void {}
 
     /**
      * Set _isDeleted flag value (if $isDeleted param is defined) and return current flag value
@@ -150,34 +146,21 @@ class DataObject implements ArrayAccess, JsonSerializable
         return $this->_hasDataChanges;
     }
 
-    /**
-     * set name of object id field
-     *
-     * @param   string $name
-     * @return  $this
-     */
-    public function setIdFieldName($name): static
+    public function setIdFieldName(?string $name): static
     {
         $this->_idFieldName = $name;
         return $this;
     }
 
-    /**
-     * Retrieve name of object id field
-     *
-     * @return string
-     */
-    public function getIdFieldName()
+    public function getIdFieldName(): ?string
     {
         return $this->_idFieldName;
     }
 
     /**
-     * Retrieve object id
-     *
      * @return int|string|null
      */
-    public function getId()
+    public function getId(): mixed
     {
         if ($this->getIdFieldName()) {
             return $this->_getData($this->getIdFieldName());
@@ -187,11 +170,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Set object id field value
-     *
-     * @param   mixed $value
-     * @return  $this
      */
-    public function setId($value): static
+    public function setId(mixed $value): static
     {
         if ($this->getIdFieldName()) {
             $this->setData($this->getIdFieldName(), $value);
@@ -202,12 +182,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Add data to the object.
-     *
      * Retains previous data in the object.
      *
      * @param array<array-key, mixed> $arr
-     * @return $this
      */
     public function addData(array $arr): static
     {
@@ -226,10 +203,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * If $key is an array, it will overwrite all the data in the object.
      *
      * @param array-key|array<array-key, mixed> $key
-     * @param mixed $value
-     * @return $this
      */
-    public function setData($key, $value = null)
+    public function setData(array|false|int|string|null $key, mixed $value = null): static
     {
         if (is_array($key)) {
             $this->_hasDataChanges = true;
@@ -247,14 +222,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Unset data from the object.
-     *
      * $key can be a string only. Array will be ignored.
-     *
-     * @param string $key
-     * @return $this
      */
-    public function unsetData($key = null)
+    public function unsetData(false|string|null $key = null): static
     {
         $this->_hasDataChanges = true;
         if (is_null($key)) {
@@ -273,8 +243,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Unset old fields data from the object.
      *
      * $key can be a string only. Array will be ignored.
-     *
-     * @return $this
      */
     public function unsetOldData(?string $key = null): static
     {
@@ -289,8 +257,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Object data getter
-     *
      * If $key is not defined will return all the data as an array.
      * Otherwise, it will return value of the element specified by $key.
      * It is possible to use keys like a/b/c for access nested array data
@@ -299,11 +265,10 @@ class DataObject implements ArrayAccess, JsonSerializable
      * and retrieve corresponding member. If data is the string - it will be explode
      * by new line character and converted to array.
      *
-     * @param string $key
-     * @param string|int $index
-     * @return mixed
+     * @param string|array<mixed> $key
+     * @param string|int|bool|null $index A bool is the clear flag of a session
      */
-    public function getData($key = '', $index = null)
+    public function getData(array|false|int|string|null $key = '', bool|int|string|null $index = null): mixed
     {
         if ('' === $key) {
             return $this->_data;
@@ -331,14 +296,9 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Get object data by path
-     *
      * Method consider the path as chain of keys: a/b/c => ['a']['b']['c']
-     *
-     * @param string $path
-     * @return mixed
      */
-    public function getDataByPath($path)
+    public function getDataByPath(string $path): mixed
     {
         $keys = explode('/', (string) $path);
 
@@ -357,67 +317,51 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Get object data by particular key
-     *
-     * @return mixed
      */
-    public function getDataByKey(string $key)
+    public function getDataByKey(string $key): mixed
     {
         return $this->_getData($key);
     }
 
     /**
      * Get value from _data array without parse key
-     *
-     * @param   string $key
-     * @return  mixed
      */
-    protected function _getData($key)
+    protected function _getData(?string $key): mixed
     {
         return $this->_data[$key] ?? null;
     }
 
     /**
      * Set object data with calling setter method
-     *
-     * @param string $key
-     * @param mixed $args
-     * @return $this
      */
-    public function setDataUsingMethod($key, $args = []): static
+    public function setDataUsingMethod(?string $key, mixed $args = []): static
     {
         $method = 'set' . $this->_camelize($key);
         if (!method_exists($this, $method)) {
             // __call builds the key from the camelized method name, which drops the underscore in floor_2nd
             return $this->setData($this->_underscore($key), $args);
         }
-        $this->$method($args);
+        // A call from an internal function coerces the value, as the setter got it before this file declared strict types
+        call_user_func([$this, $method], $args);
         return $this;
     }
 
     /**
      * Get object data by key with calling getter method
-     *
-     * @param string $key
-     * @param mixed $args
-     * @return mixed
      */
-    public function getDataUsingMethod($key, $args = null)
+    public function getDataUsingMethod(?string $key, mixed $args = null): mixed
     {
         $method = 'get' . $this->_camelize($key);
         if (!method_exists($this, $method)) {
             return $this->getData($this->_underscore($key), $args);
         }
-        return $this->$method($args);
+        return call_user_func([$this, $method], $args);
     }
 
     /**
      * Fast get data or set default if value is not available
-     *
-     * @param string $key
-     * @param mixed $default
-     * @return mixed
      */
-    public function getDataSetDefault($key, $default)
+    public function getDataSetDefault(string $key, mixed $default): mixed
     {
         $this->_data[$key] ??= $default;
         return $this->_data[$key];
@@ -426,10 +370,8 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * If $key is empty, checks whether there's any data in the object
      * Otherwise checks if the specified attribute is set.
-     *
-     * @param string $key
      */
-    public function hasData($key = ''): bool
+    public function hasData(false|int|string|null $key = ''): bool
     {
         if (empty($key) || !is_string($key)) {
             return !empty($this->_data);
@@ -443,7 +385,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param  list<string> $arrAttributes array of required attributes
      * @return array<array-key, mixed>
      */
-    public function __toArray(array $arrAttributes = [])
+    public function __toArray(array $arrAttributes = []): array
     {
         if (empty($arrAttributes)) {
             return $this->_data;
@@ -466,7 +408,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param list<string> $arrAttributes
      * @return array<array-key, mixed>
      */
-    public function toArray(array $arrAttributes = [])
+    public function toArray(array $arrAttributes = []): array
     {
         return $this->__toArray($arrAttributes);
     }
@@ -478,7 +420,7 @@ class DataObject implements ArrayAccess, JsonSerializable
      * @param   list<string> $elements
      * @return  array<string, mixed>
      */
-    protected function _prepareArray(&$arr, array $elements = []): array
+    protected function _prepareArray(array &$arr, array $elements = []): array
     {
         foreach ($elements as $element) {
             $arr[$element] ??= null;
@@ -531,7 +473,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Convert object attributes to JSON
      *
      * @param  list<string> $arrAttributes array of required attributes
-     * @return string
      */
     protected function __toJson(array $arrAttributes = []): string|false
     {
@@ -544,7 +485,6 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Public wrapper for __toJson
      *
      * @param list<string> $arrAttributes
-     * @return string
      */
     public function toJson(array $arrAttributes = []): string|false
     {
@@ -616,9 +556,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Set/Get attribute wrapper
      *
      * @param   list<mixed> $args
-     * @return  mixed
      */
-    public function __call(string $method, array $args)
+    public function __call(string $method, array $args): mixed
     {
         switch (substr($method, 0, 3)) {
             case 'get':
@@ -657,10 +596,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Attribute getter (deprecated)
-     *
-     * @return mixed
      */
-    public function __get(string $var)
+    public function __get(string $var): mixed
     {
         $var = $this->_underscore($var);
         return $this->getData($var);
@@ -668,9 +605,8 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Attribute setter (deprecated)
-     * @param mixed $value
      */
-    public function __set(string $var, $value)
+    public function __set(string $var, mixed $value): void
     {
         $var = $this->_underscore($var);
         $this->setData($var, $value);
@@ -716,9 +652,8 @@ class DataObject implements ArrayAccess, JsonSerializable
      * Each value is HTML-escaped, quotes included. Existing entities are not encoded again.
      *
      * @param   list<string> $attributes
-     * @return  string
      */
-    public function serialize($attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"')
+    public function serialize(array $attributes = [], string $valueSeparator = '=', string $fieldSeparator = ' ', string $quote = '"'): string
     {
         $data = [];
         if (empty($attributes)) {
@@ -736,8 +671,6 @@ class DataObject implements ArrayAccess, JsonSerializable
 
     /**
      * Clears data changes status
-     *
-     * @return $this
      */
     public function setDataChanges(bool $value): static
     {
@@ -748,11 +681,11 @@ class DataObject implements ArrayAccess, JsonSerializable
     /**
      * Present object data as string in debug mode
      *
-     * @param mixed $data
+     * @param array<mixed>|null $data
      * @param array<int, true> $objects
      * @return string|array<array-key, mixed>
      */
-    public function debug($data = null, &$objects = []): string|array
+    public function debug(?array $data = null, array &$objects = []): string|array
     {
         if (is_null($data)) {
             $hash = spl_object_id($this);
@@ -836,11 +769,7 @@ class DataObject implements ArrayAccess, JsonSerializable
         return isset($this->_dirty[$field]);
     }
 
-    /**
-     * @param string $field
-     * @return $this
-     */
-    public function flagDirty($field, bool $flag = true): static
+    public function flagDirty(?string $field, bool $flag = true): static
     {
         if (is_null($field)) {
             foreach ($this->getData() as $field => $value) {

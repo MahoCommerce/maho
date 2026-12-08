@@ -77,7 +77,7 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $this->validate();
         return parent::_beforeSave();
@@ -85,8 +85,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Load template by code
-     *
-     * @return $this
      */
     public function loadByCode(string $templateCode): static
     {
@@ -104,26 +102,19 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
 
     /**
      * Getter for template type
-     *
-     * @return int|string
      */
     #[\Override]
-    public function getType()
+    public function getType(): ?int
     {
-        return $this->getTemplateType();
+        $value = $this->getTemplateType();
+        return $value === null ? null : (int) $value;
     }
 
-    /**
-     * Check is Preprocessed
-     */
     public function isPreprocessed(): bool
     {
         return $this->getTemplateTextPreprocessed() !== '';
     }
 
-    /**
-     * Check Template Text Preprocessed
-     */
     public function getTemplateTextPreprocessed(): string
     {
         if ($this->_preprocessFlag) {
@@ -134,8 +125,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * Retrieve processed template
-     *
      * @param array<string, mixed> $variables
      */
     public function getProcessedTemplate(array $variables = [], bool $usePreprocess = false): string
@@ -181,10 +170,8 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
      * Makes additional text preparations for HTML templates
      *
      * @param bool $usePreprocess Use Preprocessed text or original text
-     * @param string|null $html
-     * @return string
      */
-    public function getPreparedTemplateText($usePreprocess = false, $html = null)
+    public function getPreparedTemplateText(bool $usePreprocess = false, ?string $html = null): ?string
     {
         if ($usePreprocess) {
             $text = $this->getTemplateTextPreprocessed();
@@ -214,8 +201,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * Retrieve processed template subject
-     *
      * @param array<string, mixed> $variables
      */
     public function getProcessedTemplateSubject(array $variables): string

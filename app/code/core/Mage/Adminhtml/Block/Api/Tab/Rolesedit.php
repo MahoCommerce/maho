@@ -46,7 +46,7 @@ class Mage_Adminhtml_Block_Api_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget
         return in_array('all', $this->getSelectedResources());
     }
 
-    public function getResTreeJson()
+    public function getResTreeJson(): string
     {
         $rid = Mage::app()->getRequest()->getParam('rid', false);
         $resources = Mage::getModel('api/roles')->getResourcesTree();
@@ -56,12 +56,19 @@ class Mage_Adminhtml_Block_Api_Tab_Rolesedit extends Mage_Adminhtml_Block_Widget
         return Mage::helper('core')->jsonEncode($rootArray['children'] ?? []);
     }
 
-    protected function _sortTree($a, $b): int
+    /**
+     * @param array{sort_order: int|string} $a
+     * @param array{sort_order: int|string} $b
+     */
+    protected function _sortTree(array $a, array $b): int
     {
         return $a['sort_order'] <=> $b['sort_order'];
     }
 
-    protected function _getNodeJson($node, $level = 0)
+    /**
+     * @return array<string, mixed>
+     */
+    protected function _getNodeJson(\Maho\Simplexml\Element $node, int $level = 0): array
     {
         $item = [];
         $selres = $this->getSelectedResources();

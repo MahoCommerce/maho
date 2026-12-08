@@ -22,7 +22,7 @@ class Select extends AbstractElement
      * Select constructor.
      * @param ElementConfig $attributes
      */
-    public function __construct($attributes = [])
+    public function __construct(array $attributes = [])
     {
         parent::__construct($attributes);
         $this->setType('select');
@@ -70,9 +70,9 @@ class Select extends AbstractElement
 
     /**
      * @param array<string, mixed> $option
-     * @param string|array<mixed> $selected
+     * @param string|array<int|string> $selected
      */
-    protected function _optionToHtml($option, string|array $selected): string
+    protected function _optionToHtml(?array $option, string|array $selected): string
     {
         if (is_array($option['value'])) {
             $html = '<optgroup label="' . $this->_escapeAttribute($option['label']) . '">' . "\n";

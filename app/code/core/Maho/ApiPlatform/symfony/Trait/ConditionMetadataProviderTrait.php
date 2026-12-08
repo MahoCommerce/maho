@@ -115,7 +115,7 @@ trait ConditionMetadataProviderTrait
         if ($values === null) {
             return null;
         }
-        $list = array_values(array_unique(array_filter(array_map(trim(...), explode(',', $values)), fn(string $value) => $value !== '')));
+        $list = array_values(array_unique(array_filter(array_map(trim(...), explode(',', $values)), fn(string $value): bool => $value !== '')));
         if (count($list) > self::MAX_VALUES) {
             throw new BadRequestHttpException(sprintf('values can have no more than %d values', self::MAX_VALUES));
         }
@@ -133,13 +133,13 @@ trait ConditionMetadataProviderTrait
         $options = \Mage_Rule_Model_Condition_Metadata::flattenOptions($this->conditionMetadataModel()->getValueOptions($type, $attribute));
 
         if ($values !== null) {
-            $options = array_values(array_filter($options, fn(array $option) => in_array($option['value'], $values, true)));
+            $options = array_values(array_filter($options, fn(array $option): bool => in_array($option['value'], $values, true)));
             return [$options, count($options)];
         }
         if ($search !== '') {
             $options = array_values(array_filter(
                 $options,
-                fn(array $option) => mb_stripos($option['label'], $search) !== false || mb_stripos($option['value'], $search) !== false,
+                fn(array $option): bool => mb_stripos($option['label'], $search) !== false || mb_stripos($option['value'], $search) !== false,
             ));
         }
         return [array_slice($options, ($page - 1) * $pageSize, $pageSize), count($options)];

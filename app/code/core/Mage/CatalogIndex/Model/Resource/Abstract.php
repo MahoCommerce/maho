@@ -8,6 +8,8 @@
  * @package Mage_CatalogIndex
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogIndex_Model_Resource_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
     protected ?int $_storeId = 0;
@@ -19,18 +21,14 @@ class Mage_CatalogIndex_Model_Resource_Abstract extends Mage_Core_Model_Resource
 
     /**
      * storeId setter
-     *
-     * @param int $storeId
      */
-    public function setStoreId($storeId): void
+    public function setStoreId(?int $storeId): void
     {
         $this->_storeId = $storeId;
     }
 
     /**
      * storeId getter
-     *
-     * @return int
      */
     public function getStoreId(): ?int
     {

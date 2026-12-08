@@ -50,7 +50,7 @@ $_deleteUrl = $this->getDeleteUrlCustom(false);
     <?php if ($links = $this->getLinks()): ?>
         <div class="product-cart-sku">
             <span class="label"><?= $this->escapeHtml($this->getLinksTitle()) ?>:</span>
-            <?= implode(', ', array_map(fn($link) => (string) $this->escapeHtml($link->getTitle()), $links)) ?>
+            <?= implode(', ', array_map(fn(Mage_Downloadable_Model_Link $link): string => (string) $this->escapeHtml($link->getTitle()), $links)) ?>
         </div>
     <?php endif ?>
     <!-- EOF downloadable -->

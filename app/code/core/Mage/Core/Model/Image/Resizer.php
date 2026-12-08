@@ -156,7 +156,7 @@ class Mage_Core_Model_Image_Resizer
     public function createFilesAfterCommit(string $entity, array $files): void
     {
         $files = array_values(array_filter(
-            array_unique(array_filter($files, fn($file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')),
+            array_unique(array_filter($files, fn(?string $file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')),
             fn(string $file): bool => !isset($this->scheduled[$entity][$file]),
         ));
         if ($files === []) {
@@ -167,19 +167,21 @@ class Mage_Core_Model_Image_Resizer
         }
 
         $run = $this->fileCreationDeferred
-            ? fn() => $this->queue($entity, $files)
-            : function () use ($entity, $files): void {
-                $failed = [];
-                try {
-                    $this->createFiles($entity, $files, onFailure: function (string $file) use (&$failed): void {
-                        $failed[] = $file;
-                    });
-                } catch (\Throwable $e) {
-                    Mage::logException($e);
-                    $failed = $files;
-                }
-                $this->queue($entity, $failed);
-            };
+            ? function () use ($entity, $files): void {
+                $this->queue($entity, $files);
+            }
+        : function () use ($entity, $files): void {
+            $failed = [];
+            try {
+                $this->createFiles($entity, $files, onFailure: function (string $file) use (&$failed): void {
+                    $failed[] = $file;
+                });
+            } catch (\Throwable $e) {
+                Mage::logException($e);
+                $failed = $files;
+            }
+            $this->queue($entity, $failed);
+        };
 
         if (Mage::getSingleton('core/resource')->getConnection('core_write')->getTransactionLevel() > 0) {
             Mage::getResourceSingleton('core/config')->addCommitCallback($run);
@@ -216,7 +218,7 @@ class Mage_Core_Model_Image_Resizer
      */
     public function queue(string $entity, array $files): void
     {
-        $files = array_values(array_unique(array_filter($files, fn($file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')));
+        $files = array_values(array_unique(array_filter($files, fn(?string $file): bool => is_string($file) && $file !== '' && $file !== 'no_selection')));
         if ($files === []) {
             return;
         }

@@ -54,7 +54,7 @@ class Mage_Adminhtml_Block_Api_Role_Grid_User extends Mage_Adminhtml_Block_Widge
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $roleId = $this->getRequest()->getParam('rid');
         Mage::register('RID', $roleId);
@@ -64,7 +64,7 @@ class Mage_Adminhtml_Block_Api_Role_Grid_User extends Mage_Adminhtml_Block_Widge
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('in_role_users', [
             'header_css_class' => 'a-center',

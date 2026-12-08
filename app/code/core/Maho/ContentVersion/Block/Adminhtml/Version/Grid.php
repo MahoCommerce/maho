@@ -32,7 +32,7 @@ class Maho_ContentVersion_Block_Adminhtml_Version_Grid extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         /** @var Maho_ContentVersion_Model_Resource_Version_Collection $collection */
         $collection = Mage::getResourceModel('contentversion/version_collection');
@@ -44,7 +44,7 @@ class Maho_ContentVersion_Block_Adminhtml_Version_Grid extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('version_number', [
             'header' => Mage::helper('contentversion')->__('Version'),

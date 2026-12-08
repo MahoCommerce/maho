@@ -29,9 +29,6 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
         $this->_init('api/roles');
     }
 
-    /**
-     * @return $this
-     */
     public function update(): static
     {
         $this->getResource()->update($this);
@@ -43,26 +40,23 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
         return Mage::getResourceModel('api/roles_user_collection');
     }
 
-    /**
-     * @return array|false|\Maho\Simplexml\Element
-     */
-    public function getResourcesTree(): array|false|\Maho\Simplexml\Element
+    public function getResourcesTree(): \Maho\Simplexml\Element
     {
         return $this->_buildResourcesArray(null, null, 0, null, true);
     }
 
     /**
-     * @return array|false|\Maho\Simplexml\Element
+     * @return array<string, array{name: string, level: int}>
      */
-    public function getResourcesList(): array|false|\Maho\Simplexml\Element
+    public function getResourcesList(): array
     {
         return $this->_buildResourcesArray();
     }
 
     /**
-     * @return array|false|\Maho\Simplexml\Element
+     * @return list<string>
      */
-    public function getResourcesList2D(): array|false|\Maho\Simplexml\Element
+    public function getResourcesList2D(): array
     {
         return $this->_buildResourcesArray(null, null, 0, true);
     }
@@ -73,7 +67,7 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return array|false|\Maho\Simplexml\Element
+     * @return ($rawNodes is true ? \Maho\Simplexml\Element : ($represent2Darray is null ? array<string, array{name: string, level: int}> : list<string>))
      */
     protected function _buildResourcesArray(
         ?\Maho\Simplexml\Element $resource = null,
@@ -82,11 +76,16 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
         ?bool $represent2Darray = null,
         bool $rawNodes = false,
         string $module = 'adminhtml',
-    ): array|false|\Maho\Simplexml\Element {
+    ): array|\Maho\Simplexml\Element {
         static $result;
 
         if (is_null($resource)) {
+            // The recursive calls share $result, so each call from outside starts with an empty list
+            $result = [];
             $resource = Mage::getSingleton('api/config')->getNode('acl/resources');
+            if (!$resource) {
+                return $rawNodes ? new \Maho\Simplexml\Element('<resources/>') : [];
+            }
             $resourceName = null;
             $level = -1;
         } else {
@@ -134,8 +133,6 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
 
     /**
      * Filter data before save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -147,8 +144,6 @@ class Mage_Api_Model_Roles extends Mage_Core_Model_Abstract
 
     /**
      * Filter set data
-     *
-     * @return $this
      */
     public function filter(): static
     {

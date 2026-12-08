@@ -11,16 +11,13 @@
 class Mage_Adminhtml_Block_Catalog_Product_Attribute_Set_Toolbar_Main extends Mage_Eav_Block_Adminhtml_Attribute_Set_Toolbar_Main
 {
     #[\Override]
-    protected function _getHeader()
+    protected function _getHeader(): string
     {
         return Mage::helper('catalog')->__('Manage Attribute Sets');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         Mage::dispatchEvent('adminhtml_catalog_product_attribute_set_toolbar_main_html_before', ['block' => $this]);
         return parent::_toHtml();

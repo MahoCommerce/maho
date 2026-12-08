@@ -13,6 +13,7 @@ namespace Maho\Db;
 
 /**
  * @phpstan-import-type BindValue from Adapter\AdapterInterface
+ * @phpstan-import-type QuoteValue from Adapter\AdapterInterface
  * @phpstan-type SelectColumn array{0: string, 1: string|Expr, 2: string|null}
  * @phpstan-type SelectFrom array{joinType: 'from'|'inner join'|'left join'|'right join', schema: string|null, tableName: string|Expr|Select|array{string, string|Expr|Select}, joinCondition: string|null, useInCond?: bool, joinInTables?: list<string>}
  * @phpstan-type SelectUnion array{target: Select|Expr|string, type: string|null}
@@ -248,10 +249,10 @@ class Select implements \Stringable
      * @param array<int|string, string|Expr|Select>|string|Expr|Select $name A qualified identifier.
      * @return string A unique correlation name.
      */
-    protected function _uniqueCorrelation($name)
+    protected function _uniqueCorrelation(Expr|Select|array|string $name): string
     {
         if (is_array($name)) {
-            $name = array_last($name);
+            $name = array_last($name) ?? '';
         }
 
         // Extract just the table name if it includes a Expr or Select (subquery)
@@ -274,9 +275,9 @@ class Select implements \Stringable
     /**
      * Add columns to the query
      *
-     * @param  string $correlationName Correlation name or table name
+     * @param  ?string $correlationName Correlation name or table name
      * @param  array<int|string, string|Expr|Select|null>|string|Expr $cols The columns to add
-     * @param  string $afterCorrelationName OPTIONAL place the columns after this correlation
+     * @param  ?string $afterCorrelationName OPTIONAL place the columns after this correlation
      */
     protected function _tableCols(?string $correlationName, array|string|Expr $cols, ?string $afterCorrelationName = null): void
     {
@@ -347,8 +348,10 @@ class Select implements \Stringable
 
     /**
      * Adds a WHERE condition to the query by AND
+     *
+     * @param QuoteValue $value
      */
-    public function where(string $cond, mixed $value = null, mixed $type = null): self
+    public function where(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         $this->_parts[self::WHERE][] = $this->_where($cond, $value, $type, true);
         return $this;
@@ -356,8 +359,10 @@ class Select implements \Stringable
 
     /**
      * Adds a WHERE condition to the query by OR
+     *
+     * @param QuoteValue $value
      */
-    public function orWhere(string $cond, mixed $value = null, mixed $type = null): self
+    public function orWhere(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         $this->_parts[self::WHERE][] = $this->_where($cond, $value, $type, false);
         return $this;
@@ -366,9 +371,10 @@ class Select implements \Stringable
     /**
      * Internal function for creating WHERE conditions
      *
+     * @param QuoteValue $value
      * @return array<string, string>
      */
-    protected function _where(string $cond, mixed $value = null, mixed $type = null, bool $bool = true): array
+    protected function _where(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null, bool $bool = true): array
     {
         if (is_null($value) && is_null($type)) {
             $value = '';
@@ -417,11 +423,9 @@ class Select implements \Stringable
     /**
      * Adds a HAVING condition to the query by AND.
      *
-     * @param string $cond The HAVING condition.
-     * @param mixed $value OPTIONAL A single value to quote into the condition.
-     * @param int $type OPTIONAL The type of the given value
+     * @param QuoteValue $value
      */
-    public function having(string $cond, mixed $value = null, mixed $type = null): self
+    public function having(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         if ($value !== null) {
             $cond = $this->_adapter->quoteInto($cond, $value, $type);
@@ -439,11 +443,9 @@ class Select implements \Stringable
     /**
      * Adds a HAVING condition to the query by OR.
      *
-     * @param string $cond The HAVING condition.
-     * @param mixed $value OPTIONAL A single value to quote into the condition.
-     * @param int $type OPTIONAL The type of the given value
+     * @param QuoteValue $value
      */
-    public function orHaving(string $cond, mixed $value = null, mixed $type = null): self
+    public function orHaving(string $cond, Select|Expr|array|int|string|float|bool|null $value = null, string|int|null $type = null): self
     {
         if ($value !== null) {
             $cond = $this->_adapter->quoteInto($cond, $value, $type);
@@ -540,11 +542,10 @@ class Select implements \Stringable
     /**
      * Sets a limit count and offset to the query.
      *
-     * @param int $count OPTIONAL The number of rows to return.
-     * @param int $offset OPTIONAL Start returning after this many rows.
-     * @return $this
+     * @param ?int $count OPTIONAL The number of rows to return.
+     * @param ?int $offset OPTIONAL Start returning after this many rows.
      */
-    public function limit(?int $count = null, ?int $offset = null): self
+    public function limit(?int $count = null, ?int $offset = null): static
     {
         if ($count === null) {
             $this->_parts[self::LIMIT_COUNT] = null;
@@ -566,9 +567,8 @@ class Select implements \Stringable
      *
      * @param int $page Limit results to this page number.
      * @param int $rowCount Use this many rows per page.
-     * @return $this
      */
-    public function limitPage(int $page, int $rowCount): self
+    public function limitPage(int $page, int $rowCount): static
     {
         $page     = ($page > 0) ? $page : 1;
         $rowCount = ($rowCount > 0) ? $rowCount : 1;
@@ -581,9 +581,8 @@ class Select implements \Stringable
      * Makes the query SELECT FOR UPDATE.
      *
      * @param bool $flag Whether or not the SELECT is FOR UPDATE (default true).
-     * @return $this
      */
-    public function forUpdate(bool $flag = true): self
+    public function forUpdate(bool $flag = true): static
     {
         $this->_parts[self::FOR_UPDATE] = (bool) $flag;
         return $this;
@@ -626,10 +625,9 @@ class Select implements \Stringable
      * Adds columns to the current query.
      *
      * @param array<int|string, string|Expr|Select|null>|string|Expr $cols The columns to select.
-     * @param string $correlationName Correlation name or table alias
-     * @return $this
+     * @param ?string $correlationName Correlation name or table alias
      */
-    public function columns(array|string|Expr $cols = '*', ?string $correlationName = null): self
+    public function columns(array|string|Expr $cols = '*', ?string $correlationName = null): static
     {
         if ($correlationName === null && count($this->_parts[self::FROM])) {
             $correlationName = array_key_first($this->_parts[self::FROM]);
@@ -685,9 +683,8 @@ class Select implements \Stringable
      * Use a STRAIGHT_JOIN for the SQL Select
      *
      * @param bool $flag Whether or not the SELECT use STRAIGHT_JOIN (default true).
-     * @return $this
      */
-    public function useStraightJoin(bool $flag = true): self
+    public function useStraightJoin(bool $flag = true): static
     {
         $this->_parts[self::STRAIGHT_JOIN] = (bool) $flag;
         return $this;
@@ -826,8 +823,6 @@ class Select implements \Stringable
 
     /**
      * Validate LEFT joins, and remove it if not exists
-     *
-     * @return $this
      */
     protected function _resetJoinLeft(): static
     {
@@ -861,7 +856,6 @@ class Select implements \Stringable
      * Find table name in condition (where, column)
      *
      * @param string|list<\Maho\Db\Expr|\Maho\Db\Select|string>|\Maho\Db\Expr|\Maho\Db\Select $table
-     * @param string|Expr $cond
      */
     protected function _findTableInCond(string|array|\Maho\Db\Expr|\Maho\Db\Select $table, string|Expr|null $cond): bool
     {
@@ -952,7 +946,7 @@ class Select implements \Stringable
                 // Convert table name to string
                 $tableNameStr = $table['tableName'];
                 if (is_array($tableNameStr)) {
-                    $tableNameStr = implode('.', array_map(fn(string|\Maho\Db\Expr|\Maho\Db\Select $part) => $this->_adapter->quoteIdentifier($part), $tableNameStr));
+                    $tableNameStr = implode('.', array_map(fn(string|\Maho\Db\Expr $part): string => $this->_adapter->quoteIdentifier($part), $tableNameStr));
                 } elseif ($tableNameStr instanceof Expr) {
                     $tableNameStr = (string) $tableNameStr;
                 } elseif ($tableNameStr instanceof Select) {

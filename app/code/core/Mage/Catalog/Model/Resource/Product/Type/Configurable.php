@@ -22,11 +22,11 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable extends Mage_Core_Mo
     /**
      * Save configurable product relations
      *
-     * @param Mage_Catalog_Model_Product $mainProduct the parent id
+     * @param ?Mage_Catalog_Model_Product $mainProduct the parent id
      * @param array<int|string> $productIds the child product IDs. The product type gives them as the keys of the
      *     posted configurable products data.
      */
-    public function saveProducts($mainProduct, array $productIds): static
+    public function saveProducts(?Mage_Catalog_Model_Product $mainProduct, array $productIds): static
     {
         $isProductInstance = false;
         if ($mainProduct instanceof Mage_Catalog_Model_Product) {

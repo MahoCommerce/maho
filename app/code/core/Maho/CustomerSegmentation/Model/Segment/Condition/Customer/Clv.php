@@ -21,7 +21,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Clv extends Mah
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'lifetime_sales' => Mage::helper('customersegmentation')->__('Lifetime Sales Amount'),
@@ -38,7 +38,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Clv extends Mah
 
 
     #[\Override]
-    public function getConditionsSql(\Maho\Db\Adapter\AdapterInterface $adapter, ?int $websiteId = null): string|false
+    public function getConditionsSql(\Maho\Db\Adapter\AdapterInterface $adapter, ?int $websiteId = null): string
     {
         return $this->getSubfilterSql('e.entity_id', true, $websiteId);
     }
@@ -157,11 +157,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Customer_Clv extends Mah
         return Mage::helper('customersegmentation')->__('Customer Lifetime Value') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $this->loadAttributeOptions();

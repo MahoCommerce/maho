@@ -35,7 +35,7 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
      * @return ActionArray
      */
     #[\Override]
-    public function asArray(array $arrAttributes = [])
+    public function asArray(array $arrAttributes = []): ?array
     {
         $out = parent::asArray();
 
@@ -47,7 +47,6 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
 
     /**
      * @param array<string, mixed> $arr
-     * @return $this
      */
     #[\Override]
     public function loadArray(array $arr): static
@@ -68,9 +67,6 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function addAction(Mage_Rule_Model_Action_Abstract $action): static
     {
         $actions = $this->getActions();
@@ -139,9 +135,6 @@ class Mage_Rule_Model_Action_Collection extends Mage_Rule_Model_Action_Abstract
         return $str;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function process(): static
     {

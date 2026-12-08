@@ -81,11 +81,8 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
         $this->renderLayout();
     }
 
-    /**
-     * @return Mage_Core_Controller_Varien_Action|void
-     */
     #[Maho\Config\Route('/customer/address/formPost', name: 'customer.address.formPost', methods: ['POST'])]
-    public function formPostAction()
+    public function formPostAction(): void
     {
         if (!$this->getRequest()->isPost()) {
             $this->_redirectReferer();
@@ -134,7 +131,7 @@ class Mage_Customer_AddressController extends Mage_Core_Controller_Front_Action
         }
 
         $session->setAddressFormData($this->getRequest()->getPost());
-        return $this->_redirectError(Mage::getUrl('*/*/edit', ['id' => $address->getId()]));
+        $this->_redirectError(Mage::getUrl('*/*/edit', ['id' => $address->getId()]));
     }
 
     #[Maho\Config\Route('/customer/address/delete', name: 'customer.address.delete', methods: ['POST'])]

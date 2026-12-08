@@ -25,13 +25,13 @@ class Maho_Blog_Block_Adminhtml_Category_Edit_Tabs extends Maho_Blog_Block_Admin
     }
 
     #[\Override]
-    protected function getFieldNameSuffix(): ?string
+    protected function getFieldNameSuffix(): string
     {
         return 'category';
     }
 
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->addAttributeTabs();
         $this->addTab('posts_section', [

@@ -15,7 +15,7 @@ function cookieHelperWithAcceptedList(string $cookieValue): Mage_Core_Helper_Coo
         public function __construct(private readonly string $value) {}
 
         #[\Override]
-        public function get($name = null)
+        public function get(?string $name = null): string
         {
             return $this->value;
         }

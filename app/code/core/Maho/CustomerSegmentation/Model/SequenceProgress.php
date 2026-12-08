@@ -42,9 +42,6 @@ class Maho_CustomerSegmentation_Model_SequenceProgress extends Mage_Core_Model_A
         return $this;
     }
 
-    /**
-     * Mark as failed
-     */
     public function markAsFailed(): self
     {
         $this->setStatus(self::STATUS_FAILED)->save();
@@ -202,7 +199,7 @@ class Maho_CustomerSegmentation_Model_SequenceProgress extends Mage_Core_Model_A
     }
 
     #[\Override]
-    protected function _beforeSave(): self
+    protected function _beforeSave(): static
     {
         parent::_beforeSave();
 

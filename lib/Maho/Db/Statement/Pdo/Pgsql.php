@@ -145,9 +145,6 @@ class Pgsql implements StatementInterface
         return $this->_result;
     }
 
-    /**
-     * Get the adapter
-     */
     public function getAdapter(): \Maho\Db\Adapter\Pdo\Pgsql
     {
         return $this->_adapter;

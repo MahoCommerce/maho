@@ -15,11 +15,9 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Number extends Mage_Admin
 
     /**
      * Returns value of the row
-     *
-     * @return mixed
      */
     #[\Override]
-    protected function _getValue(\Maho\DataObject $row)
+    protected function _getValue(\Maho\DataObject $row): mixed
     {
         $data = parent::_getValue($row);
         if (is_numeric($data)) {

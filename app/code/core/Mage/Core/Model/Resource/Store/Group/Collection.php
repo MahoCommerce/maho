@@ -25,28 +25,22 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
 
     /**
      * Set flag for load default (admin) store
-     *
-     * @return $this
      */
-    public function setLoadDefault(bool $loadDefault): \Maho\Data\Collection
+    public function setLoadDefault(bool $loadDefault): static
     {
         return $this->setFlag('load_default_store_group', (bool) $loadDefault);
     }
 
     /**
      * Is load default (admin) store
-     *
-     * @return bool
      */
-    public function getLoadDefault()
+    public function getLoadDefault(): ?bool
     {
         return $this->getFlag('load_default_store_group');
     }
 
     /**
      * Add disable default store group filter to collection
-     *
-     * @return $this
      */
     public function setWithoutDefaultFilter(): static
     {
@@ -55,8 +49,6 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
 
     /**
      * Filter to discard stores without views
-     *
-     * @return $this
      */
     public function setWithoutStoreViewFilter(): static
     {
@@ -64,7 +56,7 @@ class Mage_Core_Model_Resource_Store_Group_Collection extends Mage_Core_Model_Re
     }
 
     #[\Override]
-    protected function _beforeLoad()
+    protected function _beforeLoad(): static
     {
         if (!$this->getLoadDefault()) {
             $this->setWithoutDefaultFilter();

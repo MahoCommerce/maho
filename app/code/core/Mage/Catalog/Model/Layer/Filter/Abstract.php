@@ -21,10 +21,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 {
     /**
      * Request variable name with filter value
-     *
-     * @var string
      */
-    protected $_requestVar;
+    protected ?string $_requestVar = null;
 
     /**
      * Array of filter items
@@ -35,11 +33,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Set request variable name which is used for apply filter
-     *
-     * @param   string $varName
-     * @return  $this
      */
-    public function setRequestVar($varName): static
+    public function setRequestVar(?string $varName): static
     {
         $this->_requestVar = $varName;
         return $this;
@@ -47,20 +42,16 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Get request variable name which is used for apply filter
-     *
-     * @return string
      */
-    public function getRequestVar()
+    public function getRequestVar(): string
     {
         return $this->_requestVar;
     }
 
     /**
      * Get filter value for reset current filter state
-     *
-     * @return mixed
      */
-    public function getResetValue()
+    public function getResetValue(): int|string|null
     {
         return null;
     }
@@ -89,10 +80,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Retrieve filter value for Clear All Items filter state
-     *
-     * @return mixed
      */
-    public function getCleanValue()
+    public function getCleanValue(): null
     {
         return null;
     }
@@ -127,7 +116,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
      *
      * @return list<Mage_Catalog_Model_Layer_Filter_Item>
      */
-    public function getItems()
+    public function getItems(): ?array
     {
         if (is_null($this->_items)) {
             $this->_initItems();
@@ -147,8 +136,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Initialize filter items
-     *
-     * @return  $this
      */
     protected function _initItems(): static
     {
@@ -165,12 +152,7 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * Retrieve layer object
-     *
-     * @return Mage_Catalog_Model_Layer
-     */
-    public function getLayer()
+    public function getLayer(): ?Mage_Catalog_Model_Layer
     {
         $layer = $this->_getData('layer');
         if (is_null($layer)) {
@@ -183,11 +165,9 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
     /**
      * Create filter item object
      *
-     * @param   string $label
-     * @param   mixed $value
-     * @param   int $count
+     * @param   list<string>|string|int|float|null $value
      */
-    protected function _createItem($label, $value, $count = 0): Mage_Catalog_Model_Layer_Filter_Item
+    protected function _createItem(?string $label, array|string|int|float|null $value, ?int $count = 0): Mage_Catalog_Model_Layer_Filter_Item
     {
         return Mage::getModel('catalog/layer_filter_item')
             ->setFilter($this)
@@ -216,11 +196,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Set attribute model to filter
-     *
-     * @param   Mage_Eav_Model_Entity_Attribute $attribute
-     * @return  $this
      */
-    public function setAttributeModel($attribute): static
+    public function setAttributeModel(Mage_Eav_Model_Entity_Attribute $attribute): static
     {
         $this->setRequestVar($attribute->getAttributeCode());
         $this->setData('attribute_model', $attribute);
@@ -229,10 +206,8 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Get attribute model associated with filter
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttributeModel()
+    public function getAttributeModel(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
         $attribute = $this->getData('attribute_model');
         if (is_null($attribute)) {
@@ -243,43 +218,33 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Get filter text label
-     *
-     * @return string
      */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->getAttributeModel()->getStoreLabel();
     }
 
     /**
      * Retrieve current store id scope
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
-        $storeId = $this->_getData('store_id');
-        $storeId ??= Mage::app()->getStore()->getId();
-        return $storeId;
+        $storeId = $this->getData('store_id');
+        return $storeId === null ? (int) Mage::app()->getStore()->getId() : (int) $storeId;
     }
 
     /**
      * Set store id scope
-     *
-     * @param int $storeId
-     * @return $this
      */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         return $this->setData('store_id', $storeId);
     }
 
     /**
      * Retrieve Website ID scope
-     *
-     * @return int
      */
-    public function getWebsiteId()
+    public function getWebsiteId(): ?int
     {
         $websiteId = $this->_getData('website_id');
         $websiteId ??= Mage::app()->getStore()->getWebsiteId();
@@ -288,19 +253,14 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
 
     /**
      * Set Website ID scope
-     *
-     * @param int $websiteId
-     * @return $this
      */
-    public function setWebsiteId($websiteId): static
+    public function setWebsiteId(int $websiteId): static
     {
         return $this->setData('website_id', $websiteId);
     }
 
     /**
      * Clear current element link text, for example 'Clear Price'
-     *
-     * @return false|string
      */
     public function getClearLinkText(): false|string
     {

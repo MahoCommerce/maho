@@ -64,8 +64,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for getSubscriberId()
-     *
-     * @return int
      */
     #[\Override]
     public function getId(): ?int
@@ -75,11 +73,9 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for setSubscriberId()
-     *
-     * @return $this
      */
     #[\Override]
-    public function setId($value): static
+    public function setId(mixed $value): static
     {
         $this->setSubscriberId($value);
         return $this;
@@ -87,8 +83,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for getSubscriberConfirmCode()
-     *
-     * @return string
      */
     public function getCode(): ?string
     {
@@ -113,18 +107,14 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for setSubscriberConfirmCode()
-     *
-     * @param string $value
      */
-    public function setCode($value): static
+    public function setCode(?string $value): static
     {
         return $this->setSubscriberConfirmCode($value);
     }
 
     /**
      * Alias for getSubscriberStatus()
-     *
-     * @return int
      */
     public function getStatus(): ?int
     {
@@ -133,22 +123,16 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for setSubscriberStatus()
-     *
-     * @param int $value
      */
-    public function setStatus($value): static
+    public function setStatus(?int $value): static
     {
         return $this->setSubscriberStatus($value);
     }
 
     /**
      * Set the error messages scope for subscription
-     *
-     * @param string $scope
-     * @return $this
      */
-
-    public function setMessagesScope($scope): static
+    public function setMessagesScope(string $scope): static
     {
         $this->getResource()->setMessagesScope($scope);
         return $this;
@@ -156,8 +140,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for getSubscriberEmail()
-     *
-     * @return string
      */
     public function getEmail(): ?string
     {
@@ -166,21 +148,16 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Alias for setSubscriberEmail()
-     *
-     * @param string $value
      */
-    public function setEmail($value): static
+    public function setEmail(?string $value): static
     {
         return $this->setSubscriberEmail($value);
     }
 
     /**
      * Set for status change flag
-     *
-     * @param bool $value
-     * @return $this
      */
-    public function setIsStatusChanged($value): static
+    public function setIsStatusChanged(bool $value): static
     {
         $this->_isStatusChanged = (bool) $value;
         return $this;
@@ -208,11 +185,8 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Load subscriber data from resource model by email
-     *
-     * @param string $subscriberEmail
-     * @return $this
      */
-    public function loadByEmail($subscriberEmail): static
+    public function loadByEmail(?string $subscriberEmail): static
     {
         $this->addData($this->getResource()->loadByEmail($subscriberEmail));
         return $this;
@@ -220,8 +194,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Load subscriber info by customer
-     *
-     * @return $this
      */
     public function loadByCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -240,10 +212,8 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Returns sting of random chars
-     *
-     * @param int $length
      */
-    public function randomSequence($length = 32): string
+    public function randomSequence(int $length = 32): string
     {
         $id = '';
         $char = array_merge(range('a', 'z'), range(0, 9));
@@ -345,8 +315,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Saving customer subscription status
-     *
-     * @return  $this
      */
     public function subscribeCustomer(Mage_Customer_Model_Customer $customer): static
     {
@@ -423,10 +391,8 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Confirms subscriber newsletter
-     *
-     * @param string $code
      */
-    public function confirm($code): bool
+    public function confirm(string $code): bool
     {
         if ($this->getCode() == $code) {
             $this->setStatus(self::STATUS_SUBSCRIBED)
@@ -440,8 +406,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Mark receiving subscriber of queue newsletter
-     *
-     * @return $this
      */
     public function received(Mage_Newsletter_Model_Queue $queue): static
     {
@@ -451,8 +415,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Sends out confirmation email
-     *
-     * @return $this
      */
     public function sendConfirmationRequestEmail(): static
     {
@@ -482,8 +444,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Sends out confirmation success email
-     *
-     * @return $this
      */
     public function sendConfirmationSuccessEmail(): static
     {
@@ -513,8 +473,6 @@ class Mage_Newsletter_Model_Subscriber extends Mage_Core_Model_Abstract
 
     /**
      * Sends out unsubsciption email
-     *
-     * @return $this
      */
     public function sendUnsubscriptionEmail(): static
     {

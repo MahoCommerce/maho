@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type PriceRow from Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstract
  */
@@ -25,8 +27,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
     }
 
     /**
-     * Sort values
-     *
      * @param array<array-key, PriceRow> $data
      * @return list<PriceRow>
      */
@@ -58,8 +58,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
      * Prepare global layout
      *
      * Add the "Add" button to layout
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -78,10 +76,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
 
     /**
      *  Get is percent flag
-     *
-     * @return int
      */
-    public function getIsPercent()
+    public function getIsPercent(): ?int
     {
         return $this->getData('is_percent') ?: 0;
     }

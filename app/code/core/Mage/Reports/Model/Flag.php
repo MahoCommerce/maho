@@ -21,13 +21,7 @@ class Mage_Reports_Model_Flag extends Mage_Core_Model_Flag
     public const string REPORT_BESTSELLERS_FLAG_CODE = 'report_bestsellers_aggregated';
     public const string REPORT_PRODUCT_VIEWED_FLAG_CODE = 'report_product_viewed_aggregated';
 
-    /**
-     * Setter for flag code
-     *
-     * @param string $code
-     * @return $this
-     */
-    public function setReportFlagCode($code): static
+    public function setReportFlagCode(string $code): static
     {
         $this->_flagCode = $code;
         return $this;

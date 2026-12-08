@@ -41,8 +41,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
 
     /**
      * Set Quote object to Collection
-     *
-     * @return $this
      */
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
@@ -62,8 +60,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
     /**
      * Reset the collection and inner join it to quotes table
      * Optionally can select items with specified product id only
-     *
-     * @return $this
      */
     public function resetJoinQuotes(string $quotesTableName, ?int $productId = null): static
     {
@@ -85,8 +81,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
 
     /**
      * After load processing
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static
@@ -117,8 +111,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
 
     /**
      * Add options to items
-     *
-     * @return $this
      */
     protected function _assignOptions(): static
     {
@@ -139,8 +131,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Collection extends Mage_Core_Model_Re
 
     /**
      * Add products to items and item options
-     *
-     * @return $this
      */
     protected function _assignProducts(): static
     {

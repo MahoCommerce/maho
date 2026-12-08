@@ -70,7 +70,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
     }
 
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $object)
+    protected function _afterSave(\Maho\DataObject $object): static
     {
         if ($object->hasStores()) {
             $this->_saveStoreRelations($object);
@@ -167,7 +167,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave(\Maho\DataObject $object): self
+    protected function _beforeSave(\Maho\DataObject $object): static
     {
         $coreHelper = Mage::helper('core');
 
@@ -320,7 +320,7 @@ class Maho_Blog_Model_Resource_Post extends Maho_Blog_Model_Resource_Abstract
      * Load static attributes from main entity table
      */
     #[\Override]
-    protected function _afterLoad(\Maho\DataObject $object): self
+    protected function _afterLoad(\Maho\DataObject $object): static
     {
         if ($object->getId()) {
             $stores = $this->lookupStoreIds((int) $object->getId());

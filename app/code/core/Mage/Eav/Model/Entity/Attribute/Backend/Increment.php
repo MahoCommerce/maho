@@ -12,12 +12,9 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Increment extends Mage_Eav_Model_E
 {
     /**
      * Set new increment id
-     *
-     * @param \Maho\DataObject $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         if (!$object->getId()) {
             $this->getAttribute()->getEntity()->setNewIncrementId($object);

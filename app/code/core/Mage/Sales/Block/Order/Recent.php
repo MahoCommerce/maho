@@ -27,27 +27,18 @@ class Mage_Sales_Block_Order_Recent extends Mage_Core_Block_Template
         $this->setOrders($orders);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getViewUrl($order): string
+    public function getViewUrl(Mage_Sales_Model_Order $order): string
     {
         return $this->getUrl('sales/order/view', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getTrackUrl($order): string
+    public function getTrackUrl(Mage_Sales_Model_Order $order): string
     {
         return $this->getUrl('sales/order/track', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->getOrders()->getSize() > 0) {
             return parent::_toHtml();
@@ -55,10 +46,7 @@ class Mage_Sales_Block_Order_Recent extends Mage_Core_Block_Template
         return '';
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getReorderUrl($order): string
+    public function getReorderUrl(Mage_Sales_Model_Order $order): string
     {
         return $this->getUrl('sales/order/reorder', ['order_id' => $order->getId()]);
     }

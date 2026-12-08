@@ -31,25 +31,12 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
      */
     protected array $_fieldOptions = [];
 
-    /**
-     * Set field visibility
-     *
-     * @param string $fieldId Field id
-     * @param bool $visibility Field visibility
-     */
-    public function setFieldVisibility($fieldId, $visibility): void
+    public function setFieldVisibility(?string $fieldId, ?bool $visibility): void
     {
         $this->_fieldVisibility[$fieldId] = (bool) $visibility;
     }
 
-    /**
-     * Get field visibility
-     *
-     * @param string $fieldId Field id
-     * @param bool $defaultVisibility Default field visibility
-     * @return bool
-     */
-    public function getFieldVisibility($fieldId, $defaultVisibility = true)
+    public function getFieldVisibility(string $fieldId, bool $defaultVisibility = true): bool
     {
         if (!array_key_exists($fieldId, $this->_fieldVisibility)) {
             return $defaultVisibility;
@@ -60,11 +47,9 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Set field option(s)
      *
-     * @param string $fieldId Field id
-     * @param mixed $option Field option name
-     * @param mixed $value Field option value
+     * @param array<string, mixed>|string $option Field option name, or an array of names and values
      */
-    public function setFieldOption($fieldId, $option, $value = null): void
+    public function setFieldOption(string $fieldId, array|string $option, mixed $value = null): void
     {
         if (is_array($option)) {
             $options = $option;
@@ -79,11 +64,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
         }
     }
 
-    /**
-     * Add report type option
-     *
-     * @return $this
-     */
     public function addReportTypeOption(string $key, string $value): static
     {
         $this->_reportTypeOptions[$key] = $this->__($value);
@@ -92,8 +72,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * Add fieldset with general report fields
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static
@@ -164,8 +142,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
     /**
      * Initialize form fields values
      * Method will be called after prepareForm and can be used for field values initialization
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initFormValues(): static
@@ -176,8 +152,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
 
     /**
      * This method is called before rendering HTML
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeToHtml(): static

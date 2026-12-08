@@ -60,18 +60,14 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Retrieve current quote instance
-     *
-     * @return Mage_Sales_Model_Quote
      */
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('checkout/session')->getQuote();
     }
 
     /**
      * Get shopping cart items count
-     *
-     * @return int
      */
     public function getItemsCount(): int|float
     {
@@ -80,8 +76,6 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Get shopping cart summary qty
-     *
-     * @return float
      */
     public function getItemsQty(): int|float
     {
@@ -90,10 +84,8 @@ class Mage_Checkout_Helper_Cart extends Mage_Core_Helper_Url
 
     /**
      * Get shopping cart items summary (inchlude config settings)
-     *
-     * @return float
      */
-    public function getSummaryCount()
+    public function getSummaryCount(): float
     {
         return $this->getCart()->getSummaryQty();
     }

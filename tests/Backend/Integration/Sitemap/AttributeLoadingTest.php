@@ -124,7 +124,7 @@ it('reads the attribute rows without fetchAll', function (string $class): void {
             }
 
             #[\Override]
-            protected function _getReadAdapter()
+            protected function _getReadAdapter(): \Maho\Db\Adapter\AdapterInterface|false
             {
                 return $this->adapter;
             }
@@ -136,7 +136,7 @@ it('reads the attribute rows without fetchAll', function (string $class): void {
         }
 
         #[\Override]
-        protected function _getReadAdapter()
+        protected function _getReadAdapter(): \Maho\Db\Adapter\AdapterInterface|false
         {
             return $this->adapter;
         }

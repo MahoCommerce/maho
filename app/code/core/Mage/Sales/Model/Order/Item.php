@@ -102,8 +102,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Prepare data before save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static
@@ -118,13 +116,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Set parent item
-     *
-     * @param   Mage_Sales_Model_Order_Item $item
-     * @return  $this
-     */
-    public function setParentItem($item): static
+    public function setParentItem(?Mage_Sales_Model_Order_Item $item): static
     {
         if ($item) {
             $this->_parentItem = $item;
@@ -134,9 +126,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Get parent item
-     */
     public function getParentItem(): ?Mage_Sales_Model_Order_Item
     {
         return $this->_parentItem;
@@ -260,11 +249,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return min($this->getQtyToInvoice(), $this->getQtyToShip());
     }
 
-    /**
-     * Declare order
-     *
-     * @return  $this
-     */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
@@ -276,10 +260,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve order model object
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         if (is_null($this->_order) && ($orderId = $this->getOrderId())) {
             $order = Mage::getModel('sales/order');
@@ -349,21 +331,12 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $backordered;
     }
 
-    /**
-     * Retrieve status
-     */
     public function getStatus(): string
     {
         return self::getStatusName($this->getStatusId());
     }
 
-    /**
-     * Retrieve status name
-     *
-     * @param int $statusId
-     * @return string
-     */
-    public static function getStatusName($statusId)
+    public static function getStatusName(int $statusId): string
     {
         if (is_null(self::$_statuses)) {
             self::getStatuses();
@@ -373,8 +346,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Cancel order item
-     *
-     * @return $this
      */
     public function cancel(): static
     {
@@ -416,21 +387,17 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Redeclare getter for back compatibility
-     *
-     * @return float
      */
-    public function getOriginalPrice()
+    public function getOriginalPrice(): ?float
     {
         $price = $this->getData('original_price');
         if (is_null($price)) {
             return $this->getPrice();
         }
-        return $price;
+        return (float) $price;
     }
 
     /**
-     * Set product options
-     *
      * @param ProductOptions $options
      */
     public function setProductOptions(array $options): static
@@ -444,7 +411,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
      *
      * @return ProductOptions
      */
-    public function getProductOptions()
+    public function getProductOptions(): ?array
     {
         if ($options = $this->_getData('product_options')) {
             return Mage::helper('core/string')->unserialize($options) ?: [];
@@ -595,12 +562,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $buyRequest;
     }
 
-    /**
-     * Retrieve product
-     *
-     * @return Mage_Catalog_Model_Product
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->getData('product')) {
             $product = Mage::getModel('catalog/product')->setStoreId($this->getStoreId())->load($this->getProductId());
@@ -620,10 +582,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Get the discount amount applied on weee in base
-     *
-     * @return float
      */
-    public function getBaseDiscountAppliedForWeeeTax()
+    public function getBaseDiscountAppliedForWeeeTax(): ?float
     {
         $weeeTaxAppliedAmounts = Mage::helper('core/string')->unserialize($this->getWeeeTaxApplied());
         $totalDiscount = 0;
@@ -641,10 +601,8 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
 
     /**
      * Get the discount amount applied on Weee
-     *
-     * @return float
      */
-    public function getDiscountAppliedForWeeeTax()
+    public function getDiscountAppliedForWeeeTax(): ?float
     {
         $weeeTaxAppliedAmounts = Mage::helper('core/string')->unserialize($this->getWeeeTaxApplied());
         $totalDiscount = 0;
@@ -1169,7 +1127,7 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     public function getGiftMessageAvailable(): ?bool
     {
         $value = $this->getData('gift_message_available');
-        return $value === null ? null : (bool) $value;
+        return $value === null || $value === '' ? null : (bool) $value;
     }
 
     public function setGiftMessageAvailable(?bool $value = true): static

@@ -18,7 +18,7 @@ class Maho_CustomerSegmentation_Model_Rule_Condition_Segment extends Mage_Rule_M
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'customer_segment' => Mage::helper('customersegmentation')->__('Customer Segment'),

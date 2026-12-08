@@ -22,7 +22,7 @@ class Gallery extends AbstractElement
      * Gallery constructor.
      * @param ElementConfig $data
      */
-    public function __construct($data)
+    public function __construct(array $data)
     {
         parent::__construct($data);
         $this->setType('file');
@@ -163,19 +163,14 @@ EndSCRIPT;
         return $html;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    public function getName()
+    public function getName(): ?string
     {
-        return $this->getData('name');
+        $value = $this->getData('name');
+        return $value === null ? null : (string) $value;
     }
 
-    /**
-     * @return string
-     */
-    public function getParentName()
+    public function getParentName(): string
     {
         return parent::getName();
     }

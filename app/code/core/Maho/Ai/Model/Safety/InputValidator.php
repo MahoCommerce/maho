@@ -121,6 +121,6 @@ class Maho_Ai_Model_Safety_InputValidator
 
     private function matchesInjection(string $text): bool
     {
-        return array_any([...self::INJECTION_PATTERNS, ...self::IGNORE_INSTRUCTIONS_PATTERNS], fn(string $pattern) => preg_match($pattern, $text));
+        return array_any([...self::INJECTION_PATTERNS, ...self::IGNORE_INSTRUCTIONS_PATTERNS], fn(string $pattern): bool => preg_match($pattern, $text) === 1);
     }
 }

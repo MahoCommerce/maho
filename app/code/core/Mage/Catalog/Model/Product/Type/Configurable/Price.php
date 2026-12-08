@@ -15,13 +15,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
 {
     /**
      * Get product final price
-     *
-     * @param float|null $qty
-     * @param Mage_Catalog_Model_Product $product
-     * @return  double
      */
     #[\Override]
-    public function getFinalPrice($qty, $product)
+    public function getFinalPrice(?float $qty, Mage_Catalog_Model_Product $product): float
     {
         if (is_null($qty) && !is_null($product->getCalculatedFinalPrice())) {
             return $product->getCalculatedFinalPrice();
@@ -41,12 +37,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         return $finalPrice;
     }
 
-    /**
-     * Get Total price for configurable items
-     *
-     * @param float $finalPrice
-     */
-    public function getTotalConfigurableItemsPrice(Mage_Catalog_Model_Product $product, $finalPrice): float
+    public function getTotalConfigurableItemsPrice(Mage_Catalog_Model_Product $product, ?float $finalPrice): float
     {
         $price = 0.0;
 
@@ -142,11 +133,9 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
 
     /**
      * Apply tier price for configurable product based on total quantity in cart
-     * @param float|int|string|null $qty
-     * @param float|int|string|null $finalPrice
      */
     #[\Override]
-    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, $qty, $finalPrice)
+    protected function _applyTierPrice(Mage_Catalog_Model_Product $product, ?float $qty, float $finalPrice): float
     {
         if (is_null($qty)) {
             return $finalPrice;
@@ -158,7 +147,7 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         // Use the total quantity to determine tier pricing
         $tierPrice = $product->getTierPrice($totalQty);
         if (is_numeric($tierPrice)) {
-            $finalPrice = min($finalPrice, $tierPrice);
+            $finalPrice = min($finalPrice, (float) $tierPrice);
         }
 
         return $finalPrice;

@@ -36,25 +36,18 @@ class Collection
      *
      * @return array<string, Observer>
      */
-    public function getAllObservers()
+    public function getAllObservers(): ?array
     {
         return $this->_observers;
     }
 
-    /**
-     * Returns observer by its name
-     *
-     * @return Observer
-     */
-    public function getObserverByName(string $observerName)
+    public function getObserverByName(string $observerName): Observer
     {
         return $this->_observers[$observerName];
     }
 
     /**
      * Adds an observer to the collection
-     *
-     * @return $this
      */
     public function addObserver(Observer $observer): static
     {
@@ -64,8 +57,6 @@ class Collection
 
     /**
      * Removes an observer from the collection by its name
-     *
-     * @return $this
      */
     public function removeObserverByName(string $observerName): static
     {
@@ -75,8 +66,6 @@ class Collection
 
     /**
      * Dispatches an event to all observers in the collection
-     *
-     * @return $this
      */
     public function dispatch(Event $event): static
     {

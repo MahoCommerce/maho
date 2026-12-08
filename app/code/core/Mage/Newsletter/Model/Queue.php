@@ -72,7 +72,7 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ((int) $this->getOrigData('queue_status') !== self::STATUS_NEVER) {
             foreach (self::FROZEN_AFTER_START as $field) {
@@ -109,9 +109,8 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
      * Set $_data['queue_start'] based on string from backend, which based on locale.
      *
      * @param string|null $startAt start date of the mailing queue
-     * @return $this
      */
-    public function setQueueStartAtByString($startAt): static
+    public function setQueueStartAtByString(?string $startAt): static
     {
         if (is_null($startAt) || $startAt == '') {
             $this->setQueueStartAt(null);
@@ -277,8 +276,6 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Finish queue: set status SENT and update finish date
-     *
-     * @return $this
      */
     protected function _finishQueue(): static
     {
@@ -290,8 +287,6 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     }
 
     /**
-     * Getter data for saving
-     *
      * @return array{template_id: ?int, queue_status: ?int, queue_start_at: ?string, queue_finish_at: ?string}
      */
     public function getDataForSave(): array
@@ -305,8 +300,6 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     }
 
     /**
-     * Add subscribers to queue.
-     *
      * @param list<int> $subscriberIds
      */
     public function addSubscribersToQueue(array $subscriberIds): static
@@ -315,21 +308,12 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
         return $this;
     }
 
-    /**
-     * Setter for save stores flag.
-     *
-     * @param bool|int|string $value
-     * @return $this
-     */
-    public function setSaveStoresFlag($value): static
+    public function setSaveStoresFlag(bool $value = true): static
     {
         $this->_saveStoresFlag = (bool) $value;
         return $this;
     }
 
-    /**
-     * Getter for save stores flag.
-     */
     public function getSaveStoresFlag(): bool
     {
         return $this->_saveStoresFlag;
@@ -379,11 +363,9 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
 
     /**
      * Getter for template type
-     *
-     * @return int|string
      */
     #[\Override]
-    public function getType()
+    public function getType(): ?int
     {
         return $this->getNewsletterType();
     }

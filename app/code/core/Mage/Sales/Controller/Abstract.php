@@ -90,9 +90,6 @@ abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front
         $this->_viewAction();
     }
 
-    /**
-     * Action for reorder
-     */
     public function reorderAction(): void
     {
         if (!$this->_loadValidOrder()) {
@@ -142,9 +139,6 @@ abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front
         $this->renderLayout();
     }
 
-    /**
-     * Print Invoice Action
-     */
     public function printInvoiceAction(): void
     {
         $invoiceId = (int) $this->getRequest()->getParam('invoice_id');
@@ -172,9 +166,6 @@ abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front
         }
     }
 
-    /**
-     * Print Shipment Action
-     */
     public function printShipmentAction(): void
     {
         $shipmentId = (int) $this->getRequest()->getParam('shipment_id');
@@ -201,9 +192,6 @@ abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front
         }
     }
 
-    /**
-     * Print Creditmemo Action
-     */
     public function printCreditmemoAction(): void
     {
         $creditmemoId = (int) $this->getRequest()->getParam('creditmemo_id');

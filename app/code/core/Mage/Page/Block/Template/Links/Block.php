@@ -91,10 +91,9 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
     /**
      * Set first list flag
      *
-     * @param bool $value
      * return Mage_Page_Block_Template_Links_Block
      */
-    public function setIsFirst($value): static
+    public function setIsFirst(bool $value): static
     {
         $this->_isFirst = (bool) $value;
         return $this;
@@ -111,10 +110,9 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
     /**
      * Set last list flag
      *
-     * @param bool $value
      * return Mage_Page_Block_Template_Links_Block
      */
-    public function setIsLast($value): static
+    public function setIsLast(bool $value): static
     {
         $this->_isLast = (bool) $value;
         return $this;
@@ -122,30 +120,21 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
 
     /**
      * Return link label
-     *
-     * @return string
      */
-    public function getLabel()
+    public function getLabel(): ?string
     {
         return $this->_label;
     }
 
     /**
      * Return link title
-     *
-     * @return string
      */
-    public function getTitle()
+    public function getTitle(): ?string
     {
         return $this->_title;
     }
 
-    /**
-     * Return link url
-     *
-     * @return string
-     */
-    public function getLinkUrl()
+    public function getLinkUrl(): ?string
     {
         return $this->_url;
     }
@@ -158,9 +147,6 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
         return $params ?? '';
     }
 
-    /**
-     * Return Li Params
-     */
     public function getLiParams(): string
     {
         return $this->_prepareParams($this->_liParams);

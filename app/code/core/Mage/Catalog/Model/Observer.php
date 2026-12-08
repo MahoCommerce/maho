@@ -95,8 +95,6 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Catalog Product Compare Items Clean
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('log_log_clean_after')]
     public function catalogProductCompareClean(\Maho\Event\Observer $observer): static
@@ -164,6 +162,9 @@ class Mage_Catalog_Model_Observer
     public function addCatalogToTopmenuItems(\Maho\Event\Observer $observer): void
     {
         $block = $observer->getEvent()->getBlock();
+        if (!$block instanceof Mage_Page_Block_Html_Topmenu) {
+            return;
+        }
         $block->addCacheTag(Mage_Catalog_Model_Category::CACHE_TAG);
         $this->_addCategoriesToMenu(
             Mage::helper('catalog/category')->getStoreCategories(),
@@ -227,8 +228,6 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Add file attribute type to product attributes
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('adminhtml_product_attribute_types', area: 'adminhtml')]
     public function addFileAttributeType(\Maho\Event\Observer $observer): static
@@ -259,8 +258,6 @@ class Mage_Catalog_Model_Observer
 
     /**
      * Add file element type for product edit form
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('adminhtml_catalog_product_edit_element_types', area: 'adminhtml')]
     public function addFileElementType(\Maho\Event\Observer $observer): static
@@ -283,7 +280,7 @@ class Mage_Catalog_Model_Observer
         if ($collection instanceof Mage_Catalog_Model_Resource_Product_Collection) {
             Mage::getSingleton('core/image_size')->preload(
                 Mage_Catalog_Model_Product_Image_Provider::ENTITY,
-                array_map(fn(Mage_Catalog_Model_Product $product): mixed => $product->getData('image'), $collection->getItems()),
+                array_map(fn(Mage_Catalog_Model_Product $product): ?string => $product->getImage(), $collection->getItems()),
             );
         }
     }

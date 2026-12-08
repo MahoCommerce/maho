@@ -16,7 +16,7 @@ class Mage_Sitemap_LlmsController extends Mage_Core_Controller_Front_Action
      * Agents fetch this file constantly, so it must not create a session per request.
      */
     #[\Override]
-    public function preDispatch()
+    public function preDispatch(): static
     {
         $this->setFlag('', self::FLAG_NO_START_SESSION, true);
         return parent::preDispatch();

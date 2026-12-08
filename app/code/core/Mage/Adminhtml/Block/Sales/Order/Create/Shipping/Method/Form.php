@@ -54,11 +54,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
 
     /**
      * Rertrieve carrier name from store configuration
-     *
-     * @param   string $carrierCode
-     * @return  string
      */
-    public function getCarrierName($carrierCode)
+    public function getCarrierName(?string $carrierCode): ?string
     {
         if ($name = Mage::getStoreConfig('carriers/' . $carrierCode . '/title', $this->getStore()->getId())) {
             return $name;
@@ -68,8 +65,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
 
     /**
      * Retrieve current selected shipping method
-     *
-     * @return string
      */
     public function getShippingMethod(): ?string
     {
@@ -78,10 +73,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
 
     /**
      * Check activity of method by code
-     *
-     * @param   string $code
      */
-    public function isMethodActive($code): bool
+    public function isMethodActive(?string $code): bool
     {
         return $code === $this->getShippingMethod();
     }
@@ -89,7 +82,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Method_Form extends Mage_
     /**
      * Retrieve rate of active shipping method
      *
-     * @return Mage_Sales_Model_Quote_Address_Rate | false
+     * @return Mage_Sales_Model_Quote_Address_Rate|false | false
      */
     public function getActiveMethodRate(): Mage_Sales_Model_Quote_Address_Rate|false
     {

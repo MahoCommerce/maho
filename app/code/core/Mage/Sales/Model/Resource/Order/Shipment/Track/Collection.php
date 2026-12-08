@@ -33,11 +33,6 @@ class Mage_Sales_Model_Resource_Order_Shipment_Track_Collection extends Mage_Sal
         $this->_init('sales/order_shipment_track');
     }
 
-    /**
-     * Set shipment filter
-     *
-     * @return $this
-     */
     public function setShipmentFilter(int $shipmentId): static
     {
         $this->addFieldToFilter('parent_id', $shipmentId);

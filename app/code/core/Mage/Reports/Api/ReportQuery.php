@@ -201,7 +201,7 @@ final class ReportQuery
     /**
      * Convert a period value of a report table to the label of the period type.
      */
-    public function periodLabel(mixed $period): string
+    public function periodLabel(int|string|null $period): string
     {
         $period = (string) $period;
         return match ($this->periodType) {

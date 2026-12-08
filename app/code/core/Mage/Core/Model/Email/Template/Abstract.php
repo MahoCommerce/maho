@@ -24,11 +24,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Get template code for template directive
      *
-     * @param   string $configPath
      * @param   array<string, mixed> $variables
-     * @return  string
      */
-    public function getTemplateByConfigPath($configPath, array $variables)
+    public function getTemplateByConfigPath(string $configPath, array $variables): string
     {
         $template = Mage::getModel('core/email_template');
         $template->loadByConfigPath($configPath);
@@ -42,7 +40,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      *
      * @param   string $configPath The path to the config setting that defines which global/template/email/* node
      * should be used to load the email template
-     * @return   $this|null
      */
     public function loadByConfigPath(string $configPath): ?static
     {
@@ -87,8 +84,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Return logo URL for emails
      * Take logo from skin if custom logo is undefined
-     *
-     * @param  Mage_Core_Model_Store|int|string $store
      */
     protected function _getLogoUrl(\Mage_Core_Model_Store|int|string|null $store): string
     {
@@ -106,10 +101,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
 
     /**
      * Return logo alt for emails
-     *
-     * @return string
      */
-    protected function _getLogoAlt(Mage_Core_Model_Store|int|string $store)
+    protected function _getLogoAlt(Mage_Core_Model_Store|int|string $store): string
     {
         $store = Mage::app()->getStore($store);
         $alt = $store->getConfig(self::XML_PATH_DESIGN_EMAIL_LOGO_ALT);
@@ -153,11 +146,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Merge HTML and CSS and returns HTML that has CSS styles applied "inline" to the HTML tags. This is necessary
      * in order to support all email clients.
-     *
-     * @param string $html
-     * @return string
      */
-    protected function _applyInlineCss($html)
+    protected function _applyInlineCss(?string $html): string
     {
         try {
             // Check to see if the {{inlinecss file=""}} directive set a CSS file to inline
@@ -180,8 +170,6 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
 
     /**
      * Load CSS content from filesystem
-     *
-     * @param string $filename
      */
     protected function _getCssFileContent(string|true $filename): string
     {
@@ -218,10 +206,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /**
      * Accepts a path to a System Config setting that contains a comma-delimited list of files to load. Loads those
      * files and then returns the concatenated content.
-     *
-     * @return string
      */
-    protected function _getCssByConfig(string $configPath)
+    protected function _getCssByConfig(string $configPath): string
     {
         if (!isset($this->_cssFileCache[$configPath])) {
             $filesToLoad = Mage::getStoreConfig($configPath);

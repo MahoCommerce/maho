@@ -34,10 +34,7 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
         return $this->_collection->getSize();
     }
 
-    /**
-     * @return Mage_Tag_Model_Resource_Product_Collection
-     */
-    protected function _getCollection()
+    protected function _getCollection(): ?Mage_Tag_Model_Resource_Product_Collection
     {
         return $this->_collection;
     }
@@ -57,11 +54,8 @@ class Mage_Tag_Block_Customer_Recent extends Mage_Core_Block_Template
         return Mage::getUrl('tag/customer');
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if ($this->_collection->getSize() > 0) {
             return parent::_toHtml();

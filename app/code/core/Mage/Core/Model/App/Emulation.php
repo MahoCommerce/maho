@@ -10,10 +10,7 @@
 
 class Mage_Core_Model_App_Emulation
 {
-    /**
-     * @var Mage_Core_Model_App
-     */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{app?: Mage_Core_Model_App} $args
@@ -75,7 +72,6 @@ class Mage_Core_Model_App_Emulation
 
     /**
      * @param \Maho\DataObject $initialEnvironmentInfo the result of startEnvironmentEmulation()
-     * @return $this
      */
     #[\Deprecated(message: 'use Mage_Core_Model_App::emulate()', since: '27.1')]
     public function stopEnvironmentEmulation(\Maho\DataObject $initialEnvironmentInfo): static
@@ -144,9 +140,9 @@ class Mage_Core_Model_App_Emulation
     /**
      * Retrieve config value for store by path
      *
-     * @return mixed
+     * @return array<string, mixed>|false|string|null
      */
-    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|bool|int|string|null $store = null)
+    protected function _getStoreConfig(string $path, Mage_Core_Model_Store|int|string|null $store = null): array|false|string|null
     {
         return Mage::getStoreConfig($path, $store);
     }

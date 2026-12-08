@@ -35,7 +35,7 @@ class Maho_Paypal_Model_Resource_Vault_Token_Collection extends Mage_Core_Model_
     }
 
     #[\Override]
-    protected function _afterLoad(): self
+    protected function _afterLoad(): static
     {
         parent::_afterLoad();
         $helper = Mage::helper('core');

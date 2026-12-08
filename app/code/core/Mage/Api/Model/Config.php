@@ -15,7 +15,7 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 {
     public const string CACHE_TAG         = 'config_api';
 
-    public function __construct($sourceData = null)
+    public function __construct(Maho\Simplexml\Element|array|string|null $sourceData = null)
     {
         $this->setCacheId('config_api');
         $this->setCacheTags([self::CACHE_TAG]);
@@ -27,8 +27,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Init configuration for webservices api
-     *
-     * @return $this
      */
     protected function _construct(): static
     {
@@ -63,9 +61,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $aliases;
     }
 
-    /**
-     * Retrieve all adapters
-     */
     public function getAdapters(): array
     {
         $adapters = [];
@@ -79,9 +74,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $adapters;
     }
 
-    /**
-     * Retrieve active adapters
-     */
     public function getActiveAdapters(): array
     {
         $adapters = [];
@@ -104,25 +96,16 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $adapters;
     }
 
-    /**
-     * Retrieve handlers
-     */
     public function getHandlers(): SimpleXMLElement
     {
         return $this->getNode('handlers')->children();
     }
 
-    /**
-     * Retrieve resources
-     */
     public function getResources(): SimpleXMLElement
     {
         return $this->getNode('resources')->children();
     }
 
-    /**
-     * Retrieve resources alias
-     */
     public function getResourcesAlias(): SimpleXMLElement
     {
         return $this->getNode('resources_alias')->children();
@@ -133,9 +116,8 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
      *
      * @param Mage_Core_Model_Config_Element $resource
      * @param string $parentName
-     * @return $this
      */
-    public function loadAclResources(Mage_Api_Model_Acl $acl, $resource = null, $parentName = null): static
+    public function loadAclResources(Mage_Api_Model_Acl $acl, mixed $resource = null, mixed $parentName = null): static
     {
         $resourceName = null;
         if (is_null($resource)) {
@@ -160,39 +142,38 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Get acl assert config
-     *
-     * @param string $name
+     * Get acl assert config, or false when the configuration does not have it
      */
-    public function getAclAssert($name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
+    public function getAclAssert(string $name = ''): \Maho\Simplexml\Element|false
     {
-        $asserts = $this->getNode('acl/asserts');
+        $nodes = $this->getNode('acl/asserts');
+        if (!$nodes) {
+            return false;
+        }
         if ($name === '') {
-            return $asserts;
+            return $nodes;
         }
 
-        return $asserts->$name ?? false;
+        return $nodes->$name ?? false;
     }
 
     /**
-     * Retrieve privilege set by name
-     *
-     * @param string $name
+     * Retrieve privilege set by name, or false when the configuration does not have it
      */
-    public function getAclPrivilegeSet($name = ''): bool|Mage_Core_Model_Config_Element|SimpleXMLElement
+    public function getAclPrivilegeSet(string $name = ''): \Maho\Simplexml\Element|false
     {
-        $sets = $this->getNode('acl/privilegeSets');
+        $nodes = $this->getNode('acl/privilegeSets');
+        if (!$nodes) {
+            return false;
+        }
         if ($name === '') {
-            return $sets;
+            return $nodes;
         }
 
-        return $sets->$name ?? false;
+        return $nodes->$name ?? false;
     }
 
-    /**
-     * @param string|null $resourceName
-     */
-    public function getFaults($resourceName = null): array
+    public function getFaults(?string $resourceName = null): array
     {
         if (is_null($resourceName)
             || !isset($this->getResources()->$resourceName)
@@ -219,9 +200,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $faults;
     }
 
-    /**
-     * Retrieve cache object
-     */
     #[\Override]
     public function getCache(): \Mage_Core_Model_Cache
     {
@@ -229,33 +207,23 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * @param string $id
      * @return bool|mixed
      */
     #[\Override]
-    protected function _loadCache($id)
+    protected function _loadCache(string $id): mixed
     {
         return Mage::app()->loadCache($id);
     }
 
-    /**
-     * @param string $data
-     * @param string $id
-     * @param array $tags
-     * @param int|null $lifetime
-     */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
+    protected function _saveCache(string $data, string $id, array $tags = [], ?int $lifetime = null): bool
     {
         Mage::app()->saveCache($data, $id, $tags, $lifetime);
         return true;
     }
 
-    /**
-     * @param string $id
-     */
     #[\Override]
-    protected function _removeCache($id): bool
+    protected function _removeCache(string $id): bool
     {
         Mage::app()->removeCache($id);
         return true;

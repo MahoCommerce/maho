@@ -14,7 +14,7 @@
 class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Entity_Attribute
 {
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         $applyTo = $object->getApplyTo();
         if (is_array($applyTo)) {
@@ -33,9 +33,6 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
         return parent::_afterSave($object);
     }
 
-    /**
-     * Clear useless attribute values
-     */
     protected function _clearUselessAttributeValues(Mage_Catalog_Model_Resource_Eav_Attribute $object): static
     {
         $origData = $object->getOrigData();
@@ -58,11 +55,6 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
         return $this;
     }
 
-    /**
-     * Delete entity
-     *
-     * @return $this
-     */
     #[\Override]
     public function deleteEntity(Mage_Core_Model_Abstract $object): static
     {
@@ -104,12 +96,9 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
     }
 
     /**
-     * Defines is Attribute used by super products
-     *
-     * @param int $attributeSet
-     * @return false|string|null
+     * Return the number of configurable products that use the attribute as a super attribute
      */
-    public function isUsedBySuperProducts(Mage_Core_Model_Abstract $object, $attributeSet = null)
+    public function isUsedBySuperProducts(Mage_Core_Model_Abstract $object, ?int $attributeSet = null): int
     {
         $adapter      = $this->_getReadAdapter();
         $attrTable    = $this->getTable('catalog/product_super_attribute');
@@ -131,6 +120,6 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
 
         $helper = Mage::getResourceHelper('core');
         $query  = $helper->getQueryUsingAnalyticFunction($select);
-        return $adapter->fetchOne($query, $bind);
+        return (int) $adapter->fetchOne($query, $bind);
     }
 }

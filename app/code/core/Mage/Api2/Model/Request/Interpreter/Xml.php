@@ -32,7 +32,7 @@ class Mage_Api2_Model_Request_Interpreter_Xml implements Mage_Api2_Model_Request
      * @throws Exception|Mage_Api2_Exception
      */
     #[\Override]
-    public function interpret($body): array
+    public function interpret(string $body): array
     {
         if (!is_string($body)) {
             throw new Exception(sprintf('Invalid data type "%s". String expected.', gettype($body)));
@@ -109,18 +109,14 @@ class Mage_Api2_Model_Request_Interpreter_Xml implements Mage_Api2_Model_Request
 
     /**
      * Handle any errors from load xml
-     *
-     * @param int $errno
-     * @param string $errstr
-     * @param string $errfile
-     * @param int $errline
      */
-    protected function _loadErrorHandler($errno, $errstr, $errfile, $errline)
+    protected function _loadErrorHandler(int $errno, string $errstr, string $errfile, int $errline): mixed
     {
         if ($this->_loadErrorStr === null) {
             $this->_loadErrorStr = $errstr;
         } else {
             $this->_loadErrorStr .= (PHP_EOL . $errstr);
         }
+        return null;
     }
 }

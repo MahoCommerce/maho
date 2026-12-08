@@ -31,7 +31,7 @@ final readonly class Page
     public function explains(string $route): bool
     {
         $controller = strtok($route, '/');
-        return array_any($this->adminPages, fn(string $adminPage) => $adminPage === $route || $adminPage === $controller);
+        return array_any($this->adminPages, fn(string $adminPage): bool => $adminPage === $route || $adminPage === $controller);
     }
 
     /** The text of the page without its front matter and its version badges, cut to $maxChars. */

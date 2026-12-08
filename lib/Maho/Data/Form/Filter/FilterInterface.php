@@ -15,17 +15,11 @@ interface FilterInterface
 {
     /**
      * Returns the result of filtering $value
-     *
-     * @param string $value
-     * @return string|null
      */
-    public function inputFilter($value);
+    public function inputFilter(string $value): ?string;
 
     /**
      * Returns the result of filtering $value
-     *
-     * @param string $value
-     * @return string
      */
-    public function outputFilter($value);
+    public function outputFilter(string $value): ?string;
 }

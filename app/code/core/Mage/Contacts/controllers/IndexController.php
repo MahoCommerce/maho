@@ -19,9 +19,6 @@ class Mage_Contacts_IndexController extends Mage_Core_Controller_Front_Action
     public const string XML_PATH_HONEYPOT_ENABLED           = Mage_Contacts_Service_Message::XML_PATH_HONEYPOT_ENABLED;
     public const string XML_PATH_RECIPIENT_RATE_LIMIT       = Mage_Contacts_Service_Message::XML_PATH_RECIPIENT_RATE_LIMIT;
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function preDispatch(): static
     {

@@ -15,10 +15,9 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Billing extends Mage_Eav_Mo
 {
     /**
      * @param Mage_Customer_Model_Customer $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $defaultBilling = $object->getDefaultBilling();
         if (is_null($defaultBilling)) {
@@ -29,10 +28,9 @@ class Mage_Customer_Model_Customer_Attribute_Backend_Billing extends Mage_Eav_Mo
 
     /**
      * @param Mage_Customer_Model_Customer $object
-     * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         if ($defaultBilling = $object->getDefaultBilling()) {
             $addressId = false;

@@ -18,9 +18,6 @@ class Mage_Adminhtml_Block_Review_Product_Grid extends Mage_Adminhtml_Block_Cata
         $this->setUseAjax();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareColumns(): static
     {
@@ -98,9 +95,6 @@ class Mage_Adminhtml_Block_Review_Product_Grid extends Mage_Adminhtml_Block_Cata
         return $this->getUrl('*/*/jsonProductInfo', ['id' => $row->getId()]);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareMassaction(): static
     {

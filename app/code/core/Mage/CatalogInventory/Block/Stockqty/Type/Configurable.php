@@ -11,8 +11,6 @@
 class Mage_CatalogInventory_Block_Stockqty_Type_Configurable extends Mage_CatalogInventory_Block_Stockqty_Composite
 {
     /**
-     * Retrieve child products
-     *
      * @return list<Mage_Catalog_Model_Product>
      */
     #[\Override]

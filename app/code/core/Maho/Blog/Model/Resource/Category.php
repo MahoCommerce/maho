@@ -75,7 +75,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
     }
 
     #[\Override]
-    protected function _beforeSave(\Maho\DataObject $object): self
+    protected function _beforeSave(\Maho\DataObject $object): static
     {
         $coreHelper = Mage::helper('core');
 
@@ -190,14 +190,14 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
      * The subtree goes with the category, so that no category has a parent that does not exist.
      */
     #[\Override]
-    protected function _beforeDelete(\Maho\DataObject $object)
+    protected function _beforeDelete(\Maho\DataObject $object): static
     {
         $this->deleteDescendants((int) $object->getId());
         return parent::_beforeDelete($object);
     }
 
     #[\Override]
-    protected function _afterSave(\Maho\DataObject $object)
+    protected function _afterSave(\Maho\DataObject $object): static
     {
         // Finalize path for new categories (entity_id not known during _beforeSave)
         $currentPath = $object->getData('path');
@@ -306,7 +306,7 @@ class Maho_Blog_Model_Resource_Category extends Maho_Blog_Model_Resource_Abstrac
     }
 
     #[\Override]
-    protected function _afterLoad(\Maho\DataObject $object): self
+    protected function _afterLoad(\Maho\DataObject $object): static
     {
         if ($object->getId()) {
             $stores = $this->lookupStoreIds((int) $object->getId());

@@ -17,7 +17,7 @@ final class CatalogUrlCleanupTestResource extends Mage_Catalog_Model_Resource_Ur
     public Mage_Core_Model_Store $store;
 
     #[\Override]
-    protected function _getWriteAdapter()
+    protected function _getWriteAdapter(): \Maho\Db\Adapter\AdapterInterface|false
     {
         return $this->adapter;
     }

@@ -38,8 +38,6 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
     protected array $_categoryUrlSuffix = [];
 
     /**
-     * Retrieve current store categories
-     *
      * @return ($asCollection is true ? \Maho\Data\Collection : \Maho\Data\Tree\Node\Collection)
      * @throws Mage_Core_Model_Store_Exception
      */
@@ -70,9 +68,6 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
         return $storeCategories;
     }
 
-    /**
-     * Retrieve category url
-     */
     public function getCategoryUrl(\Maho\DataObject $category): string
     {
         if ($category instanceof Mage_Catalog_Model_Category) {
@@ -105,8 +100,6 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve category rewrite sufix for store
-     *
-     * @param int $storeId
      */
     public function getCategoryUrlSuffix(?int $storeId = null): string
     {
@@ -118,14 +111,8 @@ class Mage_Catalog_Helper_Category extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve clear url for category as parent
-     *
-     * @param string $urlPath
-     * @param bool $slash
-     * @param int $storeId
-     *
-     * @return string
      */
-    public function getCategoryUrlPath($urlPath, $slash = false, $storeId = null)
+    public function getCategoryUrlPath(?string $urlPath, bool $slash = false, ?int $storeId = null): ?string
     {
         if (!$this->getCategoryUrlSuffix($storeId)) {
             return $urlPath;

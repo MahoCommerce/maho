@@ -65,9 +65,6 @@ class Mage_Shipping_Helper_Data extends Mage_Core_Helper_Abstract
         return '';
     }
 
-    /**
-     * Retrieve tracking ajax url
-     */
     public function getTrackingAjaxUrl(): string
     {
         return $this->_getUrl('shipping/tracking/ajax');

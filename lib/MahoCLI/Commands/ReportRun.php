@@ -95,7 +95,7 @@ class ReportRun extends BaseMahoCommand
         return Command::SUCCESS;
     }
 
-    private function formatValue(mixed $value): string
+    private function formatValue(float|int|string|null $value): string
     {
         return match (true) {
             $value === null => '',

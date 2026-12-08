@@ -10,15 +10,6 @@
 
 class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Resource_Review_Collection
 {
-    #[\Override]
-    protected function _construct(): void
-    {
-        $this->_init('review/review');
-    }
-
-    /**
-     * @return $this
-     */
     public function addProductFilter(int|string $productId): static
     {
         $this->addFieldToFilter('entity_pk_value', ['eq' => (int) $productId]);
@@ -26,9 +17,6 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {
@@ -42,15 +30,8 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
         return $countSelect;
     }
 
-    /**
-     * Set order
-     *
-     * @param string $attribute
-     * @param string $dir
-     * @return $this
-     */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {
         if (in_array($attribute, ['nickname', 'title', 'detail', 'created_at'])) {
             $this->_select->order($attribute . ' ' . $dir);

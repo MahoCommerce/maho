@@ -39,13 +39,13 @@ class Mage_Core_Model_Input_Filter_SvgPaint implements AttributeSanitizerInterfa
     public const string NAMED_COLOR_PATTERN = '/^[A-Za-z]{3,20}$/';
 
     #[\Override]
-    public function getSupportedElements(): ?array
+    public function getSupportedElements(): array
     {
         return array_map(strtolower(...), SvgAllowlist::elementNames());
     }
 
     #[\Override]
-    public function getSupportedAttributes(): ?array
+    public function getSupportedAttributes(): array
     {
         return SvgAllowlist::PAINT_ATTRIBUTES;
     }

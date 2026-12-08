@@ -18,10 +18,8 @@ class Maho_Giftcard_Model_Resource_Giftcard extends Mage_Core_Model_Resource_Db_
 
     /**
      * Load gift card by code
-     *
-     * @return $this
      */
-    public function loadByCode(Maho_Giftcard_Model_Giftcard $object, string $code): self
+    public function loadByCode(Maho_Giftcard_Model_Giftcard $object, string $code): static
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -66,7 +64,7 @@ class Maho_Giftcard_Model_Resource_Giftcard extends Mage_Core_Model_Resource_Db_
     }
 
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         // Set timestamps in UTC
         $now = Mage::app()->getLocale()->formatDateForDb('now');
@@ -157,7 +155,7 @@ class Maho_Giftcard_Model_Resource_Giftcard extends Mage_Core_Model_Resource_Db_
      * key was never set, so an unrelated save keeps the associations.
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $ids = $object->getData('website_ids');
         if (is_array($ids) && ($ids = Maho_Giftcard_Model_Giftcard::canonicalizeWebsiteIds($ids)) !== []) {

@@ -12,8 +12,6 @@ class Mage_Sales_Block_Adminhtml_Report_Filter_Form extends Mage_Adminhtml_Block
 {
     /**
      * Add fields to base fieldset which are general to sales reports
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

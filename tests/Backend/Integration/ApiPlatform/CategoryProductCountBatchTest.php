@@ -210,7 +210,7 @@ class CategoryBatchRewrittenModel extends Mage_Catalog_Model_Category
     public static int $childrenCalls = 0;
 
     #[\Override]
-    public function getProductCount()
+    public function getProductCount(): ?int
     {
         self::$countCalls++;
         return 701;
@@ -249,7 +249,7 @@ class CategoryBatchRewrittenChildrenSelect extends Mage_Catalog_Model_Resource_C
     public static int $selectCalls = 0;
 
     #[\Override]
-    protected function _getChildrenIdSelect($category, $recursive = true)
+    protected function _getChildrenIdSelect($category, $recursive = true): \Maho\Db\Select
     {
         self::$selectCalls++;
         return parent::_getChildrenIdSelect($category, $recursive)->where('1 = 0');

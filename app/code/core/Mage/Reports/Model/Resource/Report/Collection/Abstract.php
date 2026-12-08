@@ -15,31 +15,25 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 {
     /**
      * From date
-     *
-     * @var string|null
      */
-    protected $_from               = null;
+    protected ?string $_from               = null;
 
     /**
      * To date
-     *
-     * @var string|null
      */
-    protected $_to                 = null;
+    protected ?string $_to                 = null;
 
     /**
      * Period
-     *
-     * @var string
      */
-    protected $_period             = null;
+    protected ?string $_period             = null;
 
     /**
      * Store ids
      *
      * @var int|string|array<int|string|null>|null
      */
-    protected $_storesIds          = 0;
+    protected array|int|string|null $_storesIds          = 0;
 
     /**
      * Does filters should be applied
@@ -84,37 +78,19 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
         return $this->_aggregatedColumns;
     }
 
-    /**
-     * Set date range
-     *
-     * @param mixed $from
-     * @param mixed $to
-     * @return $this
-     */
-    public function setDateRange($from = null, $to = null): static
+    public function setDateRange(?string $from = null, ?string $to = null): static
     {
         $this->_from = $from;
         $this->_to   = $to;
         return $this;
     }
 
-    /**
-     * Set period
-     *
-     * @param string $period
-     * @return $this
-     */
-    public function setPeriod($period): static
+    public function setPeriod(?string $period): static
     {
         $this->_period = $period;
         return $this;
     }
 
-    /**
-     * Apply date range filter
-     *
-     * @return $this
-     */
     protected function _applyDateRangeFilter(): static
     {
         // Remember that field PERIOD is a DATE(YYYY-MM-DD) in all databases including Oracle
@@ -131,20 +107,14 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
     /**
      * Set store ids
      *
-     * @param mixed $storeIds (null, int|string, array, array may contain null)
-     * @return $this
+     * @param array<int|string|null>|int|null $storeIds (null, int|string, array, array may contain null)
      */
-    public function addStoreFilter($storeIds): static
+    public function addStoreFilter(array|int|null $storeIds): static
     {
         $this->_storesIds = $storeIds;
         return $this;
     }
 
-    /**
-     * Apply stores filter to select object
-     *
-     * @return $this
-     */
     protected function _applyStoresFilterToSelect(\Maho\Db\Select $select): static
     {
         $nullCheck = false;
@@ -172,11 +142,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
         return $this;
     }
 
-    /**
-     * Apply stores filter
-     *
-     * @return $this
-     */
     protected function _applyStoresFilter(): static
     {
         return $this->_applyStoresFilterToSelect($this->getSelect());
@@ -184,8 +149,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Set apply filters flag
-     *
-     * @return $this
      */
     public function setApplyFilters(bool $flag): static
     {
@@ -195,10 +158,8 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Getter/Setter for isTotals
-     *
-     * @return $this|bool
      */
-    public function isTotals(?bool $flag = null)
+    public function isTotals(?bool $flag = null): bool|static
     {
         if (is_null($flag)) {
             return $this->_isTotals;
@@ -209,10 +170,8 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Getter/Setter for isSubTotals
-     *
-     * @return $this|bool
      */
-    public function isSubTotals(?bool $flag = null)
+    public function isSubTotals(?bool $flag = null): bool|static
     {
         if (is_null($flag)) {
             return $this->_isSubTotals;
@@ -223,8 +182,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
 
     /**
      * Custom filters application ability
-     *
-     * @return $this
      */
     protected function _applyCustomFilter(): static
     {
@@ -235,7 +192,7 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
      * Redeclare parent load method just for adding method _beforeLoad
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false)
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;
@@ -246,7 +203,8 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
             $this->_applyStoresFilter();
             $this->_applyCustomFilter();
         }
-        return parent::load($printQuery, $logQuery);
+        parent::load($printQuery, $logQuery);
+        return $this;
     }
 
 

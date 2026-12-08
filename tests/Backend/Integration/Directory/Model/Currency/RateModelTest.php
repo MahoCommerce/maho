@@ -123,8 +123,7 @@ it('inverts a reverse rate through the model too', function () {
 });
 
 it('rejects a target that is neither a code nor a currency', function () {
-    expect(fn() => rateModelCurrency('XTG')->getRate(42))
-        ->toThrow(Mage_Core_Exception::class, 'Invalid target currency.');
+    expect(fn() => rateModelCurrency('XTG')->getRate(42))->toThrow(TypeError::class);
 });
 
 // A bare \Exception reaches no Mage_Core_Exception handler, so a missing rate white-screened

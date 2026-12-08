@@ -12,8 +12,6 @@ class Mage_CurrencySymbol_Model_Observer
 {
     /**
      * Generate options for currency displaying with custom currency symbol
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('currency_display_options_forming')]
     public function currencyDisplayOptions(\Maho\Event\Observer $observer): static

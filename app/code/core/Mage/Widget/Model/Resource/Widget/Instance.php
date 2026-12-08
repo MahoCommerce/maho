@@ -25,7 +25,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     }
 
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $object)
+    protected function _afterLoad(Mage_Core_Model_Abstract $object): static
     {
         $adapter = $this->_getReadAdapter();
         $select = $adapter->select()
@@ -41,7 +41,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
      * @throws Doctrine\DBAL\Exception
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         $pageTable         = $this->getTable('widget/widget_instance_page');
         $pageLayoutTable   = $this->getTable('widget/widget_instance_page_layout');
@@ -55,7 +55,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
 
         $removePageIds = array_diff($pageIds, $object->getData('page_group_ids'));
 
-        if (is_array($pageIds) && count($pageIds) > 0) {
+        if (count($pageIds) > 0) {
             $inCond = $readAdapter->prepareSqlCondition('page_id', ['in' => $pageIds]);
 
             $select = $readAdapter->select()
@@ -166,8 +166,6 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
     /**
      * Perform actions before object delete.
      * Collect page ids and layout update ids and set to object for further delete
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeDelete(Mage_Core_Model_Abstract $object): static
@@ -190,7 +188,7 @@ class Mage_Widget_Model_Resource_Widget_Instance extends Mage_Core_Model_Resourc
      * Delete layout updates by layout update ids collected in _beforeSave
      */
     #[\Override]
-    protected function _afterDelete(Mage_Core_Model_Abstract $object)
+    protected function _afterDelete(Mage_Core_Model_Abstract $object): static
     {
         $this->_deleteLayoutUpdates($object->getLayoutUpdateIdsToDelete());
         return parent::_afterDelete($object);

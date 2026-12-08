@@ -65,13 +65,9 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
 
     /**
      * Add entity attribute. Overwrited for flat entities support
-     *
-     * @param int|string $entityTypeId
-     * @param string $code
-     * @return $this
      */
     #[\Override]
-    public function addAttribute($entityTypeId, $code, array $attr): static
+    public function addAttribute(string|int $entityTypeId, string $code, array $attr): static
     {
         if (isset($this->_flatEntityTables[$entityTypeId])
             && $this->_flatTableExist($this->_flatEntityTables[$entityTypeId])
@@ -160,9 +156,6 @@ class Mage_Sales_Model_Resource_Setup extends Mage_Eav_Model_Entity_Setup
         return $data;
     }
 
-    /**
-     * Retrieve default entities
-     */
     #[\Override]
     public function getDefaultEntities(): array
     {

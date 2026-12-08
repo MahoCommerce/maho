@@ -35,7 +35,7 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param int|string $productId
      * @param  string $identifierType
      */
-    public function items($type, $productId, $identifierType = null): array
+    public function items(mixed $type, mixed $productId, mixed $identifierType = null): array
     {
         $typeId = $this->_getTypeId($type);
 
@@ -75,7 +75,7 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param array $data
      * @param  string $identifierType
      */
-    public function assign($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
+    public function assign(mixed $type, mixed $productId, mixed $linkedProductId, mixed $data = [], mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -131,7 +131,7 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param array $data
      * @param  string $identifierType
      */
-    public function update($type, $productId, $linkedProductId, $data = [], $identifierType = null): bool
+    public function update(mixed $type, mixed $productId, mixed $linkedProductId, mixed $data = [], mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -185,7 +185,7 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param int|string $linkedProductId
      * @param  string $identifierType
      */
-    public function remove($type, $productId, $linkedProductId, $identifierType = null): bool
+    public function remove(mixed $type, mixed $productId, mixed $linkedProductId, mixed $identifierType = null): bool
     {
         $typeId = $this->_getTypeId($type);
 
@@ -218,10 +218,8 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
 
     /**
      * Retrieve attribute list for specified type
-     *
-     * @param string $type
      */
-    public function attributes($type): array
+    public function attributes(string $type): array
     {
         $typeId = $this->_getTypeId($type);
 
@@ -266,7 +264,7 @@ class Mage_Catalog_Model_Product_Link_Api extends Mage_Catalog_Model_Api_Resourc
      * @param int $productId
      * @param  string $identifierType
      */
-    protected function _initProduct($productId, $identifierType = null): Mage_Catalog_Model_Product
+    protected function _initProduct(mixed $productId, mixed $identifierType = null): Mage_Catalog_Model_Product
     {
         $product = Mage::helper('catalog/product')->getProduct($productId, null, $identifierType);
         if (!$product->getId()) {

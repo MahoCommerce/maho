@@ -44,14 +44,14 @@ class ListApiResources extends BaseMahoCommand
 
         // Apply filters
         if ($moduleFilter) {
-            $resources = array_filter($resources, fn(array $r) => strcasecmp($r['module'], $moduleFilter) === 0);
+            $resources = array_filter($resources, fn(array $r): bool => strcasecmp($r['module'], $moduleFilter) === 0);
         }
         if ($sectionFilter) {
-            $resources = array_filter($resources, fn(array $r) => strcasecmp($r['section'], $sectionFilter) === 0);
+            $resources = array_filter($resources, fn(array $r): bool => strcasecmp($r['section'], $sectionFilter) === 0);
         }
 
         // Sort by module, then resource name
-        usort($resources, fn(array $a, array $b) => [$a['module'], $a['resource']] <=> [$b['module'], $b['resource']]);
+        usort($resources, fn(array $a, array $b): int => [$a['module'], $a['resource']] <=> [$b['module'], $b['resource']]);
 
         if ($json) {
             $output->writeln(Mage::helper('core')->jsonEncode($resources));
@@ -169,7 +169,7 @@ class ListApiResources extends BaseMahoCommand
             $pos = array_search($m, $order, true);
             return $pos === false ? count($order) : $pos;
         };
-        usort($methods, fn($a, $b) => $rank($a) <=> $rank($b));
+        usort($methods, fn(string $a, string $b): int => $rank($a) <=> $rank($b));
 
         $graphql = !empty($attr->getGraphQlOperations());
 

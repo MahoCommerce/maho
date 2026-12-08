@@ -41,11 +41,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
         parent::__construct(Mage::getResourceSingleton('sales/order')->getReadConnection());
     }
 
-    /**
-     * Set filter by customer
-     *
-     * @return $this
-     */
     public function setCustomerFilter(Mage_Customer_Model_Customer $customer): static
     {
         $this->_customer = $customer;
@@ -53,8 +48,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
     }
 
     /**
-     * Add filter by stores
-     *
      * @param array<int> $storeIds
      */
     public function addStoreFilter(array $storeIds): static
@@ -62,9 +55,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
         return $this->addFieldToFilter('store_id', ['in' => $storeIds]);
     }
 
-    /**
-     * Set filter by order state
-     */
     public function setOrderStateFilter(string $state, bool $exclude = false): static
     {
         $this->_orderStateCondition = $exclude ? 'NOT IN' : 'IN';
@@ -74,8 +64,6 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
 
     /**
      * Before load action
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeLoad(): static
@@ -116,15 +104,10 @@ class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
     }
 
     /**
-     * Load data
-     *
-     * @param bool $printQuery
-     * @param bool $logQuery
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    public function load($printQuery = false, $logQuery = false): static
+    public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         if ($this->isLoaded()) {
             return $this;

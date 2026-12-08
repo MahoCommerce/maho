@@ -51,7 +51,7 @@ class TailwindToolchain
         }
 
         $finder = new ExecutableFinder();
-        $installCommand = self::resolveInstallCommand(MAHO_ROOT_DIR, fn(string $name) => $finder->find($name));
+        $installCommand = self::resolveInstallCommand(MAHO_ROOT_DIR, fn(string $name): ?string => $finder->find($name));
         if ($installCommand === null) {
             $io->error([
                 'Compiling theme sources needs one of ' . implode(', ', array_keys(self::PACKAGE_MANAGERS)) . '.',
@@ -80,7 +80,7 @@ class TailwindToolchain
         }
 
         $process = new Process($installCommand, MAHO_ROOT_DIR, null, null, self::INSTALL_TIMEOUT);
-        $process->run(function (string $type, string $buffer) use ($io) {
+        $process->run(function (string $type, string $buffer) use ($io): void {
             $io->write($buffer);
         });
         if (!$process->isSuccessful() || !is_file($binary)) {

@@ -26,8 +26,6 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
 
     /**
      * Prepare chooser element HTML
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
      */
     public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
@@ -73,8 +71,6 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
 
     /**
      * Prepare Cms static blocks collection
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareCollection(): static
@@ -87,8 +83,6 @@ class Mage_Adminhtml_Block_Cms_Block_Widget_Chooser extends Mage_Adminhtml_Block
 
     /**
      * Prepare columns for Cms blocks grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static

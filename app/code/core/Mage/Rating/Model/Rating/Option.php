@@ -24,7 +24,6 @@ class Mage_Rating_Model_Rating_Option extends Mage_Core_Model_Abstract
     }
 
     /**
-     * @return $this
      * @throws Exception
      */
     public function addVote(): static
@@ -33,11 +32,8 @@ class Mage_Rating_Model_Rating_Option extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
-    public function setId($id): static
+    public function setId(mixed $id): static
     {
         $this->setOptionId($id);
         return $this;

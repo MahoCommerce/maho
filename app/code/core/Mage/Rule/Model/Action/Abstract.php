@@ -50,7 +50,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
      * @param list<string> $arrAttributes
      * @return ActionArray
      */
-    public function asArray(array $arrAttributes = [])
+    public function asArray(array $arrAttributes = []): ?array
     {
         return [
             'type' => $this->getType(),
@@ -70,7 +70,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
 
     /**
      * @param array<string, mixed> $arr
-     * @return $this
      */
     public function loadArray(array $arr): static
     {
@@ -86,9 +85,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeOptions(): static
     {
         $this->setAttributeOption([]);
@@ -107,17 +103,11 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $opt;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getAttributeName()
+    public function getAttributeName(): ?string
     {
         return $this->getAttributeOption()[$this->getAttribute()] ?? null;
     }
 
-    /**
-     * @return $this
-     */
     public function loadOperatorOptions(): static
     {
         $this->setOperatorOption([
@@ -144,9 +134,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $this->getOperatorOption()[$this->getOperator()] ?? null;
     }
 
-    /**
-     * @return $this
-     */
     public function loadValueOptions(): static
     {
         $this->setValueOption([]);
@@ -165,10 +152,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return $opt;
     }
 
-    /**
-     * @return string
-     */
-    public function getValueName()
+    public function getValueName(): ?string
     {
         $value = $this->getValue();
         return !empty($value) || (string) $value === '0' ? $value : '...';
@@ -177,7 +161,7 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
     /**
      * @return list<SelectOption>
      */
-    public function getNewChildSelectOptions()
+    public function getNewChildSelectOptions(): array
     {
         return [
             ['value' => '', 'label' => Mage::helper('rule')->__('Please choose an action to add...')],
@@ -280,9 +264,6 @@ abstract class Mage_Rule_Model_Action_Abstract extends \Maho\DataObject implemen
         return str_pad('', $level * 3, ' ', STR_PAD_LEFT) . $this->asString();
     }
 
-    /**
-     * @return $this
-     */
     public function process(): static
     {
         return $this;

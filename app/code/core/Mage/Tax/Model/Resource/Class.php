@@ -16,11 +16,6 @@ class Mage_Tax_Model_Resource_Class extends Mage_Core_Model_Resource_Db_Abstract
         $this->_init('tax/tax_class', 'class_id');
     }
 
-    /**
-     * Initialize unique fields
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {

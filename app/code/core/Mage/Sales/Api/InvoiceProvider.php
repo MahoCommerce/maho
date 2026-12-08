@@ -118,7 +118,7 @@ class InvoiceProvider extends \Maho\ApiPlatform\Provider
         if ($invoices === []) {
             return;
         }
-        $invoiceIds = array_map(static fn($invoice): int => (int) $invoice->getId(), $invoices);
+        $invoiceIds = array_map(static fn(\Mage_Sales_Model_Order_Invoice $invoice): int => (int) $invoice->getId(), $invoices);
 
         $itemsByInvoice = [];
         $itemCollection = \Mage::getResourceModel('sales/order_invoice_item_collection')

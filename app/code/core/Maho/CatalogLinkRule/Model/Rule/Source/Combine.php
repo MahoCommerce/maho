@@ -60,7 +60,7 @@ class Maho_CatalogLinkRule_Model_Rule_Source_Combine extends Mage_Rule_Model_Con
     }
 
     #[\Override]
-    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): self
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         foreach ($this->getConditions() as $condition) {
             $condition->collectValidatedAttributes($productCollection);

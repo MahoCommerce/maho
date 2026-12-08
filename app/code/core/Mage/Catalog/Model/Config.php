@@ -77,11 +77,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     public const string XML_PATH_PRODUCT_COLLECTION_ATTRIBUTES = 'frontend/product/collection/attributes';
 
-    /**
-     * @param int $storeId
-     * @return $this
-     */
-    public function setStoreId($storeId): static
+    public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
@@ -89,17 +85,12 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
 
     /**
      * Return store id, if is not set return current app store
-     *
-     * @return int
      */
-    public function getStoreId()
+    public function getStoreId(): int
     {
-        return $this->_storeId ?? Mage::app()->getStore()->getId();
+        return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeSets(): static
     {
         if ($this->_attributeSetsById) {
@@ -120,33 +111,17 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this;
     }
 
-    /**
-     * @param int $entityTypeId
-     * @param int $id
-     * @return bool
-     */
-    public function getAttributeSetName($entityTypeId, $id)
+    public function getAttributeSetName(int $entityTypeId, int $id): string|false
     {
-        if (!is_numeric($id)) {
-            return $id;
-        }
         $this->loadAttributeSets();
 
-        if (!is_numeric($entityTypeId)) {
-            $entityTypeId = $this->getEntityType($entityTypeId)->getId();
-        }
         return $this->_attributeSetsById[$entityTypeId][$id] ?? false;
     }
 
-    /**
-     * @param int|string $entityTypeId
-     * @param string $name
-     * @return bool|string
-     */
-    public function getAttributeSetId($entityTypeId, $name)
+    public function getAttributeSetId(int|string $entityTypeId, string $name): int|false
     {
         if (is_numeric($name)) {
-            return $name;
+            return (int) $name;
         }
         $this->loadAttributeSets();
 
@@ -157,9 +132,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this->_attributeSetsByName[$entityTypeId][$name] ?? false;
     }
 
-    /**
-     * @return $this
-     */
     public function loadAttributeGroups(): static
     {
         if ($this->_attributeGroupsById) {
@@ -180,48 +152,25 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this;
     }
 
-    /**
-     * @param int $attributeSetId
-     * @param int $id
-     * @return bool
-     */
-    public function getAttributeGroupName($attributeSetId, $id)
+    public function getAttributeGroupName(int $attributeSetId, int $id): string|false
     {
-        if (!is_numeric($id)) {
-            return $id;
-        }
-
         $this->loadAttributeGroups();
 
-        if (!is_numeric($attributeSetId)) {
-            $attributeSetId = $this->getAttributeSetId(Mage_Catalog_Model_Product::ENTITY, $attributeSetId);
-        }
         return $this->_attributeGroupsById[$attributeSetId][$id] ?? false;
     }
 
-    /**
-     * @param int $attributeSetId
-     * @param string $name
-     * @return bool|string
-     */
-    public function getAttributeGroupId($attributeSetId, $name)
+    public function getAttributeGroupId(int $attributeSetId, string $name): int|false
     {
         if (is_numeric($name)) {
-            return $name;
+            return (int) $name;
         }
 
         $this->loadAttributeGroups();
 
-        if (!is_numeric($attributeSetId)) {
-            $attributeSetId = $this->getAttributeSetId(Mage_Catalog_Model_Product::ENTITY, $attributeSetId);
-        }
         $name = strtolower($name);
         return $this->_attributeGroupsByName[$attributeSetId][$name] ?? false;
     }
 
-    /**
-     * @return $this
-     */
     public function loadProductTypes(): static
     {
         if ($this->_productTypesById) {
@@ -246,10 +195,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this;
     }
 
-    /**
-     * @return bool|string
-     */
-    public function getProductTypeId(string $name)
+    public function getProductTypeId(string $name): string|false
     {
         if (is_numeric($name)) {
             return $name;
@@ -261,10 +207,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return $this->_productTypesByName[$name] ?? false;
     }
 
-    /**
-     * @return string|false
-     */
-    public function getProductTypeName(int|string $id)
+    public function getProductTypeName(int|string $id): false|string
     {
         if (!is_numeric($id)) {
             return $id;
@@ -276,9 +219,9 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * @return string|null
+     * @return string|null|array<mixed>
      */
-    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, string $value)
+    public function getSourceOptionId(Mage_Eav_Model_Entity_Attribute_Source_Interface $source, string $value): array|int|string|null
     {
         foreach ($source->getAllOptions() as $option) {
             if (strcasecmp($option['label'], $value) == 0 || $option['value'] == $value) {
@@ -322,8 +265,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * Retrieve Attributes used in product listing
-     *
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
     public function getAttributesUsedInProductListing(): array
@@ -415,13 +356,7 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return (string) Mage::app()->getLocale()->formatDateForDb('-' . $this->getSortDays() . ' days');
     }
 
-    /**
-     * Retrieve Product List Default Sort By
-     *
-     * @param mixed $store
-     * @return string
-     */
-    public function getProductListDefaultSortBy($store = null)
+    public function getProductListDefaultSortBy(?int $store = null): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_LIST_DEFAULT_SORT_BY, $store);
     }

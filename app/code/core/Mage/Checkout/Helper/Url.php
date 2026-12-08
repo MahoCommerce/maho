@@ -23,9 +23,6 @@ class Mage_Checkout_Helper_Url extends Mage_Core_Helper_Url
         return $this->_getUrl('checkout/cart');
     }
 
-    /**
-     * Retrieve checkout url
-     */
     public function getCheckoutUrl(): string
     {
         return $this->_getUrl('checkout/onepage');

@@ -17,17 +17,13 @@ class Mage_Core_Model_Calculator
 
     /**
      * Store instance
-     *
-     * @var Mage_Core_Model_Store|null
      */
-    protected $_store = null;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Initialize calculator
-     *
-     * @param Mage_Core_Model_Store|int $store
      */
-    public function __construct($store)
+    public function __construct(Mage_Core_Model_Store|int|null $store)
     {
         if (!($store instanceof Mage_Core_Model_Store)) {
             $store = Mage::app()->getStore($store);

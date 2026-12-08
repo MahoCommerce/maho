@@ -38,7 +38,6 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
      * reissuing new sql just to get 'db' version of module.
      *
      * @param string $needType Can be 'db' or 'data'
-     * @return $this
      */
     protected function _loadVersionData(string $needType): static
     {
@@ -67,10 +66,8 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Get Module version from DB
-     *
-     * @return string|false
      */
-    public function getDbVersion(string $resName)
+    public function getDbVersion(string $resName): false|string
     {
         if (!$this->_getReadAdapter()) {
             return false;
@@ -103,10 +100,8 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Get resource data version
-     *
-     * @return string|false
      */
-    public function getDataVersion(string $resName)
+    public function getDataVersion(string $resName): false|string
     {
         if (!$this->_getReadAdapter()) {
             return false;
@@ -119,8 +114,6 @@ class Mage_Core_Model_Resource_Resource extends Mage_Core_Model_Resource_Db_Abst
 
     /**
      * Specify resource data version
-     *
-     * @return $this
      */
     public function setDataVersion(string $resName, string $version): static
     {

@@ -68,8 +68,6 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Add customer group ids and website ids to rule data after load
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
@@ -86,8 +84,6 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Prepare sales rule's discount quantity
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
@@ -112,7 +108,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * @param Mage_SalesRule_Model_Rule $object
      */
     #[\Override]
-    protected function _afterSave(Mage_Core_Model_Abstract $object)
+    protected function _afterSave(Mage_Core_Model_Abstract $object): static
     {
         if ($object->hasStoreLabels()) {
             $this->saveStoreLabels((int) $object->getId(), $object->getStoreLabels());
@@ -152,10 +148,8 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
 
     /**
      * Retrieve coupon/rule uses for specified customer
-     *
-     * @return string
      */
-    public function getCustomerUses(Mage_SalesRule_Model_Rule $rule, int $customerId)
+    public function getCustomerUses(Mage_SalesRule_Model_Rule $rule, int $customerId): ?string
     {
         $read = $this->_getReadAdapter();
         $select = $read->select()->from($this->getTable('rule_customer'), ['cnt' => 'count(*)'])
@@ -219,16 +213,14 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), ['store_id', 'label'])
             ->where('rule_id = :rule_id');
-        $labels = array_filter($this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]), fn($label) => $label !== null);
+        $labels = array_filter($this->_getReadAdapter()->fetchPairs($select, [':rule_id' => $ruleId]), fn(?string $label): bool => $label !== null);
         return array_map(strval(...), $labels);
     }
 
     /**
      * Get rule label by specific store id
-     *
-     * @return string
      */
-    public function getStoreLabel(int $ruleId, int $storeId)
+    public function getStoreLabel(int $ruleId, int $storeId): ?string
     {
         $select = $this->_getReadAdapter()->select()
             ->from($this->getTable('salesrule/label'), 'label')
@@ -241,10 +233,9 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
     /**
      * Return codes of all product attributes currently used in promo rules for specified customer group and website
      *
-     * @param int $websiteId
-     * @return mixed
+     * @return list<array<string, mixed>>
      */
-    public function getActiveAttributes(int|string|null $websiteId, int $customerGroupId)
+    public function getActiveAttributes(?int $websiteId, int $customerGroupId): array
     {
         $read = $this->_getReadAdapter();
         $distinctAttributeIds = $read->select()
@@ -260,7 +251,6 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
      * Save product attributes currently used in conditions and actions of rule
      *
      * @param list<string> $attributes
-     * @return $this
      */
     public function setActualProductAttributes(Mage_SalesRule_Model_Rule $rule, array $attributes): static
     {
@@ -271,7 +261,7 @@ class Mage_SalesRule_Model_Resource_Rule extends Mage_Rule_Model_Resource_Abstra
         $attributeIds = [];
         $select = $this->_getReadAdapter()->select()
             ->from(['a' => $this->getTable('eav/attribute')], ['a.attribute_id'])
-            ->where('a.attribute_code IN (?)', [$attributes]);
+            ->where('a.attribute_code IN (?)', $attributes);
         $attributesFound = $this->_getReadAdapter()->fetchAll($select);
         if ($attributesFound) {
             foreach ($attributesFound as $attribute) {

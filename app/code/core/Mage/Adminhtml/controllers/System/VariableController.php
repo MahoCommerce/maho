@@ -14,8 +14,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
 
     /**
      * Initialize Layout and set breadcrumbs
-     *
-     * @return $this
      */
     protected function _initLayout(): static
     {
@@ -26,8 +24,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * Initialize Variable object
-     *
      * @throws Mage_Core_Exception
      */
     protected function _initVariable(): Mage_Core_Model_Variable
@@ -46,9 +42,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
         return $variable;
     }
 
-    /**
-     * Index Action
-     */
     #[Maho\Config\Route('/admin/system_variable/index')]
     public function indexAction(): void
     {
@@ -69,7 +62,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * Edit Action
      * @throws Mage_Core_Exception
      */
     #[Maho\Config\Route('/admin/system_variable/edit')]
@@ -88,7 +80,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * Validate Action
      * @throws Mage_Core_Exception
      */
     #[Maho\Config\Route('/admin/system_variable/validate')]
@@ -108,7 +99,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * Save Action
      * @throws Mage_Core_Exception|Throwable
      */
     #[Maho\Config\Route('/admin/system_variable/save')]
@@ -141,7 +131,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
     }
 
     /**
-     * Delete Action
      * @throws Mage_Core_Exception|Throwable
      */
     #[Maho\Config\Route('/admin/system_variable/delete')]
@@ -163,9 +152,6 @@ class Mage_Adminhtml_System_VariableController extends Mage_Adminhtml_Controller
         $this->_redirect('*/*/', []);
     }
 
-    /**
-     * WYSIWYG Plugin Action
-     */
     #[Maho\Config\Route('/admin/system_variable/wysiwygPlugin')]
     public function wysiwygPluginAction(): void
     {

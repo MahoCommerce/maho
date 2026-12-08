@@ -18,32 +18,25 @@ class Mage_Checkout_Block_Onepage_Payment_Methods extends Mage_Payment_Block_For
 
     /**
      * Check payment method model
-     *
-     * @param Mage_Payment_Model_Method_Abstract|null $method
      */
     #[\Override]
-    protected function _canUseMethod($method): bool
+    protected function _canUseMethod(Mage_Payment_Model_Method_Abstract $method): bool
     {
-        return $method && $method->canUseCheckout() && parent::_canUseMethod($method);
+        return $method->canUseCheckout() && parent::_canUseMethod($method);
     }
 
     /**
      * Retrieve code of current payment method
-     *
-     * @return false|string
      */
     #[\Override]
-    public function getSelectedMethodCode(): false|string
+    public function getSelectedMethodCode(): ?string
     {
         if ($method = $this->getQuote()->getPayment()->getMethod()) {
             return $method;
         }
-        return false;
+        return null;
     }
 
-    /**
-     * Payment method form html getter
-     */
     public function getPaymentMethodFormHtml(Mage_Payment_Model_Method_Abstract $method): string
     {
         return $this->getChildHtml('payment.method.' . $method->getCode());
@@ -51,10 +44,8 @@ class Mage_Checkout_Block_Onepage_Payment_Methods extends Mage_Payment_Block_For
 
     /**
      * Return method title for payment selection page
-     *
-     * @return string
      */
-    public function getMethodTitle(Mage_Payment_Model_Method_Abstract $method)
+    public function getMethodTitle(Mage_Payment_Model_Method_Abstract $method): ?string
     {
         $form = $this->getChild('payment.method.' . $method->getCode());
         if ($form && $form->hasMethodTitle()) {
@@ -65,9 +56,8 @@ class Mage_Checkout_Block_Onepage_Payment_Methods extends Mage_Payment_Block_For
 
     /**
      * Payment method additional label part getter
-     * @return string
      */
-    public function getMethodLabelAfterHtml(Mage_Payment_Model_Method_Abstract $method)
+    public function getMethodLabelAfterHtml(Mage_Payment_Model_Method_Abstract $method): ?string
     {
         if ($form = $this->getChild('payment.method.' . $method->getCode())) {
             return $form->getMethodLabelAfterHtml();

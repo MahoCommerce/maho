@@ -55,7 +55,7 @@ class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Sequence_Edit extends Ma
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         $sequence = Mage::registry('current_email_sequence');
         $segment = Mage::registry('current_customer_segment');

@@ -25,7 +25,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @var Mage_Eav_Model_Entity_Attribute_Abstract[]|null
      */
-    protected $_comparableAttributes;
+    protected ?array $_comparableAttributes = null;
 
     #[\Override]
     protected function _construct(): void
@@ -36,8 +36,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Set customer filter to collection
-     *
-     * @return $this
      */
     public function setCustomerId(int $customerId): static
     {
@@ -48,8 +46,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Set visitor filter to collection
-     *
-     * @return $this
      */
     public function setVisitorId(int $visitorId): static
     {
@@ -60,20 +56,16 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Retrieve customer filter applied to collection
-     *
-     * @return int
      */
-    public function getCustomerId()
+    public function getCustomerId(): ?int
     {
         return $this->_customerId;
     }
 
     /**
      * Retrieve visitor filter applied to collection
-     *
-     * @return int
      */
-    public function getVisitorId()
+    public function getVisitorId(): ?int
     {
         return $this->_visitorId;
     }
@@ -96,11 +88,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
         return ['customer_id' => ['null' => true],'visitor_id' => '0'];
     }
 
-    /**
-     * Add join to select
-     *
-     * @return $this
-     */
     public function _addJoinToSelect(): static
     {
         $this->joinTable(
@@ -168,8 +155,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     }
 
     /**
-     * Retrieve attribute ids by set ids
-     *
      * @param list<int> $setIds
      * @return list<int>
      */
@@ -187,7 +172,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
      *
      * @return Mage_Eav_Model_Entity_Attribute_Abstract[]
      */
-    public function getComparableAttributes()
+    public function getComparableAttributes(): array
     {
         if (is_null($this->_comparableAttributes)) {
             $this->_comparableAttributes = [];
@@ -205,10 +190,7 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
                     }
                 }
 
-                uasort($this->_comparableAttributes, function ($a, $b) use ($attributeSortInfo) {
-                    /** @var Mage_Eav_Model_Entity_Attribute_Abstract $a */
-                    /** @var Mage_Eav_Model_Entity_Attribute_Abstract $b */
-
+                uasort($this->_comparableAttributes, function (Mage_Eav_Model_Entity_Attribute_Abstract $a, Mage_Eav_Model_Entity_Attribute_Abstract $b) use ($attributeSortInfo): int {
                     $aSort = $attributeSortInfo[$a->getAttributeCode()]; // contains group_id, group_sort, sort
                     $bSort = $attributeSortInfo[$b->getAttributeCode()]; // contains group_id, group_sort, sort
 
@@ -219,11 +201,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
         return $this->_comparableAttributes;
     }
 
-    /**
-     * Load Comparable attributes
-     *
-     * @return $this
-     */
     public function loadComparableAttributes(): static
     {
         $comparableAttributes = $this->getComparableAttributes();
@@ -266,8 +243,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
 
     /**
      * Clear compare items by condition
-     *
-     * @return $this
      */
     #[\Override]
     public function clear(): static

@@ -21,11 +21,9 @@ class Mage_Sales_GuestController extends Mage_Sales_Controller_Abstract
 
     /**
      * Check order view availability
-     *
-     * @param   Mage_Sales_Model_Order $order
      */
     #[\Override]
-    protected function _canViewOrder($order): bool
+    protected function _canViewOrder(Mage_Sales_Model_Order $order): bool
     {
         $currentOrder = Mage::registry('current_order');
         if ($order->getId() && ($order->getId() === $currentOrder->getId())) {

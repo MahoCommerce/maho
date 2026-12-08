@@ -23,7 +23,7 @@ class Mage_CatalogRule_Model_Rule_Action_Collection extends Mage_Rule_Model_Acti
      * @return list<SelectOption>
      */
     #[\Override]
-    public function getNewChildSelectOptions()
+    public function getNewChildSelectOptions(): array
     {
         $actions = parent::getNewChildSelectOptions();
         $actions = array_merge_recursive($actions, [

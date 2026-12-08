@@ -23,10 +23,9 @@ class Mage_Tag_CustomerController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * @return int|false
      * @throws Mage_Core_Exception
      */
-    protected function _getTagId()
+    protected function _getTagId(): ?int
     {
         $tagId = (int) $this->getRequest()->getParam('tagId');
         if ($tagId) {
@@ -36,7 +35,7 @@ class Mage_Tag_CustomerController extends Mage_Core_Controller_Front_Action
             Mage::register('tagModel', $model);
             return $model->getTagId();
         }
-        return false;
+        return null;
     }
 
     #[Maho\Config\Route('/tag/customer', name: 'tag.customer.index', methods: ['GET'])]

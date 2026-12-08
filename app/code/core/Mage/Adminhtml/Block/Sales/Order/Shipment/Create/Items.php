@@ -19,9 +19,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
         return $this->getShipment()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     */
     #[\Override]
     public function getSource(): Mage_Sales_Model_Order_Shipment
     {
@@ -30,10 +27,8 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
 
     /**
      * Retrieve shipment model instance
-     *
-     * @return Mage_Sales_Model_Order_Shipment
      */
-    public function getShipment()
+    public function getShipment(): ?Mage_Sales_Model_Order_Shipment
     {
         return Mage::registry('current_shipment');
     }
@@ -42,7 +37,7 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
      * Prepare child blocks
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         $this->setChild(
             'submit_button',
@@ -62,17 +57,11 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Create_Items extends Mage_Adminh
         return $this->getShipment()->getOrder()->formatPrice($price);
     }
 
-    /**
-     * Retrieve HTML of update button
-     */
     public function getUpdateButtonHtml(): string
     {
         return $this->getChildHtml('update_button');
     }
 
-    /**
-     * Get url for update
-     */
     public function getUpdateUrl(): string
     {
         return $this->getUrl('*/*/updateQty', ['order_id' => $this->getShipment()->getOrderId()]);

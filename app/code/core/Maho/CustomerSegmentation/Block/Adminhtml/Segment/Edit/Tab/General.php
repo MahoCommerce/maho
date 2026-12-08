@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_CustomerSegmentation_Block_Adminhtml_Segment_Edit_Tab_General extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $model = Mage::registry('current_customer_segment');
         $form = new \Maho\Data\Form();

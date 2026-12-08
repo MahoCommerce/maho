@@ -21,7 +21,7 @@ final class EmailTemplateProvider extends CrudProvider
     protected array $defaultSort = ['template_code' => 'ASC'];
 
     #[\Override]
-    protected function handleOperation(string $name, array $context, array $uriVariables): mixed
+    protected function handleOperation(string $name, array $context, array $uriVariables): TraversablePaginator|EmailTemplate|null
     {
         return match ($name) {
             'list_default_email_templates' => $this->listDefaults($context),

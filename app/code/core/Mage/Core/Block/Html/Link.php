@@ -11,7 +11,7 @@
 class Mage_Core_Block_Html_Link extends Mage_Core_Block_Template
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         $this->setTemplate('core/link.phtml');
         parent::_construct();

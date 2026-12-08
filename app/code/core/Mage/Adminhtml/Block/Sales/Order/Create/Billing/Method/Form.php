@@ -12,13 +12,11 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
 {
     /**
      * Check payment method model
-     *
-     * @param Mage_Payment_Model_Method_Abstract|null $method
      */
     #[\Override]
-    protected function _canUseMethod($method): bool
+    protected function _canUseMethod(Mage_Payment_Model_Method_Abstract $method): bool
     {
-        return $method && $method->canUseInternal() && parent::_canUseMethod($method);
+        return $method->canUseInternal() && parent::_canUseMethod($method);
     }
 
     /**
@@ -31,11 +29,9 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
 
     /**
      * Get current payment method code or the only available, if there is only one method
-     *
-     * @return string|false
      */
     #[\Override]
-    public function getSelectedMethodCode()
+    public function getSelectedMethodCode(): ?string
     {
         // One available method. Return this method as selected, because no other variant is possible.
         $methods = $this->getMethods();
@@ -52,7 +48,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
         }
 
         // Several methods, but no preference for one of them.
-        return false;
+        return null;
     }
 
     #[\Override]

@@ -34,10 +34,8 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
 
     /**
      * Set header appropriate to specified MIME type
-     *
-     * @param string $mimeType MIME type
      */
-    public function setMimeType($mimeType): \Mage_Core_Controller_Response_Http
+    public function setMimeType(string $mimeType): \Mage_Core_Controller_Response_Http
     {
         return $this->setHeader('Content-Type', "{$mimeType}; charset=" . self::RESPONSE_CHARSET, true);
     }
@@ -45,13 +43,10 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
     /**
      * Add message to response
      *
-     * @param string $message
      * @param string $code
-     * @param array $params
-     * @param string $type
      * return Mage_Api2_Model_Response
      */
-    public function addMessage($message, $code, $params = [], $type = self::MESSAGE_TYPE_ERROR): static
+    public function addMessage(string $message, mixed $code, array $params = [], string $type = self::MESSAGE_TYPE_ERROR): static
     {
         $params['message'] = $message;
         $params['code'] = $code;
@@ -59,25 +54,17 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
         return $this;
     }
 
-    /**
-     * Has messages
-     */
     public function hasMessages(): bool
     {
         return (bool) count($this->_messages) > 0;
     }
 
-    /**
-     * Return messages
-     */
     public function getMessages(): array
     {
         return $this->_messages;
     }
 
     /**
-     * Clear messages
-     *
      * return Mage_Api2_Model_Response
      */
     public function clearMessages(): static

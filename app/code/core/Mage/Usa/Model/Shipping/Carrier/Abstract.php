@@ -49,17 +49,6 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
         return $this;
     }
 
-    /**
-     * Return code of carrier
-     *
-     * @return string
-     */
-    #[\Override]
-    public function getCarrierCode()
-    {
-        return $this->_code;
-    }
-
     public function getTrackingInfo(?string $tracking): Mage_Shipping_Model_Tracking_Result_Abstract|string|false
     {
         $result = $this->getTracking($tracking);
@@ -166,11 +155,9 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Processing additional validation to check if carrier applicable.
-     *
-     * @return $this|Mage_Shipping_Model_Rate_Result_Error|false
      */
     #[\Override]
-    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request)
+    public function proccessAdditionalValidation(Mage_Shipping_Model_Rate_Request $request): false|Mage_Shipping_Model_Rate_Result_Error|static
     {
         //Skip by item validation if there is no items in request
         if (!count($this->getAllItems($request))) {
@@ -338,7 +325,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
      * @param $request
      */
     #[\Override]
-    public function returnOfShipment($request): \Maho\DataObject
+    public function returnOfShipment(Mage_Shipping_Model_Shipment_Request $request): \Maho\DataObject
     {
         $request->setIsReturn(true);
         $packages = $request->getPackages();
@@ -395,17 +382,13 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Do shipment request to carrier web service, obtain Print Shipping Labels and process errors in response
-     *
-     * @return \Maho\DataObject
      */
-    abstract protected function _doShipmentRequest(\Maho\DataObject $request);
+    abstract protected function _doShipmentRequest(\Maho\DataObject $request): ?Maho\DataObject;
 
     /**
      * Check is Country U.S. Possessions and Trust Territories
-     *
-     * @param string $countyId
      */
-    protected function _isUSCountry($countyId): bool
+    protected function _isUSCountry(?string $countyId): bool
     {
         return match ($countyId) {
             // Samoa American, Guam, Northern Mariana Islands, Palau, Puerto Rico, Virgin Islands US, United States
@@ -414,9 +397,6 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
         };
     }
 
-    /**
-     * Check is Canada
-     */
     protected function _isCanada(string $countryId): bool
     {
         return $countryId == 'CA';
@@ -424,10 +404,8 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
 
     /**
      * Check whether girth is allowed for the carrier
-     *
-     * @param null|string $countyDest
      */
-    public function isGirthAllowed($countyDest = null): bool
+    public function isGirthAllowed(?string $countyDest = null): bool
     {
         return false;
     }

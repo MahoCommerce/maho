@@ -10,8 +10,6 @@ class Maho_Giftcard_Block_Sales_Order_Invoice_Totals extends Mage_Sales_Block_Or
 {
     /**
      * Initialize gift card totals
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

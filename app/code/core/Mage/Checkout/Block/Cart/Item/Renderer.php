@@ -28,22 +28,16 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Whether qty will be converted to number
-     *
-     * @var bool
      */
-    protected $_strictQtyMode = true;
+    protected bool $_strictQtyMode = true;
 
     /**
      * Check, whether product URL rendering should be ignored
-     *
-     * @var bool
      */
-    protected $_ignoreProductUrl = false;
+    protected bool $_ignoreProductUrl = false;
 
     /**
      * Set item for render
-     *
-     * @return  $this
      */
     public function setItem(Mage_Sales_Model_Quote_Item $item): static
     {
@@ -53,8 +47,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get quote item
-     *
-     * @return Mage_Sales_Model_Quote_Item
      */
     public function getItem(): ?\Mage_Sales_Model_Quote_Item
     {
@@ -63,10 +55,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item product
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->getItem()->getProduct();
     }
@@ -97,9 +87,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * Check Product has URL
-     */
     public function hasProductUrl(): bool
     {
         if ($this->_ignoreProductUrl) {
@@ -143,10 +130,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item product name
-     *
-     * @return string
      */
-    public function getProductName()
+    public function getProductName(): ?string
     {
         if ($this->hasProductName()) {
             return $this->getData('product_name');
@@ -189,21 +174,16 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get item delete url
-     *
-     * @return string
      */
-    public function getDeleteUrl()
+    public function getDeleteUrl(): string
     {
         return $this->getDeleteUrlCustom();
     }
 
     /**
      * Get item delete url with or without Form Key
-     *
-     * @param bool $addFormKey
-     * @return string
      */
-    public function getDeleteUrlCustom($addFormKey = true)
+    public function getDeleteUrlCustom(bool $addFormKey = true): ?string
     {
         if ($this->hasDeleteUrl()) {
             return $this->getData('delete_url');
@@ -271,12 +251,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         return $this->getItem()->getQty() * 1;
     }
 
-    /**
-     * Get checkout session
-     *
-     * @return Mage_Checkout_Model_Session
-     */
-    public function getCheckoutSession()
+    public function getCheckoutSession(): ?Mage_Checkout_Model_Session
     {
         $this->_checkoutSession ??= Mage::getSingleton('checkout/session');
         return $this->_checkoutSession;
@@ -333,7 +308,7 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
      * @param string|list<string>|ItemOption $optionValue a value, a list of values, or an option with its value
      * @return array{value: string|list<string>, full_view?: string}
      */
-    public function getFormatedOptionValue($optionValue): array
+    public function getFormatedOptionValue(array|string $optionValue): array
     {
         /** @var Mage_Catalog_Helper_Product_Configuration $helper */
         $helper = Mage::helper('catalog/product_configuration');
@@ -352,9 +327,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         return $this->getProduct()->isVisibleInSiteVisibility();
     }
 
-    /**
-     * Return product additional information block
-     */
     public function getProductAdditionalInformationBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getLayout()->getBlock('additional.product.info');
@@ -362,11 +334,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Get html for MAP product enabled
-     *
-     * @param Mage_Sales_Model_Quote_Item $item
-     * @return string
      */
-    public function getMsrpHtml($item)
+    public function getMsrpHtml(Mage_Sales_Model_Quote_Item $item): string
     {
         return $this->getLayout()->createBlock('catalog/product_price')
             ->setTemplate('catalog/product/price_msrp_item.phtml')
@@ -376,11 +345,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set qty mode to be strict or not
-     *
-     * @param bool $strict
-     * @return $this
      */
-    public function setQtyMode($strict): static
+    public function setQtyMode(bool $strict): static
     {
         $this->_strictQtyMode = $strict;
         return $this;
@@ -388,11 +354,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      * Set ignore product URL rendering
-     *
-     * @param bool $ignore
-     * @return $this
      */
-    public function setIgnoreProductUrl($ignore = true): static
+    public function setIgnoreProductUrl(bool $ignore = true): static
     {
         $this->_ignoreProductUrl = $ignore;
         return $this;
@@ -413,10 +376,8 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
 
     /**
      *  Common code to be called by product renders of gift registry to  generate final html block
-     *
-     * @return string
      */
-    protected function _getPriceContent(Mage_Catalog_Model_Product $product)
+    protected function _getPriceContent(Mage_Catalog_Model_Product $product): string
     {
         return $this->getLayout()->createBlock('catalog/product_price')
             ->setTemplate('catalog/product/price_msrp.phtml')

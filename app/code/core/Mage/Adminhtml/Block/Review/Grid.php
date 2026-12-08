@@ -22,7 +22,7 @@ class Mage_Adminhtml_Block_Review_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $model = Mage::getModel('review/review');
         $collection = $model->getProductCollection();
@@ -59,7 +59,7 @@ class Mage_Adminhtml_Block_Review_Grid extends Mage_Adminhtml_Block_Widget_Grid
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('review_id', [
             'header'        => Mage::helper('review')->__('ID'),
@@ -190,7 +190,7 @@ class Mage_Adminhtml_Block_Review_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     #[\Override]
-    protected function _prepareMassaction()
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('review_id');
         $this->setMassactionIdFilter('rt.review_id');

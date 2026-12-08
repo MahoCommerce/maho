@@ -34,8 +34,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Totals extends Mage_Adminhtml_Blo
 
     /**
      * Initialize order totals array
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initTotals(): static

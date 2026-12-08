@@ -16,10 +16,9 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Retrieve list of tags for specified product
      *
-     * @param int $productId
      * @param string|int $store
      */
-    public function items($productId, $store = null): array
+    public function items(int $productId, mixed $store = null): array
     {
         $result = [];
         // fields list to return
@@ -49,11 +48,9 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
      * Retrieve tag info as ['name'-> .., 'status' => ..,
      * 'base_popularity' => .., 'products' => [$productId => $popularity, ...]]
      *
-     * @param int $tagId
-     * @param string|int $store
      * @return array
      */
-    public function info($tagId, $store)
+    public function info(int $tagId, int|string $store): mixed
     {
         $result = [];
         $storeId = $this->_getStoreId($store);
@@ -80,10 +77,8 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
     /**
      * Add tag(s) to product.
      * Return array of added/updated tags as [$tagName => $tagId, ...]
-     *
-     * @param array $data
      */
-    public function add($data): array
+    public function add(array $data): array
     {
         $result = [];
         $data = $this->_prepareDataForAdd($data);
@@ -131,7 +126,7 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
      * @param array $data
      * @param string|int $store
      */
-    public function update($tagId, $data, $store): bool
+    public function update(mixed $tagId, mixed $data, mixed $store): bool
     {
         $data = $this->_prepareDataForUpdate($data);
         $storeId = $this->_getStoreId($store);
@@ -173,7 +168,7 @@ class Mage_Tag_Model_Api extends Mage_Catalog_Model_Api_Resource
      *
      * @param int $tagId
      */
-    public function remove($tagId): bool
+    public function remove(mixed $tagId): bool
     {
         /** @var Mage_Tag_Model_Tag $tag */
         $tag = Mage::getModel('tag/tag')->load($tagId);

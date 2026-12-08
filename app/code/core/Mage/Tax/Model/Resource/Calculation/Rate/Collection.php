@@ -26,8 +26,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
 
     /**
      * Join country table to result
-     *
-     * @return $this
      */
     public function joinCountryTable(): static
     {
@@ -40,11 +38,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Join Region Table
-     *
-     * @return $this
-     */
     public function joinRegionTable(): static
     {
         $this->_select->joinLeft(
@@ -57,8 +50,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
 
     /**
      * Join rate title for specified store
-     *
-     * @return $this
      */
     public function joinTitle(Mage_Core_Model_Store|int|string|null $store = null): static
     {
@@ -75,8 +66,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
 
     /**
      * Joins store titles for rates
-     *
-     * @return $this
      */
     public function joinStoreTitles(): static
     {
@@ -96,12 +85,7 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Add rate filter
-     *
-     * @return $this
-     */
-    public function addRateFilter(int $rateId)
+    public function addRateFilter(int $rateId): static
     {
         if ($rateId > 0) {
             return $this->addFieldToFilter('main_table.tax_rate_id', $rateId);

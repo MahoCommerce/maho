@@ -61,29 +61,21 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Alias for setCustomerGroupCode
-     *
-     * @param string $value
      */
-    public function setCode($value): static
+    public function setCode(string $value): static
     {
         return $this->setCustomerGroupCode($value);
     }
 
     /**
      * Alias for getCustomerGroupCode
-     *
-     * @return string
      */
     public function getCode(): ?string
     {
         return $this->getCustomerGroupCode();
     }
 
-    /**
-     * @param int|null $groupId
-     * @return int
-     */
-    public function getTaxClassId($groupId = null)
+    public function getTaxClassId(?int $groupId = null): ?int
     {
         if (!is_null($groupId)) {
             if (empty(self::$_taxClassIds[$groupId])) {
@@ -92,7 +84,8 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
             }
             $this->setData('tax_class_id', self::$_taxClassIds[$groupId]);
         }
-        return $this->getData('tax_class_id');
+        $value = $this->getData('tax_class_id');
+        return $value === null ? null : (int) $value;
     }
 
     public function usesAsDefault(): bool
@@ -106,8 +99,6 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Processing data save after transaction commit
-     *
-     * @return $this
      */
     #[\Override]
     public function afterCommitCallback(): static
@@ -128,7 +119,7 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Conflict when the change renames NOT LOGGED IN
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         $helper = Mage::helper('customer');
         $errors = new Mage_Core_Exception_Input();
@@ -192,8 +183,6 @@ class Mage_Customer_Model_Group extends Mage_Core_Model_Abstract
 
     /**
      * Prepare customer group data
-     *
-     * @return $this
      */
     protected function _prepareData(): static
     {

@@ -18,7 +18,7 @@ class Mage_Reports_Model_Analytics_Csv
      * @param resource $handle
      * @return int the number of rows
      */
-    public function write($handle, Request $request, Mage_Reports_Model_Analytics_Access $access, int $maxRows): int
+    public function write(mixed $handle, Request $request, Mage_Reports_Model_Analytics_Access $access, int $maxRows): int
     {
         $helper = Mage::helper('reports');
         $core = Mage::helper('core');

@@ -16,8 +16,6 @@ class Mage_Sales_Model_Quote_Address_Total_Msrp extends Mage_Sales_Model_Quote_A
 {
     /**
      * Collect information about MSRP price enabled
-     *
-     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address): static
@@ -28,7 +26,7 @@ class Mage_Sales_Model_Quote_Address_Total_Msrp extends Mage_Sales_Model_Quote_A
         if (!count($items)) {
             return $this;
         }
-        $canApplyMsrp = array_any($items, fn($item) => !$item->getParentItemId()
+        $canApplyMsrp = array_any($items, fn(Mage_Sales_Model_Quote_Item $item): bool => !$item->getParentItemId()
             && $item->getProductId() !== null
             && Mage::helper('catalog')->canApplyMsrp(
                 $item->getProductId(),

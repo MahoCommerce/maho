@@ -37,17 +37,13 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Region collection
-     *
-     * @var Mage_Directory_Model_Resource_Region_Collection
      */
-    protected $_regionCollection;
+    protected ?Mage_Directory_Model_Resource_Region_Collection $_regionCollection = null;
 
     /**
      * Json representation of regions data
-     *
-     * @var string
      */
-    protected $_regionJson;
+    protected ?string $_regionJson = null;
 
     /**
      * What warnMissingRate() has already reported this process, keyed "FROM/TO/subject"
@@ -61,21 +57,17 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @var list<string>|null
      */
-    protected $_optionalZipCountries = null;
+    protected ?array $_optionalZipCountries = null;
 
     /**
      * Factory instance
-     *
-     * @var Mage_Core_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Core_Model_Factory $_factory = null;
 
     /**
      * Application instance
-     *
-     * @var Mage_Core_Model_App
      */
-    protected $_app;
+    protected ?Mage_Core_Model_App $_app = null;
 
     /**
      * @param array{factory?: Mage_Core_Model_Factory, app?: Mage_Core_Model_App} $args
@@ -87,12 +79,10 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve region collection
      * @param string|array<string>|null $countryFilter If string, accepts iso2_code; if array, accepts iso2_code[].
      * @throws Mage_Core_Exception
-     * @return Mage_Directory_Model_Resource_Region_Collection
      */
-    public function getRegionCollection(array|string|null $countryFilter = null)
+    public function getRegionCollection(array|string|null $countryFilter = null): Mage_Directory_Model_Resource_Region_Collection
     {
         if (!$this->_regionCollection) {
             $this->_regionCollection = Mage::getModel('directory/region')->getResourceCollection()
@@ -103,12 +93,9 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve country collection
-     *
      * @throws Mage_Core_Exception
-     * @return Mage_Directory_Model_Resource_Country_Collection
      */
-    public function getCountryCollection()
+    public function getCountryCollection(): Mage_Directory_Model_Resource_Country_Collection
     {
         if (!$this->_countryCollection) {
             /** @var Mage_Directory_Model_Resource_Country_Collection $collection */
@@ -119,14 +106,10 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve regions data json
-     *
-     * @param int|null $storeId
-     * @return string
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getRegionJsonByStore($storeId = null)
+    public function getRegionJsonByStore(?int $storeId = null): ?string
     {
         if (!$this->_regionJson) {
             $store = $this->_app->getStore($storeId);
@@ -152,11 +135,10 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Get Regions for specific Countries
-     * @param string|int|null $storeId
      * @return array{config: array{show_all_regions: bool, regions_required: list<string>}, ...<string, array<int, array{code: ?string, name: string}>>}
      * @throws Mage_Core_Exception
      */
-    protected function _getRegions($storeId)
+    protected function _getRegions(?int $storeId): array
     {
         $countryIds = [];
 
@@ -285,8 +267,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Convert currency
-     *
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
@@ -303,14 +283,14 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return ($asJson is true ? string : list<string>)
      */
-    public function getCountriesWithOptionalZip(bool $asJson = false)
+    public function getCountriesWithOptionalZip(bool $asJson = false): array|string
     {
         $this->_optionalZipCountries ??= preg_split(
             '/\,/',
-            Mage::getStoreConfig(self::OPTIONAL_ZIP_COUNTRIES_CONFIG_PATH),
+            (string) Mage::getStoreConfig(self::OPTIONAL_ZIP_COUNTRIES_CONFIG_PATH),
             0,
             PREG_SPLIT_NO_EMPTY,
-        );
+        ) ?: [];
         if ($asJson) {
             return Mage::helper('core')->jsonEncode($this->_optionalZipCountries);
         }
@@ -355,7 +335,7 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
      *
      * @return ($asJson is true ? string : list<string>)
      */
-    public function getCountriesWithStatesRequired(bool $asJson = false)
+    public function getCountriesWithStatesRequired(bool $asJson = false): array|string
     {
         $countryList = explode(',', Mage::getStoreConfig(self::XML_PATH_STATES_REQUIRED));
         if ($asJson) {
@@ -374,8 +354,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Returns flag, which indicates whether region is required for specified country
-     *
-     * @param string $countryId
      */
     public function isRegionRequired(?string $countryId): bool
     {

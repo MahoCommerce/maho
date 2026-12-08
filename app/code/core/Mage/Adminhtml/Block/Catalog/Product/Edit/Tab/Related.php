@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Related products admin grid
  *
@@ -36,17 +38,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Retrieve currently edited product model
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
-    /**
-     * Add filter
-     */
     #[\Override]
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
@@ -67,11 +64,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
         return $this;
     }
 
-    /**
-     * Prepare collection
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -94,8 +86,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Checks when this block is readonly
-     *
-     * @return bool
      */
     public function isReadonly(): ?bool
     {
@@ -104,8 +94,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Add columns to grid
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareColumns(): static
@@ -195,11 +183,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
 
     /**
      * Rerieve grid URL
-     *
-     * @return string
      */
     #[\Override]
-    public function getGridUrl()
+    public function getGridUrl(): string
     {
         return $this->getData('grid_url') ?: $this->getUrl('*/*/relatedGrid', ['_current' => true]);
     }
@@ -219,8 +205,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
     }
 
     /**
-     * Retrieve related products
-     *
      * @return array<int, array{position: ?int}> the link data of each selected product, by product ID
      */
     public function getSelectedRelatedProducts(): array

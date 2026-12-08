@@ -27,7 +27,6 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
     /**
      * Prepare collection for grid
      *
-     * @return $this
      * @throws Exception
      */
     #[\Override]
@@ -51,7 +50,7 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('subscriber_id', [
             'header'    => Mage::helper('newsletter')->__('ID'),
@@ -174,9 +173,6 @@ class Mage_Adminhtml_Block_Newsletter_Subscriber_Grid extends Mage_Adminhtml_Blo
         return Mage::getModel('adminhtml/system_store')->getStoreOptionHash();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareMassaction(): static
     {

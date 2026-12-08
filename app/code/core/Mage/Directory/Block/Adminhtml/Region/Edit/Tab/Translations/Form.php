@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Mage_Directory_Block_Adminhtml_Region_Edit_Tab_Translations_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $form = new \Maho\Data\Form();
         $form->setHtmlIdPrefix('translation_');

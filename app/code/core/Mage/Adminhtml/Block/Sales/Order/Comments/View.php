@@ -14,7 +14,7 @@ class Mage_Adminhtml_Block_Sales_Order_Comments_View extends Mage_Adminhtml_Bloc
      * Retrieve required options from parent
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         if (!$this->getParentBlock()) {
             Mage::throwException(Mage::helper('adminhtml')->__('Invalid parent block for this block.'));
@@ -24,7 +24,7 @@ class Mage_Adminhtml_Block_Sales_Order_Comments_View extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $button = $this->getLayout()->createBlock('adminhtml/widget_button')
             ->setData([
@@ -61,13 +61,16 @@ class Mage_Adminhtml_Block_Sales_Order_Comments_View extends Mage_Adminhtml_Bloc
     /**
      * Replace links in string
      *
-     * @param null|string|string[] $data
+     * @param array<string>|float|int|string|false|null $data
      * @param null|string[] $allowedTags
      * @return ($data is array ? array<?string> : ?string)
      */
     #[\Override]
-    public function escapeHtml($data, $allowedTags = null)
+    public function escapeHtml(array|string|int|float|false|null $data, ?array $allowedTags = null): array|string|null
     {
-        return Mage::helper('adminhtml/sales')->escapeHtmlWithLinks($data, $allowedTags);
+        if (is_array($data)) {
+            return parent::escapeHtml($data, $allowedTags);
+        }
+        return Mage::helper('adminhtml/sales')->escapeHtmlWithLinks(is_scalar($data) ? (string) $data : null, $allowedTags);
     }
 }

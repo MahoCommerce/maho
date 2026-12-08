@@ -9,7 +9,7 @@
 class Maho_AdminActivityLog_Block_Adminhtml_Activity_View_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $activity = Mage::registry('current_activity');
         $groupActivities = $activity->getGroupActivities();

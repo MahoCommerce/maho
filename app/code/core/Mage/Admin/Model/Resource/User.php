@@ -20,9 +20,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
         $this->_init('admin/user', 'user_id');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -41,8 +38,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Authenticate user by $username and $password
-     *
-     * @return $this
      */
     public function recordLogin(Mage_Admin_Model_User $user): static
     {
@@ -65,18 +60,11 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Check if user is assigned to any role
      *
-     * @param int|Mage_Core_Model_Abstract|Mage_Admin_Model_User $user
      * @return list<array<string, DbValue>>|null
      */
-    public function hasAssigned2Role($user): ?array
+    public function hasAssigned2Role(Mage_Admin_Model_User|int $user): ?array
     {
-        if (is_numeric($user)) {
-            $userId = $user;
-        } elseif ($user instanceof Mage_Core_Model_Abstract) {
-            $userId = $user->getUserId();
-        } else {
-            return null;
-        }
+        $userId = is_int($user) ? $user : $user->getUserId();
 
         if ($userId > 0) {
             $adapter = $this->_getReadAdapter();
@@ -101,7 +89,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param Mage_Admin_Model_User $user
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $user)
+    protected function _beforeSave(Mage_Core_Model_Abstract $user): static
     {
         if ($user->isObjectNew()) {
             $user->setCreated(Mage::app()->getLocale()->formatDateForDb('now'));
@@ -113,8 +101,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Unserialize user extra data after user save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $user): static
@@ -129,7 +115,7 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
      * @param Mage_Admin_Model_User $user
      */
     #[\Override]
-    protected function _afterLoad(Mage_Core_Model_Abstract $user)
+    protected function _afterLoad(Mage_Core_Model_Abstract $user): static
     {
         $this->_unserializeExtraData($user);
         return parent::_afterLoad($user);
@@ -138,7 +124,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Delete user role record with user
      *
-     * @return $this
      * @throws Exception
      */
     #[\Override]
@@ -165,9 +150,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
         return $this;
     }
 
-    /**
-     * @return $this|Mage_Core_Model_Abstract
-     */
     public function _saveRelations(Mage_Core_Model_Abstract $user): \Mage_Core_Model_Abstract|static
     {
         $rolesIds = $user->getRoleIds();
@@ -255,10 +237,8 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Save user roles
-     *
-     * @return $this
      */
-    public function add(Mage_Core_Model_Abstract $user): static
+    public function add(Mage_Admin_Model_User $user): static
     {
         $dbh = $this->_getWriteAdapter();
         $aRoles = $this->hasAssigned2Role($user);
@@ -299,8 +279,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Delete user role
-     *
-     * @return $this
      */
     public function deleteFromRole(Mage_Core_Model_Abstract $user): static
     {
@@ -374,8 +352,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
 
     /**
      * Save user extra data
-     *
-     * @return $this
      */
     public function saveExtra(Mage_Core_Model_Abstract $object, string $data): static
     {
@@ -393,8 +369,6 @@ class Mage_Admin_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstrac
     /**
      * Make each session of the user build its ACL again on its next request. A $flag that is not 0
      * gives the user a new ACL version (see bumpAclVersion()). A $flag of 0 clears the reload_acl_flag.
-     *
-     * @return $this
      */
     public function saveReloadAclFlag(Mage_Core_Model_Abstract $object, bool|int $flag): static
     {

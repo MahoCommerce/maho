@@ -326,7 +326,7 @@ class CartMapper
 
         return [
             'subtotal' => (float) $quote->getSubtotal(),
-            'subtotalInclTax' => (float) array_reduce($quote->getAllVisibleItems(), fn(float $sum, $item) => $sum + (float) $item->getRowTotalInclTax(), 0.0),
+            'subtotalInclTax' => (float) array_reduce($quote->getAllVisibleItems(), fn(float $sum, \Mage_Sales_Model_Quote_Item $item): float => $sum + (float) $item->getRowTotalInclTax(), 0.0),
             'subtotalWithDiscount' => (float) $quote->getSubtotalWithDiscount(),
             'discountAmount' => $totalsAddress->getDiscountAmount()
                 ? (float) abs($totalsAddress->getDiscountAmount())
@@ -424,7 +424,7 @@ class CartMapper
         // Present carriers in their configured order, like the storefront's
         // getGroupedAllShippingRates(); usort is stable, so methods within a
         // carrier keep their collection order
-        usort($methods, fn(array $a, array $b) => $carrierSortOrder[$a['carrierCode']] <=> $carrierSortOrder[$b['carrierCode']]);
+        usort($methods, fn(array $a, array $b): int => $carrierSortOrder[$a['carrierCode']] <=> $carrierSortOrder[$b['carrierCode']]);
 
         return $methods;
     }

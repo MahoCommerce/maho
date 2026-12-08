@@ -11,7 +11,7 @@
 class Mage_Sales_Block_Order_Print extends Mage_Sales_Block_Items_Abstract
 {
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -33,17 +33,11 @@ class Mage_Sales_Block_Order_Print extends Mage_Sales_Block_Items_Abstract
         return $this->getChildHtml('payment_info');
     }
 
-    /**
-     * @return Mage_Sales_Model_Order
-     */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareItem(Mage_Core_Block_Abstract $renderer): static
     {

@@ -88,8 +88,6 @@ class Mage_Adminhtml_Model_Email_Template extends Mage_Core_Model_Email_Template
 
     /**
      * Delete current usage
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterDelete(): static

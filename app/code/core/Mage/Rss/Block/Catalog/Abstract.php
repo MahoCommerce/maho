@@ -41,10 +41,9 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
     /**
      * Return Price Block renderer for specified product type
      *
-     * @param string $productTypeId Catalog Product type
-     * @return Mage_Core_Block_Abstract
+     * @param ?string $productTypeId Catalog Product type
      */
-    protected function _getPriceBlock($productTypeId)
+    protected function _getPriceBlock(?string $productTypeId): false|Mage_Core_Block_Abstract
     {
         if (!isset($this->_priceBlock[$productTypeId])) {
             $block = $this->_priceBlockDefaultType;
@@ -61,10 +60,9 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
     /**
      * Return template for Price Block renderer
      *
-     * @param string $productTypeId Catalog Product type
-     * @return string
+     * @param ?string $productTypeId Catalog Product type
      */
-    protected function _getPriceBlockTemplate(?string $productTypeId)
+    protected function _getPriceBlockTemplate(?string $productTypeId): string
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
             return $this->_priceBlockDefaultTemplate;
@@ -80,12 +78,10 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
     /**
      * Returns product price html for RSS feed
      *
-     * @param Mage_Catalog_Model_Product $product
      * @param bool $displayMinimalPrice Display "As low as" etc.
      * @param string $idSuffix Suffix for HTML containers
-     * @return string
      */
-    public function getPriceHtml($product, $displayMinimalPrice = false, $idSuffix = '')
+    public function getPriceHtml(Mage_Catalog_Model_Product $product, bool $displayMinimalPrice = false, string $idSuffix = ''): string
     {
         $typeId = $product->getTypeId();
         if (Mage::helper('catalog')->canApplyMsrp($product)) {
@@ -106,8 +102,6 @@ class Mage_Rss_Block_Catalog_Abstract extends Mage_Rss_Block_Abstract
      * Adding customized price template for product type, used as action in layouts
      *
      * @param string $type Catalog Product Type
-     * @param string $block Block Type
-     * @param string $template Template
      */
     public function addPriceBlockType(string $type, string $block = '', string $template = ''): void
     {

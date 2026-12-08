@@ -33,10 +33,7 @@ class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
         return $this->_collection->getSize();
     }
 
-    /**
-     * @return Mage_Review_Model_Resource_Review_Product_Collection
-     */
-    protected function _getCollection()
+    protected function _getCollection(): ?Mage_Review_Model_Resource_Review_Product_Collection
     {
         return $this->_collection;
     }
@@ -66,10 +63,7 @@ class Mage_Review_Block_Customer_Recent extends Mage_Core_Block_Template
         return Mage::getUrl('review/customer');
     }
 
-    /**
-     * @param int $id
-     */
-    public function getReviewUrl($id): string
+    public function getReviewUrl(?int $id): string
     {
         return Mage::getUrl('review/customer/view', ['id' => $id]);
     }

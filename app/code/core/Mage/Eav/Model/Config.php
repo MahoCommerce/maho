@@ -56,7 +56,7 @@ class Mage_Eav_Model_Config
     /**
      * @var Mage_Eav_Model_Entity_Attribute_Abstract[][][]|null
      */
-    protected $_entityTypeAttributeIdByCode;
+    protected ?array $_entityTypeAttributeIdByCode = null;
 
     /**
      * Attribute set relation information. Structure:
@@ -71,7 +71,7 @@ class Mage_Eav_Model_Config
      * ]
      * @var array<int|string, AttributeSetInfo>|null
      */
-    protected $_attributeSetInfo;
+    protected ?array $_attributeSetInfo = null;
 
     /**
      * Special local cache for default attributes to avoid re-hydrating them
@@ -89,8 +89,6 @@ class Mage_Eav_Model_Config
 
     /**
      * Reset object state
-     *
-     * @return $this
      */
     public function clear(): static
     {
@@ -202,7 +200,6 @@ class Mage_Eav_Model_Config
     }
 
     /**
-     * @param int $storeId
      * @throws Exception
      */
     protected function _loadEntityAttributes(Mage_Eav_Model_Entity_Type $entityType, ?int $storeId): void
@@ -253,7 +250,6 @@ class Mage_Eav_Model_Config
     }
 
     /**
-     * @param int $storeId
      * @return bool true if successfully loaded from cache, false otherwise
      * @throws Exception
      */
@@ -367,12 +363,10 @@ class Mage_Eav_Model_Config
     /**
      * Get entity type object by entity type code/identifier
      *
-     * @param mixed $code
      * @throws Mage_Core_Exception
      * @throws Exception
-     * @return Mage_Eav_Model_Entity_Type
      */
-    public function getEntityType($code, ?string $field = null)
+    public function getEntityType(Mage_Eav_Model_Entity_Type|int|string|null $code, ?string $field = null): Mage_Eav_Model_Entity_Type
     {
         if ($code instanceof Mage_Eav_Model_Entity_Type) {
             return $code;
@@ -412,12 +406,8 @@ class Mage_Eav_Model_Config
     /**
      * Default attributes are loaded only on getAttribute(...) call to avoid infinite loading loop between
      * Entity_Type->getEntity() which itself requires this class and re-triggers loading.
-     *
-     * @param string $attributeCode
-     * @param int $storeId
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      */
-    protected function _getDefaultAttributeIfExists(Mage_Eav_Model_Entity_Type $entityType, $attributeCode, ?int $storeId)
+    protected function _getDefaultAttributeIfExists(Mage_Eav_Model_Entity_Type $entityType, ?string $attributeCode, ?int $storeId): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         if (isset($this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode])) {
             return $this->_defaultAttributes[$storeId][$entityType->getId()][$attributeCode];
@@ -443,14 +433,10 @@ class Mage_Eav_Model_Config
     /**
      * Get attribute by code for entity type
      *
-     * @param mixed $entityType
-     * @param mixed $code
-     * @param int|null $storeId
-     * @return Mage_Eav_Model_Entity_Attribute_Abstract|false
      * @throws Mage_Core_Exception
      * @throws Exception
      */
-    public function getAttribute($entityType, $code, $storeId = null)
+    public function getAttribute(Mage_Eav_Model_Entity_Type|int|string|null $entityType, Mage_Eav_Model_Entity_Attribute_Abstract|int|string|false|null $code, ?int $storeId = null): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         if ($code instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             return $code;
@@ -491,11 +477,10 @@ class Mage_Eav_Model_Config
     }
 
     /**
-     * @param mixed $entityType
      * @return Mage_Eav_Model_Entity_Attribute_Abstract[]
      * @throws Mage_Core_Exception
      */
-    public function getAttributes($entityType): array
+    public function getAttributes(Mage_Eav_Model_Entity_Type|string $entityType): array
     {
         \Maho\Profiler::start('EAV: ' . __METHOD__);
 
@@ -557,7 +542,7 @@ class Mage_Eav_Model_Config
      * @param int|int[] $attributeSetId
      * @return int[]
      */
-    public function getAttributeSetAttributeIds($attributeSetId): array
+    public function getAttributeSetAttributeIds(array|int $attributeSetId): array
     {
         if (!is_array($attributeSetId)) {
             $attributeSetId = [$attributeSetId];
@@ -581,7 +566,7 @@ class Mage_Eav_Model_Config
      * @param int|int[] $attributeSetIds
      * @return false|array{group_id: DbValue, group_sort: DbValue, sort: DbValue}
      */
-    public function getAttributeSetGroupInfo(int $attributeId, array|int $attributeSetIds)
+    public function getAttributeSetGroupInfo(int $attributeId, array|int $attributeSetIds): array|false
     {
         if (!is_array($attributeSetIds)) {
             $attributeSetIds = [$attributeSetIds];

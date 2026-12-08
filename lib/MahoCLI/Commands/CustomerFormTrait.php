@@ -93,7 +93,7 @@ trait CustomerFormTrait
                 }
                 $multiSelect = $attribute->getFrontendInput() === 'multiselect';
                 $answers = (array) $io->choice($label, array_values($options), multiSelect: $multiSelect);
-                $data[$code] = implode(',', array_map(fn($answer) => array_search($answer, $options, true), $answers));
+                $data[$code] = implode(',', array_map(fn(string $answer): int|string|false => array_search($answer, $options, true), $answers));
             } else {
                 $data[$code] = (string) $io->ask($label);
             }

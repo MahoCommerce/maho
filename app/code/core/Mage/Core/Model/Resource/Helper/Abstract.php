@@ -34,20 +34,16 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Initialize resource helper instance
-     *
-     * @param string $module
      */
-    public function __construct($module)
+    public function __construct(string $module)
     {
-        $this->_modulePrefix = (string) $module;
+        $this->_modulePrefix = $module;
     }
 
     /**
      * Retrieve connection for read data
-     *
-     * @return Maho\Db\Adapter\AdapterInterface
      */
-    protected function _getReadAdapter()
+    protected function _getReadAdapter(): Maho\Db\Adapter\AdapterInterface
     {
         $this->_readAdapter ??= $this->_getConnection('read');
 
@@ -56,10 +52,8 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Retrieve connection for write data
-     *
-     * @return Maho\Db\Adapter\AdapterInterface
      */
-    protected function _getWriteAdapter()
+    protected function _getWriteAdapter(): Maho\Db\Adapter\AdapterInterface
     {
         $this->_writeAdapter ??= $this->_getConnection('write');
 
@@ -68,10 +62,8 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Retrieves connection to the resource
-     *
-     * @return Maho\Db\Adapter\AdapterInterface
      */
-    protected function _getConnection(string $name)
+    protected function _getConnection(string $name): false|Maho\Db\Adapter\AdapterInterface
     {
         $connection = sprintf('%s_%s', $this->_modulePrefix, $name);
         /** @var Mage_Core_Model_Resource $resource */
@@ -143,10 +135,8 @@ abstract class Mage_Core_Model_Resource_Helper_Abstract
 
     /**
      * Cast a field or expression to text for comparison/concatenation
-     *
-     * @return Maho\Db\Expr
      */
-    abstract public function castField(Maho\Db\Expr|string $field);
+    abstract public function castField(Maho\Db\Expr|string $field): Maho\Db\Expr;
 
     /**
      * Returns case insensitive LIKE construction.

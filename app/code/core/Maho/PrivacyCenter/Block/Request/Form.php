@@ -47,7 +47,7 @@ class Maho_PrivacyCenter_Block_Request_Form extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml(string $html): string
     {
         Mage::getSingleton('core/session')->unsPrivacyRequestFormData();
         return parent::_afterToHtml($html);

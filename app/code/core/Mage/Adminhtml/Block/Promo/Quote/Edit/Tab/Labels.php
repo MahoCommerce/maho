@@ -51,7 +51,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Labels extends Mage_Adminhtml_Bl
     }
 
     #[\Override]
-    protected function _prepareForm()
+    protected function _prepareForm(): static
     {
         $rule = Mage::registry('current_promo_quote_rule');
         $form = new \Maho\Data\Form();

@@ -32,10 +32,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Locale name
-     *
-     * @var string|null
      */
-    protected $_locale;
+    protected ?string $_locale = null;
 
     /**
      * Translator configuration array
@@ -67,12 +65,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Initialization translation data
-     *
-     * @param string $area
-     * @param bool $forceReload
-     * @return $this
      */
-    public function init($area, $forceReload = false): static
+    public function init(string $area, bool $forceReload = false): static
     {
         $this->setConfig([self::CONFIG_KEY_AREA => $area]);
 
@@ -142,11 +136,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve config value by key
-     *
-     * @param   string $key
-     * @return  mixed
      */
-    public function getConfig($key)
+    public function getConfig(string $key): false|int|string|null
     {
         return $this->_config[$key] ?? null;
     }
@@ -204,9 +195,6 @@ class Mage_Core_Model_Translate
         return $this;
     }
 
-    /**
-     * @param string $string
-     */
     protected function _prepareDataString(string|int $string): string
     {
         return str_replace('""', '"', $string);
@@ -224,8 +212,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Loading current store translation from DB
-     *
-     * @return $this
      */
     protected function _loadDbTranslation(): static
     {
@@ -236,8 +222,6 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve translation file for module
-     *
-     * @return string
      */
     protected function _getModuleFilePath(string $module, string $fileName): string|false
     {
@@ -245,8 +229,6 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * Retrieve data from file
-     *
      * @param string|false $file the path of the CSV file, or false when the design or the module has no such file
      * @return array<int|string, ?string> the translations, by source text
      */
@@ -271,20 +253,13 @@ class Mage_Core_Model_Translate
         return $this->_data;
     }
 
-    /**
-     * Retrieve locale
-     */
     public function getLocale(): string
     {
         $this->_locale ??= Mage::app()->getLocale()->getLocaleCode();
         return $this->_locale;
     }
 
-    /**
-     * @param string $locale
-     * @return $this
-     */
-    public function setLocale($locale): static
+    public function setLocale(?string $locale): static
     {
         $this->_locale = $locale;
         return $this;
@@ -323,8 +298,6 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * Translate
-     *
      * @param list<Mage_Core_Model_Translate_Expr|\DateTimeInterface|\Stringable|scalar|null> $args
      */
     public function translate(array $args): string
@@ -355,7 +328,7 @@ class Mage_Core_Model_Translate
         try {
             if (!empty($args)) {
                 // Convert any non-string values to strings for vsprintf
-                $stringArgs = array_map(function ($arg) {
+                $stringArgs = array_map(function (mixed $arg): string {
                     if ($arg instanceof DateTimeInterface) {
                         return $arg->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
                     }
@@ -378,10 +351,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Retrieve translated template file
-     *
-     * @param string $localeCode
      */
-    public function getTemplateFile(string $file, string $type, $localeCode = null): string
+    public function getTemplateFile(string $file, string $type, ?string $localeCode = null): string
     {
         if (is_null($localeCode) || preg_match('/[^a-zA-Z_]/', $localeCode)) {
             $localeCode = $this->getLocale();
@@ -451,11 +422,6 @@ class Mage_Core_Model_Translate
         return is_array($data) ? $data : false;
     }
 
-    /**
-     * Saving data cache
-     *
-     * @return $this
-     */
     protected function _saveCache(): static
     {
         if (!$this->_canUseCache()) {
@@ -475,12 +441,8 @@ class Mage_Core_Model_Translate
 
     /**
      * Return translated string from text.
-     *
-     * @param string $text
-     * @param string $code
-     * @return string
      */
-    protected function _getTranslatedString($text, $code)
+    protected function _getTranslatedString(DateTimeInterface|float|int|string|Stringable|true $text, ?string $code): string
     {
         if (array_key_exists($code, $this->getData())) {
             $translated = $this->_data[$code];

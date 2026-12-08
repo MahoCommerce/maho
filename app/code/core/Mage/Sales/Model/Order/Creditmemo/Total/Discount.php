@@ -14,9 +14,6 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Discount extends Mage_Sales_Model_
 {
     private const float MINOR_UNIT = 0.01;
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function collect(Mage_Sales_Model_Order_Creditmemo $creditmemo): static
     {

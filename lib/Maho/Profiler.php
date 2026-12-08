@@ -106,7 +106,7 @@ class Profiler
 
         // Match before asking for the tracer: booting one reads store config, and a
         // 'CORE::create_object_of::' timer wraps the constructor that read re-enters.
-        $prefix = array_find(self::$_spanPrefixes, fn($candidate) => str_starts_with($timerName, $candidate));
+        $prefix = array_find(self::$_spanPrefixes, fn(string $candidate): bool => str_starts_with($timerName, $candidate));
         if ($prefix === null) {
             return;
         }

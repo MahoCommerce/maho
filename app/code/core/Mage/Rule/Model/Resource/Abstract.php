@@ -41,7 +41,6 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      * Prepare rule's active "from" and "to" dates
      *
      * @param TModel $object
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $object): static
@@ -160,7 +159,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @return list<int|string>
      */
-    public function getAssociatedEntityIds(int $ruleId, string $entityType)
+    public function getAssociatedEntityIds(int $ruleId, string $entityType): array
     {
         // A rule that is not saved has no associations, and PostgreSQL refuses to compare rule_id with ''
         if (!$ruleId) {
@@ -181,7 +180,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @return list<int|string>
      */
-    public function getWebsiteIds(int $ruleId)
+    public function getWebsiteIds(int $ruleId): array
     {
         return $this->getAssociatedEntityIds($ruleId, 'website');
     }
@@ -191,7 +190,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @return list<int|string>
      */
-    public function getCustomerGroupIds(int $ruleId)
+    public function getCustomerGroupIds(int $ruleId): array
     {
         return $this->getAssociatedEntityIds($ruleId, 'customer_group');
     }
@@ -202,7 +201,7 @@ abstract class Mage_Rule_Model_Resource_Abstract extends Mage_Core_Model_Resourc
      *
      * @return AssociatedEntityInfo
      */
-    protected function _getAssociatedEntityInfo(string $entityType)
+    protected function _getAssociatedEntityInfo(string $entityType): array
     {
         if (isset($this->_associatedEntitiesMap[$entityType])) {
             return $this->_associatedEntitiesMap[$entityType];

@@ -30,9 +30,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
      */
     protected array $_itemLimits = [];
 
-    /**
-     * @return $this
-     */
     protected function _prepareData(): static
     {
         $product = Mage::registry('product');
@@ -72,9 +69,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _beforeToHtml(): static
     {
@@ -82,9 +76,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return parent::_beforeToHtml();
     }
 
-    /**
-     * @return Mage_Catalog_Model_Resource_Product_Link_Product_Collection
-     */
     public function getItemCollection(): ?\Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         return $this->_itemCollection;
@@ -106,9 +97,6 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         return ceil(count($this->getItemCollection()->getItems()) / $this->getColumnCount());
     }
 
-    /**
-     * @return $this
-     */
     public function setColumnCount(int|string $columns): static
     {
         if ((int) $columns > 0) {
@@ -129,10 +117,7 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
         reset($this->_items);
     }
 
-    /**
-     * @return mixed
-     */
-    public function getIterableItem()
+    public function getIterableItem(): Mage_Catalog_Model_Product|false
     {
         $item = current($this->_items);
         next($this->_items);
@@ -142,12 +127,8 @@ class Mage_Catalog_Block_Product_List_Upsell extends Mage_Catalog_Block_Product_
     /**
      * Set how many items we need to show in upsell block
      * Notice: this parameter will be also applied
-     *
-     * @param string $type
-     * @param int $limit
-     * @return $this
      */
-    public function setItemLimit($type, $limit): static
+    public function setItemLimit(?string $type, ?int $limit): static
     {
         if ((int) $limit > 0) {
             $this->_itemLimits[$type] = (int) $limit;

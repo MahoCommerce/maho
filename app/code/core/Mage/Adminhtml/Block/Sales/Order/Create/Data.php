@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_Sales_Order_Create_Abstract
 {
     /**
@@ -32,22 +34,17 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Data extends Mage_Adminhtml_Block_
 
     /**
      * Retrieve curency name by code
-     *
-     * @param   string $code
-     * @return  string
      */
     #[\Deprecated(message: 'since 25.9.0')]
-    public function getCurrencyName($code)
+    public function getCurrencyName(string $code): string
     {
         return $code;
     }
 
     /**
      * Retrieve curency symbol by code
-     *
-     * @param   string $code
      */
-    public function getCurrencySymbol($code): string
+    public function getCurrencySymbol(string $code): string
     {
         return Mage::app()->getLocale()->getCurrencySymbol($code);
     }

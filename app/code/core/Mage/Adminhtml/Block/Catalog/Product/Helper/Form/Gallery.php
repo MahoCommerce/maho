@@ -11,17 +11,15 @@
 class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Data\Form\Element\AbstractElement
 {
     #[\Override]
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         return $this->getContentHtml();
     }
 
     /**
      * Prepares content block
-     *
-     * @return string
      */
-    public function getContentHtml()
+    public function getContentHtml(): string
     {
         /** @var Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery_Content $content */
         $content = Mage::getSingleton('core/layout')
@@ -53,10 +51,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
 
     /**
      * Check default value usage fact
-     *
-     * @return bool
      */
-    public function usedDefault(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute)
+    public function usedDefault(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute): bool
     {
         if (is_string($attribute)) {
             $attributeCode = $attribute;
@@ -71,7 +67,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
             if (!count($mediaGallery['images'])) {
                 return true;
             }
-            return $mediaGallery['images'][0]["{$attributeCode}_use_default"];
+            return (bool) $mediaGallery['images'][0]["{$attributeCode}_use_default"];
         }
 
         $defaultValue = $this->getDataObject()->getAttributeDefaultValue($attributeCode);
@@ -91,10 +87,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
      * Retrieve label of attribute scope
      *
      * GLOBAL | WEBSITE | STORE
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
      */
-    public function getScopeLabel($attribute): string
+    public function getScopeLabel(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): string
     {
         $html = '';
         if (Mage::app()->isSingleStoreMode()) {
@@ -123,13 +117,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
         return $object;
     }
 
-    /**
-     * Retrieve attribute field name
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute $attribute
-     * @return string
-     */
-    public function getAttributeFieldName($attribute)
+    public function getAttributeFieldName(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): ?string
     {
         $name = $attribute->getAttributeCode();
         if ($suffix = $this->getForm()->getFieldNameSuffix()) {
@@ -138,12 +126,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
         return $name;
     }
 
-    /**
-     * Check readonly attribute
-     *
-     * @param Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute
-     */
-    public function getAttributeReadonly($attribute): bool
+    public function getAttributeReadonly(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute): bool
     {
         if (is_object($attribute)) {
             $attribute = $attribute->getAttributeCode();

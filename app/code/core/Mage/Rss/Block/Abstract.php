@@ -13,10 +13,9 @@ declare(strict_types=1);
 class Mage_Rss_Block_Abstract extends Mage_Core_Block_Template
 {
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    protected function _getStoreId()
+    protected function _getStoreId(): ?int
     {
         //store id is store view id
         $storeId =   (int) $this->getRequest()->getParam('store_id');
@@ -27,10 +26,9 @@ class Mage_Rss_Block_Abstract extends Mage_Core_Block_Template
     }
 
     /**
-     * @return int
      * @throws Exception
      */
-    protected function _getCustomerGroupId()
+    protected function _getCustomerGroupId(): int
     {
         //customer group id
         $custGroupID =   (int) $this->getRequest()->getParam('cid');

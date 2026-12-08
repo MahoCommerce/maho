@@ -35,8 +35,6 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
     protected ?int $_lastPage = null;
 
     /**
-     * Return collection size
-     *
      * It may be limited by manual
      */
     public function getCollectionSize(): int
@@ -73,11 +71,9 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Return items count per page
-     *
-     * @return int
      */
     #[\Override]
-    public function getLimit()
+    public function getLimit(): int
     {
         if ($this->_limit > 0) {
             return $this->_limit;
@@ -94,11 +90,10 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
     /**
      * Connect collection to paging
      *
-     * @param \Maho\Data\Collection\Db $collection
-     * @return $this
+     * @param Maho\Data\Collection\Db|null $collection
      */
     #[\Override]
-    public function setCollection($collection): static
+    public function setCollection(?Maho\Data\Collection $collection): static
     {
         $this->_collection = $collection;
         $this->_collection->setPageSize(null)->setCurPage(null);
@@ -115,22 +110,18 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Return position number in collection for first item on current page
-     *
-     * @return int
      */
     #[\Override]
-    public function getFirstNum(): int|float
+    public function getFirstNum(): int
     {
         return $this->getLimit() * ($this->getCurrentPage() - 1) + 1;
     }
 
     /**
      * Return position number in collection for last item on current page
-     *
-     * @return int
      */
     #[\Override]
-    public function getLastNum(): int|float
+    public function getLastNum(): int
     {
         $collection = $this->getCollection();
         return $this->getLimit() * ($this->getCurrentPage() - 1) + $collection->count();
@@ -209,27 +200,18 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
         return $pages;
     }
 
-    /**
-     * Retrieve url for previous page
-     */
     #[\Override]
     public function getPreviousPageUrl(): string
     {
         return $this->getPageUrl($this->getCurrentPage() - 1);
     }
 
-    /**
-     * Retrieve url for next page
-     */
     #[\Override]
     public function getNextPageUrl(): string
     {
         return $this->getPageUrl($this->getCurrentPage() + 1);
     }
 
-    /**
-     * Retrieve url for last page
-     */
     #[\Override]
     public function getLastPageUrl(): string
     {
@@ -238,8 +220,6 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
 
     /**
      * Initialize frame data, such as frame start, frame start etc.
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initFrame(): static

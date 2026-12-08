@@ -16,7 +16,7 @@ declare(strict_types=1);
 class Maho_FeedManager_Model_Writer_Jsonl implements Maho_FeedManager_Model_Writer_WriterInterface
 {
     /** @var resource|null */
-    protected $_handle = null;
+    protected mixed $_handle = null;
 
     #[\Override]
     public function getFormat(): string

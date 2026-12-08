@@ -34,7 +34,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule_Condition_Stock extends Mage_Rule
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $helper = Mage::helper('catalog');
         $this->setAttributeOption([
@@ -78,7 +78,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule_Condition_Stock extends Mage_Rule
     }
 
     #[\Override]
-    public function loadArray($arr): self
+    public function loadArray(array $arr): static
     {
         parent::loadArray($arr);
 
@@ -99,7 +99,7 @@ class Mage_Catalog_Model_Category_Dynamic_Rule_Condition_Stock extends Mage_Rule
      * repeated conditions on the same attribute from joining the same table twice.
      */
     #[\Override]
-    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): self
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         $attribute = $this->getAttribute();
         $flag = 'dyncat_stock_joined_' . $attribute;

@@ -27,7 +27,7 @@ interface Mage_Dataflow_Model_Convert_Container_Interface
      * @param ContainerVars|string $key
      * @param string|array<string, string>|null $value
      */
-    public function setVar(array|string $key, mixed $value = null): static;
+    public function setVar(array|string $key, array|string|null $value = null): static;
 
     public function addException(string $error, ?string $level = null): Mage_Dataflow_Model_Convert_Exception;
 }

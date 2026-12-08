@@ -88,9 +88,6 @@ class Mage_Install_Model_Wizard
         return Mage::getUrl($this->_getUrlPath($controller, $action));
     }
 
-    /**
-     * Retrieve Url Path
-     */
     protected function _getUrlPath(string $controller, string $action): string
     {
         return 'install/' . $controller . '/' . $action;

@@ -47,7 +47,7 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
      * Get action parameter
      */
     #[\Override]
-    public function getParam(string $key, mixed $default = null): mixed
+    public function getParam(string $key, ?string $default = null): ?string
     {
         return $this->_params[$key] ?? $default;
     }
@@ -58,7 +58,7 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
      * @param array<string, string>|string $key
      */
     #[\Override]
-    public function setParam(array|string $key, mixed $value = null): static
+    public function setParam(array|string $key, ?string $value = null): static
     {
         if (is_array($key) && is_null($value)) {
             $this->_params = $key;
@@ -141,7 +141,7 @@ abstract class Mage_Dataflow_Model_Convert_Action_Abstract implements Mage_Dataf
 
         if (!$this->_container) {
             $class = $this->getParam('class');
-            $class = is_object($class) ? $class::class : (string) $class;
+            $class = (string) $class;
             self::validateContainerClass($class);
             $this->setContainer(new $class());
         }

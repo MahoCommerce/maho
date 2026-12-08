@@ -12,8 +12,6 @@ class Mage_Widget_Model_Observer
 {
     /**
      * Add additional settings to wysiwyg config for Widgets Insertion Plugin
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('cms_wysiwyg_config_prepare', area: 'adminhtml')]
     public function prepareWidgetsPluginConfig(\Maho\Event\Observer $observer): static

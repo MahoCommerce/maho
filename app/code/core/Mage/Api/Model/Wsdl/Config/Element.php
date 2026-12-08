@@ -13,13 +13,8 @@
  */
 class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
 {
-    /**
-     * @param \Maho\Simplexml\Element $source
-     * @param bool $overwrite
-     * @return $this|\Maho\Simplexml\Element
-     */
     #[\Override]
-    public function extend($source, $overwrite = false): static
+    public function extend(Maho\Simplexml\Element $source, bool $overwrite = false): static
     {
         if (!$source instanceof \Maho\Simplexml\Element) {
             return $this;
@@ -36,14 +31,9 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
 
     /**
      * Extends one node
-     *
-     * @param \Maho\Simplexml\Element $source
-     * @param bool $overwrite
-     * @param string $elmNamespace
-     * @return \Maho\Simplexml\Element
      */
     #[\Override]
-    public function extendChild($source, $overwrite = false, $elmNamespace = ''): static
+    public function extendChild(Maho\Simplexml\Element $source, bool $overwrite = false, ?string $elmNamespace = ''): static
     {
         // this will be our new target node
         $targetChild = null;
@@ -128,11 +118,8 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
      *     ...
      *   ]
      * ]
-     *
-     * @param \Maho\Simplexml\Element $source
-     * @param null|string $namespace
      */
-    public function getAttributes($source, $namespace = null): array
+    public function getAttributes(Maho\Simplexml\Element $source, ?string $namespace = null): array
     {
         $attributes = [];
         if (!is_null($namespace)) {
@@ -193,11 +180,10 @@ class Mage_Api_Model_Wsdl_Config_Element extends \Maho\Simplexml\Element
     /**
      * Return element by tag name, and checking attributes with namespaces
      *
-     * @param \Maho\Simplexml\Element $source
      * @param string $elmNamespace
      * @return SimpleXMLElement|\Maho\Simplexml\Element|null
      */
-    public function getElementByName($source, $elmNamespace = ''): ?\Mage_Api_Model_Wsdl_Config_Element
+    public function getElementByName(Maho\Simplexml\Element $source, mixed $elmNamespace = ''): ?\Mage_Api_Model_Wsdl_Config_Element
     {
         $sourceName = $source->getName();
         $extendElmAttributes = $this->getAttributes($source);

@@ -10,10 +10,7 @@
 
 class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
 {
-    /**
-     * @var string
-     */
-    protected $_copyright;
+    protected ?string $_copyright = null;
 
     #[\Override]
     protected function _construct(): void
@@ -43,20 +40,13 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
         ];
     }
 
-    /**
-     * @param string $copyright
-     * @return $this
-     */
-    public function setCopyright($copyright): static
+    public function setCopyright(string $copyright): static
     {
         $this->_copyright = $copyright;
         return $this;
     }
 
-    /**
-     * @return string
-     */
-    public function getCopyright()
+    public function getCopyright(): ?string
     {
         if (!$this->_copyright) {
             $this->_copyright = Mage::getStoreConfig('design/footer/copyright');
@@ -67,13 +57,9 @@ class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
 
     /**
      * Retrieve child block HTML, sorted by default
-     *
-     * @param string $name
-     * @param bool $useCache
-     * @param bool $sorted
      */
     #[\Override]
-    public function getChildHtml($name = '', $useCache = true, $sorted = true): string
+    public function getChildHtml(?string $name = '', bool $useCache = true, bool $sorted = true): string
     {
         return parent::getChildHtml($name, $useCache, $sorted);
     }

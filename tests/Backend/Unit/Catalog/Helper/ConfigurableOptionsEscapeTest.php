@@ -90,21 +90,21 @@ it('escapes the additional options that an order keeps', function (string $block
 it('escapes the additional options of a cart item', function (): void {
     $item = new class implements Mage_Catalog_Model_Product_Configuration_Item_Interface {
         #[\Override]
-        public function getProduct()
+        public function getProduct(): Mage_Catalog_Model_Product
         {
             return Mage::getModel('catalog/product');
         }
 
         #[\Override]
-        public function getOptionByCode($code)
+        public function getOptionByCode($code): ?\Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
         {
             return $code === 'additional_options'
-                ? new Maho\DataObject(['value' => Mage::helper('core')->jsonEncode(rawAttributesInfo())])
+                ? Mage::getModel('sales/quote_item_option')->setValue(Mage::helper('core')->jsonEncode(rawAttributesInfo()))
                 : null;
         }
 
         #[\Override]
-        public function getFileDownloadParams()
+        public function getFileDownloadParams(): ?\Maho\DataObject
         {
             return null;
         }
@@ -130,19 +130,19 @@ it('escapes the titles of downloadable links in the item options', function (): 
         public function __construct(private Mage_Catalog_Model_Product $product) {}
 
         #[\Override]
-        public function getProduct()
+        public function getProduct(): Mage_Catalog_Model_Product
         {
             return $this->product;
         }
 
         #[\Override]
-        public function getOptionByCode($code)
+        public function getOptionByCode($code): ?\Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
         {
             return null;
         }
 
         #[\Override]
-        public function getFileDownloadParams()
+        public function getFileDownloadParams(): ?\Maho\DataObject
         {
             return null;
         }

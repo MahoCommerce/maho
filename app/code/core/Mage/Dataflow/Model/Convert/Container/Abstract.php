@@ -39,7 +39,10 @@ abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Da
         return Mage::helper('core/string')->isSerializedArrayOrObject($data);
     }
 
-    public function getVar(string $key, mixed $default = null): mixed
+    /**
+     * @return array<string, string>|string|null
+     */
+    public function getVar(string $key, ?string $default = null): array|string|null
     {
         if (!isset($this->_vars[$key]) || (!is_array($this->_vars[$key]) && strlen($this->_vars[$key]) == 0)) {
             return $default;
@@ -60,7 +63,7 @@ abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Da
      * @param string|array<string, string>|null $value
      */
     #[\Override]
-    public function setVar(array|string $key, mixed $value = null): static
+    public function setVar(array|string $key, array|string|null $value = null): static
     {
         if (is_array($key) && is_null($value)) {
             $this->_vars = $key;
@@ -117,9 +120,6 @@ abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Da
         return $this;
     }
 
-    /**
-     * Validate serialized data
-     */
     public function validateDataSerialized(mixed $data = null): bool
     {
         $data ??= $this->getData();
@@ -216,9 +216,12 @@ abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Da
         return $this;
     }
 
-    public function setBatchParams(mixed $data): static
+    /**
+     * @param ContainerVars|null $data
+     */
+    public function setBatchParams(?array $data): static
     {
-        if (is_array($data)) {
+        if ($data !== null) {
             $this->_batchParams = $data;
         }
         return $this;

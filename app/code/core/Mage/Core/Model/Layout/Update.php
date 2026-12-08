@@ -25,10 +25,7 @@ class Mage_Core_Model_Layout_Update
      */
     protected ?string $_elementClass = null;
 
-    /**
-     * @var SimpleXMLElement
-     */
-    protected $_packageLayout;
+    protected false|SimpleXMLElement|null $_packageLayout = null;
 
     /**
      * Cache key
@@ -78,20 +75,13 @@ class Mage_Core_Model_Layout_Update
         return $this->_elementClass;
     }
 
-    /**
-     * @return $this
-     */
     public function resetUpdates(): static
     {
         $this->_updates = [];
         return $this;
     }
 
-    /**
-     * @param string $update
-     * @return $this
-     */
-    public function addUpdate($update): static
+    public function addUpdate(?string $update): static
     {
         $this->_updates[] = $update;
         return $this;
@@ -110,9 +100,6 @@ class Mage_Core_Model_Layout_Update
         return implode('', $this->_updates);
     }
 
-    /**
-     * @return $this
-     */
     public function resetHandles(): static
     {
         $this->_handles = [];
@@ -134,9 +121,6 @@ class Mage_Core_Model_Layout_Update
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     public function removeHandle(string $handle): static
     {
         unset($this->_handles[$handle]);
@@ -151,9 +135,6 @@ class Mage_Core_Model_Layout_Update
         return array_keys($this->_handles);
     }
 
-    /**
-     * Get cache id
-     */
     public function getCacheId(): string
     {
         if (!$this->_cacheId) {
@@ -162,11 +143,6 @@ class Mage_Core_Model_Layout_Update
         return $this->_cacheId;
     }
 
-    /**
-     * Set cache id
-     *
-     * @return $this
-     */
     public function setCacheId(string $cacheId): static
     {
         $this->_cacheId = $cacheId;
@@ -195,9 +171,6 @@ class Mage_Core_Model_Layout_Update
         return true;
     }
 
-    /**
-     * @return Mage_Core_Model_App|false
-     */
     public function saveCache(): false|\Mage_Core_Model_App
     {
         if (!Mage::app()->useCache('layout')) {
@@ -246,9 +219,6 @@ class Mage_Core_Model_Layout_Update
         return $this;
     }
 
-    /**
-     * @return SimpleXMLElement
-     */
     public function asSimplexml(): \SimpleXMLElement|false
     {
         $updates = trim($this->asString());
@@ -258,8 +228,6 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Merge layout update by handle
-     *
-     * @return $this
      */
     public function merge(string $handle): static
     {
@@ -271,7 +239,6 @@ class Mage_Core_Model_Layout_Update
     }
 
     /**
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     public function fetchFileLayoutUpdates(): static
@@ -341,19 +308,11 @@ class Mage_Core_Model_Layout_Update
         return true;
     }
 
-    /**
-     * Get update string
-     *
-     * @return mixed
-     */
-    protected function _getUpdateString(string $handle)
+    protected function _getUpdateString(string $handle): string
     {
         return Mage::getResourceModel('core/layout')->fetchUpdatesByHandle($handle);
     }
 
-    /**
-     * @return $this
-     */
     public function fetchRecursiveUpdates(SimpleXMLElement $updateXml): static
     {
         foreach ($updateXml->children() as $child) {
@@ -374,8 +333,6 @@ class Mage_Core_Model_Layout_Update
 
     /**
      * Collect and merge layout updates from file
-     *
-     * @return SimpleXMLElement
      */
     public function getFileLayoutUpdatesXml(string $area, string $package, string $theme, ?int $storeId = null): \SimpleXMLElement|false
     {

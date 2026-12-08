@@ -27,7 +27,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Grid extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $collection = Mage::getResourceModel('feedmanager/dynamicRule_collection');
         $this->setCollection($collection);
@@ -35,7 +35,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Grid extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('rule_id', [
             'header' => $this->__('ID'),
@@ -106,7 +106,7 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Grid extends Mage_Adminhtml_B
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('rule_id');
         $this->getMassactionBlock()->setFormFieldName('rule_ids');

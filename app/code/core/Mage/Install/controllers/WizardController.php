@@ -11,15 +11,17 @@
 class Mage_Install_WizardController extends Mage_Install_Controller_Action
 {
     #[\Override]
-    public function preDispatch(): void
+    public function preDispatch(): static
     {
         if (Mage::isInstalled()) {
             $this->setFlag('', self::FLAG_NO_DISPATCH, true);
             $this->_redirect('/');
-            return;
+            return $this;
         }
         $this->setFlag('', self::FLAG_NO_CHECK_INSTALLATION, true);
         parent::preDispatch();
+
+        return $this;
     }
 
     protected function _getInstaller(): Mage_Install_Model_Installer
@@ -164,11 +166,8 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
         $this->renderLayout();
     }
 
-    /**
-     * @return Mage_Core_Controller_Varien_Action|void
-     */
     #[Maho\Config\Route('/install/wizard/configurationPost', methods: ['POST'])]
-    public function configurationPostAction()
+    public function configurationPostAction(): void
     {
         $this->_checkIfInstalled();
         $step = $this->_getWizard()->getStepByName('configuration');
@@ -186,7 +185,7 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
             try {
                 $this->_getInstaller()->installConfig($data);
                 $this->_redirect('*/*/installDb');
-                return $this;
+                return;
             } catch (Exception $e) {
                 Mage::getSingleton('install/session')->addError($e->getMessage());
                 $this->getResponse()->setRedirect($step->getUrl());
@@ -362,11 +361,8 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
         $this->renderLayout();
     }
 
-    /**
-     * @return false|void
-     */
     #[Maho\Config\Route('/install/wizard/administratorPost', methods: ['POST'])]
-    public function administratorPostAction()
+    public function administratorPostAction(): ?false
     {
         $this->_checkIfInstalled();
 
@@ -391,6 +387,7 @@ class Mage_Install_WizardController extends Mage_Install_Controller_Action
             return false;
         }
         $this->getResponse()->setRedirect($step->getNextUrl());
+        return null;
     }
 
     #[Maho\Config\Route('/install/wizard/complete')]

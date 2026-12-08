@@ -15,45 +15,28 @@ class Mage_Catalog_Block_Product extends Mage_Core_Block_Template
      */
     protected array $_finalPrice = [];
 
-    /**
-     * @return mixed
-     */
-    public function getProduct()
+    public function getProduct(): ?Mage_Catalog_Model_Product
     {
-        if (!$this->getData('product') instanceof Mage_Catalog_Model_Product) {
-            if ($this->getData('product')->getProductId()) {
-                $productId = $this->getData('product')->getProductId();
-                $product = Mage::getModel('catalog/product')->load($productId);
-                if ($product) {
-                    $this->setProduct($product);
-                }
-            }
+        $product = $this->getData('product');
+        if (!$product instanceof Mage_Catalog_Model_Product && $product instanceof Maho\DataObject && $product->getProductId()) {
+            $product = Mage::getModel('catalog/product')->load($product->getProductId());
+            $this->setProduct($product);
         }
-        return $this->getData('product');
+        return $product instanceof Mage_Catalog_Model_Product ? $product : null;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getPrice()
+    public function getPrice(): ?float
     {
         return $this->getProduct()->getPrice();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getFinalPrice()
+    public function getFinalPrice(): ?float
     {
         $this->_finalPrice[$this->getProduct()->getId()] ??= $this->getProduct()->getFinalPrice();
         return $this->_finalPrice[$this->getProduct()->getId()];
     }
 
-    /**
-     * @param Mage_Catalog_Model_Product $product
-     * @return string
-     */
-    public function getPriceHtml($product)
+    public function getPriceHtml(Mage_Catalog_Model_Product $product): string
     {
         $this->setTemplate('catalog/product/price.phtml');
         $this->setProduct($product);

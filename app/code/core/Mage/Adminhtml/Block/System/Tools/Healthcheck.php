@@ -156,7 +156,7 @@ class Mage_Adminhtml_Block_System_Tools_Healthcheck extends Mage_Adminhtml_Block
      * A fresh opcache reports NAN for the hit rate (no hits and no misses yet), and NAN cannot be
      * interpolated into a string: PHP 8.5 raises an ErrorException while rendering the report.
      */
-    protected function formatPercentage(mixed $value): string
+    protected function formatPercentage(int|float|null $value): string
     {
         if (!is_numeric($value) || !is_finite((float) $value)) {
             return 'N/A';

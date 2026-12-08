@@ -23,7 +23,7 @@ class Mage_Customer_Block_Form_Login extends Mage_Core_Block_Template
      * Set redirect URL before rendering login form
      */
     #[\Override]
-    protected function _beforeToHtml(): self
+    protected function _beforeToHtml(): static
     {
         $this->_setBeforeAuthUrl();
         return parent::_beforeToHtml();
@@ -86,10 +86,8 @@ class Mage_Customer_Block_Form_Login extends Mage_Core_Block_Template
 
     /**
      * Retrieve create new account url
-     *
-     * @return string
      */
-    public function getCreateAccountUrl()
+    public function getCreateAccountUrl(): ?string
     {
         $url = $this->getData('create_account_url');
         if (is_null($url)) {

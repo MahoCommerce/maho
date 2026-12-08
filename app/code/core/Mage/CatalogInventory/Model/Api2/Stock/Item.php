@@ -14,8 +14,6 @@
 class Mage_CatalogInventory_Model_Api2_Stock_Item extends Mage_Api2_Model_Resource
 {
     /**
-     * Load stock item by id
-     *
      * @throws Mage_Api2_Exception
      */
     protected function _loadStockItemById(int $id): Mage_CatalogInventory_Model_Stock_Item

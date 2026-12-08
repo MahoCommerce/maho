@@ -19,15 +19,12 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
 
     /**
      * Set serializer template
-     *
-     * @return $this
      */
     #[\Override]
-    protected function _construct(): static
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('widget/grid/serializer.phtml');
-        return $this;
     }
 
     /**
@@ -66,9 +63,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
         return Mage::helper('core')->jsonEncode($this->_inputsToSerialize);
     }
 
-    /**
-     * Get object data as JSON
-     */
     public function getDataAsJSON(): string
     {
         $result = [];
@@ -92,7 +86,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
      * @param string $hiddenInputName hidden input name where serialized data will be store
      * @param string $reloadParamName name of request parameter that will be used to save set data while reload grid
      */
-    public function initSerializerBlock($grid, string $callback, string $hiddenInputName, string $reloadParamName = 'entityCollection'): void
+    public function initSerializerBlock(Mage_Adminhtml_Block_Widget_Grid|string $grid, string $callback, string $hiddenInputName, string $reloadParamName = 'entityCollection'): void
     {
         if (is_string($grid)) {
             $grid = $this->getLayout()->getBlock($grid);

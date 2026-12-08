@@ -8,21 +8,20 @@
  * @package Mage
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
 class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements Mage_Api_Model_Server_Adapter_Interface
 {
-    protected $_jsonRpc = null;
+    protected ?Laminas\Json\Server\Server $_jsonRpc = null;
 
     /**
      * Set handler class name for webservice
-     *
-     * @param string $handler
-     * @return $this
      */
     #[\Override]
-    public function setHandler($handler): static
+    public function setHandler(string $handler): static
     {
         $this->setData('handler', $handler);
         return $this;
@@ -34,15 +33,13 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @return string
      */
     #[\Override]
-    public function getHandler()
+    public function getHandler(): mixed
     {
         return $this->getData('handler');
     }
 
     /**
      * Set webservice api controller
-     *
-     * @return $this
      */
     #[\Override]
     public function setController(Mage_Api_Controller_Action $controller): static
@@ -53,11 +50,9 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
 
     /**
      * Retrieve webservice api controller. If no controller have been set - emulate it by the use of \Maho\DataObject
-     *
-     * @return Mage_Api_Controller_Action|\Maho\DataObject
      */
     #[\Override]
-    public function getController()
+    public function getController(): Mage_Api_Controller_Action|\Maho\DataObject
     {
         $controller = $this->getData('controller');
 
@@ -73,8 +68,6 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
 
     /**
      * Run webservice
-     *
-     * @return $this
      */
     #[\Override]
     public function run(): static
@@ -122,7 +115,7 @@ class Mage_Api_Model_Server_Adapter_Jsonrpc extends \Maho\DataObject implements 
      * @throws Laminas\Json\Server\Exception\RuntimeException
      */
     #[\Override]
-    public function fault($code, $message): never
+    public function fault(mixed $code, mixed $message): never
     {
         throw new Laminas\Json\Server\Exception\RuntimeException($message, $code);
     }

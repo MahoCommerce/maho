@@ -44,10 +44,8 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 
     /**
      * Found products collection
-     *
-     * @var Mage_CatalogSearch_Model_Resource_Advanced_Collection|null
      */
-    protected $_productCollection;
+    protected ?Mage_CatalogSearch_Model_Resource_Advanced_Collection $_productCollection = null;
 
     #[\Override]
     protected function _construct(): void
@@ -66,7 +64,7 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _getResource()
+    protected function _getResource(): object
     {
         $resourceName = $this->_engine->getResourceName();
         if ($resourceName) {
@@ -270,10 +268,8 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve advanced search product collection
-     *
-     * @return Mage_CatalogSearch_Model_Resource_Advanced_Collection
      */
-    public function getProductCollection()
+    public function getProductCollection(): Mage_CatalogSearch_Model_Resource_Advanced_Collection
     {
         if (is_null($this->_productCollection)) {
             /** @var Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection */
@@ -286,9 +282,6 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Prepare product collection
-     *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     public function prepareProductCollection(Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection): static

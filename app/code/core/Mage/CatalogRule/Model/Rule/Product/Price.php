@@ -27,8 +27,6 @@ class Mage_CatalogRule_Model_Rule_Product_Price extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Apply price rule price to price index table
-     *
      * @param array<string, string> $indexTable the index table, as [alias => table name]
      * @param list<string> $updateFields the array fields for compare with rule price and update
      */

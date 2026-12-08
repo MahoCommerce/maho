@@ -18,8 +18,6 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
     /**
      * Prepare global layout
      * Add renderers to \Maho\Data\Form
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -44,9 +42,6 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
         return $this;
     }
 
-    /**
-     * Return Form object
-     */
     public function getForm(): \Maho\Data\Form
     {
         if (is_null($this->_form)) {
@@ -59,10 +54,8 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
 
     /**
      * Prepare Form and add elements to form
-     *
-     * @return Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
      */
-    abstract protected function _prepareForm();
+    abstract protected function _prepareForm(): static;
 
     /**
      * Return array of additional form element types by type
@@ -90,9 +83,6 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
         ];
     }
 
-    /**
-     * Add additional data to form element
-     */
     protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
     {
         return $this;

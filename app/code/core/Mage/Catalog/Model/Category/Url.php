@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Category_Url
 {
     /**
@@ -17,10 +19,8 @@ class Mage_Catalog_Model_Category_Url
 
     /**
      * Factory instance
-     *
-     * @var Mage_Catalog_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Catalog_Model_Factory $_factory = null;
 
     /**
      * Url rewrite instance
@@ -37,12 +37,7 @@ class Mage_Catalog_Model_Category_Url
         $this->_factory = empty($args['factory']) ? Mage::getSingleton('catalog/factory') : $args['factory'];
     }
 
-    /**
-     * Retrieve Url for specified category
-     *
-     * @return string
-     */
-    public function getCategoryUrl(Mage_Catalog_Model_Category $category)
+    public function getCategoryUrl(Mage_Catalog_Model_Category $category): ?string
     {
         $url = $category->getData('url');
         if ($url !== null) {
@@ -79,12 +74,7 @@ class Mage_Catalog_Model_Category_Url
         return $this->getUrlInstance()->getDirectUrl($category->getRequestPath());
     }
 
-    /**
-     * Retrieve request path
-     *
-     * @return bool|string
-     */
-    protected function _getRequestPath(Mage_Catalog_Model_Category $category)
+    protected function _getRequestPath(Mage_Catalog_Model_Category $category): ?string
     {
         $rewrite = $this->getUrlRewrite();
         $storeId = $category->getStoreId();
@@ -96,12 +86,9 @@ class Mage_Catalog_Model_Category_Url
         if ($rewrite->getId()) {
             return $rewrite->getRequestPath();
         }
-        return false;
+        return null;
     }
 
-    /**
-     * Retrieve Url instance
-     */
     public function getUrlInstance(): Mage_Core_Model_Url
     {
         if ($this->_url === null) {

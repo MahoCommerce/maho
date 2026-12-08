@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Permissions_Grid_Role extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareCollection()
+    protected function _prepareCollection(): static
     {
         $collection =  Mage::getModel('admin/roles')->getCollection();
         $this->setCollection($collection);
@@ -30,7 +30,7 @@ class Mage_Adminhtml_Block_Permissions_Grid_Role extends Mage_Adminhtml_Block_Wi
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $this->addColumn('role_id', [
             'header'    => Mage::helper('adminhtml')->__('ID'),

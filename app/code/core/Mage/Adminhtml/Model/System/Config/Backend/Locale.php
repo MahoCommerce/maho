@@ -13,7 +13,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Locale extends Mage_Core_Model_
     /**
      * Validate data before save data
      *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     #[\Override]
@@ -33,9 +32,6 @@ class Mage_Adminhtml_Model_System_Config_Backend_Locale extends Mage_Core_Model_
         return parent::_beforeSave();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _afterSave(): static
     {

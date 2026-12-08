@@ -66,23 +66,15 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
         return $pdf;
     }
 
-    /**
-     * @param mixed $page
-     * @return $this
-     */
     #[\Deprecated(message: 'No longer used with HTML/CSS approach')]
-    protected function _drawHeaderBlock($page = null): self
+    protected function _drawHeaderBlock(mixed $page = null): static
     {
         // Legacy method - no longer used with HTML/CSS approach
         return $this;
     }
 
-    /**
-     * @param mixed $page
-     * @return $this
-     */
     #[\Deprecated(message: 'No longer used with HTML/CSS approach')]
-    protected function _drawPackageBlock($page = null): self
+    protected function _drawPackageBlock(mixed $page = null): static
     {
         // Legacy method - no longer used with HTML/CSS approach
         return $this;
@@ -90,10 +82,8 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
 
     /**
      * Set packaging block for custom packaging data
-     *
-     * @return $this
      */
-    public function setPackageShippingBlock(mixed $block): self
+    public function setPackageShippingBlock(Mage_Core_Block_Abstract $block): static
     {
         $this->setData('package_shipping_block', $block);
         return $this;
@@ -102,8 +92,9 @@ class Mage_Sales_Model_Order_Pdf_Shipment_Packaging extends Mage_Sales_Model_Ord
     /**
      * Get packaging block
      */
-    public function getPackageShippingBlock(): mixed
+    public function getPackageShippingBlock(): ?Mage_Core_Block_Abstract
     {
-        return $this->getData('package_shipping_block');
+        $block = $this->getData('package_shipping_block');
+        return $block instanceof Mage_Core_Block_Abstract ? $block : null;
     }
 }

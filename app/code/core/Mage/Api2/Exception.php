@@ -8,6 +8,8 @@
  * @package Mage_Api2
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -15,11 +17,8 @@ class Mage_Api2_Exception extends Exception
 {
     /**
      * Exception constructor
-     *
-     * @param string $message
-     * @param int $code
      */
-    public function __construct($message, $code, protected bool $shouldLog = true)
+    public function __construct(string $message, int $code, protected bool $shouldLog = true)
     {
         if ($code <= 100 || $code >= 599) {
             throw new Exception(sprintf('Invalid Exception code "%d"', $code));

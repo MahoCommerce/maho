@@ -14,8 +14,6 @@
 class Mage_Core_Model_Resource_Type_Db_Pdo_Pgsql extends Mage_Core_Model_Resource_Type_Db
 {
     /**
-     * Get connection
-     *
      * @param ConnectionConfig $config Connection config
      */
     #[\Override]
@@ -50,9 +48,6 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Pgsql extends Mage_Core_Model_Resourc
         return new $className($configArr);
     }
 
-    /**
-     * Retrieve DB adapter class name
-     */
     protected function _getDbAdapterClassName(): string
     {
         return \Maho\Db\Adapter\Pdo\Pgsql::class;

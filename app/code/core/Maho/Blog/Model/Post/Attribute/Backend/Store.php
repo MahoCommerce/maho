@@ -9,7 +9,7 @@
 class Maho_Blog_Model_Post_Attribute_Backend_Store extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         if ($object->getId()) {
             return $this;

@@ -15,10 +15,8 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
 
     /**
      * Display price attribute value in base order currency and in place order currency
-     *
-     * @return  string
      */
-    public function displayPriceAttribute(\Maho\DataObject $dataObject, string $code, bool $strong = false, string $separator = '<br>')
+    public function displayPriceAttribute(\Maho\DataObject $dataObject, string $code, bool $strong = false, string $separator = '<br>'): string
     {
         return $this->displayPrices(
             $dataObject,
@@ -31,13 +29,8 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
 
     /**
      * Get "double" prices html (block with base and place currency)
-     *
-     * @param \Maho\DataObject $dataObject
-     * @param   bool $strong
-     * @param   string $separator
-     * @return  string
      */
-    public function displayPrices($dataObject, ?float $basePrice, ?float $price, $strong = false, $separator = '<br>')
+    public function displayPrices(?Maho\DataObject $dataObject, ?float $basePrice, ?float $price, bool $strong = false, string $separator = '<br>'): ?string
     {
         if ($dataObject instanceof Mage_Sales_Model_Order) {
             $order = $dataObject;
@@ -91,11 +84,9 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
     /**
      * Escape string preserving links
      *
-     * @param null|string|string[] $data
      * @param null|string[] $allowedTags
-     * @return ($data is array ? array<?string> : ?string)
      */
-    public function escapeHtmlWithLinks(string|array|null $data, ?array $allowedTags = null)
+    public function escapeHtmlWithLinks(?string $data, ?array $allowedTags = null): string
     {
         if (!empty($data) && is_array($allowedTags) && in_array('a', $allowedTags)) {
             $links = [];
@@ -129,6 +120,6 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
             $data = parent::escapeHtml($data, $allowedTags);
             return vsprintf($data, $links);
         }
-        return parent::escapeHtml($data, $allowedTags);
+        return (string) parent::escapeHtml($data, $allowedTags);
     }
 }

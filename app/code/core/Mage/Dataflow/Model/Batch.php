@@ -75,9 +75,6 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
         unset($fieldName, $row);
     }
 
-    /**
-     * Retrieve Io Adapter
-     */
     public function getIoAdapter(): Mage_Dataflow_Model_Batch_Io
     {
         if (is_null($this->_ioAdapter)) {
@@ -187,10 +184,9 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
      * Set additional params
      * automatic convert to serialize data
      *
-     * @param mixed $data
-     * @return $this
+     * @param array<string, mixed>|null $data
      */
-    public function setParams($data): static
+    public function setParams(?array $data): static
     {
         $this->setData('params', serialize($data));
         return $this;
@@ -200,13 +196,12 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
      * Retrieve additional params
      * return unserialize data
      *
-     * @return mixed
+     * @return array<string, mixed>|null
      */
-    public function getParams()
+    public function getParams(): ?array
     {
-        $data = $this->_data['params'];
-        $data = unserialize($data, ['allowed_classes' => false]);
-        return $data;
+        $data = unserialize((string) $this->_data['params'], ['allowed_classes' => false]);
+        return is_array($data) ? $data : null;
     }
 
     public function getAdapter(): ?string

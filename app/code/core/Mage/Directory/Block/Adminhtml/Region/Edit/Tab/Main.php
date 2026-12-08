@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Mage_Directory_Block_Adminhtml_Region_Edit_Tab_Main extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected function _prepareForm(): self
+    protected function _prepareForm(): static
     {
         $region = Mage::registry('current_region');
         $isUpdate = (bool) $region->getId();

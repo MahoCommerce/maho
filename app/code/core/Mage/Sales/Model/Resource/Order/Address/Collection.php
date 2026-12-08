@@ -29,8 +29,6 @@ class Mage_Sales_Model_Resource_Order_Address_Collection extends Mage_Sales_Mode
 
     /**
      * Redeclare after load method for dispatch event
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(): static

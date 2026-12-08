@@ -19,11 +19,6 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
         $this->_init('adminnotification/inbox', 'notification_id');
     }
 
-    /**
-     * Load latest notice
-     *
-     * @return $this
-     */
     public function loadLatestNotice(Mage_AdminNotification_Model_Inbox $object): static
     {
         $adapter = $this->_getReadAdapter();
@@ -80,7 +75,7 @@ class Mage_AdminNotification_Model_Resource_Inbox extends Mage_Core_Model_Resour
                 ->from($this->getMainTable(), ['acl_resource'])
                 ->where('acl_resource IS NOT NULL'),
         );
-        $allowed = array_values(array_filter($resources, fn($resource) => $session->isAllowed((string) $resource)));
+        $allowed = array_values(array_filter($resources, fn(string $resource): bool => $session->isAllowed($resource)));
         if ($allowed === []) {
             $select->where('acl_resource IS NULL');
         } else {

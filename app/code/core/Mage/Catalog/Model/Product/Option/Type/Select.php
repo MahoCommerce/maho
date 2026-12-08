@@ -11,10 +11,11 @@
 class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_Product_Option_Type_Default
 {
     /**
+     * @param array<int|string, mixed> $values
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validateUserValue(mixed $values): static
+    public function validateUserValue(array $values): static
     {
         parent::validateUserValue($values);
 
@@ -53,14 +54,12 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
 
     /**
      * Prepare option value for cart
-     *
-     * @return int|string|null Prepared option value
      */
     #[\Override]
-    public function prepareForCart()
+    public function prepareForCart(): ?string
     {
         if ($this->getIsValid() && $this->getUserValue()) {
-            return is_array($this->getUserValue()) ? implode(',', $this->getUserValue()) : $this->getUserValue();
+            return is_array($this->getUserValue()) ? implode(',', $this->getUserValue()) : (string) $this->getUserValue();
         }
         return null;
     }
@@ -68,11 +67,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return formatted option value for quote option
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getFormattedOptionValue($optionValue)
+    public function getFormattedOptionValue(?string $optionValue): ?string
     {
         $this->_formattedOptionValue ??= Mage::helper('core')->escapeHtml(
             $this->getEditableOptionValue($optionValue),
@@ -81,13 +79,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     }
 
     /**
-     * Return printable option value
-     *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getPrintableOptionValue($optionValue)
+    public function getPrintableOptionValue(?string $optionValue): string
     {
         return $this->getFormattedOptionValue($optionValue);
     }
@@ -103,11 +98,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return formatted option value ready to edit, ready to parse
      *
-     * @param string $optionValue Prepared for cart option value
-     * @return string
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getEditableOptionValue($optionValue)
+    public function getEditableOptionValue(?string $optionValue): ?string
     {
         $option = $this->getOption();
         $result = '';
@@ -172,11 +166,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Prepare option value for info buy request
      *
-     * @param string $optionValue
-     * @return mixed
+     * @return array<mixed>|string
      */
     #[\Override]
-    public function prepareOptionValueForRequest($optionValue)
+    public function prepareOptionValueForRequest(?string $optionValue): array|string
     {
         if (!$this->_isSingleSelection()) {
             return explode(',', $optionValue);
@@ -187,11 +180,10 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return Price for selected option
      *
-     * @param string $optionValue Prepared for cart option value
-     * @param float $basePrice
+     * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]
-    public function getOptionPrice($optionValue, $basePrice): float
+    public function getOptionPrice(?string $optionValue, float $basePrice): float
     {
         $option = $this->getOption();
         $result = 0;
@@ -239,12 +231,11 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     /**
      * Return SKU for selected option
      *
-     * @param string $optionValue Prepared for cart option value
+     * @param string|null $optionValue Prepared for cart option value
      * @param string $skuDelimiter Delimiter for Sku parts
-     * @return string
      */
     #[\Override]
-    public function getOptionSku($optionValue, $skuDelimiter)
+    public function getOptionSku(?string $optionValue, string $skuDelimiter): ?string
     {
         $option = $this->getOption();
 

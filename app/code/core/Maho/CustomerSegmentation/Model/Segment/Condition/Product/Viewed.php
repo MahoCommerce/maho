@@ -18,7 +18,7 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
     }
 
     #[\Override]
-    public function loadAttributeOptions(): self
+    public function loadAttributeOptions(): static
     {
         $attributes = [
             'product_id' => Mage::helper('customersegmentation')->__('Product ID'),
@@ -112,7 +112,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         };
     }
 
-    protected function buildProductViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['rv' => $this->getReportViewedTable()], ['customer_id'])
@@ -122,7 +125,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildProductNameViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductNameViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['rv' => $this->getReportViewedTable()], ['customer_id'])
@@ -134,7 +140,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildProductSkuViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildProductSkuViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['rv' => $this->getReportViewedTable()], ['customer_id'])
@@ -145,7 +154,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildCategoryViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildCategoryViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['rv' => $this->getReportViewedTable()], ['customer_id'])
@@ -156,7 +168,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildViewCountCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildViewCountCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['rv' => $this->getReportViewedTable()], ['customer_id'])
@@ -167,7 +182,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildLastViewedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildLastViewedCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $subselect = $adapter->select()
             ->from(['rv' => $this->getReportViewedTable()], ['customer_id'])
@@ -178,7 +196,10 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return 'e.entity_id IN (' . $subselect . ')';
     }
 
-    protected function buildDaysSinceViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, mixed $value): string
+    /**
+     * @param array<int|string>|bool|float|int|string|null $value
+     */
+    protected function buildDaysSinceViewCondition(\Maho\Db\Adapter\AdapterInterface $adapter, string $operator, array|bool|float|int|string|null $value): string
     {
         $currentDate = Mage::app()->getLocale()->formatDateForDb('now');
         $dateDiff = $adapter->getDateDiffSql("'{$currentDate}'", 'MAX(rv.added_at)');
@@ -224,11 +245,8 @@ class Maho_CustomerSegmentation_Model_Segment_Condition_Product_Viewed extends M
         return Mage::helper('customersegmentation')->__('Viewed') . ':' . ' ' . $attributeName;
     }
 
-    /**
-     * @param string $format
-     */
     #[\Override]
-    public function asString($format = ''): string
+    public function asString(string $format = ''): string
     {
         $attribute = $this->getAttribute();
         $attributeOptions = $this->loadAttributeOptions()->getAttributeOption();

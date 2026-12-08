@@ -19,15 +19,14 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
     protected bool $_showPerPage     = false;
     protected int $_lastPageNumber  = 1;
     protected int $_totalNum        = 0;
-    protected int|float $_firstNum        = 0;
+    protected int $_firstNum        = 0;
     protected int $_lastNum         = 1;
 
     /**
-     * @param int $displacement
      * @throws Exception
      */
     #[\Override]
-    public function getCurrentPage($displacement = 0): int
+    public function getCurrentPage(int $displacement = 0): int
     {
         if ($page = (int) $this->getRequest()->getParam($this->getPageVarName()) + $displacement) {
             if ($page > $this->getLastPageNum()) {
@@ -38,42 +37,28 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return 1;
     }
 
-    /**
-     * @return int
-     */
     #[\Override]
-    public function getLimit()
+    public function getLimit(): int
     {
         $limits = $this->getAvailableLimit();
         $limits = array_keys($limits);
-        return $limits[0];
+        return (int) $limits[0];
     }
 
-    /**
-     * @param \Maho\Data\Collection $collection
-     * @return $this
-     */
     #[\Override]
-    public function setCollection($collection): static
+    public function setCollection(?Maho\Data\Collection $collection): static
     {
         $this->_collection = $collection;
         return $this;
     }
 
-    /**
-     * @return int
-     */
     #[\Override]
-    public function getFirstNum(): int|float
+    public function getFirstNum(): int
     {
         return $this->_firstNum + 1;
     }
 
-    /**
-     * @param int $firstNum
-     * @return $this
-     */
-    public function setFirstNum($firstNum): static
+    public function setFirstNum(int $firstNum): static
     {
         $this->_firstNum = $firstNum;
         return $this;
@@ -85,11 +70,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this->_lastNum;
     }
 
-    /**
-     * @param int $lastNum
-     * @return $this
-     */
-    public function setLastNum($lastNum): static
+    public function setLastNum(int $lastNum): static
     {
         $this->_lastNum = $lastNum;
         return $this;
@@ -101,11 +82,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this->_totalNum;
     }
 
-    /**
-     * @param int $totalNum
-     * @return $this
-     */
-    public function setTotalNum($totalNum): static
+    public function setTotalNum(int $totalNum): static
     {
         $this->_totalNum = $totalNum;
         return $this;
@@ -123,11 +100,7 @@ class Mage_Catalog_Block_Seo_Sitemap_Tree_Pager extends Mage_Page_Block_Html_Pag
         return $this->_lastPageNumber;
     }
 
-    /**
-     * @param int $lastPageNum
-     * @return $this
-     */
-    public function setLastPageNum($lastPageNum): static
+    public function setLastPageNum(int $lastPageNum): static
     {
         $this->_lastPageNumber = $lastPageNum;
         return $this;

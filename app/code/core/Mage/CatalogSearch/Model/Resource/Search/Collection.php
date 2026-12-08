@@ -22,9 +22,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
 
     /**
      * Add search query filter
-     *
-     * @param string $query
-     * @return $this
      */
     public function addSearchFilter(?string $query): static
     {
@@ -33,9 +30,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
         return $this;
     }
 
-    /**
-     * Retrieve collection of all attributes
-     */
     protected function _getAttributesCollection(): Mage_Catalog_Model_Resource_Product_Attribute_Collection
     {
         if (!$this->_attributesCollection) {
@@ -49,9 +43,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
         return $this->_attributesCollection;
     }
 
-    /**
-     * Check attribute is Text and is Searchable
-     */
     protected function _isAttributeTextAndSearchable(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
         if (($attribute->getIsSearchable()
@@ -64,9 +55,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
         return false;
     }
 
-    /**
-     * Check attributes has options and searchable
-     */
     protected function _hasAttributeOptionsAndSearchable(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
         if ($attribute->getIsSearchable()
@@ -138,10 +126,8 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
 
     /**
      * Retrieve SQL for search entities by option
-     *
-     * @return false|Maho\Db\Select
      */
-    protected function _getSearchInOptionSql(string $query)
+    protected function _getSearchInOptionSql(string $query): Maho\Db\Select|false
     {
         $attributeIds    = [];
         $attributeTables = [];

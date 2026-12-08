@@ -31,7 +31,6 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * @param array<string, Mage_Sales_Model_Quote_Address_Total>|null $value
-     * @return $this
      */
     public function setTotals(?array $value): static
     {
@@ -39,11 +38,7 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
         return $this;
     }
 
-    /**
-     * @param string $code
-     * @return false|Mage_Core_Block_Abstract|string
-     */
-    protected function _getTotalRenderer($code): false|Mage_Core_Block_Abstract|string
+    protected function _getTotalRenderer(?string $code): Mage_Core_Block_Abstract
     {
         $blockName = $code . '_total_renderer';
         $block = $this->getLayout()->getBlock($blockName);
@@ -63,10 +58,7 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
         return $block;
     }
 
-    /**
-     * @return string
-     */
-    public function renderTotal(Mage_Sales_Model_Quote_Address_Total $total, ?string $area = null, int $colspan = 1)
+    public function renderTotal(Mage_Sales_Model_Quote_Address_Total $total, ?string $area = null, int $colspan = 1): string
     {
         $code = $total->getCode();
         if ($total->getAs()) {
@@ -81,10 +73,8 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Render totals html for specific totals area (footer, body)
-     *
-     * @param   int $colspan
      */
-    public function renderTotals(?string $area = null, $colspan = 1): string
+    public function renderTotals(?string $area = null, ?int $colspan = 1): string
     {
         $html = '';
         foreach ($this->getTotals() as $total) {
@@ -123,11 +113,9 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 
     /**
      * Get active or custom quote
-     *
-     * @return Mage_Sales_Model_Quote
      */
     #[\Override]
-    public function getQuote()
+    public function getQuote(): ?Mage_Sales_Model_Quote
     {
         if ($this->getCustomQuote()) {
             return $this->getCustomQuote();

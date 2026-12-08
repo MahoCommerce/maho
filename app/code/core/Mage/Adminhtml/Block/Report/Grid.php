@@ -20,25 +20,13 @@ declare(strict_types=1);
  */
 class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
-    /**
-     * @var bool
-     */
-    protected $_storeSwitcherVisibility = true;
+    protected bool $_storeSwitcherVisibility = true;
 
-    /**
-     * @var bool
-     */
-    protected $_dateFilterVisibility = true;
+    protected bool $_dateFilterVisibility = true;
 
-    /**
-     * @var bool
-     */
-    protected $_exportVisibility = true;
+    protected bool $_exportVisibility = true;
 
-    /**
-     * @var bool
-     */
-    protected $_subtotalVisibility = false;
+    protected bool $_subtotalVisibility = false;
 
     /**
      * The raw request value of each report filter
@@ -56,10 +44,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         'report_period' => 'day',
     ];
 
-    /**
-     * @var int
-     */
-    protected $_subReportSize = 5;
+    protected ?int $_subReportSize = 5;
 
     protected ?\Maho\DataObject $_grandTotals = null;
 
@@ -93,9 +78,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         $this->setCountTotals(true);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -121,7 +103,7 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         foreach ($this->_columns as $_column) {
             $_column->setSortable(false);
@@ -130,9 +112,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return parent::_prepareColumns();
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -226,45 +205,26 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this;
     }
 
-    /**
-     * Set visibility of store switcher
-     *
-     * @param bool $visible
-     */
-    public function setStoreSwitcherVisibility($visible = true): void
+    public function setStoreSwitcherVisibility(bool $visible = true): void
     {
         $this->_storeSwitcherVisibility = $visible;
     }
 
-    /**
-     * Return visibility of store switcher
-     */
     public function getStoreSwitcherVisibility(): bool
     {
         return $this->_storeSwitcherVisibility;
     }
 
-    /**
-     * Return store switcher html
-     */
     public function getStoreSwitcherHtml(): string
     {
         return $this->getChildHtml('store_switcher');
     }
 
-    /**
-     * Set visibility of date filter
-     *
-     * @param bool $visible
-     */
-    public function setDateFilterVisibility($visible = true): void
+    public function setDateFilterVisibility(bool $visible = true): void
     {
         $this->_dateFilterVisibility = $visible;
     }
 
-    /**
-     * Return visibility of date filter
-     */
     public function getDateFilterVisibility(): bool
     {
         return $this->_dateFilterVisibility;
@@ -272,10 +232,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Set visibility of export action
-     *
-     * @param bool $visible
      */
-    public function setExportVisibility($visible = true): void
+    public function setExportVisibility(bool $visible = true): void
     {
         $this->_exportVisibility = $visible;
     }
@@ -288,19 +246,11 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->_exportVisibility;
     }
 
-    /**
-     * Set visibility of subtotals
-     *
-     * @param bool $visible
-     */
-    public function setSubtotalVisibility($visible = true): void
+    public function setSubtotalVisibility(bool $visible = true): void
     {
         $this->_subtotalVisibility = $visible;
     }
 
-    /**
-     * Return visibility of subtotals
-     */
     public function getSubtotalVisibility(): bool
     {
         return $this->_subtotalVisibility;
@@ -353,9 +303,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->_subReportSize;
     }
 
-    /**
-     * Retrieve locale
-     */
     public function getLocale(): Mage_Core_Model_Locale
     {
         if (!$this->_locale) {
@@ -366,13 +313,9 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Add new export type to grid
-     *
-     * @param   string $url
-     * @param   string $label
-     * @return $this
      */
     #[\Override]
-    public function addExportType($url, $label): static
+    public function addExportType(string $url, string $label): static
     {
         $this->_exportTypes[] = new \Maho\DataObject(
             [
@@ -609,8 +552,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     /**
-     * Retrieve errors
-     *
      * @return list<string>
      */
     public function getErrors(): array
@@ -620,10 +561,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Retrieve correct currency code for select website, store, group
-     *
-     * @return string
      */
-    public function getCurrentCurrencyCode()
+    public function getCurrentCurrencyCode(): string
     {
         if (is_null($this->_currentCurrencyCode)) {
             if ($this->getRequest()->getParam('store')) {
@@ -644,10 +583,8 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
 
     /**
      * Get currency rate (base to given currency)
-     *
-     * @param string|Mage_Directory_Model_Currency $toCurrency
      */
-    public function getRate($toCurrency): ?float
+    public function getRate(Mage_Directory_Model_Currency|string $toCurrency): ?float
     {
         return Mage::helper('directory')->getRate(
             Mage::app()->getStore()->getBaseCurrencyCode(),

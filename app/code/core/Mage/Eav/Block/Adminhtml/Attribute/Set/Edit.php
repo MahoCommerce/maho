@@ -18,7 +18,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
     use Mage_Eav_Block_Adminhtml_EntityTypeUrlTrait;
 
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         Mage::helper('core/js')->addTranslateData([
             'Cannot unassign system attribute',
@@ -30,7 +30,7 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $this->setChild(
             'edit_set_form',
@@ -129,10 +129,8 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
 
     /**
      * Retrieve Block Header Text
-     *
-     * @return string
      */
-    protected function _getHeader()
+    protected function _getHeader(): string
     {
         return Mage::helper('eav')->__("Edit Attribute Set '%s'", $this->_getAttributeSet()->getAttributeSetName());
     }
@@ -289,17 +287,11 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return Mage::helper('core')->jsonEncode($items);
     }
 
-    /**
-     * Retrieve Back Button HTML
-     */
     public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * Retrieve Reset Button HTML
-     */
     public function getResetButtonHtml(): string
     {
         if ($this->getIsReadOnly()) {
@@ -308,9 +300,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('reset_button');
     }
 
-    /**
-     * Retrieve Save Button HTML
-     */
     public function getSaveButtonHtml(): string
     {
         if ($this->getIsReadOnly()) {
@@ -319,9 +308,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * Retrieve Delete Button HTML
-     */
     public function getDeleteButtonHtml(): string
     {
         if ($this->getIsCurrentSetDefault() || $this->getIsReadOnly()) {
@@ -354,32 +340,24 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('rename_button');
     }
 
-    /**
-     * Retrieve current Attribute Set object
-     *
-     * @return Mage_Eav_Model_Entity_Attribute_Set
-     */
-    protected function _getAttributeSet()
+    protected function _getAttributeSet(): ?Mage_Eav_Model_Entity_Attribute_Set
     {
         return Mage::registry('current_attribute_set');
     }
 
     /**
      * Retrieve current attribute set Id
-     *
-     * @return int
      */
-    protected function _getSetId()
+    protected function _getSetId(): ?int
     {
-        return $this->_getAttributeSet()->getId();
+        $id = $this->_getAttributeSet()->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**
      * Check Current Attribute Set is a default
-     *
-     * @return bool
      */
-    public function getIsCurrentSetDefault()
+    public function getIsCurrentSetDefault(): ?bool
     {
         $isDefault = $this->getData('is_current_set_default');
         if (is_null($isDefault)) {

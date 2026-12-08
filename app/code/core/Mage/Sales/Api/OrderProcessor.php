@@ -227,8 +227,6 @@ final class OrderProcessor extends \Maho\ApiPlatform\Processor
     }
 
     /**
-     * Cancel order
-     *
      * @param array<string, mixed> $context
      * @param array<string, mixed> $uriVariables
      */

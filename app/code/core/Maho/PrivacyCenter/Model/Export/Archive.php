@@ -69,7 +69,7 @@ class Maho_PrivacyCenter_Model_Export_Archive
     /**
      * @return resource
      */
-    protected function open(string $file)
+    protected function open(string $file): mixed
     {
         $handle = fopen($file, 'wb');
         if ($handle === false) {
@@ -82,7 +82,7 @@ class Maho_PrivacyCenter_Model_Export_Archive
      * @param resource $json
      * @param resource $html
      */
-    protected function writeHeader($json, $html, Maho_PrivacyCenter_Model_Request $request, string $generatedAt): void
+    protected function writeHeader(mixed $json, mixed $html, Maho_PrivacyCenter_Model_Request $request, string $generatedAt): void
     {
         $helper = Mage::helper('privacycenter');
         fwrite($json, "{\n    \"email\": " . $this->encode((string) $request->getEmail(), 1)
@@ -105,7 +105,7 @@ class Maho_PrivacyCenter_Model_Export_Archive
      * @param resource $html
      * @param iterable<array-key, mixed> $data
      */
-    protected function writeSection($json, $html, iterable $data): void
+    protected function writeSection(mixed $json, mixed $html, iterable $data): void
     {
         $noData = '<p>' . $this->escape(Mage::helper('privacycenter')->__('No data.')) . '</p>';
         if (is_array($data)) {

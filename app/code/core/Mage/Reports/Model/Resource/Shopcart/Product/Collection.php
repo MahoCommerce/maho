@@ -12,11 +12,6 @@ declare(strict_types=1);
 
 class Mage_Reports_Model_Resource_Shopcart_Product_Collection extends Mage_Reports_Model_Resource_Product_Collection
 {
-    /**
-     * Join fields
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _joinFields(): static
     {
@@ -28,11 +23,6 @@ class Mage_Reports_Model_Resource_Shopcart_Product_Collection extends Mage_Repor
         return $this;
     }
 
-    /**
-     * Set date range
-     *
-     * @return $this
-     */
     public function setDateRange(string $from, string $to): static
     {
         $this->getSelect()->reset();

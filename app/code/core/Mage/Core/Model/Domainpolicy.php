@@ -41,10 +41,8 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Current store
-     *
-     * @var Mage_Core_Model_Store
      */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * Mage_Core_Model_Domainpolicy constructor.
@@ -59,8 +57,6 @@ class Mage_Core_Model_Domainpolicy
 
     /**
      * Add security headers to response, depends on config settings
-     *
-     * @return $this
      */
     #[Maho\Config\Observer('controller_action_predispatch')]
     public function addDomainPolicyHeader(\Maho\Event\Observer $observer): static
@@ -107,17 +103,11 @@ class Mage_Core_Model_Domainpolicy
         return $this;
     }
 
-    /**
-     * Get backend policy
-     */
     public function getBackendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_BACKEND));
     }
 
-    /**
-     * Get frontend policy
-     */
     public function getFrontendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_FRONTEND));

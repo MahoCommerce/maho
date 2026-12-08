@@ -34,10 +34,8 @@ class Event extends DataObject
 
     /**
      * Returns all the registered observers for the event
-     *
-     * @return ObserverCollection
      */
-    public function getObservers()
+    public function getObservers(): ?ObserverCollection
     {
         return $this->_observers;
     }
@@ -51,9 +49,6 @@ class Event extends DataObject
         return $this;
     }
 
-    /**
-     * Removes an observer by its name
-     */
     public function removeObserverByName(string $observerName): static
     {
         $this->getObservers()->removeObserverByName($observerName);
@@ -71,10 +66,8 @@ class Event extends DataObject
 
     /**
      * Retrieve event name
-     *
-     * @return string
      */
-    public function getName()
+    public function getName(): ?string
     {
         return $this->_data['name'] ?? null;
     }
@@ -85,7 +78,7 @@ class Event extends DataObject
         return $this;
     }
 
-    public function getBlock(): mixed
+    public function getBlock(): ?\Mage_Core_Block_Abstract
     {
         return $this->_getData('block');
     }

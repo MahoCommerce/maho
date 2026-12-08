@@ -14,7 +14,7 @@
 class Mage_Rss_Block_Catalog_New extends Mage_Rss_Block_Catalog_Abstract
 {
     #[\Override]
-    protected function _construct() {}
+    protected function _construct(): void {}
 
     /**
      * @throws Mage_Core_Exception

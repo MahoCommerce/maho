@@ -12,10 +12,8 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 {
     /**
      * Store condition object that know should we log something or not
-     *
-     * @var Mage_Log_Helper_Data
      */
-    protected $_urlLoggingCondition;
+    protected ?Mage_Log_Helper_Data $_urlLoggingCondition = null;
 
     /**
      * @param array{log_condition?: Mage_Log_Helper_Data} $data
@@ -33,8 +31,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Prepare data for save
-     *
      * @return array{session_id: ?string, first_visit_at: string, last_visit_at: string, last_url_id: int, store_id: ?int}
      */
     #[\Override]
@@ -51,8 +47,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving information about url
-     *
-     * @return  $this
      */
     protected function _saveUrlInfo(Mage_Core_Model_Abstract $visitor): static
     {
@@ -72,8 +66,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Save url info before save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(Mage_Core_Model_Abstract $visitor): static
@@ -89,8 +81,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Actions after save
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterSave(Mage_Core_Model_Abstract $visitor): static
@@ -122,8 +112,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Perform actions after object load
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoad(Mage_Core_Model_Abstract $object): static
@@ -145,8 +133,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving visitor information
-     *
-     * @return  $this
      */
     protected function _saveVisitorInfo(Mage_Core_Model_Abstract $visitor): static
     {
@@ -180,8 +166,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving visitor and url relation
-     *
-     * @return  $this
      */
     protected function _saveVisitorUrl(Mage_Core_Model_Abstract $visitor): static
     {
@@ -198,8 +182,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving information about customer
-     *
-     * @return  $this
      */
     protected function _saveCustomerInfo(Mage_Core_Model_Abstract $visitor): static
     {
@@ -243,8 +225,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
     /**
      * Saving information about quote
-     *
-     * @return  $this
      */
     protected function _saveQuoteInfo(Mage_Core_Model_Abstract $visitor): static
     {

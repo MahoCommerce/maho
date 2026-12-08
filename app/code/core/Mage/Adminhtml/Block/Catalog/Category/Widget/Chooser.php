@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtml_Block_Catalog_Category_Abstract
 {
     /**
@@ -45,8 +47,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
 
     /**
      * Prepare chooser element HTML
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element Form Element
      */
     public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
@@ -80,15 +80,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
         return $element;
     }
 
-    /**
-     * Retrieve model attribute value
-     *
-     * @param string $modelType Model Type
-     * @param string $attributeName Attribute Name
-     * @param string $entityId Form Entity ID
-     * @return string
-     */
-    protected function _getModelAttributeByEntityId(string $modelType, string $attributeName, string $entityId)
+    protected function _getModelAttributeByEntityId(string $modelType, string $attributeName, string $entityId): ?string
     {
         $result = '';
         $model = Mage::getModel($modelType);
@@ -99,18 +91,13 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
             ->addAttributeToSelect($attributeName)
             ->addAttributeToFilter('entity_id', $entityId)
             ->getFirstItem();
-        if ($model) {
-            $result = $model->getData($attributeName);
-        }
-        return $result;
+        return $model->getData($attributeName);
     }
 
     /**
      * Category Tree node onClick listener js function
-     *
-     * @return string
      */
-    public function getNodeClickListener()
+    public function getNodeClickListener(): ?string
     {
         if ($this->getData('node_click_listener')) {
             return $this->getData('node_click_listener');
@@ -136,7 +123,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     #[\Override]
-    public function getRoot($parentNodeCategory = null, $recursionLevel = null)
+    public function getRoot(Mage_Catalog_Model_Category|string|int|null $parentNodeCategory = null, ?int $recursionLevel = null): ?Maho\Data\Tree\Node
     {
         if ($parentNodeCategory === null && $this->getSelectedCategories()) {
             return $this->getRootByIds($this->getSelectedCategories(), $recursionLevel);
@@ -182,7 +169,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
      * @param ?bool $expanded deprecated
      */
     #[\Override]
-    public function getLoadTreeUrl($expanded = null): string
+    public function getLoadTreeUrl(?bool $expanded = null): string
     {
         return $this->getUrl('*/catalog_category_widget/categoriesJson', [
             'uniq_id' => $this->getId(),

@@ -23,21 +23,15 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
-    /**
-     * @var Mage_Core_Helper_Array
-     */
-    protected $_arrayHelper;
+    protected ?Mage_Core_Helper_Array $_arrayHelper = null;
 
     /**
      * Truncate a string to a certain length if necessary, appending the $etc string.
      * $remainder will contain the string that has been replaced with $etc.
      *
-     * @param string|null $string
-     * @param int $length
      * @param string &$remainder
-     * @return string
      */
-    public function truncate($string, $length = 80, string $etc = '...', &$remainder = '', bool $breakWords = true)
+    public function truncate(?string $string, ?int $length = 80, string $etc = '...', false|string|null &$remainder = '', bool $breakWords = true): string
     {
         $remainder = '';
         if (is_null($string) || $length == 0) {
@@ -65,24 +59,16 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Retrieve string length using default charset
-     *
-     * @param string $string
-     * @return int
      */
-    public function strlen($string)
+    public function strlen(bool|float|int|string|null $string): false|int
     {
         return is_null($string) ? 0 : iconv_strlen($string, self::ICONV_CHARSET);
     }
 
     /**
      * Passthrough to iconv_substr()
-     *
-     * @param string $string
-     * @param int $offset
-     * @param int $length
-     * @return string
      */
-    public function substr($string, $offset, $length = null)
+    public function substr(?string $string, false|float|int $offset, false|int|string|null $length = null): false|string
     {
         if (is_null($string)) {
             return '';
@@ -94,10 +80,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Split string and appending $insert string after $needle
-     *
-     * @param string $str
      */
-    public function splitInjection($str, int $length = 50, string $needle = '-', string $insert = ' '): string
+    public function splitInjection(?string $str, int $length = 50, string $needle = '-', string $insert = ' '): string
     {
         $str = $this->str_split($str, $length);
         $newStr = '';
@@ -138,7 +122,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      *
      * @return list<string>
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps
     public function str_split(?string $str, int $length = 1, bool $keepWords = false, bool $trim = false, string $wordSeparatorRegex = '\s'): array
     {
         $result = [];
@@ -220,8 +203,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Split words
-     *
      * @param bool $uniqueOnly Unique words only
      * @param int $maxWordLength Limit words count
      * @return array<string>
@@ -262,11 +243,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Clean non UTF-8 characters
-     *
-     * @param string $string
-     * @return string
      */
-    public function cleanString($string)
+    public function cleanString(bool|float|int|string|null $string): false|string
     {
         if (is_null($string)) {
             return '';
@@ -278,8 +256,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Find position of first occurrence of a string
-     *
-     * @return int|false
      */
     public function strpos(string $haystack, string $needle, int $offset = 0): int|false
     {
@@ -447,9 +423,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         return $param;
     }
 
-    /**
-     * Remove subkey part from key
-     */
     protected function _removeSubkeyPartFromKey(string $key, string $subKeyBrackets): string
     {
         return substr($key, 0, strrpos($key, $subKeyBrackets));
@@ -481,10 +454,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Set array helper
-     *
      * @param Mage_Core_Helper_Array $helper
-     * @return $this
      */
     public function setArrayHelper(Mage_Core_Helper_Abstract $helper): static
     {
@@ -492,9 +462,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         return $this;
     }
 
-    /**
-     * Get Array Helper
-     */
     public function getArrayHelper(): Mage_Core_Helper_Array
     {
         if (!$this->_arrayHelper) {
@@ -532,10 +499,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * UnSerialize string
-     * @param string|null $str
-     * @return mixed
      */
-    public function unserialize($str)
+    public function unserialize(?string $str): mixed
     {
         if (is_null($str)) {
             return null;
@@ -557,10 +522,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Detect serialization of data Array or Object
-     *
-     * @param mixed $data
      */
-    public function isSerializedArrayOrObject($data): bool
+    public function isSerializedArrayOrObject(mixed $data): bool
     {
         if (is_string($data) && json_validate($data)) {
             return $data[0] === '{' || $data[0] === '[';
@@ -572,10 +535,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     /**
      * Validate is Serialized Data Object in string
-     *
-     * @param string $str
      */
-    public function validateSerializedObject($str): bool
+    public function validateSerializedObject(?string $str): bool
     {
         if (!$this->isSerializedArrayOrObject($str)) {
             return true;

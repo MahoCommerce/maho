@@ -11,7 +11,7 @@ declare(strict_types=1);
 class Maho_Paypal_Model_System_Config_Backend_Active extends Mage_Core_Model_Config_Data
 {
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if ($this->getValue() === '1') {
             if (!$this->_hasCredentialsInRequest()) {

@@ -27,20 +27,16 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Retireve associated with element attribute object
-     *
-     * @return Mage_Catalog_Model_Resource_Eav_Attribute
      */
-    public function getAttribute()
+    public function getAttribute(): ?Mage_Catalog_Model_Resource_Eav_Attribute
     {
         return $this->getElement()->getEntityAttribute();
     }
 
     /**
      * Retrieve associated attribute code
-     *
-     * @return string
      */
-    public function getAttributeCode()
+    public function getAttributeCode(): ?string
     {
         return $this->getAttribute()->getAttributeCode();
     }
@@ -103,8 +99,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
 
     /**
      * Disable field in default value using case
-     *
-     * @return $this
      */
     public function checkFieldDisable(): static
     {
@@ -153,9 +147,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
         return $html;
     }
 
-    /**
-     * Retrieve element label html
-     */
     public function getElementLabelHtml(): string
     {
         $element = $this->getElement();
@@ -166,12 +157,7 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
         return $element->getLabelHtml();
     }
 
-    /**
-     * Retrieve element html
-     *
-     * @return string
-     */
-    public function getElementHtml()
+    public function getElementHtml(): string
     {
         return $this->getElement()->getElementHtml();
     }

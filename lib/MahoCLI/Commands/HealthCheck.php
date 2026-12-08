@@ -626,7 +626,7 @@ class HealthCheck extends BaseMahoCommand
 
         foreach ($modules->children() as $moduleName => $moduleNode) {
             // Same predicate the config loader merges config.xml with.
-            if (!$moduleNode instanceof \Mage_Core_Model_Config_Element || $moduleNode->is('active')) {
+            if ($moduleNode->is('active')) {
                 continue;
             }
 
@@ -1831,7 +1831,7 @@ class HealthCheck extends BaseMahoCommand
         // Check if it starts with any known Varien class prefix
         // Sort by length descending to match most specific first
         $keys = array_keys(self::VARIEN_TO_MAHO_MAP);
-        usort($keys, fn(string $a, string $b) => strlen($b) - strlen($a));
+        usort($keys, fn(string $a, string $b): int => strlen($b) - strlen($a));
 
         foreach ($keys as $key) {
             if (str_starts_with($className, $key . '_') || $className === $key) {

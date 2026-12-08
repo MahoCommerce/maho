@@ -15,9 +15,6 @@ use Laminas\Soap\Exception\ExceptionInterface as LaminasSoapException;
  */
 class Mage_Api_Model_Server_Wsi_Adapter_Soap extends Mage_Api_Model_Server_Adapter_Soap
 {
-    /**
-     * Get wsdl config
-     */
     #[\Override]
     protected function _getWsdlConfig(): Mage_Api_Model_Wsdl_Config
     {
@@ -30,7 +27,6 @@ class Mage_Api_Model_Server_Wsi_Adapter_Soap extends Mage_Api_Model_Server_Adapt
     /**
      * Run webservice
      *
-     * @return $this
      * @throws SoapFault
      */
     #[\Override]

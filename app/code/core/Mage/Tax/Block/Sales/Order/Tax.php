@@ -44,18 +44,14 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Get data (totals) source model
-     *
-     * @return \Maho\DataObject
      */
-    public function getSource()
+    public function getSource(): ?\Maho\DataObject
     {
         return $this->_source;
     }
 
     /**
      * Initialize all order totals relates with tax
-     *
-     * @return $this
      */
     public function initTotals(): static
     {
@@ -80,8 +76,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Add tax total string
-     *
-     * @return $this
      */
     protected function _addTax(string $after = 'discount'): static
     {
@@ -98,17 +92,12 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     /**
      * Get order store object
-     *
-     * @return Mage_Core_Model_Store
      */
-    public function getStore()
+    public function getStore(): ?Mage_Core_Model_Store
     {
         return $this->_order->getStore();
     }
 
-    /**
-     * @return $this
-     */
     protected function _initSubtotal(): static
     {
         $store  = $this->getStore();
@@ -182,9 +171,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     protected function _initShipping(): static
     {
         $store  = $this->getStore();
@@ -243,9 +229,6 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
 
     protected function _initDiscount(): void {}
 
-    /**
-     * @return $this
-     */
     protected function _initGrandTotal(): static
     {
         $store  = $this->getStore();
@@ -284,27 +267,18 @@ class Mage_Tax_Block_Sales_Order_Tax extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * @return Mage_Sales_Model_Order
-     */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return $this->_order;
     }
 
-    /**
-     * @return mixed
-     */
-    public function getLabelProperties()
+    public function getLabelProperties(): string
     {
-        return $this->getParentBlock()->getLabelProperties();
+        return (string) $this->getParentBlock()->getLabelProperties();
     }
 
-    /**
-     * @return mixed
-     */
-    public function getValueProperties()
+    public function getValueProperties(): string
     {
-        return $this->getParentBlock()->getValueProperties();
+        return (string) $this->getParentBlock()->getValueProperties();
     }
 }

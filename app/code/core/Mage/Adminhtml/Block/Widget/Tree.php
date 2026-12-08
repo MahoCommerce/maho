@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Mage_Adminhtml_Block_Tree extends Mage_Adminhtml_Block_Template
 {
     #[\Override]
-    protected function _construct()
+    protected function _construct(): void
     {
         parent::_construct();
         $this->setTemplate('tree.phtml');

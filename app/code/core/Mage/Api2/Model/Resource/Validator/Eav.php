@@ -52,7 +52,7 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
      * @throws Exception If entity is not model
      * @throws Exception If eav form is not found
      */
-    public function __construct($options)
+    public function __construct(mixed $options)
     {
         if (!isset($options['resource']) || !$options['resource'] instanceof Mage_Api2_Model_Resource) {
             throw new Exception("Passed parameter 'resource' is wrong.");
@@ -98,10 +98,8 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
 
     /**
      * Validate attribute value for attributes with source models
-     *
-     * @param mixed $attrValue
      */
-    protected function _validateAttributeWithSource(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, $attrValue): array|true
+    protected function _validateAttributeWithSource(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $attrValue): array|true
     {
         $errors = [];
 
@@ -152,10 +150,8 @@ class Mage_Api2_Model_Resource_Validator_Eav extends Mage_Api2_Model_Resource_Va
      * If fails validation, then this method returns false, and
      * getErrors() will return an array of errors that explain why the
      * validation failed.
-     *
-     * @param bool $partial
      */
-    public function isValidData(array $data, $partial = false): bool
+    public function isValidData(array $data, bool $partial = false): bool
     {
         $errors = [];
         foreach ($this->_eavForm->getAttributes() as $attribute) {

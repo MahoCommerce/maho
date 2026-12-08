@@ -17,16 +17,14 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Retrieve template object
-     *
-     * @return Mage_Newsletter_Model_Template
      */
-    public function getModel()
+    public function getModel(): ?Mage_Newsletter_Model_Template
     {
         return Mage::registry('_current_template');
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         // Load Wysiwyg on demand and Prepare layout
         if (Mage::getSingleton('cms/wysiwyg_config')->isEnabled() && ($block = $this->getLayout()->getBlock('head'))) {
@@ -118,17 +116,11 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
         return parent::_prepareLayout();
     }
 
-    /**
-     * Retrieve Back Button HTML
-     */
     public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * Retrieve Reset Button HTML
-     */
     public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('reset_button');
@@ -150,33 +142,21 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
         return $this->getChildHtml('to_html_button');
     }
 
-    /**
-     * Retrieve Save Button HTML
-     */
     public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * Retrieve Preview Button HTML
-     */
     public function getPreviewButtonHtml(): string
     {
         return $this->getChildHtml('preview_button');
     }
 
-    /**
-     * Retrieve Delete Button HTML
-     */
     public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
 
-    /**
-     * Retrieve Save as Button HTML
-     */
     public function getSaveAsButtonHtml(): string
     {
         return $this->getChildHtml('save_as_button');
@@ -184,11 +164,8 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Set edit flag for block
-     *
-     * @param bool $value
-     * @return $this
      */
-    public function setEditMode($value = true): static
+    public function setEditMode(bool $value = true): static
     {
         $this->_editMode = (bool) $value;
         return $this;
@@ -215,10 +192,8 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Return form block HTML
-     *
-     * @return string
      */
-    public function getForm()
+    public function getForm(): string
     {
         return $this->getLayout()
             ->createBlock('adminhtml/newsletter_template_edit_form')
@@ -266,9 +241,6 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
         return $this->getUrl('*/*/delete', ['id' => $this->getRequest()->getParam('id')]);
     }
 
-    /**
-     * Retrieve Save As Flag
-     */
     public function getSaveAsFlag(): string
     {
         return $this->getRequest()->getParam('_save_as_flag') ? '1' : '';
@@ -276,21 +248,17 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
 
     /**
      * Getter for single store mode check
-     *
-     * @return bool
      */
-    protected function isSingleStoreMode()
+    protected function isSingleStoreMode(): bool
     {
         return Mage::app()->isSingleStoreMode();
     }
 
     /**
      * Getter for id of current store (the only one in single-store mode and current in multi-stores mode)
-     *
-     * @return int
      */
-    protected function getStoreId()
+    protected function getStoreId(): int
     {
-        return Mage::app()->getStore(true)->getId();
+        return (int) Mage::app()->getStore(true)->getId();
     }
 }

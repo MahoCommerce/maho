@@ -22,11 +22,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
         $this->_init('rating/rating_option_vote');
     }
 
-    /**
-     * Set review filter
-     *
-     * @return $this
-     */
     public function setReviewFilter(int $reviewId): static
     {
         $this->getSelect()
@@ -36,8 +31,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
 
     /**
      * Set EntityPk filter
-     *
-     * @return $this
      */
     public function setEntityPkFilter(int $entityId): static
     {
@@ -46,13 +39,7 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
         return $this;
     }
 
-    /**
-     * Set store filter
-     *
-     * @param int $storeId
-     * @return $this
-     */
-    public function setStoreFilter($storeId): static
+    public function setStoreFilter(?int $storeId): static
     {
         $this->getSelect()
             ->join(
@@ -68,8 +55,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
 
     /**
      * Add rating info to select
-     *
-     * @return $this
      */
     public function addRatingInfo(?int $storeId = null): static
     {
@@ -107,8 +92,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
 
     /**
      * Add option info to select
-     *
-     * @return $this
      */
     public function addOptionInfo(): static
     {
@@ -120,11 +103,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
         return $this;
     }
 
-    /**
-     * Add rating options
-     *
-     * @return $this
-     */
     public function addRatingOptions(): static
     {
         if (!$this->getSize()) {

@@ -13,7 +13,7 @@ declare(strict_types=1);
 class Maho_PrivacyCenter_Block_Adminhtml_Customer_Edit_Tab_Privacy extends Mage_Adminhtml_Block_Template implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     #[\Override]
-    protected $_template = 'privacycenter/customer/tab.phtml';
+    protected ?string $_template = 'privacycenter/customer/tab.phtml';
 
     public function getCustomerId(): int
     {

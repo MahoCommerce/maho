@@ -46,8 +46,6 @@ abstract class Mage_Api2_Model_Route_Abstract extends Mage_Api2_Model_Route_Base
     }
 
     /**
-     * Retrieve argument value
-     *
      * @param string $name argument name
      * @param array<string, mixed> $arguments
      */
@@ -65,7 +63,7 @@ abstract class Mage_Api2_Model_Route_Abstract extends Mage_Api2_Model_Route_Base
      * @return array<string, mixed>|false An array of assigned values or false on a mismatch
      */
     #[\Override]
-    public function match($path, bool $partial = false): array|false
+    public function match(Mage_Api2_Model_Request|string $path, bool $partial = false): array|false
     {
         // Handle both string paths and Request objects
         if ($path instanceof Mage_Api2_Model_Request) {

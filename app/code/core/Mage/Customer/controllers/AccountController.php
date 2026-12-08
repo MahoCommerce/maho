@@ -122,9 +122,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         $this->renderLayout();
     }
 
-    /**
-     * Login post action
-     */
     #[Maho\Config\Route('/customer/account/loginPost', name: 'customer.account.loginPost', methods: ['POST'])]
     public function loginPostAction(): void
     {
@@ -239,22 +236,18 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             // Set default URL to redirect customer to
             $session->setBeforeAuthUrl($helper->getAccountUrl());
             // Redirect customer to the last page visited after logging in
-            if ($session->isLoggedIn()) {
-                if (!Mage::getStoreConfigFlag(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD)) {
-                    $referer = $this->getRequest()->getParam(Mage_Customer_Helper_Data::REFERER_QUERY_PARAM_NAME);
-                    if ($referer) {
-                        // Rebuild referer URL to handle the case when SID was changed
-                        $referer = Mage::getModel('core/url')
-                            ->getRebuiltUrl(Mage::helper('core')->urlDecodeAndEscape($referer));
-                        if ($this->_isUrlInternal($referer)) {
-                            $session->setBeforeAuthUrl($referer);
-                        }
+            if (!Mage::getStoreConfigFlag(Mage_Customer_Helper_Data::XML_PATH_CUSTOMER_LOGIN_REDIRECT_TO_DASHBOARD)) {
+                $referer = $this->getRequest()->getParam(Mage_Customer_Helper_Data::REFERER_QUERY_PARAM_NAME);
+                if ($referer) {
+                    // Rebuild referer URL to handle the case when SID was changed
+                    $referer = Mage::getModel('core/url')
+                        ->getRebuiltUrl(Mage::helper('core')->urlDecodeAndEscape($referer));
+                    if ($this->_isUrlInternal($referer)) {
+                        $session->setBeforeAuthUrl($referer);
                     }
-                } elseif ($session->getAfterAuthUrl()) {
-                    $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
                 }
-            } else {
-                $session->setBeforeAuthUrl($helper->getLoginUrl());
+            } elseif ($session->getAfterAuthUrl()) {
+                $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
             }
         } elseif ($session->getBeforeAuthUrl() === $helper->getLogoutUrl()) {
             $session->setBeforeAuthUrl($helper->getDashboardUrl());
@@ -262,9 +255,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             if (!$session->getAfterAuthUrl()) {
                 $session->setAfterAuthUrl($session->getBeforeAuthUrl());
             }
-            if ($session->isLoggedIn()) {
-                $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
-            }
+            $session->setBeforeAuthUrl($session->getAfterAuthUrl(true));
         }
         $this->_redirectUrl($session->getBeforeAuthUrl(true));
     }
@@ -374,9 +365,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Success Registration
-     *
-     * @return $this
      * @throws Mage_Core_Exception
      */
     protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer): static
@@ -425,8 +413,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Add session error method
-     *
      * @param list<string> $errors
      */
     protected function _addSessionError(array $errors): void
@@ -476,8 +462,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Gets customer address
-     *
      * @return list<string>
      */
     protected function _getErrorsOnCustomerAddress(Mage_Customer_Model_Customer $customer): array
@@ -618,8 +602,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Get Url method
-     *
      * @param array{_secure?: bool, email?: string} $params
      */
     protected function _getUrl(string $url, array $params = []): string
@@ -824,23 +806,26 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         }
     }
 
-    /**
-     * @return string|false
-     */
-    protected function getCustomerId()
+    protected function getCustomerId(): ?int
     {
-        $customerId = $this->getRequest()->getQuery('id', false);
-        if (is_string($customerId) && strlen($customerId) > 12) {
+        $customerId = $this->getRequest()->getQuery('id');
+        if (is_int($customerId)) {
+            return $customerId;
+        }
+        if (!is_string($customerId) || $customerId === '') {
+            return null;
+        }
+        if (strlen($customerId) > 12) {
             $customerCollection = Mage::getModel('customer/customer')
                 ->getCollection()
                 ->addAttributeToSelect(['rp_customer_id'])
                 ->addFieldToFilter('rp_customer_id', $customerId);
-            $customerId = count($customerCollection) === 1
-                ? $customerCollection->getFirstItem()->getId()
-                : false;
+            return count($customerCollection) === 1
+                ? (int) $customerCollection->getFirstItem()->getId()
+                : null;
         }
 
-        return $customerId;
+        return (int) $customerId;
     }
 
     /**
@@ -1107,8 +1092,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
     /**
      * Save restore password params to session.
-     *
-     * @return $this
      */
     protected function _saveRestorePasswordParameters(int $customerId, string $resetPasswordLinkToken): static
     {

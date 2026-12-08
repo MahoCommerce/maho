@@ -17,30 +17,19 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     protected ?\Maho\Simplexml\Config $_config = null;
 
-    /**
-     * @var \Maho\Simplexml\Element
-     */
-    protected $_sections;
+    protected false|Maho\Simplexml\Element|null $_sections = null;
 
     /**
      * Tabs
-     *
-     * @var \Maho\Simplexml\Element
      */
-    protected $_tabs;
+    protected false|Maho\Simplexml\Element|null $_tabs = null;
 
     /**
      * @var list<string>|null
      */
     protected ?array $_encryptedPaths = null;
 
-    /**
-     * @param string $sectionCode
-     * @param string $websiteCode
-     * @param string $storeCode
-     * @return \Maho\Simplexml\Element
-     */
-    public function getSections($sectionCode = null, $websiteCode = null, $storeCode = null)
+    public function getSections(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null): Maho\Simplexml\Element
     {
         if (empty($this->_sections)) {
             $this->_initSectionsAndTabs();
@@ -49,12 +38,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         return $this->_sections;
     }
 
-    /**
-     * Retrieve tabs
-     *
-     * @return \Maho\Simplexml\Element
-     */
-    public function getTabs()
+    public function getTabs(): Maho\Simplexml\Element
     {
         if (empty($this->_tabs)) {
             $this->_initSectionsAndTabs();
@@ -120,13 +104,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         $this->_tabs = $config->getNode('tabs');
     }
 
-    /**
-     * @param string $sectionCode
-     * @param string $websiteCode
-     * @param string $storeCode
-     * @return \Maho\Simplexml\Element|void
-     */
-    public function getSection($sectionCode = null, $websiteCode = null, $storeCode = null)
+    public function getSection(?string $sectionCode = null, ?string $websiteCode = null, ?string $storeCode = null): ?\Maho\Simplexml\Element
     {
         if ($sectionCode) {
             return  $this->getSections()->$sectionCode;
@@ -137,14 +115,10 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         if ($storeCode) {
             return  $this->getSections()->$storeCode;
         }
+        return null;
     }
 
-    /**
-     * @param \Maho\Simplexml\Element $node
-     * @param string $websiteCode
-     * @param string $storeCode
-     */
-    public function hasChildren($node, $websiteCode = null, $storeCode = null, bool $isField = false): bool
+    public function hasChildren(?Maho\Simplexml\Element $node, ?string $websiteCode = null, ?string $storeCode = null, bool $isField = false): bool
     {
         $showTab = false;
         if ($storeCode) {
@@ -186,12 +160,8 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
 
     /**
      * Get translate module name
-     *
-     * @param \Maho\Simplexml\Element|false|null $sectionNode
-     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $groupNode
-     * @param \Maho\Simplexml\Element|false|array<Maho\Simplexml\Element>|null $fieldNode
      */
-    public function getAttributeModule($sectionNode = null, \Maho\Simplexml\Element|false|array|null $groupNode = null, \Maho\Simplexml\Element|false|array|null $fieldNode = null): string
+    public function getAttributeModule(?\Maho\Simplexml\Element $sectionNode = null, ?\Maho\Simplexml\Element $groupNode = null, ?\Maho\Simplexml\Element $fieldNode = null): string
     {
         $moduleName = 'adminhtml';
         if ($sectionNode instanceof \Maho\Simplexml\Element) {
@@ -218,15 +188,15 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         $sectionName = trim($sectionName, '/');
         $path = '//sections/' . $sectionName;
         $groupNode = $fieldNode = null;
-        $sectionNode = $this->_sections->xpath($path);
+        $sectionNode = $this->_sections->xpath($path)[0] ?? null;
         if (!empty($groupName)) {
             $path .= '/groups/' . trim($groupName, '/');
-            $groupNode = $this->_sections->xpath($path);
+            $groupNode = $this->_sections->xpath($path)[0] ?? null;
         }
         if (!empty($fieldName)) {
             if (!empty($groupName)) {
                 $path .= '/fields/' . trim($fieldName, '/');
-                $fieldNode = $this->_sections->xpath($path);
+                $fieldNode = $this->_sections->xpath($path)[0] ?? null;
             } else {
                 Mage::throwException(Mage::helper('adminhtml')->__('The group node name must be specified with field node name.'));
             }
@@ -308,7 +278,7 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
             if (!Mage_Core_Model_Store::isEncryptedBackendModel((string) $node['backend_model'])) {
                 continue;
             }
-            $names = array_map(static fn($ancestor) => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
+            $names = array_map(static fn(\Maho\Simplexml\Element $ancestor): string => $ancestor->getName(), $node->xpath('ancestor-or-self::*'));
             array_shift($names);
             $scope = array_shift($names);
             if ($scope === 'websites' || $scope === 'stores') {

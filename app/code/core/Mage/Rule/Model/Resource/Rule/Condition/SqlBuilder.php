@@ -12,9 +12,8 @@ class Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
 {
     /**
      * Database adapter
-     * @var Maho\Db\Adapter\AdapterInterface
      */
-    protected $_adapter;
+    protected false|Maho\Db\Adapter\AdapterInterface|null $_adapter = null;
 
     /**
      * @param array{adapter?: Maho\Db\Adapter\AdapterInterface} $config
@@ -76,8 +75,10 @@ class Mage_Rule_Model_Resource_Rule_Condition_SqlBuilder
 
     /**
      * Build FIND_IN_SET condition using database-agnostic helper
+     *
+     * @param array<int|string>|string|int|float|bool|null $value
      */
-    protected function _buildFindInSetCondition(string $field, string $operator, mixed $value): string
+    protected function _buildFindInSetCondition(string $field, string $operator, array|string|int|float|bool|null $value): string
     {
         if (!is_array($value)) {
             $value = [$value];

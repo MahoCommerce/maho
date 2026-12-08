@@ -26,10 +26,9 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
 
     /**
      * @param array<string, mixed> $arr
-     * @param string $key
      */
     #[\Override]
-    public function loadArray($arr, $key = 'conditions'): static
+    public function loadArray(array $arr, string $key = 'conditions'): static
     {
         $this->setAttribute($arr['attribute']);
         $this->setOperator($arr['operator']);
@@ -37,21 +36,14 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
         return $this;
     }
 
-    /**
-     * @param string $containerKey
-     * @param string $itemKey
-     */
     #[\Override]
-    public function asXml($containerKey = 'conditions', $itemKey = 'condition'): string
+    public function asXml(string $containerKey = 'conditions', string $itemKey = 'condition'): string
     {
         return '<attribute>' . $this->getAttribute() . '</attribute>'
             . '<operator>' . $this->getOperator() . '</operator>'
             . parent::asXml($containerKey, $itemKey);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -62,18 +54,12 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadValueOptions(): static
     {
         return $this;
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     public function loadOperatorOptions(): static
     {
@@ -108,13 +94,10 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Subselect extends Mage_SalesRu
     }
 
     /**
-     * validate
-     *
      * @param \Maho\DataObject $object Quote
-     * @return bool
      */
     #[\Override]
-    public function validate(\Maho\DataObject $object)
+    public function validate(\Maho\DataObject $object): bool
     {
         if (!$this->getConditions()) {
             return false;

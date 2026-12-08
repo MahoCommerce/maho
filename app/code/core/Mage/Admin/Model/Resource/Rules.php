@@ -89,10 +89,7 @@ class Mage_Admin_Model_Resource_Rules extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Set resource ID as ID field name
      * @see Mage_Adminhtml_Block_Permissions_OrphanedResource_Grid::_prepareCollection()
-     *
-     * @return $this
      */
     public function setResourceIdAsIdFieldName(): static
     {
@@ -114,8 +111,6 @@ class Mage_Admin_Model_Resource_Rules extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Delete orphaned resources
-     *
      * @param array<string> $orphanedIds
      * @throws Mage_Core_Exception
      */

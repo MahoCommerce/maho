@@ -25,8 +25,6 @@ class Mage_Customer_Model_Resource_Customer_Collection extends Mage_Eav_Model_En
 
     /**
      * Group result by customer email
-     *
-     * @return $this
      */
     public function groupByEmail(): static
     {
@@ -76,11 +74,6 @@ class Mage_Customer_Model_Resource_Customer_Collection extends Mage_Eav_Model_En
         );
     }
 
-    /**
-     * Add Name to select
-     *
-     * @return $this
-     */
     public function addNameToSelect(): static
     {
         $fields = [];
@@ -140,12 +133,9 @@ class Mage_Customer_Model_Resource_Customer_Collection extends Mage_Eav_Model_En
 
     /**
      * Reset left join
-     *
-     * @param int|null $limit
-     * @param int|null $offset
      */
     #[\Override]
-    protected function _getAllIdsSelect($limit = null, $offset = null): Maho\Db\Select
+    protected function _getAllIdsSelect(?int $limit = null, ?int $offset = null): Maho\Db\Select
     {
         $idsSelect = parent::_getAllIdsSelect($limit, $offset);
         $idsSelect->resetJoinLeft();

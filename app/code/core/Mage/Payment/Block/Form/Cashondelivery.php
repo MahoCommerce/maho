@@ -29,10 +29,8 @@ class Mage_Payment_Block_Form_Cashondelivery extends Mage_Payment_Block_Form
 
     /**
      * Get instructions text from config
-     *
-     * @return string
      */
-    public function getInstructions()
+    public function getInstructions(): ?string
     {
         $this->_instructions ??= $this->getMethod()->getInstructions();
         return $this->_instructions;

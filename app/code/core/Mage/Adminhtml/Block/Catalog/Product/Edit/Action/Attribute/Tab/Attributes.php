@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
         $this->setShowGlobalIcon(true);
     }
 
-    /**
-     * @return $this
-     */
     #[\Override]
     protected function _prepareForm(): static
     {
@@ -70,11 +67,9 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute_Tab_Attributes 
 
     /**
      * Custom additional element html
-     *
-     * @param \Maho\Data\Form\Element\AbstractElement $element
      */
     #[\Override]
-    protected function _getAdditionalElementHtml($element): string
+    protected function _getAdditionalElementHtml(Maho\Data\Form\Element\AbstractElement $element): string
     {
         // Add name attribute to checkboxes that correspond to multiselect elements
         $nameAttributeHtml = ($element->getExtType() === 'multiple') ? 'name="' . $element->getId() . '_checkbox"'

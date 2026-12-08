@@ -134,11 +134,8 @@ class Mage_Page_Block_Html_Breadcrumbs extends Mage_Core_Block_Template
         return $this->_cacheKeyInfo;
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         $this->assign('crumbs', $this->getVisibleCrumbs());
         return parent::_toHtml();

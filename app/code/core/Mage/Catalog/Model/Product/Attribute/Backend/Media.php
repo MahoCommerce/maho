@@ -33,10 +33,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * Load attribute data after product loaded
      *
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
-    public function afterLoad($object): static
+    public function afterLoad(Maho\DataObject $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = [];
@@ -62,9 +61,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * @param array<string, DbValue> $image
-     * @return DbValue
      */
-    protected function _getDefaultValue(string $key, array &$image)
+    protected function _getDefaultValue(string $key, array &$image): string|int|float|null
     {
         return $image[$key . '_default'] ?? '';
     }
@@ -76,7 +74,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    public function validate($object): bool
+    public function validate(Maho\DataObject $object): bool
     {
         if ($this->getAttribute()->getIsRequired()) {
             $value = $object->getData($this->getAttribute()->getAttributeCode());
@@ -98,11 +96,10 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      * @throws Exception
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();
         $value = $object->getData($attrCode);
@@ -197,20 +194,17 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Retrieve renamed image name
-     *
-     * @return string
      */
-    public function getRenamedImage(string $file)
+    public function getRenamedImage(string $file): string
     {
         return $this->_renamedImages[$file] ?? $file;
     }
 
     /**
      * @param Mage_Catalog_Model_Product $object
-     * @return $this
      */
     #[\Override]
-    public function afterSave($object): static
+    public function afterSave(Maho\DataObject $object): static
     {
         if ($object->getIsDuplicate() == true) {
             if ($object->getDuplicateImages() === true) {
@@ -272,7 +266,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
                 $image['position_use_default'] ??= null;
             }
 
-            $this->_getResource()->deleteGalleryValueInStore($image['value_id'], $object->getStoreId());
+            $this->_getResource()->deleteGalleryValueInStore((int) $image['value_id'], (int) $object->getStoreId());
 
             // Add per store labels, position, disabled
             $data = [];
@@ -444,8 +438,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Remove image from gallery
-     *
-     * @return $this
      */
     public function removeImage(Mage_Catalog_Model_Product $product, string $file): static
     {
@@ -491,8 +483,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     }
 
     /**
-     * Clear media attribute value
-     *
      * @param array<array-key, string> $mediaAttribute
      */
     public function clearMediaAttribute(Mage_Catalog_Model_Product $product, array $mediaAttribute): static
@@ -509,8 +499,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     }
 
     /**
-     * Set media attribute value
-     *
      * @param string|array<array-key, string> $mediaAttribute
      */
     public function setMediaAttribute(Mage_Catalog_Model_Product $product, string|array $mediaAttribute, string $value): static
@@ -556,10 +544,8 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
 
     /**
      * Move image from temporary directory to normal
-     *
-     * @param string $file
      */
-    protected function _moveImageFromTmp($file): string
+    protected function _moveImageFromTmp(?string $file): string
     {
         if (strrpos($file, '.tmp') == strlen($file) - 4) {
             $file = substr($file, 0, -4);
@@ -600,10 +586,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     /**
      * Copy image and return new filename.
      *
-     * @param string $file
      * @throws Mage_Core_Exception
      */
-    protected function _copyImage($file): string
+    protected function _copyImage(?string $file): string
     {
         $mount = $this->_getMount();
         if (!is_string($file)
@@ -636,9 +621,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
         return $destFile;
     }
 
-    /**
-     * @return $this
-     */
     public function duplicate(Mage_Catalog_Model_Product $object): static
     {
         $attrCode = $this->getAttribute()->getAttributeCode();

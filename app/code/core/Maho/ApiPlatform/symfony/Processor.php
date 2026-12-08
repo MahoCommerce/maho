@@ -186,7 +186,7 @@ abstract class Processor implements ProcessorInterface
      * decode path for every processor that reads a raw REST payload; read its
      * values with Maho\ApiPlatform\Http\RequestInput.
      *
-     * @return array<mixed>
+     * @return array<string, mixed>
      */
     protected function parseRequestBody(?Request $request): array
     {

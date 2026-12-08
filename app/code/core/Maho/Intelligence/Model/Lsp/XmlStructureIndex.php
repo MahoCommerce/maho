@@ -109,7 +109,7 @@ class Maho_Intelligence_Model_Lsp_XmlStructureIndex
         }
 
         $root = $merged->getNode();
-        if ($root === null) {
+        if ($root === false) {
             return [];
         }
 
@@ -141,7 +141,7 @@ class Maho_Intelligence_Model_Lsp_XmlStructureIndex
         }
 
         $root = $merged->getNode();
-        if ($root === null) {
+        if ($root === false) {
             return [];
         }
 

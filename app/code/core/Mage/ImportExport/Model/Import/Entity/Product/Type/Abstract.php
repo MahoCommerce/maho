@@ -61,17 +61,13 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
     /**
      * Product entity object.
-     *
-     * @var Mage_ImportExport_Model_Import_Entity_Product
      */
-    protected $_entityModel;
+    protected ?Mage_ImportExport_Model_Import_Entity_Product $_entityModel = null;
 
     /**
      * Product type (simple, configurable, etc.).
-     *
-     * @var string
      */
-    protected $_type;
+    protected ?string $_type = null;
 
     /**
      * Object constructor.
@@ -188,13 +184,10 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
     /**
      * Check price correction value validity (signed integer or float with or without percentage sign).
-     *
-     * @param string $value
-     * @return int
      */
-    protected function _isPriceCorr($value)
+    protected function _isPriceCorr(string $value): bool
     {
-        return preg_match('/^-?\d+\.?\d*%?$/', $value);
+        return preg_match('/^-?\d+\.?\d*%?$/', $value) === 1;
     }
 
     /**

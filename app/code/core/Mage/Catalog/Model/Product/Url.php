@@ -26,15 +26,10 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Factory instance
-     *
-     * @var Mage_Catalog_Model_Factory
      */
-    protected $_factory;
+    protected ?Mage_Catalog_Model_Factory $_factory = null;
 
-    /**
-     * @var Mage_Core_Model_Store
-     */
-    protected $_store;
+    protected ?Mage_Core_Model_Store $_store = null;
 
     /**
      * @param array{factory?: Mage_Catalog_Model_Factory, store?: Mage_Core_Model_Store} $args
@@ -46,9 +41,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         $this->_store = empty($args['store']) ? Mage::app()->getStore() : $args['store'];
     }
 
-    /**
-     * Retrieve URL Instance
-     */
     public function getUrlInstance(): Mage_Core_Model_Url
     {
         $this->_url ??= Mage::getModel('core/url');
@@ -66,10 +58,8 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * 'no_selection' shouldn't be a valid image attribute value
-     *
-     * @return string
      */
-    protected function _validImage(string $image)
+    protected function _validImage(string $image): ?string
     {
         if ($image == 'no_selection') {
             $image = null;
@@ -78,8 +68,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
     }
 
     /**
-     * Retrieve URL in current store
-     *
      * @param array<string, mixed> $params the URL route params
      */
     public function getUrlInStore(Mage_Catalog_Model_Product $product, array $params = []): string
@@ -88,23 +76,12 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         return $this->getUrl($product, $params);
     }
 
-    /**
-     * Retrieve Product URL
-     *
-     * @param  Mage_Catalog_Model_Product $product
-     */
-    public function getProductUrl($product): string
+    public function getProductUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getUrl($product, []);
     }
 
-    /**
-     * Format Key for URL
-     *
-     * @param string $str
-     * @param null|string $locale
-     */
-    public function formatUrlKey($str, $locale = null): string
+    public function formatUrlKey(?string $str, ?string $locale = null): string
     {
         $urlKey = preg_replace('#[^0-9a-z]+#i', '-', Mage::helper('catalog/product_url')->format($str, $locale));
         return trim($urlKey, '-');
@@ -112,21 +89,12 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Retrieve Product Url path (with category if exists)
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @param Mage_Catalog_Model_Category $category
-     *
-     * @return string
      */
-    public function getUrlPath($product, $category = null)
+    public function getUrlPath(Mage_Catalog_Model_Product $product, ?Mage_Catalog_Model_Category $category = null): ?string
     {
         $path = $product->getData('url_path');
         if (is_null($category)) {
             return $path;
-        }
-
-        if (!$category instanceof Mage_Catalog_Model_Category) {
-            Mage::throwException('Invalid category object supplied');
         }
 
         return Mage::helper('catalog/category')->getCategoryUrlPath($category->getUrlPath())
@@ -172,11 +140,8 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
 
     /**
      * Returns checked store_id value
-     *
-     * @param int|null $id
-     * @return int
      */
-    protected function _getStoreId($id = null)
+    protected function _getStoreId(?int $id = null): ?int
     {
         return Mage::app()->getStore($id)->getId();
     }
@@ -216,9 +181,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         return $this->getUrlInstance()->getUrl('catalog/product/view', $routeParams);
     }
 
-    /**
-     * Retrieve request path
-     */
     protected function _getRequestPath(Mage_Catalog_Model_Product $product, ?int $categoryId): ?string
     {
         $idPath = sprintf('product/%d', $product->getEntityId());

@@ -21,7 +21,7 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $addUrl = $this->getUrl('*/*/add', ['_current' => true, '_query' => false, 'id' => null]);
 
@@ -87,10 +87,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Returns root node and sets 'checked' flag (if necessary)
-     *
-     * @return \Maho\Data\Tree\Node
      */
-    public function getRootNode()
+    public function getRootNode(): ?Maho\Data\Tree\Node
     {
         $root = $this->getRoot();
         if ($root && $this->getCategory()) {
@@ -146,10 +144,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
 
     /**
      * Check if the node can be moved
-     *
-     * @return bool
      */
-    protected function _isCategoryMoveable(Maho\DataObject $node)
+    protected function _isCategoryMoveable(Maho\DataObject $node): ?bool
     {
         $options = new \Maho\DataObject([
             'is_moveable' => true,

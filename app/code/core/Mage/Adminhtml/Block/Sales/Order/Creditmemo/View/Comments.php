@@ -14,10 +14,8 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View_Comments extends Mage_Adm
 {
     /**
      * Retrieve creditmemo model instance
-     *
-     * @return Mage_Sales_Model_Order_Creditmemo
      */
-    public function getCreditmemo()
+    public function getCreditmemo(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return Mage::registry('current_creditmemo');
     }
@@ -30,9 +28,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View_Comments extends Mage_Adm
         return $this->getCreditmemo()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     */
     public function getSource(): Mage_Sales_Model_Order_Creditmemo
     {
         return $this->getCreditmemo();

@@ -69,10 +69,8 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 
     /**
      * Make select object for date boundary
-     *
-     * @return Maho\Db\Select
      */
-    protected function _makeBoundarySelect(string $from, string $to)
+    protected function _makeBoundarySelect(string $from, string $to): Maho\Db\Select
     {
         $adapter = $this->getConnection();
         $cols    = $this->_getSelectedColumns();
@@ -99,8 +97,6 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
 
     /**
      * Add selected data
-     *
-     * @return $this
      */
     #[\Override]
     protected function _initSelect(): static
@@ -157,8 +153,6 @@ class Mage_Sales_Model_Resource_Report_Bestsellers_Collection extends Mage_Sales
     /**
      * Redeclare parent method for applying filters after parent method
      * but before adding unions and calculating totals
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeLoad(): static

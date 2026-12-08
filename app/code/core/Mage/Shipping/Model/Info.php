@@ -49,8 +49,6 @@ class Mage_Shipping_Model_Info extends \Maho\DataObject
     }
 
     /**
-     * Retrieve tracking info
-     *
      * @return array<int|string, list<TrackingDetail>>
      */
     public function getTrackingInfo(): array

@@ -19,10 +19,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Current category key
-     *
-     * @var int|string
      */
-    protected $_currentCategoryKey;
+    protected ?string $_currentCategoryKey = null;
 
     /**
      * Array of level position counters
@@ -79,28 +77,20 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         return $cacheId;
     }
 
-    /**
-     * Get current category key
-     *
-     * @return int|string
-     */
-    public function getCurrenCategoryKey()
+    public function getCurrenCategoryKey(): string
     {
         if (!$this->_currentCategoryKey) {
             $category = Mage::registry('current_category');
             if ($category) {
-                $this->_currentCategoryKey = $category->getPath();
+                $this->_currentCategoryKey = (string) $category->getPath();
             } else {
-                $this->_currentCategoryKey = Mage::app()->getStore()->getRootCategoryId();
+                $this->_currentCategoryKey = (string) Mage::app()->getStore()->getRootCategoryId();
             }
         }
 
         return $this->_currentCategoryKey;
     }
 
-    /**
-     * Get categories of current store
-     */
     public function getStoreCategories(): \Maho\Data\Tree\Node\Collection
     {
         $helper = Mage::helper('catalog/category');
@@ -109,10 +99,8 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Retrieve child categories of current category
-     *
-     * @return Mage_Catalog_Model_Resource_Category_Collection
      */
-    public function getCurrentChildCategories()
+    public function getCurrentChildCategories(): Mage_Catalog_Model_Resource_Category_Collection
     {
         if ($this->_currentChildCategories === null) {
             $layer = Mage::getSingleton('catalog/layer');
@@ -127,30 +115,20 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
     /**
      * Check whether specified category is active
-     *
-     * @param \Maho\DataObject $category
      */
-    public function isCategoryActive($category): bool
+    public function isCategoryActive(Maho\DataObject $category): bool
     {
         return $this->getCurrentCategory()
             ? in_array($category->getId(), $this->getCurrentCategory()->getPathIds()) : false;
     }
 
-    /**
-     * Retrieve category instance
-     */
     protected function _getCategoryInstance(): Mage_Catalog_Model_Category
     {
         $this->_categoryInstance ??= Mage::getModel('catalog/category');
         return $this->_categoryInstance;
     }
 
-    /**
-     * Get url for category data
-     *
-     * @param \Maho\DataObject $category
-     */
-    public function getCategoryUrl($category): string
+    public function getCategoryUrl(Maho\DataObject $category): string
     {
         if ($category instanceof Mage_Catalog_Model_Category) {
             $url = $category->getUrl();
@@ -188,9 +166,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * Render category to html
-     *
-     * @param \Maho\Data\Tree\Node $category
      * @param int $level Nesting level number
      * @param bool $isLast Whether ot not this item is last, affects list item class
      * @param bool $isFirst Whether ot not this item is first, affects list item class
@@ -200,7 +175,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
      * @param bool $noEventAttributes Whether ot not to add on* attributes to list item
      */
     protected function _renderCategoryMenuItemHtml(
-        $category,
+        Maho\Data\Tree\Node $category,
         int $level = 0,
         bool $isLast = false,
         bool $isFirst = false,
@@ -304,9 +279,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         return $html;
     }
 
-    /**
-     * @return Mage_Catalog_Model_Category|false
-     */
     public function getCurrentCategory(): Mage_Catalog_Model_Category|false
     {
         if (Mage::getSingleton('catalog/layer')) {
@@ -326,10 +298,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         return [];
     }
 
-    /**
-     * @param Mage_Catalog_Model_Category $category
-     */
-    public function drawOpenCategoryItem($category): string
+    public function drawOpenCategoryItem(Mage_Catalog_Model_Category|Maho\Data\Tree\Node $category): string
     {
         $html = '';
         if (!$category->getIsActive()) {
@@ -348,7 +317,7 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
 
         if (in_array($category->getId(), $this->getCurrentCategoryPath())) {
             $children = $category->getChildren();
-            $hasChildren = is_iterable($children) && (is_array($children) ? count($children) : $children->count());
+            $hasChildren = is_iterable($children) && $children->count();
 
             if ($hasChildren) {
                 $htmlChildren = '';
@@ -367,8 +336,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * Render categories menu in HTML
-     *
      * @param int $level Level number for list item class to start from
      * @param string $outermostItemClass Extra class of outermost list items
      * @param string $childrenWrapClass If specified wraps children list in div with this class

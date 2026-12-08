@@ -27,11 +27,6 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
         $this->_countryNameTable = $this->getTable('directory/country_name');
     }
 
-    /**
-     * Initialize select object
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -49,14 +44,7 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
         return $this;
     }
 
-    /**
-     * Get Store Config
-     *
-     * @param string $path
-     * @param mixed|null $store
-     * @return string
-     */
-    protected function _getStoreConfig($path, $store = null)
+    protected function _getStoreConfig(string $path, int|string|null $store = null): ?string
     {
         return Mage::getStoreConfig($path, $store);
     }
@@ -69,7 +57,6 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * For any other $type (null, 'billing', etc.) the existing allow list is used.
      *
      * @param string|null $type Address type — 'shipping' to use the dedicated shipping country list
-     * @return $this
      */
     public function loadByStore(int|string|null $store = null, ?string $type = null): static
     {
@@ -97,7 +84,6 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      *
      * @param string|array<string> $countryCode
      * @param string|array<string> $iso
-     * @return $this
      */
     public function addCountryCodeFilter(array|string $countryCode, array|string $iso = ['iso3', 'iso2']): static
     {
@@ -131,7 +117,6 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
      * Add filter by country code(s) to collection
      *
      * @param string|array<string> $countryId
-     * @return $this
      */
     public function addCountryIdFilter(array|string $countryId): static
     {

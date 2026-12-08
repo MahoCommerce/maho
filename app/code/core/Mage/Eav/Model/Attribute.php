@@ -30,10 +30,8 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
 
     /**
      * Set active website instance
-     *
-     * @param Mage_Core_Model_Website|int $website
      */
-    public function setWebsite($website): Mage_Eav_Model_Attribute
+    public function setWebsite(Mage_Core_Model_Website|int $website): static
     {
         $this->_website = Mage::app()->getWebsite($website);
         return $this;
@@ -41,17 +39,15 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
 
     /**
      * Return active website instance
-     *
-     * @return Mage_Core_Model_Website
      */
-    public function getWebsite()
+    public function getWebsite(): Mage_Core_Model_Website
     {
         $this->_website ??= Mage::app()->getWebsite();
         return $this->_website;
     }
 
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         Mage::getSingleton('eav/config')->clear();
         return parent::_afterSave();
@@ -75,7 +71,7 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
      *
      * @return list<string> The form codes
      */
-    public function getUsedInForms()
+    public function getUsedInForms(): ?array
     {
         $forms = $this->getData('used_in_forms');
         if (is_null($forms)) {
@@ -87,10 +83,8 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
 
     /**
      * Return scope value by key
-     *
-     * @return mixed
      */
-    protected function _getScopeValue(string $key)
+    protected function _getScopeValue(string $key): mixed
     {
         $scopeKey = sprintf('scope_%s', $key);
         return $this->getData($scopeKey) ?? $this->getData($key);
@@ -118,22 +112,20 @@ abstract class Mage_Eav_Model_Attribute extends Mage_Eav_Model_Entity_Attribute
 
     /**
      * Return default value for attribute
-     *
-     * @return mixed
      */
     #[\Override]
-    public function getDefaultValue()
+    public function getDefaultValue(): ?string
     {
-        return $this->_getScopeValue('default_value');
+        $value = $this->_getScopeValue('default_value');
+        return $value === null ? null : (string) $value;
     }
 
     /**
      * Return count of lines for multiply line attribute
-     *
-     * @return mixed
      */
-    public function getMultilineCount()
+    public function getMultilineCount(): ?int
     {
-        return $this->_getScopeValue('multiline_count');
+        $value = $this->_getScopeValue('multiline_count');
+        return $value === null ? null : (int) $value;
     }
 }

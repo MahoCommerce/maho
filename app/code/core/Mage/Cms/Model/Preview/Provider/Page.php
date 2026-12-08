@@ -49,7 +49,7 @@ class Mage_Cms_Model_Preview_Provider_Page extends Mage_Cms_Model_Preview_Provid
     }
 
     #[\Override]
-    public function getStorefrontAction(array $draft): ?string
+    public function getStorefrontAction(array $draft): string
     {
         return $this->getCmsPageAction((string) ($draft['data']['identifier'] ?? ''), $draft['store_id']);
     }

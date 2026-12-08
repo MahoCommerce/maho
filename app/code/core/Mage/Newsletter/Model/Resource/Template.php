@@ -21,11 +21,8 @@ class Mage_Newsletter_Model_Resource_Template extends Mage_Core_Model_Resource_D
 
     /**
      * Load an object by template code
-     *
-     * @param string $templateCode
-     * @return $this
      */
-    public function loadByCode(Mage_Newsletter_Model_Template $object, $templateCode): static
+    public function loadByCode(Mage_Newsletter_Model_Template $object, ?string $templateCode): static
     {
         $read = $this->_getReadAdapter();
         if ($read && !is_null($templateCode)) {
@@ -89,7 +86,7 @@ class Mage_Newsletter_Model_Resource_Template extends Mage_Core_Model_Resource_D
      * @param Mage_Newsletter_Model_Template $object
      */
     #[\Override]
-    protected function _beforeSave(Mage_Core_Model_Abstract $object)
+    protected function _beforeSave(Mage_Core_Model_Abstract $object): static
     {
         if ($this->checkCodeUsage($object)) {
             Mage::throwException(Mage::helper('newsletter')->__('Duplicate template code.'));

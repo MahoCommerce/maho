@@ -27,8 +27,6 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Prepare block layout
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareLayout(): static
@@ -40,8 +38,6 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Get table data
-     *
      * @return array<int, array{object: Mage_Core_Model_Website, storeGroups: array<int, array{object: Mage_Core_Model_Store_Group, stores: array<int, array{object: Mage_Core_Model_Store}>, count: int}>, count: int}> the websites with their stores and their store views, each by ID; count is the number of rows that the entry spans
      */
     public function getTableData(): array
@@ -89,20 +85,13 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
 
     /**
      * Create new cell template
-     *
-     * @return Mage_Adminhtml_Block_Template
      */
-    protected function _createCellTemplate()
+    protected function _createCellTemplate(): Mage_Adminhtml_Block_Template
     {
         return clone($this->_cellTemplate);
     }
 
-    /**
-     * Render website
-     *
-     * @return string
-     */
-    public function renderWebsite(Mage_Core_Model_Website $website)
+    public function renderWebsite(Mage_Core_Model_Website $website): string
     {
         return $this->_createCellTemplate()
             ->setObject($website)
@@ -111,12 +100,7 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
             ->toHtml();
     }
 
-    /**
-     * Render store group
-     *
-     * @return string
-     */
-    public function renderStoreGroup(Mage_Core_Model_Store_Group $storeGroup)
+    public function renderStoreGroup(Mage_Core_Model_Store_Group $storeGroup): string
     {
         $rootCategory = Mage::getModel('catalog/category')->load($storeGroup->getRootCategoryId());
         return $this->_createCellTemplate()
@@ -126,12 +110,7 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
             ->toHtml();
     }
 
-    /**
-     * Render store
-     *
-     * @return string
-     */
-    public function renderStore(Mage_Core_Model_Store $store)
+    public function renderStore(Mage_Core_Model_Store $store): string
     {
         $cell = $this->_createCellTemplate()
             ->setObject($store)

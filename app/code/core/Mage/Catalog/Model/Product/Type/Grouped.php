@@ -56,7 +56,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * @param string|string[] $attribute
-     * @return $this
      */
     public function setAttributesUsedInAssociatedProducts(array|string $attribute): static
     {
@@ -156,8 +155,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Set only saleable filter
-     *
-     * @return $this
      */
     public function setSaleableStatus(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -187,12 +184,10 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     /**
      * Check the products that the grouped link data adds: each must exist and have an allowed type.
      *
-     * @param Mage_Catalog_Model_Product|null $product
-     * @return $this
      * @throws Mage_Core_Exception_Input
      */
     #[\Override]
-    public function beforeSave($product = null): static
+    public function beforeSave(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::beforeSave($product);
         $product = $this->getProduct($product);
@@ -201,7 +196,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
             $existing = $product->getId() ? ($this->getChildrenIds((int) $product->getId(), false)[Mage_Catalog_Model_Product_Link::LINK_TYPE_GROUPED] ?? []) : [];
             $this->_validateChildProducts(
                 array_values(array_diff(array_map(intval(...), array_keys($data)), array_map(intval(...), $existing))),
-                array_keys((array) Mage::getConfig()->getNode('global/catalog/product/type/grouped/allow_product_types')?->asArray()),
+                array_keys((array) (Mage::getConfig()->getNode('global/catalog/product/type/grouped/allow_product_types') ?: null)?->asArray()),
                 'child_product_id',
             );
         }
@@ -225,9 +220,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
         return $this->getProduct($product)->getData($this->_keyAssociatedProductIds);
     }
 
-    /**
-     * Retrieve collection of associated products
-     */
     public function getAssociatedProductCollection(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getProduct($product)->getLinkInstance()->useGroupedLinks()
@@ -241,11 +233,9 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Check is product available for sale
-     *
-     * @param Mage_Catalog_Model_Product|null $product
      */
     #[\Override]
-    public function isSalable($product = null): bool
+    public function isSalable(?Mage_Catalog_Model_Product $product = null): bool
     {
         $salable = parent::isSalable($product);
         if (!is_null($salable)) {
@@ -261,12 +251,9 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
 
     /**
      * Save type related data
-     *
-     * @param Mage_Catalog_Model_Product $product
-     * @return $this
      */
     #[\Override]
-    public function save($product = null): static
+    public function save(?Mage_Catalog_Model_Product $product = null): static
     {
         parent::save($product);
         $this->getProduct($product)->getLinkInstance()->saveGroupedLinks($this->getProduct($product));
@@ -366,7 +353,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
     {
         $superGroup = $buyRequest->getSuperGroup();
         // Keep only values that are non-zero when cast to int
-        $superGroup = (is_array($superGroup)) ? array_filter($superGroup, fn(mixed $o) => (int) $o !== 0) : [];
+        $superGroup = (is_array($superGroup)) ? array_filter($superGroup, fn(mixed $o): bool => (int) $o !== 0) : [];
 
         return ['super_group' => $superGroup];
     }

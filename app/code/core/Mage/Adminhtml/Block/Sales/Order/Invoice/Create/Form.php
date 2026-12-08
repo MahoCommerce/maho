@@ -19,9 +19,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Form extends Mage_Adminhtm
         return $this->getInvoice()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     */
     public function getSource(): Mage_Sales_Model_Order_Invoice
     {
         return $this->getInvoice();
@@ -29,16 +26,14 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Form extends Mage_Adminhtm
 
     /**
      * Retrieve invoice model instance
-     *
-     * @return Mage_Sales_Model_Order_Invoice
      */
-    public function getInvoice()
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_invoice');
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /*  $infoBlock = $this->getLayout()->createBlock('adminhtml/sales_order_view_info')
              ->setOrder($this->getInvoice()->getOrder());
@@ -74,23 +69,12 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Form extends Mage_Adminhtm
         ) {
             return false;
         }
-
-        foreach ($this->getInvoice()->getAllItems() as $item) {
-            if ($item->getOrderItem()->getQtyToShip()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item): bool => $item->getOrderItem()->getQtyToShip() > 0);
     }
 
     public function hasInvoiceShipmentTypeMismatch(): bool
     {
-        foreach ($this->getInvoice()->getAllItems() as $item) {
-            if ($item->getOrderItem()->isChildrenCalculated() && !$item->getOrderItem()->isShipSeparately()) {
-                return true;
-            }
-        }
-        return false;
+        return array_any($this->getInvoice()->getAllItems(), fn(Mage_Sales_Model_Order_Invoice_Item $item): bool => $item->getOrderItem()->isChildrenCalculated() && !$item->getOrderItem()->isShipSeparately());
     }
 
     public function canShipPartiallyItem(): bool

@@ -42,7 +42,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         // Mage_Core_Model_Abstract sets _isObjectNew=true on first save and never
         // resets it, so isObjectNew() keeps returning true on subsequent saves. Use
@@ -134,16 +134,14 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
         if ($limits === []) {
             $limits[] = (float) Mage::getStoreConfig(self::XML_PATH_MAX_BALANCE, Mage_Core_Model_App::ADMIN_STORE_ID);
         }
-        $limits = array_filter($limits, fn(float $limit) => $limit > 0);
+        $limits = array_filter($limits, fn(float $limit): bool => $limit > 0);
         return $limits === [] ? null : min($limits);
     }
 
     /**
      * Load gift card by code
-     *
-     * @return $this
      */
-    public function loadByCode(string $code): self
+    public function loadByCode(string $code): static
     {
         $this->_getResource()->loadByCode($this, $code);
         return $this;
@@ -346,7 +344,7 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * resource) so a second save of this instance does not re-run the junction sync.
      */
     #[\Override]
-    protected function _afterSave()
+    protected function _afterSave(): static
     {
         if ($this->isCreation) {
             $this->isCreation = false;
@@ -367,10 +365,9 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * @param float $baseAmount Amount to deduct (in base currency)
      * @param int|null $orderId Order ID for history
      * @param string|null $comment Optional comment
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    public function use(float $baseAmount, ?int $orderId = null, ?string $comment = null): self
+    public function use(float $baseAmount, ?int $orderId = null, ?string $comment = null): static
     {
         if (!$this->isValid()) {
             throw new Mage_Core_Exception('This gift card is not valid for use.');
@@ -448,10 +445,9 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * Refund amount back to gift card
      *
      * @param float $baseAmount Amount to refund (in base currency)
-     * @return $this
      * @throws Mage_Core_Exception
      */
-    public function refund(float $baseAmount, ?int $orderId = null, ?string $comment = null): self
+    public function refund(float $baseAmount, ?int $orderId = null, ?string $comment = null): static
     {
         if ($baseAmount <= 0) {
             throw new Mage_Core_Exception('Amount must be greater than zero.');
@@ -492,9 +488,8 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
      * Adjust balance (admin action)
      *
      * @param float $newBalance New balance (in base currency)
-     * @return $this
      */
-    public function adjustBalance(float $newBalance, ?string $comment = null): self
+    public function adjustBalance(float $newBalance, ?string $comment = null): static
     {
         $balanceBefore = (float) $this->getBalance();
         $amount = $newBalance - $balanceBefore;
@@ -556,9 +551,6 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
         $history->save();
     }
 
-    /**
-     * Get history collection
-     */
     public function getHistoryCollection(): Maho_Giftcard_Model_Resource_History_Collection
     {
         // Two entries of the same second keep the order in which they were written

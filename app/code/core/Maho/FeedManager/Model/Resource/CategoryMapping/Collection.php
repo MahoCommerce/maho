@@ -16,17 +16,11 @@ class Maho_FeedManager_Model_Resource_CategoryMapping_Collection extends Mage_Co
         $this->_init('feedmanager/categoryMapping');
     }
 
-    /**
-     * Filter by platform
-     */
     public function addPlatformFilter(string $platform): self
     {
         return $this->addFieldToFilter('platform', $platform);
     }
 
-    /**
-     * Filter by category
-     */
     public function addCategoryFilter(int $categoryId): self
     {
         return $this->addFieldToFilter('category_id', $categoryId);

@@ -11,13 +11,10 @@
 class Mage_Catalog_Model_Product_Attribute_Backend_Startdate_Specialprice extends Mage_Catalog_Model_Product_Attribute_Backend_Startdate
 {
     /**
-     * Get attribute value for save.
-     *
-     * @param \Maho\DataObject $object
-     * @return string|bool
+     * Get attribute value for save, or false to skip the attribute.
      */
     #[\Override]
-    protected function _getValueForSave($object)
+    protected function _getValueForSave(Maho\DataObject $object): string|false|null
     {
         $attributeName  = $this->getAttribute()->getName();
         $startDate      = $object->getData($attributeName);
@@ -35,12 +32,9 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate_Specialprice extend
     /**
      * Before save hook.
      * Prepare attribute value for save
-     *
-     * @param \Maho\DataObject $object
-     * @return $this
      */
     #[\Override]
-    public function beforeSave($object): static
+    public function beforeSave(Maho\DataObject $object): static
     {
         $startDate = $this->_getValueForSave($object);
         if ($startDate === false) {

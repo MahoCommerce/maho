@@ -54,7 +54,7 @@ class Mage_Catalog_Model_Rule_Condition_Combine extends Mage_Rule_Model_Conditio
     }
 
     #[\Override]
-    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): self
+    public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
         foreach ($this->getConditions() as $condition) {
             $condition->collectValidatedAttributes($productCollection);

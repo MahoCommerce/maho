@@ -15,17 +15,10 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Feed url
-     *
-     * @var string|null
      */
-    protected $_feedUrl;
+    protected ?string $_feedUrl = null;
 
-    /**
-     * Retrieve feed url
-     *
-     * @return string
-     */
-    public function getFeedUrl()
+    public function getFeedUrl(): ?string
     {
         $this->_feedUrl ??= Mage::getStoreConfig(self::XML_FEED_URL_PATH);
         return $this->_feedUrl;
@@ -33,13 +26,11 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Check feed for modification
-     *
-     * @return $this
      */
     public function checkUpdate(): static
     {
         $frequency = (int) $this->getFrequency();
-        if ($frequency === 0 || ($frequency + (int) $this->getLastUpdate()) > time()) {
+        if ($frequency === 0 || ($frequency + $this->getLastUpdate()) > time()) {
             return $this;
         }
 
@@ -68,18 +59,15 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
     /**
      * Retrieve DB date from RSS date
      *
-     * @param string $rssDate
      * @return string YYYY-MM-DD YY:HH:SS
      */
-    public function getDate($rssDate): string
+    public function getDate(string $rssDate): string
     {
         return gmdate(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT, strtotime($rssDate));
     }
 
     /**
      * Retrieve Update Frequency
-     *
-     * @return int
      */
     public function getFrequency(): int|float
     {
@@ -87,19 +75,15 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve Last update time
-     *
-     * @return string|false
+     * Retrieve the Unix time of the last update, or 0 when there was none
      */
-    public function getLastUpdate()
+    public function getLastUpdate(): int
     {
-        return Mage::app()->loadCache('admin_notifications_lastcheck');
+        return (int) Mage::app()->loadCache('admin_notifications_lastcheck');
     }
 
     /**
      * Set last update time (now)
-     *
-     * @return $this
      */
     public function setLastUpdate(): static
     {
@@ -109,8 +93,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve feed data as XML element
-     *
-     * @return SimpleXMLElement|false
      */
     public function getFeedData(): false|\SimpleXMLElement
     {

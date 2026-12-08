@@ -78,7 +78,7 @@ class Mage_Core_Service_Url_Rewrite
         $errors = new Mage_Core_Exception_Input();
 
         $storeId = $rewrite->getStoreId();
-        if ($storeId === null || $storeId === '') {
+        if ($storeId === null) {
             $errors->addError('store_id', $helper->__('The store view is required.'));
         } elseif (!array_key_exists((int) $storeId, Mage::app()->getStores())) {
             $errors->addError('store_id', $helper->__('The store view %s does not exist.', $storeId));

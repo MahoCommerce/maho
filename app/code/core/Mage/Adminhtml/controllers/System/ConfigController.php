@@ -36,8 +36,6 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
     /**
      * Controller pre-dispatch method
      * Check if current section is found and is allowed
-     *
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -51,9 +49,6 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/system_config/index')]
     public function indexAction(): void
     {
@@ -230,7 +225,7 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
         } else {
             $conditionName = $website->getConfig('carriers/tablerate/condition_name');
         }
-        $grid->setWebsiteId($website->getId())->setConditionName($conditionName);
+        $grid->setWebsiteId((int) $website->getId())->setConditionName($conditionName);
         $this->_prepareDownloadResponse(...$grid->getCsvFile('tablerates.csv', -1));
     }
 
@@ -238,10 +233,8 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
      * Check if specified section allowed in ACL
      *
      * Will forward to deniedAction(), if not allowed.
-     *
-     * @param string $section
      */
-    protected function _isSectionAllowed($section): bool
+    protected function _isSectionAllowed(?string $section): bool
     {
         $session = Mage::getSingleton('admin/session');
         $acl = $session->getData('acl');

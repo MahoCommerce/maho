@@ -52,14 +52,17 @@ final class CustomAttributes
     /**
      * Return a stored value in its API shape: a list of option IDs for a multiselect, a list of lines
      * for a multiline, a bool for a boolean, an int or a float for a number, Y-m-d for a date.
+     *
+     * @param array<mixed>|bool|float|int|string|null $value
+     * @return array<mixed>|bool|float|int|string|null
      */
-    public static function toApiValue(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): mixed
+    public static function toApiValue(\Mage_Eav_Model_Entity_Attribute_Abstract $attribute, array|bool|float|int|string|null $value): array|bool|float|int|string|null
     {
         $optionId = fn(mixed $id): int|string => is_numeric($id) ? (int) $id : (string) $id;
         switch ($attribute->getFrontendInput()) {
             case 'multiselect':
                 $items = is_array($value) ? $value : explode(',', (string) $value);
-                return array_values(array_map($optionId, array_filter($items, fn($item): bool => $item !== null && $item !== '')));
+                return array_values(array_map($optionId, array_filter($items, fn(mixed $item): bool => $item !== null && $item !== '')));
             case 'multiline':
                 return is_array($value) ? array_values(array_map(strval(...), $value)) : explode("\n", (string) $value);
             case 'boolean':

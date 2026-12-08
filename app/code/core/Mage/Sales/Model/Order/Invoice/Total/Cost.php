@@ -14,8 +14,6 @@ class Mage_Sales_Model_Order_Invoice_Total_Cost extends Mage_Sales_Model_Order_I
 {
     /**
      * Collect total cost of invoiced items
-     *
-     * @return $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Order_Invoice $invoice): static

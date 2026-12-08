@@ -25,7 +25,7 @@ it('keeps the merchant credentials out of the debug data of a transaction detail
         }
 
         #[\Override]
-        protected function _debug(mixed $debugData): void
+        protected function _debug(array|string $debugData): void
         {
             $this->debugData = $debugData;
         }

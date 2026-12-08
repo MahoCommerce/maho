@@ -19,7 +19,7 @@ class Maho_FeedManager_Block_Adminhtml_Category_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         $totalCategories = Mage::getModel('catalog/category')->getCollection()
             ->addAttributeToFilter('level', ['gt' => 1])
@@ -70,7 +70,7 @@ class Maho_FeedManager_Block_Adminhtml_Category_Grid extends Mage_Adminhtml_Bloc
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('platform_name', [
             'header' => $this->__('Platform'),

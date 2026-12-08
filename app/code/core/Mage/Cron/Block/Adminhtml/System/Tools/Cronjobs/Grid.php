@@ -20,7 +20,7 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _prepareCollection(): self
+    protected function _prepareCollection(): static
     {
         /** @var Mage_Cron_Helper_Data $helper */
         $helper = Mage::helper('cron');
@@ -52,7 +52,7 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _prepareColumns(): self
+    protected function _prepareColumns(): static
     {
         $this->addColumn('job_code', [
             'header' => Mage::helper('cron')->__('Job Code'),
@@ -115,7 +115,7 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _prepareMassaction(): self
+    protected function _prepareMassaction(): static
     {
         $this->setMassactionIdField('job_code');
         $this->getMassactionBlock()->setFormFieldName('job_codes');
@@ -135,7 +135,7 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
     }
 
     #[\Override]
-    protected function _afterToHtml($html)
+    protected function _afterToHtml(string $html): string
     {
         $runUrl = $this->getUrl('*/*/run');
         $statusUrl = $this->getUrl('*/*/runStatus');

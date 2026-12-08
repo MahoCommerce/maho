@@ -24,7 +24,7 @@ class Mage_Eav_Block_Adminhtml_Attribute extends Mage_Adminhtml_Block_Widget_Gri
     }
 
     #[\Override]
-    public function getHeaderText()
+    public function getHeaderText(): string
     {
         return $this->getData('header_text') ?: parent::getHeaderText();
     }

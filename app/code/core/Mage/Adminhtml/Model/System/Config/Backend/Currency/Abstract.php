@@ -32,8 +32,6 @@ abstract class Mage_Adminhtml_Model_System_Config_Backend_Currency_Abstract exte
     }
 
     /**
-     * Retrieve Installed Currencies
-     *
      * @return list<string>
      */
     protected function _getInstalledCurrencies(): array

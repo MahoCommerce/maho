@@ -15,9 +15,6 @@ class Mage_Adminhtml_Api_OrphanedResourceController extends Mage_Adminhtml_Contr
 {
     public const string ADMIN_RESOURCE = 'system/api/orphaned_resources';
 
-    /**
-     * @return $this
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()
@@ -28,9 +25,6 @@ class Mage_Adminhtml_Api_OrphanedResourceController extends Mage_Adminhtml_Contr
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/api_orphanedresource/index')]
     public function indexAction(): void
     {
@@ -45,9 +39,6 @@ class Mage_Adminhtml_Api_OrphanedResourceController extends Mage_Adminhtml_Contr
             ->renderLayout();
     }
 
-    /**
-     * Mass delete action
-     */
     #[Maho\Config\Route('/admin/api_orphanedresource/massDelete')]
     public function massDeleteAction(): void
     {

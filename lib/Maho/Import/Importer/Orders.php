@@ -55,7 +55,7 @@ class Orders extends AbstractImporter
                 $this->fail($file, $line, "reference '{$row['reference']}' is also on line {$references[$row['reference']]}");
             }
             $references[$row['reference']] = $line;
-            $row['store_id'] = $this->at($file, $line, fn() => $this->resolver->storeId($row['store_code']));
+            $row['store_id'] = $this->at($file, $line, fn(): int => $this->resolver->storeId($row['store_code']));
             $websiteId = (int) Mage::app()->getStore($row['store_id'])->getWebsiteId();
             if (!ctype_digit($row['hours_ago'])) {
                 $this->fail($file, $line, 'hours_ago must be a whole number');
@@ -109,7 +109,7 @@ class Orders extends AbstractImporter
                     continue;
                 }
                 try {
-                    $order = Mage::app()->withStore((int) $row['store_id'], fn() => $this->place($row));
+                    $order = Mage::app()->withStore((int) $row['store_id'], fn(): \Mage_Sales_Model_Order => $this->place($row));
                     $this->applyStatus($order, $row['status']);
                 } catch (\Mage_Core_Exception $e) {
                     $this->fail($file, $line, $e->getMessage());

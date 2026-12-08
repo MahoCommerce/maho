@@ -19,18 +19,12 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
         $this->_init('index/event');
     }
 
-    /**
-     * Add filter by entity
-     */
     public function addEntityFilter(string $entity): static
     {
         $this->addFieldToFilter('entity', $entity);
         return $this;
     }
 
-    /**
-     * Add filter by type
-     */
     public function addTypeFilter(string $type): static
     {
         $this->addFieldToFilter('type', $type);
@@ -53,8 +47,6 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Join index_process_event table to event table
-     *
-     * @return $this
      */
     protected function _joinProcessEventTable(): static
     {
@@ -71,8 +63,6 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
 
     /**
      * Reset collection state
-     *
-     * @return $this
      */
     public function reset(): static
     {

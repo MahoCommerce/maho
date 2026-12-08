@@ -116,7 +116,7 @@ class Mage_Reports_Service_Target
         }
         return array_values(array_filter(
             $collection->getItems(),
-            fn($item): bool => $item instanceof Mage_Reports_Model_Target && $this->allowsStore((int) $item->getStoreId(), $access),
+            fn(mixed $item): bool => $item instanceof Mage_Reports_Model_Target && $this->allowsStore((int) $item->getStoreId(), $access),
         ));
     }
 

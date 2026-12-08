@@ -31,7 +31,7 @@ class Maho_ApiPlatform_IndexController extends Mage_Core_Controller_Front_Action
      * @var string[]
      */
     #[\Override]
-    protected $_publicActions = ['index', 'soap', 'v2Soap', 'xmlrpc', 'jsonrpc'];
+    protected ?array $_publicActions = ['index', 'soap', 'v2Soap', 'xmlrpc', 'jsonrpc'];
 
     #[Maho\Config\Route('/api', methods: ['GET', 'POST'])]
     public function indexAction(): void

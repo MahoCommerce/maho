@@ -470,7 +470,7 @@ return function (SchemaEditor $schema): void {
         );
     };
 
-    $decimal = fn() => Schema::column('value', Types::DECIMAL, precision: 12, scale: 4, notNull: false);
+    $decimal = fn(): Column => Schema::column('value', Types::DECIMAL, precision: 12, scale: 4, notNull: false);
     $valueTable('blog_post_entity', 'decimal', 'Blog Post Decimal', $decimal());
     $valueTable('blog_category_entity', 'datetime', 'Blog Category Datetime', Schema::column('value', Types::DATETIME_IMMUTABLE, notNull: false));
     $valueTable('blog_category_entity', 'decimal', 'Blog Category Decimal', $decimal());

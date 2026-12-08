@@ -11,24 +11,20 @@
 class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Shipping extends Mage_Adminhtml_Block_Sales_Order_Create_Totals_Default
 {
     #[\Override]
-    protected $_template = 'sales/order/create/totals/shipping.phtml';
+    protected ?string $_template = 'sales/order/create/totals/shipping.phtml';
 
     /**
      * Check if we need display shipping include and exclude tax
-     *
-     * @return bool
      */
-    public function displayBoth()
+    public function displayBoth(): bool
     {
         return Mage::getSingleton('tax/config')->displayCartShippingBoth();
     }
 
     /**
      * Check if we need display shipping include tax
-     *
-     * @return bool
      */
-    public function displayIncludeTax()
+    public function displayIncludeTax(): bool
     {
         return Mage::getSingleton('tax/config')->displayCartShippingInclTax();
     }
@@ -44,10 +40,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Totals_Shipping extends Mage_Admin
 
     /**
      * Get shipping amount exclude tax
-     *
-     * @return float
      */
-    public function getShippingExcludeTax()
+    public function getShippingExcludeTax(): ?float
     {
         return $this->getTotal()->getAddress()->getShippingAmount();
     }

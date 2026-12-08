@@ -14,19 +14,15 @@ interface Mage_Catalog_Model_Product_Configuration_Item_Interface
 {
     /**
      * Retrieve associated product
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    public function getProduct();
+    public function getProduct(): ?Mage_Catalog_Model_Product;
 
     public function getQty(): ?float;
 
     /**
      * Get item option by code
-     *
-     * @return  Mage_Catalog_Model_Product_Configuration_Item_Option_Interface|null
      */
-    public function getOptionByCode(string $code);
+    public function getOptionByCode(string $code): ?Mage_Catalog_Model_Product_Configuration_Item_Option_Interface;
 
     /**
      * Returns special download params (if needed) for custom option with type = 'file''
@@ -34,8 +30,6 @@ interface Mage_Catalog_Model_Product_Configuration_Item_Interface
      * Or return \Maho\DataObject with any of the following indexes:
      *  - 'url' - url of controller to give the file
      *  - 'urlParams' - additional parameters for url (custom option id, or item id, for example)
-     *
-     * @return null|\Maho\DataObject
      */
-    public function getFileDownloadParams();
+    public function getFileDownloadParams(): ?Maho\DataObject;
 }

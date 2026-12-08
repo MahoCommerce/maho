@@ -17,8 +17,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Extend preDispatch
-     *
-     * @return $this
      */
     #[\Override]
     public function preDispatch(): static
@@ -51,8 +49,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Set skipping authentication in actions of this controller (wishlist)
-     *
-     * @return $this
      */
     public function skipAuthentication(): static
     {
@@ -60,13 +56,8 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve wishlist object
-     * @param int $wishlistId
-     * @return Mage_Wishlist_Model_Wishlist|false
-     */
     #[\Override]
-    protected function _getWishlist($wishlistId = null)
+    protected function _getWishlist(?int $wishlistId = null): Mage_Wishlist_Model_Wishlist|false
     {
         $wishlist = Mage::registry('wishlist');
         if ($wishlist) {
@@ -97,11 +88,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Display customer wishlist
-     *
-     * @return Mage_Core_Controller_Varien_Action|void
      */
     #[Maho\Config\Route('/wishlist', name: 'wishlist.index.index', methods: ['GET'])]
-    public function indexAction()
+    public function indexAction(): void
     {
         if (!$this->_getWishlist()) {
             $this->norouteAction();
@@ -113,7 +102,8 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
             Mage::getSingleton('core/session')->addError(Mage::helper('wishlist')->__(
                 'Please add product to wishlist again.',
             ));
-            return $this->_redirectUrl(Mage::getSingleton('customer/session')->getBeforeWishlistUrl());
+            $this->_redirectUrl(Mage::getSingleton('customer/session')->getBeforeWishlistUrl());
+            return;
         }
 
         $session = Mage::getSingleton('customer/session');
@@ -144,8 +134,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
     }
 
     /**
-     * Add the item to wish list
-     *
      * @throws Throwable
      */
     protected function _addItemToWishList(): void
@@ -451,11 +439,9 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
 
     /**
      * Add cart item to wishlist and remove from cart
-     *
-     * @return Mage_Core_Controller_Varien_Action|void
      */
     #[Maho\Config\Route('/wishlist/index/fromcart', name: 'wishlist.index.fromcart', methods: ['POST'])]
-    public function fromcartAction()
+    public function fromcartAction(): void
     {
         $wishlist = $this->_getWishlist();
         if (!$wishlist) {
@@ -482,7 +468,7 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
             $session->addException($e, Mage::helper('wishlist')->__('Cannot move item to wishlist'));
         }
 
-        return $this->_redirectUrl(Mage::helper('checkout/cart')->getCartUrl());
+        $this->_redirectUrl(Mage::helper('checkout/cart')->getCartUrl());
     }
 
     /**
@@ -530,9 +516,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
         }
     }
 
-    /**
-     * Custom options download action
-     */
     #[Maho\Config\Route('/wishlist/index/downloadCustomOption', name: 'wishlist.index.downloadCustomOption', methods: ['GET'])]
     public function downloadCustomOptionAction(): void
     {

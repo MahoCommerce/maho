@@ -36,8 +36,6 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
 
     /**
      * Collect Weee taxes amount and prepare items prices for taxation and discount
-     *
-     * @return  $this
      */
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address): static
@@ -217,10 +215,8 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
 
     /**
      * Get the default store rate
-     *
-     * @return mixed
      */
-    protected function _customerRatePercent(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item)
+    protected function _customerRatePercent(Mage_Sales_Model_Quote_Address $address, \Maho\DataObject $item): float
     {
         $taxCalculationModel = Mage::getSingleton('tax/calculation');
 
@@ -256,8 +252,6 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
 
     /**
      * Recalculate parent item amounts based on children results
-     *
-     * @return $this
      */
     #[\Override]
     protected function _recalculateParent(Mage_Sales_Model_Quote_Item_Abstract $item): static
@@ -292,8 +286,6 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
 
     /**
      * Fetch FPT data to address object for display in totals block
-     *
-     * @return  $this
      */
     #[\Override]
     public function fetch(Mage_Sales_Model_Quote_Address $address): static
@@ -330,11 +322,6 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
         $this->_weeeHelper = $helper;
     }
 
-    /**
-     * Set the store Object
-     *
-     * @param  Mage_Core_Model_Store $store
-     */
     public function setStore(?\Mage_Core_Model_Store $store): void
     {
         $this->_store = $store;

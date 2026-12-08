@@ -27,17 +27,11 @@ class Maho_FeedManager_Model_Resource_Feed_Collection extends Mage_Core_Model_Re
         return $this->addFieldToFilter('is_enabled', 1);
     }
 
-    /**
-     * Filter by platform
-     */
     public function addPlatformFilter(string $platform): self
     {
         return $this->addFieldToFilter('platform', $platform);
     }
 
-    /**
-     * Filter by store
-     */
     public function addStoreFilter(int $storeId): self
     {
         return $this->addFieldToFilter('store_id', $storeId);

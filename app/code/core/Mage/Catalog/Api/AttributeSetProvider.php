@@ -76,7 +76,7 @@ final class AttributeSetProvider extends CrudProvider
         $total = (int) $collection->getSize();
 
         $models = iterator_to_array($collection);
-        $this->prefetchSetData(array_map(static fn($set): int => (int) $set->getId(), $models));
+        $this->prefetchSetData(array_map(static fn(\Mage_Core_Model_Abstract $set): int => (int) $set->getId(), $models));
 
         $items = [];
         foreach ($models as $set) {

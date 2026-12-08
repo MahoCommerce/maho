@@ -14,8 +14,6 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit_Form extends Mage_Adminhtml_Blo
      * Prepare form for newsletter queue editing.
      * Form can be run from newsletter template grid by option "Queue newsletter"
      * or from  newsletter queue grid by edit option.
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

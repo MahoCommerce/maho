@@ -37,10 +37,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Retrieve currently edited product object
-     *
-     * @return Mage_Catalog_Model_Product
      */
-    protected function _getProduct()
+    protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
@@ -96,11 +94,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
         return array_values(array_map(intval(...), $products));
     }
 
-    /**
-     * Prepare collection
-     *
-     * @return $this
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -158,13 +151,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Check block is readonly
-     *
-     * @return bool
      */
-    public function isReadonly()
+    public function isReadonly(): ?bool
     {
         if ($this->hasData('is_readonly')) {
-            return $this->getData('is_readonly');
+            $value = $this->getData('is_readonly');
+            return $value === null ? null : (bool) $value;
         }
         return $this->_getProduct()->getCompositeReadonly();
     }
@@ -173,7 +165,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
      * @throws Mage_Core_Exception
      */
     #[\Override]
-    protected function _prepareColumns()
+    protected function _prepareColumns(): static
     {
         $product = $this->_getProduct();
         /** @var Mage_Catalog_Model_Product_Type_Configurable $productType */
@@ -358,8 +350,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config_Grid extends Ma
 
     /**
      * Checking the data contains the same value of data after collection
-     *
-     * @return $this
      */
     #[\Override]
     protected function _afterLoadCollection(): static

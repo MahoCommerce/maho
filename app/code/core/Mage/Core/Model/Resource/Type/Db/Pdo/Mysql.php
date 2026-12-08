@@ -44,9 +44,6 @@ class Mage_Core_Model_Resource_Type_Db_Pdo_Mysql extends Mage_Core_Model_Resourc
         return new $className($configArr);
     }
 
-    /**
-     * Retrieve DB adapter class name
-     */
     protected function _getDbAdapterClassName(): string
     {
         return \Maho\Db\Adapter\Pdo\Mysql::class;

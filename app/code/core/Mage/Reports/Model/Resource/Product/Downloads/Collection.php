@@ -20,8 +20,6 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
     protected ?string $_idFieldName    = 'link_id';
     /**
      * Add downloads summary grouping by product
-     *
-     * @return $this
      */
     public function addSummary(): static
     {
@@ -63,13 +61,9 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
 
     /**
      * Add sorting
-     *
-     * @param string $attribute
-     * @param string $dir
-     * @return $this
      */
     #[\Override]
-    public function setOrder($attribute, $dir = self::SORT_ORDER_DESC): static
+    public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {
         if ($attribute == 'purchases' || $attribute == 'downloads' || $attribute == 'link_title') {
             $this->getSelect()->order($attribute . ' ' . $dir);
@@ -86,7 +80,7 @@ class Mage_Reports_Model_Resource_Product_Downloads_Collection extends Mage_Cata
      * @param int|string|SqlCondition|null $condition
      */
     #[\Override]
-    public function addFieldToFilter($field, $condition = null): static
+    public function addFieldToFilter(array|string|null $field, array|string|int|null $condition = null): static
     {
         if ($field == 'link_title') {
             $conditionSql = $this->_getConditionSql('l.title', $condition);

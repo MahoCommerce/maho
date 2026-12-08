@@ -86,7 +86,7 @@ class Mage_Sales_Service_Order_Document
         $commentsByShipment = [];
         if ($visibleCommentsOnly && $models !== []) {
             $comments = \Mage::getResourceModel('sales/order_shipment_comment_collection')
-                ->addFieldToFilter('parent_id', ['in' => array_map(static fn($s): int => (int) $s->getId(), $models)])
+                ->addFieldToFilter('parent_id', ['in' => array_map(static fn(Shipment $s): int => (int) $s->getId(), $models)])
                 ->addVisibleOnFrontFilter();
             foreach ($comments as $comment) {
                 $commentsByShipment[(int) $comment->getParentId()][] = $comment;
@@ -215,9 +215,9 @@ class Mage_Sales_Service_Order_Document
         });
 
         $this->withCurrentDocument('current_invoice', $invoice, function () use ($invoice, $shipment, $sendEmail, $notifyCustomer, $comment): void {
-            $this->sendSafely(fn() => $invoice->sendEmail($sendEmail, $notifyCustomer ? (string) $comment : ''), $invoice, self::EMAIL_FAILED);
+            $this->sendSafely(fn(): Invoice => $invoice->sendEmail($sendEmail, $notifyCustomer ? (string) $comment : ''), $invoice, self::EMAIL_FAILED);
             if ($shipment) {
-                $this->sendSafely(fn() => $shipment->sendEmail($sendEmail), $invoice, self::SHIPMENT_EMAIL_FAILED);
+                $this->sendSafely(fn(): Shipment => $shipment->sendEmail($sendEmail), $invoice, self::SHIPMENT_EMAIL_FAILED);
             }
         });
 
@@ -225,8 +225,6 @@ class Mage_Sales_Service_Order_Document
     }
 
     /**
-     * Capture an invoice.
-     *
      * @throws \Mage_Core_Exception_Conflict When the invoice cannot be captured, or another request holds the order lock.
      */
     public function captureInvoice(Invoice $invoice): Invoice
@@ -235,8 +233,6 @@ class Mage_Sales_Service_Order_Document
     }
 
     /**
-     * Void an invoice.
-     *
      * @throws \Mage_Core_Exception_Conflict When the invoice cannot be voided, or another request holds the order lock.
      */
     public function voidInvoice(Invoice $invoice): Invoice
@@ -245,8 +241,6 @@ class Mage_Sales_Service_Order_Document
     }
 
     /**
-     * Cancel an invoice.
-     *
      * @throws \Mage_Core_Exception_Conflict When the invoice cannot be canceled, or another request holds the order lock.
      */
     public function cancelInvoice(Invoice $invoice): Invoice
@@ -333,7 +327,7 @@ class Mage_Sales_Service_Order_Document
             return $shipment;
         });
 
-        $this->sendSafely(fn() => $shipment->sendEmail($sendEmail, $notifyCustomer ? (string) $comment : ''), $shipment, self::EMAIL_FAILED);
+        $this->sendSafely(fn(): Shipment => $shipment->sendEmail($sendEmail, $notifyCustomer ? (string) $comment : ''), $shipment, self::EMAIL_FAILED);
 
         return $shipment;
     }
@@ -543,7 +537,7 @@ class Mage_Sales_Service_Order_Document
         ?callable $beforeRegister = null,
     ): Creditmemo {
         if (isset($data['qtys'])) {
-            $data['qtys'] = array_filter($this->parseLocaleNumbers($data['qtys']), fn($qty) => $qty !== 0.0);
+            $data['qtys'] = array_filter($this->parseLocaleNumbers($data['qtys']), fn(mixed $qty): bool => $qty !== 0.0);
             if ($data['qtys'] === []) {
                 // prepareCreditmemo() refunds every item for an empty map, so give it a key that names no order item
                 $data['qtys'] = [0 => 0.0];
@@ -572,7 +566,9 @@ class Mage_Sales_Service_Order_Document
         $this->withCurrentDocument(
             'current_creditmemo',
             $creditmemo,
-            fn() => $this->sendSafely(fn() => $creditmemo->sendEmail($sendEmail, $notifyCustomer ? (string) $comment : ''), $creditmemo, self::EMAIL_FAILED),
+            function () use ($creditmemo, $sendEmail, $notifyCustomer, $comment): void {
+                $this->sendSafely(fn(): Creditmemo => $creditmemo->sendEmail($sendEmail, $notifyCustomer ? (string) $comment : ''), $creditmemo, self::EMAIL_FAILED);
+            },
         );
 
         return $creditmemo;
@@ -653,7 +649,7 @@ class Mage_Sales_Service_Order_Document
      */
     private function changeDocument(Invoice|Shipment|Creditmemo $document, string $action, string $refusal): Invoice|Shipment|Creditmemo
     {
-        return $this->withOrderLock((int) $document->getOrderId(), function () use ($document, $action, $refusal) {
+        return $this->withOrderLock((int) $document->getOrderId(), function () use ($document, $action, $refusal): Invoice|Shipment|Creditmemo {
             // Re-read under the lock so the can*() checks reflect the live state.
             $document->load((int) $document->getId());
             if (!$document->{'can' . ucfirst($action)}()) {
@@ -705,7 +701,7 @@ class Mage_Sales_Service_Order_Document
         } else {
             $document->save();
         }
-        $this->sendSafely(fn() => $document->sendUpdateEmail($notifyCustomer, $comment));
+        $this->sendSafely(fn(): Invoice|Shipment|Creditmemo => $document->sendUpdateEmail($notifyCustomer, $comment));
 
         return $document;
     }
@@ -1032,7 +1028,7 @@ class Mage_Sales_Service_Order_Document
         }
         $qtys = $this->parseLocaleNumbers($qtys);
         if ($item->getHasChildren()) {
-            return array_any($item->getChildrenItems(), fn(\Mage_Sales_Model_Order_Item $child) => empty($qtys) ? $child->getQtyToInvoice() > 0 : ($qtys[$child->getId()] ?? 0) > 0);
+            return array_any($item->getChildrenItems(), fn(\Mage_Sales_Model_Order_Item $child): bool => empty($qtys) ? $child->getQtyToInvoice() > 0 : ($qtys[$child->getId()] ?? 0) > 0);
         }
         if ($parent = $item->getParentItem()) {
             return empty($qtys) ? $parent->getQtyToInvoice() > 0 : ($qtys[$parent->getId()] ?? 0) > 0;
@@ -1088,7 +1084,7 @@ class Mage_Sales_Service_Order_Document
         }
         $qtys = $this->parseLocaleNumbers($qtys);
         if ($item->getHasChildren()) {
-            return array_any($item->getChildrenItems(), fn(\Mage_Sales_Model_Order_Item $child) => empty($qtys) ? $this->hasQtyToRefund($child, $invoiceQtysRefundLimits) : ($qtys[$child->getId()] ?? 0) > 0);
+            return array_any($item->getChildrenItems(), fn(\Mage_Sales_Model_Order_Item $child): bool => empty($qtys) ? $this->hasQtyToRefund($child, $invoiceQtysRefundLimits) : ($qtys[$child->getId()] ?? 0) > 0);
         }
         if ($parent = $item->getParentItem()) {
             return empty($qtys) ? $this->hasQtyToRefund($parent, $invoiceQtysRefundLimits) : ($qtys[$parent->getId()] ?? 0) > 0;

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 {
     /**
@@ -17,10 +19,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * Name of store variable
-     *
-     * @var string
      */
-    protected $_storeVarName = 'store';
+    protected string $_storeVarName = 'store';
 
     protected bool $_hasDefaultOption = true;
 
@@ -35,9 +35,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
 
     /**
      * @throws Mage_Core_Exception
-     * @return Mage_Core_Model_Resource_Website_Collection
      */
-    public function getWebsiteCollection()
+    public function getWebsiteCollection(): Mage_Core_Model_Resource_Website_Collection
     {
         $collection = Mage::getModel('core/website')->getResourceCollection();
 
@@ -50,8 +49,6 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * Get websites
-     *
      * @return array<int, Mage_Core_Model_Website>
      */
     public function getWebsites(): array
@@ -67,14 +64,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $websites;
     }
 
-    /**
-     * @param Mage_Core_Model_Website|int|string $website
-     */
-    public function getGroupCollection($website): Mage_Core_Model_Resource_Store_Group_Collection
+    public function getGroupCollection(Mage_Core_Model_Website $website): Mage_Core_Model_Resource_Store_Group_Collection
     {
-        if (!$website instanceof Mage_Core_Model_Website) {
-            $website = Mage::getModel('core/website')->load($website);
-        }
         return $website->getGroupCollection();
     }
 
@@ -88,14 +79,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $website->getGroups();
     }
 
-    /**
-     * @param Mage_Core_Model_Store_Group|int|string $group
-     */
-    public function getStoreCollection($group): Mage_Core_Model_Resource_Store_Collection
+    public function getStoreCollection(Mage_Core_Model_Store_Group $group): Mage_Core_Model_Resource_Store_Collection
     {
-        if (!$group instanceof Mage_Core_Model_Store_Group) {
-            $group = Mage::getModel('core/store_group')->load($group);
-        }
         $stores = $group->getStoreCollection();
         $storeIds = $this->getStoreIds();
         if (!empty($storeIds)) {
@@ -122,10 +107,7 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $stores;
     }
 
-    /**
-     * @return string
-     */
-    public function getSwitchUrl()
+    public function getSwitchUrl(): ?string
     {
         if ($url = $this->getData('switch_url')) {
             return $url;
@@ -133,23 +115,19 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return $this->getUrl('*/*/*', ['_current' => true, $this->_storeVarName => null]);
     }
 
-    /**
-     * @param string $varName
-     * @return $this
-     */
-    public function setStoreVarName($varName): static
+    public function setStoreVarName(?string $varName): static
     {
         $this->_storeVarName = $varName;
         return $this;
     }
 
     /**
-     * @return mixed
      * @throws Exception
      */
-    public function getStoreId()
+    public function getStoreId(): ?int
     {
-        return $this->getRequest()->getParam($this->_storeVarName);
+        $storeId = $this->getRequest()->getParam($this->_storeVarName);
+        return $storeId === null || $storeId === '' ? null : (int) $storeId;
     }
 
     /**
@@ -174,11 +152,8 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
         return !Mage::app()->isSingleStoreMode();
     }
 
-    /**
-     * @return string
-     */
     #[\Override]
-    protected function _toHtml()
+    protected function _toHtml(): string
     {
         if (!Mage::app()->isSingleStoreMode()) {
             return parent::_toHtml();

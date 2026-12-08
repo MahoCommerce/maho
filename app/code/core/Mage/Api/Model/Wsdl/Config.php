@@ -13,17 +13,14 @@
  */
 class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
 {
-    protected static $_namespacesPrefix = null;
+    protected static mixed $_namespacesPrefix = null;
 
-    public function __construct($sourceData = null)
+    public function __construct(Maho\Simplexml\Element|array|string|null $sourceData = null)
     {
         $this->setCacheId(Mage::helper('api')->getCacheId());
         parent::__construct($sourceData);
     }
 
-    /**
-     * Return wsdl content
-     */
     public function getWsdlContent(): string|bool
     {
         return $this->_xml->asXML();
@@ -51,41 +48,28 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
     }
 
     /**
-     * @param string $id
      * @return bool|mixed
      */
     #[\Override]
-    protected function _loadCache($id)
+    protected function _loadCache(string $id): mixed
     {
         return Mage::app()->loadCache($id);
     }
 
-    /**
-     * @param string $data
-     * @param string $id
-     * @param array $tags
-     * @param int|null $lifetime
-     */
     #[\Override]
-    protected function _saveCache($data, $id, $tags = [], $lifetime = null): bool
+    protected function _saveCache(string $data, string $id, array $tags = [], ?int $lifetime = null): bool
     {
         Mage::app()->saveCache($data, $id, $tags, $lifetime);
         return true;
     }
 
-    /**
-     * @param string $id
-     */
     #[\Override]
-    protected function _removeCache($id): bool
+    protected function _removeCache(string $id): bool
     {
         Mage::app()->removeCache($id);
         return true;
     }
 
-    /**
-     * @return $this
-     */
     public function init(): static
     {
         $this->setCacheChecksum(null);
@@ -136,11 +120,9 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
 
     /**
      * Return Xml of node as string
-     *
-     * @return string|bool
      */
     #[\Override]
-    public function getXmlString()
+    public function getXmlString(): string|false
     {
         return $this->getNode()->asXML();
     }

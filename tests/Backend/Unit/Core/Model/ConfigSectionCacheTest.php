@@ -51,7 +51,7 @@ class ConfigSectionCacheProbe extends Mage_Core_Model_Config
     }
 
     #[\Override]
-    protected function _loadCache($id)
+    protected function _loadCache($id): mixed
     {
         return $this->entries[$id] ?? false;
     }

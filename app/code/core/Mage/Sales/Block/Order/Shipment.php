@@ -18,7 +18,7 @@ class Mage_Sales_Block_Order_Shipment extends Mage_Core_Block_Template
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Head $headBlock */
         $headBlock = $this->getLayout()->getBlock('head');
@@ -42,10 +42,8 @@ class Mage_Sales_Block_Order_Shipment extends Mage_Core_Block_Template
 
     /**
      * Retrieve current order model instance
-     *
-     * @return Mage_Sales_Model_Order
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         return Mage::registry('current_order');
     }
@@ -72,42 +70,27 @@ class Mage_Sales_Block_Order_Shipment extends Mage_Core_Block_Template
         return Mage::helper('sales')->__('View Another Order');
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getInvoiceUrl($order): string
+    public function getInvoiceUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/invoice', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getViewUrl($order): string
+    public function getViewUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/view', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getCreditmemoUrl($order): string
+    public function getCreditmemoUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/creditmemo', ['order_id' => $order->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order_Shipment $shipment
-     */
-    public function getPrintShipmentUrl($shipment): string
+    public function getPrintShipmentUrl(Mage_Sales_Model_Order_Shipment $shipment): string
     {
         return Mage::getUrl('*/*/printShipment', ['shipment_id' => $shipment->getId()]);
     }
 
-    /**
-     * @param Mage_Sales_Model_Order $order
-     */
-    public function getPrintAllShipmentsUrl($order): string
+    public function getPrintAllShipmentsUrl(Mage_Sales_Model_Order $order): string
     {
         return Mage::getUrl('*/*/printShipment', ['order_id' => $order->getId()]);
     }

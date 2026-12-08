@@ -34,8 +34,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     }
 
     /**
-     * Get all links
-     *
      * @return array<int, \Maho\DataObject>
      */
     public function getLinks(): array
@@ -46,23 +44,20 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Add link to the list
      *
-     * @param string $label
-     * @param bool $prepare
+     * @param bool|Mage_Core_Model_Layout_Element|null $prepare An empty layout node counts as false
      * @param array<string, mixed>|Mage_Core_Model_Layout_Element $urlParams the route parameters for getUrl(), an empty element in layout XML arrives as an object
-     * @param int $position
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $liParams
      * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $aParams
-     * @return $this
      */
     public function addLink(
-        $label,
+        false|string|null $label,
         string $url = '',
         string $title = '',
-        $prepare = false,
-        $urlParams = [],
-        $position = null,
-        $liParams = null,
-        $aParams = null,
+        bool|Mage_Core_Model_Layout_Element|null $prepare = false,
+        array|Mage_Core_Model_Layout_Element|null $urlParams = [],
+        ?int $position = null,
+        array|Mage_Core_Model_Layout_Element|string|null $liParams = null,
+        array|Mage_Core_Model_Layout_Element|string|null $aParams = null,
         string $beforeText = '',
         string $afterText = '',
     ): static {
@@ -71,7 +66,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
         }
         $link = new \Maho\DataObject([
             'label'         => $label,
-            'url'           => ($prepare ? $this->getUrl($url, (is_array($urlParams) ? $urlParams : [])) : $url),
+            'url'           => ((bool) $prepare ? $this->getUrl($url, (is_array($urlParams) ? $urlParams : [])) : $url),
             'title'         => $title,
             'li_params'     => $this->_prepareParams($liParams),
             'a_params'      => $this->_prepareParams($aParams),
@@ -86,9 +81,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Add link into collection
-     *
-     * @param int $position
-     * @return $this
      */
     protected function _addIntoPosition(\Maho\DataObject $link, ?int $position): static
     {
@@ -103,8 +95,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Add block to link list
-     *
-     * @return $this
      */
     public function addLinkBlock(string $blockName): static
     {
@@ -118,8 +108,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Remove Link block by blockName
-     *
-     * @return $this
      */
     public function removeLinkBlock(string $blockName): static
     {
@@ -131,11 +119,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * Removes link by url
-     *
-     * @return $this
-     */
     public function removeLinkByUrl(string $url): static
     {
         foreach ($this->_links as $k => $v) {
@@ -198,7 +181,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      * Set first/last
      */
     #[\Override]
-    protected function _beforeToHtml()
+    protected function _beforeToHtml(): static
     {
         if (!empty($this->_links)) {
             array_first($this->_links)->setIsFirst(true);
@@ -209,11 +192,8 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 
     /**
      * Return new link position in list
-     *
-     * @param int $position
-     * @return int
      */
-    protected function _getNewPosition($position = 0)
+    protected function _getNewPosition(?int $position = 0): int
     {
         if ((int) $position > 0) {
             while (isset($this->_links[$position])) {

@@ -12,17 +12,15 @@ class Mage_Catalog_Block_Breadcrumbs extends Mage_Core_Block_Template
 {
     /**
      * Retrieve HTML title value separator (with space)
-     *
-     * @param mixed $store
      */
-    public function getTitleSeparator($store = null): string
+    public function getTitleSeparator(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         $separator = (string) Mage::getStoreConfig('catalog/seo/title_separator', $store);
         return ' ' . $separator . ' ';
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         /** @var Mage_Page_Block_Html_Breadcrumbs $breadcrumbsBlock */
         $breadcrumbsBlock = $this->getLayout()->getBlock('breadcrumbs');

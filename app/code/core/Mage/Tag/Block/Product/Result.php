@@ -12,21 +12,15 @@ declare(strict_types=1);
 
 class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
 {
-    /**
-     * @var Mage_Tag_Model_Resource_Product_Collection|null
-     */
-    protected $_productCollection;
+    protected ?Mage_Tag_Model_Resource_Product_Collection $_productCollection = null;
 
-    /**
-     * @return Mage_Tag_Model_Tag
-     */
-    public function getTag()
+    public function getTag(): ?Mage_Tag_Model_Tag
     {
         return Mage::registry('current_tag');
     }
 
     #[\Override]
-    protected function _prepareLayout()
+    protected function _prepareLayout(): static
     {
         $title = $this->getHeaderText();
         $this->getLayout()->getBlock('head')->setTitle($title);
@@ -66,9 +60,8 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
 
     /**
      * @throws Mage_Core_Model_Store_Exception
-     * @return Mage_Tag_Model_Resource_Product_Collection
      */
-    protected function _getProductCollection()
+    protected function _getProductCollection(): Mage_Tag_Model_Resource_Product_Collection
     {
         if (is_null($this->_productCollection)) {
             $tagModel = Mage::getModel('tag/tag');
@@ -89,16 +82,16 @@ class Mage_Tag_Block_Product_Result extends Mage_Catalog_Block_Product_Abstract
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getResultCount()
+    public function getResultCount(): ?int
     {
         if (!$this->getData('result_count')) {
             $size = $this->_getProductCollection()->getSize();
             $this->setResultCount($size);
         }
-        return $this->getData('result_count');
+        $value = $this->getData('result_count');
+        return $value === null ? null : (int) $value;
     }
 
     public function getHeaderText(): bool|string

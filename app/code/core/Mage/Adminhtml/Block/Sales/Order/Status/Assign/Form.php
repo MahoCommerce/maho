@@ -18,8 +18,6 @@ class Mage_Adminhtml_Block_Sales_Order_Status_Assign_Form extends Mage_Adminhtml
 
     /**
      * Prepare form fields
-     *
-     * @return $this
      */
     #[\Override]
     protected function _prepareForm(): static

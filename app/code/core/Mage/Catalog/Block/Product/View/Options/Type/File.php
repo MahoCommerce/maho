@@ -10,12 +10,7 @@
 
 class Mage_Catalog_Block_Product_View_Options_Type_File extends Mage_Catalog_Block_Product_View_Options_Abstract
 {
-    /**
-     * Returns info of file
-     *
-     * @return \Maho\DataObject
-     */
-    public function getFileInfo()
+    public function getFileInfo(): ?Maho\DataObject
     {
         $info = $this->getProduct()->getPreconfiguredValues()->getData('options/' . $this->getOption()->getId());
         if (empty($info)) {

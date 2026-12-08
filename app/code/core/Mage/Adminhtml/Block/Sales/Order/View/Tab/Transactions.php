@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminhtml_Block_Sales_Transactions_Grid implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * Retrieve grid url
-     */
     #[\Override]
     public function getGridUrl(): string
     {
@@ -25,18 +22,12 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Transactions extends Mage_Adminh
         return $this->getUrl('*/sales_transactions/view', ['_current' => true, 'txn_id' => $item->getId()]);
     }
 
-    /**
-     * Retrieve tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('sales')->__('Transactions');
     }
 
-    /**
-     * Retrieve tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {

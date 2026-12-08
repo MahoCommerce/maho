@@ -123,18 +123,12 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $this->getStreet(4);
     }
 
-    /**
-     * @return string
-     */
-    public function getStreetFull()
+    public function getStreetFull(): ?string
     {
         return $this->getData('street');
     }
 
-    /**
-     * @param string $street
-     */
-    public function setStreetFull($street): static
+    public function setStreetFull(string $street): static
     {
         return $this->setStreet($street);
     }
@@ -178,17 +172,15 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Retrieve region name
-     *
-     * @return string
      */
-    public function getRegion()
+    public function getRegion(): ?string
     {
         $regionId = $this->getData('region_id');
         $region   = $this->getData('region');
 
         if ($regionId) {
-            if ($this->getRegionModel($regionId)->getCountryId() == $this->getCountryId()) {
-                $region = $this->getRegionModel($regionId)->getName();
+            if ($this->getRegionModel((int) $regionId)->getCountryId() == $this->getCountryId()) {
+                $region = $this->getRegionModel((int) $regionId)->getName();
                 $this->setData('region', $region);
             }
         }
@@ -196,13 +188,13 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         if (!empty($region) && is_string($region)) {
             $this->setData('region', $region);
         } elseif (!$regionId && is_numeric($region)) {
-            if ($this->getRegionModel($region)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region', $this->getRegionModel($region)->getName());
+            if ($this->getRegionModel((int) $region)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region', $this->getRegionModel((int) $region)->getName());
                 $this->setData('region_id', $region);
             }
         } elseif ($regionId && !$region) {
-            if ($this->getRegionModel($regionId)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region', $this->getRegionModel($regionId)->getName());
+            if ($this->getRegionModel((int) $regionId)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region', $this->getRegionModel((int) $regionId)->getName());
             }
         }
 
@@ -218,12 +210,12 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         $region   = $this->getData('region');
 
         if (!$regionId && is_numeric($region)) {
-            if ($this->getRegionModel($region)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region_code', $this->getRegionModel($region)->getCode());
+            if ($this->getRegionModel((int) $region)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region_code', $this->getRegionModel((int) $region)->getCode());
             }
         } elseif ($regionId) {
-            if ($this->getRegionModel($regionId)->getCountryId() == $this->getCountryId()) {
-                $this->setData('region_code', $this->getRegionModel($regionId)->getCode());
+            if ($this->getRegionModel((int) $regionId)->getCountryId() == $this->getCountryId()) {
+                $this->setData('region_code', $this->getRegionModel((int) $regionId)->getCode());
             }
         } elseif (is_string($region)) {
             $this->setData('region_code', $region);
@@ -249,10 +241,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * @return string
-     */
-    public function getCountry()
+    public function getCountry(): ?string
     {
         /*if ($this->getData('country_id') && !$this->getData('country')) {
             $this->setData('country', Mage::getModel('directory/country')
@@ -263,12 +252,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $country ?: $this->getData('country');
     }
 
-    /**
-     * Retrieve country model
-     *
-     * @return Mage_Directory_Model_Country
-     */
-    public function getCountryModel()
+    public function getCountryModel(): Mage_Directory_Model_Country
     {
         $countryId = (string) $this->getCountryId();
         self::$_countryModels[$countryId] ??= Mage::getModel('directory/country')
@@ -277,13 +261,7 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return self::$_countryModels[$countryId];
     }
 
-    /**
-     * Retrieve region model
-     *
-     * @param int|string|null $region
-     * @return Mage_Directory_Model_Region
-     */
-    public function getRegionModel($region = null)
+    public function getRegionModel(?int $region = null): Mage_Directory_Model_Region
     {
         $region ??= $this->getRegionId();
 
@@ -300,20 +278,12 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $this->getConfig()->getFormatByCode('html');
     }
 
-    /**
-     * @param bool $html
-     * @return string
-     */
-    public function getFormated($html = false)
+    public function getFormated(bool $html = false): ?string
     {
         return $this->format($html ? 'html' : 'text');
     }
 
-    /**
-     * @param string $type
-     * @return string|null
-     */
-    public function format($type)
+    public function format(?string $type): ?string
     {
         if (!($formatType = $this->getConfig()->getFormatByCode($type))
             || !$formatType->getRenderer()
@@ -448,11 +418,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
         return $errors;
     }
 
-    /**
-     * Add error
-     *
-     * @return $this
-     */
     public function addError(string $error): static
     {
         $this->_errors[] = $error;
@@ -460,8 +425,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve errors
-     *
      * @return list<string>
      */
     protected function _getErrors(): array
@@ -471,8 +434,6 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     /**
      * Reset errors array
-     *
-     * @return $this
      */
     protected function _resetErrors(): static
     {

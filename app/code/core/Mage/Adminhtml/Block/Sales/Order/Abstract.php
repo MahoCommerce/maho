@@ -13,10 +13,9 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
     /**
      * Retrieve available order
      *
-     * @return Mage_Sales_Model_Order
      * @throws Mage_Core_Exception
      */
-    public function getOrder()
+    public function getOrder(): ?Mage_Sales_Model_Order
     {
         if ($this->hasOrder()) {
             return $this->getData('order');
@@ -46,12 +45,7 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
         return $helper->displayPriceAttribute($this->getPriceDataObject(), $code, $strong, $separator);
     }
 
-    /**
-     * @param float $basePrice
-     * @param float $price
-     * @return string
-     */
-    public function displayPrices(?float $basePrice, ?float $price, false $strong = false, string $separator = '<br>')
+    public function displayPrices(?float $basePrice, ?float $price, false $strong = false, string $separator = '<br>'): string
     {
         /** @var Mage_Adminhtml_Helper_Sales $helper */
         $helper = $this->helper('adminhtml/sales');
@@ -80,10 +74,8 @@ class Mage_Adminhtml_Block_Sales_Order_Abstract extends Mage_Adminhtml_Block_Wid
 
     /**
      * Retrieve subtotal price include tax html formatted content
-     *
-     * @return string
      */
-    public function displayShippingPriceInclTax(Mage_Sales_Model_Order $order)
+    public function displayShippingPriceInclTax(Mage_Sales_Model_Order $order): string
     {
         $shipping = $order->getShippingInclTax();
         if ($shipping) {

@@ -157,7 +157,7 @@ class Maho_ApiPlatform_Model_Oauth_Token extends Mage_Core_Model_Abstract
     }
 
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->getId()) {
             $this->setData('created_at', Mage_Core_Model_Locale::nowUtc());

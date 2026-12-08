@@ -29,7 +29,7 @@ describe('stock_data keys that identify the stock item row', function () {
             }
 
             #[\Override]
-            public function save()
+            public function save(): static
             {
                 ++$this->saved;
                 return $this;

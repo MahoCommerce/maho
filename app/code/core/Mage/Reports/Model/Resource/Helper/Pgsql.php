@@ -6,6 +6,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
  */
@@ -29,12 +31,9 @@ class Mage_Reports_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_
      * PostgreSQL version using window functions instead of MySQL user variables
      *
      * @param string $type day|month|year
-     * @param string $column
-     * @param string $mainTable
-     * @param string $aggregationTable
      */
     #[\Override]
-    public function updateReportRatingPos($type, $column, $mainTable, $aggregationTable): static
+    public function updateReportRatingPos(string $type, string $column, string $mainTable, string $aggregationTable): static
     {
         $adapter = $this->_getWriteAdapter();
 

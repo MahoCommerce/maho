@@ -27,7 +27,7 @@ describe('Observer: Set Giftcard Price on Quote Item', function (): void {
         $existingProduct = $productCollection->getFirstItem();
 
         // Create a mock product that won't trigger stock validation
-        $product = new Maho\DataObject([
+        $product = Mage::getModel('catalog/product')->setData([
             'id' => $existingProduct->getId() ?: 1,
             'type_id' => 'giftcard',
             'is_super_mode' => false,

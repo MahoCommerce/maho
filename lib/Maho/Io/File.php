@@ -13,17 +13,13 @@ class File extends \Maho\Io
 {
     /**
      * Save initial working directory
-     *
-     * @var string
      */
-    protected $_iwd;
+    protected false|string|null $_iwd = null;
 
     /**
      * Use virtual current working directory for application integrity
-     *
-     * @var string
      */
-    protected $_cwd;
+    protected false|string|null $_cwd = null;
 
     /**
      * Used to grep ls() output
@@ -53,7 +49,7 @@ class File extends \Maho\Io
      *
      * @var resource|null
      */
-    protected $_streamHandler;
+    protected mixed $_streamHandler = null;
 
     /**
      * Stream mode filename
@@ -100,7 +96,7 @@ class File extends \Maho\Io
     {
         $writeableMode = preg_match('#^[wax]#i', $mode);
         if ($writeableMode && !is_writeable($this->_cwd)) {
-            throw new \Exception('Permission denied for write to ' . $this->getFilteredPath($this->_cwd));
+            throw new \Exception('Permission denied for write to ' . $this->getFilteredPath((string) $this->_cwd));
         }
         if ($writeableMode) {
             $this->_assertInsideCwd($fileName);
@@ -245,12 +241,7 @@ class File extends \Maho\Io
         return $stat;
     }
 
-    /**
-     * Retrieve stream methods exception
-     *
-     * @return \Exception
-     */
-    public function getStreamException()
+    public function getStreamException(): ?\Exception
     {
         return $this->_streamException;
     }
@@ -279,7 +270,6 @@ class File extends \Maho\Io
      * Used to set {@link _allowCreateFolders} value
      *
      * @access public
-     * @return $this
      */
     #[\Override]
     public function setAllowCreateFolders(bool $flag): static
@@ -451,11 +441,9 @@ class File extends \Maho\Io
     }
 
     /**
-     * Check source is valid
-     *
      * @param string|resource $src
      */
-    protected function _isValidSource($src): bool
+    protected function _isValidSource(mixed $src): bool
     {
         // In case of a string
         if (is_string($src)) {
@@ -504,10 +492,8 @@ class File extends \Maho\Io
 
     /**
      * Check source is file
-     *
-     * @param string $src
      */
-    protected function _checkSrcIsFile($src): bool
+    protected function _checkSrcIsFile(?string $src): bool
     {
         $result = false;
         if (is_string($src) && @is_readable($src) && is_file($src)) {
@@ -521,10 +507,8 @@ class File extends \Maho\Io
      * File put content wrapper
      *
      * @param string|resource $src
-     *
-     * @return int
      */
-    public function filePutContent(string $filename, $src): int|false
+    public function filePutContent(string $filename, mixed $src): int|false
     {
         if ($this->_cwd) {
             @chdir($this->_cwd);
@@ -584,7 +568,6 @@ class File extends \Maho\Io
     /**
      * Check and create if not exists folder
      *
-     * @param string $folder
      * @throws \Exception
      */
     public function checkAndCreateFolder(string|int|true $folder, int $mode = 0777): bool
@@ -637,8 +620,6 @@ class File extends \Maho\Io
 
     /**
      * Copy a file
-     *
-     * @param string $src
      */
     public function cp(string|false $src, string $dest): bool
     {
@@ -814,8 +795,6 @@ class File extends \Maho\Io
     }
 
     /**
-     * Get file owner
-     *
      * @access protected
      */
     protected function _getFileOwner(string $filename): string

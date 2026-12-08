@@ -22,11 +22,9 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
     /**
      * Filter collections by stores
      *
-     * @param mixed $store
-     * @param bool $withAdmin
-     * @return $this
+     * @param array<int|string>|Mage_Core_Model_Store|bool|int|string|null $store
      */
-    public function addStoreFilter($store, $withAdmin = true): static
+    public function addStoreFilter(array|Mage_Core_Model_Store|bool|int|string|null $store, ?bool $withAdmin = true): static
     {
         if (!is_array($store)) {
             $store = [Mage::app()->getStore($store)->getId()];
@@ -42,8 +40,6 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
 
     /**
      *  Add filter by catalog product Id
-     *
-     * @return $this
      */
     public function filterAllByProductId(int $productId): static
     {
@@ -56,8 +52,6 @@ class Mage_Core_Model_Resource_Url_Rewrite_Collection extends Mage_Core_Model_Re
 
     /**
      * Add filter by all catalog category
-     *
-     * @return $this
      */
     public function filterAllByCategory(): static
     {

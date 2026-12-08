@@ -20,7 +20,6 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
     /**
      * Add Link elements to head
      *
-     * @return $this
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]
@@ -73,18 +72,14 @@ class Mage_Rss_Block_List extends Mage_Core_Block_Template
     }
 
     /**
-     * @return int
      * @throws Mage_Core_Model_Store_Exception
      */
-    public function getCurrentStoreId()
+    public function getCurrentStoreId(): ?int
     {
         return Mage::app()->getStore()->getId();
     }
 
-    /**
-     * @return int
-     */
-    public function getCurrentCustomerGroupId()
+    public function getCurrentCustomerGroupId(): int
     {
         return Mage::getSingleton('customer/session')->getCustomerGroupId();
     }

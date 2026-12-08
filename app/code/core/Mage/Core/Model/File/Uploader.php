@@ -53,13 +53,11 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
      * original or new file name (if specified).
      * Added file name length validation.
      *
-     * @param string $destinationFolder
-     * @param string|null $newFileName
      * @return array<string, string|int>|false
      * @throws Exception
      */
     #[\Override]
-    public function save($destinationFolder, $newFileName = null): array|false
+    public function save(string $destinationFolder, ?string $newFileName = null): array|false
     {
         $this->_checkFileNameLength($newFileName);
         return parent::save($destinationFolder, $newFileName);

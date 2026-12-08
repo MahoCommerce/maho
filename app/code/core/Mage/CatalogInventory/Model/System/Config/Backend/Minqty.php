@@ -14,8 +14,6 @@ class Mage_CatalogInventory_Model_System_Config_Backend_Minqty extends Mage_Core
 {
     /**
      * Validate minimum product qty value
-     *
-     * @return $this
      */
     #[\Override]
     protected function _beforeSave(): static

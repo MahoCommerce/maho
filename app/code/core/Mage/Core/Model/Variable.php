@@ -37,23 +37,12 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
         $this->_init('core/variable');
     }
 
-    /**
-     * Setter
-     *
-     * @param int $storeId
-     * @return $this
-     */
-    public function setStoreId($storeId): static
+    public function setStoreId(int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
     }
 
-    /**
-     * Getter
-     *
-     * @return int
-     */
     public function getStoreId(): ?int
     {
         return $this->_storeId;
@@ -61,11 +50,8 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
 
     /**
      * Load variable by code
-     *
-     * @param string $code
-     * @return $this
      */
-    public function loadByCode($code): static
+    public function loadByCode(?string $code): static
     {
         $this->getResource()->loadByCode($this, $code);
         // isCodeAllowed() compares the code with the original data, as after load()
@@ -75,11 +61,8 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
 
     /**
      * Return variable value depend on given type
-     *
-     * @param string $type
-     * @return string
      */
-    public function getValue($type = null)
+    public function getValue(?string $type = null): ?string
     {
         $type ??= self::TYPE_HTML;
         if ($type == self::TYPE_TEXT || !(strlen((string) $this->getData('html_value')))) {
@@ -120,7 +103,7 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
      * @throws Mage_Core_Exception_Input when the code is new or changed and is not a valid variable code
      */
     #[\Override]
-    protected function _beforeSave()
+    protected function _beforeSave(): static
     {
         if (!$this->isCodeAllowed()) {
             new Mage_Core_Exception_Input()->addError('code', $this->getInvalidCodeMessage())->throwIfErrors();
@@ -150,8 +133,6 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve variables option array
-     *
      * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */
     public function getVariablesOptionArray(bool $withGroup = false): array
