@@ -122,8 +122,6 @@ class Mage_Api2_Model_Acl_Filter_Attribute_ResourcePermission implements Mage_Ap
     }
 
     /**
-     * Set filter value
-     *
      * Set user type
      *
      * @param string $userType

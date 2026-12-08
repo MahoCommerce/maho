@@ -21,9 +21,6 @@ class Mage_Directory_Model_Resource_Country_Format_Collection extends Mage_Core_
         $this->_init('directory/country_format');
     }
 
-    /**
-     * Set country filter
-     */
     public function setCountryFilter(Mage_Directory_Model_Country|string $country): static
     {
         if ($country instanceof Mage_Directory_Model_Country) {

@@ -26,9 +26,6 @@ class Mage_Adminhtml_Block_Tag_Customer_Grid extends Mage_Adminhtml_Block_Widget
         $this->setUseAjax();
     }
 
-    /**
-     * Retrieves Grid Url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

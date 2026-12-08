@@ -67,8 +67,6 @@ class Mage_CatalogSearch_Model_Resource_Helper_Pgsql extends Mage_Eav_Model_Reso
     }
 
     /**
-     * Get field expression for order by
-     *
      * PostgreSQL doesn't have FIELD() function, use CASE WHEN instead
      *
      * @param list<int> $orderedIds the IDs, in the order of the result

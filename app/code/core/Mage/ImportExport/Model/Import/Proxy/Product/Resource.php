@@ -12,17 +12,11 @@ declare(strict_types=1);
 
 class Mage_ImportExport_Model_Import_Proxy_Product_Resource extends Mage_Catalog_Model_Resource_Product
 {
-    /**
-     * Product to category table.
-     */
     public function getProductCategoryTable(): ?string
     {
         return $this->_productCategoryTable;
     }
 
-    /**
-     * Product to website table.
-     */
     public function getProductWebsiteTable(): ?string
     {
         return $this->_productWebsiteTable;

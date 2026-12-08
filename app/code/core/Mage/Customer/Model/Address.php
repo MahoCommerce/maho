@@ -119,9 +119,6 @@ class Mage_Customer_Model_Address extends Mage_Customer_Model_Address_Abstract
         return $this->_getResource()->getEntityType();
     }
 
-    /**
-     * Return Entity Type ID
-     */
     public function getEntityTypeId(): ?int
     {
         $entityTypeId = $this->getData('entity_type_id');

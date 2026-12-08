@@ -20,9 +20,6 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
      */
     protected ?Mage_Catalog_Model_Product_Option $_option = null;
 
-    /**
-     * Set Product object
-     */
     #[\Override]
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -30,26 +27,17 @@ abstract class Mage_Catalog_Block_Product_View_Options_Abstract extends Mage_Cor
         return $this;
     }
 
-    /**
-     * Retrieve Product object
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return $this->_product;
     }
 
-    /**
-     * Set option
-     */
     public function setOption(Mage_Catalog_Model_Product_Option $option): Mage_Catalog_Block_Product_View_Options_Abstract
     {
         $this->_option = $option;
         return $this;
     }
 
-    /**
-     * Get option
-     */
     public function getOption(): ?Mage_Catalog_Model_Product_Option
     {
         return $this->_option;

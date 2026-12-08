@@ -76,9 +76,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
         return $this;
     }
 
-    /**
-     * Create wishlist item collection
-     */
     protected function _createWishlistItemCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         return $this->_getWishlist()->getItemsCollection();
@@ -99,9 +96,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
         return $this->_collection;
     }
 
-    /**
-     * Retrieve wishlist instance
-     */
     public function getWishlistInstance(): Mage_Wishlist_Model_Wishlist
     {
         return $this->_getWishlist();
@@ -207,9 +201,6 @@ abstract class Mage_Wishlist_Block_Abstract extends Mage_Catalog_Block_Product_A
         return $qty;
     }
 
-    /**
-     * Check is the wishlist has items
-     */
     public function hasWishlistItems(): bool
     {
         return $this->getWishlistItemsCount() > 0;

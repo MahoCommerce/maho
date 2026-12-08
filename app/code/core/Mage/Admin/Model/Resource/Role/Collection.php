@@ -31,9 +31,6 @@ class Mage_Admin_Model_Resource_Role_Collection extends Mage_Core_Model_Resource
         return $this;
     }
 
-    /**
-     * Set roles filter
-     */
     public function setRolesFilter(): static
     {
         $this->addFieldToFilter('role_type', 'G');

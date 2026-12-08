@@ -26,9 +26,6 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
         $this->_init('admin/roles');
     }
 
-    /**
-     * Retrieve users collection
-     */
     public function getUsersCollection(): Mage_Admin_Model_Resource_Roles_User_Collection
     {
         return Mage::getResourceModel('admin/roles_user_collection');
@@ -63,8 +60,6 @@ class Mage_Admin_Model_Roles extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return users for role
-     *
      * @return list<int>
      */
     public function getRoleUsers(): array

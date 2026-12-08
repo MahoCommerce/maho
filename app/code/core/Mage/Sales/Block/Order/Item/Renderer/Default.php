@@ -125,9 +125,6 @@ class Mage_Sales_Block_Order_Item_Renderer_Default extends Mage_Core_Block_Templ
         return $this->getItem()->getSku();
     }
 
-    /**
-     * Return product additional information block
-     */
     public function getProductAdditionalInformationBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getLayout()->getBlock('additional.product.info');

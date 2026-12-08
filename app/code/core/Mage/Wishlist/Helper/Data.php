@@ -38,9 +38,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
      */
     protected ?Mage_Wishlist_Model_Resource_Item_Collection $_wishlistItemCollection = null;
 
-    /**
-     * Retrieve customer session
-     */
     protected function _getCustomerSession(): Mage_Customer_Model_Session
     {
         return Mage::getSingleton('customer/session');
@@ -62,17 +59,11 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->getCustomer();
     }
 
-    /**
-     * Set current customer
-     */
     public function setCustomer(Mage_Customer_Model_Customer $customer): void
     {
         $this->_currentCustomer = $customer;
     }
 
-    /**
-     * Retrieve current customer
-     */
     public function getCustomer(): ?Mage_Customer_Model_Customer
     {
         if (!$this->_currentCustomer && $this->_getCustomerSession()->isLoggedIn()) {
@@ -125,17 +116,11 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_getCustomerSession()->getWishlistItemCount();
     }
 
-    /**
-     * Create wishlist item collection
-     */
     protected function _createWishlistItemCollection(): \Mage_Wishlist_Model_Resource_Item_Collection
     {
         return $this->getWishlist()->getItemsCollection();
     }
 
-    /**
-     * Retrieve wishlist items collection
-     */
     public function getWishlistItemCollection(): Mage_Wishlist_Model_Resource_Item_Collection
     {
         $this->_wishlistItemCollection ??= $this->_createWishlistItemCollection();
@@ -296,9 +281,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->isAllow() && $this->getCustomer();
     }
 
-    /**
-     * Retrieve customer name
-     */
     public function getCustomerName(): ?string
     {
         $customer = $this->_getCurrentCustomer();
@@ -308,9 +290,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         return null;
     }
 
-    /**
-     * Retrieve RSS URL
-     */
     public function getRssUrl(?int $wishlistId = null): string
     {
         $params = [];
@@ -331,9 +310,6 @@ class Mage_Wishlist_Helper_Data extends Mage_Core_Helper_Abstract
         );
     }
 
-    /**
-     * Is allow RSS
-     */
     public function isRssAllow(): bool
     {
         return Mage::getStoreConfigFlag('rss/wishlist/active');

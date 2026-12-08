@@ -106,8 +106,6 @@ class Mage_CatalogIndex_Model_Resource_Aggregation extends Mage_Core_Model_Resou
     }
 
     /**
-     * Clear data in cache
-     *
      * @param list<string> $tags
      */
     public function clearCacheData(array $tags, ?int $storeId): static

@@ -221,9 +221,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this->_additionalPriceExpression;
     }
 
-    /**
-     * Get currency rate
-     */
     public function getCurrencyRate(): float
     {
         return Mage::app()->getStore($this->getStoreId())->getCurrentCurrencyRate();
@@ -439,9 +436,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Retrieve max value by attribute
-     */
     public function getMaxAttributeValue(string $attribute): string|int|float|null
     {
         $select        = clone $this->getSelect();
@@ -608,9 +602,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $countSelect;
     }
 
-    /**
-     * Prepare statistics data
-     */
     protected function _prepareStatisticsData(): static
     {
         $select = clone $this->getSelect();
@@ -638,17 +629,11 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Retrieve clear select
-     */
     protected function _getClearSelect(): Maho\Db\Select
     {
         return $this->_buildClearSelect();
     }
 
-    /**
-     * Build clear select
-     */
     protected function _buildClearSelect(?Maho\Db\Select $select = null): Maho\Db\Select
     {
         $select ??= clone $this->getSelect();
@@ -907,8 +892,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     /**
-     * Retrieve all ids
-     *
      * @return list<int>
      */
     public function getAllIdsCache(bool $resetCache = false): array
@@ -927,8 +910,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     /**
-     * Set all ids
-     *
      * @param list<int> $value
      */
     public function setAllIdsCache(array $value): static
@@ -1171,9 +1152,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Prepare limitation filters
-     */
     protected function _prepareProductLimitationFilters(): static
     {
         if (isset($this->_productLimitationFilters['visibility'])
@@ -1198,9 +1176,6 @@ class Mage_Catalog_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Join website product limitation
-     */
     protected function _productLimitationJoinWebsite(): static
     {
         $joinWebsite = false;

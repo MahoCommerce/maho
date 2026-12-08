@@ -112,8 +112,6 @@ class Mage_Eav_Model_Resource_Form_Fieldset extends Mage_Core_Model_Resource_Db_
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Eav_Model_Form_Fieldset $object
      */
     #[\Override]

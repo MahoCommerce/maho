@@ -227,9 +227,6 @@ class Maho_OpenTelemetry_Model_Span
         $this->_tracer?->popSpan($this);
     }
 
-    /**
-     * Get the trace ID
-     */
     public function getTraceId(): string
     {
         if ($this->_sdkSpan) {
@@ -243,9 +240,6 @@ class Maho_OpenTelemetry_Model_Span
         return '';
     }
 
-    /**
-     * Get the span ID
-     */
     public function getSpanId(): string
     {
         if ($this->_sdkSpan) {

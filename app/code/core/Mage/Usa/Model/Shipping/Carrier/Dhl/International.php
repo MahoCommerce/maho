@@ -197,9 +197,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         return $result;
     }
 
-    /**
-     * Set Free Method Request
-     */
     #[\Override]
     protected function _setFreeMethodRequest(string $freeMethod): void
     {
@@ -610,9 +607,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         return $fullItems;
     }
 
-    /**
-     * Make pieces
-     */
     protected function _makePieces(SimpleXMLElement $nodeBkgDetails): void
     {
         $nodePieces = $nodeBkgDetails->addChild('Pieces', '', '');
@@ -772,9 +766,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         return $response->getContent();
     }
 
-    /**
-     * Build quotes request XML object
-     */
     protected function _buildQuotesRequestXml(): \SimpleXMLElement
     {
         $rawRequest = $this->_rawRequest;
@@ -1088,9 +1079,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         ];
     }
 
-    /**
-     * Map request to shipment
-     */
     protected function _mapRequestToShipment(\Maho\DataObject $request): void
     {
         $request->setOrigCountryId($request->getShipperAddressCountryCode());
@@ -1427,7 +1415,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     }
 
     /**
-     * Get tracking
      * @param array<string>|string|null $trackings
      */
     public function getTracking(array|string|null $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
@@ -1513,8 +1500,6 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     }
 
     /**
-     * Parse xml tracking response
-     *
      * @param array<string> $trackings
      */
     protected function _parseXmlTrackingResponse(array $trackings, string $response): void

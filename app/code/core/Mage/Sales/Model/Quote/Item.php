@@ -566,9 +566,6 @@ class Mage_Sales_Model_Quote_Item extends Mage_Sales_Model_Quote_Item_Abstract
         return $this->_getResource()->hasDataChanged($this);
     }
 
-    /**
-     * Save item options
-     */
     protected function _saveItemOptions(): static
     {
         foreach ($this->_options as $index => $option) {

@@ -140,9 +140,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         return $this->_isValidate;
     }
 
-    /**
-     * Retrieve quote item
-     */
     protected function _getQuoteItem(int|Mage_Sales_Model_Quote_Item $item): ?Mage_Sales_Model_Quote_Item
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item) {
@@ -189,9 +186,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         return $this;
     }
 
-    /**
-     * Quote saving
-     */
     #[\Override]
     public function saveQuote(): static
     {
@@ -227,9 +221,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         return $this->_quote;
     }
 
-    /**
-     * Set quote object
-     */
     #[\Override]
     public function setQuote(Mage_Sales_Model_Quote $quote): static
     {
@@ -734,9 +725,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         return $this;
     }
 
-    /**
-     * Remove quote item
-     */
     public function removeQuoteItem(int $item): static
     {
         $this->getQuote()->removeItem($item);
@@ -1009,8 +997,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
     }
 
     /**
-     * Assign options to item
-     *
      * @param array{options: array<string>, additional_options: list<array{label: string, value: string}>} $options
      */
     protected function _assignOptionsToItem(Mage_Sales_Model_Quote_Item $item, array $options): static
@@ -1588,9 +1574,6 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
         return $this;
     }
 
-    /**
-     * Retrieve new customer email
-     */
     protected function _getNewCustomerEmail(Mage_Customer_Model_Customer $customer): ?string
     {
         $email = $this->getData('account/email');

@@ -20,8 +20,6 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Sales_Model_Quote $object
      */
     #[\Override]
@@ -101,9 +99,6 @@ class Mage_Sales_Model_Resource_Quote extends Mage_Sales_Model_Resource_Abstract
         return $this;
     }
 
-    /**
-     * Get reserved order id
-     */
     public function getReservedOrderId(Mage_Sales_Model_Quote $quote): false|string
     {
         $storeId = (int) $quote->getStoreId();

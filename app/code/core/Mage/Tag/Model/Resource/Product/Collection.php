@@ -82,9 +82,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
         return $this;
     }
 
-    /**
-     * Add group by tag
-     */
     public function addGroupByTag(): static
     {
         $this->getSelect()->group('relation.tag_relation_id');
@@ -160,9 +157,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
         return $this;
     }
 
-    /**
-     * Add Popularity
-     */
     public function addPopularity(?int $tagId, ?int $storeId = null): static
     {
         $tagRelationTable = $this->getTable('tag/relation');
@@ -196,8 +190,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
     }
 
     /**
-     * Add Popularity Filter
-     *
      * @param array<string, int>|array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|int|null $condition
      */
     public function addPopularityFilter(array|int|null $condition): static
@@ -238,9 +230,6 @@ class Mage_Tag_Model_Resource_Product_Collection extends Mage_Catalog_Model_Reso
         return $this;
     }
 
-    /**
-     * Add Product Tags
-     */
     public function addProductTags(?int $storeId = null): static
     {
         foreach ($this->getItems() as $item) {

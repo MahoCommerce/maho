@@ -42,9 +42,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail extends Mage_Adminhtml_Bloc
         }
     }
 
-    /**
-     * Retrieve header text
-     */
     #[\Override]
     public function getHeaderText(): string
     {

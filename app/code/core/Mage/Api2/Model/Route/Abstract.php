@@ -46,8 +46,6 @@ abstract class Mage_Api2_Model_Route_Abstract extends Mage_Api2_Model_Route_Base
     }
 
     /**
-     * Retrieve argument value
-     *
      * @param string $name argument name
      * @param array<string, mixed> $arguments
      */

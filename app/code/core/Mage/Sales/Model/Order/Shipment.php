@@ -123,18 +123,12 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
         return $this->_order->setHistoryEntityName(self::HISTORY_ENTITY_NAME);
     }
 
-    /**
-     * Retrieve billing address
-     */
     #[\Override]
     public function getBillingAddress(): ?Mage_Sales_Model_Order_Address
     {
         return $this->getOrder()->getBillingAddress();
     }
 
-    /**
-     * Retrieve shipping address
-     */
     #[\Override]
     public function getShippingAddress(): ?Mage_Sales_Model_Order_Address
     {
@@ -596,8 +590,6 @@ class Mage_Sales_Model_Order_Shipment extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Set shipping label
-     *
      * @param ?string $label   label representation (image or pdf file)
      */
     public function setShippingLabel(?string $label): static

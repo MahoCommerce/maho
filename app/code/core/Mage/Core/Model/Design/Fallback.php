@@ -39,9 +39,6 @@ class Mage_Core_Model_Design_Fallback
         $this->_config = $params['config'] ?? Mage::getModel('core/design_config');
     }
 
-    /**
-     * Retrieve store
-     */
     public function getStore(): ?Mage_Core_Model_Store
     {
         return $this->_store ?? Mage::app()->getStore();
@@ -58,8 +55,6 @@ class Mage_Core_Model_Design_Fallback
     }
 
     /**
-     * Get fallback scheme
-     *
      * @return FallbackScheme
      */
     public function getFallbackScheme(string $area, string $package, string $theme): array

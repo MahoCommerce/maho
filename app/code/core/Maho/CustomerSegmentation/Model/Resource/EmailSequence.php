@@ -84,8 +84,6 @@ class Maho_CustomerSegmentation_Model_Resource_EmailSequence extends Mage_Core_M
     }
 
     /**
-     * Get active sequences for a segment
-     *
      * @return list<array<string, DbValue>>
      */
     public function getActiveSequencesForSegment(int $segmentId): array

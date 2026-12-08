@@ -178,8 +178,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Retrieve request object
-     *
      * @throws Exception
      */
     public function getRequest(): ?Mage_Core_Controller_Request_Http
@@ -193,34 +191,22 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this->_request;
     }
 
-    /**
-     * Retrieve parent block
-     */
     public function getParentBlock(): ?self
     {
         return $this->_parentBlock;
     }
 
-    /**
-     * Set parent block
-     */
     public function setParentBlock(Mage_Core_Block_Abstract $block): static
     {
         $this->_parentBlock = $block;
         return $this;
     }
 
-    /**
-     * Retrieve current action object
-     */
     public function getAction(): ?Mage_Core_Controller_Varien_Action
     {
         return $this->_getApp()->getFrontController()->getAction();
     }
 
-    /**
-     * Set layout object
-     */
     public function setLayout(Mage_Core_Model_Layout $layout): static
     {
         $this->_layout = $layout;
@@ -242,9 +228,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * Retrieve layout object
-     */
     public function getLayout(): ?Mage_Core_Model_Layout
     {
         return $this->_layout;
@@ -284,17 +267,11 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * Returns block alias
-     */
     public function getBlockAlias(): string
     {
         return $this->_alias;
     }
 
-    /**
-     * Set block alias
-     */
     public function setBlockAlias(string $alias): static
     {
         $this->_alias = $alias;
@@ -534,9 +511,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
      */
     protected function _beforeChildToHtml(string $name, ?Mage_Core_Block_Abstract $child): void {}
 
-    /**
-     * Retrieve block html
-     */
     public function getBlockHtml(string $name): string
     {
         $layout = $this->getLayout() ?? $this->getAction()->getLayout();
@@ -871,9 +845,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return Mage::getDesign()->getSkinUrl($file, $params);
     }
 
-    /**
-     * Retrieve messages block
-     */
     public function getMessagesBlock(): false|Mage_Core_Block_Messages
     {
         if (is_null($this->_messagesBlock)) {
@@ -882,9 +853,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this->_messagesBlock;
     }
 
-    /**
-     * Set messages block
-     */
     public function setMessagesBlock(Mage_Core_Block_Messages $block): static
     {
         $this->_messagesBlock = $block;
@@ -985,17 +953,11 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $module;
     }
 
-    /**
-     * Helper getter for translations
-     */
     public function getTranslationHelper(): Mage_Core_Helper_Abstract
     {
         return $this->_translationHelper ?? $this->helper('core');
     }
 
-    /**
-     * Helper setter for translations
-     */
     public function setTranslationHelper(false|Mage_Core_Helper_Abstract $helper): static
     {
         if ($helper instanceof Mage_Core_Helper_Abstract) {
@@ -1299,9 +1261,6 @@ abstract class Mage_Core_Block_Abstract extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * Get cache key for tags
-     */
     protected function _getTagsCacheKey(?string $cacheKey = null): string
     {
         $cacheKey = empty($cacheKey) ? $this->getCacheKey() : $cacheKey;

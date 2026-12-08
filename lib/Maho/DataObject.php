@@ -146,26 +146,18 @@ class DataObject implements ArrayAccess, JsonSerializable
         return $this->_hasDataChanges;
     }
 
-    /**
-     * set name of object id field
-     */
     public function setIdFieldName(?string $name): static
     {
         $this->_idFieldName = $name;
         return $this;
     }
 
-    /**
-     * Retrieve name of object id field
-     */
     public function getIdFieldName(): ?string
     {
         return $this->_idFieldName;
     }
 
     /**
-     * Retrieve object id
-     *
      * @return int|string|null
      */
     public function getId(): mixed
@@ -190,8 +182,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Add data to the object.
-     *
      * Retains previous data in the object.
      *
      * @param array<array-key, mixed> $arr
@@ -232,8 +222,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Unset data from the object.
-     *
      * $key can be a string only. Array will be ignored.
      */
     public function unsetData(false|string|null $key = null): static
@@ -269,8 +257,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Object data getter
-     *
      * If $key is not defined will return all the data as an array.
      * Otherwise, it will return value of the element specified by $key.
      * It is possible to use keys like a/b/c for access nested array data
@@ -310,8 +296,6 @@ class DataObject implements ArrayAccess, JsonSerializable
     }
 
     /**
-     * Get object data by path
-     *
      * Method consider the path as chain of keys: a/b/c => ['a']['b']['c']
      */
     public function getDataByPath(string $path): mixed

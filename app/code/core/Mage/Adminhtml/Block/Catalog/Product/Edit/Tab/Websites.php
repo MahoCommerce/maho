@@ -35,9 +35,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Websites extends Mage_Adminh
         return $this->getProduct()->getStoreId();
     }
 
-    /**
-     * Get ID of current product
-     */
     public function getProductId(): ?int
     {
         $id = $this->getProduct()->getId();

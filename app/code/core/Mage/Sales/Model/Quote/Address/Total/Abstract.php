@@ -50,9 +50,6 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
         return $this->_code;
     }
 
-    /**
-     * Label getter
-     */
     public function getLabel(): string
     {
         return '';

@@ -32,8 +32,6 @@ class Mage_Core_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Retrieve variable data by code
-     *
      * @return array<string, DbValue>|false
      */
     public function getVariableByCode(string $code, bool $withValue = false, ?int $storeId = 0): array|false

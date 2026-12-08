@@ -18,9 +18,6 @@ class Mage_Api2_Model_Router
      */
     protected array $_routes = [];
 
-    /**
-     * Set routes
-     */
     public function setRoutes(array $routes): static
     {
         $this->_routes = $routes;
@@ -28,9 +25,6 @@ class Mage_Api2_Model_Router
         return $this;
     }
 
-    /**
-     * Get routes
-     */
     public function getRoutes(): array
     {
         return $this->_routes;

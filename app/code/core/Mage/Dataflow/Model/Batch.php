@@ -75,9 +75,6 @@ class Mage_Dataflow_Model_Batch extends Mage_Core_Model_Abstract
         unset($fieldName, $row);
     }
 
-    /**
-     * Retrieve Io Adapter
-     */
     public function getIoAdapter(): Mage_Dataflow_Model_Batch_Io
     {
         if (is_null($this->_ioAdapter)) {

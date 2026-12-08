@@ -48,9 +48,6 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
         return parent::_beforeSave();
     }
 
-    /**
-     * Retrieve flag data
-     */
     public function getFlagData(): mixed
     {
         if ($this->hasFlagData()) {
@@ -59,9 +56,6 @@ class Mage_Core_Model_Flag extends Mage_Core_Model_Abstract
         return null;
     }
 
-    /**
-     * Set flag data
-     */
     public function setFlagData(mixed $value): static
     {
         return $this->setData('flag_data', Mage::helper('core')->jsonEncode($value));

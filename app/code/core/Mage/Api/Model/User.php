@@ -116,9 +116,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Check is user role exists
-     */
     public function roleUserExists(): bool
     {
         $result = $this->_getResource()->roleUserExists($this);
@@ -270,9 +267,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
         return $this->getResource()->hasAssigned2Role($user);
     }
 
-    /**
-     * Retrieve encoded api key
-     */
     protected function _getEncodedApiKey(#[\SensitiveParameter] string $apiKey): string
     {
         return Mage::helper('core')->getHashPassword($apiKey);
@@ -336,9 +330,6 @@ class Mage_Api_Model_User extends Mage_Core_Model_Abstract
         return (array) $errors;
     }
 
-    /**
-     * Get min customer password length
-     */
     protected function _getMinCustomerPasswordLength(): int
     {
         return Mage::getSingleton('customer/customer')->getMinPasswordLength();

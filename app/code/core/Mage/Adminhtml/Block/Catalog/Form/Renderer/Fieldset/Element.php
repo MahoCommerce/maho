@@ -147,9 +147,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
         return $html;
     }
 
-    /**
-     * Retrieve element label html
-     */
     public function getElementLabelHtml(): string
     {
         $element = $this->getElement();
@@ -160,9 +157,6 @@ class Mage_Adminhtml_Block_Catalog_Form_Renderer_Fieldset_Element extends Mage_A
         return $element->getLabelHtml();
     }
 
-    /**
-     * Retrieve element html
-     */
     public function getElementHtml(): string
     {
         return $this->getElement()->getElementHtml();

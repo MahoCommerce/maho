@@ -74,9 +74,6 @@ class Checkboxes extends AbstractElement
         return $values;
     }
 
-    /**
-     * Retrieve HTML
-     */
     #[\Override]
     public function getElementHtml(): string
     {

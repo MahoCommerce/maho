@@ -280,9 +280,6 @@ class Mage_Catalog_Model_Product_Type_Price
         return (string) Mage::app()->getStore()->formatPrice($product->getFinalPrice());
     }
 
-    /**
-     * Apply options price
-     */
     protected function _applyOptionsPrice(Mage_Catalog_Model_Product $product, ?float $qty, ?float $finalPrice): float
     {
         if ($optionIds = $product->getCustomOption('option_ids')) {

@@ -64,8 +64,6 @@ class Mage_Sales_Block_Order_Info extends Mage_Core_Block_Template
     }
 
     /**
-     * Remove a link
-     *
      * @param string $name of the link
      */
     public function removeLink(string $name): static

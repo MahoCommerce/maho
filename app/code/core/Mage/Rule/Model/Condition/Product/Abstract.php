@@ -135,8 +135,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
     }
 
     /**
-     * Add special attributes
-     *
      * @param array<string, string> $attributes
      */
     protected function _addSpecialAttributes(array &$attributes): void
@@ -146,9 +144,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         $attributes['type_id'] = Mage::helper('catalog')->__('Product Type');
     }
 
-    /**
-     * Load attribute options
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -239,8 +234,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
     }
 
     /**
-     * Retrieve value options
-     *
      * @return array<int|string, string>|null
      */
     #[\Override]
@@ -251,8 +244,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
     }
 
     /**
-     * Retrieve select option values
-     *
      * @return list<ValueSelectOption>
      */
     #[\Override]
@@ -262,9 +253,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         return $this->getData('value_select_options') ?? [];
     }
 
-    /**
-     * Retrieve after element HTML
-     */
     #[\Override]
     public function getValueAfterElementHtml(): string
     {
@@ -282,9 +270,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         return $html;
     }
 
-    /**
-     * Retrieve attribute element
-     */
     #[\Override]
     public function getAttributeElement(): \Maho\Data\Form\Element\AbstractElement
     {
@@ -293,9 +278,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         return $element;
     }
 
-    /**
-     * Collect validated attributes
-     */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
@@ -314,9 +296,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         return $this;
     }
 
-    /**
-     * Retrieve input type
-     */
     #[\Override]
     public function getInputType(): string
     {
@@ -341,9 +320,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         };
     }
 
-    /**
-     * Retrieve value element type
-     */
     #[\Override]
     public function getValueElementType(): string
     {
@@ -364,9 +340,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         };
     }
 
-    /**
-     * Retrieve value element chooser URL
-     */
     #[\Override]
     public function getValueElementChooserUrl(): string
     {
@@ -384,9 +357,6 @@ abstract class Mage_Rule_Model_Condition_Product_Abstract extends Mage_Rule_Mode
         return $url !== false ? Mage::helper('adminhtml')->getUrl($url) : '';
     }
 
-    /**
-     * Retrieve Explicit Apply
-     */
     #[\Override]
     public function getExplicitApply(): bool
     {

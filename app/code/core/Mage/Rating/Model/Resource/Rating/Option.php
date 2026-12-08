@@ -68,9 +68,6 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
         $this->_ratingStoreTable    = $this->getTable('rating/rating_store');
     }
 
-    /**
-     * Add vote
-     */
     public function addVote(Mage_Rating_Model_Rating_Option $option): static
     {
         $adapter = $this->_getWriteAdapter();
@@ -121,9 +118,6 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
         $this->aggregateEntityByRatingId($vote->getRatingId(), $vote->getEntityPkValue());
     }
 
-    /**
-     * Aggregate entity by rating id
-     */
     public function aggregateEntityByRatingId(int $ratingId, int $entityPkValue): void
     {
         $readAdapter  = $this->_getReadAdapter();

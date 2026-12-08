@@ -222,9 +222,6 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
         return $this;
     }
 
-    /**
-     * Retrieves total reviews
-     */
     public function getTotalReviews(?int $entityPkValue, bool $approvedOnly = false, ?int $storeId = 0): ?string
     {
         $adapter = $this->_getReadAdapter();
@@ -252,9 +249,6 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
         return $adapter->fetchOne($select, $bind);
     }
 
-    /**
-     * Aggregate
-     */
     public function aggregate(Mage_Core_Model_Abstract $object): void
     {
         $readAdapter  = $this->_getReadAdapter();

@@ -460,9 +460,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         return $this->_blocks[$name] ?? false;
     }
 
-    /**
-     * Add a block to output
-     */
     public function addOutputBlock(string $blockName, string $method = 'toHtml'): static
     {
         //$this->_output[] = array($blockName, $method);
@@ -491,9 +488,6 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         return $out;
     }
 
-    /**
-     * Retrieve messages block
-     */
     public function getMessagesBlock(): \Mage_Core_Block_Messages
     {
         $block = $this->getBlock('messages');

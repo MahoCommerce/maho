@@ -10,9 +10,6 @@
 
 class Mage_SalesRule_Model_Rule_Condition_Product extends Mage_Rule_Model_Condition_Product_Abstract
 {
-    /**
-     * Add special attributes
-     */
     #[\Override]
     protected function _addSpecialAttributes(array &$attributes): void
     {

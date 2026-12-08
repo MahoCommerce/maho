@@ -306,9 +306,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Process all events of the collection
-     */
     protected function _processEventsCollection(
         Mage_Index_Model_Resource_Event_Collection $eventsCollection,
         bool $skipUnmatched = true,
@@ -431,9 +428,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Returns Process lock name
-     */
     public function getProcessLockName(): string
     {
         return 'index_process_' . $this->getId();
@@ -634,9 +628,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Get unprocessed events collection
-     */
     public function getUnprocessedEventsCollection(): Mage_Index_Model_Resource_Event_Collection
     {
         /** @var Mage_Index_Model_Resource_Event_Collection $eventsCollection */

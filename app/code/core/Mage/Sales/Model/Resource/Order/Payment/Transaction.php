@@ -96,9 +96,6 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
         $this->_afterLoad($transaction);
     }
 
-    /**
-     * Retrieve order website id
-     */
     public function getOrderWebsiteId(int $orderId): ?string
     {
         $adapter = $this->_getReadAdapter();

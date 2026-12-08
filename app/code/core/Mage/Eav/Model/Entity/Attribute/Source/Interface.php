@@ -22,8 +22,6 @@ declare(strict_types=1);
 interface Mage_Eav_Model_Entity_Attribute_Source_Interface
 {
     /**
-     * Retrieve all options
-     *
      * @param bool $withEmpty Add an empty option first
      * @param bool $defaultValues Use the admin values instead of the labels of the current store
      * @return list<SourceOption>
@@ -31,8 +29,6 @@ interface Mage_Eav_Model_Entity_Attribute_Source_Interface
     public function getAllOptions(bool $withEmpty = true, bool $defaultValues = false): array;
 
     /**
-     * Retrieve Option value text
-     *
      * @return string|list<string>|false
      */
     public function getOptionText(int|string|null $value): array|string|false;

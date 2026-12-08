@@ -367,9 +367,6 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
      */
     abstract public function getEntityTypeCode(): string;
 
-    /**
-     * Entity type ID getter.
-     */
     public function getEntityTypeId(): ?int
     {
         return $this->_entityTypeId;
@@ -405,17 +402,11 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
         return $this->_errorsCount;
     }
 
-    /**
-     * Returns error limit value.
-     */
     public function getErrorsLimit(): int
     {
         return $this->_errorsLimit;
     }
 
-    /**
-     * Returns invalid rows count.
-     */
     public function getInvalidRowsCount(): int
     {
         return count($this->_invalidRows);
@@ -448,8 +439,6 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     }
 
     /**
-     * Source object getter.
-     *
      * @throws Exception
      */
     public function getSource(): ?Mage_ImportExport_Model_Import_Adapter_Abstract
@@ -586,8 +575,6 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     }
 
     /**
-     * Validate data row.
-     *
      * @param SourceRow $rowData
      */
     abstract public function validateRow(array $rowData, int $rowNum): bool;
@@ -615,8 +602,6 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
     }
 
     /**
-     * Validate data.
-     *
      * @throws Exception
      */
     public function validateData(): Mage_ImportExport_Model_Import_Entity_Abstract

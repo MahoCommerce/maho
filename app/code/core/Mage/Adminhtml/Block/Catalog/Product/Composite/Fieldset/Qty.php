@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Qty extends Mage_C
         $this->setIsLastFieldset(true);
     }
 
-    /**
-     * Retrieve product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->hasData('product')) {

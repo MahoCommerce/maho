@@ -28,9 +28,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
      */
     protected ?Maho\Data\Collection\Db $_resourceCollection  = null;
 
-    /**
-     * Set column to group by
-     */
     public function setColumnGroupBy(?string $column): static
     {
         $this->_columnGroupBy = (string) $column;
@@ -59,8 +56,6 @@ class Mage_Reports_Model_Grouped_Collection extends \Maho\Data\Collection //Mage
     }
 
     /**
-     * Setter for resource collection
-     *
      * @param \Maho\Data\Collection\Db<Mage_Adminhtml_Model_Report_Item> $collection
      */
     public function setResourceCollection(\Maho\Data\Collection\Db $collection): static

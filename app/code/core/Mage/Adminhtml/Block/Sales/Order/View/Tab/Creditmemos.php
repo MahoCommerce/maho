@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_Creditmemos extends Mage_Adminht
         $this->setUseAjax();
     }
 
-    /**
-     * Retrieve collection class
-     */
     protected function _getCollectionClass(): string
     {
         return 'sales/order_creditmemo_grid_collection';

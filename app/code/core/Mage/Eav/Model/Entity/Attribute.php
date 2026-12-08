@@ -86,9 +86,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
         return parent::_getDefaultFrontendModel();
     }
 
-    /**
-     * Get default source model
-     */
     #[\Override]
     public function getDefaultSourceModel(): string
     {
@@ -108,9 +105,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
         return $this->getDefaultSourceModel();
     }
 
-    /**
-     * Delete entity
-     */
     public function deleteEntity(): \Mage_Eav_Model_Resource_Entity_Attribute
     {
         return $this->_getResource()->deleteEntity($this);
@@ -786,8 +780,6 @@ class Mage_Eav_Model_Entity_Attribute extends Mage_Eav_Model_Entity_Attribute_Ab
     }
 
     /**
-     * Retrieve attribute codes by frontend type
-     *
      * @return list<string>
      */
     public function getAttributeCodesByFrontendType(string $type): array

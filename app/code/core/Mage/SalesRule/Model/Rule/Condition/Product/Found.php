@@ -21,9 +21,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Found extends Mage_SalesRule_M
         $this->setType('salesrule/rule_condition_product_found');
     }
 
-    /**
-     * Load value options
-     */
     #[\Override]
     public function loadValueOptions(): static
     {
@@ -45,8 +42,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Found extends Mage_SalesRule_M
     }
 
     /**
-     * validate
-     *
      * @param \Maho\DataObject $object Quote
      */
     #[\Override]

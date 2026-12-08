@@ -265,9 +265,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         return $order;
     }
 
-    /**
-     * Retrieve current direction
-     */
     public function getCurrentDirection(): ?string
     {
         $dir = $this->_getData('_current_grid_direction');
@@ -359,9 +356,6 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * Add order to available orders
-     */
     public function addOrderToAvailableOrders(string $order, string $value): static
     {
         $this->_availableOrder[$order] = $value;
@@ -483,61 +477,41 @@ class Mage_Catalog_Block_Product_List_Toolbar extends Mage_Core_Block_Template
         return $this->getPagerUrl([$this->getModeVarName() => $mode, $this->getPageVarName() => null]);
     }
 
-    /**
-     * Disable view switcher
-     */
     public function disableViewSwitcher(): static
     {
         $this->_enableViewSwitcher = false;
         return $this;
     }
 
-    /**
-     * Enable view switcher
-     */
     public function enableViewSwitcher(): static
     {
         $this->_enableViewSwitcher = true;
         return $this;
     }
 
-    /**
-     * Is a enabled view switcher
-     */
     public function isEnabledViewSwitcher(): bool
     {
         return $this->_enableViewSwitcher;
     }
 
-    /**
-     * Disable Expanded
-     */
     public function disableExpanded(): static
     {
         $this->_isExpanded = false;
         return $this;
     }
 
-    /**
-     * Enable Expanded
-     */
     public function enableExpanded(): static
     {
         $this->_isExpanded = true;
         return $this;
     }
 
-    /**
-     * Check is Expanded
-     */
     public function isExpanded(): bool
     {
         return $this->_isExpanded;
     }
 
     /**
-     * Retrieve default per page values
-     *
      * @return ?string (comma separated)
      */
     public function getDefaultPerPageValue(): ?string

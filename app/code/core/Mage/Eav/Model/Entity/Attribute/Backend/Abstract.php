@@ -153,9 +153,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
         return $this->_valueIds[$entity->getId()];
     }
 
-    /**
-     * Retrieve default value
-     */
     public function getDefaultValue(): string
     {
         $this->_defaultValue ??= $this->getAttribute()->getDefaultValue() ?: '';
@@ -164,8 +161,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * Validate object
-     *
      * @param TModel $object
      * @throws Mage_Eav_Exception|Mage_Core_Exception
      */
@@ -207,8 +202,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * After load method
-     *
      * @param TModel $object
      * @phpstan-impure
      */
@@ -219,8 +212,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * Before save method
-     *
      * @param TModel $object
      */
     #[\Override]
@@ -235,8 +226,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * After save method
-     *
      * @param TModel $object
      * @phpstan-impure
      */
@@ -247,8 +236,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * Before delete method
-     *
      * @param TModel $object
      */
     #[\Override]
@@ -258,8 +245,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Backend_Abstract implements Mage_
     }
 
     /**
-     * After delete method
-     *
      * @param TModel $object
      */
     #[\Override]

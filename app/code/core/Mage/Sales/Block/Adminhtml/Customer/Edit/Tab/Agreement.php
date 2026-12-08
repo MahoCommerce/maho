@@ -31,27 +31,18 @@ class Mage_Sales_Block_Adminhtml_Customer_Edit_Tab_Agreement extends Mage_Sales_
         $this->setId('customer_edit_tab_agreements');
     }
 
-    /**
-     * Return Tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return $this->__('Billing Agreements');
     }
 
-    /**
-     * Return Tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {
         return $this->__('Billing Agreements');
     }
 
-    /**
-     * Can show tab in tabs
-     */
     #[\Override]
     public function canShowTab(): bool
     {

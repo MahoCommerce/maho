@@ -58,9 +58,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main extends Mage_Adm
         return false;
     }
 
-    /**
-     * Getter
-     */
     public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {
         return Mage::registry('current_widget_instance');

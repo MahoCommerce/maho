@@ -31,9 +31,6 @@ class Mage_Catalog_Model_Resource_Product_Status extends Mage_Core_Model_Resourc
         return $this->_getProductAttribute($attributeCode);
     }
 
-    /**
-     * Retrieve product attribute
-     */
     protected function _getProductAttribute(string $attribute): Mage_Eav_Model_Entity_Attribute_Abstract|false
     {
         if (empty($this->_productAttributes[$attribute])) {

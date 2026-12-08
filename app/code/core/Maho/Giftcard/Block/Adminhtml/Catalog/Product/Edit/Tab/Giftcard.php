@@ -17,9 +17,6 @@ class Maho_Giftcard_Block_Adminhtml_Catalog_Product_Edit_Tab_Giftcard extends Ma
         $this->setTemplate('maho/giftcard/catalog/product/edit/giftcard.phtml');
     }
 
-    /**
-     * Get product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $product = Mage::registry('current_product');
@@ -50,27 +47,18 @@ class Maho_Giftcard_Block_Adminhtml_Catalog_Product_Edit_Tab_Giftcard extends Ma
         return $product;
     }
 
-    /**
-     * Get tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return $this->__('Gift Card');
     }
 
-    /**
-     * Get tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {
         return $this->__('Gift Card Options');
     }
 
-    /**
-     * Can show tab
-     */
     #[\Override]
     public function canShowTab(): bool
     {

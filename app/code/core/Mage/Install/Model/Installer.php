@@ -30,9 +30,6 @@ class Mage_Install_Model_Installer extends Maho\DataObject
         return Mage::isInstalled();
     }
 
-    /**
-     * Get data model
-     */
     public function getDataModel(): \Mage_Install_Model_Session|\Mage_Install_Model_Installer_Data|null
     {
         if (is_null($this->_dataModel)) {

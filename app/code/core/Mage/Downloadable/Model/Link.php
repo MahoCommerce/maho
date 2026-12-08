@@ -140,9 +140,6 @@ class Mage_Downloadable_Model_Link extends Mage_Core_Model_Abstract
         return Mage::getBaseDir('media') . DS . 'downloadable' . DS . 'tmp' . DS . 'link_samples';
     }
 
-    /**
-     * Retrieve base sample path
-     */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseSampleStoragePath()', since: '26.11')]
     public static function getBaseSamplePath(): string
     {

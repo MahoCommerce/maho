@@ -23,8 +23,6 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
     }
 
     /**
-     * Add customer filter
-     *
      * @param array<int>|int|Mage_Customer_Model_Customer $customer
      */
     public function addCustomerFilter(array|int|Mage_Customer_Model_Customer $customer): static
@@ -41,8 +39,6 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
     }
 
     /**
-     * Add website filter
-     *
      * @param array<mixed>|int|Mage_Core_Model_Website|string|null $website
      */
     public function addWebsiteFilter(array|int|Mage_Core_Model_Website|string|null $website): static
@@ -61,9 +57,6 @@ class Mage_ProductAlert_Model_Resource_Price_Collection extends Mage_Core_Model_
         return $this;
     }
 
-    /**
-     * Set order by customer
-     */
     public function setCustomerOrder(string $sort = 'ASC'): static
     {
         $this->getSelect()->order('customer_id ' . $sort);

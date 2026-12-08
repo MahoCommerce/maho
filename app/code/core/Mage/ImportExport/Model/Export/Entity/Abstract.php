@@ -157,9 +157,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
         $this->_connection   = $_connection;
     }
 
-    /**
-     * Initialize website values.
-     */
     protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites(true) as $website) {
@@ -394,9 +391,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
      */
     abstract public function getEntityTypeCode(): string;
 
-    /**
-     * Entity type ID getter.
-     */
     public function getEntityTypeId(): ?int
     {
         return $this->_entityTypeId;
@@ -427,9 +421,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
         return $this->_errorsCount;
     }
 
-    /**
-     * Returns invalid rows count.
-     */
     public function getInvalidRowsCount(): int
     {
         return count($this->_invalidRows);
@@ -465,8 +456,6 @@ abstract class Mage_ImportExport_Model_Export_Entity_Abstract
     }
 
     /**
-     * Set parameters.
-     *
      * @param ExportParameters $parameters
      */
     public function setParameters(array $parameters): static

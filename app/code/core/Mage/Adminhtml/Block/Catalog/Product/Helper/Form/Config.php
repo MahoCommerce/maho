@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Config extends \Maho\Data\Form\Element\Select
 {
-    /**
-     * Retrieve element html
-     */
     #[\Override]
     public function getElementHtml(): string
     {
@@ -34,9 +31,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Config extends \Maho\Data
         return $html;
     }
 
-    /**
-     * Get config value data
-     */
     protected function _getValueFromConfig(): bool|string
     {
         return '';

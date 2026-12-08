@@ -135,9 +135,6 @@ class Mage_Core_Model_Layout_Update
         return array_keys($this->_handles);
     }
 
-    /**
-     * Get cache id
-     */
     public function getCacheId(): string
     {
         if (!$this->_cacheId) {
@@ -146,9 +143,6 @@ class Mage_Core_Model_Layout_Update
         return $this->_cacheId;
     }
 
-    /**
-     * Set cache id
-     */
     public function setCacheId(string $cacheId): static
     {
         $this->_cacheId = $cacheId;
@@ -314,9 +308,6 @@ class Mage_Core_Model_Layout_Update
         return true;
     }
 
-    /**
-     * Get update string
-     */
     protected function _getUpdateString(string $handle): string
     {
         return Mage::getResourceModel('core/layout')->fetchUpdatesByHandle($handle);

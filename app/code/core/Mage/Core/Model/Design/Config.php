@@ -108,9 +108,6 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
         return $nodes;
     }
 
-    /**
-     * Load cache
-     */
     #[\Override]
     public function loadCache(): bool
     {
@@ -121,8 +118,6 @@ class Mage_Core_Model_Design_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Save cache
-     *
      * @param list<string>|null $tags
      */
     #[\Override]

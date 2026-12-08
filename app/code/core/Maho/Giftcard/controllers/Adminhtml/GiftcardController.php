@@ -12,9 +12,6 @@ class Maho_Giftcard_Adminhtml_GiftcardController extends Mage_Adminhtml_Controll
 {
     public const string ADMIN_RESOURCE = 'sales/giftcard/manage';
 
-    /**
-     * Init actions
-     */
     protected function _initAction(): static
     {
         $this->loadLayout()

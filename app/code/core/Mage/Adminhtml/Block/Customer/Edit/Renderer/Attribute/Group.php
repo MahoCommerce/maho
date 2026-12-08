@@ -20,9 +20,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
         $this->setTemplate('customer/edit/tab/account/form/renderer/group.phtml');
     }
 
-    /**
-     * Retrieve disable auto group change element HTML ID
-     */
     protected function _getDisableAutoGroupChangeElementHtmlId(): ?string
     {
         return $this->getDisableAutoGroupChangeAttribute()->getAttributeCode();
@@ -36,9 +33,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Attribute_Group extends Mage_A
         return Mage::helper('customer')->__($this->getDisableAutoGroupChangeAttribute()->getFrontend()->getLabel());
     }
 
-    /**
-     * Retrieve disable auto group change checkbox state
-     */
     public function getDisableAutoGroupChangeCheckboxState(): string
     {
         $customer = Mage::registry('current_customer');

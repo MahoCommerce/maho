@@ -57,33 +57,21 @@ class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashbo
         return parent::_prepareLayout();
     }
 
-    /**
-     * Get collection
-     */
     protected function _getCollection(): ?Mage_Review_Model_Resource_Review_Product_Collection
     {
         return $this->_collection;
     }
 
-    /**
-     * Get collection
-     */
     public function getCollection(): Mage_Review_Model_Resource_Review_Product_Collection
     {
         return $this->_getCollection();
     }
 
-    /**
-     * Get review link
-     */
     public function getReviewLink(): string
     {
         return Mage::getUrl('review/customer/view/');
     }
 
-    /**
-     * Get product link
-     */
     public function getProductLink(): string
     {
         return Mage::getUrl('catalog/product/view/');

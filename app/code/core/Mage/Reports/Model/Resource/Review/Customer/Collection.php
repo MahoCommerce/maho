@@ -10,9 +10,6 @@
 
 class Mage_Reports_Model_Resource_Review_Customer_Collection extends Mage_Review_Model_Resource_Review_Collection
 {
-    /**
-     * Join customers
-     */
     public function joinCustomers(): static
     {
         /**
@@ -102,9 +99,6 @@ class Mage_Reports_Model_Resource_Review_Customer_Collection extends Mage_Review
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {

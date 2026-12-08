@@ -205,41 +205,26 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this;
     }
 
-    /**
-     * Set visibility of store switcher
-     */
     public function setStoreSwitcherVisibility(bool $visible = true): void
     {
         $this->_storeSwitcherVisibility = $visible;
     }
 
-    /**
-     * Return visibility of store switcher
-     */
     public function getStoreSwitcherVisibility(): bool
     {
         return $this->_storeSwitcherVisibility;
     }
 
-    /**
-     * Return store switcher html
-     */
     public function getStoreSwitcherHtml(): string
     {
         return $this->getChildHtml('store_switcher');
     }
 
-    /**
-     * Set visibility of date filter
-     */
     public function setDateFilterVisibility(bool $visible = true): void
     {
         $this->_dateFilterVisibility = $visible;
     }
 
-    /**
-     * Return visibility of date filter
-     */
     public function getDateFilterVisibility(): bool
     {
         return $this->_dateFilterVisibility;
@@ -261,17 +246,11 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->_exportVisibility;
     }
 
-    /**
-     * Set visibility of subtotals
-     */
     public function setSubtotalVisibility(bool $visible = true): void
     {
         $this->_subtotalVisibility = $visible;
     }
 
-    /**
-     * Return visibility of subtotals
-     */
     public function getSubtotalVisibility(): bool
     {
         return $this->_subtotalVisibility;
@@ -324,9 +303,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this->_subReportSize;
     }
 
-    /**
-     * Retrieve locale
-     */
     public function getLocale(): Mage_Core_Model_Locale
     {
         if (!$this->_locale) {
@@ -576,8 +552,6 @@ class Mage_Adminhtml_Block_Report_Grid extends Mage_Adminhtml_Block_Widget_Grid
     }
 
     /**
-     * Retrieve errors
-     *
      * @return list<string>
      */
     public function getErrors(): array

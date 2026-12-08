@@ -146,9 +146,6 @@ class Mage_Wishlist_Model_Item extends Mage_Core_Model_Abstract implements Mage_
         return $this->_getResource()->hasDataChanged($this);
     }
 
-    /**
-     * Save item options
-     */
     protected function _saveItemOptions(): static
     {
         foreach ($this->_options as $index => $option) {

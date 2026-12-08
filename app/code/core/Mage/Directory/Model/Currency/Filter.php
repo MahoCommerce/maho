@@ -34,9 +34,6 @@ class Mage_Directory_Model_Currency_Filter
         $this->_rate = $rate;
     }
 
-    /**
-     * Filter value
-     */
     public function filter(?float $value): string|false
     {
         $value = Mage::app()->getLocale()->getNumber($value);

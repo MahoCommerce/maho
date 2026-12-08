@@ -206,17 +206,12 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
             : $this->getData('min_qty'));
     }
 
-    /**
-     * Getter for customer group id
-     */
     public function getCustomerGroupId(): ?int
     {
         return $this->_customerGroupId;
     }
 
     /**
-     * Setter for customer group id
-     *
      * @param int $value Value of customer group id
      */
     public function setCustomerGroupId(int $value): static
@@ -324,9 +319,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         return $value === null ? null : (bool) $value;
     }
 
-    /**
-     * Retrieve can Back in stock
-     */
     public function getCanBackInStock(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_CAN_BACK_IN_STOCK);
@@ -540,9 +532,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         return $result;
     }
 
-    /**
-     * Check qty increments
-     */
     public function checkQtyIncrements(int|float|string|null $qty): \Maho\DataObject
     {
         $result = new \Maho\DataObject();
@@ -581,9 +570,6 @@ class Mage_CatalogInventory_Model_Stock_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Add error to Quote Item
-     */
     protected function _addQuoteItemError(
         Mage_Sales_Model_Quote_Item $item,
         string $itemError,

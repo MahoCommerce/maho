@@ -230,17 +230,11 @@ class Mage_Core_Helper_Minify extends Mage_Core_Helper_Abstract
         return Mage::getBaseDir() . '/public/' . $cleanPath;
     }
 
-    /**
-     * Get cached file path
-     */
     private function getCachedFilePath(string $filename): string
     {
         return Mage::getBaseDir() . '/' . self::CACHE_DIR . '/' . $filename;
     }
 
-    /**
-     * Get cached file URL
-     */
     private function getCachedFileUrl(string $filename): string
     {
         return Mage::getBaseUrl('media') . 'mahominify/' . $filename;

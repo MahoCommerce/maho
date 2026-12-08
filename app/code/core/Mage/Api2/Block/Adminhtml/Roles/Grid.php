@@ -23,9 +23,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Grid extends Mage_Adminhtml_Block_Widget_G
             ->setDefaultDir(Maho\Db\Select::SQL_DESC);
     }
 
-    /**
-     * Prepare collection
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -36,9 +33,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Grid extends Mage_Adminhtml_Block_Widget_G
         return $this;
     }
 
-    /**
-     * Prepare columns
-     */
     #[\Override]
     protected function _prepareColumns(): static
     {
@@ -68,9 +62,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Grid extends Mage_Adminhtml_Block_Widget_G
         return $this;
     }
 
-    /**
-     * Get grid URL
-     */
     #[\Override]
     public function getGridUrl(): string
     {

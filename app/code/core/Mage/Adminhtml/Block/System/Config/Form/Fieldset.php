@@ -53,9 +53,6 @@ class Mage_Adminhtml_Block_System_Config_Form_Fieldset extends Mage_Adminhtml_Bl
         return $html;
     }
 
-    /**
-     * Get frontend class
-     */
     protected function _getFrontendClass(Maho\Data\Form\Element\AbstractElement $element): string
     {
         $frontendClass = (string) $this->getGroup($element)->frontend_class;

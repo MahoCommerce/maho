@@ -250,9 +250,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
         return $lookup['cnt'] > 1;
     }
 
-    /**
-     * Check customer by id
-     */
     public function checkCustomerId(int $customerId): bool
     {
         $adapter = $this->_getReadAdapter();
@@ -296,8 +293,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Change reset password link token
-     *
      * Stores the hash of a new reset password link token and its creation time. The rp_token of the customer is
      * the hash too. The store never keeps the token itself.
      */
@@ -314,8 +309,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
     }
 
     /**
-     * Change reset password link customer Id
-     *
      * Stores new reset password link customer Id
      *
      * @throws Exception

@@ -129,9 +129,6 @@ class Mage_Adminhtml_Block_Tag_Grid_Pending extends Mage_Adminhtml_Block_Widget_
         return $this;
     }
 
-    /**
-     * Retrieves Grid Url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

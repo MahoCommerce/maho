@@ -148,9 +148,6 @@ class Mysql implements StatementInterface
         return $this->_result;
     }
 
-    /**
-     * Get the adapter
-     */
     public function getAdapter(): \Maho\Db\Adapter\Pdo\Mysql
     {
         return $this->_adapter;

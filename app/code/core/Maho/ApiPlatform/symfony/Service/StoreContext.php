@@ -141,9 +141,6 @@ final class StoreContext implements ResetInterface
         return self::$explicitStoreId;
     }
 
-    /**
-     * Set the current store
-     */
     public static function setStore(int $storeId): void
     {
         \Mage::app()->setCurrentStore($storeId);
@@ -192,9 +189,6 @@ final class StoreContext implements ResetInterface
         return (int) \Mage::app()->getStore()->getId();
     }
 
-    /**
-     * Get the current store object
-     */
     public static function getStore(): \Mage_Core_Model_Store
     {
         return \Mage::app()->getStore(self::getStoreId());

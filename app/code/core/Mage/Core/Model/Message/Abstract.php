@@ -150,9 +150,6 @@ abstract class Mage_Core_Model_Message_Abstract
         return $this->_textArgs;
     }
 
-    /**
-     * Set code
-     */
     public function setCode(string $code): Mage_Core_Model_Message_Abstract
     {
         $this->_code = $code;

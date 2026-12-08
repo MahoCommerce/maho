@@ -466,17 +466,11 @@ class Mage_Core_Model_Layout_Validator
         return $this;
     }
 
-    /**
-     * Get XPath validation expression
-     */
     public function getXpathValidationExpression(): string
     {
         return $this->_getXpathValidationExpression();
     }
 
-    /**
-     * Get XPath block validation expression
-     */
     #[\Deprecated(message: 'isValid() checks the blocks with _hasDisallowedBlock()', since: '26.11')]
     public function getXpathBlockValidationExpression(): string
     {

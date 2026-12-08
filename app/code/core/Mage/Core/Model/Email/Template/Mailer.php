@@ -80,34 +80,22 @@ class Mage_Core_Model_Email_Template_Mailer extends \Maho\DataObject
         return $this->getData('sender');
     }
 
-    /**
-     * Set store id
-     */
     public function setStoreId(int|string|null $storeId): static
     {
         return $this->setData('store_id', $storeId);
     }
 
-    /**
-     * Get store id
-     */
     public function getStoreId(): ?int
     {
         $value = $this->getData('store_id');
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * Set template id
-     */
     public function setTemplateId(int|string|null $templateId): static
     {
         return $this->setData('template_id', $templateId);
     }
 
-    /**
-     * Get template id
-     */
     public function getTemplateId(): int|string|null
     {
         return $this->getData('template_id');

@@ -1932,9 +1932,6 @@ class Sqlite extends AbstractPdoAdapter
         return $value;
     }
 
-    /**
-     * Drop trigger
-     */
     #[\Override]
     public function dropTrigger(string $triggerName): self
     {
@@ -1944,8 +1941,6 @@ class Sqlite extends AbstractPdoAdapter
     }
 
     /**
-     * Change table auto increment value
-     *
      * SQLite uses sqlite_sequence table for autoincrement tracking
      */
     #[\Override]
@@ -2380,8 +2375,6 @@ class Sqlite extends AbstractPdoAdapter
     }
 
     /**
-     * Truncate a table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2406,8 +2399,6 @@ class Sqlite extends AbstractPdoAdapter
     }
 
     /**
-     * Rename table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2765,9 +2756,6 @@ class Sqlite extends AbstractPdoAdapter
         return $query;
     }
 
-    /**
-     * Transform string sql condition
-     */
     protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);

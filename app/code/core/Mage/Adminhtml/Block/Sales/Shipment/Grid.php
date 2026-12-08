@@ -22,9 +22,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
         $this->setDefaultSort('created_at');
     }
 
-    /**
-     * Retrieve collection class
-     */
     protected function _getCollectionClass(): string
     {
         return 'sales/order_shipment_grid_collection';
@@ -149,9 +146,6 @@ class Mage_Adminhtml_Block_Sales_Shipment_Grid extends Mage_Adminhtml_Block_Widg
         return $this;
     }
 
-    /**
-     * Get url of grid
-     */
     #[\Override]
     public function getGridUrl(): string
     {

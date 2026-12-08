@@ -73,8 +73,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     }
 
     /**
-     * Retrieve virtual grid columns
-     *
      * @return array<string, array{string, array<string, string>, string|\Maho\Db\Expr}>
      */
     public function getVirtualGridColumns(): array
@@ -134,8 +132,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     }
 
     /**
-     * Retrieve update grid records select
-     *
      * @param array<int|string> $ids
      * @param array<int, string> $flatColumnsToSelect
      * @param list<string>|null $gridColumns
@@ -161,8 +157,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     }
 
     /**
-     * Join virtual grid columns to select
-     *
      * @param array<int, string> $columnsToSelect
      */
     public function joinVirtualGridColumnsToSelect(string $mainTableAlias, \Maho\Db\Select $select, array &$columnsToSelect): static
@@ -215,9 +209,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
         return $this->_gridColumns;
     }
 
-    /**
-     * Retrieve grid table
-     */
     public function getGridTable(): ?string
     {
         if ($this->_grid) {
@@ -227,8 +218,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     }
 
     /**
-     * Before save object attribute
-     *
      * @param array<string> $attribute
      */
     protected function _beforeSaveAttribute(Mage_Core_Model_Abstract $object, array $attribute): static
@@ -244,8 +233,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
     }
 
     /**
-     * After save object attribute
-     *
      * @param array<string> $attribute
      */
     protected function _afterSaveAttribute(Mage_Core_Model_Abstract $object, array $attribute): static
@@ -346,9 +333,6 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
         return $this;
     }
 
-    /**
-     * Save object data
-     */
     #[\Override]
     public function save(Mage_Core_Model_Abstract $object): static
     {

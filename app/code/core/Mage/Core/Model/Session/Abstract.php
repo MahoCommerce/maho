@@ -584,9 +584,6 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * Retrieve cookie object
-     */
     public function getCookie(): Mage_Core_Model_Cookie
     {
         return Mage::getSingleton('core/cookie');
@@ -650,9 +647,6 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * Unset all data
-     */
     public function unsetAll(): self
     {
         $this->unsetData();
@@ -1009,9 +1003,6 @@ class Mage_Core_Model_Session_Abstract extends \Maho\DataObject
         }
     }
 
-    /**
-     * Validate data
-     */
     protected function _validate(): bool
     {
         $sessionData = $_SESSION[self::VALIDATOR_KEY];

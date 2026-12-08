@@ -116,9 +116,6 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
         return $suffixOptions;
     }
 
-    /**
-     * Class name getter
-     */
     public function getClassName(): ?string
     {
         if (!$this->hasData('class_name')) {
@@ -127,9 +124,6 @@ class Mage_Customer_Block_Widget_Name extends Mage_Customer_Block_Widget_Abstrac
         return $this->getData('class_name');
     }
 
-    /**
-     * Container class name getter
-     */
     public function getContainerClassName(): string
     {
         $class = $this->getClassName();

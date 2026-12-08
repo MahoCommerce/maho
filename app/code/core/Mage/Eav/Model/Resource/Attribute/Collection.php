@@ -31,8 +31,6 @@ abstract class Mage_Eav_Model_Resource_Attribute_Collection extends Mage_Eav_Mod
     abstract protected function _getEntityTypeCode(): string;
 
     /**
-     * Get EAV website table
-     *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
      */

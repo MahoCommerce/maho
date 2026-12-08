@@ -106,9 +106,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return (int) $this->getIsRequire();
     }
 
-    /**
-     * Set value required
-     */
     public function setIsRequired(int $value): self
     {
         $this->setIsRequire((bool) $value);
@@ -124,17 +121,12 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Get value by given id
-     */
     public function getValueById(int|string $valueId): ?Mage_Catalog_Model_Product_Option_Value
     {
         return $this->_values[$valueId] ?? null;
     }
 
     /**
-     * Get values
-     *
      * @return Mage_Catalog_Model_Product_Option_Value[]
      */
     public function getValues(): array
@@ -142,9 +134,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this->_values;
     }
 
-    /**
-     * Retrieve value instance
-     */
     public function getValueInstance(): Mage_Catalog_Model_Product_Option_Value
     {
         if (!$this->_valueInstance) {
@@ -165,8 +154,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get all options
-     *
      * @return list<OptionRow>
      */
     public function getOptions(): array
@@ -247,9 +234,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         Mage::throwException(Mage::helper('catalog')->__('Wrong option type to get group instance.'));
     }
 
-    /**
-     * Save options.
-     */
     public function saveOptions(): static
     {
         // This model is a singleton, so a list that stays would go into the next product save of the process
@@ -397,9 +381,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * After save
-     */
     #[\Override]
     protected function _afterSave(): static
     {
@@ -450,9 +431,6 @@ class Mage_Catalog_Model_Product_Option extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * get Product Option Collection
-     */
     public function getProductOptionCollection(Mage_Catalog_Model_Product $product): Mage_Catalog_Model_Resource_Product_Option_Collection
     {
         $storeId = $product->getPriceStoreId();

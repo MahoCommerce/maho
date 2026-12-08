@@ -22,9 +22,6 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
         return $this;
     }
 
-    /**
-     * Getter
-     */
     public function getIsFullLabel(): bool
     {
         return $this->_isFullLabel;
@@ -62,9 +59,6 @@ class Mage_Core_Model_Design_Source_Design extends Mage_Eav_Model_Entity_Attribu
         return $options;
     }
 
-    /**
-     * Get a text for option value
-     */
     #[\Override]
     public function getOptionText(int|string|null $value): string
     {

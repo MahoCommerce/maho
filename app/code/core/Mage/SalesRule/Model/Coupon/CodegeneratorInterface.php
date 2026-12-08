@@ -17,8 +17,5 @@ interface Mage_SalesRule_Model_Coupon_CodegeneratorInterface
      */
     public function generateCode(): string;
 
-    /**
-     * Retrieve delimiter
-     */
     public function getDelimiter(): ?string;
 }

@@ -60,9 +60,6 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
         return $product->getMediaGalleryImages() ?? new \Maho\Data\Collection();
     }
 
-    /**
-     * Retrieve gallery url
-     */
     public function getGalleryUrl(?Maho\DataObject $image = null): string
     {
         $params = ['id' => $this->getProduct()->getId()];
@@ -96,9 +93,6 @@ class Mage_Catalog_Block_Product_View_Media extends Mage_Catalog_Block_Product_V
         return true;
     }
 
-    /**
-     * Disable gallery
-     */
     public function disableGallery(): void
     {
         $this->_isGalleryDisabled = true;

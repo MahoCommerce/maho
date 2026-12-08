@@ -23,9 +23,6 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
             ->setTheme($theme);
     }
 
-    /**
-     * Apply custom design
-     */
     public function applyCustomDesign(?string $design): ?false
     {
         $designInfo = explode('/', $design);

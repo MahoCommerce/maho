@@ -247,8 +247,6 @@ class Maho_Giftcard_CartController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Send JSON response
-     *
      * @param array{success: bool, message?: string, html?: string, data?: array{balance: float, balance_formatted: string}|CartGiftcards, payment_methods_html?: string} $data
      */
     protected function _sendJsonResponse(array $data): void
@@ -258,9 +256,6 @@ class Maho_Giftcard_CartController extends Mage_Core_Controller_Front_Action
             ->setBody(Mage::helper('core')->jsonEncode($data));
     }
 
-    /**
-     * Get quote
-     */
     protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('checkout/session')->getQuote();

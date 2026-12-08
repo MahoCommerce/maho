@@ -258,9 +258,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         return $this->_getData('area');
     }
 
-    /**
-     * Getter
-     */
     public function getPackage(): ?string
     {
         if (!$this->_getData('package')) {
@@ -269,9 +266,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
         return $this->_getData('package');
     }
 
-    /**
-     * Getter
-     */
     public function getTheme(): ?string
     {
         if (!$this->_getData('theme')) {
@@ -447,8 +441,6 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Generate layout update xml
-     *
      * The result is empty for an incomplete new instance, for a template that cannot be read,
      * and for a type that no widget.xml declares.
      */

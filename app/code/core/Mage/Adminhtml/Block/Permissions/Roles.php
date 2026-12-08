@@ -26,9 +26,6 @@ class Mage_Adminhtml_Block_Permissions_Roles extends Mage_Adminhtml_Block_Templa
         return $this->getUrl('*/*/refreshroles');
     }
 
-    /**
-     * Get grid HTML
-     */
     public function getGridHtml(): ?string
     {
         return $this->getChild('grid')->toHtml();

@@ -169,8 +169,6 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve all payment methods
-     *
      * @return array<string, MethodConfig>
      */
     public function getPaymentMethods(Mage_Core_Model_Store|int|null $store = null): array

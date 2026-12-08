@@ -41,9 +41,6 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
         return $helper->getRegisterPostUrl();
     }
 
-    /**
-     * Retrieve back url
-     */
     public function getBackUrl(): ?string
     {
         $url = $this->getData('back_url');
@@ -55,9 +52,6 @@ class Mage_Customer_Block_Form_Register extends Mage_Directory_Block_Data
         return $url;
     }
 
-    /**
-     * Retrieve form data
-     */
     public function getFormData(): ?Maho\DataObject
     {
         $data = $this->getData('form_data');

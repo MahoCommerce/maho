@@ -105,8 +105,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     }
 
     /**
-     * Returns source adapter object.
-     *
      * @param string|ArraySource $source Full path to source file or array data
      */
     protected function _getSourceAdapter(string|array $source): Mage_ImportExport_Model_Import_Adapter_Abstract
@@ -119,8 +117,6 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
     }
 
     /**
-     * Return operation result messages
-     *
      * @return list<string>
      */
     public function getOperationResultMessages(bool $validationResult): array
@@ -227,17 +223,11 @@ class Mage_ImportExport_Model_Import extends Mage_ImportExport_Model_Abstract
         return $this->_getEntityAdapter()->getErrorsCount();
     }
 
-    /**
-     * Returns error limit value.
-     */
     public function getErrorsLimit(): int
     {
         return $this->_getEntityAdapter()->getErrorsLimit();
     }
 
-    /**
-     * Returns invalid rows count.
-     */
     public function getInvalidRowsCount(): int
     {
         return $this->_getEntityAdapter()->getInvalidRowsCount();

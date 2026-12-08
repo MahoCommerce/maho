@@ -71,9 +71,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
         return $this->_getData('method_instance');
     }
 
-    /**
-     * Encrypt data
-     */
     public function encrypt(?string $data): string
     {
         if ($data) {
@@ -82,9 +79,6 @@ class Mage_Payment_Model_Info extends Mage_Core_Model_Abstract
         return $data;
     }
 
-    /**
-     * Decrypt data
-     */
     public function decrypt(?string $data): string
     {
         if ($data) {

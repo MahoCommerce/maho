@@ -232,9 +232,6 @@ class Mage_Catalog_Model_Url
         return $this;
     }
 
-    /**
-     * Refresh category rewrite
-     */
     protected function _refreshCategoryRewrites(\Maho\DataObject $category, ?string $parentPath = null, bool $refreshProducts = true): static
     {
         $idCategory = (int) $category->getId();
@@ -308,8 +305,6 @@ class Mage_Catalog_Model_Url
     }
 
     /**
-     * Refresh product rewrite
-     *
      * @throws Mage_Core_Exception
      */
     protected function _refreshProductRewrite(\Maho\DataObject $product, \Maho\DataObject $category): static

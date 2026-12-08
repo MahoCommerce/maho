@@ -109,8 +109,6 @@ class Mage_Weee_Model_Tax extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve Weee tax attribute codes
-     *
      * @return list<string>
      */
     public function getWeeeTaxAttributeCodes(bool $forceEnabled = false): array

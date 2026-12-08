@@ -27,18 +27,12 @@ class Mage_Core_Model_Resource_Variable_Collection extends Mage_Core_Model_Resou
         $this->_init('core/variable');
     }
 
-    /**
-     * Setter
-     */
     public function setStoreId(int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
     }
 
-    /**
-     * Getter
-     */
     public function getStoreId(): int
     {
         return $this->_storeId;

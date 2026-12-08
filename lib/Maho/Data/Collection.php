@@ -334,9 +334,6 @@ class Collection implements IteratorAggregate, Countable
         return $this;
     }
 
-    /**
-     * Retrieve item id
-     */
     protected function _getItemId(DataObject $item): int|string|null
     {
         return $item->getId();
@@ -430,9 +427,6 @@ class Collection implements IteratorAggregate, Countable
         return $this;
     }
 
-    /**
-     * Set current page
-     */
     public function setCurPage(?int $page): static
     {
         $this->_curPage = $page;
@@ -517,17 +511,11 @@ class Collection implements IteratorAggregate, Countable
         return $this;
     }
 
-    /**
-     * Load data
-     */
     public function loadData(bool $printQuery = false, bool $logQuery = false): static
     {
         return $this;
     }
 
-    /**
-     * Load data
-     */
     public function load(bool $printQuery = false, bool $logQuery = false): static
     {
         return $this->loadData($printQuery, $logQuery);
@@ -699,26 +687,17 @@ class Collection implements IteratorAggregate, Countable
         return $this->_cacheLifetime;
     }
 
-    /**
-     * Retrieve Flag
-     */
     public function getFlag(string $flag): mixed
     {
         return $this->_flags[$flag] ?? null;
     }
 
-    /**
-     * Set Flag
-     */
     public function setFlag(string $flag, ?bool $value = null): static
     {
         $this->_flags[$flag] = $value;
         return $this;
     }
 
-    /**
-     * Has Flag
-     */
     public function hasFlag(string $flag): bool
     {
         return array_key_exists($flag, $this->_flags);

@@ -214,9 +214,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         return $output;
     }
 
-    /**
-     * Shipping method action
-     */
     #[Maho\Config\Route('/checkout/onepage/shippingMethod', name: 'checkout.onepage.shippingMethod', methods: ['POST'])]
     public function shippingMethodAction(): void
     {
@@ -266,9 +263,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         $this->renderLayout();
     }
 
-    /**
-     * Failure action
-     */
     #[Maho\Config\Route('/checkout/onepage/failure', name: 'checkout.onepage.failure', methods: ['GET'])]
     public function failureAction(): void
     {
@@ -473,9 +467,6 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
         }
     }
 
-    /**
-     * Shipping method save action
-     */
     #[Maho\Config\Route('/checkout/onepage/saveShippingMethod', name: 'checkout.onepage.saveShippingMethod', methods: ['POST'])]
     public function saveShippingMethodAction(): void
     {

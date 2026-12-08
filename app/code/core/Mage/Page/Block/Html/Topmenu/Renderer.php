@@ -40,9 +40,6 @@ class Mage_Page_Block_Html_Topmenu_Renderer extends Mage_Page_Block_Html_Topmenu
         return $this->render($menuTree, $childrenWrapClass);
     }
 
-    /**
-     * Add cache tags
-     */
     protected function _addCacheTags(): void
     {
         $parentBlock = $this->getParentBlock();

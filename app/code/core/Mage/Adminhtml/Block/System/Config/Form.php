@@ -591,9 +591,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         };
     }
 
-    /**
-     * Retrieve current scope
-     */
     public function getScope(): ?string
     {
         $scope = $this->getData('scope');
@@ -611,9 +608,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         return $scope;
     }
 
-    /**
-     * Retrieve label for scope
-     */
     public function getScopeLabel(?Mage_Core_Model_Config_Element $element): string
     {
         if ((int) $element->show_in_store === 1) {
@@ -625,9 +619,6 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         return $this->_scopeLabels[self::SCOPE_DEFAULT];
     }
 
-    /**
-     * Get current scope code
-     */
     public function getScopeCode(): ?string
     {
         $scopeCode = $this->getData('scope_code');

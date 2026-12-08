@@ -10,17 +10,11 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Address extends Mage_Adminhtml_Block_Sales_Order_Create_Form_Address
 {
-    /**
-     * Return header text
-     */
     public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Shipping Address');
     }
 
-    /**
-     * Return Header CSS Class
-     */
     public function getHeaderCssClass(): string
     {
         return 'head-shipping-address';
@@ -86,9 +80,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Shipping_Address extends Mage_Admi
         return $this->getAddress()->getCustomerAddressId();
     }
 
-    /**
-     * Return address object
-     */
     public function getAddress(): Mage_Sales_Model_Quote_Address
     {
         if ($this->getIsAsBilling()) {

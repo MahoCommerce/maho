@@ -97,9 +97,6 @@ class Mage_Shipping_Model_Shipping
         return $this;
     }
 
-    /**
-     * Collect rates of given carrier
-     */
     public function collectCarrierRates(?string $carrierCode, Mage_Shipping_Model_Rate_Request $request): static
     {
         $carrier = $this->getCarrierByCode($carrierCode, $request->getStoreId());
@@ -321,8 +318,6 @@ class Mage_Shipping_Model_Shipping
     }
 
     /**
-     * Collect rates by address
-     *
      * @param list<string>|string|null $limitCarrier
      */
     public function collectRatesByAddress(\Maho\DataObject $address, array|string|null $limitCarrier = null): static
@@ -359,9 +354,6 @@ class Mage_Shipping_Model_Shipping
         return $this;
     }
 
-    /**
-     * Get carrier by its code
-     */
     public function getCarrierByCode(string $carrierCode, ?int $storeId = null): false|\Mage_Shipping_Model_Carrier_Abstract
     {
         if (!Mage::getStoreConfigFlag('carriers/' . $carrierCode . '/' . $this->_availabilityConfigField, $storeId)) {

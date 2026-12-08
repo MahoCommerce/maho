@@ -243,9 +243,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         return $this->_result;
     }
 
-    /**
-     * Get quotes
-     */
     #[\Override]
     protected function _getQuotes(): \Mage_Shipping_Model_Rate_Result
     {
@@ -659,9 +656,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         return $result;
     }
 
-    /**
-     * Set free method request
-     */
     #[\Override]
     protected function _setFreeMethodRequest(string $freeMethod): void
     {
@@ -1029,7 +1023,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     }
 
     /**
-     * Get tracking
      * @param array<string>|string|null $trackingData
      */
     public function getTracking(array|string|null $trackingData): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
@@ -1045,9 +1038,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
         return $this->_result;
     }
 
-    /**
-     * Set tracking request
-     */
     protected function setTrackingRequest(): void
     {
         $r = new \Maho\DataObject();
@@ -1546,8 +1536,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     }
 
     /**
-     * Build domestic label request data
-     *
      * @return UspsRequest
      */
     protected function buildDomesticLabelRequest(\Maho\DataObject $request): array
@@ -1633,8 +1621,6 @@ class Mage_Usa_Model_Shipping_Carrier_Usps extends Mage_Usa_Model_Shipping_Carri
     }
 
     /**
-     * Build international label request data
-     *
      * @return UspsRequest
      */
     protected function buildInternationalLabelRequest(\Maho\DataObject $request): array

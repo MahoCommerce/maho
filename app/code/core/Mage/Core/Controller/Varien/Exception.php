@@ -62,9 +62,6 @@ class Mage_Core_Controller_Varien_Exception extends Exception
         return $this;
     }
 
-    /**
-     * Prepare a flag data
-     */
     public function prepareFlag(string $action, string $flag, bool $value): static
     {
         $this->_flags[] = [$action, $flag, $value];

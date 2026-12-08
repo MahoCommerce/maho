@@ -35,9 +35,6 @@ class Mage_Api_Model_Resource_Rules_Collection extends Mage_Core_Model_Resource_
         return $this;
     }
 
-    /**
-     * Add sort by length
-     */
     public function addSortByLength(): static
     {
         $this->getSelect()->columns(['length' => $this->getConnection()->getLengthSql('resource_id')])

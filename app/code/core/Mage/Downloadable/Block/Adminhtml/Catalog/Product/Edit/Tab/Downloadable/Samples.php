@@ -37,9 +37,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
         return $this->getProduct()->getDownloadableReadonly();
     }
 
-    /**
-     * Retrieve Add Button HTML
-     */
     public function getAddButtonHtml(): string
     {
         $addButton = $this->getLayout()->createBlock('adminhtml/widget_button')
@@ -115,9 +112,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Sa
         return Mage::getStoreConfig(Mage_Downloadable_Model_Sample::XML_PATH_SAMPLES_TITLE);
     }
 
-    /**
-     * Prepare layout
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {

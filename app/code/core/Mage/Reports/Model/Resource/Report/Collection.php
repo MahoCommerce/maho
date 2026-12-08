@@ -49,9 +49,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
         return $this;
     }
 
-    /**
-     * Set interval
-     */
     public function setInterval(DateTime $from, DateTime $to): static
     {
         $this->_from = $from;
@@ -146,8 +143,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     }
 
     /**
-     * Set store ids
-     *
      * @param list<int>|null $storeIds
      */
     public function setStoreIds(?array $storeIds): static
@@ -157,8 +152,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
     }
 
     /**
-     * Get store ids
-     *
      * @return list<int>|null
      */
     public function getStoreIds(): ?array
@@ -172,9 +165,6 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
         return count($this->getIntervals());
     }
 
-    /**
-     * Init report
-     */
     public function initReport(string $modelClass): static
     {
         $this->_model = Mage::getModel('reports/report')
@@ -185,17 +175,11 @@ class Mage_Reports_Model_Resource_Report_Collection extends \Maho\Data\Collectio
         return $this;
     }
 
-    /**
-     * get report full
-     */
     public function getReportFull(string $from, string $to): \Maho\Data\Collection
     {
         return $this->_model->getReportFull($this->timeShift($from), $this->timeShift($to));
     }
 
-    /**
-     * Get report
-     */
     public function getReport(string $from, string $to): \Maho\Data\Collection
     {
         return $this->_model->getReport($this->timeShift($from), $this->timeShift($to));

@@ -37,9 +37,6 @@ class Mage_Adminhtml_Block_System_Variable_Edit extends Mage_Adminhtml_Block_Wid
         return parent::_prepareLayout();
     }
 
-    /**
-     * Return form HTML
-     */
     #[\Override]
     public function getFormHtml(): string
     {

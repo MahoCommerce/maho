@@ -152,9 +152,6 @@ abstract class Mage_Catalog_Model_Layer_Filter_Abstract extends \Maho\DataObject
         return $this;
     }
 
-    /**
-     * Retrieve layer object
-     */
     public function getLayer(): ?Mage_Catalog_Model_Layer
     {
         $layer = $this->_getData('layer');

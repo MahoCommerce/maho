@@ -573,9 +573,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_config->shippingPriceIncludesTax($store);
     }
 
-    /**
-     * Get shipping methods prices display type
-     */
     public function getShippingPriceDisplayType(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return $this->_config->getShippingPriceDisplayType($store);
@@ -613,9 +610,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_config->getShippingTaxClass($store);
     }
 
-    /**
-     * Get Shipping Price
-     */
     public function getShippingPrice(?float $price, ?bool $includingTax = null, ?\Mage_Sales_Model_Quote_Address $shippingAddress = null, ?int $ctc = null, Mage_Core_Model_Store|int|string|null $store = null): float
     {
         $pseudoProduct = new \Maho\DataObject();
@@ -636,9 +630,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         return $price;
     }
 
-    /**
-     * Returns the SQL for the price tax
-     */
     public function getPriceTaxSql(string $priceField, string $taxClassField): string
     {
         if (!$this->priceIncludesTax() && $this->displayPriceExcludingTax()) {
@@ -694,9 +685,6 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         return $result;
     }
 
-    /**
-     * Join tax class
-     */
     public function joinTaxClass(Maho\Db\Select $select, int $storeId, string $priceTable = 'main_table'): static
     {
         $taxClassAttribute = Mage::getSingleton('eav/config')

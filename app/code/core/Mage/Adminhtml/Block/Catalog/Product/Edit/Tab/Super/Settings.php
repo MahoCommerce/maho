@@ -109,9 +109,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
         return parent::_prepareForm();
     }
 
-    /**
-     * Retrieve Continue URL
-     */
     public function getContinueUrl(): string
     {
         return $this->getUrl('*/*/new', [
@@ -120,9 +117,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Settings extends Mage_
         ]);
     }
 
-    /**
-     * Retrieve Back URL
-     */
     public function getBackUrl(): string
     {
         return $this->getUrl('*/*/new', ['set' => null, 'type' => null]);

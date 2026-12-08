@@ -128,8 +128,6 @@ class Mage_Core_Model_Resource_Setup
     }
 
     /**
-     * Get connection object
-     *
      * @return Maho\Db\Adapter\AdapterInterface|Maho\Db\Adapter\Pdo\Mysql
      */
     public function getConnection(): ?Maho\Db\Adapter\AdapterInterface
@@ -159,8 +157,6 @@ class Mage_Core_Model_Resource_Setup
     }
 
     /**
-     * Retrieve table name for cache
-     *
      * @param string|array{string, string} $tableName
      */
     protected function _getTableCacheName(string|array $tableName): string
@@ -500,8 +496,6 @@ class Mage_Core_Model_Resource_Setup
     }
 
     /**
-     * Uninstall resource
-     *
      * @param string $version existing resource version
      */
     protected function _uninstallResourceDb(string $version): static
@@ -763,9 +757,6 @@ class Mage_Core_Model_Resource_Setup
         return $this->_setupCache[$table][$parentId][$id][$field] ?? false;
     }
 
-    /**
-     * Delete table row
-     */
     public function deleteTableRow(string $table, string $idField, float|int|string|null $id, ?string $parentField = null, int|string $parentId = 0): static
     {
         if (str_contains($table, '/')) {
@@ -821,9 +812,6 @@ class Mage_Core_Model_Resource_Setup
         return $this;
     }
 
-    /**
-     * Check is table exists
-     */
     public function tableExists(string $table): bool
     {
         if (str_contains($table, '/')) {

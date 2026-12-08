@@ -55,8 +55,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     }
 
     /**
-     * Get Total price  for Bundle items
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getTotalBundleItemsPrice(Mage_Catalog_Model_Product $product, ?float $qty = null): float
@@ -814,9 +812,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
         return false;
     }
 
-    /**
-     * Get data helper
-     */
     protected function _getHelperData(string $name): false|Mage_Core_Helper_Abstract
     {
         return Mage::helper($name);
@@ -871,8 +866,6 @@ class Mage_Bundle_Model_Product_Price extends Mage_Catalog_Model_Product_Type_Pr
     }
 
     /**
-     * Get all custom option values prices
-     *
      * @return list<float|int>
      */
     protected function _getCustomOptionValuesPrices(Mage_Catalog_Model_Product_Option $option): array

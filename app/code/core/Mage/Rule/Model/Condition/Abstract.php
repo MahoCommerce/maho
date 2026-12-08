@@ -339,8 +339,6 @@ abstract class Mage_Rule_Model_Condition_Abstract extends \Maho\DataObject imple
     }
 
     /**
-     * Retrieve parsed value
-     *
      * @return array<int|string>|string|int|float|bool|null
      */
     public function getValueParsed(): array|bool|float|int|string|null

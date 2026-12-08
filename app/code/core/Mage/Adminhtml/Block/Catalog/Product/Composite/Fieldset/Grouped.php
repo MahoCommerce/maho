@@ -31,8 +31,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Grouped extends Ma
     }
 
     /**
-     * Retrieve product
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]

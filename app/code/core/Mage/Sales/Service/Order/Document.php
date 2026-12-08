@@ -225,8 +225,6 @@ class Mage_Sales_Service_Order_Document
     }
 
     /**
-     * Capture an invoice.
-     *
      * @throws \Mage_Core_Exception_Conflict When the invoice cannot be captured, or another request holds the order lock.
      */
     public function captureInvoice(Invoice $invoice): Invoice
@@ -235,8 +233,6 @@ class Mage_Sales_Service_Order_Document
     }
 
     /**
-     * Void an invoice.
-     *
      * @throws \Mage_Core_Exception_Conflict When the invoice cannot be voided, or another request holds the order lock.
      */
     public function voidInvoice(Invoice $invoice): Invoice
@@ -245,8 +241,6 @@ class Mage_Sales_Service_Order_Document
     }
 
     /**
-     * Cancel an invoice.
-     *
      * @throws \Mage_Core_Exception_Conflict When the invoice cannot be canceled, or another request holds the order lock.
      */
     public function cancelInvoice(Invoice $invoice): Invoice

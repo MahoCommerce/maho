@@ -46,9 +46,6 @@ class Mage_Adminhtml_Tax_ClassController extends Mage_Adminhtml_Controller_Actio
         $this->_redirectReferer();
     }
 
-    /**
-     * Initialize action
-     */
     protected function _initAction(): static
     {
         $classType = strtolower($this->getRequest()->getParam('classType'));

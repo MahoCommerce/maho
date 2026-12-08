@@ -140,9 +140,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
         return $this;
     }
 
-    /**
-     * Save config value
-     */
     public function saveConfig(string $path, string $value, string $scope, ?int $scopeId): static
     {
         $writeAdapter = $this->_getWriteAdapter();
@@ -169,9 +166,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
         return $this;
     }
 
-    /**
-     * Delete config value
-     */
     public function deleteConfig(string $path, string $scope, int $scopeId): static
     {
         $adapter = $this->_getWriteAdapter();
@@ -183,9 +177,6 @@ class Mage_Core_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstra
         return $this;
     }
 
-    /**
-     * Get config value
-     */
     public function getConfig(string $path, string $scope, int $scopeId): false|string|null
     {
         $readAdapter = $this->_getReadAdapter();

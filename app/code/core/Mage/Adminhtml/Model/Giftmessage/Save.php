@@ -288,17 +288,11 @@ class Mage_Adminhtml_Model_Giftmessage_Save extends \Maho\DataObject
         return $map[$type] ?? null;
     }
 
-    /**
-     * Retrieve session object
-     */
     protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }
 
-    /**
-     * Retrieve quote object
-     */
     protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_getSession()->getQuote();

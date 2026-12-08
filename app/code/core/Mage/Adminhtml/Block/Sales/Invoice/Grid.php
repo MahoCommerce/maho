@@ -21,9 +21,6 @@ class Mage_Adminhtml_Block_Sales_Invoice_Grid extends Mage_Adminhtml_Block_Widge
         $this->setSaveParametersInSession(true);
     }
 
-    /**
-     * Retrieve collection class
-     */
     protected function _getCollectionClass(): string
     {
         return 'sales/order_invoice_grid_collection';

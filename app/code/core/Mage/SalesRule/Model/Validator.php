@@ -1297,9 +1297,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Return item price
-     */
     protected function _getItemPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
     {
         $price = $item->getDiscountCalculationPrice();
@@ -1308,8 +1305,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return item original price
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     protected function _getItemOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float
@@ -1317,9 +1312,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
         return Mage::helper('tax')->getPrice($item, $item->getOriginalPrice(), true);
     }
 
-    /**
-     * Return item base price
-     */
     protected function _getItemBasePrice(Mage_Sales_Model_Quote_Item_Abstract $item): ?float
     {
         $price = $item->getDiscountCalculationPrice();
@@ -1327,8 +1319,6 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return item base original price
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     protected function _getItemBaseOriginalPrice(Mage_Sales_Model_Quote_Item_Abstract $item): float

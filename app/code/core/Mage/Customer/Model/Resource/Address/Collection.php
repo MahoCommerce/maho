@@ -25,9 +25,6 @@ class Mage_Customer_Model_Resource_Address_Collection extends Mage_Eav_Model_Ent
         $this->_init('customer/address');
     }
 
-    /**
-     * Set customer filter
-     */
     public function setCustomerFilter(Mage_Customer_Model_Customer $customer): static
     {
         if ($customer->getId()) {

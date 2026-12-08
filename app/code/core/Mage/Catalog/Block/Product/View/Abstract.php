@@ -10,9 +10,6 @@
 
 abstract class Mage_Catalog_Block_Product_View_Abstract extends Mage_Catalog_Block_Product_Abstract
 {
-    /**
-     * Retrieve product
-     */
     #[\Override]
     public function getProduct(): ?Mage_Catalog_Model_Product
     {

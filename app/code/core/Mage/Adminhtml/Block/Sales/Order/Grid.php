@@ -27,9 +27,6 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
         $this->_enableEntityNavigation = true;
     }
 
-    /**
-     * Retrieve collection class
-     */
     protected function _getCollectionClass(): string
     {
         return 'sales/order_grid_collection';

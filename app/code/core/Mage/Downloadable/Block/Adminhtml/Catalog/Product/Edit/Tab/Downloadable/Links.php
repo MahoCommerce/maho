@@ -41,9 +41,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
         return Mage::registry('product');
     }
 
-    /**
-     * Retrieve Purchased Separately Attribute object
-     */
     public function getPurchasedSeparatelyAttribute(): Mage_Catalog_Model_Resource_Eav_Attribute
     {
         if ($this->_purchasedSeparatelyAttribute === null) {
@@ -74,9 +71,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
         return $select->getHtml();
     }
 
-    /**
-     * Retrieve Add button HTML
-     */
     public function getAddButtonHtml(): string
     {
         $addButton = $this->getLayout()->createBlock('adminhtml/widget_button')
@@ -196,9 +190,6 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable_Li
         return number_format($value ?? 0, 2, null, '');
     }
 
-    /**
-     * Retrieve max downloads value from config
-     */
     public function getConfigMaxDownloads(): int
     {
         return Mage::getStoreConfigAsInt(Mage_Downloadable_Model_Link::XML_PATH_DEFAULT_DOWNLOADS_NUMBER);

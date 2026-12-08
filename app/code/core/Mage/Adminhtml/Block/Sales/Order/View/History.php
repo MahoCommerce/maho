@@ -57,9 +57,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_History extends Mage_Adminhtml_Block
         return $this->getUrl('*/*/addComment', ['order_id' => $this->getOrder()->getId()]);
     }
 
-    /**
-     * Customer Notification Applicable check method
-     */
     public function isCustomerNotificationNotApplicable(Mage_Sales_Model_Order_Status_History $history): bool
     {
         return $history->isCustomerNotificationNotApplicable();

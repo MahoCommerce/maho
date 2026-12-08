@@ -93,9 +93,6 @@ T: {{telephone}}';
         return $addressText;
     }
 
-    /**
-     * Retrieve formats for
-     */
     public function getFormats(): ?Mage_Directory_Model_Resource_Country_Format_Collection
     {
         $countryId = (string) $this->getId();
@@ -110,9 +107,6 @@ T: {{telephone}}';
         return self::$_format[$countryId];
     }
 
-    /**
-     * Retrieve format
-     */
     public function getFormat(?string $type): ?Mage_Directory_Model_Country_Format
     {
         if ($this->getFormats()) {

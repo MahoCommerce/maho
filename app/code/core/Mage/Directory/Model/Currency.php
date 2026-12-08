@@ -56,9 +56,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
         return $this->_getData('currency_code');
     }
 
-    /**
-     * Get currency code
-     */
     public function getCurrencyCode(): ?string
     {
         return $this->_getData('currency_code');

@@ -90,9 +90,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Abstract extends Mage_Adminhtml_Bloc
         return (string) Mage_Catalog_Model_Category::TREE_ROOT_ID;
     }
 
-    /**
-     * Return default store ID
-     */
     protected function _getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;

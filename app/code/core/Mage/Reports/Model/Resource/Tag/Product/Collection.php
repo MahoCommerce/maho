@@ -80,9 +80,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
         return $this;
     }
 
-    /**
-     * Add product filter
-     */
     public function addProductFilter(int $customerId): static
     {
         $this->getSelect()
@@ -92,8 +89,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
     }
 
     /**
-     * Set order
-     *
      * @param array<mixed>|string|null $attribute
      */
     #[\Override]
@@ -108,9 +103,6 @@ class Mage_Reports_Model_Resource_Tag_Product_Collection extends Mage_Tag_Model_
         return $this;
     }
 
-    /**
-     * Join fields
-     */
     #[\Override]
     protected function _joinFields(): static
     {

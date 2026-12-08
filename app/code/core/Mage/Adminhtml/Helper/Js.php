@@ -14,8 +14,6 @@ class Mage_Adminhtml_Helper_Js extends Mage_Core_Helper_Js
     protected ?string $_moduleName = 'Mage_Adminhtml';
 
     /**
-     * Decode serialized grid data
-     *
      * Ignores non-numeric array keys
      *
      * '1&2&3&4' will be decoded into [1, 2, 3, 4];

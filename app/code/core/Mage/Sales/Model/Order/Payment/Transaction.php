@@ -621,8 +621,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
     }
 
     /**
-     * Retrieve transaction types
-     *
      * @return array<string, string> the label of each transaction type, by type code
      */
     public function getTransactionTypes(): array
@@ -636,9 +634,6 @@ class Mage_Sales_Model_Order_Payment_Transaction extends Mage_Core_Model_Abstrac
         ];
     }
 
-    /**
-     * Retrieve order website id
-     */
     public function getOrderWebsiteId(): int
     {
         $this->_orderWebsiteId ??= (int) $this->getResource()->getOrderWebsiteId((int) $this->getOrderId());

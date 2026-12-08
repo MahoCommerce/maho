@@ -32,9 +32,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
         return $this;
     }
 
-    /**
-     * Adds filter by tag is
-     */
     public function addTagFilter(?int $tagId): static
     {
         $this->getSelect()
@@ -61,9 +58,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
         return $this;
     }
 
-    /**
-     * Adds filter by status
-     */
     public function addStatusFilter(int $status): static
     {
         $this->getSelect()
@@ -300,9 +294,6 @@ class Mage_Tag_Model_Resource_Customer_Collection extends Mage_Customer_Model_Re
         return $this;
     }
 
-    /**
-     * Sets attribute for count
-     */
     public function setCountAttribute(string $value): static
     {
         $this->_countAttribute = $value;

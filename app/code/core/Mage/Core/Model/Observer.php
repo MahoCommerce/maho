@@ -20,9 +20,6 @@ class Mage_Core_Model_Observer
         Mage::dispatchEvent('core_clean_cache');
     }
 
-    /**
-     * Cleans cache by tags
-     */
     #[Maho\Config\Observer('clean_cache_by_tags', area: 'adminhtml')]
     #[Maho\Config\Observer('admin_system_config_changed_section_catalog', area: 'adminhtml')]
     public function cleanCacheByTags(\Maho\Event\Observer $observer): static

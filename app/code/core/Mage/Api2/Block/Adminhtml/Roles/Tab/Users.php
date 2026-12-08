@@ -30,9 +30,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
         $this->setDefaultFilter(['filter_in_role_users' => 1]);
     }
 
-    /**
-     * Prepare collection
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -83,9 +80,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
         return parent::_prepareColumns();
     }
 
-    /**
-     * Get grid URL
-     */
     #[\Override]
     public function getGridUrl(): string
     {
@@ -98,18 +92,12 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
         return '';
     }
 
-    /**
-     * Get tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('api2')->__('Role Users');
     }
 
-    /**
-     * Get tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {
@@ -168,9 +156,6 @@ class Mage_Api2_Block_Adminhtml_Roles_Tab_Users extends Mage_Adminhtml_Block_Wid
         return $this;
     }
 
-    /**
-     * Get users
-     */
     public function getUsers(bool $json = false): array|string
     {
         $users = $this->getData('users');

@@ -19,9 +19,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
         $this->_init('api/user', 'user_id');
     }
 
-    /**
-     * Initialize unique fields
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -84,9 +81,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
         return $this;
     }
 
-    /**
-     * Clean old session
-     */
     public function cleanOldSessions(?Mage_Api_Model_User $user): static
     {
         $readAdapter    = $this->_getReadAdapter();
@@ -193,8 +187,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     /**
-     * Delete the object
-     *
      * @throws Exception
      */
     #[\Override]
@@ -262,9 +254,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve roles data
-     */
     public function _getRoles(Mage_Core_Model_Abstract $user): array
     {
         if (!$user->getId()) {
@@ -320,9 +309,6 @@ class Mage_Api_Model_Resource_User extends Mage_Core_Model_Resource_Db_Abstract
         return $this;
     }
 
-    /**
-     * Delete from role
-     */
     public function deleteFromRole(Mage_Core_Model_Abstract $user): static
     {
         if ($user->getUserId() <= 0) {

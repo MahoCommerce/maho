@@ -41,45 +41,30 @@ class Mage_Oauth_Model_Resource_Token_Collection extends Mage_Core_Model_Resourc
         return $this;
     }
 
-    /**
-     * Add filter by admin ID
-     */
     public function addFilterByAdminId(int $adminId): static
     {
         $this->addFilter('main_table.admin_id', $adminId);
         return $this;
     }
 
-    /**
-     * Add filter by customer ID
-     */
     public function addFilterByCustomerId(int $customerId): static
     {
         $this->addFilter('main_table.customer_id', $customerId);
         return $this;
     }
 
-    /**
-     * Add filter by consumer ID
-     */
     public function addFilterByConsumerId(int $consumerId): static
     {
         $this->addFilter('main_table.consumer_id', $consumerId);
         return $this;
     }
 
-    /**
-     * Add filter by type
-     */
     public function addFilterByType(string $type): static
     {
         $this->addFilter('main_table.type', $type);
         return $this;
     }
 
-    /**
-     * Add filter by ID
-     */
     public function addFilterById(array|int $id): static
     {
         $this->addFilter('main_table.entity_id', ['in' => $id], 'public');

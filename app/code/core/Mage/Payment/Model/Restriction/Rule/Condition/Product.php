@@ -29,9 +29,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
         $this->loadOperatorOptions();
     }
 
-    /**
-     * Get rule
-     */
     public function getRule(): ?Mage_Payment_Model_Restriction_Rule
     {
         return $this->_rule;

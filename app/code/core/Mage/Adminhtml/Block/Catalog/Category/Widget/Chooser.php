@@ -83,8 +83,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Widget_Chooser extends Mage_Adminhtm
     }
 
     /**
-     * Retrieve model attribute value
-     *
      * @param string $modelType Model Type
      * @param string $attributeName Attribute Name
      * @param string $entityId Form Entity ID

@@ -171,9 +171,6 @@ abstract class Mage_Adminhtml_Block_System_Config_Form_Field_Array_Abstract exte
         return $this->_addButtonLabel;
     }
 
-    /**
-     * Prepare to render
-     */
     protected function _prepareToRender(): void
     {
         // Override in descendants to add columns, change add button label etc

@@ -31,27 +31,18 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
         return Mage_Adminhtml_Block_Widget_Grid::_prepareCollection();
     }
 
-    /**
-     * Return Tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return $this->__('Related Orders');
     }
 
-    /**
-     * Return Tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {
         return $this->__('Related Orders');
     }
 
-    /**
-     * Can show tab in tabs
-     */
     #[\Override]
     public function canShowTab(): bool
     {
@@ -67,9 +58,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View_Tab_Orders extends Mage_
         return false;
     }
 
-    /**
-     * Retrieve grid url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

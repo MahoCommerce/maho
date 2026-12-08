@@ -107,9 +107,6 @@ abstract class Mage_Eav_Model_Form
         return $collection;
     }
 
-    /**
-     * Set current store
-     */
     public function setStore(Mage_Core_Model_Store|string|int $store): static
     {
         $this->_store = Mage::app()->getStore($store);
@@ -137,9 +134,6 @@ abstract class Mage_Eav_Model_Form
         return $this;
     }
 
-    /**
-     * Set form code
-     */
     public function setFormCode(string $formCode): static
     {
         $this->_formCode = $formCode;
@@ -156,8 +150,6 @@ abstract class Mage_Eav_Model_Form
     }
 
     /**
-     * Return current form code
-     *
      * @throws Mage_Core_Exception
      */
     public function getFormCode(): string
@@ -262,9 +254,6 @@ abstract class Mage_Eav_Model_Form
         return $this->_systemAttributes;
     }
 
-    /**
-     * Return attribute data model by attribute
-     */
     protected function _getAttributeDataModel(Mage_Eav_Model_Attribute $attribute): Mage_Eav_Model_Attribute_Data_Abstract
     {
         $dataModel = Mage_Eav_Model_Attribute_Data::factory($attribute, $this->getEntity());
@@ -421,9 +410,6 @@ abstract class Mage_Eav_Model_Form
         return $this;
     }
 
-    /**
-     * Return is AJAX Request
-     */
     public function getIsAjaxRequest(): bool
     {
         return $this->_isAjax;

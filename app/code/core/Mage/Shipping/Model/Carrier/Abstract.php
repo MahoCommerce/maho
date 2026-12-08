@@ -531,9 +531,6 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         return $pieces;
     }
 
-    /**
-     * Is state province required
-     */
     public function isStateProvinceRequired(): bool
     {
         return false;
@@ -586,9 +583,6 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
         $this->_debug($debugData);
     }
 
-    /**
-     * Getter for carrier code
-     */
     public function getCarrierCode(): ?string
     {
         return $this->_code;

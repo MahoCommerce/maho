@@ -84,9 +84,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
         return $this;
     }
 
-    /**
-     * Add orders count
-     */
     public function addOrdersCount(): static
     {
         $this->getSelect()
@@ -121,9 +118,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
         return $this;
     }
 
-    /**
-     * Order by total amount
-     */
     public function orderByTotalAmount(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->getSelect()
@@ -131,9 +125,6 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
         return $this;
     }
 
-    /**
-     * Add order statistics
-     */
     public function addOrdersStatistics(bool|int $isFilter = false): static
     {
         $this->_addOrderStatistics          = true;
@@ -192,18 +183,12 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
         return $this;
     }
 
-    /**
-     * Order by customer registration
-     */
     public function orderByCustomerRegistration(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->addAttributeToSort('entity_id', $dir);
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {

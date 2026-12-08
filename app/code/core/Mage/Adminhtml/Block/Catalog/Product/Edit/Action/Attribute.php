@@ -89,17 +89,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Action_Attribute extends Mage_Ad
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * Get save url
-     */
     public function getSaveUrl(): string
     {
         return $this->getUrl('*/*/save', ['store' => Mage::helper('adminhtml/catalog_product_edit_action_attribute')->getSelectedStoreId()]);
     }
 
-    /**
-     * Get validation url
-     */
     public function getValidationUrl(): string
     {
         return $this->getUrl('*/*/validate', ['_current' => true]);

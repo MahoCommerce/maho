@@ -28,9 +28,6 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
         );
     }
 
-    /**
-     * Retrieve product object
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->_product) {
@@ -43,9 +40,6 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
         return $this->_product;
     }
 
-    /**
-     * Set product object
-     */
     #[\Override]
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {
@@ -102,8 +96,6 @@ class Mage_Catalog_Block_Product_View_Options extends Mage_Core_Block_Template
     }
 
     /**
-     * Get price configuration
-     *
      * @return array{price: float, oldPrice: float, priceValue: float|int, type: ?string, excludeTax: float, includeTax: float}
      */
     protected function _getPriceConfiguration(Mage_Catalog_Model_Product_Option_Value|Mage_Catalog_Model_Product_Option $option): array

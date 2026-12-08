@@ -37,18 +37,12 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
         $this->_init('core/variable');
     }
 
-    /**
-     * Setter
-     */
     public function setStoreId(int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
     }
 
-    /**
-     * Getter
-     */
     public function getStoreId(): ?int
     {
         return $this->_storeId;
@@ -139,8 +133,6 @@ class Mage_Core_Model_Variable extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve variables option array
-     *
      * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */
     public function getVariablesOptionArray(bool $withGroup = false): array

@@ -19,9 +19,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Form extends Mage_Adminhtm
         return $this->getInvoice()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     */
     public function getSource(): Mage_Sales_Model_Order_Invoice
     {
         return $this->getInvoice();

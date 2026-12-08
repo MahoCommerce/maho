@@ -56,25 +56,17 @@ class Mage_Api2_Model_Response extends Mage_Core_Controller_Response_Http
         return $this;
     }
 
-    /**
-     * Has messages
-     */
     public function hasMessages(): bool
     {
         return (bool) count($this->_messages) > 0;
     }
 
-    /**
-     * Return messages
-     */
     public function getMessages(): array
     {
         return $this->_messages;
     }
 
     /**
-     * Clear messages
-     *
      * return Mage_Api2_Model_Response
      */
     public function clearMessages(): static

@@ -142,9 +142,6 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
         return $carrierInstance->getTrackingUrl($number) ?: null;
     }
 
-    /**
-     * Get store object
-     */
     #[\Override]
     public function getStore(): Mage_Core_Model_Store
     {
@@ -154,9 +151,6 @@ class Mage_Sales_Model_Order_Shipment_Track extends Mage_Sales_Model_Abstract
         return Mage::app()->getStore();
     }
 
-    /**
-     * Get store id
-     */
     public function getStoreId(): ?int
     {
         return $this->getStore()->getId();

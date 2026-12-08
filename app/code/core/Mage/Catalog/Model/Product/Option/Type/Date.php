@@ -185,8 +185,6 @@ class Mage_Catalog_Model_Product_Option_Type_Date extends Mage_Catalog_Model_Pro
     }
 
     /**
-     * Return printable option value
-     *
      * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]

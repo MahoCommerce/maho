@@ -29,9 +29,6 @@ class Mage_Adminhtml_Block_Tag_Product_Grid extends Mage_Adminhtml_Block_Widget_
         $this->setUseAjax();
     }
 
-    /**
-     * Retrieves Grid Url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

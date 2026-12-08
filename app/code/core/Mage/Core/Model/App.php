@@ -505,9 +505,6 @@ class Mage_Core_Model_App
         return $this->_schemaUpdatePending = $pending;
     }
 
-    /**
-     * Init request object
-     */
     protected function _initRequest(): static
     {
         $this->getRequest()->setPathInfo();
@@ -552,17 +549,11 @@ class Mage_Core_Model_App
         return $this;
     }
 
-    /**
-     * Retrieve cookie object
-     */
     public function getCookie(): Mage_Core_Model_Cookie
     {
         return Mage::getSingleton('core/cookie');
     }
 
-    /**
-     * Check get store
-     */
     protected function _checkGetStore(string $type): static
     {
         if (empty($_GET)) {
@@ -607,9 +598,6 @@ class Mage_Core_Model_App
         return $this;
     }
 
-    /**
-     * Check cookie store
-     */
     protected function _checkCookieStore(string $type): static
     {
         if (!$this->getCookie()->get()) {
@@ -1048,9 +1036,6 @@ class Mage_Core_Model_App
         return $this->_locale;
     }
 
-    /**
-     * Retrieve layout object
-     */
     public function getLayout(): ?Mage_Core_Model_Layout
     {
         if (!$this->_layout) {
@@ -1074,9 +1059,6 @@ class Mage_Core_Model_App
         return $this->_translator;
     }
 
-    /**
-     * Retrieve helper object
-     */
     public function getHelper(string $name): Mage_Core_Helper_Abstract|false
     {
         return Mage::helper($name);
@@ -1100,9 +1082,6 @@ class Mage_Core_Model_App
         return $this->_config;
     }
 
-    /**
-     * Retrieve front controller object
-     */
     public function getFrontController(): ?Mage_Core_Controller_Varien_Front
     {
         if (!$this->_frontController) {
@@ -1135,8 +1114,6 @@ class Mage_Core_Model_App
     }
 
     /**
-     * Saving cache data
-     *
      * @param array<int, string> $tags
      */
     public function saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): static
@@ -1153,9 +1130,6 @@ class Mage_Core_Model_App
         return $this->_cache->test($id);
     }
 
-    /**
-     * Remove cache
-     */
     public function removeCache(string $id): static
     {
         $this->_cache->remove($id);
@@ -1205,9 +1179,6 @@ class Mage_Core_Model_App
         return $this;
     }
 
-    /**
-     * Retrieve request object
-     */
     public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
         if (empty($this->_request)) {
@@ -1216,9 +1187,6 @@ class Mage_Core_Model_App
         return $this->_request;
     }
 
-    /**
-     * Request setter
-     */
     public function setRequest(Mage_Core_Controller_Request_Http $request): static
     {
         $this->_request = $request;
@@ -1253,9 +1221,6 @@ class Mage_Core_Model_App
         return false;
     }
 
-    /**
-     * Retrieve response object
-     */
     public function getResponse(): Mage_Core_Controller_Response_Http
     {
         if (empty($this->_response)) {
@@ -1266,9 +1231,6 @@ class Mage_Core_Model_App
         return $this->_response;
     }
 
-    /**
-     * Response setter
-     */
     public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {
         $this->_response = $response;
@@ -1510,9 +1472,6 @@ class Mage_Core_Model_App
         return $groups;
     }
 
-    /**
-     * Get is cache locked
-     */
     public function getIsCacheLocked(): bool
     {
         return (bool) $this->_isCacheLocked;

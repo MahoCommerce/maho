@@ -96,8 +96,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
     }
 
     /**
-     * Get all option for item
-     *
      * @return list<Mage_Sales_Model_Quote_Item_Option>
      */
     public function getOptionsByItem(Mage_Sales_Model_Quote_Item $item): array
@@ -117,8 +115,6 @@ class Mage_Sales_Model_Resource_Quote_Item_Option_Collection extends Mage_Core_M
     }
 
     /**
-     * Get all option for product
-     *
      * @return list<Mage_Sales_Model_Quote_Item_Option>
      */
     public function getOptionsByProduct(int|Mage_Catalog_Model_Product $product): array

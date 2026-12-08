@@ -31,8 +31,6 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Prepare data for save
-     *
      * @return array{session_id: ?string, first_visit_at: string, last_visit_at: string, last_url_id: int, store_id: ?int}
      */
     #[\Override]

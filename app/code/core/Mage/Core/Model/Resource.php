@@ -304,8 +304,6 @@ class Mage_Core_Model_Resource
     }
 
     /**
-     * Get connection type instance
-     *
      * Creates new if doesn't exist
      */
     public function getConnectionTypeInstance(string $type): ?Mage_Core_Model_Resource_Type_Db
@@ -378,18 +376,12 @@ class Mage_Core_Model_Resource
         return $this->getConnection(self::DEFAULT_READ_RESOURCE)->getTableName($tableName);
     }
 
-    /**
-     * Set mapped table name
-     */
     public function setMappedTableName(string $tableName, string $mappedName): static
     {
         $this->_mappedTableNames[$tableName] = $mappedName;
         return $this;
     }
 
-    /**
-     * Get mapped table name
-     */
     public function getMappedTableName(string $tableName): string|false
     {
         return $this->_mappedTableNames[$tableName] ?? false;

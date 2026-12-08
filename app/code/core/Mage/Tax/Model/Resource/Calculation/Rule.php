@@ -19,9 +19,6 @@ class Mage_Tax_Model_Resource_Calculation_Rule extends Mage_Core_Model_Resource_
         $this->_init('tax/tax_calculation_rule', 'tax_calculation_rule_id');
     }
 
-    /**
-     * Initialize unique fields
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {

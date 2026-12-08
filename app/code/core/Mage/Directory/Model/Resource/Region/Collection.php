@@ -35,9 +35,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
         $this->_regionNameTable = $this->getTable('directory/country_region_name');
     }
 
-    /**
-     * Initialize select object
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -88,8 +85,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Filter by Region code
-     *
      * @param string|array<string> $regionCode
      */
     public function addRegionCodeFilter(array|string $regionCode): static
@@ -105,8 +100,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Filter by region name
-     *
      * @param string|array<string>|null $regionName
      */
     public function addRegionNameFilter(array|string|null $regionName): static
@@ -122,8 +115,6 @@ class Mage_Directory_Model_Resource_Region_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Filter region by its code or name
-     *
      * @param string|array<string> $region
      */
     public function addRegionCodeOrNameFilter(array|string $region): static

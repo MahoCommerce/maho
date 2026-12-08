@@ -32,9 +32,6 @@ abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Te
         return $this;
     }
 
-    /**
-     * Retrieve current store object
-     */
     public function getStore(): Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();

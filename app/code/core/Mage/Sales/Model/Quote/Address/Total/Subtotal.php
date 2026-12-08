@@ -94,9 +94,6 @@ class Mage_Sales_Model_Quote_Address_Total_Subtotal extends Mage_Sales_Model_Quo
         return true;
     }
 
-    /**
-     * Remove item
-     */
     protected function _removeItem(Mage_Sales_Model_Quote_Address $address, Mage_Core_Model_Abstract $item): static
     {
         if ($item instanceof Mage_Sales_Model_Quote_Item && $address->getQuote()) {

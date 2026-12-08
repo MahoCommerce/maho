@@ -22,9 +22,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
         $this->_init('rating/rating', 'rating_id');
     }
 
-    /**
-     * Initialize unique fields
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -36,8 +33,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Rating_Model_Rating $object
      */
     #[\Override]
@@ -327,8 +322,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Review summary
-     *
      * @return ($onlyForCurrentStore is false ? list<Mage_Rating_Model_Rating> : Mage_Rating_Model_Rating)
      */
     public function getReviewSummary(Mage_Rating_Model_Rating $object, bool $onlyForCurrentStore = true): array|Mage_Rating_Model_Rating
@@ -408,9 +401,6 @@ class Mage_Rating_Model_Resource_Rating extends Mage_Core_Model_Resource_Db_Abst
         return $this->_getReadAdapter()->fetchOne($select, [':entity_code' => $entityCode]);
     }
 
-    /**
-     * Delete ratings by product id
-     */
     public function deleteAggregatedRatingsByProductId(int $productId): static
     {
         $entityId = $this->getEntityIdByCode(Mage_Rating_Model_Rating::ENTITY_PRODUCT_CODE);

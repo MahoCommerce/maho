@@ -154,9 +154,6 @@ class Mage_Catalog_Product_CompareController extends Mage_Core_Controller_Front_
         $this->_redirectReferer();
     }
 
-    /**
-     * Setter for customer id
-     */
     public function setCustomerId(int $id): static
     {
         $this->_customerId = $id;

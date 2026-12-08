@@ -20,9 +20,6 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
         $this->_init('tag/tag', 'tag_id');
     }
 
-    /**
-     * Initialize unique fields
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -123,8 +120,6 @@ class Mage_Tag_Model_Resource_Tag extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     /**
-     * Get aggregation data per store view
-     *
      * @return list<array<string, DbValue>>
      */
     protected function _getAggregationPerStoreView(int $tagId): array

@@ -33,8 +33,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
     }
 
     /**
-     * Retrieve item collection
-     *
      * @return array<Mage_Sales_Model_Quote_Item>
      */
     #[\Override]

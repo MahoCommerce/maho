@@ -61,9 +61,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $aliases;
     }
 
-    /**
-     * Retrieve all adapters
-     */
     public function getAdapters(): array
     {
         $adapters = [];
@@ -77,9 +74,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $adapters;
     }
 
-    /**
-     * Retrieve active adapters
-     */
     public function getActiveAdapters(): array
     {
         $adapters = [];
@@ -102,25 +96,16 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $adapters;
     }
 
-    /**
-     * Retrieve handlers
-     */
     public function getHandlers(): SimpleXMLElement
     {
         return $this->getNode('handlers')->children();
     }
 
-    /**
-     * Retrieve resources
-     */
     public function getResources(): SimpleXMLElement
     {
         return $this->getNode('resources')->children();
     }
 
-    /**
-     * Retrieve resources alias
-     */
     public function getResourcesAlias(): SimpleXMLElement
     {
         return $this->getNode('resources_alias')->children();
@@ -215,9 +200,6 @@ class Mage_Api_Model_Config extends \Maho\Simplexml\Config
         return $faults;
     }
 
-    /**
-     * Retrieve cache object
-     */
     #[\Override]
     public function getCache(): \Mage_Core_Model_Cache
     {

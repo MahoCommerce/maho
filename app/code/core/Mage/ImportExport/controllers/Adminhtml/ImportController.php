@@ -39,9 +39,6 @@ class Mage_ImportExport_Adminhtml_ImportController extends Mage_Adminhtml_Contro
         return $this;
     }
 
-    /**
-     * Index action.
-     */
     #[Maho\Config\Route('/admin/import/index')]
     public function indexAction(): void
     {

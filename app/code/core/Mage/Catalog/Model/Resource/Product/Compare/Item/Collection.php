@@ -88,9 +88,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
         return ['customer_id' => ['null' => true],'visitor_id' => '0'];
     }
 
-    /**
-     * Add join to select
-     */
     public function _addJoinToSelect(): static
     {
         $this->joinTable(
@@ -158,8 +155,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
     }
 
     /**
-     * Retrieve attribute ids by set ids
-     *
      * @param list<int> $setIds
      * @return list<int>
      */
@@ -206,9 +201,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item_Collection extends Mage_C
         return $this->_comparableAttributes;
     }
 
-    /**
-     * Load Comparable attributes
-     */
     public function loadComparableAttributes(): static
     {
         $comparableAttributes = $this->getComparableAttributes();

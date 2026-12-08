@@ -134,9 +134,6 @@ class Mage_Log_Model_Resource_Visitor_Collection extends Mage_Core_Model_Resourc
         return $this->_fieldMap[$fieldName] ?? ('main_table.' . $fieldName);
     }
 
-    /**
-     * Load data
-     */
     #[\Override]
     public function load(bool $printQuery = false, bool $logQuery = false): static
     {

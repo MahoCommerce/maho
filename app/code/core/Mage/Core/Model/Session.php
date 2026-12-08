@@ -59,9 +59,6 @@ class Mage_Core_Model_Session extends Mage_Core_Model_Session_Abstract
         $this->setData('_form_key', Mage::helper('core')->getRandomString(16));
     }
 
-    /**
-     * Validates Form key
-     */
     public function validateFormKey(?string $formKey): bool
     {
         return is_string($formKey) && hash_equals($this->getFormKey(), $formKey);

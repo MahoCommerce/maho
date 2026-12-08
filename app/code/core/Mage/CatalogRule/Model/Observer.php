@@ -435,9 +435,6 @@ class Mage_CatalogRule_Model_Observer
         }
     }
 
-    /**
-     * Runs Catalog Product Price Reindex
-     */
     public function runCatalogProductPriceReindex(\Maho\Event\Observer $observer): void
     {
         $indexProcess = Mage::getSingleton('index/indexer')->getProcessByCode('catalog_product_price');

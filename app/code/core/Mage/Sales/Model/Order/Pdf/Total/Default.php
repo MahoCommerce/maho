@@ -99,8 +99,6 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
     }
 
     /**
-     * Get full rate info
-     *
      * @return list<CalculationStep>
      */
     protected function _getFullRateInfo(): array
@@ -115,8 +113,6 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
     }
 
     /**
-     * Get shipping tax
-     *
      * @return list<array{tax_amount: float, base_tax_amount: float, hidden_tax_amount?: float, title: string, percent: null}>
      */
     protected function _getShippingTax(): array
@@ -125,8 +121,6 @@ class Mage_Sales_Model_Order_Pdf_Total_Default extends \Maho\DataObject
     }
 
     /**
-     * Get calculated taxes
-     *
      * @return list<CalculatedTax>
      */
     protected function _getCalculatedTaxes(): array

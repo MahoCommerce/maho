@@ -42,9 +42,6 @@ class Mage_Customer_Model_Address_Config extends Mage_Core_Model_Config_Base
         return $this;
     }
 
-    /**
-     * Retrieve store
-     */
     public function getStore(): ?Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();

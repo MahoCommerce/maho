@@ -152,8 +152,6 @@ class Mage_ImportExport_Model_Import_Uploader extends Mage_Core_Model_File_Uploa
     }
 
     /**
-     * Reads file info
-     *
      * @return array{name: string, type: string, tmp_name: string, error: int, size: int|false}
      */
     protected function _readFileInfo(string $filePath): array

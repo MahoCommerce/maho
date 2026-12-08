@@ -13,9 +13,6 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
     #[\Override]
     protected ?string $_moduleName = 'Mage_Core';
 
-    /**
-     * Retrieve current url
-     */
     public function getCurrentUrl(): string
     {
         $request = Mage::app()->getRequest();
@@ -39,9 +36,6 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
         return $this->urlEncode($this->getCurrentUrl());
     }
 
-    /**
-     * Return encoded url
-     */
     public function getEncodedUrl(?string $url = null): string
     {
         if (!$url) {

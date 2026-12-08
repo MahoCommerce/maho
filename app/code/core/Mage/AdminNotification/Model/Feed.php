@@ -18,9 +18,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      */
     protected ?string $_feedUrl = null;
 
-    /**
-     * Retrieve feed url
-     */
     public function getFeedUrl(): ?string
     {
         $this->_feedUrl ??= Mage::getStoreConfig(self::XML_FEED_URL_PATH);

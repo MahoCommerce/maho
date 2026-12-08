@@ -220,9 +220,6 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
         return $this->getProduct($product)->getData($this->_keyAssociatedProductIds);
     }
 
-    /**
-     * Retrieve collection of associated products
-     */
     public function getAssociatedProductCollection(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getProduct($product)->getLinkInstance()->useGroupedLinks()

@@ -485,9 +485,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
         return $this->_productTypePriority;
     }
 
-    /**
-     * Retrieve Base to Specified Currency Rate
-     */
     protected function _getBaseToSpecifiedCurrencyRate(string $code): ?float
     {
         return Mage::helper('directory')->getRateOrWarn(
@@ -507,8 +504,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Build Entity price filter
-     *
      * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
      * @param array<string, string|array<int|string, string>> $values
      * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
@@ -590,8 +585,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Build Entity filter
-     *
      * @param iterable<Mage_Eav_Model_Entity_Attribute_Abstract> $attributes
      * @param array<string, string|array<int|string, string>> $values
      * @param list<string|null> $filteredAttributes the codes of the attributes that the filter uses
@@ -661,9 +654,6 @@ class Mage_CatalogIndex_Model_Indexer extends Mage_Core_Model_Abstract
         return $filter;
     }
 
-    /**
-     * Retrieve SELECT object
-     */
     protected function _getSelect(): \Maho\Db\Select
     {
         return $this->_getResource()->getReadConnection()->select();

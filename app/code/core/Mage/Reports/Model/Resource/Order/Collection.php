@@ -49,9 +49,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return $this;
     }
 
-    /**
-     * Get sales amount expression
-     */
     protected function _getSalesAmountExpression(): string
     {
         if (is_null($this->_salesAmountExpression)) {
@@ -168,9 +165,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return $this;
     }
 
-    /**
-     * Get range expression
-     */
     protected function _getRangeExpression(?string $range): Maho\Db\Expr
     {
         $expression = match ($range) {
@@ -440,9 +434,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return $this;
     }
 
-    /**
-     * Set date range
-     */
     #[\Override]
     public function setDateRange(string $from, string $to): static
     {
@@ -598,9 +589,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return $this;
     }
 
-    /**
-     * Add revenue
-     */
     public function addRevenueToSelect(bool $convertCurrency = false): static
     {
         if ($convertCurrency) {
@@ -652,18 +640,12 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return $this;
     }
 
-    /**
-     * Order by orders count
-     */
     public function orderByOrdersCount(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->getSelect()->order('orders_count ' . $dir);
         return $this;
     }
 
-    /**
-     * Order by customer registration
-     */
     public function orderByCustomerRegistration(string $dir = self::SORT_ORDER_DESC): static
     {
         $this->setOrder('customer_id', $dir);
@@ -679,9 +661,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {
@@ -697,9 +676,6 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return $countSelect;
     }
 
-    /**
-     * Initialize initial fields to select
-     */
     #[\Override]
     protected function _initInitialFieldsToSelect(): static
     {

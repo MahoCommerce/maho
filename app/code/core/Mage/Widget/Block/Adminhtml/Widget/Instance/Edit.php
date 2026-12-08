@@ -19,9 +19,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit extends Mage_Adminhtml_Bl
         $this->_controller = 'adminhtml_widget_instance';
     }
 
-    /**
-     * Getter
-     */
     public function getWidgetInstance(): ?Mage_Widget_Model_Widget_Instance
     {
         return Mage::registry('current_widget_instance');

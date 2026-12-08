@@ -52,9 +52,6 @@ class Mage_Core_Model_Resource_Transaction
         return $this;
     }
 
-    /**
-     * Rollback transaction
-     */
     protected function _rollbackTransaction(): static
     {
         foreach ($this->_objects as $object) {

@@ -102,8 +102,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     }
 
     /**
-     * Exclude products from filter
-     *
      * @param array<int> $products the IDs of the products to exclude
      */
     public function addExcludeProductFilter(array $products): static
@@ -116,8 +114,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
     }
 
     /**
-     * Add products to filter
-     *
      * @param int|array<int> $products the product ID or a list of product IDs
      */
     public function addProductFilter(int|array $products): static
@@ -239,9 +235,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Product_Collection extends Mage_C
         return sprintf('link_attribute_%s_%s', $attributeCode, $attributeType);
     }
 
-    /**
-     * Join attributes
-     */
     public function joinAttributes(): static
     {
         if (!$this->getLinkModel()) {

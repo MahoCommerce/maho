@@ -79,7 +79,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve region collection
      * @param string|array<string>|null $countryFilter If string, accepts iso2_code; if array, accepts iso2_code[].
      * @throws Mage_Core_Exception
      */
@@ -94,8 +93,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve country collection
-     *
      * @throws Mage_Core_Exception
      */
     public function getCountryCollection(): Mage_Directory_Model_Resource_Country_Collection
@@ -109,8 +106,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve regions data json
-     *
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */
@@ -272,8 +267,6 @@ class Mage_Directory_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Convert currency
-     *
      * @throws Mage_Core_Exception
      * @throws Mage_Core_Model_Store_Exception
      */

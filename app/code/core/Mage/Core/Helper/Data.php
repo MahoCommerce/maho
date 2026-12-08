@@ -125,9 +125,6 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
         return self::currency($value, true, $includeContainer);
     }
 
-    /**
-     * Formats price
-     */
     public function formatPrice(float $price, bool $includeContainer = true): float|string
     {
         return Mage::app()->getStore()->formatPrice($price, $includeContainer);
@@ -742,17 +739,11 @@ XML;
         )));
     }
 
-    /**
-     * Retrieve merchant country code
-     */
     public function getMerchantCountryCode(Mage_Core_Model_Store|string|int|null $store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_COUNTRY_CODE, $store);
     }
 
-    /**
-     * Retrieve merchant VAT number
-     */
     public function getMerchantVatNumber(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         return (string) Mage::getStoreConfig(self::XML_PATH_MERCHANT_VAT_NUMBER, $store);

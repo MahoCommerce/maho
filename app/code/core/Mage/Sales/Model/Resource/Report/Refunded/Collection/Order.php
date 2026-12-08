@@ -37,8 +37,6 @@ class Mage_Sales_Model_Resource_Report_Refunded_Collection_Order extends Mage_Sa
     }
 
     /**
-     * Retrieve selected columns
-     *
      * @return array<string, string|\Maho\Db\Expr>
      */
     protected function _getSelectedColumns(): array

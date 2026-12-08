@@ -251,9 +251,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return $name;
     }
 
-    /**
-     * Retrieve current customer name
-     */
     public function getCustomerName(): string
     {
         return $this->getCustomer()->getName();
@@ -446,9 +443,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return (int) Mage::getStoreConfig(Mage_Customer_Service_Authentication::XML_PATH_MAGIC_LINK_IP_RATE_LIMIT);
     }
 
-    /**
-     * Get magic link registration mode
-     */
     public function getMagicLinkRegistrationMode(): string
     {
         // If magic link is disabled, always require password regardless of configuration
@@ -460,9 +454,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
             ?: Mage_Customer_Model_Config_Registrationmode::MODE_REQUIRE_PASSWORD;
     }
 
-    /**
-     * Retrieve confirmation URL for Email
-     */
     public function getEmailConfirmationUrl(#[\SensitiveParameter] ?string $email = null): string
     {
         return $this->_getUrl('customer/account/confirmation', ['email' => $email]);
@@ -631,9 +622,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return Mage::getStoreConfigFlag(self::XML_PATH_CUSTOMER_REQUIRE_ADMIN_USER_TO_CHANGE_USER_PASSWORD);
     }
 
-    /**
-     * Get default customer group id
-     */
     public function getDefaultCustomerGroupId(Mage_Core_Model_Store|string|int|null $store = null): int
     {
         return Mage::getStoreConfigAsInt(Mage_Customer_Model_Group::XML_PATH_DEFAULT_ID, $store);
@@ -904,9 +892,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
         return $result;
     }
 
-    /**
-     * Get VAT class
-     */
     public function getCustomerVatClass(?string $customerCountryCode, \Maho\DataObject $vatValidationResult, Mage_Core_Model_Store|string|int|null $store = null): string
     {
         $isVatNumberValid = $vatValidationResult->getIsValid();

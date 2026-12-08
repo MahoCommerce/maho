@@ -32,8 +32,6 @@ class Mage_Cms_Model_Resource_Block_Collection extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Add filter by store
-     *
      * @param int|int[]|Mage_Core_Model_Store $store
      */
     public function addStoreFilter(array|int|Mage_Core_Model_Store|null $store, bool $withAdmin = true): static

@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtml_Block_Catalog_Form
 {
-    /**
-     * Retrieve Category object
-     */
     public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('current_category');
@@ -296,9 +293,6 @@ class Mage_Adminhtml_Block_Catalog_Category_Tab_Attributes extends Mage_Adminhtm
         return $formHtml;
     }
 
-    /**
-     * Retrieve Additional Element Types
-     */
     #[\Override]
     protected function _getAdditionalElementTypes(): array
     {

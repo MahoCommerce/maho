@@ -75,25 +75,16 @@ class Mage_Tax_Model_Resource_Calculation_Rule_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Add product tax classes to result
-     */
     public function addProductTaxClassesToResult(): static
     {
         return $this->_add('tax_class', 'product_tax_class_id', 'class_id', 'class_name', 'product_tax_classes');
     }
 
-    /**
-     * Add customer tax classes to result
-     */
     public function addCustomerTaxClassesToResult(): static
     {
         return $this->_add('tax_class', 'customer_tax_class_id', 'class_id', 'class_name', 'customer_tax_classes');
     }
 
-    /**
-     * Add rates to result
-     */
     public function addRatesToResult(): static
     {
         return $this->_add('tax_calculation_rate', 'tax_calculation_rate_id', 'tax_calculation_rate_id', 'code', 'tax_rates');

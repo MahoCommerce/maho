@@ -12,9 +12,6 @@ class Mage_Downloadable_Model_Observer
 {
     public const string XML_PATH_DISABLE_GUEST_CHECKOUT   = 'catalog/downloadable/disable_guest_checkout';
 
-    /**
-     * Prepare product to save
-     */
     #[Maho\Config\Observer('catalog_product_prepare_save', area: 'adminhtml')]
     public function prepareProductSave(Maho\Event\Observer $observer): static
     {
@@ -131,9 +128,6 @@ class Mage_Downloadable_Model_Observer
         return $this;
     }
 
-    /**
-     * Set status of link
-     */
     #[Maho\Config\Observer('sales_order_save_commit_after')]
     public function setLinkStatus(Maho\Event\Observer $observer): static
     {

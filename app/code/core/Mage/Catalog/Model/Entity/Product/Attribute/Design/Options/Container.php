@@ -20,9 +20,6 @@ class Mage_Catalog_Model_Entity_Product_Attribute_Design_Options_Container exten
         $this->_configNodePath = 'global/catalog/product/design/options_container';
     }
 
-    /**
-     * Get a text for option value
-     */
     #[\Override]
     public function getOptionText(int|string|null $value): string|false
     {

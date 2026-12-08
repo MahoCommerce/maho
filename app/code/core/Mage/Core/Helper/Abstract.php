@@ -28,9 +28,6 @@ abstract class Mage_Core_Helper_Abstract
     /** @var array<string, bool> */
     protected array $modulesDisabled = [];
 
-    /**
-     * Retrieve request object
-     */
     protected function _getRequest(): Mage_Core_Controller_Request_Http
     {
         if (!$this->_request) {
@@ -48,8 +45,6 @@ abstract class Mage_Core_Helper_Abstract
     }
 
     /**
-     * Saving cache
-     *
      * @param list<string> $tags
      */
     protected function _saveCache(mixed $data, string $id, array $tags = [], ?int $lifeTime = null): Mage_Core_Helper_Abstract
@@ -308,8 +303,6 @@ abstract class Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve url
-     *
      * @param array<string, mixed> $params
      */
     protected function _getUrl(string $route, array $params = []): string
@@ -317,9 +310,6 @@ abstract class Mage_Core_Helper_Abstract
         return Mage::getUrl($route, $params);
     }
 
-    /**
-     * Declare layout
-     */
     public function setLayout(Mage_Core_Model_Layout $layout): Mage_Core_Helper_Abstract
     {
         $this->_layout = $layout;

@@ -78,8 +78,6 @@ class Mage_Wishlist_Block_Customer_Sidebar extends Mage_Wishlist_Block_Abstract
     }
 
     /**
-     * Retrieve cache tags
-     *
      * @return array<int, string>
      */
     #[\Override]

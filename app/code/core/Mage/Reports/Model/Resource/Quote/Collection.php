@@ -36,9 +36,6 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     #[\Override]
     protected ?array $_map              = ['fields' => ['store_id' => 'main_table.store_id']];
 
-    /**
-     * Set type for COUNT SQL select
-     */
     public function setSelectCountSqlType(int $type): static
     {
         $this->_selectCountSqlType = $type;
@@ -56,8 +53,6 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     }
 
     /**
-     * Prepare for abandoned report
-     *
      * @param array<int|string> $storeIds
      * @param AbandonedCartFilter|null $filter
      */
@@ -151,8 +146,6 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     }
 
     /**
-     * Add customer data
-     *
      * @param AbandonedCartFilter|null $filter
      */
     public function addCustomerData(?array $filter = null): static
@@ -227,8 +220,6 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
     }
 
     /**
-     * Add subtotals
-     *
      * @param array<int|string>|string $storeIds Convert the subtotal to the global currency when this is an array
      * @param AbandonedCartFilter|null $filter
      */
@@ -263,9 +254,6 @@ class Mage_Reports_Model_Resource_Quote_Collection extends Mage_Sales_Model_Reso
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {

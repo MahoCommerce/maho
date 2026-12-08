@@ -31,17 +31,11 @@ class Mage_Shipping_Model_Rate_Result
         return $this;
     }
 
-    /**
-     * Set Error
-     */
     public function setError(bool $error): void
     {
         $this->_error = $error;
     }
 
-    /**
-     * Get Error
-     */
     public function getError(): ?bool
     {
         return $this->_error;
@@ -121,9 +115,6 @@ class Mage_Shipping_Model_Rate_Result
         return $rates;
     }
 
-    /**
-     * Get cheapest rate
-     */
     public function getCheapestRate(): ?\Mage_Shipping_Model_Rate_Result_Method
     {
         $cheapest = null;

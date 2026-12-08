@@ -141,8 +141,6 @@ class Mage_Catalog_Block_Product_List extends Mage_Catalog_Block_Product_Abstrac
     }
 
     /**
-     * Retrieve Toolbar block
-     *
      * @return Mage_Catalog_Block_Product_List_Toolbar|Mage_Core_Block_Abstract
      */
     public function getToolbarBlock(): false|Mage_Core_Block_Abstract

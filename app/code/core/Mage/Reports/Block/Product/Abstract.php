@@ -38,9 +38,6 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
     #[\Override]
     protected int $_defaultColumnCount = 5;
 
-    /**
-     * Retrieve page size
-     */
     public function getPageSize(): int
     {
         if ($this->hasData('page_size')) {

@@ -44,9 +44,6 @@ class Mage_Sales_Block_Adminhtml_Billing_Agreement_View extends Mage_Adminhtml_B
         }
     }
 
-    /**
-     * Retrieve header text
-     */
     #[\Override]
     public function getHeaderText(): string
     {

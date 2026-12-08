@@ -253,8 +253,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     }
 
     /**
-     * Unset attributes
-     *
      * If NULL or not supplied removes configuration of all attributes
      * If string - removes only one, if array - all specified
      *
@@ -449,8 +447,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     }
 
     /**
-     * Retrieve sorted attributes
-     *
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
     public function getSortedAttributes(?int $setId = null): array
@@ -474,9 +470,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $attributes;
     }
 
-    /**
-     * Compare attributes
-     */
     public function attributesCompare(Mage_Eav_Model_Entity_Attribute_Abstract $attribute1, Mage_Eav_Model_Entity_Attribute_Abstract $attribute2): int
     {
         $sortPath      = sprintf('attribute_set_info/%s/sort', $this->_sortingSetId);
@@ -657,9 +650,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $this->getEntityIdField();
     }
 
-    /**
-     * Get prefix for value tables
-     */
     public function getValueTablePrefix(): string
     {
         if (!$this->_valueTablePrefix) {
@@ -674,9 +664,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $this->_valueTablePrefix;
     }
 
-    /**
-     * Get entity table prefix for value
-     */
     public function getEntityTablePrefix(): string
     {
         if (empty($this->_entityTablePrefix)) {
@@ -730,9 +717,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $errors;
     }
 
-    /**
-     * Set new increment id to object
-     */
     public function setNewIncrementId(\Maho\DataObject $object): static
     {
         if ($object->getIncrementId()) {
@@ -748,9 +732,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $this;
     }
 
-    /**
-     * Check attribute unique value
-     */
     public function checkAttributeUniqueValue(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, Maho\DataObject $object): bool
     {
         $adapter = $this->_getReadAdapter();
@@ -795,9 +776,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return !count($data);
     }
 
-    /**
-     * Retrieve default source model
-     */
     public function getDefaultAttributeSourceModel(): string
     {
         return Mage_Eav_Model_Entity::DEFAULT_SOURCE_MODEL;
@@ -844,9 +822,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $this;
     }
 
-    /**
-     * Load model attributes data
-     */
     protected function _loadModelAttributes(Mage_Core_Model_Abstract|\Maho\DataObject $object): static
     {
         if (!$object->getId()) {
@@ -1113,8 +1088,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
     }
 
     /**
-     * Retrieve static field properties
-     *
      * @return ColumnDescription|false
      */
     protected function _getStaticFieldProperties(string $field): array|false
@@ -1303,9 +1276,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $this;
     }
 
-    /**
-     * Prepare value for save
-     */
     protected function _prepareValueForSave(mixed $value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): mixed
     {
         if ($attribute->getBackendType() === 'decimal') {
@@ -1509,9 +1479,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return $this;
     }
 
-    /**
-     * Retrieve Default attribute model
-     */
     protected function _getDefaultAttributeModel(): string
     {
         return Mage_Eav_Model_Entity::DEFAULT_ATTRIBUTE_MODEL;
@@ -1537,9 +1504,6 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         return array_unique(array_merge($this->_getDefaultAttributes(), [$this->getEntityIdField()]));
     }
 
-    /**
-     * Check is attribute value empty
-     */
     protected function _isAttributeValueEmpty(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, mixed $value): bool
     {
         return $attribute->isValueEmpty($value);

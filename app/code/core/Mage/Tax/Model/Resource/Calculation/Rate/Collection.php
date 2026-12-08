@@ -38,9 +38,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Join Region Table
-     */
     public function joinRegionTable(): static
     {
         $this->_select->joinLeft(
@@ -88,9 +85,6 @@ class Mage_Tax_Model_Resource_Calculation_Rate_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Add rate filter
-     */
     public function addRateFilter(int $rateId): static
     {
         if ($rateId > 0) {

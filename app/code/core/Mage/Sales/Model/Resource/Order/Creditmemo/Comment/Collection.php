@@ -28,9 +28,6 @@ class Mage_Sales_Model_Resource_Order_Creditmemo_Comment_Collection extends Mage
         $this->_init('sales/order_creditmemo_comment');
     }
 
-    /**
-     * Set creditmemo filter
-     */
     public function setCreditmemoFilter(int $creditmemoId): static
     {
         return $this->setParentFilter($creditmemoId);

@@ -32,8 +32,6 @@ class Mage_Customer_Block_Account_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * Remove a link
-     *
      * @param string $name Name of the link
      */
     public function removeLink(string $name): static

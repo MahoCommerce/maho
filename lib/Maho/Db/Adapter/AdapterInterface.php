@@ -116,9 +116,6 @@ interface AdapterInterface
      */
     public function dropTemporaryTable(string $tableName, ?string $schemaName = null): bool;
 
-    /**
-     * Truncate a table
-     */
     public function truncateTable(string $tableName, ?string $schemaName = null): self;
 
     /**
@@ -173,9 +170,6 @@ interface AdapterInterface
      */
     public function modifyColumnByDdl(string $tableName, string $columnName, array|string $definition, bool $flushData = false, ?string $schemaName = null): self;
 
-    /**
-     * Rename table
-     */
     public function renameTable(string $oldTableName, string $newTableName, ?string $schemaName = null): bool;
 
     /**
@@ -225,9 +219,6 @@ interface AdapterInterface
      */
     public function dropColumn(string $tableName, string $columnName, ?string $schemaName = null): bool;
 
-    /**
-     * Check is table column exists
-     */
     public function tableColumnExists(string $tableName, string $columnName, ?string $schemaName = null): bool;
 
     /**
@@ -513,8 +504,6 @@ interface AdapterInterface
     public function quoteInto(string $text, \Maho\Db\Select|\Maho\Db\Expr|array|int|string|float|bool|null $value, string|int|null $type = null, ?int $count = null): string;
 
     /**
-     * Quotes an identifier.
-     *
      * Accepts a string representing a qualified identifier. For Example:
      * <code>
      * $adapter->quoteIdentifier('myschema.mytable')
@@ -772,8 +761,6 @@ interface AdapterInterface
     public function getDateSubSql(\Maho\Db\Expr|string $date, int|string $interval, string $unit): \Maho\Db\Expr;
 
     /**
-     * Format date as specified
-     *
      * Supported format Specifier
      *
      * %H   Hour (00..23)
@@ -937,9 +924,6 @@ interface AdapterInterface
      */
     public function decodeVarbinary(mixed $value): mixed;
 
-    /**
-     * Drop trigger
-     */
     public function dropTrigger(string $triggerName): self;
 
     /**
@@ -965,9 +949,6 @@ interface AdapterInterface
      */
     public function fromUnixtime(int|\Maho\Db\Expr $timestamp): \Maho\Db\Expr;
 
-    /**
-     * Change table auto increment value
-     */
     public function changeTableAutoIncrement(string $tableName, int $increment, ?string $schemaName = null): \Maho\Db\Statement\StatementInterface;
 
     /**

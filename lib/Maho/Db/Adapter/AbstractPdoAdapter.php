@@ -1656,8 +1656,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     }
 
     /**
-     * Return insert sql query
-     *
      * @param string $tableName Table name
      * @param array<string> $columns Column names
      * @param array<string> $values Value strings
@@ -2031,8 +2029,6 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
     }
 
     /**
-     * Prepare SQL date condition
-     *
      * @param SqlCondition $condition
      */
     protected function _prepareSqlDateCondition(array $condition, string $key): \Maho\Db\Expr|int|string

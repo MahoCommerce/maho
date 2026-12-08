@@ -25,9 +25,6 @@ class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
         return parent::_prepareLayout();
     }
 
-    /**
-     * Retrieve info block name
-     */
     protected function _getInfoBlockName(): string|false
     {
         if ($info = $this->getPaymentInfo()) {

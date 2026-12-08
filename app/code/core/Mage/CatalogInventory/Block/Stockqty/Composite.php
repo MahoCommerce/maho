@@ -20,8 +20,6 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Composite extends Mage_Catal
     private ?array $_childProducts = null;
 
     /**
-     * Retrieve child products
-     *
      * @return list<Mage_Catalog_Model_Product>
      */
     abstract protected function _getChildProducts(): array;
@@ -37,9 +35,6 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Composite extends Mage_Catal
         return $this->_childProducts;
     }
 
-    /**
-     * Retrieve product stock qty
-     */
     public function getProductStockQty(Mage_Catalog_Model_Product $product): float
     {
         return $product->getStockItem()->getStockQty();

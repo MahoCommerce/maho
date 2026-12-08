@@ -22,9 +22,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/index')]
     public function indexAction(): void
     {
@@ -38,18 +35,12 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
             ->renderLayout();
     }
 
-    /**
-     * New action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/new')]
     public function newAction(): void
     {
         $this->_forward('edit');
     }
 
-    /**
-     * Edit action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/edit')]
     public function editAction(): void
     {
@@ -93,9 +84,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
         $this->renderLayout();
     }
 
-    /**
-     * Save action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/save')]
     public function saveAction(): ?static
     {
@@ -144,9 +132,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
         return null;
     }
 
-    /**
-     * Delete action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/delete')]
     public function deleteAction(): void
     {
@@ -169,9 +154,6 @@ class Mage_Adminhtml_Permissions_VariableController extends Mage_Adminhtml_Contr
         $this->_redirect('*/*/');
     }
 
-    /**
-     * Grid action
-     */
     #[Maho\Config\Route('/admin/permissions_variable/variableGrid')]
     public function variableGridAction(): void
     {

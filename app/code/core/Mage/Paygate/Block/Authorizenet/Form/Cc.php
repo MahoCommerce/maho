@@ -134,9 +134,6 @@ class Mage_Paygate_Block_Authorizenet_Form_Cc extends Mage_Payment_Block_Form
         return $message;
     }
 
-    /**
-     * Return cancel confirmation message
-     */
     public function getCancelConfirmationMessage(): string
     {
         return $this->__('Are you sure you want to cancel your payment? Click OK to cancel your payment and release the amount on hold. Click Cancel to enter another credit card and continue with your payment.');

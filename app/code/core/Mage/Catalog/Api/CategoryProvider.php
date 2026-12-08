@@ -80,9 +80,6 @@ final class CategoryProvider extends \Maho\ApiPlatform\Provider
         return $this->mapToDto($mahoCategory, true, withStoreOverrides: true);
     }
 
-    /**
-     * Get a category by URL key
-     */
     private function getCategoryByUrlKey(string $urlKey): ?Category
     {
         // url_key is not unique across store trees. Constrain the lookup to the

@@ -57,18 +57,12 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
      */
     protected bool $_isReadonly = false;
 
-    /**
-     * Lock attribute
-     */
     public function lockAttribute(string $attributeCode): static
     {
         $this->_lockedAttributes[$attributeCode] = true;
         return $this;
     }
 
-    /**
-     * Unlock attribute
-     */
     public function unlockAttribute(string $attributeCode): static
     {
         if ($this->isLockedAttribute($attributeCode)) {
@@ -78,9 +72,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Unlock all attributes
-     */
     public function unlockAttributes(): static
     {
         $this->_lockedAttributes = [];
@@ -88,8 +79,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve locked attributes
-     *
      * @return list<string>
      */
     public function getLockedAttributes(): array
@@ -145,8 +134,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Unset data from the object.
-     *
      * $key can be a string only. Array will be ignored.
      *
      * $isChanged will specify if the object needs to be saved after an update.
@@ -211,8 +198,6 @@ abstract class Mage_Catalog_Model_Abstract extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve all store ids of object current website
-     *
      * @return array<int, int>
      */
     public function getWebsiteStoreIds(): array

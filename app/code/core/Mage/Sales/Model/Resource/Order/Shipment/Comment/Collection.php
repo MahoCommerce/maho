@@ -27,9 +27,6 @@ class Mage_Sales_Model_Resource_Order_Shipment_Comment_Collection extends Mage_S
         $this->_init('sales/order_shipment_comment');
     }
 
-    /**
-     * Set shipment filter
-     */
     public function setShipmentFilter(int $shipmentId): static
     {
         return $this->setParentFilter($shipmentId);

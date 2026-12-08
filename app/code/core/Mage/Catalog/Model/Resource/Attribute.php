@@ -33,9 +33,6 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
         return parent::_afterSave($object);
     }
 
-    /**
-     * Clear useless attribute values
-     */
     protected function _clearUselessAttributeValues(Mage_Catalog_Model_Resource_Eav_Attribute $object): static
     {
         $origData = $object->getOrigData();
@@ -58,9 +55,6 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
         return $this;
     }
 
-    /**
-     * Delete entity
-     */
     #[\Override]
     public function deleteEntity(Mage_Core_Model_Abstract $object): static
     {

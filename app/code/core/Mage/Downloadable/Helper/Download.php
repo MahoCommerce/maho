@@ -288,17 +288,11 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
         return Mage::getStorage('downloadable');
     }
 
-    /**
-     * Retrieve Http Request Object
-     */
     public function getHttpRequest(): Mage_Core_Controller_Request_Http
     {
         return Mage::app()->getFrontController()->getRequest();
     }
 
-    /**
-     * Retrieve Http Response Object
-     */
     public function getHttpResponse(): Mage_Core_Controller_Response_Http
     {
         return Mage::app()->getFrontController()->getResponse();

@@ -1345,8 +1345,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     }
 
     /**
-     * Additional transaction info setter
-     *
      * @param string|array<string, string|bool|null> $key
      */
     public function setTransactionAdditionalInfo(string|array $key, string|bool|null $value): void
@@ -1359,8 +1357,6 @@ class Mage_Sales_Model_Order_Payment extends Mage_Payment_Model_Info
     }
 
     /**
-     * Additional transaction info getter
-     *
      * @return array<mixed>|bool|string|null
      */
     public function getTransactionAdditionalInfo(?string $key = null): array|bool|string|null

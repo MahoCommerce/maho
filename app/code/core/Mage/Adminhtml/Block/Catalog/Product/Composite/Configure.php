@@ -23,9 +23,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Configure extends Mage_Admi
         $this->setTemplate('catalog/product/composite/configure.phtml');
     }
 
-    /**
-     * Retrieve product object
-     */
     public function getProduct(): \Mage_Catalog_Model_Product
     {
         if (!$this->_product) {
@@ -38,9 +35,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Configure extends Mage_Admi
         return $this->_product;
     }
 
-    /**
-     * Set product object
-     */
     #[\Override]
     public function setProduct(?Mage_Catalog_Model_Product $product = null): static
     {

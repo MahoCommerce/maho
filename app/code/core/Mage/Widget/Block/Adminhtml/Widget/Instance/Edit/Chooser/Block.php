@@ -34,8 +34,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     protected array $_allowedBlocks = [];
 
     /**
-     * Setter
-     *
      * @param list<string> $allowedBlocks
      */
     public function setAllowedBlocks(array $allowedBlocks): static
@@ -44,9 +42,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
         return $this;
     }
 
-    /**
-     * Add allowed block
-     */
     public function addAllowedBlock(string $block): static
     {
         $this->_allowedBlocks[] = $block;
@@ -54,8 +49,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     }
 
     /**
-     * Getter
-     *
      * @return list<string>
      */
     public function getAllowedBlocks(): array
@@ -79,8 +72,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
     }
 
     /**
-     * Getter
-     *
      * @return list<string>
      */
     public function getLayoutHandle(): array
@@ -88,9 +79,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
         return $this->_layoutHandle;
     }
 
-    /**
-     * Getter
-     */
     #[\Override]
     public function getArea(): string
     {
@@ -100,9 +88,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
         return $this->_getData('area');
     }
 
-    /**
-     * Getter
-     */
     public function getPackage(): ?string
     {
         if (!$this->_getData('package')) {
@@ -111,9 +96,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Block extends Mag
         return $this->_getData('package');
     }
 
-    /**
-     * Getter
-     */
     public function getTheme(): ?string
     {
         if (!$this->_getData('theme')) {

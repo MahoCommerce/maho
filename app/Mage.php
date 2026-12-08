@@ -373,8 +373,6 @@ final class Mage
     }
 
     /**
-     * Dispatch event
-     *
      * Calls all observer callbacks registered for this event
      * and multiple observers matching event name pattern
      *
@@ -492,8 +490,6 @@ final class Mage
     }
 
     /**
-     * Retrieve block object
-     *
      * @return object|false
      */
     public static function getBlockSingleton(string $type): object|false
@@ -577,8 +573,6 @@ final class Mage
     }
 
     /**
-     * Throw Exception
-     *
      * @param string $message
      * @param string $messageStorage
      * @return never

@@ -81,9 +81,6 @@ class Mage_Downloadable_Model_Sample extends Mage_Core_Model_Abstract
         return 'files/samples';
     }
 
-    /**
-     * Retrieve base tmp path
-     */
     #[\Deprecated(message: 'the file is on the downloadable mount, use getBaseTmpStoragePath()', since: '26.11')]
     public static function getBaseTmpPath(): string
     {

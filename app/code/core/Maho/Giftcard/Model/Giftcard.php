@@ -551,9 +551,6 @@ class Maho_Giftcard_Model_Giftcard extends Mage_Core_Model_Abstract
         $history->save();
     }
 
-    /**
-     * Get history collection
-     */
     public function getHistoryCollection(): Maho_Giftcard_Model_Resource_History_Collection
     {
         // Two entries of the same second keep the order in which they were written

@@ -75,9 +75,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
         $this->renderLayout();
     }
 
-    /**
-     * Wizard start action
-     */
     #[Maho\Config\Route('/sales/billing_agreement/startWizard', name: 'sales.billing_agreement.startWizard', methods: ['POST'])]
     public function startWizardAction(): ?static
     {
@@ -103,9 +100,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
         return null;
     }
 
-    /**
-     * Wizard return action
-     */
     #[Maho\Config\Route('/sales/billing_agreement/returnWizard', name: 'sales.billing_agreement.returnWizard', methods: ['GET'])]
     public function returnWizardAction(): void
     {
@@ -134,9 +128,6 @@ class Mage_Sales_Billing_AgreementController extends Mage_Core_Controller_Front_
         }
     }
 
-    /**
-     * Wizard cancel action
-     */
     #[Maho\Config\Route('/sales/billing_agreement/cancelWizard', name: 'sales.billing_agreement.cancelWizard', methods: ['GET'])]
     public function cancelWizardAction(): void
     {

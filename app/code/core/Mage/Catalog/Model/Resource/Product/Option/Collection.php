@@ -34,9 +34,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
         return $this;
     }
 
-    /**
-     * Add title to result
-     */
     public function addTitleToResult(int $storeId): static
     {
         $productOptionTitleTable = $this->getTable('catalog/product_option_title');
@@ -67,9 +64,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
         return $this;
     }
 
-    /**
-     * Add price to result
-     */
     public function addPriceToResult(?int $storeId): static
     {
         $productOptionPriceTable = $this->getTable('catalog/product_option_price');
@@ -114,9 +108,6 @@ class Mage_Catalog_Model_Resource_Product_Option_Collection extends Mage_Core_Mo
         return $this;
     }
 
-    /**
-     * Add value to result
-     */
     public function addValuesToResult(?int $storeId = null): static
     {
         $storeId ??= Mage::app()->getStore()->getId();

@@ -22,9 +22,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Option_Collection extends Mage_Co
         $this->_optionValueTable = Mage::getSingleton('core/resource')->getTableName('eav/attribute_option_value');
     }
 
-    /**
-     * Set attribute filter
-     */
     public function setAttributeFilter(int $setId): static
     {
         return $this->addFieldToFilter('attribute_id', $setId);

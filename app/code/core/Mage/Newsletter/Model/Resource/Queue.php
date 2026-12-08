@@ -27,8 +27,6 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
     }
 
     /**
-     * Add subscribers to queue
-     *
      * @param list<int> $subscriberIds
      */
     public function addSubscribersToQueue(Mage_Newsletter_Model_Queue $queue, array $subscriberIds): void
@@ -154,9 +152,6 @@ class Mage_Newsletter_Model_Resource_Queue extends Mage_Core_Model_Resource_Db_A
         );
     }
 
-    /**
-     * Removes subscriber from queue
-     */
     public function removeSubscribersFromQueue(Mage_Newsletter_Model_Queue $queue): void
     {
         $this->_getWriteAdapter()->delete(

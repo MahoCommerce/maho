@@ -78,9 +78,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
         return $this->_aggregatedColumns;
     }
 
-    /**
-     * Set date range
-     */
     public function setDateRange(?string $from = null, ?string $to = null): static
     {
         $this->_from = $from;
@@ -88,18 +85,12 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
         return $this;
     }
 
-    /**
-     * Set period
-     */
     public function setPeriod(?string $period): static
     {
         $this->_period = $period;
         return $this;
     }
 
-    /**
-     * Apply date range filter
-     */
     protected function _applyDateRangeFilter(): static
     {
         // Remember that field PERIOD is a DATE(YYYY-MM-DD) in all databases including Oracle
@@ -124,9 +115,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
         return $this;
     }
 
-    /**
-     * Apply stores filter to select object
-     */
     protected function _applyStoresFilterToSelect(\Maho\Db\Select $select): static
     {
         $nullCheck = false;
@@ -154,9 +142,6 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
         return $this;
     }
 
-    /**
-     * Apply stores filter
-     */
     protected function _applyStoresFilter(): static
     {
         return $this->_applyStoresFilterToSelect($this->getSelect());

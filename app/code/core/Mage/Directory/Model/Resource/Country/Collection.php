@@ -27,9 +27,6 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
         $this->_countryNameTable = $this->getTable('directory/country_name');
     }
 
-    /**
-     * Initialize select object
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -47,9 +44,6 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
         return $this;
     }
 
-    /**
-     * Get Store Config
-     */
     protected function _getStoreConfig(string $path, int|string|null $store = null): ?string
     {
         return Mage::getStoreConfig($path, $store);

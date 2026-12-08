@@ -25,35 +25,23 @@ class Mage_Core_Model_Cookie
      */
     protected ?Mage_Core_Model_Store $_store = null;
 
-    /**
-     * Set Store object
-     */
     public function setStore(Mage_Core_Model_Store|bool|int|string|null $store): static
     {
         $this->_store = Mage::app()->getStore($store);
         return $this;
     }
 
-    /**
-     * Retrieve Store object
-     */
     public function getStore(): ?Mage_Core_Model_Store
     {
         $this->_store ??= Mage::app()->getStore();
         return $this->_store;
     }
 
-    /**
-     * Retrieve Request object
-     */
     protected function _getRequest(): Mage_Core_Controller_Request_Http
     {
         return Mage::app()->getRequest();
     }
 
-    /**
-     * Retrieve Response object
-     */
     protected function _getResponse(): Mage_Core_Controller_Response_Http
     {
         return Mage::app()->getResponse();

@@ -108,9 +108,6 @@ class Mage_Bundle_Model_Resource_Selection_Collection extends Mage_Catalog_Model
         return $this;
     }
 
-    /**
-     * Set position order
-     */
     public function setPositionOrder(): static
     {
         $this->getSelect()->order('selection.position asc')

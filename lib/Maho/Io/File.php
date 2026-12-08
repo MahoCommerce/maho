@@ -241,9 +241,6 @@ class File extends \Maho\Io
         return $stat;
     }
 
-    /**
-     * Retrieve stream methods exception
-     */
     public function getStreamException(): ?\Exception
     {
         return $this->_streamException;
@@ -444,8 +441,6 @@ class File extends \Maho\Io
     }
 
     /**
-     * Check source is valid
-     *
      * @param string|resource $src
      */
     protected function _isValidSource(mixed $src): bool
@@ -800,8 +795,6 @@ class File extends \Maho\Io
     }
 
     /**
-     * Get file owner
-     *
      * @access protected
      */
     protected function _getFileOwner(string $filename): string

@@ -36,9 +36,6 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
         $this->_init('newsletter/problem');
     }
 
-    /**
-     * Adds subscribers info
-     */
     public function addSubscriberInfo(): static
     {
         $this->getSelect()->joinLeft(
@@ -52,9 +49,6 @@ class Mage_Newsletter_Model_Resource_Problem_Collection extends Mage_Core_Model_
         return $this;
     }
 
-    /**
-     * Adds queue info
-     */
     public function addQueueInfo(): static
     {
         $this->getSelect()->joinLeft(

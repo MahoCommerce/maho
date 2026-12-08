@@ -42,9 +42,6 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit extends Mage_Adminhtml_Block_Widget_
         return Mage::helper('salesrule')->__('New Rule');
     }
 
-    /**
-     * Retrieve products JSON
-     */
     public function getProductsJson(): string
     {
         return '{}';

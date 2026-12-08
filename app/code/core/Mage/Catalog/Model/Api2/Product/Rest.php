@@ -279,9 +279,6 @@ abstract class Mage_Catalog_Model_Api2_Product_Rest extends Mage_Catalog_Model_A
         return $this->_product;
     }
 
-    /**
-     * Set product
-     */
     protected function _setProduct(Mage_Catalog_Model_Product $product): void
     {
         $this->_product = $product;

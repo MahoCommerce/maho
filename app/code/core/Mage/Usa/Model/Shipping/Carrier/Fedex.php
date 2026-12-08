@@ -476,9 +476,6 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
         return reset($rateTypeAmounts);
     }
 
-    /**
-     * Set free method request
-     */
     #[\Override]
     protected function _setFreeMethodRequest(string $freeMethod): void
     {
@@ -684,7 +681,6 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     }
 
     /**
-     * Get tracking
      * @param array<string>|string|null $trackings
      */
     public function getTracking(array|string|null $trackings): Mage_Shipping_Model_Rate_Result|Mage_Shipping_Model_Tracking_Result|null
@@ -724,8 +720,6 @@ class Mage_Usa_Model_Shipping_Carrier_Fedex extends Mage_Usa_Model_Shipping_Carr
     }
 
     /**
-     * Parse tracking response
-     *
      * @param FedexResponse $response
      */
     protected function _parseTrackingResponse(string $trackingValue, array $response): void

@@ -37,9 +37,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Options_Option extends Mage_
         return $this;
     }
 
-    /**
-     * Get Product
-     */
     public function getProduct(): \Mage_Catalog_Model_Product
     {
         if (!$this->_productInstance) {

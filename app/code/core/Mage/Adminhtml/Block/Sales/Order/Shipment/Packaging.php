@@ -278,9 +278,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
         return [];
     }
 
-    /**
-     * Get Currency Code for Custom Value
-     */
     public function getCustomValueCurrencyCode(): string
     {
         $orderInfo = $this->getShipment()->getOrder();
@@ -304,9 +301,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging extends Mage_Adminhtml
         return $orderInfo->getBaseCurrency()->formatTxt($price);
     }
 
-    /**
-     * Get ordered qty of item
-     */
     public function getQtyOrderedItem(?int $itemId): ?float
     {
         if ($itemId) {

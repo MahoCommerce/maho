@@ -32,9 +32,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
         return 'catalog/resource_eav_attribute';
     }
 
-    /**
-     * Returns default Store ID
-     */
     public function getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
@@ -517,9 +514,6 @@ abstract class Mage_Catalog_Model_Resource_Abstract extends Mage_Eav_Model_Entit
         return $result;
     }
 
-    /**
-     * Prepare value for save
-     */
     #[\Override]
     protected function _prepareValueForSave(mixed $value, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): mixed
     {

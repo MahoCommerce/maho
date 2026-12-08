@@ -18,9 +18,6 @@ class Mage_Sales_Model_Resource_Order_Tax_Collection extends Mage_Core_Model_Res
         $this->_init('sales/order_tax', 'sales/order_tax');
     }
 
-    /**
-     * Load by order
-     */
     public function loadByOrder(Mage_Sales_Model_Order $order): static
     {
         $orderId = $order->getId();

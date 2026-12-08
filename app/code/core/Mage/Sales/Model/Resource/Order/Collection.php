@@ -171,8 +171,6 @@ class Mage_Sales_Model_Resource_Order_Collection extends Mage_Sales_Model_Resour
     }
 
     /**
-     * Add filter by specified billing agreements
-     *
      * @param int|string|array<int|string>|null $agreements
      */
     public function addBillingAgreementsFilter(int|string|array|null $agreements): static

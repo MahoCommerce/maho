@@ -33,8 +33,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
     }
 
     /**
-     * Retrieve item collection
-     *
      * @return \Maho\Data\Collection<Mage_Wishlist_Model_Item>|false
      */
     #[\Override]
@@ -52,8 +50,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
     }
 
     /**
-     * Retrieve all items
-     *
      * @return array<array-key, \Maho\DataObject>
      */
     #[\Override]

@@ -229,8 +229,6 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * Retrieve data from file
-     *
      * @param string|false $file the path of the CSV file, or false when the design or the module has no such file
      * @return array<int|string, ?string> the translations, by source text
      */
@@ -255,9 +253,6 @@ class Mage_Core_Model_Translate
         return $this->_data;
     }
 
-    /**
-     * Retrieve locale
-     */
     public function getLocale(): string
     {
         $this->_locale ??= Mage::app()->getLocale()->getLocaleCode();
@@ -303,8 +298,6 @@ class Mage_Core_Model_Translate
     }
 
     /**
-     * Translate
-     *
      * @param list<Mage_Core_Model_Translate_Expr|\DateTimeInterface|\Stringable|scalar|null> $args
      */
     public function translate(array $args): string
@@ -429,9 +422,6 @@ class Mage_Core_Model_Translate
         return is_array($data) ? $data : false;
     }
 
-    /**
-     * Saving data cache
-     */
     protected function _saveCache(): static
     {
         if (!$this->_canUseCache()) {

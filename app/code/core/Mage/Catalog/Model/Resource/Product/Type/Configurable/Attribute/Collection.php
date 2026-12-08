@@ -62,9 +62,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
         return $this;
     }
 
-    /**
-     * Retrieve Store Id
-     */
     public function getStoreId(): int
     {
         return (int) $this->_product->getStoreId();

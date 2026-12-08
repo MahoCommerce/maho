@@ -18,9 +18,6 @@ declare(strict_types=1);
  */
 abstract class Mage_Sales_Model_Abstract extends Mage_Core_Model_Abstract
 {
-    /**
-     * Get object store
-     */
     abstract public function getStore(): ?Mage_Core_Model_Store;
 
     /**

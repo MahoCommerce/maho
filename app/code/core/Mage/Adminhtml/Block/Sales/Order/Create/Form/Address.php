@@ -166,9 +166,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Address extends Mage_Adminhtm
         return $this;
     }
 
-    /**
-     * Add additional data to form element
-     */
     #[\Override]
     protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): static
     {

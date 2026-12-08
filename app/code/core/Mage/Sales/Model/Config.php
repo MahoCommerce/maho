@@ -23,8 +23,6 @@ class Mage_Sales_Model_Config
     }
 
     /**
-     * Retrieve order statuses for state
-     *
      * @return list<string>
      */
     public function getOrderStatusesForState(string $state): array

@@ -16,9 +16,6 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
 {
     public const string ADMIN_RESOURCE = 'cms/widget_instance';
 
-    /**
-     * Session getter
-     */
     #[\Override]
     protected function _getSession(): Mage_Adminhtml_Model_Session
     {
@@ -125,9 +122,6 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
         $this->renderLayout();
     }
 
-    /**
-     * Validate action
-     */
     #[Maho\Config\Route('/admin/widget_instance/validate')]
     public function validateAction(): void
     {
@@ -145,9 +139,6 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
         }
     }
 
-    /**
-     * Save action
-     */
     #[Maho\Config\Route('/admin/widget_instance/save')]
     public function saveAction(): void
     {
@@ -185,7 +176,6 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
     }
 
     /**
-     * Delete Action
      * @throws Mage_Core_Exception|Throwable
      */
     #[Maho\Config\Route('/admin/widget_instance/delete')]

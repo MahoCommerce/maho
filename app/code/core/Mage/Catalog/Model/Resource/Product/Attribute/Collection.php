@@ -22,9 +22,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
         $this->_init('catalog/resource_eav_attribute', 'eav/entity_attribute');
     }
 
-    /**
-     * initialize select object
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -101,9 +98,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Collection extends Mage_Eav_
         return $this->addFieldToFilter('additional_table.is_filterable', ['gt' => 0]);
     }
 
-    /**
-     * Add filterable in search filter
-     */
     public function addIsFilterableInSearchFilter(): static
     {
         return $this->addFieldToFilter('additional_table.is_filterable_in_search', ['gt' => 0]);

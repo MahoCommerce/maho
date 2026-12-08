@@ -43,9 +43,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Search_Grid extends Mage_Adminhtml
         return Mage::getSingleton('adminhtml/session_quote')->getStore();
     }
 
-    /**
-     * Retrieve quote object
-     */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote')->getQuote();

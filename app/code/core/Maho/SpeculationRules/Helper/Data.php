@@ -111,9 +111,6 @@ class Maho_SpeculationRules_Helper_Data extends Mage_Core_Helper_Abstract
         return $rules;
     }
 
-    /**
-     * Generate speculation rules JSON
-     */
     public function generateSpeculationRulesJson(int|string|null $store = null): string
     {
         $rules = $this->getSpeculationRules($store);

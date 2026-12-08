@@ -253,8 +253,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * Get correct weight.
-     *
      * Namely:
      * Checks the current weight to comply with the minimum weight standards set by the carrier.
      * Then strictly rounds the weight up until the first significant digit after the decimal point.
@@ -290,9 +288,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return $this->_getRestQuotes();
     }
 
-    /**
-     * Set free method request
-     */
     #[\Override]
     protected function _setFreeMethodRequest(string $freeMethod): void
     {
@@ -603,9 +598,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return $codes[$type] ?? [];
     }
 
-    /**
-     * Get base currency rate
-     */
     protected function _getBaseCurrencyRate(string $code): ?float
     {
         $baseCode = (string) $this->_request->getBaseCurrency()->getCode();
@@ -618,7 +610,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * Get tracking
      * @param array<string>|string|null $trackings
      */
     public function getTracking(array|string|null $trackings): ?Mage_Shipping_Model_Tracking_Result
@@ -632,8 +623,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
     }
 
     /**
-     * Get REST tracking
-     *
      * @param string[] $trackings
      */
     protected function _getRestTracking(array $trackings): ?Mage_Shipping_Model_Tracking_Result
@@ -693,9 +682,6 @@ class Mage_Usa_Model_Shipping_Carrier_Ups extends Mage_Usa_Model_Shipping_Carrie
         return $this->_trackingResult;
     }
 
-    /**
-     * Parse REST tracking response
-     */
     protected function _parseRestTrackingResponse(string $trackingValue, string|true $jsonResponse): void
     {
         $errorTitle = 'For some reason we can\'t retrieve tracking info right now.';

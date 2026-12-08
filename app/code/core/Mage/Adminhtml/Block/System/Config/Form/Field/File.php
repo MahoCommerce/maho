@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Block_System_Config_Form_Field_File extends \Maho\Data\Form\Element\File
 {
-    /**
-     * Get element html
-     */
     #[\Override]
     public function getElementHtml(): string
     {

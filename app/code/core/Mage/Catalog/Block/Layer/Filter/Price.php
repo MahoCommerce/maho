@@ -61,9 +61,6 @@ class Mage_Catalog_Block_Layer_Filter_Price extends Mage_Catalog_Block_Layer_Fil
         return Mage::getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true, '_query' => $query]);
     }
 
-    /**
-     * Get currency symbol
-     */
     public function getCurrencySymbol(): string
     {
         return Mage::app()->getLocale()->getCurrencySymbol(Mage::app()->getStore()->getCurrentCurrencyCode());

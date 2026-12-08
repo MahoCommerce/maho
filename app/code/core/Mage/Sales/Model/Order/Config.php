@@ -46,9 +46,6 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
         return $this->getNode('states/' . $state);
     }
 
-    /**
-     * Retrieve default status for state
-     */
     public function getStateDefaultStatus(?string $state): ?string
     {
         $status = null;
@@ -61,9 +58,6 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
         return $status;
     }
 
-    /**
-     * Retrieve status label
-     */
     public function getStatusLabel(?string $code): string
     {
         $key = $code . '/' . Mage::app()->getStore()->getStoreId();
@@ -74,9 +68,6 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
         return $this->_statuses[$key];
     }
 
-    /**
-     * State label getter
-     */
     public function getStateLabel(string $state): string
     {
         $stateNode = $this->_getState($state);
@@ -88,8 +79,6 @@ class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
     }
 
     /**
-     * Retrieve all statuses
-     *
      * @return array<string, string> the label of each status, by status code
      */
     public function getStatuses(): array

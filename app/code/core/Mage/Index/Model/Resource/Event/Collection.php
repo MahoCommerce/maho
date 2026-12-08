@@ -19,18 +19,12 @@ class Mage_Index_Model_Resource_Event_Collection extends Mage_Core_Model_Resourc
         $this->_init('index/event');
     }
 
-    /**
-     * Add filter by entity
-     */
     public function addEntityFilter(string $entity): static
     {
         $this->addFieldToFilter('entity', $entity);
         return $this;
     }
 
-    /**
-     * Add filter by type
-     */
     public function addTypeFilter(string $type): static
     {
         $this->addFieldToFilter('type', $type);

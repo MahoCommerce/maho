@@ -16,9 +16,6 @@ class Mage_Bundle_Model_Resource_Selection extends Mage_Core_Model_Resource_Db_A
         $this->_init('bundle/selection', 'selection_id');
     }
 
-    /**
-     * Retrieve Price From index
-     */
     public function getPriceFromIndex(?int $productId, ?float $qty, ?int $storeId, ?int $groupId): float
     {
         $adapter = $this->_getReadAdapter();

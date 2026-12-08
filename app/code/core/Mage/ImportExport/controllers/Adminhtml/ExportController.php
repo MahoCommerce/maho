@@ -100,9 +100,6 @@ class Mage_ImportExport_Adminhtml_ExportController extends Mage_Adminhtml_Contro
         );
     }
 
-    /**
-     * Index action.
-     */
     #[Maho\Config\Route('/admin/export/index')]
     public function indexAction(): void
     {

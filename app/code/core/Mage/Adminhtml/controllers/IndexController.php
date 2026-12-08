@@ -96,9 +96,6 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
         $this->_redirect('*');
     }
 
-    /**
-     * Global Search Action
-     */
     #[Maho\Config\Route('/admin/index/globalSearch')]
     public function globalSearchAction(): void
     {
@@ -137,27 +134,18 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
         $this->getResponse()->setBody($block->toHtml());
     }
 
-    /**
-     * Example action
-     */
     #[Maho\Config\Route('/admin/index/example')]
     public function exampleAction(): void
     {
         $this->_outTemplate('example');
     }
 
-    /**
-     * Test action
-     */
     #[Maho\Config\Route('/admin/index/test')]
     public function testAction(): void
     {
         echo $this->getLayout()->createBlock('core/profiler')->toHtml();
     }
 
-    /**
-     * Change locale action
-     */
     #[Maho\Config\Route('/admin/index/changeLocale')]
     public function changeLocaleAction(): void
     {
@@ -168,9 +156,6 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
         $this->_redirectReferer();
     }
 
-    /**
-     * Denied JSON action
-     */
     #[Maho\Config\Route('/admin/index/deniedJson')]
     public function deniedJsonAction(): void
     {
@@ -188,9 +173,6 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
         ]);
     }
 
-    /**
-     * Denied IFrame action
-     */
     #[Maho\Config\Route('/admin/index/deniedIframe')]
     public function deniedIframeAction(): void
     {

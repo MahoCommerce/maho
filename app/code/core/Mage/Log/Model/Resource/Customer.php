@@ -59,8 +59,6 @@ class Mage_Log_Model_Resource_Customer extends Mage_Core_Model_Resource_Db_Abstr
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Log_Model_Customer $object
      */
     #[\Override]

@@ -27,8 +27,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
     }
 
     /**
-     * Retrieve item collection
-     *
      * @return \Maho\Data\Collection<Mage_Catalog_Model_Product>
      */
     #[\Override]

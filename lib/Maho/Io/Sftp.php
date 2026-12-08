@@ -207,7 +207,6 @@ class Sftp extends \Maho\Io
     }
 
     /**
-     * Write a file
      * @param  string $filename remote filename
      * @param  string $src local filename
      * @return boolean

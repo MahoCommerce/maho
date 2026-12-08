@@ -156,9 +156,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
         return parent::_prepareColumns();
     }
 
-    /**
-     * Add column filter to collection
-     */
     #[\Override]
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
@@ -193,9 +190,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
         return $this;
     }
 
-    /**
-     * Retrieve current customer object
-     */
     protected function _getCustomer(): ?Mage_Customer_Model_Customer
     {
         return Mage::registry('current_customer');
@@ -209,9 +203,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Wishlist extends Mage_Adminhtml_Blo
         return Mage::registry('current_customer');
     }
 
-    /**
-     * Retrieve Grid URL
-     */
     #[\Override]
     public function getGridUrl(): string
     {

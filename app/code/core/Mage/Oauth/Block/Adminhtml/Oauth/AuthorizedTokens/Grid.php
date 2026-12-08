@@ -26,9 +26,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
             ->setDefaultDir(Maho\Db\Select::SQL_DESC);
     }
 
-    /**
-     * Prepare collection
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -42,9 +39,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
         return $this;
     }
 
-    /**
-     * Prepare columns
-     */
     #[\Override]
     protected function _prepareColumns(): static
     {
@@ -86,26 +80,17 @@ class Mage_Oauth_Block_Adminhtml_Oauth_AuthorizedTokens_Grid extends Mage_Adminh
         return $this;
     }
 
-    /**
-     * Get grid URL
-     */
     #[\Override]
     public function getGridUrl(): string
     {
         return $this->getUrl('*/*/grid', ['_current' => true]);
     }
 
-    /**
-     * Get revoke URL
-     */
     public function getRevokeUrl(Mage_Oauth_Model_Token $row): ?string
     {
         return $this->getUrl('*/*/revoke', ['id' => $row->getId()]);
     }
 
-    /**
-     * Get delete URL
-     */
     public function getDeleteUrl(Mage_Oauth_Model_Token $row): ?string
     {
         return $this->getUrl('*/*/delete', ['id' => $row->getId()]);

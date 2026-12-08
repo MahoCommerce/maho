@@ -80,9 +80,6 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
             ->setLinkModel($this);
     }
 
-    /**
-     * Retrieve link collection
-     */
     public function getLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         return Mage::getResourceModel('catalog/product_link_collection')
@@ -98,9 +95,6 @@ class Mage_Catalog_Model_Product_Link extends Mage_Core_Model_Abstract
         return $this->_getResource()->getAttributesByType($type);
     }
 
-    /**
-     * Save data for product relations
-     */
     public function saveProductRelations(Mage_Catalog_Model_Product $product): static
     {
         $data = $product->getRelatedLinkData();

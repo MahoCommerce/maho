@@ -1107,9 +1107,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Collect totals
-     */
     public function collectTotals(): static
     {
         /**
@@ -1373,9 +1370,6 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Removes message by text
-     */
     public function removeMessageByText(string $type, string $text): static
     {
         $messages = $this->getData('messages');

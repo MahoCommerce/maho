@@ -40,8 +40,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
     }
 
     /**
-     * Getter
-     *
      * @return list<string>
      */
     public function getLayoutHandlePatterns(): array
@@ -49,9 +47,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
         return $this->_layoutHandlePatterns;
     }
 
-    /**
-     * Getter
-     */
     #[\Override]
     public function getArea(): string
     {
@@ -61,9 +56,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
         return $this->_getData('area');
     }
 
-    /**
-     * Getter
-     */
     public function getPackage(): ?string
     {
         if (!$this->_getData('package')) {
@@ -72,9 +64,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
         return $this->_getData('package');
     }
 
-    /**
-     * Getter
-     */
     public function getTheme(): ?string
     {
         if (!$this->_getData('theme')) {
@@ -104,8 +93,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Chooser_Layout extends Ma
     }
 
     /**
-     * Retrieve layout handles
-     *
      * @return array<string, string>
      */
     public function getLayoutHandles(string $area, string $package, string $theme): array

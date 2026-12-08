@@ -71,9 +71,6 @@ class Mage_SalesRule_Model_Coupon_Massgenerator extends Mage_Core_Model_Abstract
         return $code;
     }
 
-    /**
-     * Retrieve delimiter
-     */
     #[\Override]
     public function getDelimiter(): string
     {

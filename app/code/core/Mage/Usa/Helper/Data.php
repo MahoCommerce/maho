@@ -109,8 +109,6 @@ class Mage_Usa_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Validate ups type value
-     *
      * @param ?string $valueForCheck ups type value for check
      */
     public function validateUpsType(?string $valueForCheck): bool

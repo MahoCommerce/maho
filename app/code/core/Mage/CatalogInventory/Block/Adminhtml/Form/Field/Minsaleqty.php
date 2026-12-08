@@ -31,9 +31,6 @@ class Mage_CatalogInventory_Block_Adminhtml_Form_Field_Minsaleqty extends Mage_A
         return $this->_groupRenderer;
     }
 
-    /**
-     * Prepare to render
-     */
     #[\Override]
     protected function _prepareToRender(): void
     {

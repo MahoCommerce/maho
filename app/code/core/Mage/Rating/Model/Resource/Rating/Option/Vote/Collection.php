@@ -22,9 +22,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
         $this->_init('rating/rating_option_vote');
     }
 
-    /**
-     * Set review filter
-     */
     public function setReviewFilter(int $reviewId): static
     {
         $this->getSelect()
@@ -42,9 +39,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
         return $this;
     }
 
-    /**
-     * Set store filter
-     */
     public function setStoreFilter(?int $storeId): static
     {
         $this->getSelect()
@@ -109,9 +103,6 @@ class Mage_Rating_Model_Resource_Rating_Option_Vote_Collection extends Mage_Core
         return $this;
     }
 
-    /**
-     * Add rating options
-     */
     public function addRatingOptions(): static
     {
         if (!$this->getSize()) {

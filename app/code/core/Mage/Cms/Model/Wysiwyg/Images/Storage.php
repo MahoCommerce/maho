@@ -342,8 +342,6 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     }
 
     /**
-     * Thumbnail path getter
-     *
      * @param  string $filePath original file path
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      * @return string|false | false
@@ -365,8 +363,6 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
     }
 
     /**
-     * Thumbnail URL getter
-     *
      * @param  string $filePath original file path
      * @param bool $checkFile OPTIONAL is it necessary to check file availability
      */
@@ -463,9 +459,6 @@ class Mage_Cms_Model_Wysiwyg_Images_Storage extends \Maho\DataObject
         return Mage::getSingleton('adminhtml/session');
     }
 
-    /**
-     * Config object getter
-     */
     public function getConfig(): Mage_Core_Model_Config_Element
     {
         if ($this->_config === null) {

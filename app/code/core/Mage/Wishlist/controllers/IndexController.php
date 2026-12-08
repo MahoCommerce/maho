@@ -56,9 +56,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve wishlist object
-     */
     #[\Override]
     protected function _getWishlist(?int $wishlistId = null): Mage_Wishlist_Model_Wishlist|false
     {
@@ -137,8 +134,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
     }
 
     /**
-     * Add the item to wish list
-     *
      * @throws Throwable
      */
     protected function _addItemToWishList(): void
@@ -521,9 +516,6 @@ class Mage_Wishlist_IndexController extends Mage_Wishlist_Controller_Abstract
         }
     }
 
-    /**
-     * Custom options download action
-     */
     #[Maho\Config\Route('/wishlist/index/downloadCustomOption', name: 'wishlist.index.downloadCustomOption', methods: ['GET'])]
     public function downloadCustomOptionAction(): void
     {

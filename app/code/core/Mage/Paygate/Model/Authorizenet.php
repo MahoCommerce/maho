@@ -1302,9 +1302,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
         return Mage::helper('paygate')->__('Gateway error: %s', $text);
     }
 
-    /**
-     * Retrieve session object
-     */
     protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         if (Mage::app()->getStore()->isAdmin()) {
@@ -1442,8 +1439,6 @@ class Mage_Paygate_Model_Authorizenet extends Mage_Payment_Model_Method_Cc
     }
 
     /**
-     * Generate checksum for object
-     *
      * @param list<string> $checkSumDataKeys
      */
     protected function _generateChecksum(\Maho\DataObject $object, array $checkSumDataKeys = []): string

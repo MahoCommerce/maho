@@ -68,9 +68,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
         return $this->_productTypes;
     }
 
-    /**
-     * Retrieve Product Type Instance By Product Type
-     */
     public function getProductTypeInstance(string $productType): Mage_Catalog_Model_Product_Type_Abstract|false
     {
         $types = $this->getProductTypeInstances();
@@ -94,9 +91,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
         return $websites;
     }
 
-    /**
-     * Retrieve Default website store Id
-     */
     public function getWebsiteDefaultStoreId(int $websiteId): ?int
     {
         $websites = $this->getWebsites();
@@ -344,9 +338,6 @@ class Mage_CatalogInventory_Model_Stock_Status extends Mage_Core_Model_Abstract
         return $this->getResource()->getProductData($productIds, $websiteId, $stockId);
     }
 
-    /**
-     * Retrieve Product Type
-     */
     public function getProductType(int $productId): string|false
     {
         $types = $this->getResource()->getProductsType($productId);

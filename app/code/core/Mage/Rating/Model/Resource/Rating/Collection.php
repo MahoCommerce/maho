@@ -21,9 +21,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         $this->_init('rating/rating');
     }
 
-    /**
-     * Add entity filter
-     */
     public function addEntityFilter(int|string|null $entity): static
     {
         $adapter = $this->getConnection();
@@ -61,8 +58,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * Set store filter
-     *
      * @param int|string|array<int, int|string>|null $storeId
      */
     public function setStoreFilter(int|string|array|null $storeId): static
@@ -114,9 +109,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add entity summary to item
-     */
     public function addEntitySummaryToItem(?int $entityPkValue, ?int $storeId): static
     {
         $arrRatingId = $this->getColumnValues('rating_id');
@@ -174,9 +166,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add rating store name
-     */
     public function addRatingPerStoreName(?int $storeId): static
     {
         $adapter = $this->getConnection();
@@ -190,9 +179,6 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add stores to collection
-     */
     public function addStoresToCollection(): static
     {
         if (!$this->_isCollectionLoaded) {

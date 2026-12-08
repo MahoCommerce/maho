@@ -109,25 +109,16 @@ abstract class Mage_Core_Controller_Varien_Action
         return method_exists($this, $this->getActionMethodName($action));
     }
 
-    /**
-     * Retrieve request object
-     */
     public function getRequest(): ?Mage_Core_Controller_Request_Http
     {
         return $this->_request;
     }
 
-    /**
-     * Retrieve response object
-     */
     public function getResponse(): ?Mage_Core_Controller_Response_Http
     {
         return $this->_response;
     }
 
-    /**
-     * Retrieve flag value
-     */
     public function getFlag(string $action, string $flag = ''): bool
     {
         if ($action === '') {
@@ -159,9 +150,6 @@ abstract class Mage_Core_Controller_Varien_Action
             . $this->getRequest()->getRequestedActionName();
     }
 
-    /**
-     * Retrieve current layout object
-     */
     public function getLayout(): Mage_Core_Model_Layout
     {
         return Mage::getSingleton('core/layout');
@@ -385,9 +373,6 @@ abstract class Mage_Core_Controller_Varien_Action
         }
     }
 
-    /**
-     * Retrieve action method name
-     */
     public function getActionMethodName(string $action): string
     {
         return $action . 'Action';
@@ -733,9 +718,6 @@ abstract class Mage_Core_Controller_Varien_Action
         return true;
     }
 
-    /**
-     * Validate Form Key
-     */
     protected function _validateFormKey(): bool
     {
         $formKey = $this->getRequest()->getParam('form_key');

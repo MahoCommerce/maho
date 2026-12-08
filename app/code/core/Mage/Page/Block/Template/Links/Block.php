@@ -134,9 +134,6 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
         return $this->_title;
     }
 
-    /**
-     * Return link url
-     */
     public function getLinkUrl(): ?string
     {
         return $this->_url;
@@ -150,9 +147,6 @@ class Mage_Page_Block_Template_Links_Block extends Mage_Core_Block_Template
         return $params ?? '';
     }
 
-    /**
-     * Return Li Params
-     */
     public function getLiParams(): string
     {
         return $this->_prepareParams($this->_liParams);

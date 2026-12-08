@@ -64,9 +64,6 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
         return $res;
     }
 
-    /**
-     * Set first store flag
-     */
     public function setFirstStoreFlag(bool $flag = false): static
     {
         $this->_previewFlag = $flag;
@@ -108,8 +105,6 @@ class Mage_Cms_Model_Resource_Page_Collection extends Mage_Core_Model_Resource_D
     }
 
     /**
-     * Add filter by store
-     *
      * @param int|int[]|Mage_Core_Model_Store $store
      */
     public function addStoreFilter(array|int|Mage_Core_Model_Store|null $store, bool $withAdmin = true): static

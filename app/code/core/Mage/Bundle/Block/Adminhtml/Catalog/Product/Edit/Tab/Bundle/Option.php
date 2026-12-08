@@ -54,9 +54,6 @@ class Mage_Bundle_Block_Adminhtml_Catalog_Product_Edit_Tab_Bundle_Option extends
         return 'bundle_options';
     }
 
-    /**
-     * Retrieve Product object
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->getData('product')) {

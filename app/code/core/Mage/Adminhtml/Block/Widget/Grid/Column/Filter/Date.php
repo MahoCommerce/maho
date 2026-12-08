@@ -128,9 +128,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Date extends Mage_Adminhtml
         return $this;
     }
 
-    /**
-     * Retrieve locale
-     */
     public function getLocale(): Mage_Core_Model_Locale
     {
         if (!$this->_locale) {

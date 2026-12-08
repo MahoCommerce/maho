@@ -32,9 +32,6 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
         $this->setTagId(Mage::registry('tagId'));
     }
 
-    /**
-     * Retrieve current Tag object
-     */
     public function getTagInfo(): Mage_Tag_Model_Tag
     {
         $this->_tagInfo ??= Mage::getModel('tag/tag')
@@ -87,9 +84,6 @@ class Mage_Tag_Block_Customer_View extends Mage_Catalog_Block_Product_Abstract
         return $this->getChildHtml('toolbar');
     }
 
-    /**
-     * Retrieve Current Mode
-     */
     public function getMode(): ?string
     {
         return $this->getChild('toolbar')->getCurrentMode();

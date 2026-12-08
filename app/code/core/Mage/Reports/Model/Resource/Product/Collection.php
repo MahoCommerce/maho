@@ -44,9 +44,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
 
         parent::__construct();
     }
-    /**
-     * Set Type for COUNT SQL Select
-     */
     public function setSelectCountSqlType(int $type): static
     {
         $this->_selectCountSqlType = $type;
@@ -70,26 +67,17 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this->_productEntityId;
     }
 
-    /**
-     * Set product entity table name
-     */
     public function setProductEntityTableName(string $value): static
     {
         $this->_productEntityTableName = $value;
         return $this;
     }
 
-    /**
-     * Get product entity table name
-     */
     public function getProductEntityTableName(): ?string
     {
         return $this->_productEntityTableName;
     }
 
-    /**
-     * Set product entity type id
-     */
     public function setProductEntityTypeId(int $value): static
     {
         $this->_productEntityTypeId = $value;
@@ -104,9 +92,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return  $this->_productEntityTypeId;
     }
 
-    /**
-     * Join fields
-     */
     protected function _joinFields(): static
     {
         $this->addAttributeToSelect('entity_id')
@@ -116,9 +101,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {
@@ -149,9 +131,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $countSelect;
     }
 
-    /**
-     * Add carts count
-     */
     public function addCartsCount(): static
     {
         $countSelect = clone $this->getSelect();
@@ -179,9 +158,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Add orders count
-     */
     public function addOrdersCount(string $from = '', string $to = ''): static
     {
         $orderItemTableName = $this->getTable('sales/order_item');
@@ -271,9 +247,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Set order
-     */
     #[\Override]
     public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {
@@ -286,9 +259,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
         return $this;
     }
 
-    /**
-     * Add views count
-     */
     public function addViewsCount(string $from = '', string $to = ''): static
     {
         /**
@@ -333,8 +303,6 @@ class Mage_Reports_Model_Resource_Product_Collection extends Mage_Catalog_Model_
     }
 
     /**
-     * Prepare between sql
-     *
      * @param  string $fieldName Field name with table suffix ('created_at' or 'main_table.created_at')
      * @return string Formatted sql string
      */

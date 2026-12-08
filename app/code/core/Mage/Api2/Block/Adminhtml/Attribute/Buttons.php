@@ -46,25 +46,16 @@ class Mage_Api2_Block_Adminhtml_Attribute_Buttons extends Mage_Adminhtml_Block_T
         return parent::_prepareLayout();
     }
 
-    /**
-     * Get back button HTML
-     */
     public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('backButton');
     }
 
-    /**
-     * Get reset button HTML
-     */
     public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('resetButton');
     }
 
-    /**
-     * Get save button HTML
-     */
     public function getSaveButtonHtml(): string
     {
         if (!Mage::getSingleton('admin/session')->isAllowed('system/api/rest_attributes/edit')) {

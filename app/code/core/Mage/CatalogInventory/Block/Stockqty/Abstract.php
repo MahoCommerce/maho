@@ -14,9 +14,6 @@ abstract class Mage_CatalogInventory_Block_Stockqty_Abstract extends Mage_Core_B
 {
     public const string XML_PATH_STOCK_THRESHOLD_QTY = Mage_CatalogInventory_Helper_Data::XML_PATH_STOCK_THRESHOLD_QTY;
 
-    /**
-     * Retrieve current product object
-     */
     protected function _getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');

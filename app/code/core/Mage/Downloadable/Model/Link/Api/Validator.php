@@ -54,8 +54,6 @@ class Mage_Downloadable_Model_Link_Api_Validator
     ];
 
     /**
-     * Get resource types
-     *
      * @return list<string>
      */
     public function getResourceTypes(): array

@@ -39,8 +39,6 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve Visible Status Ids
-     *
      * @return list<int>
      */
     public function getVisibleStatusIds(): array
@@ -60,8 +58,6 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve option array
-     *
      * @return array<int, string> the labels, by status
      */
     public static function getOptionArray(): array
@@ -114,18 +110,12 @@ class Mage_Catalog_Model_Product_Status extends Mage_Core_Model_Abstract
         return $res;
     }
 
-    /**
-     * Retrieve option text by option value
-     */
     public static function getOptionText(string $optionId): ?string
     {
         $options = self::getOptionArray();
         return $options[$optionId] ?? null;
     }
 
-    /**
-     * Update status value for product
-     */
     public function updateProductStatus(int $productId, int $storeId, int $value): static
     {
         Mage::getSingleton('catalog/product_action')

@@ -68,9 +68,6 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
         $this->getResponse()->setBody($this->getLayout()->getBlock('adminhtml.permission.role.grid')->toHtml());
     }
 
-    /**
-     * Edit role action
-     */
     #[Maho\Config\Route('/admin/permissions_role/editRole')]
     public function editRoleAction(): void
     {

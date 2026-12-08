@@ -35,9 +35,6 @@ class Mage_Review_ProductController extends Mage_Core_Controller_Front_Action
 
         return $this;
     }
-    /**
-     * Initialize and check product
-     */
     protected function _initProduct(): false|\Mage_Catalog_Model_Product
     {
         Mage::dispatchEvent('review_controller_product_init_before', ['controller_action' => $this]);

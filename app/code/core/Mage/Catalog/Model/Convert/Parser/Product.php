@@ -152,9 +152,6 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
         return $this->_store;
     }
 
-    /**
-     * Retrieve store ID
-     */
     public function getStoreId(): int
     {
         $this->_storeId ??= (int) $this->getStore()->getId();

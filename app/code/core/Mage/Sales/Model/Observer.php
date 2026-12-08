@@ -66,8 +66,6 @@ class Mage_Sales_Model_Observer
     }
 
     /**
-     * Retrieve expire quotes additional fields to filter
-     *
      * @return array<string, int|string|SqlCondition|null> The condition of each field
      */
     public function getExpireQuotesAdditionalFilterFields(): array
@@ -76,8 +74,6 @@ class Mage_Sales_Model_Observer
     }
 
     /**
-     * Set expire quotes additional fields to filter
-     *
      * @param array<string, int|string|SqlCondition|null> $fields The condition of each field
      */
     public function setExpireQuotesAdditionalFilterFields(array $fields): static

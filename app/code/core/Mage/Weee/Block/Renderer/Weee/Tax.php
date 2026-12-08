@@ -73,9 +73,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
         return $this;
     }
 
-    /**
-     * Retrieves element
-     */
     public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
         return $this->_element;
@@ -99,8 +96,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
     }
 
     /**
-     * Sorts Weee Taxes
-     *
      * @param array<string, DbValue> $a
      * @param array<string, DbValue> $b
      */
@@ -199,9 +194,6 @@ class Mage_Weee_Block_Renderer_Weee_Tax extends Mage_Adminhtml_Block_Widget impl
         );
     }
 
-    /**
-     * Retrieve add button html
-     */
     public function getAddButtonHtml(): string
     {
         $this->getChild('add_button')->setData('aria_labelledby', $this->getElement()->getHtmlId() . '-label');

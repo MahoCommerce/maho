@@ -19,9 +19,6 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
         $this->_init('weee/tax', 'value_id');
     }
 
-    /**
-     * Fetch one
-     */
     public function fetchOne(Maho\Db\Select|string $select): ?string
     {
         return $this->_getReadAdapter()->fetchOne($select);
@@ -37,9 +34,6 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
         return $this->_getReadAdapter()->fetchCol($select);
     }
 
-    /**
-     * Update discount percents
-     */
     public function updateDiscountPercents(): static
     {
         return $this->_updateDiscountPercents();
@@ -133,9 +127,6 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve product discount percent
-     */
     public function getProductDiscountPercent(int $productId, int $websiteId, int $customerGroupId): ?string
     {
         $select = $this->_getReadAdapter()->select();

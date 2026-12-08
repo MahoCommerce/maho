@@ -24,9 +24,6 @@ class Mage_Checkout_Block_Onepage_Failure extends Mage_Core_Block_Template
         return Mage::getSingleton('checkout/session')->getErrorMessage();
     }
 
-    /**
-     * Continue shopping URL
-     */
     public function getContinueShoppingUrl(): string
     {
         return Mage::getUrl('checkout/cart');

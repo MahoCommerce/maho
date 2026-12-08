@@ -36,8 +36,6 @@ class Mage_Core_Model_File_Validator_Image
     }
 
     /**
-     * Setter for allowed image types
-     *
      * @param list<string> $imageFileExtensions
      */
     public function setAllowedImageTypes(array $imageFileExtensions = []): static

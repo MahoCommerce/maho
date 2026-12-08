@@ -55,18 +55,12 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         return $this;
     }
 
-    /**
-     * Setter
-     */
     public function setPlainTemplateMode(bool $plainTemplateMode): static
     {
         $this->_plainTemplateMode = (bool) $plainTemplateMode;
         return $this;
     }
 
-    /**
-     * Getter
-     */
     public function getPlainTemplateMode(): bool
     {
         return $this->_plainTemplateMode;
@@ -219,8 +213,6 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     }
 
     /**
-     * Retrieve block parameters
-     *
      * @return array<string, string> the parameter values, by parameter name
      */
     protected function _getBlockParameters(string $value): array

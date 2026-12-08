@@ -160,8 +160,6 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve HTTP HOST
-     *
      * @param bool $clean clean non UTF-8 characters
      */
     public function getHttpHost(bool $clean = true): string
@@ -170,8 +168,6 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve HTTP USER AGENT
-     *
      * @param bool $clean clean non UTF-8 characters
      */
     public function getHttpUserAgent(bool $clean = true): string
@@ -180,8 +176,6 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve HTTP ACCEPT LANGUAGE
-     *
      * @param bool $clean clean non UTF-8 characters
      */
     public function getHttpAcceptLanguage(bool $clean = true): string
@@ -190,8 +184,6 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve HTTP ACCEPT CHARSET
-     *
      * @param bool $clean clean non UTF-8 characters
      */
     public function getHttpAcceptCharset(bool $clean = true): string
@@ -200,8 +192,6 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve HTTP REFERER
-     *
      * @param bool $clean clean non UTF-8 characters
      */
     public function getHttpReferer(bool $clean = true): string

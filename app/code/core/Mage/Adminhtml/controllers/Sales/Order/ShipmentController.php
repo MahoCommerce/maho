@@ -560,9 +560,6 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
         return $this->_generatePdfFromHtml($html);
     }
 
-    /**
-     * Create HTML from image string
-     */
     protected function createHtmlFromImageString(string $imageString): false|string
     {
         $image = imagecreatefromstring($imageString);

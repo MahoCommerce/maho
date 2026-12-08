@@ -88,9 +88,6 @@ class Mage_Api2_Model_Renderer_Xml implements Mage_Api2_Model_Renderer_Interface
         return $preparedData;
     }
 
-    /**
-     * Prepare value
-     */
     protected function _prepareValue(string $value): string
     {
         return str_replace(

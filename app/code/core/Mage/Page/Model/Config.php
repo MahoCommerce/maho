@@ -78,8 +78,6 @@ class Mage_Page_Model_Config
     }
 
     /**
-     * Retrieve page layout handles
-     *
      * @return array<string, string>
      */
     public function getPageLayoutHandles(): array

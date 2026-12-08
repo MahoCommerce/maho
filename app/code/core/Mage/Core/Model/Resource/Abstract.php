@@ -119,9 +119,6 @@ abstract class Mage_Core_Model_Resource_Abstract
         return strtotime($str);
     }
 
-    /**
-     * Serialize specified field in an object
-     */
     protected function _serializeField(\Maho\DataObject $object, string $field, mixed $defaultValue = null, bool $unsetEmpty = false): static
     {
         $value = $object->getData($field);
@@ -202,9 +199,6 @@ abstract class Mage_Core_Model_Resource_Abstract
         return $data;
     }
 
-    /**
-     * Prepare value for save
-     */
     protected function _prepareTableValueForSave(mixed $value, string $type): mixed
     {
         if ($type == 'decimal' || $type == 'numeric' || $type == 'float') {

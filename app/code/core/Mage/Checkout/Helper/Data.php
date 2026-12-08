@@ -114,9 +114,6 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
         return $item->getRowTotal() + $tax;
     }
 
-    /**
-     * Returns the helper for weee
-     */
     protected function _getWeeeHelper(): Mage_Weee_Helper_Data
     {
         return Mage::helper('weee');

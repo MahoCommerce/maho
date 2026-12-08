@@ -563,8 +563,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     }
 
     /**
-     * Save cache of specified
-     *
      * @param string $idPrefix cache id prefix
      * @param list<string> $tags
      */
@@ -626,8 +624,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     }
 
     /**
-     * Save cache data
-     *
      * @param   list<string> $tags
      */
     #[\Override]
@@ -897,8 +893,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     }
 
     /**
-     * Sort modules and check depends
-     *
      * @param array<string, ModuleDepends> $modules
      * @return list<ModuleDepends>
      */
@@ -1264,9 +1258,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $className;
     }
 
-    /**
-     * Retrieve block class name
-     */
     public function getBlockClassName(string $blockType): string
     {
         if (!str_contains($blockType, '/')) {
@@ -1275,9 +1266,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $this->getGroupedClassName('block', $blockType);
     }
 
-    /**
-     * Retrieve helper class name
-     */
     public function getHelperClassName(string $helperAlias): string
     {
         if (!str_contains($helperAlias, '/')) {
@@ -1295,9 +1283,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $this->getGroupedClassName('service', $serviceAlias);
     }
 
-    /**
-     * Retrieve helper instance
-     */
     public function getHelperInstance(string $helperAlias): Mage_Core_Helper_Abstract|false
     {
         $className = $this->getHelperClassName($helperAlias);
@@ -1311,9 +1296,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $obj;
     }
 
-    /**
-     * Retrieve resource helper instance
-     */
     public function getResourceHelperInstance(string $moduleAlias): Mage_Core_Model_Resource_Helper_Abstract|false
     {
         $className = $this->getResourceHelperClassName($moduleAlias);
@@ -1337,9 +1319,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $this->getResourceHelperInstance($moduleAlias);
     }
 
-    /**
-     * Retrieve resource helper class name
-     */
     public function getResourceHelperClassName(string $moduleAlias): string|false
     {
         $connectionModel = $this->_getResourceConnectionModel($moduleAlias);
@@ -1348,9 +1327,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $this->getResourceModelClassName($modelClass);
     }
 
-    /**
-     * Retrieve model class name
-     */
     public function getModelClassName(string $modelAlias): string
     {
         $modelAlias = trim($modelAlias);
@@ -1361,8 +1337,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     }
 
     /**
-     * Retrieve model instance
-     *
      * @param array<mixed>|object|string $constructArguments The one argument of the model constructor.
      */
     public function getModelInstance(string $modelAlias, array|object|string $constructArguments = []): object|false
@@ -1405,8 +1379,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
     }
 
     /**
-     * Retrieve resource model instance
-     *
      * @param array<mixed>|object|string $constructArguments The one argument of the resource model constructor.
      */
     public function getResourceModelInstance(string $modelAlias, array|object|string $constructArguments = []): object|false
@@ -1634,9 +1606,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $model ?: 'mysql';
     }
 
-    /**
-     * Get factory class name for a resource
-     */
     protected function _getResourceModelFactoryClassName(string $modelClass): false|string
     {
         $classArray = explode('/', $modelClass);
@@ -1659,9 +1628,6 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         return $resourceModel . '/' . $model;
     }
 
-    /**
-     * Retrieve resource model class name
-     */
     public function getResourceModelClassName(string $modelAlias): string|false
     {
         $factoryName = $this->_getResourceModelFactoryClassName($modelAlias);

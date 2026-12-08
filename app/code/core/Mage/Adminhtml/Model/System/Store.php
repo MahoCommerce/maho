@@ -95,8 +95,6 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     }
 
     /**
-     * Retrieve store values for form
-     *
      * @return list<StoreOption>
      */
     public function getStoreValuesForForm(bool $empty = false, bool $all = false): array
@@ -159,8 +157,6 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
     }
 
     /**
-     * Retrieve stores structure
-     *
      * @param array<int|string|null> $storeIds the store views to keep, all when empty
      * @param array<int|string|null> $groupIds the store groups to keep, all when empty
      * @param array<int|string|null> $websiteIds the websites to keep, all when empty

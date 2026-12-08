@@ -10,9 +10,6 @@
 
 abstract class Mage_Adminhtml_Block_Sales_Order_Create_Abstract extends Mage_Adminhtml_Block_Widget
 {
-    /**
-     * Retrieve create order model object
-     */
     public function getCreateOrderModel(): Mage_Adminhtml_Model_Sales_Order_Create
     {
         return Mage::getSingleton('adminhtml/sales_order_create');

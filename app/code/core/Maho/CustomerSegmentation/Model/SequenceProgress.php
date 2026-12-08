@@ -42,9 +42,6 @@ class Maho_CustomerSegmentation_Model_SequenceProgress extends Mage_Core_Model_A
         return $this;
     }
 
-    /**
-     * Mark as failed
-     */
     public function markAsFailed(): self
     {
         $this->setStatus(self::STATUS_FAILED)->save();

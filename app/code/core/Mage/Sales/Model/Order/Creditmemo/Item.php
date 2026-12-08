@@ -92,9 +92,6 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
         return $this->_orderItem;
     }
 
-    /**
-     * Declare qty
-     */
     public function setQty(?float $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
@@ -200,9 +197,6 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
         return false;
     }
 
-    /**
-     * Before object save
-     */
     #[\Override]
     protected function _beforeSave(): static
     {

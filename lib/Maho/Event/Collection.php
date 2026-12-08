@@ -58,8 +58,6 @@ class Collection
     }
 
     /**
-     * Returns event by its name
-     *
      * If event doesn't exist creates new one and returns it
      */
     public function getEventByName(string $eventName): MahoEvent

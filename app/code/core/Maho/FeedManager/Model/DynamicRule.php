@@ -188,8 +188,6 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get combined position options
-     *
      * @return array<string, string>
      */
     public static function getCombinedPositionOptions(): array
@@ -365,8 +363,6 @@ class Maho_FeedManager_Model_DynamicRule extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get output value for a case
-     *
      * @param RuleCase $case
      */
     protected function _getCaseOutput(array $case, Mage_Catalog_Model_Product $product): mixed

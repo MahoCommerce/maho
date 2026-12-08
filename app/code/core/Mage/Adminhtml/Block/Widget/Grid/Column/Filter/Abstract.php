@@ -57,9 +57,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Abstract extends Mage_Admin
         return ' form="' . Mage_Adminhtml_Block_Widget_Grid::UNBOUND_FORM_ID . '"';
     }
 
-    /**
-     * Retrieve escaped value
-     */
     public function getEscapedValue(?string $index = null): string
     {
         return htmlspecialchars((string) $this->getValue($index));

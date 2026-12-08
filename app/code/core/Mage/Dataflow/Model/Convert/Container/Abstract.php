@@ -120,9 +120,6 @@ abstract class Mage_Dataflow_Model_Convert_Container_Abstract implements Mage_Da
         return $this;
     }
 
-    /**
-     * Validate serialized data
-     */
     public function validateDataSerialized(mixed $data = null): bool
     {
         $data ??= $this->getData();

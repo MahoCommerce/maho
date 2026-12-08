@@ -105,8 +105,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
     }
 
     /**
-     * Retrieve affected entity ids
-     *
      * @return list<int>
      */
     public function getAffectedEntityIds(): array
@@ -254,9 +252,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         return $this->_productAttributeSets;
     }
 
-    /**
-     *  Init stores
-     */
     protected function _initStores(): void
     {
         if (is_null($this->_stores)) {
@@ -267,9 +262,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         }
     }
 
-    /**
-     * Retrieve store object by code
-     */
     public function getStoreByCode(int|string $store): Mage_Core_Model_Store|false
     {
         $this->_initStores();
@@ -283,9 +275,6 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
         return $this->_stores[$store] ?? false;
     }
 
-    /**
-     * Retrieve store object by ID
-     */
     public function getStoreById(int|string $id): Mage_Core_Model_Store|false
     {
         $this->_initStores();

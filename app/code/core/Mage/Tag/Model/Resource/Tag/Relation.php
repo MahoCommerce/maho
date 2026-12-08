@@ -16,9 +16,6 @@ class Mage_Tag_Model_Resource_Tag_Relation extends Mage_Core_Model_Resource_Db_A
         $this->_init('tag/relation', 'tag_relation_id');
     }
 
-    /**
-     * Load by Tag and Customer
-     */
     public function loadByTagCustomer(Mage_Tag_Model_Tag_Relation $model): static
     {
         if ($model->getTagId() && $model->getCustomerId()) {

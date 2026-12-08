@@ -26,8 +26,6 @@ class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Co
     }
 
     /**
-     * Add entity filter
-     *
      * @param list<int|string> $entityIds
      */
     public function addEntityFilter(array $entityIds, int $entityType = 1): static
@@ -37,9 +35,6 @@ class Mage_Review_Model_Resource_Review_Summary_Collection extends \Maho\Data\Co
         return $this;
     }
 
-    /**
-     * Add store filter
-     */
     public function addStoreFilter(?int $storeId): static
     {
         $this->_select->where('store_id = ?', $storeId);

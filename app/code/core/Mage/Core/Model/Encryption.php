@@ -98,9 +98,6 @@ class Mage_Core_Model_Encryption
             || $this->validateHashByVersion($password, $hash, self::HASH_VERSION_MD5);
     }
 
-    /**
-     * Validate hash by specified version
-     */
     public function validateHashByVersion(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash, int $version = self::HASH_VERSION_MD5): bool
     {
         if ($version == self::HASH_VERSION_LATEST) {

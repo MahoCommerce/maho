@@ -10,9 +10,6 @@
 
 class Mage_Eav_Model_Attribute_Data_Boolean extends Mage_Eav_Model_Attribute_Data_Select
 {
-    /**
-     * Return a text for option value
-     */
     #[\Override]
     protected function _getOptionText(string|int|null $value): string
     {

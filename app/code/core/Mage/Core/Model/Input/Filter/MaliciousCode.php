@@ -368,9 +368,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
         return $count;
     }
 
-    /**
-     * Add expression
-     */
     public function addExpression(string $expression): static
     {
         if (!in_array($expression, $this->_expressions)) {
@@ -380,8 +377,6 @@ class Mage_Core_Model_Input_Filter_MaliciousCode
     }
 
     /**
-     * Set expressions
-     *
      * @param list<string> $expressions
      */
     public function setExpressions(array $expressions): static

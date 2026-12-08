@@ -723,9 +723,6 @@ class Mage_CatalogInventory_Model_Observer
         Mage::getSingleton('cataloginventory/stock')->revertProductsSale($items);
     }
 
-    /**
-     * Cancel order item
-     */
     #[Maho\Config\Observer('sales_order_item_cancel', type: 'singleton')]
     public function cancelOrderItem(Maho\Event\Observer $observer): static
     {
@@ -766,9 +763,6 @@ class Mage_CatalogInventory_Model_Observer
         return $this;
     }
 
-    /**
-     * Catalog Product website update
-     */
     public function catalogProductWebsiteUpdate(\Maho\Event\Observer $observer): static
     {
         $websiteIds = $observer->getEvent()->getWebsiteIds();
@@ -784,9 +778,6 @@ class Mage_CatalogInventory_Model_Observer
         return $this;
     }
 
-    /**
-     * Add stock status to prepare index select
-     */
     public function addStockStatusToPrepareIndexSelect(\Maho\Event\Observer $observer): static
     {
         $website    = $observer->getEvent()->getWebsite();
@@ -816,9 +807,6 @@ class Mage_CatalogInventory_Model_Observer
         return $this;
     }
 
-    /**
-     * Add stock status filter to select
-     */
     public function addStockStatusFilterToSelect(\Maho\Event\Observer $observer): static
     {
         $select         = $observer->getEvent()->getSelect();

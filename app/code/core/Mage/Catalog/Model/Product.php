@@ -218,9 +218,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         $this->_init('catalog/product');
     }
 
-    /**
-     * Retrieve Store Id
-     */
     #[\Override]
     public function getStoreId(): ?int
     {
@@ -437,8 +434,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve type instance
-     *
      * Type instance implement type depended logic
      */
     public function getTypeInstance(bool $singleton = false): Mage_Catalog_Model_Product_Type_Abstract
@@ -470,9 +465,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve link instance
-     */
     public function getLinkInstance(): Mage_Catalog_Model_Product_Link
     {
         if (!$this->_linkInstance) {
@@ -870,18 +862,12 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $price === null ? null : (float) $price;
     }
 
-    /**
-     * Returns calculated final price
-     */
     public function getCalculatedFinalPrice(): ?float
     {
         $value = $this->getData('calculated_final_price');
         return $value === null ? null : (float) $value;
     }
 
-    /**
-     * Returns minimal price
-     */
     public function getMinimalPrice(): ?float
     {
         $value = $this->_getData('minimal_price');
@@ -963,9 +949,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('related_product_ids') ?? [];
     }
 
-    /**
-     * Retrieve collection related product
-     */
     public function getRelatedProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useRelatedLinks()
@@ -975,9 +958,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection related link
-     */
     public function getRelatedLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useRelatedLinks()
@@ -1023,9 +1003,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('up_sell_product_ids') ?? [];
     }
 
-    /**
-     * Retrieve collection up sell product
-     */
     public function getUpSellProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useUpSellLinks()
@@ -1035,9 +1012,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection up sell link
-     */
     public function getUpSellLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useUpSellLinks()
@@ -1083,9 +1057,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('cross_sell_product_ids') ?? [];
     }
 
-    /**
-     * Retrieve collection cross sell product
-     */
     public function getCrossSellProductCollection(): Mage_Catalog_Model_Resource_Product_Link_Product_Collection
     {
         $collection = $this->getLinkInstance()->useCrossSellLinks()
@@ -1095,9 +1066,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection cross sell link
-     */
     public function getCrossSellLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useCrossSellLinks()
@@ -1109,9 +1077,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $collection;
     }
 
-    /**
-     * Retrieve collection grouped link
-     */
     public function getGroupedLinkCollection(): Mage_Catalog_Model_Resource_Product_Link_Collection
     {
         $collection = $this->getLinkInstance()->useGroupedLinks()
@@ -1145,9 +1110,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getData('media_attributes') ?? [];
     }
 
-    /**
-     * Retrieve media gallery images
-     */
     public function getMediaGalleryImages(): ?Maho\Data\Collection
     {
         $gallery = $this->getMediaGallery();
@@ -1169,8 +1131,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Add image to media gallery
-     *
      * @param string             $file           file path of image in file system
      * @param array<string>|null $mediaAttribute codes of attributes with type 'media_image',
      *                                           leave blank if image should be only in gallery
@@ -1345,8 +1305,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve visible statuses
-     *
      * @return list<int>
      */
     public function getVisibleStatuses(): array
@@ -1363,8 +1321,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve visible in site visibilities
-     *
      * @return list<int>
      */
     public function getVisibleInSiteVisibilities(): array
@@ -1502,17 +1458,12 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $result;
     }
 
-    /**
-     * Retrieve Product URL
-     */
     public function getProductUrl(): string
     {
         return $this->getUrlModel()->getProductUrl($this);
     }
 
     /**
-     * Retrieve URL in current store
-     *
      * @param array<string, mixed> $params the route params
      */
     public function getUrlInStore(array $params = []): string
@@ -1520,9 +1471,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->getUrlModel()->getUrlInStore($this, $params);
     }
 
-    /**
-     * Formats URL key
-     */
     public function formatUrlKey(?string $str, ?string $locale = null): string
     {
         return $this->getUrlModel()->formatUrlKey($str, $locale);
@@ -1604,9 +1552,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this;
     }
 
-    /**
-     * Returns request path
-     */
     public function getRequestPath(): ?string
     {
         if (!$this->_getData('request_path')) {
@@ -1625,9 +1570,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null || $value === '' ? null : (int) $value;
     }
 
-    /**
-     * Returns rating summary
-     */
     public function getRatingSummary(): ?\Maho\DataObject
     {
         return $this->getData('rating_summary');
@@ -1664,9 +1606,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $value === null ? null : (float) $value;
     }
 
-    /**
-     * Retrieve option instance
-     */
     public function getOptionInstance(): \Mage_Catalog_Model_Product_Option
     {
         if (!$this->_optionInstance) {
@@ -1675,9 +1614,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return $this->_optionInstance;
     }
 
-    /**
-     * Retrieve options collection of product
-     */
     public function getProductOptionsCollection(): Mage_Catalog_Model_Resource_Product_Option_Collection
     {
         return $this->getOptionInstance()
@@ -1817,9 +1753,6 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
         return array_map(\intval(...), $this->_getResource()->getAvailableInCategories($this));
     }
 
-    /**
-     * Retrieve default attribute set id
-     */
     public function getDefaultAttributeSetId(): ?int
     {
         return $this->getResource()->getEntityType()->getDefaultAttributeSetId();

@@ -59,9 +59,6 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
         $this->setTemplate('page/html/pager.phtml');
     }
 
-    /**
-     * Return current page
-     */
     public function getCurrentPage(): int
     {
         if (is_object($this->_collection)) {

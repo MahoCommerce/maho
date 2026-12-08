@@ -18,9 +18,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      */
     protected ?Mage_Reports_Model_Flag $_flag     = null;
 
-    /**
-     * Retrieve flag object
-     */
     protected function _getFlag(): Mage_Reports_Model_Flag
     {
         $this->_flag ??= Mage::getModel('reports/flag');
@@ -50,9 +47,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         return $this;
     }
 
-    /**
-     * Retrieve flag data
-     */
     protected function _getFlagData(string $code): mixed
     {
         $this->_getFlag()
@@ -63,9 +57,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         return $this->_getFlag()->getFlagData();
     }
 
-    /**
-     * Truncate table
-     */
     protected function _truncateTable(string $table): Mage_Reports_Model_Resource_Report_Abstract
     {
         if ($this->_getWriteAdapter()->getTransactionLevel() > 0) {
@@ -400,9 +391,6 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
         return $tzTransitions;
     }
 
-    /**
-     * Logs the exceptions
-     */
     protected function _logException(Exception $exception): void
     {
         Mage::logException($exception);

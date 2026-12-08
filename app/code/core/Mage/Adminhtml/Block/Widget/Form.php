@@ -53,17 +53,11 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
         return parent::_prepareLayout();
     }
 
-    /**
-     * Get form object
-     */
     public function getForm(): ?Maho\Data\Form
     {
         return $this->_form;
     }
 
-    /**
-     * Get form HTML
-     */
     public function getFormHtml(): string
     {
         if (is_object($this->getForm())) {
@@ -72,9 +66,6 @@ class Mage_Adminhtml_Block_Widget_Form extends Mage_Adminhtml_Block_Widget
         return '';
     }
 
-    /**
-     * Set form object
-     */
     public function setForm(\Maho\Data\Form $form): static
     {
         $this->_form = $form;

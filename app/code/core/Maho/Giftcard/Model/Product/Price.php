@@ -80,9 +80,6 @@ class Maho_Giftcard_Model_Product_Price extends Mage_Catalog_Model_Product_Type_
         return $minPrice;
     }
 
-    /**
-     * Get final price
-     */
     #[\Override]
     public function getFinalPrice(?float $qty, \Mage_Catalog_Model_Product $product): ?float
     {

@@ -55,9 +55,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
         return $this;
     }
 
-    /**
-     * Index action.
-     */
     #[Maho\Config\Route('/admin/oauth_authorize/index')]
     public function indexAction(): void
     {
@@ -121,9 +118,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
         return $this;
     }
 
-    /**
-     * Init confirm page
-     */
     protected function _initConfirmPage(bool $simple = false): static
     {
         $helper = Mage::helper('oauth');
@@ -172,9 +166,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizeController extends Mage_Adminhtml_Cont
         return $this;
     }
 
-    /**
-     * Init reject page
-     */
     protected function _initRejectPage(bool $simple = false): static
     {
         $server = Mage::getModel('oauth/server');

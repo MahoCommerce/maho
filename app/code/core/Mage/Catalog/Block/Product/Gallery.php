@@ -56,9 +56,6 @@ class Mage_Catalog_Block_Product_Gallery extends Mage_Core_Block_Template
         return $this->getCurrentImage()->getFile();
     }
 
-    /**
-     * Retrieve image width
-     */
     public function getImageWidth(): ?int
     {
         $file = $this->getCurrentImage()->getPath();

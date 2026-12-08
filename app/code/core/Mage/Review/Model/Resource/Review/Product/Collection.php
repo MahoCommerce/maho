@@ -48,9 +48,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         $this->_initTables();
     }
 
-    /**
-     * init select
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -136,18 +133,12 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add stores data
-     */
     public function addStoreData(): static
     {
         $this->_addStoreDataFlag = true;
         return $this;
     }
 
-    /**
-     * Add customer filter
-     */
     public function addCustomerFilter(int $customerId): static
     {
         $this->getSelect()
@@ -155,9 +146,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add entity filter
-     */
     public function addEntityFilter(int $entityId): static
     {
         $this->getSelect()
@@ -165,9 +153,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add status filter
-     */
     public function addStatusFilter(int $status): static
     {
         $this->getSelect()
@@ -175,18 +160,12 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Set date order
-     */
     public function setDateOrder(string $dir = 'DESC'): static
     {
         $this->setOrder('rt.created_at', $dir);
         return $this;
     }
 
-    /**
-     * Add review summary
-     */
     public function addReviewSummary(): static
     {
         if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
@@ -300,8 +279,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     }
 
     /**
-     * Add attribute to filter
-     *
      * @param Mage_Eav_Model_Entity_Attribute_Interface|int|string|list<SqlCondition>|null $attribute
      * @param array<int|string, array<int|string, array<int|string, bool|float|int|Maho\Db\Expr|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|DateTime|float|int|Maho\Db\Expr|Maho\Db\Select|string|null>|bool|float|int|string|null $condition
      */
@@ -348,8 +325,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
     }
 
     /**
-     * Retrieves column values
-     *
      * @return list<mixed>
      */
     #[\Override]
@@ -375,9 +350,6 @@ class Mage_Review_Model_Resource_Review_Product_Collection extends Mage_Catalog_
         return $this;
     }
 
-    /**
-     * Add store data
-     */
     protected function _addStoreData(): void
     {
         $adapter = $this->getConnection();

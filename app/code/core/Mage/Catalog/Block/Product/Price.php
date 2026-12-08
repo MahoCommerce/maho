@@ -31,9 +31,6 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
      */
     protected ?string $_idSuffix = '';
 
-    /**
-     * Retrieve product
-     */
     #[\Override]
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -53,9 +50,6 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
         return $value === null ? null : (bool) $value;
     }
 
-    /**
-     * Sets the id suffix
-     */
     #[\Override]
     public function setIdSuffix(?string $value): static
     {
@@ -63,9 +57,6 @@ class Mage_Catalog_Block_Product_Price extends Mage_Catalog_Block_Product_Abstra
         return $this;
     }
 
-    /**
-     * Returns the id suffix
-     */
     public function getIdSuffix(): string
     {
         return $this->_idSuffix;

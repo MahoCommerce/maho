@@ -18,9 +18,6 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
     #[\Override]
     protected function _construct(): void {}
 
-    /**
-     * Retrieve helper
-     */
     protected function _getHelper(): Mage_AdminNotification_Helper_Data
     {
         return Mage::helper('adminnotification');
@@ -75,18 +72,12 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
             ->getUnreadNoticeCount(Mage_AdminNotification_Model_Inbox::SEVERITY_MINOR);
     }
 
-    /**
-     * Retrieve count of notices
-     */
     public function getNoticeCount(): int
     {
         return $this->_getHelper()
             ->getUnreadNoticeCount(Mage_AdminNotification_Model_Inbox::SEVERITY_NOTICE);
     }
 
-    /**
-     * Retrieve Notices Inbox URL
-     */
     public function getNoticesInboxUrl(): string
     {
         return $this->getUrl('adminhtml/notification');
@@ -109,9 +100,6 @@ class Mage_Adminhtml_Block_Notification_Toolbar extends Mage_Adminhtml_Block_Tem
         return $this->_getHelper()->getLatestNotice()->getUrl();
     }
 
-    /**
-     * Check is Message Window Available
-     */
     public function isMessageWindowAvailable(): bool
     {
         /** @var Mage_Adminhtml_Block_Notification_Window $block */

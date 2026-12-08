@@ -211,8 +211,6 @@ class FrontendLayoutDebug extends BaseMahoCommand
     }
 
     /**
-     * Get theme inheritance chain
-     *
      * @return array<string>
      */
     private function getThemeInheritanceChain(string $package, string $theme): array
@@ -243,8 +241,6 @@ class FrontendLayoutDebug extends BaseMahoCommand
     }
 
     /**
-     * Collect layout XML files
-     *
      * @return array<string, array<string>>
      */
     private function collectLayoutXmlFiles(): array
@@ -361,8 +357,6 @@ class FrontendLayoutDebug extends BaseMahoCommand
     }
 
     /**
-     * Display layout handles
-     *
      * @param array<string> $handles
      */
     private function displayLayoutHandles(OutputInterface $output, array $handles): void
@@ -553,9 +547,6 @@ class FrontendLayoutDebug extends BaseMahoCommand
         return "{$greenDot} {$name} {$orangeDot} {$type}";
     }
 
-    /**
-     * Display removed blocks
-     */
     private function displayRemovedBlocks(SymfonyStyle $io): void
     {
         $io->section('Removed Blocks');
@@ -566,8 +557,6 @@ class FrontendLayoutDebug extends BaseMahoCommand
     }
 
     /**
-     * Display warnings
-     *
      * @param array<string> $warnings
      */
     private function displayWarnings(SymfonyStyle $io, array $warnings): void

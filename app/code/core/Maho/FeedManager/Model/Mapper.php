@@ -218,9 +218,6 @@ class Maho_FeedManager_Model_Mapper
         }
     }
 
-    /**
-     * Load category mappings
-     */
     protected function _loadCategoryMappings(): void
     {
         $this->_categoryMappings = [];
@@ -1045,9 +1042,6 @@ class Maho_FeedManager_Model_Mapper
         return $product->getProductUrl();
     }
 
-    /**
-     * Get image URL
-     */
     protected function _getImageUrl(Mage_Catalog_Model_Product $product, string $imageType): string
     {
         try {

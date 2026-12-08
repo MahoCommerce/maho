@@ -156,8 +156,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
     }
 
     /**
-     * Return price block
-     *
      * @return Mage_Catalog_Block_Product_Abstract|false
      */
     protected function _getPriceBlock(?string $productTypeId): Mage_Core_Block_Abstract|false
@@ -174,9 +172,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
         return $this->_priceBlock[$productTypeId];
     }
 
-    /**
-     * Return Block template
-     */
     protected function _getPriceBlockTemplate(?string $productTypeId): string
     {
         if (!isset($this->_priceBlockTypes[$productTypeId])) {
@@ -298,9 +293,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
         return $this->getData('product');
     }
 
-    /**
-     * Return tier price template
-     */
     public function getTierPriceTemplate(): string
     {
         if (!$this->hasData('tier_price_template')) {
@@ -439,9 +431,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
         return '#';
     }
 
-    /**
-     * Check Product has URL
-     */
     public function hasProductUrl(Mage_Catalog_Model_Product $product): bool
     {
         if ($product->getVisibleInSiteVisibilities()) {
@@ -501,9 +490,6 @@ abstract class Mage_Catalog_Block_Product_Abstract extends Mage_Core_Block_Templ
         return $this->_columnCountLayoutDepend[$pageLayout] ?? null;
     }
 
-    /**
-     * Retrieve current page layout
-     */
     public function getPageLayout(): false|Maho\DataObject
     {
         /** @var Mage_Page_Helper_Layout $helper */

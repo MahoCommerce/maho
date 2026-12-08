@@ -168,9 +168,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
         return $this;
     }
 
-    /**
-     * Set prices model
-     */
     public function setPricesModel(Mage_Catalog_Model_Layer_Filter_Price $pricesModel): static
     {
         $this->_pricesModel = $pricesModel;
@@ -198,8 +195,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     }
 
     /**
-     * Get quantile
-     *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
      */
     protected function _getQuantile(int $quantileNumber): int|float
@@ -212,8 +207,6 @@ class Mage_Catalog_Model_Layer_Filter_Price_Algorithm
     }
 
     /**
-     * Get quantile interval
-     *
      * @param int $quantileNumber should be from 1 to n-1 where n is number of intervals
      * @return array{float|int, float|int}|null [floatMin,floatMax]
      */

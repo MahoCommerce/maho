@@ -316,9 +316,6 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
         return 'wsdl_config_global_' . md5($this->getServiceUrl('*/*/*'));
     }
 
-    /**
-     * Get service url
-     */
     public function getServiceUrl(?string $routePath = null, ?array $routeParams = null, bool $htmlSpecialChars = false): string
     {
         $request = Mage::app()->getRequest();

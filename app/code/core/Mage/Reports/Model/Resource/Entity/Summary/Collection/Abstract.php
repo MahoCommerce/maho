@@ -25,17 +25,11 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
         return $this;
     }
 
-    /**
-     * Set date period
-     */
     public function setDatePeriod(int $period): static
     {
         return $this;
     }
 
-    /**
-     * Set store filter
-     */
     public function setStoreFilter(int $storeId): static
     {
         return $this;
@@ -52,9 +46,6 @@ class Mage_Reports_Model_Resource_Entity_Summary_Collection_Abstract extends \Ma
         return $this->_entityCollection;
     }
 
-    /**
-     * Init collection
-     */
     protected function _initCollection(): static
     {
         return $this;

@@ -116,17 +116,11 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
         return parent::_prepareLayout();
     }
 
-    /**
-     * Retrieve Back Button HTML
-     */
     public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * Retrieve Reset Button HTML
-     */
     public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('reset_button');
@@ -148,33 +142,21 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
         return $this->getChildHtml('to_html_button');
     }
 
-    /**
-     * Retrieve Save Button HTML
-     */
     public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * Retrieve Preview Button HTML
-     */
     public function getPreviewButtonHtml(): string
     {
         return $this->getChildHtml('preview_button');
     }
 
-    /**
-     * Retrieve Delete Button HTML
-     */
     public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
 
-    /**
-     * Retrieve Save as Button HTML
-     */
     public function getSaveAsButtonHtml(): string
     {
         return $this->getChildHtml('save_as_button');
@@ -259,9 +241,6 @@ class Mage_Adminhtml_Block_Newsletter_Template_Edit extends Mage_Adminhtml_Block
         return $this->getUrl('*/*/delete', ['id' => $this->getRequest()->getParam('id')]);
     }
 
-    /**
-     * Retrieve Save As Flag
-     */
     public function getSaveAsFlag(): string
     {
         return $this->getRequest()->getParam('_save_as_flag') ? '1' : '';

@@ -123,9 +123,6 @@ class Db extends Collection
         return $this;
     }
 
-    /**
-     * Id field name getter
-     */
     public function getIdFieldName(): ?string
     {
         return $this->_idFieldName;
@@ -168,9 +165,6 @@ class Db extends Collection
         return $this->_select;
     }
 
-    /**
-     * Retrieve connection object
-     */
     public function getConnection(): ?AdapterInterface
     {
         return $this->_conn;
@@ -382,8 +376,6 @@ class Db extends Collection
     }
 
     /**
-     * Retrieve mapper data
-     *
      * @return array<string, array<string, string|Expr>>|bool|null
      */
     protected function _getMapper(): array|bool|null
@@ -480,9 +472,6 @@ class Db extends Collection
         return $this;
     }
 
-    /**
-     * Load data
-     */
     #[\Override]
     public function load(bool $printQuery = false, bool $logQuery = false): static
     {
@@ -724,8 +713,6 @@ class Db extends Collection
     }
 
     /**
-     * Add filter to Map
-     *
      * @param string $group default 'fields'
      */
     public function addFilterToMap(string $filter, string $alias, string $group = 'fields'): static

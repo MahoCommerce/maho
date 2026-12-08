@@ -38,9 +38,6 @@ abstract class Mage_Api2_Model_Resource_Validator
         return $this;
     }
 
-    /**
-     * Add errors
-     */
     protected function _addErrors(array $errors): Mage_Api2_Model_Resource_Validator
     {
         foreach ($errors as $error) {
@@ -49,9 +46,6 @@ abstract class Mage_Api2_Model_Resource_Validator
         return $this;
     }
 
-    /**
-     * Add error
-     */
     protected function _addError(string $error): Mage_Api2_Model_Resource_Validator
     {
         $this->_errors[] = $error;

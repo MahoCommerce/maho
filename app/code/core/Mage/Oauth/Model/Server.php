@@ -233,9 +233,6 @@ class Mage_Oauth_Model_Server
         return $this;
     }
 
-    /**
-     * Retrieve response object
-     */
     protected function _getResponse(): Mage_Core_Controller_Response_Http
     {
         if ($this->_response === null) {
@@ -244,9 +241,6 @@ class Mage_Oauth_Model_Server
         return $this->_response;
     }
 
-    /**
-     * Initialize consumer
-     */
     protected function _initConsumer(): void
     {
         $this->_consumer = Mage::getModel('oauth/consumer');
@@ -352,9 +346,6 @@ class Mage_Oauth_Model_Server
         return $this;
     }
 
-    /**
-     * Save token
-     */
     protected function _saveToken(): void
     {
         if (self::REQUEST_INITIATE == $this->_requestType) {
@@ -472,9 +463,6 @@ class Mage_Oauth_Model_Server
         }
     }
 
-    /**
-     * Validate signature
-     */
     protected function _validateSignature(): void
     {
         $calculatedSign = $this->_sign(
@@ -866,9 +854,6 @@ class Mage_Oauth_Model_Server
         return 'oauth_problem=' . $errorMsg;
     }
 
-    /**
-     * Set response object
-     */
     public function setResponse(Mage_Core_Controller_Response_Http $response): static
     {
         $this->_response = $response;

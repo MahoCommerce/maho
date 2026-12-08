@@ -42,9 +42,6 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
         return $this;
     }
 
-    /**
-     * Return Form object
-     */
     public function getForm(): \Maho\Data\Form
     {
         if (is_null($this->_form)) {
@@ -86,9 +83,6 @@ abstract class Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract extends Mag
         ];
     }
 
-    /**
-     * Add additional data to form element
-     */
     protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
     {
         return $this;

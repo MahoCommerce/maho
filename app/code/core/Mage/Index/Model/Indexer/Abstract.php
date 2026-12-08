@@ -65,9 +65,6 @@ abstract class Mage_Index_Model_Indexer_Abstract extends Mage_Core_Model_Abstrac
         return $this;
     }
 
-    /**
-     * Process event
-     */
     public function processEvent(Mage_Index_Model_Event $event): Mage_Index_Model_Indexer_Abstract
     {
         if ($this->matchEvent($event)) {

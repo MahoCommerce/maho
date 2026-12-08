@@ -151,9 +151,6 @@ class Mage_Tax_Model_Calculation_Rule extends Mage_Core_Model_Abstract
         return parent::_afterDelete();
     }
 
-    /**
-     * Saves the Calculation Data
-     */
     public function saveCalculationData(): void
     {
         $ctc = $this->getData('tax_customer_class');

@@ -56,18 +56,12 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         return [...parent::_getDefaultAttributes(), 'path', 'position', 'level', 'children_count'];
     }
 
-    /**
-     * Set store Id
-     */
     public function setStoreId(?int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
     }
 
-    /**
-     * Return store id
-     */
     public function getStoreId(): int
     {
         return $this->_storeId ?? (int) Mage::app()->getStore()->getId();
@@ -604,8 +598,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     }
 
     /**
-     * Retrieve categories
-     *
      * @return ($asCollection is true ? Mage_Catalog_Model_Resource_Category_Collection : \Maho\Data\Tree\Node\Collection)
      */
     public function getCategories(int $parent, int $recursionLevel = 0, bool|string $sorted = false, bool $asCollection = false, bool $toLoad = true): Mage_Catalog_Model_Resource_Category_Collection|Maho\Data\Tree\Node\Collection
@@ -906,9 +898,6 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         return false;
     }
 
-    /**
-     * Get category path value by its id
-     */
     public function getCategoryPathById(int $categoryId): ?string
     {
         $select = $this->getReadConnection()->select()

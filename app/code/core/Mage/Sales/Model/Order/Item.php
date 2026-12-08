@@ -116,9 +116,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Set parent item
-     */
     public function setParentItem(?Mage_Sales_Model_Order_Item $item): static
     {
         if ($item) {
@@ -129,9 +126,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Get parent item
-     */
     public function getParentItem(): ?Mage_Sales_Model_Order_Item
     {
         return $this->_parentItem;
@@ -255,9 +249,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return min($this->getQtyToInvoice(), $this->getQtyToShip());
     }
 
-    /**
-     * Declare order
-     */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
@@ -340,17 +331,11 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $backordered;
     }
 
-    /**
-     * Retrieve status
-     */
     public function getStatus(): string
     {
         return self::getStatusName($this->getStatusId());
     }
 
-    /**
-     * Retrieve status name
-     */
     public static function getStatusName(int $statusId): string
     {
         if (is_null(self::$_statuses)) {
@@ -413,8 +398,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Set product options
-     *
      * @param ProductOptions $options
      */
     public function setProductOptions(array $options): static
@@ -579,9 +562,6 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
         return $buyRequest;
     }
 
-    /**
-     * Retrieve product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         if (!$this->getData('product')) {

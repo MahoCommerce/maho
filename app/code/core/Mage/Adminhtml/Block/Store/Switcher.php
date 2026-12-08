@@ -49,8 +49,6 @@ class Mage_Adminhtml_Block_Store_Switcher extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * Get websites
-     *
      * @return array<int, Mage_Core_Model_Website>
      */
     public function getWebsites(): array

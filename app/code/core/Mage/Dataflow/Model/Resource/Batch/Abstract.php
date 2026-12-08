@@ -11,8 +11,6 @@
 abstract class Mage_Dataflow_Model_Resource_Batch_Abstract extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
-     * Retrieve Id collection
-     *
      * @return list<int>
      */
     public function getIdCollection(Mage_Dataflow_Model_Batch_Abstract $object): array

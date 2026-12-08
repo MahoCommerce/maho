@@ -343,9 +343,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         return $products;
     }
 
-    /**
-     * Reset search results
-     */
     public function resetSearchResults(): static
     {
         Mage::dispatchEvent('catalogsearch_reset_search_result');
@@ -465,8 +462,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Retrieve found data
-     *
      * @return array<int|string, DbValue|float>
      */
     public function getFoundData(): array
@@ -483,8 +478,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Retrieve searchable attributes
-     *
      * @return array<int, Mage_Catalog_Model_Resource_Eav_Attribute> the attributes by attribute ID
      */
     protected function _getSearchableAttributes(?string $backendType = null): array
@@ -629,9 +622,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         return $result;
     }
 
-    /**
-     * Retrieve Product Type Instance
-     */
     protected function _getProductTypeInstance(string $typeId): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (!isset($this->_productTypes[$typeId])) {
@@ -881,9 +871,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         return $value;
     }
 
-    /**
-     * Save Product index
-     */
     protected function _saveProductIndex(int $productId, int $storeId, string $index): static
     {
         if ($this->_engine) {
@@ -907,9 +894,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext extends Mage_Core_Model_Resourc
         return $this;
     }
 
-    /**
-     * Retrieve Date value for store
-     */
     protected function _getStoreDate(int $storeId, ?string $date = null): ?string
     {
         if (is_empty_date($date)) {

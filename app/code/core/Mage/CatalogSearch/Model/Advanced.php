@@ -282,8 +282,6 @@ class Mage_CatalogSearch_Model_Advanced extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Prepare product collection
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     public function prepareProductCollection(Mage_CatalogSearch_Model_Resource_Advanced_Collection $collection): static

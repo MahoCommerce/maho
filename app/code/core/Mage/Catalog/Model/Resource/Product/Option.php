@@ -28,9 +28,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
         return parent::_afterSave($object);
     }
 
-    /**
-     * Save value prices
-     */
     protected function _saveValuePrices(Mage_Core_Model_Abstract $object): static
     {
         $priceTable   = $this->getTable('catalog/product_option_price');
@@ -164,8 +161,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Save titles
-     *
      * @throws Doctrine\DBAL\Exception
      */
     protected function _saveValueTitles(Mage_Core_Model_Abstract $object): void
@@ -265,9 +260,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
         }
     }
 
-    /**
-     * Delete prices
-     */
     public function deletePrices(int|string|null $optionId): static
     {
         $this->_getWriteAdapter()->delete(
@@ -280,9 +272,6 @@ class Mage_Catalog_Model_Resource_Product_Option extends Mage_Core_Model_Resourc
         return $this;
     }
 
-    /**
-     * Delete titles
-     */
     public function deleteTitles(int|string|null $optionId): static
     {
         $this->_getWriteAdapter()->delete(

@@ -116,9 +116,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         $this->_init('catalog/category');
     }
 
-    /**
-     * Retrieve URL instance
-     */
     public function getUrlInstance(): Mage_Core_Model_Url
     {
         if (!self::$_url) {
@@ -238,9 +235,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve default attribute set id
-     */
     public function getDefaultAttributeSetId(): ?int
     {
         return $this->getResource()->getEntityType()->getDefaultAttributeSetId();
@@ -352,8 +346,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Return store id.
-     *
      * If store id is undefined for category return current active store id
      */
     #[\Override]
@@ -365,9 +357,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return Mage::app()->getStore()->getId();
     }
 
-    /**
-     * Set store id
-     */
     public function setStoreId(int|Mage_Core_Model_Store|string|null $storeId): static
     {
         $storeId = is_numeric($storeId) ? (int) $storeId : Mage::app()->getStore($storeId)->getId();
@@ -393,9 +382,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this->_urlModel;
     }
 
-    /**
-     * Retrieve category id URL
-     */
     public function getCategoryIdUrl(): string
     {
         \Maho\Profiler::start('REGULAR: ' . __METHOD__);
@@ -409,9 +395,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $url;
     }
 
-    /**
-     * Format Key for URL
-     */
     public function formatUrlKey(?string $str, ?string $locale = null): string
     {
         $urlKey = preg_replace('#[^0-9a-z]+#i', '-', Mage::helper('catalog/product_url')->format($str, $locale));
@@ -419,8 +402,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve image URL
-     *
      * Falls back to a product image when the category has none of its own.
      */
     public function getImageUrl(): string
@@ -571,9 +552,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $image ?: null;
     }
 
-    /**
-     * Retrieve URL path
-     */
     public function getUrlPath(): ?string
     {
         $path = $this->getData('url_path');
@@ -600,9 +578,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $path;
     }
 
-    /**
-     * Get parent category object
-     */
     public function getParentCategory(): ?static
     {
         if (!$this->hasData('parent_category')) {
@@ -758,9 +733,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this->_getResource()->getChildrenAmount($this) > 0;
     }
 
-    /**
-     * Retrieve Request Path
-     */
     public function getRequestPath(): ?string
     {
         if (!$this->_getData('request_path')) {
@@ -789,8 +761,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
     }
 
     /**
-     * Retrieve anchors above
-     *
      * @return list<int>
      */
     public function getAnchorsAbove(): array
@@ -873,9 +843,6 @@ class Mage_Catalog_Model_Category extends Mage_Catalog_Model_Abstract
         return $this->getResource()->getParentDesignCategory($this);
     }
 
-    /**
-     * Check category is in Root Category list
-     */
     public function isInRootCategoryList(): bool
     {
         return $this->getResource()->isInRootCategoryList($this);

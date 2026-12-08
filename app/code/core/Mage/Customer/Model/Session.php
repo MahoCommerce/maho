@@ -96,9 +96,6 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->_customer;
     }
 
-    /**
-     * Set customer id
-     */
     public function setCustomerId(?int $id): static
     {
         $this->setData('customer_id', $id);
@@ -118,9 +115,6 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->isLoggedIn() ? (int) $this->getId() : null;
     }
 
-    /**
-     * Set customer group id
-     */
     public function setCustomerGroupId(?int $id): static
     {
         $this->setData('customer_group_id', $id);
@@ -318,9 +312,6 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return false;
     }
 
-    /**
-     * Set auth url
-     */
     protected function _setAuthUrl(string $key, string $url): static
     {
         return $this->setData($key, Mage::getModel('core/url')->getRebuiltUrl($url));
@@ -339,9 +330,6 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this;
     }
 
-    /**
-     * Set Before auth url
-     */
     public function setBeforeAuthUrl(string $url): static
     {
         return $this->_setAuthUrl('before_auth_url', $url);
@@ -358,9 +346,6 @@ class Mage_Customer_Model_Session extends Mage_Core_Model_Session_Abstract
         return (string) $this->getData('after_auth_url', $clear ?: null);
     }
 
-    /**
-     * Set After auth url
-     */
     public function setAfterAuthUrl(string $url): static
     {
         return $this->_setAuthUrl('after_auth_url', $url);

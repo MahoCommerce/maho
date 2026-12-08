@@ -155,9 +155,6 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
         return true;
     }
 
-    /**
-     * Add error
-     */
     public function addError(string $error): static
     {
         $this->_getDataModel()->addError($error);
@@ -173,8 +170,6 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     }
 
     /**
-     * Get all errors
-     *
      * @return array<string>
      */
     public function getErrors(): array
@@ -183,8 +178,6 @@ class Mage_Install_Model_Installer_Console extends Mage_Install_Model_Installer_
     }
 
     /**
-     * Check flag value
-     *
      * Returns true for 'yes', 1, 'true'
      * Case insensitive
      */

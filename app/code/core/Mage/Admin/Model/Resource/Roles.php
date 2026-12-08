@@ -96,8 +96,6 @@ class Mage_Admin_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Get role users
-     *
      * @return list<int>
      */
     public function getRoleUsers(Mage_Admin_Model_Roles $role): array

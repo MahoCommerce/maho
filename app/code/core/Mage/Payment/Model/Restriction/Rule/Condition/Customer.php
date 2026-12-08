@@ -19,9 +19,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
         $this->loadOperatorOptions();
     }
 
-    /**
-     * Load attribute options
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -71,9 +68,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
         };
     }
 
-    /**
-     * Get value element type
-     */
     #[\Override]
     public function getValueElementType(): string
     {
@@ -84,9 +78,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Customer extends Mage_Rule_M
         };
     }
 
-    /**
-     * Get value select options
-     */
     #[\Override]
     public function getValueSelectOptions(): array
     {

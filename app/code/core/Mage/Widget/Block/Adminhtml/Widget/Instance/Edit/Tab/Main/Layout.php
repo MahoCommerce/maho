@@ -37,18 +37,12 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
         return $this->toHtml();
     }
 
-    /**
-     * Setter
-     */
     public function setElement(\Maho\Data\Form\Element\AbstractElement $element): static
     {
         $this->_element = $element;
         return $this;
     }
 
-    /**
-     * Getter
-     */
     public function getElement(): ?Maho\Data\Form\Element\AbstractElement
     {
         return $this->_element;
@@ -218,9 +212,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
         return $layouts->toHtml();
     }
 
-    /**
-     * Retrieve add layout button html
-     */
     public function getAddLayoutButtonHtml(): string
     {
         $button = $this->getLayout()->createBlock('adminhtml/widget_button')
@@ -232,9 +223,6 @@ class Mage_Widget_Block_Adminhtml_Widget_Instance_Edit_Tab_Main_Layout extends M
         return $button->toHtml();
     }
 
-    /**
-     * Retrieve remove layout button html
-     */
     public function getRemoveLayoutButtonHtml(): string
     {
         $button = $this->getLayout()->createBlock('adminhtml/widget_button')

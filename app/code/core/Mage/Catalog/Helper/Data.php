@@ -51,9 +51,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
      */
     protected ?int $_storeId = null;
 
-    /**
-     * Set a specified store ID value
-     */
     public function setStoreId(?int $store): static
     {
         $this->_storeId = $store;
@@ -93,9 +90,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_categoryPath;
     }
 
-    /**
-     * Check is category link
-     */
     protected function _isCategoryLink(int $categoryId): bool
     {
         if ($this->getProduct()) {
@@ -107,17 +101,11 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
         return false;
     }
 
-    /**
-     * Return current category object
-     */
     public function getCategory(): ?Mage_Catalog_Model_Category
     {
         return Mage::registry('current_category');
     }
 
-    /**
-     * Retrieve current Product object
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
@@ -158,8 +146,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve attribute hidden fields
-     *
      * @return array<string, list<string>> the hidden fields of the attribute form, by input type
      */
     public function getAttributeHiddenFields(): array
@@ -171,8 +157,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve attribute disabled types
-     *
      * @return array<string, list<string>> the input types that the attribute form disables, by input type
      */
     public function getAttributeDisabledTypes(): array
@@ -191,9 +175,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
         return (int) Mage::getStoreConfig(self::XML_PATH_PRICE_SCOPE);
     }
 
-    /**
-     * Is Global Price
-     */
     public function isPriceGlobal(): bool
     {
         return $this->getPriceScope() == self::PRICE_SCOPE_GLOBAL;
@@ -567,8 +548,6 @@ class Mage_Catalog_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Validate file extensions against forbidden list
-     *
      * @param string $extensions Comma-separated list of extensions
      * @return array{allowed: list<string>, forbidden: list<string>, original: string}
      */

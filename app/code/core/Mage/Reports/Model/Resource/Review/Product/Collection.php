@@ -73,9 +73,6 @@ class Mage_Reports_Model_Resource_Review_Product_Collection extends Mage_Catalog
         return parent::addAttributeToSort($attribute, $dir);
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {

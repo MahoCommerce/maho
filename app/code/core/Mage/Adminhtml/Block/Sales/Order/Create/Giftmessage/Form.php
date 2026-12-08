@@ -93,8 +93,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Giftmessage_Form extends Mage_Admi
     }
 
     /**
-     * Prepares form
-     *
      * @throws Exception
      */
     #[\Override]

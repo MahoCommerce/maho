@@ -29,9 +29,6 @@ class Label extends AbstractElement
         $this->setType('label');
     }
 
-    /**
-     * Retrieve Element HTML
-     */
     #[\Override]
     public function getElementHtml(): string
     {

@@ -111,9 +111,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Created extends Mage_Adminhtml_Block_
         return $this->_configurableProduct;
     }
 
-    /**
-     * Retrieve product
-     */
     public function getProduct(): ?\Mage_Catalog_Model_Product
     {
         $this->_product ??= Mage::getModel('catalog/product')

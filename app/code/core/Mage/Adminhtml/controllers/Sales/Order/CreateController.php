@@ -34,26 +34,17 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
         Mage::helper('catalog/product')->setSkipSaleableCheck(true);
     }
 
-    /**
-     * Retrieve session object
-     */
     #[\Override]
     protected function _getSession(): Mage_Adminhtml_Model_Session_Quote
     {
         return Mage::getSingleton('adminhtml/session_quote');
     }
 
-    /**
-     * Retrieve quote object
-     */
     protected function _getQuote(): Mage_Sales_Model_Quote
     {
         return $this->_getSession()->getQuote();
     }
 
-    /**
-     * Retrieve order create model
-     */
     protected function _getOrderCreateModel(): Mage_Adminhtml_Model_Sales_Order_Create
     {
         return Mage::getSingleton('adminhtml/sales_order_create');

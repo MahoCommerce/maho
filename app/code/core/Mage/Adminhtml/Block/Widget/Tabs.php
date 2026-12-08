@@ -157,9 +157,6 @@ class Mage_Adminhtml_Block_Widget_Tabs extends Mage_Adminhtml_Block_Widget
         return $this;
     }
 
-    /**
-     * Set Active Tab
-     */
     protected function _setActiveTab(string $tabId): static
     {
         foreach ($this->_tabs as $id => $tab) {

@@ -270,8 +270,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     }
 
     /**
-     * Load an object
-     *
      * @param TModel $object
      * @param string|null $field field to load by (defaults to model id)
      */
@@ -307,8 +305,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param TModel $object
      * @throws Exception
      */
@@ -328,8 +324,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     }
 
     /**
-     * Save object object data
-     *
      * @param TModel $object
      */
     public function save(Mage_Core_Model_Abstract $object): static
@@ -385,8 +379,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     }
 
     /**
-     * Delete the object
-     *
      * @param TModel $object
      * @throws Exception
      */
@@ -439,9 +431,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
         }
     }
 
-    /**
-     * Initialize unique fields
-     */
     protected function _initUniqueFields(): static
     {
         $this->_uniqueFields = [];
@@ -462,8 +451,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     }
 
     /**
-     * Prepare data for save
-     *
      * @param TModel $object
      * @return array<string, mixed>
      */
@@ -488,9 +475,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
         return array_any(array_keys($fields), fn(string $field): bool => $object->getOrigData($field) != $object->getData($field));
     }
 
-    /**
-     * Prepare value for save
-     */
     protected function _prepareValueForSave(mixed $value, string $type): mixed
     {
         return $this->_prepareTableValueForSave($value, $type);
@@ -564,8 +548,6 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
     }
 
     /**
-     * After load
-     *
      * @param TModel $object
      */
     public function afterLoad(Mage_Core_Model_Abstract $object): void

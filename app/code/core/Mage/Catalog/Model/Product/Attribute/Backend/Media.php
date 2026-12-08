@@ -483,8 +483,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     }
 
     /**
-     * Clear media attribute value
-     *
      * @param array<array-key, string> $mediaAttribute
      */
     public function clearMediaAttribute(Mage_Catalog_Model_Product $product, array $mediaAttribute): static
@@ -501,8 +499,6 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Media extends Mage_Eav_Model_
     }
 
     /**
-     * Set media attribute value
-     *
      * @param string|array<array-key, string> $mediaAttribute
      */
     public function setMediaAttribute(Mage_Catalog_Model_Product $product, string|array $mediaAttribute, string $value): static

@@ -113,8 +113,6 @@ class Mage_CatalogSearch_Model_Resource_Advanced extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Add filter by indexable attribute
-     *
      * @param SearchValue $value
      */
     public function addIndexableAttributeModifiedFilter(

@@ -110,17 +110,11 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * Check is Preprocessed
-     */
     public function isPreprocessed(): bool
     {
         return $this->getTemplateTextPreprocessed() !== '';
     }
 
-    /**
-     * Check Template Text Preprocessed
-     */
     public function getTemplateTextPreprocessed(): string
     {
         if ($this->_preprocessFlag) {
@@ -131,8 +125,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * Retrieve processed template
-     *
      * @param array<string, mixed> $variables
      */
     public function getProcessedTemplate(array $variables = [], bool $usePreprocess = false): string
@@ -209,8 +201,6 @@ class Mage_Newsletter_Model_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * Retrieve processed template subject
-     *
      * @param array<string, mixed> $variables
      */
     public function getProcessedTemplateSubject(array $variables): string

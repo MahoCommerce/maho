@@ -86,9 +86,6 @@ class Maho_FeedManager_Model_Transformer_Conditional extends Maho_FeedManager_Mo
         return str_replace('{{value}}', (string) $value, $output);
     }
 
-    /**
-     * Evaluate a condition
-     */
     protected function _evaluateCondition(mixed $value, string $operator, string $compareValue): bool
     {
         return match ($operator) {

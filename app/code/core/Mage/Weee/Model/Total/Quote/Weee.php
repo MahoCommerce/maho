@@ -322,9 +322,6 @@ class Mage_Weee_Model_Total_Quote_Weee extends Mage_Tax_Model_Sales_Total_Quote_
         $this->_weeeHelper = $helper;
     }
 
-    /**
-     * Set the store Object
-     */
     public function setStore(?\Mage_Core_Model_Store $store): void
     {
         $this->_store = $store;

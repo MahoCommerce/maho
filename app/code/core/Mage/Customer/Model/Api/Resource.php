@@ -23,9 +23,6 @@ class Mage_Customer_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      */
     protected array $_ignoredAttributeTypes = [];
 
-    /**
-     * Check is attribute allowed
-     */
     protected function _isAllowedAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?array $filter = null): bool
     {
         if (!is_null($filter)

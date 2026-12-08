@@ -249,9 +249,6 @@ class Mage_Api2_Model_Server
         return $this;
     }
 
-    /**
-     * Retrieve api types
-     */
     public static function getApiTypes(): array
     {
         return self::$_apiTypes;

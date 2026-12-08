@@ -362,8 +362,6 @@ abstract class AbstractElement extends AbstractForm
     }
 
     /**
-     * Add specified values to element values
-     *
      * @param string|int|array<array-key, string> $values
      */
     public function addElementValues(array|int|string|null $values, bool $overwrite = false): static

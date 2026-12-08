@@ -30,9 +30,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
         return $this;
     }
 
-    /**
-     * Retrieve collection of all attributes
-     */
     protected function _getAttributesCollection(): Mage_Catalog_Model_Resource_Product_Attribute_Collection
     {
         if (!$this->_attributesCollection) {
@@ -46,9 +43,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
         return $this->_attributesCollection;
     }
 
-    /**
-     * Check attribute is Text and is Searchable
-     */
     protected function _isAttributeTextAndSearchable(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
         if (($attribute->getIsSearchable()
@@ -61,9 +55,6 @@ class Mage_CatalogSearch_Model_Resource_Search_Collection extends Mage_Catalog_M
         return false;
     }
 
-    /**
-     * Check attributes has options and searchable
-     */
     protected function _hasAttributeOptionsAndSearchable(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): bool
     {
         if ($attribute->getIsSearchable()

@@ -15,9 +15,6 @@ class Mage_Adminhtml_System_StoreController extends Mage_Adminhtml_Controller_Ac
     /** The model alias of each value of the store_type parameter. */
     private const array MODELS = ['website' => 'core/website', 'group' => 'core/store_group', 'store' => 'core/store'];
 
-    /**
-     * Init actions
-     */
     protected function _initAction(): static
     {
         // load layout, set active menu and breadcrumbs

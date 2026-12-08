@@ -67,9 +67,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         }
     }
 
-    /**
-     * Retrieve session object
-     */
     protected function _getSession(): Mage_Core_Model_Session_Abstract
     {
         return $this->_session;
@@ -97,8 +94,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return Online Minutes Interval
-     *
      * @return int Minutes Interval
      */
     public static function getOnlineMinutesInterval(): int
@@ -179,9 +174,6 @@ class Mage_Log_Model_Visitor extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Check is session new
-     */
     protected function _isVisitorSessionNew(): bool
     {
         $visitorData = $this->_session->getVisitorData();

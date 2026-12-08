@@ -105,8 +105,6 @@ class Mage_Core_Model_File_Validator_Extension
     }
 
     /**
-     * Get allowed extensions
-     *
      * @return array<string>|null
      */
     public function getAllowedExtensions(): ?array
@@ -115,8 +113,6 @@ class Mage_Core_Model_File_Validator_Extension
     }
 
     /**
-     * Get forbidden extensions
-     *
      * @return array<string>
      */
     public function getForbiddenExtensions(): array

@@ -28,9 +28,6 @@ class Mage_Sales_Model_Resource_Order_Invoice_Comment_Collection extends Mage_Sa
         $this->_init('sales/order_invoice_comment');
     }
 
-    /**
-     * Set invoice filter
-     */
     public function setInvoiceFilter(int $invoiceId): static
     {
         return $this->setParentFilter($invoiceId);

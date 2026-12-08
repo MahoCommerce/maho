@@ -84,9 +84,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_Packaging_Grid extends Mage_Admi
         return false;
     }
 
-    /**
-     * Format price
-     */
     public function formatPrice(?float $value): string
     {
         return sprintf('%.2F', $value);

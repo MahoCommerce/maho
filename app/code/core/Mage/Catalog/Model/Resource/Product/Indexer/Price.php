@@ -498,9 +498,6 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
         return $this->getTable('catalog/product_index_website');
     }
 
-    /**
-     * Prepare website current dates table
-     */
     protected function _prepareWebsiteDateTable(): static
     {
         $write = $this->_getWriteAdapter();

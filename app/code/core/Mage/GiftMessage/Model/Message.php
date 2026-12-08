@@ -41,9 +41,6 @@ class Mage_GiftMessage_Model_Message extends Mage_Core_Model_Abstract
         $this->_init('giftmessage/message');
     }
 
-    /**
-     * Return model from entity type
-     */
     public function getEntityModelByType(?string $type): Mage_Core_Model_Abstract
     {
         $types = self::getAllowedEntityTypes();

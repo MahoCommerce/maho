@@ -203,8 +203,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Split words
-     *
      * @param bool $uniqueOnly Unique words only
      * @param int $maxWordLength Limit words count
      * @return array<string>
@@ -425,9 +423,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         return $param;
     }
 
-    /**
-     * Remove subkey part from key
-     */
     protected function _removeSubkeyPartFromKey(string $key, string $subKeyBrackets): string
     {
         return substr($key, 0, strrpos($key, $subKeyBrackets));
@@ -459,8 +454,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Set array helper
-     *
      * @param Mage_Core_Helper_Array $helper
      */
     public function setArrayHelper(Mage_Core_Helper_Abstract $helper): static
@@ -469,9 +462,6 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         return $this;
     }
 
-    /**
-     * Get Array Helper
-     */
     public function getArrayHelper(): Mage_Core_Helper_Array
     {
         if (!$this->_arrayHelper) {

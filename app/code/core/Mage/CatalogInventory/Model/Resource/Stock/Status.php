@@ -134,8 +134,6 @@ class Mage_CatalogInventory_Model_Resource_Stock_Status extends Mage_Core_Model_
     }
 
     /**
-     * Retrieve Product Type
-     *
      * @param int|string|array<int|string> $productIds
      * @return array<int|string, DbValue>
      */

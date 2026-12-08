@@ -80,8 +80,6 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Updates process data
-     *
      * @param array{status?: string, started_at?: string, ended_at?: string} $data
      */
     protected function _updateProcessData(int|string $processId, array $data): static
@@ -92,18 +90,12 @@ class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abst
         return $this;
     }
 
-    /**
-     * Update process start date
-     */
     public function updateProcessStartDate(Mage_Index_Model_Process $process): static
     {
         $this->_updateProcessData($process->getId(), ['started_at' => Mage::app()->getLocale()->formatDateForDb('now')]);
         return $this;
     }
 
-    /**
-     * Update process end date
-     */
     public function updateProcessEndDate(Mage_Index_Model_Process $process): static
     {
         $this->_updateProcessData($process->getId(), ['ended_at' => Mage::app()->getLocale()->formatDateForDb('now')]);

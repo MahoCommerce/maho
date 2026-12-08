@@ -23,8 +23,6 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
     protected array $_messages = [];
 
     /**
-     * Retrieve currency codes
-     *
      * @return array<int, string>
      */
     protected function _getCurrencyCodes(): array
@@ -33,8 +31,6 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
     }
 
     /**
-     * Retrieve default currency codes
-     *
      * @return array<int, string>
      */
     protected function _getDefaultCurrencyCodes(): array
@@ -63,9 +59,6 @@ abstract class Mage_Directory_Model_Currency_Import_Abstract
         return $this;
     }
 
-    /**
-     * Import rates
-     */
     public function importRates(): Mage_Directory_Model_Currency_Import_Abstract
     {
         $data = $this->fetchRates();

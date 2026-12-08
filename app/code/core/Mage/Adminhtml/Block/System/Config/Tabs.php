@@ -109,8 +109,6 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * Add tab
-     *
      * @param array<string, string> $config the settings of the tab from system.xml, such as label, class and sort_order
      */
     public function addTab(string $code, array $config): static
@@ -121,9 +119,6 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
         return $this;
     }
 
-    /**
-     * Retrieve tab
-     */
     public function getTab(string $code): ?\Maho\DataObject
     {
         return $this->_tabs[$code] ?? null;
@@ -146,8 +141,6 @@ class Mage_Adminhtml_Block_System_Config_Tabs extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * Get tabs
-     *
      * @return array<string, \Maho\DataObject> the tabs, by tab code
      */
     public function getTabs(): array

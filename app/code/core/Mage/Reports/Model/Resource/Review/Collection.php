@@ -17,9 +17,6 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
         return $this;
     }
 
-    /**
-     * Get select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {
@@ -33,9 +30,6 @@ class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Re
         return $countSelect;
     }
 
-    /**
-     * Set order
-     */
     #[\Override]
     public function setOrder(array|string|null $attribute, string $dir = self::SORT_ORDER_DESC): static
     {

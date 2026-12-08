@@ -37,9 +37,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Items extends Mage_Adm
         );
     }
 
-    /**
-     * Return form html
-     */
     public function getFormHtml(): string
     {
         return $this->getLayout()->createBlock('adminhtml/sales_order_create_giftmessage_form')

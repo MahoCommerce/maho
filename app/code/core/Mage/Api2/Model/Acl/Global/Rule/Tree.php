@@ -209,9 +209,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
         return !empty($this->_resourcesPermissions[$all]);
     }
 
-    /**
-     * Get tree resources
-     */
     public function getTreeResources(): array
     {
         $this->_init();
@@ -219,9 +216,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
         return $root[self::NAME_CHILDREN] ?? [];
     }
 
-    /**
-     * Get tree node
-     */
     protected function _getTreeNode(\Maho\Simplexml\Element|array $node, int $level = 0): ?array
     {
         $item = [];
@@ -306,8 +300,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Add privileges
-     *
      * @param array $item                       Tree node
      * @param \Maho\Simplexml\Element $node XML node
      * @param string $name                      Resource name
@@ -346,8 +338,6 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Add operation
-     *
      * @param array $item                       Tree node
      * @param \Maho\Simplexml\Element $node XML node
      * @param string $name                      Resource name
@@ -420,35 +410,23 @@ class Mage_Api2_Model_Acl_Global_Rule_Tree extends Mage_Core_Helper_Abstract
         return $a['sort_order'] <=> $b['sort_order'];
     }
 
-    /**
-     * Set role
-     */
     public function setRole(Mage_Api2_Model_Acl_Global_Role $role): static
     {
         $this->_role = $role;
         return $this;
     }
 
-    /**
-     * Get role
-     */
     public function getRole(): Mage_Api2_Model_Acl_Global_Role
     {
         return $this->_role;
     }
 
-    /**
-     * Set resources permissions
-     */
     public function setResourcesPermissions(array $resourcesPermissions): static
     {
         $this->_resourcesPermissions = $resourcesPermissions;
         return $this;
     }
 
-    /**
-     * Get resources permissions
-     */
     public function getResourcesPermissions(): array
     {
         return $this->_resourcesPermissions;

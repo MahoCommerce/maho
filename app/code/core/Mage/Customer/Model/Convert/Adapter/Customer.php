@@ -117,9 +117,6 @@ class Mage_Customer_Model_Convert_Adapter_Customer extends Mage_Eav_Model_Conver
         return $this->_shippingAddressModel ??= Mage::getModel('customer/address');
     }
 
-    /**
-     * Retrieve store object by code
-     */
     public function getStoreByCode(string $store): Mage_Core_Model_Store|false
     {
         $this->_stores ??= Mage::app()->getStores(true, true);

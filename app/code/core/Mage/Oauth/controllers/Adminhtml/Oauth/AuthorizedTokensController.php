@@ -99,9 +99,6 @@ class Mage_Oauth_Adminhtml_Oauth_AuthorizedTokensController extends Mage_Adminht
         $this->_redirect('*/*/index');
     }
 
-    /**
-     * Delete action
-     */
     #[Maho\Config\Route('/admin/oauth_authorizedtokens/delete')]
     public function deleteAction(): void
     {

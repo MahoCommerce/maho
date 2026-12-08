@@ -34,9 +34,6 @@ class Mage_Wishlist_Block_Customer_Wishlist extends Mage_Wishlist_Block_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve Back URL
-     */
     public function getBackUrl(): string
     {
         return $this->getUrl('customer/account/');

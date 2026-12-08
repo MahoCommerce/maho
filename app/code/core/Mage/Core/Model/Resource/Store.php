@@ -19,9 +19,6 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
         $this->_init('core/store', 'store_id');
     }
 
-    /**
-     * Initialize unique fields
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {
@@ -85,9 +82,6 @@ class Mage_Core_Model_Resource_Store extends Mage_Core_Model_Resource_Db_Abstrac
         return $this;
     }
 
-    /**
-     * Update Default store for Store Group
-     */
     protected function _updateGroupDefaultStore(int $groupId, ?int $storeId): static
     {
         $adapter    = $this->_getWriteAdapter();

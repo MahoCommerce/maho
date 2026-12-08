@@ -18,9 +18,6 @@ class Mage_ImportExport_Model_Import_Proxy_Product extends Mage_Catalog_Model_Pr
     #[\Override]
     protected function _construct(): void {}
 
-    /**
-     * Retrieve object id
-     */
     #[\Override]
     public function getId(): ?int
     {

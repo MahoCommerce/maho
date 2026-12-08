@@ -55,8 +55,6 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
     }
 
     /**
-     * Return URL for specified currency to switch
-     *
      * @param string $code Currency code
      */
     public function getSwitchCurrencyUrl(string $code): string
@@ -64,9 +62,6 @@ class Mage_Directory_Block_Currency extends Mage_Core_Block_Template
         return Mage::helper('directory/url')->getSwitchCurrencyUrl(['currency' => $code]);
     }
 
-    /**
-     * Retrieve Current Currency code
-     */
     public function getCurrentCurrencyCode(): ?string
     {
         if (is_null($this->_getData('current_currency_code'))) {

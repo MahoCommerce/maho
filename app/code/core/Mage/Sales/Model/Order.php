@@ -855,8 +855,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Retrieve tracking numbers
-     *
      * @return list<string>
      */
     public function getTrackingNumbers(): array
@@ -891,8 +889,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Retrieve shipping method
-     *
      * @param bool $asObject return carrier code and shipping method data as object
      */
     public function getShippingMethod(bool $asObject = false): Maho\DataObject|string|null
@@ -910,9 +906,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         ]);
     }
 
-    /**
-     * Get the current customer email.
-     */
     public function getCurrentCustomerEmail(): ?string
     {
         if (!$this->getData('current_customer_email')) {
@@ -932,8 +925,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Queue email with new order data
-     *
      * @param bool $forceMode if true then email will be sent regardless of the fact that it was already sent previously
      *
      * @throws Exception
@@ -1008,9 +999,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this;
     }
 
-    /**
-     * Send email with order data
-     */
     public function sendNewOrderEmail(): static
     {
         $this->queueNewOrderEmail(true);
@@ -1651,9 +1639,6 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->_relatedObjects;
     }
 
-    /**
-     * Retrieve customer name
-     */
     public function getCustomerName(): string
     {
         if ($this->getCustomerFirstname()) {

@@ -92,9 +92,6 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
         return $this->_attributes;
     }
 
-    /**
-     * Retrieve Product Attribute Value
-     */
     public function getProductAttributeValue(Mage_Catalog_Model_Product $product, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
         if (!$product->hasData($attribute->getAttributeCode())) {
@@ -112,17 +109,11 @@ class Mage_Catalog_Block_Product_Compare_List extends Mage_Catalog_Block_Product
         return ((string) $value == '') ? Mage::helper('catalog')->__('No') : $value;
     }
 
-    /**
-     * Retrieve Print URL
-     */
     public function getPrintUrl(): string
     {
         return $this->getUrl('*/*/*', ['_current' => true, 'print' => 1]);
     }
 
-    /**
-     * Setter for customer id
-     */
     public function setCustomerId(int $id): static
     {
         $this->_customerId = $id;

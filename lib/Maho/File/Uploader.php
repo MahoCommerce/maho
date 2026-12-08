@@ -423,8 +423,6 @@ class Uploader
     }
 
     /**
-     * Returns a name of uploaded file
-     *
      * @access public
      */
     public function getUploadedFileName(): string

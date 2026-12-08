@@ -265,8 +265,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
     }
 
     /**
-     * Retrieve Attributes used in product listing
-     *
      * @return array<string, Mage_Eav_Model_Entity_Attribute_Abstract>
      */
     public function getAttributesUsedInProductListing(): array
@@ -358,9 +356,6 @@ class Mage_Catalog_Model_Config extends Mage_Eav_Model_Config
         return (string) Mage::app()->getLocale()->formatDateForDb('-' . $this->getSortDays() . ' days');
     }
 
-    /**
-     * Retrieve Product List Default Sort By
-     */
     public function getProductListDefaultSortBy(?int $store = null): ?string
     {
         return Mage::getStoreConfig(self::XML_PATH_LIST_DEFAULT_SORT_BY, $store);

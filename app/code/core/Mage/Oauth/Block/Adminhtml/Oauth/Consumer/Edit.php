@@ -60,9 +60,6 @@ class Mage_Oauth_Block_Adminhtml_Oauth_Consumer_Edit extends Mage_Adminhtml_Bloc
         }
     }
 
-    /**
-     * Get header text
-     */
     #[\Override]
     public function getHeaderText(): string
     {

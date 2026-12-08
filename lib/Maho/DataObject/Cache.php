@@ -297,8 +297,6 @@ class Cache
     }
 
     /**
-     * Find objects by tags
-     *
      * @param array<string>|string $tags
      * @return array<string, object>
      */
@@ -368,8 +366,6 @@ class Cache
     }
 
     /**
-     * Get all objects
-     *
      * @return array<string, object>
      */
     public function getAllObjects(): array
@@ -378,8 +374,6 @@ class Cache
     }
 
     /**
-     * Get all tags
-     *
      * @return array<string, array<string, true>>
      */
     public function getAllTags(): array
@@ -388,8 +382,6 @@ class Cache
     }
 
     /**
-     * Get all tags by object
-     *
      * @return array<string, array<string, true>>
      */
     public function getAllTagsByObject(): array
@@ -398,8 +390,6 @@ class Cache
     }
 
     /**
-     * Get all references
-     *
      * @return array<string, string>
      */
     public function getAllReferences(): array
@@ -408,8 +398,6 @@ class Cache
     }
 
     /**
-     * Get all references by object
-     *
      * @return array<string, array<string, true>>
      */
     public function getAllReferencesByObject(): array

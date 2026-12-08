@@ -34,8 +34,6 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Retrieve quote items
-     *
      * @return Mage_Sales_Model_Quote_Item[]
      */
     public function getQuoteItems(): array
@@ -56,17 +54,11 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
         return $customer;
     }
 
-    /**
-     * Retrieve customer object
-     */
     public function getCustomer(): Mage_Customer_Model_Customer
     {
         return $this->getCustomerSession()->getCustomer();
     }
 
-    /**
-     * Retrieve customer default shipping address
-     */
     public function getCustomerDefaultShippingAddress(): Mage_Customer_Model_Address|false
     {
         $address = $this->getData('customer_default_shipping_address');
@@ -85,9 +77,6 @@ abstract class Mage_Checkout_Model_Type_Abstract extends \Maho\DataObject
         return $address ?: false;
     }
 
-    /**
-     * Retrieve customer default billing address
-     */
     public function getCustomerDefaultBillingAddress(): Mage_Customer_Model_Address|false
     {
         $address = $this->getData('customer_default_billing_address');

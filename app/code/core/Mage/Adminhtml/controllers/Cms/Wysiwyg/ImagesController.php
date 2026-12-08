@@ -364,9 +364,6 @@ class Mage_Adminhtml_Cms_Wysiwyg_ImagesController extends Mage_Adminhtml_Control
         return Mage::registry('storage');
     }
 
-    /**
-     * Save current path in session
-     */
     #[\Deprecated(message: 'since 25.7.0 current path is no longer stored in session')]
     protected function _saveSessionCurrentPath(): static
     {

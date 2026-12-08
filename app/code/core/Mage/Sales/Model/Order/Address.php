@@ -33,18 +33,12 @@ class Mage_Sales_Model_Order_Address extends Mage_Customer_Model_Address_Abstrac
         $this->_init('sales/order_address');
     }
 
-    /**
-     * Set order
-     */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
         return $this;
     }
 
-    /**
-     * Get order
-     */
     public function getOrder(): ?Mage_Sales_Model_Order
     {
         if (!$this->_order) {

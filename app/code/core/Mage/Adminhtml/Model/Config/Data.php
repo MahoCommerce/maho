@@ -431,8 +431,6 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     }
 
     /**
-     * Get config data value
-     *
      * @param array<string, ?string>|null $configData the config values, by path
      * @param-out bool $inherit
      */
@@ -464,8 +462,6 @@ class Mage_Adminhtml_Model_Config_Data extends \Maho\DataObject
     }
 
     /**
-     * Secure set groups
-     *
      * @param ConfigGroups $groups
      * @throws Mage_Core_Exception
      */

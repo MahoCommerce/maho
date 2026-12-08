@@ -67,18 +67,12 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
         return $this->_source;
     }
 
-    /**
-     * Set item object
-     */
     public function setItem(\Maho\DataObject $item): static
     {
         $this->_item = $item;
         return $this;
     }
 
-    /**
-     * Get item object
-     */
     public function getItem(): ?\Maho\DataObject
     {
         return $this->_item;
@@ -101,9 +95,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
         return $this->_pdf;
     }
 
-    /**
-     * Get order item
-     */
     public function getOrderItem(): ?Mage_Sales_Model_Order_Item
     {
         $item = $this->getItem();
@@ -115,63 +106,42 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
         return ($item instanceof Mage_Sales_Model_Order_Item) ? $item : null;
     }
 
-    /**
-     * Get product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         $orderItem = $this->getOrderItem();
         return $orderItem ? $orderItem->getProduct() : null;
     }
 
-    /**
-     * Get item name
-     */
     public function getItemName(): ?string
     {
         $item = $this->getItem();
         return $item ? $item->getName() : '';
     }
 
-    /**
-     * Get item SKU
-     */
     public function getItemSku(): ?string
     {
         $item = $this->getItem();
         return $item ? $item->getSku() : '';
     }
 
-    /**
-     * Get item price
-     */
     public function getItemPrice(): float
     {
         $item = $this->getItem();
         return $item ? (float) $item->getPrice() : 0.0;
     }
 
-    /**
-     * Get item qty
-     */
     public function getItemQty(): float
     {
         $item = $this->getItem();
         return $item ? (float) $item->getQty() : 0.0;
     }
 
-    /**
-     * Get item tax
-     */
     public function getItemTax(): float
     {
         $item = $this->getItem();
         return $item ? (float) $item->getTaxAmount() : 0.0;
     }
 
-    /**
-     * Get item subtotal
-     */
     public function getItemSubtotal(): float
     {
         $item = $this->getItem();
@@ -191,9 +161,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
         return $item->getRowTotal() + $item->getTaxAmount() + $item->getHiddenTaxAmount() - $item->getDiscountAmount();
     }
 
-    /**
-     * Format price
-     */
     public function formatPrice(float $price): string
     {
         if ($this->getOrder()) {
@@ -245,8 +212,6 @@ abstract class Mage_Sales_Model_Order_Pdf_Items_Abstract extends Mage_Core_Block
     }
 
     /**
-     * Get item options
-     *
      * @return list<ItemOption>
      */
     public function getItemOptions(): array

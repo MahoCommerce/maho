@@ -102,9 +102,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
         return $this->getNode('resources')->children();
     }
 
-    /**
-     * Retrieve all resources types
-     */
     public function getResourcesTypes(): array
     {
         $list = [];
@@ -176,8 +173,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Retrieve resource attributes
-     *
      * @param string $node
      */
     public function getResourceAttributes(mixed $node): array
@@ -227,8 +222,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Get included attributes
-     *
      * @param string $resource API resource ID
      * @param string $userType API user type
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operationType
@@ -249,8 +242,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Get entity only attributes
-     *
      * @param string $resource API resource ID
      * @param string $userType API user type
      * @param Mage_Api2_Model_Resource::OPERATION_ATTRIBUTE_* $operationType
@@ -272,8 +263,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Retrieve resource working model
-     *
      * @param string $node
      */
     public function getResourceWorkingModel(mixed $node): string
@@ -306,8 +295,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
     }
 
     /**
-     * Retrieve resource model
-     *
      * @param string $node
      */
     public function getResourceModel(mixed $node): string
@@ -326,9 +313,6 @@ class Mage_Api2_Model_Config extends \Maho\Simplexml\Config
         return $attributes ? $attributes->asCanonicalArray() : [];
     }
 
-    /**
-     * Retrieve resource subresources
-     */
     public function getResourceSubresources(string $node): array
     {
         $subresources = $this->getNode('resources/' . $node . '/subresources');

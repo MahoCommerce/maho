@@ -77,9 +77,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         return $cacheId;
     }
 
-    /**
-     * Get current category key
-     */
     public function getCurrenCategoryKey(): string
     {
         if (!$this->_currentCategoryKey) {
@@ -94,9 +91,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
         return $this->_currentCategoryKey;
     }
 
-    /**
-     * Get categories of current store
-     */
     public function getStoreCategories(): \Maho\Data\Tree\Node\Collection
     {
         $helper = Mage::helper('catalog/category');
@@ -128,18 +122,12 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
             ? in_array($category->getId(), $this->getCurrentCategory()->getPathIds()) : false;
     }
 
-    /**
-     * Retrieve category instance
-     */
     protected function _getCategoryInstance(): Mage_Catalog_Model_Category
     {
         $this->_categoryInstance ??= Mage::getModel('catalog/category');
         return $this->_categoryInstance;
     }
 
-    /**
-     * Get url for category data
-     */
     public function getCategoryUrl(Maho\DataObject $category): string
     {
         if ($category instanceof Mage_Catalog_Model_Category) {
@@ -178,8 +166,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * Render category to html
-     *
      * @param int $level Nesting level number
      * @param bool $isLast Whether ot not this item is last, affects list item class
      * @param bool $isFirst Whether ot not this item is first, affects list item class
@@ -350,8 +336,6 @@ class Mage_Catalog_Block_Navigation extends Mage_Core_Block_Template
     }
 
     /**
-     * Render categories menu in HTML
-     *
      * @param int $level Level number for list item class to start from
      * @param string $outermostItemClass Extra class of outermost list items
      * @param string $childrenWrapClass If specified wraps children list in div with this class

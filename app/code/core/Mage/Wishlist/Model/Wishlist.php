@@ -216,25 +216,17 @@ class Mage_Wishlist_Model_Wishlist extends Mage_Core_Model_Abstract
         return $customerId == $this->getCustomerId();
     }
 
-    /**
-     * Set customer id
-     */
     public function setCustomerId(?int $customerId): static
     {
         return $this->setData($this->_getResource()->getCustomerIdFieldName(), $customerId);
     }
 
-    /**
-     * Retrieve customer id
-     */
     public function getCustomerId(): ?int
     {
         return $this->getData($this->_getResource()->getCustomerIdFieldName());
     }
 
     /**
-     * Retrieve data for save
-     *
      * @return array<string, int|string|null>
      */
     public function getDataForSave(): array

@@ -134,9 +134,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         return $this->_defaultLocale;
     }
 
-    /**
-     * Set locale
-     */
     public function setLocale(?string $locale = null): self
     {
         if ($locale !== null) {
@@ -172,9 +169,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         return $this->getLocaleCode();
     }
 
-    /**
-     * Retrieve locale code
-     */
     public function getLocaleCode(): string
     {
         if ($this->_localeCode === null) {
@@ -406,8 +400,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     }
 
     /**
-     * Get currency list
-     *
      * @return array<string, string> the currency names by currency code
      */
     protected function _getCurrencyList(): array
@@ -523,7 +515,6 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
 
     /**
-     * Retrieve date format by period type
      * @param string|null $period Valid values: ["day", "month", "year"]
      */
     public function getDateFormatByPeriodType(?string $period = null): string

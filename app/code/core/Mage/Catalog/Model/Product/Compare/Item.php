@@ -66,9 +66,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Save object data
-     */
     #[\Override]
     public function save(): static
     {
@@ -92,9 +89,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Add customer data from customer object
-     */
     public function addCustomerData(Mage_Customer_Model_Customer $customer): static
     {
         $customerId = $customer->getId();
@@ -133,8 +127,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve data for save
-     *
      * @return array{customer_id: ?int, visitor_id: ?int, product_id: ?int}
      */
     public function getDataForSave(): array
@@ -194,9 +186,6 @@ class Mage_Catalog_Model_Product_Compare_Item extends Mage_Core_Model_Abstract
         return $value === null ? null : (int) $value;
     }
 
-    /**
-     * Retrieve Visitor Id
-     */
     public function getVisitorId(): ?int
     {
         if (!$this->hasData('visitor_id')) {

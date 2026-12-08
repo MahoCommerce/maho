@@ -78,9 +78,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
         return $id === null ? null : (int) $id;
     }
 
-    /**
-     * Retrieve item count
-     */
     public function getItemCount(): ?int
     {
         $count = $this->getData('item_count');
@@ -92,8 +89,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
     }
 
     /**
-     * Retrieve all items
-     *
      * @return array<array-key, \Maho\DataObject>
      */
     public function getItems(): array
@@ -138,8 +133,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract extends Mage_Admi
     }
 
     /**
-     * Retrieve item collection
-     *
      * @return \Maho\Data\Collection<TItem>|array<TItem>|false
      */
     public function getItemCollection(): \Maho\Data\Collection|array|false

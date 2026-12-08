@@ -158,8 +158,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * Retrieve default templates as options array
-     *
      * @return list<array{value: string, label: string}>
      */
     public static function getDefaultTemplatesAsOptionsArray(): array
@@ -511,9 +509,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
         return $this->_attachments;
     }
 
-    /**
-     * Set Return Path
-     */
     public function setReturnPath(#[\SensitiveParameter] string $email): static
     {
         $this->_returnPathEmail = $email;
@@ -545,8 +540,6 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     }
 
     /**
-     * Retrieve option array of variables
-     *
      * @param bool $withGroup if true wrap variable options in group
      * @return list<array{value: string, label: string}>|array{label: string, value: list<array{value: string, label: string}>}
      */

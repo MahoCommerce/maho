@@ -104,17 +104,11 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
         return $this->getAddUrlCustom($product);
     }
 
-    /**
-     * Retrieve add to wishlist url
-     */
     public function getAddToWishlistUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToWishlistUrlCustom($product);
     }
 
-    /**
-     * Retrieve add to cart url
-     */
     public function getAddToCartUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getAddToCartUrlCustom($product);
@@ -221,9 +215,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
         return $this->_catalogSession->getCatalogCompareItemsCount();
     }
 
-    /**
-     * Check has items
-     */
     public function hasItems(): bool
     {
         return $this->getItemCount() > 0;
@@ -237,9 +228,6 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
         return Mage::getStoreConfigFlag('catalog/recently_products/enabled_product_compare');
     }
 
-    /**
-     * Setter for customer id
-     */
     public function setCustomerId(int $id): static
     {
         $this->_customerId = $id;

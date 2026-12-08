@@ -37,8 +37,6 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed_Collection extends Mage_
     }
 
     /**
-     * Retrieve selected columns
-     *
      * @return array<string, string|\Maho\Db\Expr>
      */
     protected function _getSelectedColumns(): array

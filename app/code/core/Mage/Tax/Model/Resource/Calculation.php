@@ -116,8 +116,6 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     }
 
     /**
-     * Retrieve Calculation Process
-     *
      * @return list<CalculationStep>
      */
     public function getCalculationProcess(\Maho\DataObject $request): array
@@ -464,8 +462,6 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     }
 
     /**
-     * Calculate rate
-     *
      * @param list<TaxRateRow> $rates
      */
     protected function _calculateRate(array $rates): float|int
@@ -499,8 +495,6 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     }
 
     /**
-     * Retrieve rate ids
-     *
      * @return list<int>
      */
     public function getRateIds(Maho\DataObject $request): array
@@ -521,8 +515,6 @@ class Mage_Tax_Model_Resource_Calculation extends Mage_Core_Model_Resource_Db_Ab
     }
 
     /**
-     * Retrieve rates by customer tax class
-     *
      * @return list<CustomerTaxClassRate>
      */
     public function getRatesByCustomerTaxClass(int $customerTaxClass, ?int $productTaxClass = null): array

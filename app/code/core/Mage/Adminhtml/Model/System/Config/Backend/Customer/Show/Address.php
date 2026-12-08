@@ -11,8 +11,6 @@
 class Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Address extends Mage_Adminhtml_Model_System_Config_Backend_Customer_Show_Customer
 {
     /**
-     * Retrieve attribute objects
-     *
      * @return list<Mage_Eav_Model_Entity_Attribute_Abstract|false>
      */
     #[\Override]

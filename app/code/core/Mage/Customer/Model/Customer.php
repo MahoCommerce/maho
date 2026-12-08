@@ -460,17 +460,11 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         return Mage::helper('core')->validateHash($password, $hash);
     }
 
-    /**
-     * Encrypt password
-     */
     public function encryptPassword(#[\SensitiveParameter] string $password): string
     {
         return Mage::helper('core')->encrypt($password);
     }
 
-    /**
-     * Decrypt password
-     */
     public function decryptPassword(#[\SensitiveParameter] ?string $password): string
     {
         return Mage::helper('core')->decrypt($password);
@@ -976,8 +970,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve shared store ids
-     *
      * @return array<int, ?int>
      * @throws Mage_Core_Exception
      */
@@ -1000,8 +992,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve shared website ids
-     *
      * @return list<?int>
      */
     public function getSharedWebsiteIds(): array
@@ -1384,27 +1374,18 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Unset subscription
-     */
     public function unsetSubscription(): static
     {
         $this->_isSubscribed = null;
         return $this;
     }
 
-    /**
-     * Clean all addresses
-     */
     public function cleanAllAddresses(): void
     {
         $this->_addressesCollection = null;
         $this->_addresses           = null;
     }
 
-    /**
-     * Add error
-     */
     public function addError(string $error): static
     {
         $this->_errors[] = $error;
@@ -1412,8 +1393,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve errors
-     *
      * @return list<string>
      */
     public function getErrors(): array
@@ -1430,9 +1409,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Print error
-     */
     public function printError(?string $error, ?int $line = null): ?false
     {
         if ($error == null) {
@@ -1451,8 +1427,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Validate address
-     *
      * @param array<string, int|string|null> $data
      */
     public function validateAddress(array $data, string $type = 'billing'): bool
@@ -1556,9 +1530,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Clone current object
-     */
     public function __clone()
     {
         $newAddressCollection = $this->getPrimaryAddresses();
@@ -1581,8 +1552,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Return Entity Type ID
-     *
      * @throws Mage_Core_Exception
      */
     public function getEntityTypeId(): ?int
@@ -1611,8 +1580,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Change reset password link token
-     *
      * Stores the hash of a new reset password link token. This instance keeps the token itself for the email that
      * carries the link, see sendPasswordResetConfirmationEmail().
      *
@@ -1633,8 +1600,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Change reset password link customer Id
-     *
      * Stores new reset password link customer Id
      *
      * @throws Mage_Core_Exception

@@ -253,17 +253,11 @@ class Mage_Oauth_Adminhtml_Oauth_ConsumerController extends Mage_Adminhtml_Contr
         return $session->isAllowed('system/api/oauth_consumer' . $action);
     }
 
-    /**
-     * Get form data
-     */
     protected function _getFormData(): array
     {
         return $this->_getSession()->getData('consumer_data', true) ?? [];
     }
 
-    /**
-     * Set form data
-     */
     protected function _setFormData(array $data): static
     {
         $this->_getSession()->setData('consumer_data', $data);

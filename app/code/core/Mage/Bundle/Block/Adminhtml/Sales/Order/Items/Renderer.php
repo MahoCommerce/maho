@@ -157,9 +157,6 @@ class Mage_Bundle_Block_Adminhtml_Sales_Order_Items_Renderer extends Mage_Adminh
         return $result;
     }
 
-    /**
-     * Retrieve Order Item
-     */
     public function getOrderItem(): Mage_Sales_Model_Order_Item
     {
         return $this->getItem()->getOrderItem();

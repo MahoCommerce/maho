@@ -166,8 +166,6 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve Note messages
-     *
      * @return list<string>
      */
     public function getNoteMessages(): array

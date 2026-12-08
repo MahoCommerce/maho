@@ -113,9 +113,6 @@ class Mage_Adminhtml_Block_Sales_Transactions_Grid extends Mage_Adminhtml_Block_
         return parent::_prepareColumns();
     }
 
-    /**
-     * Retrieve grid url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

@@ -41,8 +41,6 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve save order url params
-     *
      * @return array{}|array{action: string, controller: string, module: string}
      */
     public function getSaveOrderUrlParams(string $controller): array
@@ -67,9 +65,6 @@ class Mage_Authorizenet_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_getUrl('checkout/onepage/success', []);
     }
 
-    /**
-     * Get controller name
-     */
     public function getControllerName(): ?string
     {
         return Mage::app()->getFrontController()->getRequest()->getControllerName();

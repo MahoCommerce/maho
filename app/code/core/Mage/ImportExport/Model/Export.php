@@ -92,8 +92,6 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
     }
 
     /**
-     * Get writer object.
-     *
      * @throws Mage_Core_Exception
      */
     protected function _getWriter(): Mage_ImportExport_Model_Export_Adapter_Abstract
@@ -221,9 +219,6 @@ class Mage_ImportExport_Model_Export extends Mage_ImportExport_Model_Abstract
         return $this->_data['entity'];
     }
 
-    /**
-     * Entity attributes collection getter.
-     */
     public function getEntityAttributeCollection(): Mage_Eav_Model_Resource_Entity_Attribute_Collection
     {
         return $this->_getEntityAdapter()->getAttributeCollection();

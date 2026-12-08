@@ -33,9 +33,6 @@ class Mage_Catalog_Model_Api_Resource extends Mage_Api_Model_Resource_Abstract
      */
     protected string $_resourceAttributeAclName = 'catalog/category/attributes/field_';
 
-    /**
-     * Check is attribute allowed
-     */
     protected function _isAllowedAttribute(Mage_Eav_Model_Entity_Attribute_Abstract $attribute, ?array $attributes = null): bool
     {
         if (Mage::getSingleton('api/server')->getApiName() == 'rest') {

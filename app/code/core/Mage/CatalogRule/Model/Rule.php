@@ -470,8 +470,6 @@ class Mage_CatalogRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-     * Returns products filter
-     *
      * @return list<int>|null
      */
     public function getProductsFilter(): ?array

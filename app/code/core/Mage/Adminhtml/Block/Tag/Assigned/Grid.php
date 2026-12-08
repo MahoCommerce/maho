@@ -34,18 +34,12 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
         }
     }
 
-    /**
-     * Tag ID getter
-     */
     protected function _getTagId(): ?int
     {
         $id = $this->_currentTagModel->getId();
         return $id === null ? null : (int) $id;
     }
 
-    /**
-     * Store getter
-     */
     protected function _getStore(): ?Mage_Core_Model_Store
     {
         $storeId = (int) $this->getRequest()->getParam('store', 0);
@@ -238,9 +232,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
         return array_values(array_map(intval(...), array_filter($products, is_string(...))));
     }
 
-    /**
-     * Retrieve Grid Url
-     */
     #[\Override]
     public function getGridUrl(): string
     {
@@ -248,8 +239,6 @@ class Mage_Adminhtml_Block_Tag_Assigned_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Retrieve related products
-     *
      * @return list<int>
      */
     public function getRelatedProducts(): array

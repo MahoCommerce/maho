@@ -18,9 +18,6 @@ class Mage_Adminhtml_SitemapController extends Mage_Adminhtml_Controller_Action
 
     public const int MAXIMUM_SITEMAP_NAME_LENGTH = 32;
 
-    /**
-     * Init actions
-     */
     protected function _initAction(): static
     {
         // load layout, set active menu and breadcrumbs
@@ -38,9 +35,6 @@ class Mage_Adminhtml_SitemapController extends Mage_Adminhtml_Controller_Action
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/sitemap/index')]
     public function indexAction(): void
     {
@@ -106,9 +100,6 @@ class Mage_Adminhtml_SitemapController extends Mage_Adminhtml_Controller_Action
             ->renderLayout();
     }
 
-    /**
-     * Save action
-     */
     #[Maho\Config\Route('/admin/sitemap/save')]
     public function saveAction(): void
     {
@@ -180,9 +171,6 @@ class Mage_Adminhtml_SitemapController extends Mage_Adminhtml_Controller_Action
         $this->_redirect('*/*/');
     }
 
-    /**
-     * Delete action
-     */
     #[Maho\Config\Route('/admin/sitemap/delete')]
     public function deleteAction(): void
     {

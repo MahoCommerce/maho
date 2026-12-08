@@ -239,9 +239,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
         return $this;
     }
 
-    /**
-     * Load directory countries
-     */
     protected function _loadDirectoryCountries(): static
     {
         if (!is_null($this->_importIso2Countries) && !is_null($this->_importIso3Countries)) {
@@ -261,9 +258,6 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
         return $this;
     }
 
-    /**
-     * Load directory regions
-     */
     protected function _loadDirectoryRegions(): static
     {
         if (!is_null($this->_importRegions)) {

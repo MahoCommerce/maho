@@ -17,9 +17,6 @@ class Mage_Adminhtml_Block_Tag_Edit_Form extends Mage_Adminhtml_Block_Widget_For
         $this->setTitle(Mage::helper('tag')->__('Block Information'));
     }
 
-    /**
-     * Prepare form
-     */
     #[\Override]
     protected function _prepareForm(): static
     {

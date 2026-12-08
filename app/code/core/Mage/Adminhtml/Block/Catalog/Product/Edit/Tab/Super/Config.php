@@ -56,9 +56,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
             || (Mage::helper('catalog')->isPriceGlobal() && $this->isReadonly());
     }
 
-    /**
-     * Prepare Layout data
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -160,8 +157,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
     }
 
     /**
-     * Retrieve configurable settings
-     *
      * @return list<array{attribute_id: int, label: string, value_index: int}> the attribute ID and the option ID of each configurable value of $product
      */
     public function getConfigurableSettings(Mage_Catalog_Model_Product $product): array
@@ -267,18 +262,12 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Super_Config extends Mage_Ad
         return addcslashes($string, "'\r\n\\");
     }
 
-    /**
-     * Retrieve Tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('catalog')->__('Associated Products');
     }
 
-    /**
-     * Retrieve Tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {

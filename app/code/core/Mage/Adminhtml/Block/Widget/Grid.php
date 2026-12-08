@@ -383,8 +383,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Retrieve columns order
-     *
      * @return array<string, string>
      */
     public function getColumnsOrder(): array
@@ -778,33 +776,21 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return $this->_headersVisibility;
     }
 
-    /**
-     * Set visibility of pager
-     */
     public function setPagerVisibility(bool $visible = true): void
     {
         $this->_pagerVisibility = $visible;
     }
 
-    /**
-     * Return visibility of pager
-     */
     public function getPagerVisibility(): bool
     {
         return $this->_pagerVisibility;
     }
 
-    /**
-     * Set visibility of filter
-     */
     public function setFilterVisibility(bool $visible = true): void
     {
         $this->_filterVisibility = $visible;
     }
 
-    /**
-     * Return visibility of filter
-     */
     public function getFilterVisibility(): bool
     {
         return $this->_filterVisibility;
@@ -1338,8 +1324,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Grid url getter
-     *
      * @return ?string current grid url
      */
     public function getGridUrl(): ?string
@@ -1434,26 +1418,17 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return $this;
     }
 
-    /**
-     * Retrieve massaction block name
-     */
     public function getMassactionBlockName(): string
     {
         return $this->_massactionBlockName;
     }
 
-    /**
-     * Set massaction block name
-     */
     public function setMassactionBlockName(string $blockName): static
     {
         $this->_massactionBlockName = $blockName;
         return $this;
     }
 
-    /**
-     * Retrieve massaction block
-     */
     public function getMassactionBlock(): Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract
     {
         $block = $this->getChild('massaction');
@@ -1502,33 +1477,21 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return $this->_emptyTextCss;
     }
 
-    /**
-     * Set count totals
-     */
     public function setCountTotals(bool $count = true): void
     {
         $this->_countTotals = $count;
     }
 
-    /**
-     * Return count totals
-     */
     public function getCountTotals(): bool
     {
         return $this->_countTotals;
     }
 
-    /**
-     * Set totals
-     */
     public function setTotals(\Maho\DataObject $totals): void
     {
         $this->_varTotals = $totals;
     }
 
-    /**
-     * Retrieve totals
-     */
     public function getTotals(): ?Maho\DataObject
     {
         return $this->_varTotals;
@@ -1639,8 +1602,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Retrieve columns for multiple rows
-     *
      * @return array<string, Mage_Adminhtml_Block_Widget_Grid_Column>
      */
     public function getMultipleRowColumns(): array
@@ -1674,25 +1635,16 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         return ($item->getIsEmpty() && in_array($column['index'], $this->_groupedColumn));
     }
 
-    /**
-     * Retrieve colspan for empty cell
-     */
     public function getEmptyCellColspan(): float|int
     {
         return $this->getColumnCount() - count($this->_groupedColumn);
     }
 
-    /**
-     * Retrieve label for empty cell
-     */
     public function getEmptyCellLabel(): string
     {
         return $this->_emptyCellLabel;
     }
 
-    /**
-     * Set label for empty cell
-     */
     public function setEmptyCellLabel(string $label): static
     {
         $this->_emptyCellLabel = $label;

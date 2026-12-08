@@ -46,8 +46,6 @@ class Mage_Sales_Model_Status_List
     }
 
     /**
-     * Retrieves all items
-     *
      * @return list<StatusItem>
      */
     public function getItems(): array

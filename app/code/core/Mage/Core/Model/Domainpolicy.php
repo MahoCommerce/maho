@@ -103,17 +103,11 @@ class Mage_Core_Model_Domainpolicy
         return $this;
     }
 
-    /**
-     * Get backend policy
-     */
     public function getBackendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_BACKEND));
     }
 
-    /**
-     * Get frontend policy
-     */
     public function getFrontendPolicy(): ?string
     {
         return $this->_getDomainPolicyByCode((int) (string) $this->_store->getConfig(self::XML_DOMAIN_POLICY_FRONTEND));

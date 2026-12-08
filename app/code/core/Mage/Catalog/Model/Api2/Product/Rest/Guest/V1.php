@@ -15,9 +15,6 @@ declare(strict_types=1);
  */
 class Mage_Catalog_Model_Api2_Product_Rest_Guest_V1 extends Mage_Catalog_Model_Api2_Product_Rest
 {
-    /**
-     * Get customer group
-     */
     #[\Override]
     protected function _getCustomerGroupId(): int
     {

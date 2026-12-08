@@ -171,18 +171,12 @@ class Mage_Sales_Model_Order_Invoice extends Mage_Sales_Model_Abstract
         return Mage::getModel('sales/order')->getResource()->getIncrementId((int) $this->getOrderId());
     }
 
-    /**
-     * Retrieve billing address
-     */
     #[\Override]
     public function getBillingAddress(): ?Mage_Sales_Model_Order_Address
     {
         return $this->getOrder()->getBillingAddress();
     }
 
-    /**
-     * Retrieve shipping address
-     */
     #[\Override]
     public function getShippingAddress(): ?Mage_Sales_Model_Order_Address
     {

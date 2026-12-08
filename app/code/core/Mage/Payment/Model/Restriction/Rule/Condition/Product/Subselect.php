@@ -21,8 +21,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
     }
 
     /**
-     * Load array
-     *
      * @param array<string, mixed> $arr
      */
     #[\Override]
@@ -64,9 +62,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
         return $xml;
     }
 
-    /**
-     * Load attribute options
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -77,9 +72,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
         return $this;
     }
 
-    /**
-     * Load operator options
-     */
     #[\Override]
     public function loadOperatorOptions(): static
     {
@@ -94,9 +86,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
         return $this;
     }
 
-    /**
-     * Get value element type
-     */
     #[\Override]
     public function getValueElementType(): string
     {
@@ -123,9 +112,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
         return $html;
     }
 
-    /**
-     * Validate
-     */
     #[\Override]
     public function validate(\Maho\DataObject $object): bool
     {

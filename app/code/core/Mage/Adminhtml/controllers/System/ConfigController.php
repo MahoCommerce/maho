@@ -49,9 +49,6 @@ class Mage_Adminhtml_System_ConfigController extends Mage_Adminhtml_Controller_A
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/system_config/index')]
     public function indexAction(): void
     {

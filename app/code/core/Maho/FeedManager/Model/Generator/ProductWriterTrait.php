@@ -695,9 +695,6 @@ trait Maho_FeedManager_Model_Generator_ProductWriterTrait
         return $formattedPrice . ' ' . $currency;
     }
 
-    /**
-     * Format date value
-     */
     protected function _formatDate(string $value): string
     {
         if (empty($value)) {

@@ -51,9 +51,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
         return str_starts_with($attributeCode, 'quote_item_');
     }
 
-    /**
-     * Add an attribute condition to the conditions group
-     */
     protected function _addAttributeToConditionGroup(string $conditionType, string $conditionModel, string $attributeCode, string $attributeLabel): static
     {
         if (!array_key_exists($conditionType, $this->_productAttributesInfo)) {
@@ -161,9 +158,6 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
         return $conditions;
     }
 
-    /**
-     * Collect all validated attributes
-     */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {

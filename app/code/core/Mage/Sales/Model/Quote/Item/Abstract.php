@@ -108,8 +108,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
     }
 
     /**
-     * Set parent item
-     *
      * @param static|null $parentItem An item of the same class as this item
      */
     public function setParentItem(?Mage_Sales_Model_Quote_Item_Abstract $parentItem): static
@@ -124,9 +122,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this;
     }
 
-    /**
-     * Get parent item
-     */
     public function getParentItem(): ?Mage_Sales_Model_Quote_Item_Abstract
     {
         return $this->_parentItem;
@@ -188,9 +183,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this->_messages;
     }
 
-    /**
-     * Removes message by text
-     */
     public function removeMessageByText(string $text): static
     {
         foreach ($this->_messages as $key => $message) {
@@ -201,9 +193,6 @@ abstract class Mage_Sales_Model_Quote_Item_Abstract extends Mage_Core_Model_Abst
         return $this;
     }
 
-    /**
-     * Clears all messages
-     */
     public function clearMessage(): static
     {
         $this->unsMessage(); // For older compatibility, when we kept message inside data array

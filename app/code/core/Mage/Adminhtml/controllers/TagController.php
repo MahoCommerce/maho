@@ -249,9 +249,6 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
         $this->renderLayout();
     }
 
-    /**
-     * Customers
-     */
     #[Maho\Config\Route('/admin/tag/customer')]
     public function customerAction(): void
     {

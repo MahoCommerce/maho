@@ -125,9 +125,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
         return $this;
     }
 
-    /**
-     * Init select
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -388,9 +385,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
         return $this;
     }
 
-    /**
-     * Add field to static
-     */
     public function addStaticField(string $field): static
     {
         $this->_staticFields[$field] ??= $field;
@@ -655,8 +649,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     }
 
     /**
-     * Join a table
-     *
      * @param array<string, string|Maho\Db\Expr>|string $table
      * @param array<int|string, string|Maho\Db\Expr>|null $fields
      * @param string|array<string, int|string|SqlCondition|null>|null $cond
@@ -877,9 +869,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
         return $result;
     }
 
-    /**
-     * Retrieve row id field name
-     */
     public function getRowIdFieldName(): string
     {
         if ($this->_idFieldName === null) {
@@ -888,9 +877,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
         return $this->getIdFieldName();
     }
 
-    /**
-     * Set row id field name
-     */
     public function setRowIdFieldName(string $fieldName): static
     {
         return $this->_setIdFieldName($fieldName);
@@ -986,8 +972,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     }
 
     /**
-     * Retrieve attributes load select
-     *
      * @param array<int|string|null> $attributeIds
      * @throws Mage_Core_Exception
      */
@@ -1056,9 +1040,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
         return (string) $attributeCode;
     }
 
-    /**
-     * Get alias for attribute value table
-     */
     protected function _getAttributeTableAlias(string|int|null $attributeCode): string
     {
         return 'at_' . $attributeCode;
@@ -1197,8 +1178,6 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
     }
 
     /**
-     * Get condition sql for the attribute
-     *
      * @see self::_getConditionSql
      * @param int|string|SqlCondition|null $condition
      */

@@ -89,9 +89,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
         return $this->_orderItem;
     }
 
-    /**
-     * Declare qty
-     */
     public function setQty(float $qty): static
     {
         if ($this->getOrderItem()->getIsQtyDecimal()) {
@@ -198,9 +195,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
         return false;
     }
 
-    /**
-     * Before object save
-     */
     #[\Override]
     protected function _beforeSave(): static
     {
@@ -213,9 +207,6 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
         return $this;
     }
 
-    /**
-     * After object save
-     */
     #[\Override]
     protected function _afterSave(): static
     {

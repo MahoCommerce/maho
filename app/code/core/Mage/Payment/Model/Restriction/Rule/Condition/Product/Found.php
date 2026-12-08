@@ -20,8 +20,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
     }
 
     /**
-     * Load array
-     *
      * @param array<string, mixed> $arr
      */
     #[\Override]
@@ -60,9 +58,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
         return $xml;
     }
 
-    /**
-     * Load attribute options
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -72,9 +67,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
         return $this;
     }
 
-    /**
-     * Load value options
-     */
     #[\Override]
     public function loadValueOptions(): static
     {
@@ -85,9 +77,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
         return $this;
     }
 
-    /**
-     * Load operator options
-     */
     #[\Override]
     public function loadOperatorOptions(): static
     {
@@ -116,9 +105,6 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
         return $html;
     }
 
-    /**
-     * Validate
-     */
     #[\Override]
     public function validate(\Maho\DataObject $object): bool
     {

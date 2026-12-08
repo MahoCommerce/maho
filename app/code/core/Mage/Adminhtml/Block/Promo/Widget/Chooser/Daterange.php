@@ -72,18 +72,12 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
             </script>";
     }
 
-    /**
-     * Target element ID setter
-     */
     public function setTargetElementId(string $value): static
     {
         $this->_targetElementId = trim($value);
         return $this;
     }
 
-    /**
-     * Range values setter
-     */
     public function setRangeValues(string $from, string $to): static
     {
         $this->_rangeValues = ['from' => $from, 'to' => $to];
@@ -102,9 +96,6 @@ class Mage_Adminhtml_Block_Promo_Widget_Chooser_Daterange extends Mage_Adminhtml
         return $this->setRangeValues($from, $to);
     }
 
-    /**
-     * Range delimiter setter
-     */
     public function setRangeDelimiter(string $value): static
     {
         $this->_rangeDelimiter = (string) $value;

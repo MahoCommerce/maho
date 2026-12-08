@@ -218,8 +218,6 @@ abstract class Mage_Payment_Model_Method_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Fetch transaction info
-     *
      * @return array<string, mixed>
      */
     public function fetchTransactionInfo(Mage_Payment_Model_Info $payment, ?string $transactionId): array

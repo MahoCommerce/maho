@@ -207,9 +207,6 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract extends Mage
         return [];
     }
 
-    /**
-     * Retrieve apply button html
-     */
     public function getApplyButtonHtml(): string
     {
         return $this->getButtonHtml($this->__('Submit'), $this->getJsObjectName() . '.apply()');

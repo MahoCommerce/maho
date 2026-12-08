@@ -16,9 +16,6 @@ class Mage_Directory_Model_Resource_Country_Format extends Mage_Core_Model_Resou
         $this->_init('directory/country_format', 'country_format_id');
     }
 
-    /**
-     * Initialize unique fields
-     */
     #[\Override]
     protected function _initUniqueFields(): static
     {

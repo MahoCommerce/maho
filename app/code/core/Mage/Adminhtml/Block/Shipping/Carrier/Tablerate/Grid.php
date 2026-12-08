@@ -36,18 +36,12 @@ class Mage_Adminhtml_Block_Shipping_Carrier_Tablerate_Grid extends Mage_Adminhtm
         $this->_exportPageSize = 10000;
     }
 
-    /**
-     * Set current website
-     */
     public function setWebsiteId(int $websiteId): static
     {
         $this->_websiteId = (int) Mage::app()->getWebsite($websiteId)->getId();
         return $this;
     }
 
-    /**
-     * Retrieve current website id
-     */
     public function getWebsiteId(): int
     {
         $this->_websiteId ??= (int) Mage::app()->getWebsite()->getId();

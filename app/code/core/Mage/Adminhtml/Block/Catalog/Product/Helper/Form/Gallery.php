@@ -117,9 +117,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
         return $object;
     }
 
-    /**
-     * Retrieve attribute field name
-     */
     public function getAttributeFieldName(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): ?string
     {
         $name = $attribute->getAttributeCode();
@@ -129,9 +126,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Helper_Form_Gallery extends \Maho\Dat
         return $name;
     }
 
-    /**
-     * Check readonly attribute
-     */
     public function getAttributeReadonly(Mage_Catalog_Model_Resource_Eav_Attribute|string $attribute): bool
     {
         if (is_object($attribute)) {

@@ -229,9 +229,6 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
         return array_map(trim(...), $include);
     }
 
-    /**
-     * Retrieve resource type
-     */
     public function getResourceType(): ?string
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST
@@ -246,9 +243,6 @@ class Mage_Api2_Model_Request extends Mage_Core_Controller_Request_Http
         return $this->getHeader('Version');
     }
 
-    /**
-     * Retrieve action type
-     */
     public function getActionType(): ?string
     {
         // getParam() is not used to avoid parameter fetch from $_GET or $_POST

@@ -137,9 +137,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
         return $this->_defaultCustomerTaxClass;
     }
 
-    /**
-     * Get customer object
-     */
     public function getCustomer(): Mage_Customer_Model_Customer|false
     {
         if ($this->_customer === null) {
@@ -468,8 +465,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Gets rates for all the product tax classes
-     *
      * @return array<int, ?float>
      */
     public function getRatesForAllProductTaxClasses(Maho\DataObject $request): array
@@ -478,8 +473,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Gets rates for all the customer tax classes
-     *
      * @return array<int, ?float>
      */
     public function getRatesForAllCustomerTaxClasses(Maho\DataObject $request): array
@@ -525,8 +518,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get rates by customer tax class
-     *
      * @return list<CustomerTaxClassRate>
      */
     public function getRatesByCustomerTaxClass(int $customerTaxClass): array
@@ -535,8 +526,6 @@ class Mage_Tax_Model_Calculation extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Get rates by customer and product classes
-     *
      * @return list<CustomerTaxClassRate>
      */
     public function getRatesByCustomerAndProductTaxClasses(int $customerTaxClass, int $productTaxClass): array

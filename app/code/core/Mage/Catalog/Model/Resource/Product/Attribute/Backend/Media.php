@@ -66,8 +66,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
     }
 
     /**
-     * Remove duplicates
-     *
      * @param array<int, GalleryRow> $result
      * @param-out list<GalleryRow> $result
      */
@@ -249,9 +247,6 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
             ->order(new Maho\Db\Expr($positionCheckSql . ' ' . Maho\Db\Select::SQL_ASC));
     }
 
-    /**
-     * Get attribute ID
-     */
     protected function _getAttributeId(): ?int
     {
         if (is_null($this->_attributeId)) {

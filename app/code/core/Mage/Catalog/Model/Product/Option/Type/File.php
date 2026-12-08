@@ -174,8 +174,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     }
 
     /**
-     * Validate uploaded file
-     *
      * @throws Mage_Core_Exception
      */
     protected function _validateUploadedFile(): static
@@ -327,8 +325,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     }
 
     /**
-     * Validate file
-     *
      * @param FileInfo $optionValue
      * @throws Mage_Core_Exception
      */
@@ -539,8 +535,6 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
     }
 
     /**
-     * Return printable option value
-     *
      * @param string|null $optionValue Prepared for cart option value
      */
     #[\Override]

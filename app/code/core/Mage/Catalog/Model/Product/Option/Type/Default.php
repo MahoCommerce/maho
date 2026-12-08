@@ -88,9 +88,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
         Mage::throwException(Mage::helper('catalog')->__('Wrong product instance type in options group.'));
     }
 
-    /**
-     * Getter for Configuration Item Option
-     */
     public function getConfigurationItemOption(): Mage_Catalog_Model_Product_Configuration_Item_Option_Interface
     {
         if ($this->_getData('configuration_item_option') instanceof Mage_Catalog_Model_Product_Configuration_Item_Option_Interface) {
@@ -105,9 +102,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
         Mage::throwException(Mage::helper('catalog')->__('Wrong configuration item option instance in options group.'));
     }
 
-    /**
-     * Getter for Configuration Item
-     */
     public function getConfigurationItem(): Mage_Catalog_Model_Product_Configuration_Item_Interface
     {
         if ($this->_getData('configuration_item') instanceof Mage_Catalog_Model_Product_Configuration_Item_Interface) {
@@ -219,8 +213,6 @@ class Mage_Catalog_Model_Product_Option_Type_Default extends \Maho\DataObject
     }
 
     /**
-     * Return printable option value
-     *
      * @param ?string $optionValue Prepared for cart option value
      */
     public function getPrintableOptionValue(?string $optionValue): string

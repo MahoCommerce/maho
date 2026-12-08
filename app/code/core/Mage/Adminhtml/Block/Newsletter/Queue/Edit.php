@@ -129,41 +129,26 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
         return $this->getUrl('*/*/preview');
     }
 
-    /**
-     * Retrieve Preview Button HTML
-     */
     public function getPreviewButtonHtml(): string
     {
         return $this->getChildHtml('preview_button');
     }
 
-    /**
-     * Retrieve Save Button HTML
-     */
     public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * Retrieve Reset Button HTML
-     */
     public function getResetButtonHtml(): string
     {
         return $this->getChildHtml('reset_button');
     }
 
-    /**
-     * Retrieve Back Button HTML
-     */
     public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * Retrieve Resume Button HTML
-     */
     public function getResumeButtonHtml(): string
     {
         return $this->getChildHtml('save_and_resume');
@@ -212,9 +197,6 @@ class Mage_Adminhtml_Block_Newsletter_Queue_Edit extends Mage_Adminhtml_Block_Te
         return $this->getQueue()->getQueueStatus() == Mage_Newsletter_Model_Queue::STATUS_PAUSE;
     }
 
-    /**
-     * Getter for header text
-     */
     public function getHeaderText(): string
     {
         return ($this->getIsPreview() ? Mage::helper('newsletter')->__('View Newsletter') : Mage::helper('newsletter')->__('Edit Newsletter'));

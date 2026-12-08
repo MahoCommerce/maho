@@ -49,8 +49,6 @@ class Mage_Review_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Get review statuses as option array
-     *
      * @return list<array{value: int, label: string}>
      */
     public function getReviewStatusesOptionArray(): array

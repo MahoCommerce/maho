@@ -44,9 +44,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
         return Mage::registry('current_product');
     }
 
-    /**
-     * Add filter
-     */
     #[\Override]
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
@@ -67,9 +64,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
         return $this;
     }
 
-    /**
-     * Prepare collection
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -211,8 +205,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Related extends Mage_Adminht
     }
 
     /**
-     * Retrieve related products
-     *
      * @return array<int, array{position: ?int}> the link data of each selected product, by product ID
      */
     public function getSelectedRelatedProducts(): array

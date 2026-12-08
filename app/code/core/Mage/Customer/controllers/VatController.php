@@ -97,8 +97,6 @@ class Mage_Customer_VatController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Send JSON response
-     *
      * @param array<string, mixed> $data
      */
     protected function _sendJsonResponse(array $data): void

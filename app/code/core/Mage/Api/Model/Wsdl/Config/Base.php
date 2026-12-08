@@ -39,18 +39,12 @@ class Mage_Api_Model_Wsdl_Config_Base extends \Maho\Simplexml\Config
         parent::__construct($sourceData);
     }
 
-    /**
-     * Set handler
-     */
     public function setHandler(string $handler): static
     {
         $this->_handler = $handler;
         return $this;
     }
 
-    /**
-     * Get handler
-     */
     public function getHandler(): string
     {
         return $this->_handler;

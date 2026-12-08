@@ -20,9 +20,6 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
     #[\Override]
     protected ?string $_moduleName = 'Mage_Sales';
 
-    /**
-     * Check quote amount
-     */
     public function checkQuoteAmount(Mage_Sales_Model_Quote $quote, float $amount): static
     {
         if (!$quote->getHasError() && ($amount >= self::MAXIMUM_AVAILABLE_NUMBER)) {
@@ -107,8 +104,6 @@ class Mage_Sales_Helper_Data extends Mage_Core_Helper_Data
     }
 
     /**
-     * Get old field map
-     *
      * @return array<string, string> The new name of each old field name of $entityId
      */
     public function getOldFieldMap(string $entityId): array

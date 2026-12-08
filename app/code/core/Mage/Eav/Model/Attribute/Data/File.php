@@ -124,8 +124,6 @@ class Mage_Eav_Model_Attribute_Data_File extends Mage_Eav_Model_Attribute_Data_A
     }
 
     /**
-     * Validate data
-     *
      * @param InputValue $value
      * @throws Mage_Core_Exception
      * @return true|list<string>

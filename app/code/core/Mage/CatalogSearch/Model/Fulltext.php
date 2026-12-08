@@ -99,9 +99,6 @@ class Mage_CatalogSearch_Model_Fulltext extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve search type
-     */
     public function getSearchType(?int $storeId = null): int
     {
         return (int) Mage::getStoreConfig(self::XML_PATH_CATALOG_SEARCH_TYPE, $storeId);

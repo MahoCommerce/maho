@@ -20,8 +20,6 @@ class Mage_Checkout_Model_Resource_Cart extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Fetch items summary
-     *
      * @return array<string, DbValue>
      */
     public function fetchItemsSummary(int $quoteId): array
@@ -36,8 +34,6 @@ class Mage_Checkout_Model_Resource_Cart extends Mage_Core_Model_Resource_Db_Abst
     }
 
     /**
-     * Fetch items
-     *
      * @return list<array<string, DbValue>>
      */
     public function fetchItems(int $quoteId): array

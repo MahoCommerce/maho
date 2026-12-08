@@ -341,8 +341,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Process config value
-     *
      * @return array<string, mixed>|string|false An array of the child values for a node with children. False when a
      *     serialized value is not valid.
      */
@@ -437,9 +435,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         );
     }
 
-    /**
-     * Retrieve default base path
-     */
     public function getDefaultBasePath(): string
     {
         if (!isset($_SERVER['SCRIPT_NAME'])) {
@@ -466,8 +461,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Retrieve base URL
-     *
      * @param self::URL_TYPE_* $type
      */
     public function getBaseUrl(string $type = self::URL_TYPE_LINK, ?bool $secure = null): string
@@ -893,9 +886,6 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         return $value;
     }
 
-    /**
-     * Round price
-     */
     public function roundPrice(float|int|string|null $price): float
     {
         return round((float) $price, 2);

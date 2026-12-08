@@ -10,9 +10,6 @@
 
 class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Configurable extends Mage_Catalog_Block_Product_View_Type_Configurable
 {
-    /**
-     * Retrieve product
-     */
     #[\Override]
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
@@ -27,9 +24,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Composite_Fieldset_Configurable exten
         return $product;
     }
 
-    /**
-     * Retrieve current store
-     */
     public function getCurrentStore(): ?Mage_Core_Model_Store
     {
         return Mage::app()->getStore($this->getProduct()->getStoreId());

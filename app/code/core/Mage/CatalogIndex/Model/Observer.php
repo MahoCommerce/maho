@@ -13,9 +13,6 @@ class Mage_CatalogIndex_Model_Observer extends Mage_Core_Model_Abstract
     /** @var list<int> */
     protected array $_productIdsMassupdate = [];
 
-    /**
-     * Get indexer object
-     */
     protected function _getIndexer(): Mage_CatalogIndex_Model_Indexer
     {
         return Mage::getSingleton('catalogindex/indexer');

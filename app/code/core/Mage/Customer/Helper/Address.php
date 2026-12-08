@@ -216,9 +216,6 @@ class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
         return Mage::getStoreConfigFlag(self::XML_PATH_VAT_VALIDATION_ENABLED, $store);
     }
 
-    /**
-     * Retrieve disable auto group assign default value
-     */
     public function getDisableAutoGroupAssignDefaultValue(): bool
     {
         return Mage::getStoreConfigFlag(self::XML_PATH_VIV_DISABLE_AUTO_ASSIGN_DEFAULT);

@@ -75,9 +75,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
         };
     }
 
-    /**
-     * Initialize token
-     */
     #[\Override]
     public function initToken(): ?string
     {
@@ -208,9 +205,6 @@ class Mage_Sales_Model_Billing_Agreement extends Mage_Payment_Model_Billing_Agre
         return $this;
     }
 
-    /**
-     * Retrieve available customer Billing Agreements
-     */
     public function getAvailableCustomerBillingAgreements(?int $customerId): Mage_Sales_Model_Resource_Billing_Agreement_Collection
     {
         $collection = Mage::getResourceModel('sales/billing_agreement_collection');

@@ -57,9 +57,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         $this->_reviewStoreTable    = $this->getTable('review/review_store');
     }
 
-    /**
-     * init select
-     */
     #[\Override]
     protected function _initSelect(): static
     {
@@ -84,8 +81,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
     }
 
     /**
-     * Add store filter
-     *
      * @param int|string|array<int, int|string> $storeId
      */
     public function addStoreFilter(int|string|array $storeId): static
@@ -100,18 +95,12 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add stores data
-     */
     public function addStoreData(): static
     {
         $this->_addStoreDataFlag = true;
         return $this;
     }
 
-    /**
-     * Add entity filter
-     */
     public function addEntityFilter(int|string $entity, int|string|null $pkValue): static
     {
         if (is_numeric($entity)) {
@@ -143,9 +132,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add status filter
-     */
     public function addStatusFilter(int|string $status): static
     {
         if (is_string($status)) {
@@ -162,18 +148,12 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Set date order
-     */
     public function setDateOrder(string $dir = 'DESC'): static
     {
         $this->setOrder('main_table.created_at', $dir);
         return $this;
     }
 
-    /**
-     * Add rate votes
-     */
     public function addRateVotes(): static
     {
         if (!Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
@@ -192,9 +172,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add reviews total count
-     */
     public function addReviewsTotalCount(): static
     {
         $reviewTable = $this->_reviewTable;
@@ -207,9 +184,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Load data
-     */
     #[\Override]
     public function load(bool $printQuery = false, bool $logQuery = false): static
     {
@@ -224,9 +198,6 @@ class Mage_Review_Model_Resource_Review_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Add store data
-     */
     protected function _addStoreData(): void
     {
         $adapter = $this->getConnection();

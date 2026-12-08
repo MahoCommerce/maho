@@ -37,9 +37,6 @@ class Mage_Api_Model_Server_Adapter_Soap extends \Maho\DataObject implements Mag
         $this->wsdlConfig = $this->_getWsdlConfig();
     }
 
-    /**
-     * Get wsdl config
-     */
     protected function _getWsdlConfig(): \Maho\DataObject|Mage_Api_Model_Wsdl_Config
     {
         $wsdlConfig = new \Maho\DataObject();

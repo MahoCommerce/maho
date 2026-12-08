@@ -199,9 +199,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
         return $incrementId;
     }
 
-    /**
-     * Retrieve entity id field
-     */
     public function getEntityIdField(): ?string
     {
         return $this->_data['entity_id_field'] ?? null;
@@ -228,9 +225,6 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
         return null;
     }
 
-    /**
-     * Retrieve entity table prefix
-     */
     public function getEntityTablePrefix(): ?string
     {
         $tablePrefix = trim((string) $this->_data['value_table_prefix']);
@@ -250,25 +244,17 @@ class Mage_Eav_Model_Entity_Type extends Mage_Core_Model_Abstract
         return isset($this->_data['default_attribute_set_id']) ? (int) $this->_data['default_attribute_set_id'] : null;
     }
 
-    /**
-     * Retrieve entity type id
-     */
     public function getEntityTypeId(): ?int
     {
         return isset($this->_data['entity_type_id']) ? (int) $this->_data['entity_type_id'] : null;
     }
 
-    /**
-     * Retrieve entity type code
-     */
     public function getEntityTypeCode(): ?string
     {
         return $this->_data['entity_type_code'] ?? null;
     }
 
     /**
-     * Retrieve attribute codes
-     *
      * @return list<string>|null
      */
     public function getAttributeCodes(): ?array

@@ -46,9 +46,6 @@ abstract class Mage_Payment_Model_Billing_AgreementAbstract extends Mage_Core_Mo
      */
     abstract public function cancel(): static;
 
-    /**
-     * Retrieve payment method instance
-     */
     public function getPaymentMethodInstance(): Mage_Payment_Model_Method_Abstract|false
     {
         $this->_paymentMethodInstance ??= Mage::helper('payment')->getMethodInstance($this->getMethodCode());

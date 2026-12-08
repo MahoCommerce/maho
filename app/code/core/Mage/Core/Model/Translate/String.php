@@ -30,9 +30,6 @@ class Mage_Core_Model_Translate_String extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve string
-     */
     public function getString(): ?string
     {
         //return strtolower($this->getData('string'));

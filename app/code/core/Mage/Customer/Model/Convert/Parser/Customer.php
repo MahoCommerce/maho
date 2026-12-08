@@ -97,9 +97,6 @@ class Mage_Customer_Model_Convert_Parser_Customer extends Mage_Eav_Model_Convert
         return $this->_store;
     }
 
-    /**
-     * Retrieve store ID
-     */
     public function getStoreId(): int
     {
         $this->_storeId ??= (int) $this->getStore()->getId();

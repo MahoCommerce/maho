@@ -81,8 +81,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     }
 
     /**
-     * Retrieve option array
-     *
      * @return array<int, string> the labels, by visibility
      */
     public static function getOptionArray(): array
@@ -104,8 +102,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
     }
 
     /**
-     * Retrieve all options
-     *
      * @return array<int, array{value: '', label: ''}|string>
      */
     public static function getAllOption(): array
@@ -133,9 +129,6 @@ class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
         return $res;
     }
 
-    /**
-     * Retrieve option text
-     */
     public static function getOptionText(int $optionId): ?string
     {
         $options = self::getOptionArray();

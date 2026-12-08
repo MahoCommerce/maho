@@ -106,9 +106,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return 0;
     }
 
-    /**
-     * Delete entity
-     */
     public function deleteEntity(Mage_Core_Model_Abstract $object): static
     {
         if (!$object->getEntityAttributeId()) {
@@ -183,9 +180,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return parent::_afterSave($object);
     }
 
-    /**
-     * Save store labels
-     */
     protected function _saveStoreLabels(Mage_Core_Model_Abstract $object): static
     {
         $storeLabels = $object->getStoreLabels();
@@ -211,9 +205,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return $this;
     }
 
-    /**
-     * Save additional data of attribute
-     */
     protected function _saveAdditionalAttributeData(Mage_Core_Model_Abstract $object): static
     {
         $additionalTable = $this->getAdditionalAttributeTable((int) $object->getEntityTypeId());
@@ -236,9 +227,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
         return $this;
     }
 
-    /**
-     * Save in set including
-     */
     public function saveInSetIncluding(Mage_Core_Model_Abstract $object): static
     {
         $attributeId = (int) $object->getId();
@@ -476,8 +464,6 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Retrieve store labels by given attribute id
-     *
      * @return array<int|string, ?string> The labels by store ID
      */
     public function getStoreLabelsByAttributeId(int $attributeId): array

@@ -12,19 +12,10 @@ declare(strict_types=1);
 
 interface Mage_Adminhtml_Block_Widget_Tab_Interface
 {
-    /**
-     * Return Tab label
-     */
     public function getTabLabel(): string;
 
-    /**
-     * Return Tab title
-     */
     public function getTabTitle(): string;
 
-    /**
-     * Can show tab in tabs
-     */
     public function canShowTab(): bool;
 
     /**

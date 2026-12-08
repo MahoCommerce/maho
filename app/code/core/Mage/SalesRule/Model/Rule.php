@@ -353,8 +353,6 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-     * Retrieve coupon types
-     *
      * @return array<int, string>
      */
     public function getCouponTypes(): array
@@ -466,9 +464,6 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
         return $this->_validatedAddresses[$addressId] ?? false;
     }
 
-    /**
-     * Return id for address
-     */
     private function _getAddressId(Mage_Sales_Model_Quote_Address $address): ?int
     {
         $id = $address->getId();

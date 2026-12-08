@@ -28,9 +28,6 @@ class Mage_Adminhtml_Block_Sales_Order_Creditmemo_View_Comments extends Mage_Adm
         return $this->getCreditmemo()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     */
     public function getSource(): Mage_Sales_Model_Order_Creditmemo
     {
         return $this->getCreditmemo();

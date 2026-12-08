@@ -37,9 +37,6 @@ class Mage_Catalog_Model_Product_Type_Configurable_Price extends Mage_Catalog_Mo
         return $finalPrice;
     }
 
-    /**
-     * Get Total price for configurable items
-     */
     public function getTotalConfigurableItemsPrice(Mage_Catalog_Model_Product $product, ?float $finalPrice): float
     {
         $price = 0.0;

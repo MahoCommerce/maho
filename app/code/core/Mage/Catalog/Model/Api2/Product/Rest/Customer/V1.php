@@ -18,9 +18,6 @@ class Mage_Catalog_Model_Api2_Product_Rest_Customer_V1 extends Mage_Catalog_Mode
      */
     protected ?Mage_Customer_Model_Customer $_customer = null;
 
-    /**
-     * Get customer group
-     */
     #[\Override]
     protected function _getCustomerGroupId(): int
     {
@@ -49,9 +46,6 @@ class Mage_Catalog_Model_Api2_Product_Rest_Customer_V1 extends Mage_Catalog_Mode
         return $price;
     }
 
-    /**
-     * Retrieve current customer
-     */
     protected function _getCustomer(): Mage_Customer_Model_Customer
     {
         if (is_null($this->_customer)) {

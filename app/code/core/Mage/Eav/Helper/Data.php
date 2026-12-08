@@ -122,8 +122,6 @@ class Mage_Eav_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Get input types validator data
-     *
      * @return array<string, string> The input types that the attribute form accepts, by input type
      */
     public function getInputTypesValidatorData(): ?array

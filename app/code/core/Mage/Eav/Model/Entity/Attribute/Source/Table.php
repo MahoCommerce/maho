@@ -57,8 +57,6 @@ class Mage_Eav_Model_Entity_Attribute_Source_Table extends Mage_Eav_Model_Entity
     }
 
     /**
-     * Get a text for option value
-     *
      * @return string|list<string>|false
      */
     #[\Override]

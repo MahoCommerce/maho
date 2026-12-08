@@ -30,8 +30,6 @@ class Mage_Adminhtml_Block_Widget extends Mage_Adminhtml_Block_Template
     }
 
     /**
-     * Get current url
-     *
      * @param array<string, mixed> $params url parameters
      */
     public function getCurrentUrl(array $params = []): string

@@ -228,9 +228,6 @@ class Mage_Tax_Model_Config
         return (int) $this->_getStoreConfig(self::CONFIG_XML_PATH_SHIPPING_TAX_CLASS, $store);
     }
 
-    /**
-     * Get shipping methods prices display type
-     */
     public function getShippingPriceDisplayType(Mage_Core_Model_Store|int|string|null $store = null): int
     {
         return (int) $this->_getStoreConfig(self::CONFIG_XML_PATH_DISPLAY_SHIPPING, $store);

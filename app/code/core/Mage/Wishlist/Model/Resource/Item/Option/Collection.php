@@ -97,8 +97,6 @@ class Mage_Wishlist_Model_Resource_Item_Option_Collection extends Mage_Core_Mode
     }
 
     /**
-     * Get all option for item
-     *
      * @return list<Mage_Wishlist_Model_Item_Option>
      */
     public function getOptionsByItem(Mage_Wishlist_Model_Item $item): array

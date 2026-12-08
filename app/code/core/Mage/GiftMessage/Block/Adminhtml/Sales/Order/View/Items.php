@@ -125,9 +125,6 @@ class Mage_GiftMessage_Block_Adminhtml_Sales_Order_View_Items extends Mage_Admin
         return $this->_giftMessage[$this->getItem()->getGiftMessageId()];
     }
 
-    /**
-     * Retrieve save url
-     */
     public function getSaveUrl(): string
     {
         return $this->getUrl('*/sales_order_view_giftmessage/save', [

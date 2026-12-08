@@ -44,8 +44,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     }
 
     /**
-     * Get a text for option value
-     *
      * @return string|list<string>|false
      */
     #[\Override]
@@ -97,8 +95,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Source_Abstract implements Mage_E
     }
 
     /**
-     * Get a text for index option value
-     *
      * @return string|bool|array<mixed>
      */
     public function getIndexOptionText(int|string|null $value): array|bool|string

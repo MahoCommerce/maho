@@ -39,8 +39,6 @@ class Mage_Core_Model_Resource_Url_Rewrite extends Mage_Core_Model_Resource_Db_A
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Core_Model_Url_Rewrite $object
      */
     #[\Override]

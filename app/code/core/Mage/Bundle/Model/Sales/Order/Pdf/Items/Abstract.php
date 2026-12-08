@@ -169,8 +169,6 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     }
 
     /**
-     * Retrieve Order options
-     *
      * @return list<array<string, mixed>> the custom options, the additional options and the configurable attributes of the order item, each with its label and its value
      */
     public function getOrderOptions(?Maho\DataObject $item = null): array
@@ -191,8 +189,6 @@ abstract class Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract extends Mage_Sal
     }
 
     /**
-     * Retrieve Order Item
-     *
      * @throws Mage_Core_Exception
      */
     #[\Override]

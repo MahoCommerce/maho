@@ -38,8 +38,6 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Get table data
-     *
      * @return array<int, array{object: Mage_Core_Model_Website, storeGroups: array<int, array{object: Mage_Core_Model_Store_Group, stores: array<int, array{object: Mage_Core_Model_Store}>, count: int}>, count: int}> the websites with their stores and their store views, each by ID; count is the number of rows that the entry spans
      */
     public function getTableData(): array
@@ -93,9 +91,6 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
         return clone($this->_cellTemplate);
     }
 
-    /**
-     * Render website
-     */
     public function renderWebsite(Mage_Core_Model_Website $website): string
     {
         return $this->_createCellTemplate()
@@ -105,9 +100,6 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
             ->toHtml();
     }
 
-    /**
-     * Render store group
-     */
     public function renderStoreGroup(Mage_Core_Model_Store_Group $storeGroup): string
     {
         $rootCategory = Mage::getModel('catalog/category')->load($storeGroup->getRootCategoryId());
@@ -118,9 +110,6 @@ class Mage_Adminhtml_Block_System_Store_Tree extends Mage_Adminhtml_Block_Widget
             ->toHtml();
     }
 
-    /**
-     * Render store
-     */
     public function renderStore(Mage_Core_Model_Store $store): string
     {
         $cell = $this->_createCellTemplate()

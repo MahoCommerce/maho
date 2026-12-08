@@ -65,9 +65,6 @@ class Mage_Eav_Model_Resource_Form_Element_Collection extends Mage_Core_Model_Re
         return $this;
     }
 
-    /**
-     * Join attribute data
-     */
     protected function _joinAttributeData(): static
     {
         $this->getSelect()->join(

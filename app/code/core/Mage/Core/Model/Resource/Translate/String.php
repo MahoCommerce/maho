@@ -125,9 +125,6 @@ class Mage_Core_Model_Resource_Translate_String extends Mage_Core_Model_Resource
         return parent::_afterSave($object);
     }
 
-    /**
-     * Delete translates
-     */
     public function deleteTranslate(string $string, ?string $locale = null, false|int|null $storeId = null): static
     {
         $locale ??= Mage::app()->getLocale()->getLocaleCode();

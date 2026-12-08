@@ -208,9 +208,6 @@ class Mage_Sitemap_Model_Sitemap extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Get sitemap row
-     */
     protected function getSitemapRow(string $url, ?string $lastmod = null, ?string $changefreq = null, ?float $priority = null, ?string $imageUrl = null, ?string $imageTitle = null): string
     {
         $row = '<loc>' . htmlspecialchars($url) . '</loc>';

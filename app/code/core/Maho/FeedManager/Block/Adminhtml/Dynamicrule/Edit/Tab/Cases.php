@@ -20,9 +20,6 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_Cases extends Mage_A
     #[\Override]
     protected ?string $_template = 'maho/feedmanager/dynamicrule/cases.phtml';
 
-    /**
-     * Get the current rule
-     */
     public function getRule(): Maho_FeedManager_Model_DynamicRule
     {
         return Mage::registry('current_dynamic_rule') ?: Mage::getModel('feedmanager/dynamicRule');
@@ -55,8 +52,6 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_Cases extends Mage_A
     }
 
     /**
-     * Get output type options
-     *
      * @return array<string, string>
      */
     public function getOutputTypeOptions(): array
@@ -65,8 +60,6 @@ class Maho_FeedManager_Block_Adminhtml_Dynamicrule_Edit_Tab_Cases extends Mage_A
     }
 
     /**
-     * Get combined position options
-     *
      * @return array<string, string>
      */
     public function getCombinedPositionOptions(): array

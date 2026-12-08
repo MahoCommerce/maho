@@ -183,9 +183,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
         return $this;
     }
 
-    /**
-     * Initialize website values.
-     */
     #[\Override]
     protected function _initWebsites(): static
     {
@@ -304,8 +301,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Prepare catalog inventory
-     *
      * @param list<int|string> $productIds
      * @return array<int, ExportRow>
      */
@@ -455,9 +450,6 @@ class Mage_ImportExport_Model_Export_Entity_Product extends Mage_ImportExport_Mo
         ];
     }
 
-    /**
-     * Prepare data for export.
-     */
     protected function _prepareExport(): string
     {
         //Execution time may be very long

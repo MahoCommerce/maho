@@ -59,9 +59,6 @@ class Mage_Oauth_Model_Resource_Token extends Mage_Core_Model_Resource_Db_Abstra
         );
     }
 
-    /**
-     * Delete old entries
-     */
     public function deleteOldEntries(int $minutes): int
     {
         if ($minutes > 0) {

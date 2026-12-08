@@ -206,9 +206,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         }
     }
 
-    /**
-     * Validate product type
-     */
     protected function _validateProductType(array $data): ?true
     {
         if ($this->_isUpdate()) {
@@ -223,9 +220,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         return null;
     }
 
-    /**
-     * Validate attribute set
-     */
     protected function _validateAttributeSet(array $data, Mage_Eav_Model_Entity_Type $productEntity): ?true
     {
         if ($this->_isUpdate()) {
@@ -242,9 +236,6 @@ class Mage_Catalog_Model_Api2_Product_Validator_Product extends Mage_Api2_Model_
         return null;
     }
 
-    /**
-     * Validate SKU
-     */
     protected function _validateSku(array $data): ?true
     {
         if ($this->_isUpdate() && !isset($data['sku'])) {

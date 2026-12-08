@@ -426,8 +426,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     }
 
     /**
-     * Validate data row.
-     *
      * @param SourceRow $rowData
      */
     #[\Override]
@@ -468,8 +466,6 @@ class Mage_ImportExport_Model_Import_Entity_Customer_Address extends Mage_Import
     }
 
     /**
-     * Get current scope
-     *
      * @param SourceRow $rowData
      */
     protected function _getRowScope(array $rowData): int

@@ -576,9 +576,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
         return $this->getResource()->hasAssigned2Role($user);
     }
 
-    /**
-     * Retrieve encoded password
-     */
     protected function _getEncodedPassword(#[\SensitiveParameter] string $password): string
     {
         return Mage::helper('core')->getHashPassword($password);
@@ -718,8 +715,6 @@ class Mage_Admin_Model_User extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Change reset password link token
-     *
      * Sets the hash of a new reset password link token and its creation time, which save() stores. This instance
      * keeps the token itself for sendPasswordResetConfirmationEmail().
      *

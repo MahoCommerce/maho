@@ -296,9 +296,6 @@ abstract class Maho_FeedManager_Model_Platform_AbstractAdapter implements Maho_F
         return mb_substr($text, 0, $maxLength) . $suffix;
     }
 
-    /**
-     * Format price value
-     */
     protected function _formatPrice(float $price, string $currencyCode = ''): string
     {
         $formatted = number_format($price, 2, '.', '');

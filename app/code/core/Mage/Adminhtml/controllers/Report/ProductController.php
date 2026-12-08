@@ -143,9 +143,6 @@ class Mage_Adminhtml_Report_ProductController extends Mage_Adminhtml_Controller_
         $this->_prepareDownloadResponse(...$grid->getExcelFile('products_lowstock.xml', -1));
     }
 
-    /**
-     * Downloads action
-     */
     #[Maho\Config\Route('/admin/report_product/downloads')]
     public function downloadsAction(): void
     {

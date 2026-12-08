@@ -22,9 +22,6 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/permissions_block/index')]
     public function indexAction(): void
     {
@@ -39,18 +36,12 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
             ->renderLayout();
     }
 
-    /**
-     * New action
-     */
     #[Maho\Config\Route('/admin/permissions_block/new')]
     public function newAction(): void
     {
         $this->_forward('edit');
     }
 
-    /**
-     * Edit action
-     */
     #[Maho\Config\Route('/admin/permissions_block/edit')]
     public function editAction(): void
     {
@@ -94,9 +85,6 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
         $this->renderLayout();
     }
 
-    /**
-     * Save action
-     */
     #[Maho\Config\Route('/admin/permissions_block/save')]
     public function saveAction(): ?static
     {
@@ -145,9 +133,6 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
         return null;
     }
 
-    /**
-     * Delete action
-     */
     #[Maho\Config\Route('/admin/permissions_block/delete')]
     public function deleteAction(): void
     {
@@ -170,9 +155,6 @@ class Mage_Adminhtml_Permissions_BlockController extends Mage_Adminhtml_Controll
         $this->_redirect('*/*/');
     }
 
-    /**
-     * Grid action
-     */
     #[Maho\Config\Route('/admin/permissions_block/blockGrid')]
     public function blockGridAction(): void
     {

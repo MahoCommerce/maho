@@ -197,8 +197,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     }
 
     /**
-     * Retrieve used product attributes
-     *
      * @return Mage_Catalog_Model_Resource_Eav_Attribute[]
      */
     public function getUsedProductAttributes(?Mage_Catalog_Model_Product $product = null): ?array
@@ -220,8 +218,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     }
 
     /**
-     * Retrieve configurable attributes data
-     *
      * Return a list when setUsedProductAttributeIds() set the attributes. The admin does this for a new configurable product.
      *
      * @return Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection|list<Mage_Catalog_Model_Product_Type_Configurable_Attribute>
@@ -240,8 +236,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     }
 
     /**
-     * Retrieve Configurable Attributes as array
-     *
      * @return list<SuperAttributeData>
      */
     public function getConfigurableAttributesAsArray(?Mage_Catalog_Model_Product $product = null): array
@@ -267,9 +261,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
         return $res;
     }
 
-    /**
-     * Retrieve configurable attribute collection
-     */
     public function getConfigurableAttributeCollection(?Mage_Catalog_Model_Product $product = null): Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
     {
         return Mage::getResourceModel('catalog/product_type_configurable_attribute_collection')
@@ -544,8 +535,6 @@ class Mage_Catalog_Model_Product_Type_Configurable extends Mage_Catalog_Model_Pr
     }
 
     /**
-     * Retrieve Selected Attributes info
-     *
      * @return list<array{label: string, value: string|list<string>}>
      */
     public function getSelectedAttributesInfo(?Mage_Catalog_Model_Product $product = null): array

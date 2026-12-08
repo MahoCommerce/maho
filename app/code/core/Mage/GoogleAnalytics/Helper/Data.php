@@ -122,9 +122,6 @@ class Mage_GoogleAnalytics_Helper_Data extends Mage_Core_Helper_Abstract
         return Mage::getStoreConfigFlag(self::XML_PATH_USERID, $store);
     }
 
-    /**
-     * Returns last category name
-     */
     public function getLastCategoryName(Mage_Catalog_Model_Product $product): string
     {
         $storeRootCategoryId = Mage::app()->getStore()->getRootCategoryId();

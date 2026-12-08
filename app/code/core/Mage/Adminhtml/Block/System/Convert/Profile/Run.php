@@ -96,9 +96,6 @@ class Mage_Adminhtml_Block_System_Convert_Profile_Run extends Mage_Adminhtml_Blo
             $this->getBatchConfig(),
         );
     }
-    /**
-     * Get a profile
-     */
     public function getProfile(): ?object
     {
         return Mage::registry('current_convert_profile');

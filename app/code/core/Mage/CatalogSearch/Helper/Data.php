@@ -187,9 +187,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         ]);
     }
 
-    /**
-     * Retrieve suggest url
-     */
     public function getSuggestUrl(): string
     {
         return $this->_getUrl('catalogsearch/ajax/suggest', [
@@ -197,17 +194,11 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         ]);
     }
 
-    /**
-     * Get App
-     */
     protected function _getApp(): \Mage_Core_Model_App
     {
         return Mage::app();
     }
 
-    /**
-     * Retrieve advanced search URL
-     */
     public function getAdvancedSearchUrl(): string
     {
         return $this->_getUrl('catalogsearch/advanced');
@@ -240,9 +231,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         return $value === null || $value === '' ? null : (int) $value;
     }
 
-    /**
-     * Add Note message
-     */
     public function addNoteMessage(string $message): static
     {
         $this->_messages[] = $message;
@@ -250,8 +238,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Set Note messages
-     *
      * @param list<string> $messages
      */
     public function setNoteMessages(array $messages): static
@@ -261,8 +247,6 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Retrieve Current Note messages
-     *
      * @return list<string>
      */
     public function getNoteMessages(): array

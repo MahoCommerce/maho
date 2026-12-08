@@ -17,9 +17,6 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
      */
     protected array $_storeIds = [];
 
-    /**
-     * Join fields
-     */
     #[\Override]
     protected function _joinFields(string $from = '', string $to = ''): static
     {
@@ -28,9 +25,6 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
         return $this;
     }
 
-    /**
-     * Set date range
-     */
     public function setDateRange(string $from, string $to): static
     {
         $this->_reset()
@@ -39,8 +33,6 @@ class Mage_Reports_Model_Resource_Product_Viewed_Collection extends Mage_Reports
     }
 
     /**
-     * Set store ids
-     *
      * @param list<int> $storeIds
      */
     public function setStoreIds(array $storeIds): static

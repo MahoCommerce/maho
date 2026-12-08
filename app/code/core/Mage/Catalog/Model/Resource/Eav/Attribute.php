@@ -151,9 +151,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         return !$this->isScopeGlobal() && !$this->isScopeWebsite();
     }
 
-    /**
-     * Retrieve store id
-     */
     #[\Override]
     public function getStoreId(): ?int
     {
@@ -294,9 +291,6 @@ class Mage_Catalog_Model_Resource_Eav_Attribute extends Mage_Eav_Model_Entity_At
         return [];
     }
 
-    /**
-     * Retrieve source model
-     */
     #[\Override]
     public function getSourceModel(): ?string
     {

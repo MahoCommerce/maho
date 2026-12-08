@@ -32,8 +32,6 @@ class Mage_Admin_Helper_Block extends Mage_Core_Helper_Abstract
     }
 
     /**
-     *  Get disallowed names for block
-     *
      * @return list<string>
      */
     public function getDisallowedBlockNames(): array

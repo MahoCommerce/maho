@@ -26,8 +26,6 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     * Get allowed types
-     *
      * @return array<string, int> The position of each allowed block type, by block type
      */
     public function getAllowedTypes(): array
@@ -85,8 +83,6 @@ class Mage_Admin_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstra
     }
 
     /**
-     *  Get disallowed names for block
-     *
      * @return list<string>
      */
     public function getDisallowedBlockNames(): array

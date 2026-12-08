@@ -133,9 +133,6 @@ class Mage_Adminhtml_Block_Tag_Tag_Grid extends Mage_Adminhtml_Block_Widget_Grid
         return $this;
     }
 
-    /**
-     * Retrieves Grid Url
-     */
     #[\Override]
     public function getGridUrl(): string
     {

@@ -349,9 +349,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
             ->_initCustomerGroups();
     }
 
-    /**
-     * Delete products.
-     */
     protected function _deleteProducts(): static
     {
         $productEntityTable = Mage::getModel('importexport/import_proxy_product_resource')->getEntityTable();
@@ -443,9 +440,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return $this;
     }
 
-    /**
-     * Initialize customer groups.
-     */
     protected function _initCustomerGroups(): static
     {
         foreach (Mage::getResourceModel('customer/group_collection') as $customerGroup) {
@@ -517,9 +511,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return $this;
     }
 
-    /**
-     * Initialize website values.
-     */
     protected function _initWebsites(): static
     {
         foreach (Mage::app()->getWebsites() as $website) {
@@ -661,8 +652,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Check super products SKU
-     *
      * @param SourceRow $rowData
      */
     protected function _isSuperProductsSkuValid(array $rowData, int $rowNum): bool
@@ -680,8 +669,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Check product sku data.
-     *
      * @param SourceRow $rowData
      */
     protected function _isProductSkuValid(array $rowData, int $rowNum): bool
@@ -693,9 +680,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return true;
     }
 
-    /**
-     * Custom options save.
-     */
     protected function _saveCustomOptions(): static
     {
         /** @var Mage_Core_Model_Resource $coreResource */
@@ -1099,8 +1083,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product attributes.
-     *
      * @param AttributeValues $attributesData
      */
     protected function _saveProductAttributes(array $attributesData): static
@@ -1146,8 +1128,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product categories.
-     *
      * @param array<string, array<int, true>> $categoriesData
      */
     protected function _saveProductCategories(array $categoriesData): static
@@ -1391,8 +1371,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Prepare attributes data
-     *
      * @param SourceRow $rowData
      * @param AttributeValues $attributes
      * @return AttributeValues
@@ -1454,8 +1432,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product tier prices.
-     *
      * @param array<string, list<TierPriceRow>> $tierPriceData
      */
     protected function _saveProductTierPrices(array $tierPriceData): static
@@ -1493,8 +1469,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product group prices.
-     *
      * @param array<string, list<GroupPriceRow>> $groupPriceData
      */
     protected function _saveProductGroupPrices(array $groupPriceData): static
@@ -1654,8 +1628,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Save product websites.
-     *
      * @param array<string, array<int, true>> $websiteData
      */
     protected function _saveProductWebsites(array $websiteData): static
@@ -1693,9 +1665,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
         return $this;
     }
 
-    /**
-     * Stock item saving.
-     */
     protected function _saveStockItem(): static
     {
         $defaultStockData = [
@@ -1882,8 +1851,6 @@ class Mage_ImportExport_Model_Import_Entity_Product extends Mage_ImportExport_Mo
     }
 
     /**
-     * Validate data row.
-     *
      * @param SourceRow $rowData
      */
     #[\Override]

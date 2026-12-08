@@ -78,18 +78,12 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Set website id
-     */
     public function setWebsiteId(int $websiteId): static
     {
         $this->_website = Mage::app()->getWebsite($websiteId);
         return $this;
     }
 
-    /**
-     * Set customer by id
-     */
     public function setCustomerId(int $customerId): static
     {
         $this->_customer = Mage::getModel('customer/customer')->load($customerId);
@@ -105,9 +99,6 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Clean data
-     */
     public function clean(): static
     {
         $this->_customer      = null;
@@ -135,18 +126,12 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve price block
-     */
     protected function _getPriceBlock(): Mage_ProductAlert_Block_Email_Price
     {
         $this->_priceBlock ??= Mage::app()->getLayout()->createBlock('productalert/email_price');
         return $this->_priceBlock;
     }
 
-    /**
-     * Retrieve stock block
-     */
     protected function _getStockBlock(): Mage_ProductAlert_Block_Email_Stock
     {
         $this->_stockBlock ??= Mage::app()->getLayout()->createBlock('productalert/email_stock');

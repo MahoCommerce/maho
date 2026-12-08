@@ -944,9 +944,6 @@ class Mysql extends AbstractPdoAdapter
         }
     }
 
-    /**
-     * Show table status
-     */
     #[\Override]
     public function showTableStatus(string $tableName, ?string $schemaName = null): array|false
     {
@@ -1317,9 +1314,6 @@ class Mysql extends AbstractPdoAdapter
         return $this->_connection->quote($value);
     }
 
-    /**
-     * Retrieve Id for cache
-     */
     protected function _getCacheId(string $tableKey, int $ddlType): string
     {
         return sprintf('%s_%s_%s', self::DDL_CACHE_PREFIX, $tableKey, $ddlType);
@@ -1800,9 +1794,6 @@ class Mysql extends AbstractPdoAdapter
         return $this->raw_query($sql);
     }
 
-    /**
-     * Change table comment
-     */
     #[\Override]
     public function changeTableComment(string $tableName, string $comment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
@@ -1812,9 +1803,6 @@ class Mysql extends AbstractPdoAdapter
         return $this->raw_query($sql);
     }
 
-    /**
-     * Change table auto increment value
-     */
     #[\Override]
     public function changeTableAutoIncrement(string $tableName, int $increment, ?string $schemaName = null): \Maho\Db\Statement\Pdo\Mysql
     {
@@ -2115,8 +2103,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Create table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2146,8 +2132,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Create temporary table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2515,8 +2499,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Truncate a table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2533,9 +2515,6 @@ class Mysql extends AbstractPdoAdapter
         return $this;
     }
 
-    /**
-     * Check is a table exists
-     */
     #[\Override]
     public function isTableExists(string $tableName, ?string $schemaName = null): bool
     {
@@ -2558,8 +2537,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Rename table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -3157,8 +3134,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Format date as specified
-     *
      * Supported format Specifier
      *
      * %H   Hour (00..23)
@@ -3753,8 +3728,6 @@ class Mysql extends AbstractPdoAdapter
     }
 
     /**
-     * Return insert sql query
-     *
      * @param array<string> $columns
      * @param array<string> $values
      */
@@ -3788,9 +3761,6 @@ class Mysql extends AbstractPdoAdapter
         return 'PK_' . strtoupper($tableName);
     }
 
-    /**
-     * Drop trigger
-     */
     #[\Override]
     public function dropTrigger(string $triggerName): self
     {

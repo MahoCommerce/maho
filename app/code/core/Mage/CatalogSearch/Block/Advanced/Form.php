@@ -36,9 +36,6 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
         return $this->getModel()->getAttributes();
     }
 
-    /**
-     * Retrieve attribute label
-     */
     public function getAttributeLabel(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): ?string
     {
         return $attribute->getStoreLabel();
@@ -100,9 +97,6 @@ class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
         return Mage::app()->getStore()->getCurrentCurrencyCode();
     }
 
-    /**
-     * Retrieve attribute input type
-     */
     public function getAttributeInputType(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): string
     {
         $dataType   = $attribute->getBackend()->getType();

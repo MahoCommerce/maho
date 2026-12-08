@@ -34,26 +34,17 @@ class Mage_Downloadable_Block_Adminhtml_Catalog_Product_Edit_Tab_Downloadable ex
         return $this->getProduct()->getDownloadableReadonly();
     }
 
-    /**
-     * Retrieve product
-     */
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
         return Mage::registry('current_product');
     }
 
-    /**
-     * Get tab label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('downloadable')->__('Downloadable Information');
     }
 
-    /**
-     * Get tab title
-     */
     #[\Override]
     public function getTabTitle(): string
     {

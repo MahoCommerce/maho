@@ -64,8 +64,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
     }
 
     /**
-     * Add Id filter
-     *
      * @param string|array<int|string> $categoryIds the category IDs, or a text of category IDs separated by commas.
      *     The tree gives the IDs of its nodes as array keys.
      */
@@ -307,9 +305,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
         return $this;
     }
 
-    /**
-     * Add store filter
-     */
     public function addStoreFilter(): static
     {
         $this->setProductStoreId($this->getStoreId());
@@ -386,9 +381,6 @@ class Mage_Catalog_Model_Resource_Category_Collection extends Mage_Catalog_Model
         return $this;
     }
 
-    /**
-     * Add order field
-     */
     public function addOrderField(string $field): static
     {
         $this->setOrder($field, self::SORT_ORDER_ASC);

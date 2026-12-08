@@ -2237,8 +2237,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Drop trigger
-     *
      * PostgreSQL requires the table name to drop a trigger. This implementation
      * queries the system catalog to find the table associated with the trigger.
      */
@@ -2727,8 +2725,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Truncate a table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -2746,8 +2742,6 @@ class Pgsql extends AbstractPdoAdapter
     }
 
     /**
-     * Rename table
-     *
      * @throws \Maho\Db\Exception
      */
     #[\Override]
@@ -3053,9 +3047,6 @@ class Pgsql extends AbstractPdoAdapter
         return $query;
     }
 
-    /**
-     * Transform string sql condition
-     */
     protected function _transformStringSqlCondition(string $conditionKey, bool|float|int|string|null $value): string
     {
         $value = str_replace("\0", '', (string) $value);

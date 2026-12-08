@@ -45,9 +45,6 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
         return $this;
     }
 
-    /**
-     * Return current store id
-     */
     public function getStoreId(): int
     {
         if (is_null($this->_storeId)) {
@@ -56,17 +53,12 @@ class Mage_Catalog_Model_Resource_Collection_Abstract extends Mage_Eav_Model_Ent
         return (int) $this->_storeId;
     }
 
-    /**
-     * Retrieve default store id
-     */
     public function getDefaultStoreId(): int
     {
         return Mage_Catalog_Model_Abstract::DEFAULT_STORE_ID;
     }
 
     /**
-     * Retrieve attributes load select
-     *
      * @param array<int|string|null> $attributeIds the attribute IDs, as the parent method declares them
      * @throws Mage_Core_Exception
      */

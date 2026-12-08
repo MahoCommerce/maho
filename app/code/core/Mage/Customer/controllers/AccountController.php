@@ -122,9 +122,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         $this->renderLayout();
     }
 
-    /**
-     * Login post action
-     */
     #[Maho\Config\Route('/customer/account/loginPost', name: 'customer.account.loginPost', methods: ['POST'])]
     public function loginPostAction(): void
     {
@@ -368,8 +365,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Success Registration
-     *
      * @throws Mage_Core_Exception
      */
     protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer): static
@@ -418,8 +413,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Add session error method
-     *
      * @param list<string> $errors
      */
     protected function _addSessionError(array $errors): void
@@ -469,8 +462,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Gets customer address
-     *
      * @return list<string>
      */
     protected function _getErrorsOnCustomerAddress(Mage_Customer_Model_Customer $customer): array
@@ -611,8 +602,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     }
 
     /**
-     * Get Url method
-     *
      * @param array{_secure?: bool, email?: string} $params
      */
     protected function _getUrl(string $url, array $params = []): string

@@ -34,27 +34,18 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
         $this->_init('newsletter/problem');
     }
 
-    /**
-     * Add Subscriber Data
-     */
     public function addSubscriberData(Mage_Newsletter_Model_Subscriber $subscriber): static
     {
         $this->setSubscriberId($subscriber->getId());
         return $this;
     }
 
-    /**
-     * Add Queue Data
-     */
     public function addQueueData(Mage_Newsletter_Model_Queue $queue): static
     {
         $this->setQueueId($queue->getId());
         return $this;
     }
 
-    /**
-     * Add Error Data
-     */
     public function addErrorData(Exception $e): static
     {
         $this->setProblemErrorCode($e->getCode());
@@ -62,9 +53,6 @@ class Mage_Newsletter_Model_Problem extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Retrieve Subscriber
-     */
     public function getSubscriber(): ?Mage_Newsletter_Model_Subscriber
     {
         if (!$this->getSubscriberId()) {

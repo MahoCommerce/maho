@@ -13,8 +13,6 @@ declare(strict_types=1);
 class Mage_Customer_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Attribute
 {
     /**
-     * Get EAV website table
-     *
      * Get table, where website-dependent attribute parameters are stored
      * If realization doesn't demand this functionality, let this function just return null
      */
@@ -25,8 +23,6 @@ class Mage_Customer_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Att
     }
 
     /**
-     * Get Form attribute table
-     *
      * Get table, where dependency between form name and attribute ids is stored
      */
     #[\Override]

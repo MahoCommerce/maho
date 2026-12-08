@@ -43,9 +43,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
         return (string) $file->getId();
     }
 
-    /**
-     * File thumb URL getter
-     */
     public function getFileThumbUrl(\Maho\DataObject $file): ?string
     {
         return $file->getThumbUrl();
@@ -75,9 +72,6 @@ class Mage_Adminhtml_Block_Cms_Wysiwyg_Images_Content_Files extends Mage_Adminht
         return $file->getHeight();
     }
 
-    /**
-     * File short name getter
-     */
     public function getFileShortName(\Maho\DataObject $file): ?string
     {
         return $file->getShortName();

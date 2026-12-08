@@ -37,9 +37,6 @@ class Mage_Catalog_Model_Category_Url
         $this->_factory = empty($args['factory']) ? Mage::getSingleton('catalog/factory') : $args['factory'];
     }
 
-    /**
-     * Retrieve Url for specified category
-     */
     public function getCategoryUrl(Mage_Catalog_Model_Category $category): ?string
     {
         $url = $category->getData('url');
@@ -77,9 +74,6 @@ class Mage_Catalog_Model_Category_Url
         return $this->getUrlInstance()->getDirectUrl($category->getRequestPath());
     }
 
-    /**
-     * Retrieve request path
-     */
     protected function _getRequestPath(Mage_Catalog_Model_Category $category): ?string
     {
         $rewrite = $this->getUrlRewrite();
@@ -95,9 +89,6 @@ class Mage_Catalog_Model_Category_Url
         return null;
     }
 
-    /**
-     * Retrieve Url instance
-     */
     public function getUrlInstance(): Mage_Core_Model_Url
     {
         if ($this->_url === null) {

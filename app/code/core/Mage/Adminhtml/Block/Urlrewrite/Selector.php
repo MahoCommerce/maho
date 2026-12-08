@@ -44,9 +44,6 @@ class Mage_Adminhtml_Block_Urlrewrite_Selector extends Mage_Core_Block_Template
         return $this->_modes;
     }
 
-    /**
-     * Label getter
-     */
     public function getSelectorLabel(): string
     {
         return Mage::helper('adminhtml')->__('Create URL Rewrite:');

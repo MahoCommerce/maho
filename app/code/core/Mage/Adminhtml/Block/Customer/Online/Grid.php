@@ -40,9 +40,6 @@ class Mage_Adminhtml_Block_Customer_Online_Grid extends Mage_Adminhtml_Block_Wid
         return $this;
     }
 
-    /**
-     * Prepare columns
-     */
     #[\Override]
     protected function _prepareColumns(): static
     {

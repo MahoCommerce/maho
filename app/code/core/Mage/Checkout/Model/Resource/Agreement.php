@@ -179,9 +179,6 @@ class Mage_Checkout_Model_Resource_Agreement extends Mage_Core_Model_Resource_Db
         return parent::_afterLoad($object);
     }
 
-    /**
-     * Get load select
-     */
     #[\Override]
     protected function _getLoadSelect(string $field, int|string $value, Mage_Core_Model_Abstract $object): \Maho\Db\Select
     {

@@ -41,8 +41,6 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
     protected string $_headerText = 'Container Widget Header';
 
     /**
-     * Add a button
-     *
      * @param ButtonData $data
      * @param string|null $area area, that button should be displayed in ('header', 'footer', null)
      */
@@ -195,25 +193,16 @@ class Mage_Adminhtml_Block_Widget_Container extends Mage_Adminhtml_Block_Templat
         return $out;
     }
 
-    /**
-     * Get header text
-     */
     public function getHeaderText(): string
     {
         return $this->_headerText;
     }
 
-    /**
-     * Get header CSS class
-     */
     public function getHeaderCssClass(): string
     {
         return 'head-' . strtr($this->_controller, '_', '-');
     }
 
-    /**
-     * Get header HTML
-     */
     public function getHeaderHtml(): string
     {
         return '<h3 class="' . $this->getHeaderCssClass() . '">' . $this->getHeaderText() . '</h3>';

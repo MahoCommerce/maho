@@ -405,8 +405,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve Chunked Items
-     *
      * @param list<string> $items
      * @return list<string>
      */
@@ -425,9 +423,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         return $chunks;
     }
 
-    /**
-     * Retrieve Content Type
-     */
     public function getContentType(): ?string
     {
         if (empty($this->_data['content_type'])) {
@@ -436,9 +431,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         return $this->_data['content_type'];
     }
 
-    /**
-     * Retrieve Media Type
-     */
     public function getMediaType(): ?string
     {
         if (empty($this->_data['media_type'])) {
@@ -447,9 +439,6 @@ class Mage_Page_Block_Html_Head extends Mage_Core_Block_Template
         return $this->_data['media_type'];
     }
 
-    /**
-     * Retrieve Charset
-     */
     public function getCharset(): ?string
     {
         if (empty($this->_data['charset'])) {

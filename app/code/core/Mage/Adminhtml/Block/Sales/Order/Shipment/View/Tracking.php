@@ -45,9 +45,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Tracking extends Mage_Admin
         return $this->getUrl('*/*/addTrack/', ['shipment_id' => $this->getShipment()->getId()]);
     }
 
-    /**
-     * Retrieve save button html
-     */
     public function getSaveButtonHtml(): string
     {
         return $this->getChildHtml('save_button');

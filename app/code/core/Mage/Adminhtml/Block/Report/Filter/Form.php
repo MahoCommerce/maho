@@ -32,8 +32,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
     protected array $_fieldOptions = [];
 
     /**
-     * Set field visibility
-     *
      * @param ?string $fieldId Field id
      * @param ?bool $visibility Field visibility
      */
@@ -43,8 +41,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
     }
 
     /**
-     * Get field visibility
-     *
      * @param string $fieldId Field id
      * @param bool $defaultVisibility Default field visibility
      */
@@ -76,9 +72,6 @@ class Mage_Adminhtml_Block_Report_Filter_Form extends Mage_Adminhtml_Block_Widge
         }
     }
 
-    /**
-     * Add report type option
-     */
     public function addReportTypeOption(string $key, string $value): static
     {
         $this->_reportTypeOptions[$key] = $this->__($value);

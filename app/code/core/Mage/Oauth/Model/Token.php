@@ -180,8 +180,6 @@ class Mage_Oauth_Model_Token extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Validate data
-     *
      * @throw Mage_Core_Exception|Exception   Throw exception on fail validation
      */
     public function validate(): bool

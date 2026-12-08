@@ -82,17 +82,11 @@ class Maho_Giftcard_Block_Adminhtml_Sales_Order_Create_Giftcard extends Mage_Adm
         return !empty($this->getAppliedGiftcards());
     }
 
-    /**
-     * Get header text
-     */
     public function getHeaderText(): string
     {
         return Mage::helper('giftcard')->__('Apply Gift Card');
     }
 
-    /**
-     * Get header CSS class
-     */
     public function getHeaderCssClass(): string
     {
         return 'head-promo-quote';

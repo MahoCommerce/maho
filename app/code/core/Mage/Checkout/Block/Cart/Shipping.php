@@ -30,8 +30,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
     protected ?Mage_Sales_Model_Quote_Address $_address = null;
 
     /**
-     * Get Estimate Rates
-     *
      * @return array<string, list<Mage_Sales_Model_Quote_Address_Rate>>
      */
     public function getEstimateRates(): array
@@ -52,9 +50,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
         return $this->_address;
     }
 
-    /**
-     * Get Carrier Name
-     */
     public function getCarrierName(string $carrierCode): string
     {
         if ($name = Mage::getStoreConfig('carriers/' . $carrierCode . '/title')) {
@@ -63,49 +58,31 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
         return $carrierCode;
     }
 
-    /**
-     * Get Shipping Method
-     */
     public function getAddressShippingMethod(): ?string
     {
         return $this->getAddress()->getShippingMethod();
     }
 
-    /**
-     * Get Estimate Country Id
-     */
     public function getEstimateCountryId(): ?string
     {
         return $this->getAddress()->getCountryId();
     }
 
-    /**
-     * Get Estimate Postcode
-     */
     public function getEstimatePostcode(): ?string
     {
         return $this->getAddress()->getPostcode();
     }
 
-    /**
-     * Get Estimate City
-     */
     public function getEstimateCity(): ?string
     {
         return $this->getAddress()->getCity();
     }
 
-    /**
-     * Get Estimate Region Id
-     */
     public function getEstimateRegionId(): ?int
     {
         return $this->getAddress()->getRegionId();
     }
 
-    /**
-     * Get Estimate Region
-     */
     public function getEstimateRegion(): string
     {
         return $this->getAddress()->getRegion();
@@ -138,9 +115,6 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
         return (string) $this->getQuote()->getStore()->convertPrice($price, true);
     }
 
-    /**
-     * Get Shipping Price
-     */
     public function getShippingPrice(?float $price, bool $flag): string
     {
         /** @var Mage_Tax_Helper_Data $helper */

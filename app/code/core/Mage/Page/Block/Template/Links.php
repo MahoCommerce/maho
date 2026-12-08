@@ -34,8 +34,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     }
 
     /**
-     * Get all links
-     *
      * @return array<int, \Maho\DataObject>
      */
     public function getLinks(): array
@@ -121,9 +119,6 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * Removes link by url
-     */
     public function removeLinkByUrl(string $url): static
     {
         foreach ($this->_links as $k => $v) {

@@ -444,9 +444,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
         return array_map(intval(...), $this->_getReadAdapter()->fetchCol($select));
     }
 
-    /**
-     * Get default attribute source model
-     */
     #[\Override]
     public function getDefaultAttributeSourceModel(): string
     {
@@ -620,8 +617,6 @@ class Mage_Catalog_Model_Resource_Product extends Mage_Catalog_Model_Resource_Ab
     }
 
     /**
-     * Retrieve product entities info
-     *
      * @param list<string>|string|null $columns the columns of the product table, or null for the default columns
      * @return list<array<string, DbValue>> a row of the product table for each product, with the columns $columns
      */

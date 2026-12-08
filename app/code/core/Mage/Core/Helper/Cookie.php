@@ -119,9 +119,6 @@ class Mage_Core_Helper_Cookie extends Mage_Core_Helper_Abstract
         return (int) $this->_currentStore->getConfig(self::XML_PATH_COOKIE_RESTRICTION_LIFETIME);
     }
 
-    /**
-     * Get cookie restriction notice cms block identifier
-     */
     public function getCookieRestrictionNoticeCmsBlockIdentifier(): string
     {
         return self::COOKIE_RESTRICTION_NOTICE_CMS_BLOCK_IDENTIFIER;

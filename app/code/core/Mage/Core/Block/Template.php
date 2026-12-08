@@ -354,9 +354,6 @@ HTML;
         return $this->_jsUrl . $fileName;
     }
 
-    /**
-     * Get data from specified object
-     */
     public function getObjectData(\Maho\DataObject $object, string $key): mixed
     {
         return $object->getDataUsingMethod((string) $key);

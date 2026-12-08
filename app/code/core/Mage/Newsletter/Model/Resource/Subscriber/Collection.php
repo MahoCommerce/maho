@@ -131,9 +131,6 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
         return $this;
     }
 
-    /**
-     * Returns select count sql
-     */
     #[\Override]
     public function getSelectCountSql(): Maho\Db\Select
     {

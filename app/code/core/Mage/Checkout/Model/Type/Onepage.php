@@ -56,9 +56,6 @@ class Mage_Checkout_Model_Type_Onepage
         return $this->_checkoutSession;
     }
 
-    /**
-     * Quote object getter
-     */
     public function getQuote(): ?Mage_Sales_Model_Quote
     {
         return $this->_quote ?? $this->_checkoutSession->getQuote();
@@ -73,9 +70,6 @@ class Mage_Checkout_Model_Type_Onepage
         return $this;
     }
 
-    /**
-     * Get customer session object
-     */
     public function getCustomerSession(): ?Mage_Customer_Model_Session
     {
         return $this->_customerSession;

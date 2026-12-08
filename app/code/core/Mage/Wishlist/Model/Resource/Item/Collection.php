@@ -251,9 +251,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Reset sort order
-     */
     public function resetSortOrder(): static
     {
         $this->getSelect()->reset(Maho\Db\Select::ORDER);
@@ -298,9 +295,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Calculate days in wishlist
-     */
     protected function calculateDaysInWishlist(): static
     {
         if ($this->_addDaysInWishlist !== true) {
@@ -371,9 +365,6 @@ class Mage_Wishlist_Model_Resource_Item_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Adds filter on product name
-     */
     public function addProductNameFilter(?string $productName): static
     {
         $this->_joinProductNameTable();

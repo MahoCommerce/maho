@@ -46,9 +46,6 @@ class Maho_CustomerSegmentation_Model_Resource_EmailSequence_Collection extends 
         return $this;
     }
 
-    /**
-     * Order by step number
-     */
     public function addStepNumberOrder(string $direction = 'ASC'): self
     {
         $this->setOrder('step_number', $direction);
@@ -92,9 +89,6 @@ class Maho_CustomerSegmentation_Model_Resource_EmailSequence_Collection extends 
         return $this;
     }
 
-    /**
-     * Join with segment data
-     */
     public function joinSegmentData(): self
     {
         $this->getSelect()->joinLeft(

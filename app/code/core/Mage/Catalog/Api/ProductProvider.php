@@ -311,18 +311,12 @@ final class ProductProvider extends \Maho\ApiPlatform\Provider
         return $dto;
     }
 
-    /**
-     * Get a product by SKU
-     */
     public function getProductBySku(string $sku, bool $visibleOnly = true): ?Product
     {
         $id = self::service()->getIdBySku($sku);
         return $id === null ? null : $this->loadProductDto($id, $visibleOnly);
     }
 
-    /**
-     * Get a product by barcode
-     */
     public function getProductByBarcode(string $barcode, bool $visibleOnly = true): ?Product
     {
         // The attribute ships with Maho but an older install may not have it yet, and

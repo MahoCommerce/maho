@@ -123,8 +123,6 @@ class Mage_Cms_Model_Resource_Block extends Mage_Core_Model_Resource_Db_Abstract
     }
 
     /**
-     * Retrieve select object for load object data
-     *
      * @param Mage_Cms_Model_Block $object
      */
     #[\Override]

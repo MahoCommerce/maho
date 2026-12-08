@@ -28,35 +28,23 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         $this->setTemplate('giftmessage/inline.phtml');
     }
 
-    /**
-     * Set entity
-     */
     public function setEntity(Maho\DataObject $entity): static
     {
         $this->_entity = $entity;
         return $this;
     }
 
-    /**
-     * Get entity
-     */
     public function getEntity(): ?\Maho\DataObject
     {
         return $this->_entity;
     }
 
-    /**
-     * Set type
-     */
     public function setType(string $type): static
     {
         $this->_type = $type;
         return $this;
     }
 
-    /**
-     * Get type
-     */
     public function getType(): ?string
     {
         return $this->_type;
@@ -70,9 +58,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getEntity()->getGiftMessageId() > 0;
     }
 
-    /**
-     * Init message
-     */
     protected function _initMessage(): static
     {
         /** @var Mage_GiftMessage_Helper_Message $helper */
@@ -103,9 +88,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getEntity()->getName();
     }
 
-    /**
-     * Retrieve message
-     */
     public function getMessage(?Mage_Sales_Model_Quote_Item_Abstract $entity = null): ?Mage_GiftMessage_Model_Message
     {
         if (is_null($this->_giftMessage)) {
@@ -125,8 +107,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
     }
 
     /**
-     * Retrieve items
-     *
      * @return list<Mage_Sales_Model_Quote_Item_Abstract>
      */
     public function getItems(): array
@@ -150,9 +130,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getData('items');
     }
 
-    /**
-     * Retrieve additional url
-     */
     public function getAdditionalUrl(): string
     {
         return $this->getUrl('*/*/getAdditional');
@@ -190,9 +167,6 @@ class Mage_GiftMessage_Block_Message_Inline extends Mage_Core_Block_Template
         return $this->getEntity()->getGiftMessageId() > 0;
     }
 
-    /**
-     * Return escaped value
-     */
     public function getEscaped(?string $value, string $defaultValue = ''): ?string
     {
         if ($value === null || strlen($value) == 0) {

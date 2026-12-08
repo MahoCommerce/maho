@@ -567,9 +567,6 @@ class Mage_Checkout_CartController extends Mage_Core_Controller_Front_Action
         $this->_goBack();
     }
 
-    /**
-     * Estimate update action
-     */
     #[Maho\Config\Route('/checkout/cart/estimateUpdatePost', name: 'checkout.cart.estimateUpdatePost', methods: ['POST'])]
     public function estimateUpdatePostAction(): void
     {

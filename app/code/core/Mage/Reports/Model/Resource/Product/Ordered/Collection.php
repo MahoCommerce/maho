@@ -10,9 +10,6 @@
 
 class Mage_Reports_Model_Resource_Product_Ordered_Collection extends Mage_Reports_Model_Resource_Product_Collection
 {
-    /**
-     * Join fields
-     */
     #[\Override]
     protected function _joinFields(string $from = '', string $to = ''): static
     {
@@ -31,8 +28,6 @@ class Mage_Reports_Model_Resource_Product_Ordered_Collection extends Mage_Report
     }
 
     /**
-     * Set store ids
-     *
      * @param list<int> $storeIds
      */
     public function setStoreIds(array $storeIds): static

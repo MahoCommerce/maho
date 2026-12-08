@@ -74,8 +74,6 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
     }
 
     /**
-     * Save log
-     *
      * @param SummaryRow $data
      * @param ?int $id the ID of the summary row to update, or null to insert a row
      */
@@ -104,9 +102,6 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
         $adapter->delete($this->getTable('log/summary_table'), $condition);
     }
 
-    /**
-     * Retrieve log id
-     */
     public function getLogId(string $from, string $to): ?string
     {
         $adapter    = $this->_getReadAdapter();

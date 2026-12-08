@@ -240,9 +240,6 @@ class Mage_ImportExport_Block_Adminhtml_Export_Filter extends Mage_Adminhtml_Blo
         return $cell;
     }
 
-    /**
-     * Element filter ID getter.
-     */
     public function getFilterElementId(?string $attributeCode): string
     {
         return Mage_ImportExport_Model_Export::FILTER_ELEMENT_GROUP . "_{$attributeCode}";

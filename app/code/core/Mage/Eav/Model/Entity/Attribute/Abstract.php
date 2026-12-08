@@ -259,9 +259,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
         return $this->setData('attribute_code', $name);
     }
 
-    /**
-     * Retrieve entity type
-     */
     public function getEntityType(): Mage_Eav_Model_Entity_Type
     {
         return Mage::getSingleton('eav/config')->getEntityType($this->getEntityTypeId());

@@ -28,9 +28,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute extends Ma
         $this->_priceTable = $this->getTable('catalog/product_super_attribute_pricing');
     }
 
-    /**
-     * Retrieve Catalog Helper
-     */
     public function getCatalogHelper(): Mage_Catalog_Helper_Data
     {
         return Mage::helper('catalog');

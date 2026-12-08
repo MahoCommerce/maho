@@ -42,18 +42,12 @@ class Mage_ConfigurableSwatches_Model_Resource_Catalog_Product_Attribute_Super_C
         return $this;
     }
 
-    /**
-     * Set store ID
-     */
     public function setStoreId(int $storeId): static
     {
         $this->_storeId = $storeId;
         return $this;
     }
 
-    /**
-     * Retrieve Store Id
-     */
     #[\Override]
     public function getStoreId(): int
     {

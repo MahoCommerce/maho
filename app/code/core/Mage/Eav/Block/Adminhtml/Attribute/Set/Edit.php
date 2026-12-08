@@ -287,17 +287,11 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return Mage::helper('core')->jsonEncode($items);
     }
 
-    /**
-     * Retrieve Back Button HTML
-     */
     public function getBackButtonHtml(): string
     {
         return $this->getChildHtml('back_button');
     }
 
-    /**
-     * Retrieve Reset Button HTML
-     */
     public function getResetButtonHtml(): string
     {
         if ($this->getIsReadOnly()) {
@@ -306,9 +300,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('reset_button');
     }
 
-    /**
-     * Retrieve Save Button HTML
-     */
     public function getSaveButtonHtml(): string
     {
         if ($this->getIsReadOnly()) {
@@ -317,9 +308,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('save_button');
     }
 
-    /**
-     * Retrieve Delete Button HTML
-     */
     public function getDeleteButtonHtml(): string
     {
         if ($this->getIsCurrentSetDefault() || $this->getIsReadOnly()) {
@@ -352,9 +340,6 @@ class Mage_Eav_Block_Adminhtml_Attribute_Set_Edit extends Mage_Adminhtml_Block_T
         return $this->getChildHtml('rename_button');
     }
 
-    /**
-     * Retrieve current Attribute Set object
-     */
     protected function _getAttributeSet(): ?Mage_Eav_Model_Entity_Attribute_Set
     {
         return Mage::registry('current_attribute_set');

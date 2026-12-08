@@ -16,9 +16,6 @@ class Mage_Catalog_Model_Resource_Product_Compare_Item extends Mage_Core_Model_R
         $this->_init('catalog/compare_item', 'catalog_compare_item_id');
     }
 
-    /**
-     * Load object by product
-     */
     public function loadByProduct(Mage_Catalog_Model_Product_Compare_Item $object, Mage_Catalog_Model_Product|int $product): bool
     {
         $read = $this->_getReadAdapter();

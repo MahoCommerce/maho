@@ -14,8 +14,6 @@
 class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Urlkey extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract
 {
     /**
-     * Before save
-     *
      * @param Mage_Catalog_Model_Product $object
      */
     #[\Override]

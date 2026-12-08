@@ -78,8 +78,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
     }
 
     /**
-     * Declare qty
-     *
      * @throws Mage_Core_Exception
      */
     public function setQty(?float $qty): static
@@ -125,9 +123,6 @@ class Mage_Sales_Model_Order_Shipment_Item extends Mage_Core_Model_Abstract impl
         return $this;
     }
 
-    /**
-     * Before object save
-     */
     #[\Override]
     protected function _beforeSave(): static
     {

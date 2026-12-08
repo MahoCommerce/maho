@@ -78,9 +78,6 @@ class Mage_Api2_Model_Dispatcher
         return $modelObj;
     }
 
-    /**
-     * Set API user object
-     */
     public function setApiUser(Mage_Api2_Model_Auth_User_Abstract $apiUser): static
     {
         $this->_apiUser = $apiUser;
@@ -88,9 +85,6 @@ class Mage_Api2_Model_Dispatcher
         return $this;
     }
 
-    /**
-     * Get API user object
-     */
     public function getApiUser(): Mage_Api2_Model_Auth_User_Abstract
     {
         if (!$this->_apiUser) {
@@ -117,9 +111,6 @@ class Mage_Api2_Model_Dispatcher
         return $this->getConfig()->getResourceLastVersion($resourceType, $requestedVersion);
     }
 
-    /**
-     * Get config
-     */
     public function getConfig(): Mage_Api2_Model_Config
     {
         return Mage::getModel('api2/config');

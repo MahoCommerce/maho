@@ -129,8 +129,6 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Merge new data
-     *
      * @param array<int|string, NewDataValue|array<int|string, NewDataValue>> $previous
      * @param NewDataValue|array<int|string, NewDataValue|array<int|string, NewDataValue>> $current
      * @return array<int|string, NewDataValue|array<int|string, NewDataValue>>

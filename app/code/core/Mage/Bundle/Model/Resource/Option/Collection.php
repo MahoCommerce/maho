@@ -71,18 +71,12 @@ class Mage_Bundle_Model_Resource_Option_Collection extends Mage_Core_Model_Resou
         return $this;
     }
 
-    /**
-     * Sets product id filter
-     */
     public function setProductIdFilter(int $productId): static
     {
         $this->addFieldToFilter('main_table.parent_id', $productId);
         return $this;
     }
 
-    /**
-     * Sets order by position
-     */
     public function setPositionOrder(): static
     {
         $this->getSelect()->order('main_table.position asc')

@@ -21,8 +21,6 @@ class Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax extends Mage_Core_Mode
     }
 
     /**
-     * Load product data
-     *
      * @return list<array<string, DbValue>>
      */
     public function loadProductData(Mage_Catalog_Model_Product $product, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): array
@@ -47,9 +45,6 @@ class Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax extends Mage_Core_Mode
         return $this->_getReadAdapter()->fetchAll($select);
     }
 
-    /**
-     * Delete product data
-     */
     public function deleteProductData(Mage_Catalog_Model_Product $product, Mage_Eav_Model_Entity_Attribute_Abstract $attribute): static
     {
         $where = [
@@ -69,8 +64,6 @@ class Mage_Weee_Model_Resource_Attribute_Backend_Weee_Tax extends Mage_Core_Mode
     }
 
     /**
-     * Insert product data
-     *
      * @param InsertRow $data
      */
     public function insertProductData(Mage_Catalog_Model_Product $product, array $data): static

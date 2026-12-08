@@ -101,9 +101,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         return $this->symfonyResponse;
     }
 
-    /**
-     * Set a header
-     */
     public function setHeader(string $name, string $value, bool $replace = true): self
     {
         $this->canSendHeaders(true);
@@ -193,9 +190,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         return $this->symfonyResponse->headers->has($name);
     }
 
-    /**
-     * Clear headers
-     */
     public function clearHeaders(): self
     {
         $this->symfonyResponse->headers = new \Symfony\Component\HttpFoundation\ResponseHeaderBag();
@@ -231,9 +225,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         return $this->_headersRaw;
     }
 
-    /**
-     * Clear all raw headers
-     */
     public function clearRawHeaders(): self
     {
         $this->_headersRaw = [];
@@ -270,9 +261,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         return $this;
     }
 
-    /**
-     * Retrieve HTTP response code
-     */
     public function getHttpResponseCode(): int
     {
         return $this->symfonyResponse->getStatusCode();
@@ -292,8 +280,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
     }
 
     /**
-     * Send all headers
-     *
      * Emission is delegated to the wrapped Symfony response, so ResponseHeaderBag
      * defaults (conservative Cache-Control, Date) apply. The response is prepared
      * against the current request first (RFC compliance: Content-Type charset,
@@ -488,18 +474,12 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         return $this;
     }
 
-    /**
-     * Set output callback
-     */
     public function setOutputCallback(?\Closure $callback): self
     {
         $this->_outputCallback = $callback;
         return $this;
     }
 
-    /**
-     * Get output callback
-     */
     public function getOutputCallback(): ?\Closure
     {
         return $this->_outputCallback;
@@ -683,9 +663,6 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         return $filtered;
     }
 
-    /**
-     * Set cookie
-     */
     public function setCookie(
         string $name,
         string $value = '',

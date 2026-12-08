@@ -31,9 +31,6 @@ abstract class Mage_Oauth_Block_AuthorizeBaseAbstract extends Mage_Oauth_Block_A
         );
     }
 
-    /**
-     * Retrieve reject URL path
-     */
     abstract public function getRejectUrlPath(): string;
 
     /**

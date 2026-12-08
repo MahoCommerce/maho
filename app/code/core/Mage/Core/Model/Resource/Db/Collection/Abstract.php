@@ -103,9 +103,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
      */
     protected function _construct(): void {}
 
-    /**
-     * Retrieve main table
-     */
     public function getMainTable(): string
     {
         if ($this->_mainTable === null) {
@@ -159,9 +156,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
         return parent::getSelect();
     }
 
-    /**
-     * Init fields for select
-     */
     protected function _initSelectFields(): static
     {
         $columns = $this->_select->getPart(Maho\Db\Select::COLUMNS);
@@ -242,8 +236,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     }
 
     /**
-     * Add field to select
-     *
      * @param string|array<int|string, string> $field a field, or the fields by alias or by position
      */
     public function addFieldToSelect(string|array $field, ?string $alias = null): static
@@ -304,8 +296,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
     }
 
     /**
-     * Removes field from select
-     *
      * @param bool $isAlias Alias identifier
      */
     public function removeFieldFromSelect(?string $field, bool $isAlias = false): static
@@ -327,9 +317,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
         return $this;
     }
 
-    /**
-     * Removes all fields from select
-     */
     public function removeAllFieldsFromSelect(): static
     {
         $this->_fieldsToSelect = $this->_getInitialFieldsToSelect();
@@ -376,9 +363,6 @@ abstract class Mage_Core_Model_Resource_Db_Collection_Abstract extends \Maho\Dat
         $this->_resourceModel = $model;
     }
 
-    /**
-     *  Retrieve resource model name
-     */
     public function getResourceModelName(): ?string
     {
         return $this->_resourceModel;

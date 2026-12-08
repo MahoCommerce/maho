@@ -46,9 +46,6 @@ class Multiline extends AbstractElement
         return parent::getLabelHtml($suffix);
     }
 
-    /**
-     * Get element HTML
-     */
     #[\Override]
     public function getElementHtml(): string
     {

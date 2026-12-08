@@ -115,9 +115,6 @@ class Maho_CustomerSegmentation_Helper_Coupon extends Mage_Core_Helper_Abstract
         }
     }
 
-    /**
-     * Generate unique coupon code
-     */
     protected function generateUniqueCouponCode(string $prefix, int $customerId): string
     {
         $hash = bin2hex(random_bytes(3));
@@ -148,8 +145,6 @@ class Maho_CustomerSegmentation_Helper_Coupon extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Get template variables for coupon
-     *
      * @return array<string, string|float|null>
      */
     public function getCouponTemplateVariables(

@@ -216,9 +216,6 @@ class Mage_Adminhtml_Block_Widget_Form_Container extends Mage_Adminhtml_Block_Wi
         return $this->getFormActionUrl();
     }
 
-    /**
-     * Get form action URL
-     */
     public function getFormActionUrl(): ?string
     {
         if ($this->hasFormActionUrl()) {

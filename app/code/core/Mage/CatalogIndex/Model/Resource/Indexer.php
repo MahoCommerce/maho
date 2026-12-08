@@ -345,8 +345,6 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Reindex attributes data
-     *
      * @param list<int> $products the product IDs
      * @param list<int> $attributeIds
      * @param int|null $forcedId the ID of the parent product, to index the data of the children under it
@@ -457,8 +455,6 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
     }
 
     /**
-     * Get data for products
-     *
      * @param array<string, list<int>> $products the product IDs by product type
      * @param list<int> $attributeIds
      * @return list<AttributeValueRow>

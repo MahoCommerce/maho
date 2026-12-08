@@ -98,8 +98,6 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
     }
 
     /**
-     * Sort values
-     *
      * @param array<array-key, PriceRow> $data
      * @return array<array-key, PriceRow>
      */
@@ -208,17 +206,11 @@ abstract class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group_Abstrac
         return $this->_websites;
     }
 
-    /**
-     * Retrieve default value for customer group
-     */
     public function getDefaultCustomerGroup(): int
     {
         return Mage_Customer_Model_Group::CUST_GROUP_ALL;
     }
 
-    /**
-     * Retrieve default value for website
-     */
     public function getDefaultWebsite(): int
     {
         if ($this->isShowWebsiteColumn() && !$this->isAllowChangeWebsite()) {

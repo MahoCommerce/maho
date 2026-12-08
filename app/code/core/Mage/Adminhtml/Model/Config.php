@@ -38,9 +38,6 @@ class Mage_Adminhtml_Model_Config extends \Maho\Simplexml\Config
         return $this->_sections;
     }
 
-    /**
-     * Retrieve tabs
-     */
     public function getTabs(): Maho\Simplexml\Element
     {
         if (empty($this->_tabs)) {

@@ -182,60 +182,39 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
         ];
     }
 
-    /**
-     * Get Tab Label
-     */
     #[\Override]
     public function getTabLabel(): string
     {
         return Mage::helper('sales')->__('Comments History');
     }
 
-    /**
-     * Get Tab Title
-     */
     #[\Override]
     public function getTabTitle(): string
     {
         return Mage::helper('sales')->__('Comments History');
     }
 
-    /**
-     * Get Tab Class
-     */
     public function getTabClass(): string
     {
         return 'ajax only';
     }
 
-    /**
-     * Get Class
-     */
     public function getClass(): string
     {
         return $this->getTabClass();
     }
 
-    /**
-     * Get Tab Url
-     */
     public function getTabUrl(): string
     {
         return $this->getUrl('*/*/commentsHistory', ['_current' => true]);
     }
 
-    /**
-     * Can Show Tab
-     */
     #[\Override]
     public function canShowTab(): bool
     {
         return true;
     }
 
-    /**
-     * Is Hidden
-     */
     #[\Override]
     public function isHidden(): bool
     {
@@ -243,8 +222,6 @@ class Mage_Adminhtml_Block_Sales_Order_View_Tab_History extends Mage_Adminhtml_B
     }
 
     /**
-     * Customer Notification Applicable check method
-     *
      * @param HistoryItem $historyItem
      */
     public function isCustomerNotificationNotApplicable(array $historyItem): bool

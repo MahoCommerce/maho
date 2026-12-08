@@ -216,9 +216,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
         return $this->getResourceCollection();
     }
 
-    /**
-     * Load object data
-     */
     public function load(int|string|null $id, ?string $field = null): static
     {
         $this->_beforeLoad((int) $id, $field);
@@ -285,8 +282,6 @@ abstract class Mage_Core_Model_Abstract extends \Maho\DataObject
     }
 
     /**
-     * Save object data
-     *
      * @throws Throwable
      * @phpstan-impure
      */

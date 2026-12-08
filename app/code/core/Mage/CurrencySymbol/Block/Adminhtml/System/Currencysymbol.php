@@ -22,9 +22,6 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
      */
     protected array $_symbolsData = [];
 
-    /**
-     * Prepares layout
-     */
     #[\Override]
     protected function _prepareLayout(): static
     {
@@ -62,17 +59,11 @@ class Mage_CurrencySymbol_Block_Adminhtml_System_Currencysymbol extends Mage_Adm
         return $this->getUrl('*/*/save');
     }
 
-    /**
-     * Returns website id
-     */
     public function getWebsiteId(): ?int
     {
         return $this->getRequest()->getParam('website');
     }
 
-    /**
-     * Returns store id
-     */
     public function getStoreId(): ?int
     {
         $storeId = $this->getRequest()->getParam('store');

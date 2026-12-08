@@ -17,9 +17,6 @@ class Mage_Install_Model_Installer_Data extends Maho\DataObject
      */
     protected array $_errors = [];
 
-    /**
-     * Add error
-     */
     public function addError(string $error): self
     {
         $this->_errors[] = $error;
@@ -27,8 +24,6 @@ class Mage_Install_Model_Installer_Data extends Maho\DataObject
     }
 
     /**
-     * Get all errors
-     *
      * @return array<string>
      */
     public function getErrors(): array

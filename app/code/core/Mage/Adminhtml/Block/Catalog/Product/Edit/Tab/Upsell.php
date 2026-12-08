@@ -42,9 +42,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
         return Mage::registry('current_product');
     }
 
-    /**
-     * Add filter
-     */
     #[\Override]
     protected function _addColumnFilterToCollection(Mage_Adminhtml_Block_Widget_Grid_Column $column): static
     {
@@ -73,9 +70,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
         return $this->_getProduct()->getUpsellReadonly();
     }
 
-    /**
-     * Prepare collection
-     */
     #[\Override]
     protected function _prepareCollection(): static
     {
@@ -208,8 +202,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Upsell extends Mage_Adminhtm
     }
 
     /**
-     * Retrieve upsell products
-     *
      * @return array<int, array{position: ?int}> the link data of each selected product, by product ID
      */
     public function getSelectedUpsellProducts(): array

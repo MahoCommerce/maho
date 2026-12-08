@@ -10,17 +10,11 @@
 
 class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtml_Block_Sales_Order_Create_Form_Abstract
 {
-    /**
-     * Return Header CSS Class
-     */
     public function getHeaderCssClass(): string
     {
         return 'head-account';
     }
 
-    /**
-     * Return header text
-     */
     public function getHeaderText(): string
     {
         return Mage::helper('sales')->__('Account Information');
@@ -73,9 +67,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Form_Account extends Mage_Adminhtm
         return $this;
     }
 
-    /**
-     * Add additional data to form element
-     */
     #[\Override]
     protected function _addAdditionalFormElementData(\Maho\Data\Form\Element\AbstractElement $element): static
     {

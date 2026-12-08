@@ -85,8 +85,6 @@ abstract class Mage_Catalog_Model_Product_Attribute_Backend_Groupprice_Abstract 
     }
 
     /**
-     * Get additional unique fields
-     *
      * @param PriceRow $objectArray
      * @return array<string, float> the fields other than website and customer group that make a price unique, by name
      */

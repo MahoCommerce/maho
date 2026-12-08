@@ -352,9 +352,6 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         return $this->prepareForCartAdvanced($buyRequest, $product, self::PROCESS_MODE_FULL);
     }
 
-    /**
-     * Process File Queue
-     */
     public function processFileQueue(): Mage_Catalog_Model_Product_Type_Abstract
     {
         if (empty($this->_fileQueue)) {

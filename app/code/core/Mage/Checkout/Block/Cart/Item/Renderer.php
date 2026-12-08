@@ -87,9 +87,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         return $this;
     }
 
-    /**
-     * Check Product has URL
-     */
     public function hasProductUrl(): bool
     {
         if ($this->_ignoreProductUrl) {
@@ -254,9 +251,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         return $this->getItem()->getQty() * 1;
     }
 
-    /**
-     * Get checkout session
-     */
     public function getCheckoutSession(): ?Mage_Checkout_Model_Session
     {
         $this->_checkoutSession ??= Mage::getSingleton('checkout/session');
@@ -333,9 +327,6 @@ class Mage_Checkout_Block_Cart_Item_Renderer extends Mage_Core_Block_Template
         return $this->getProduct()->isVisibleInSiteVisibility();
     }
 
-    /**
-     * Return product additional information block
-     */
     public function getProductAdditionalInformationBlock(): Mage_Core_Block_Abstract|false
     {
         return $this->getLayout()->getBlock('additional.product.info');

@@ -231,8 +231,6 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     }
 
     /**
-     * Get Additional Rows Count
-     *
      * @param array<int, ExportRow> $customerAddress
      * @param AddressMultiSelect $addrMultiSelect
      * @param array<string, array<mixed>> $customerMultiSelect
@@ -261,8 +259,6 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     }
 
     /**
-     * Get Next Address Row
-     *
      * @param array<int, ExportRow> $customerAddress
      * @param-out array<int, ExportRow> $customerAddress
      * @return array{int, ExportRow}|array{null, null}
@@ -317,8 +313,6 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     }
 
     /**
-     * Get Address Attributes
-     *
      * @return array<int|string, string>
      */
     protected function _getAddressAttributeOptions(Mage_Eav_Model_Entity_Attribute_Abstract $attribute): array
@@ -341,8 +335,6 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     }
 
     /**
-     * Prepare Export Row
-     *
      * @param array<string, array<mixed>> $attributeMultiSelect
      * @return ExportRow
      */
@@ -378,8 +370,6 @@ class Mage_ImportExport_Model_Export_Entity_Customer extends Mage_ImportExport_M
     }
 
     /**
-     * Prepare Default Address
-     *
      * @return array<int, list<string>>
      */
     protected function _prepareDefaultAddress(Mage_Customer_Model_Customer $customer): array

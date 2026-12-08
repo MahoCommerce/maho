@@ -86,9 +86,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $this->_addBasePopularity;
     }
 
-    /**
-     * Product event tags collection getter
-     */
     protected function _getProductEventTagsCollection(\Maho\Event\Observer $observer): \Mage_Tag_Model_Resource_Tag_Collection
     {
         return $this->getResourceCollection()
@@ -151,9 +148,6 @@ class Mage_Tag_Model_Tag extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Product delete event action
-     */
     #[Maho\Config\Observer('catalog_product_delete_before', area: 'adminhtml')]
     public function productDeleteEventAction(Maho\Event\Observer $observer): static
     {

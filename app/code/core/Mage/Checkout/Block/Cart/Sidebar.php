@@ -94,9 +94,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
         return $this->getSubtotal(false);
     }
 
-    /**
-     * Get shipping tax amount
-     */
     protected function _getShippingTaxAmount(): ?float
     {
         $quote = $this->getCustomQuote() ?: $this->getQuote();
@@ -185,9 +182,6 @@ class Mage_Checkout_Block_Cart_Sidebar extends Mage_Checkout_Block_Cart_Minicart
         return $cacheKeyInfo;
     }
 
-    /**
-     * Serialize renders
-     */
     protected function _serializeRenders(): string
     {
         $result = [];

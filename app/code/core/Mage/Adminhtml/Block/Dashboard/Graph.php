@@ -58,9 +58,6 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
         $this->setTemplate('dashboard/graph.phtml');
     }
 
-    /**
-     * Get tab template
-     */
     protected function _getTabTemplate(): string
     {
         return 'dashboard/graph.phtml';
@@ -227,17 +224,11 @@ class Mage_Adminhtml_Block_Dashboard_Graph extends Mage_Adminhtml_Block_Dashboar
         $this->_axisLabels[$axis] = $labels;
     }
 
-    /**
-     * Set html id
-     */
     public function setHtmlId(string $htmlId): void
     {
         $this->_htmlId = $htmlId;
     }
 
-    /**
-     * Get html id
-     */
     #[\Override]
     public function getHtmlId(): string
     {

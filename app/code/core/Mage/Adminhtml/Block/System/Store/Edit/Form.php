@@ -20,8 +20,6 @@ class Mage_Adminhtml_Block_System_Store_Edit_Form extends Mage_Adminhtml_Block_W
     }
 
     /**
-     * Prepare form data
-     *
      * return Mage_Adminhtml_Block_Widget_Form
      */
     #[\Override]

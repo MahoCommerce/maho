@@ -27,8 +27,6 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Price_Group extends Mage_Adm
     }
 
     /**
-     * Sort values
-     *
      * @param array<array-key, PriceRow> $data
      * @return list<PriceRow>
      */

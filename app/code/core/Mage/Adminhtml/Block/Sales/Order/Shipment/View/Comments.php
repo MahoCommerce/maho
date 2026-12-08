@@ -28,9 +28,6 @@ class Mage_Adminhtml_Block_Sales_Order_Shipment_View_Comments extends Mage_Admin
         return $this->getShipment()->getOrder();
     }
 
-    /**
-     * Retrieve source
-     */
     public function getSource(): Mage_Sales_Model_Order_Shipment
     {
         return $this->getShipment();

@@ -33,8 +33,6 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
     }
 
     /**
-     * Retrieve option array
-     *
      * @return array<int, string>
      */
     public function getOptionArray(): array
@@ -54,9 +52,6 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
         return $this->getOptionArray();
     }
 
-    /**
-     * Get a text for option value
-     */
     #[\Override]
     public function getOptionText(int|string|null $value): string|false
     {
@@ -69,9 +64,6 @@ class Mage_Eav_Model_Entity_Attribute_Source_Boolean extends Mage_Eav_Model_Enti
         return false;
     }
 
-    /**
-     * Get a text for index option value
-     */
     #[\Override]
     public function getIndexOptionText(string|int|null $value): string|false
     {

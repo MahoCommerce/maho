@@ -24,9 +24,6 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Product_Collection e
         $this->_linkTable = $this->getTable('catalog/product_super_link');
     }
 
-    /**
-     * Init select
-     */
     #[\Override]
     protected function _initSelect(): static
     {

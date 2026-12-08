@@ -50,9 +50,6 @@ class Mage_Core_Model_File_Validator_NotProtectedExtension
         return $this;
     }
 
-    /**
-     * Initialize protected file extensions
-     */
     protected function _initProtectedFileExtensions(): static
     {
         if (!$this->_protectedFileExtensions) {

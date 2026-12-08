@@ -94,17 +94,11 @@ class Dbp extends Tree
         $this->_select->from($this->_table);
     }
 
-    /**
-     * Retrieve current select object
-     */
     public function getDbSelect(): ?Select
     {
         return $this->_select;
     }
 
-    /**
-     * Set Select object
-     */
     public function setDbSelect(\Maho\Db\Select $select): void
     {
         $this->_select = $select;

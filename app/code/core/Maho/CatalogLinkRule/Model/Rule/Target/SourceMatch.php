@@ -27,9 +27,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
         $this->setType('cataloglinkrule/rule_target_sourceMatch');
     }
 
-    /**
-     * Load attribute options
-     */
     #[\Override]
     public function loadAttributeOptions(): static
     {
@@ -52,27 +49,18 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
         return $this;
     }
 
-    /**
-     * Get input type
-     */
     #[\Override]
     public function getInputType(): string
     {
         return 'select';
     }
 
-    /**
-     * Get value element type
-     */
     #[\Override]
     public function getValueElementType(): string
     {
         return 'select';
     }
 
-    /**
-     * Load operator options
-     */
     #[\Override]
     public function loadOperatorOptions(): static
     {
@@ -94,9 +82,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
         return [];
     }
 
-    /**
-     * Collect validated attributes
-     */
     #[\Override]
     public function collectValidatedAttributes(Mage_Catalog_Model_Resource_Product_Collection $productCollection): static
     {
@@ -147,9 +132,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
         return false;
     }
 
-    /**
-     * Validate category match
-     */
     protected function validateCategoryMatch(Maho\DataObject $targetProduct, Maho\DataObject $sourceProduct, string $operator): bool
     {
         $targetCategories = $targetProduct->getCategoryIds();
@@ -175,9 +157,6 @@ class Maho_CatalogLinkRule_Model_Rule_Target_SourceMatch extends Mage_Rule_Model
         return false;
     }
 
-    /**
-     * Get value element HTML
-     */
     #[\Override]
     public function getValueElementHtml(): string
     {

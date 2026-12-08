@@ -43,9 +43,6 @@ class Mage_Log_Block_Dashboard_Engagement extends Mage_Adminhtml_Block_Dashboard
         return Mage::helper('log/dashboard')->getNewVsReturning(7);
     }
 
-    /**
-     * Calculate percentage
-     */
     public function calculatePercentage(int $count, int $total): float
     {
         if ($total === 0) {

@@ -105,9 +105,6 @@ class Mage_Api2_Model_Acl_Global_Role extends Mage_Core_Model_Abstract
         return $this->_permissionModel;
     }
 
-    /**
-     * Retrieve system roles
-     */
     public static function getSystemRoles(): array
     {
         return [

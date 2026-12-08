@@ -76,9 +76,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
         return $this->_attribite;
     }
 
-    /**
-     * Set Request scope
-     */
     public function setRequestScope(?string $scope): static
     {
         $this->_requestScope = $scope;
@@ -126,9 +123,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
         return $this;
     }
 
-    /**
-     * Return extracted data
-     */
     public function getExtractedData(?string $index = null): mixed
     {
         if (!is_null($index)) {
@@ -328,9 +322,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
         return $this;
     }
 
-    /**
-     * Return is AJAX Request
-     */
     public function getIsAjaxRequest(): bool
     {
         return $this->_isAjax;
@@ -372,8 +363,6 @@ abstract class Mage_Eav_Model_Attribute_Data_Abstract
     abstract public function extractValue(Mage_Core_Controller_Request_Http $request): array|bool|float|int|string|null;
 
     /**
-     * Validate data
-     *
      * @param InputValue $value
      * @throws Mage_Core_Exception
      * @return true|list<string>

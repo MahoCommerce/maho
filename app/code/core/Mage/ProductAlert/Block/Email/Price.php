@@ -18,9 +18,6 @@ class Mage_ProductAlert_Block_Email_Price extends Mage_ProductAlert_Block_Email_
         $this->setTemplate('email/productalert/price.phtml');
     }
 
-    /**
-     * Retrieve unsubscribe url for product
-     */
     public function getProductUnsubscribeUrl(int $productId): string
     {
         $params = $this->_getUrlParams();

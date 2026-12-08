@@ -41,9 +41,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         $this->_store = empty($args['store']) ? Mage::app()->getStore() : $args['store'];
     }
 
-    /**
-     * Retrieve URL Instance
-     */
     public function getUrlInstance(): Mage_Core_Model_Url
     {
         $this->_url ??= Mage::getModel('core/url');
@@ -71,8 +68,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
     }
 
     /**
-     * Retrieve URL in current store
-     *
      * @param array<string, mixed> $params the URL route params
      */
     public function getUrlInStore(Mage_Catalog_Model_Product $product, array $params = []): string
@@ -81,17 +76,11 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         return $this->getUrl($product, $params);
     }
 
-    /**
-     * Retrieve Product URL
-     */
     public function getProductUrl(Mage_Catalog_Model_Product $product): string
     {
         return $this->getUrl($product, []);
     }
 
-    /**
-     * Format Key for URL
-     */
     public function formatUrlKey(?string $str, ?string $locale = null): string
     {
         $urlKey = preg_replace('#[^0-9a-z]+#i', '-', Mage::helper('catalog/product_url')->format($str, $locale));
@@ -192,9 +181,6 @@ class Mage_Catalog_Model_Product_Url extends \Maho\DataObject
         return $this->getUrlInstance()->getUrl('catalog/product/view', $routeParams);
     }
 
-    /**
-     * Retrieve request path
-     */
     protected function _getRequestPath(Mage_Catalog_Model_Product $product, ?int $categoryId): ?string
     {
         $idPath = sprintf('product/%d', $product->getEntityId());

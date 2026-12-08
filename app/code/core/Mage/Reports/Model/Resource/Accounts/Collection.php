@@ -26,9 +26,6 @@ class Mage_Reports_Model_Resource_Accounts_Collection extends Mage_Reports_Model
         return $this;
     }
 
-    /**
-     * Set date range
-     */
     #[\Override]
     public function setDateRange(string $from, string $to): static
     {

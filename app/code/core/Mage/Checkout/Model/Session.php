@@ -395,9 +395,6 @@ class Mage_Checkout_Model_Session extends Mage_Core_Model_Session_Abstract
         return $this->_order;
     }
 
-    /**
-     * Get order model
-     */
     protected function _getOrderModel(): Mage_Sales_Model_Order
     {
         return Mage::getModel('sales/order');

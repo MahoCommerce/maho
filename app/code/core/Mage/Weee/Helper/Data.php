@@ -457,9 +457,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
         return 0;
     }
 
-    /**
-     * Returns original amount
-     */
     public function getOriginalAmount(Mage_Catalog_Model_Product $product): float
     {
         if ($this->isEnabled()) {
@@ -675,9 +672,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
         return $totalTaxForWeeeTax;
     }
 
-    /**
-     * Get the Total tax applied for Weee
-     */
     public function getTotalRowTaxAppliedForWeeeTax(Mage_Core_Model_Abstract|\Maho\DataObject $item): int|float
     {
         $weeeTaxAppliedAmounts = $this->getApplied($item);
@@ -690,8 +684,6 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Get the Total tax applied in base for Weee
-     *
      * @param Mage_Core_Model_Abstract|\Maho\DataObject $item
      */
     public function getBaseTotalRowTaxAppliedForWeeeTax(?\Maho\DataObject $item): int|float

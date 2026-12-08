@@ -30,9 +30,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create extends Mage_Adminhtml_Blo
         return Mage::registry('current_invoice');
     }
 
-    /**
-     * Retrieve text for header
-     */
     #[\Override]
     public function getHeaderText(): string
     {
@@ -47,9 +44,6 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create extends Mage_Adminhtml_Blo
             );
     }
 
-    /**
-     * Retrieve back url
-     */
     #[\Override]
     public function getBackUrl(): string
     {

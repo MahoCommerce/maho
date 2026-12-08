@@ -380,9 +380,6 @@ class Mage_Index_Model_Indexer
         return $this;
     }
 
-    /**
-     * Get event type name
-     */
     protected function _getEventTypeName(?string $entityType = null, ?string $eventType = null): string
     {
         $eventName = $entityType . '_' . $eventType;

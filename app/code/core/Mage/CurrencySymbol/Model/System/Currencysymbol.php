@@ -53,9 +53,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
      */
     public const string CONFIG_SECTION = 'currency';
 
-    /**
-     * Sets store Id
-     */
     public function setStoreId(?int $storeId = null): static
     {
         $this->_storeId = $storeId;
@@ -64,9 +61,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
         return $this;
     }
 
-    /**
-     * Sets website Id
-     */
     public function setWebsiteId(?int $websiteId = null): static
     {
         $this->_websiteId = $websiteId;
@@ -247,8 +241,6 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
     }
 
     /**
-     * Unserialize data from Store Config.
-     *
      * @return array<string, string>
      */
     protected function _unserializeStoreConfig(string $configPath, ?int $storeId = null): array

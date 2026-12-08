@@ -25,8 +25,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
     }
 
     /**
-     * Returns the items
-     *
      * @return list<Mage_Sales_Model_Quote_Item>
      */
     public function getItems(): array
@@ -128,9 +126,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
             || Mage::getSingleton('tax/config')->displayCartSubtotalBoth($this->getStore());
     }
 
-    /**
-     * Returns the subtotal
-     */
     public function getSubtotal(): float|int|null
     {
         $address = $this->getQuoteAddress();
@@ -166,17 +161,11 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         return Mage::getSingleton('tax/config')->priceIncludesTax($this->getStore());
     }
 
-    /**
-     * Returns the discount amount
-     */
     public function getDiscountAmount(): ?float
     {
         return $this->getQuote()->getShippingAddress()->getDiscountAmount();
     }
 
-    /**
-     * Retrieve quote address
-     */
     public function getQuoteAddress(): \Mage_Sales_Model_Quote_Address
     {
         if ($this->getQuote()->isVirtual()) {
@@ -324,9 +313,6 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Items_Grid extends Mage_Adminhtml_
         return Mage::helper('sales')->__('* Enter custom price excluding tax');
     }
 
-    /**
-     * Returns the store
-     */
     #[\Override]
     public function getStore(): Mage_Core_Model_Store
     {

@@ -47,9 +47,6 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
         $this->_init('catalogsearch/query');
     }
 
-    /**
-     * Retrieve search collection
-     */
     public function getSearchCollection(): Mage_CatalogSearch_Model_Resource_Search_Collection
     {
         return Mage::getResourceModel('catalogsearch/search_collection');
@@ -115,17 +112,11 @@ class Mage_CatalogSearch_Model_Query extends Mage_Core_Model_Abstract
         return $this;
     }
 
-    /**
-     * Set Store Id
-     */
     public function setStoreId(?int $storeId): void
     {
         $this->setData('store_id', $storeId);
     }
 
-    /**
-     * Retrieve store Id
-     */
     public function getStoreId(): int
     {
         if (!$storeId = $this->getData('store_id')) {

@@ -79,9 +79,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Add product to filter
-     */
     public function addProductIdFilter(): static
     {
         if ($this->getProduct() && $this->getProduct()->getId()) {
@@ -90,9 +87,6 @@ class Mage_Catalog_Model_Resource_Product_Link_Collection extends Mage_Core_Mode
         return $this;
     }
 
-    /**
-     * Join attributes
-     */
     public function joinAttributes(): static
     {
         if (!$this->getLinkModel()) {

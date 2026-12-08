@@ -89,9 +89,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
         return $this;
     }
 
-    /**
-     * Get role users
-     */
     public function getRoleUsers(Mage_Api_Model_Roles $role): array
     {
         $adapter = $this->_getReadAdapter();
@@ -103,9 +100,6 @@ class Mage_Api_Model_Resource_Roles extends Mage_Core_Model_Resource_Db_Abstract
         return $adapter->fetchCol($select);
     }
 
-    /**
-     * Update role users
-     */
     private function _updateRoleUsersAcl(Mage_Api_Model_Roles $role): bool
     {
         $users = $this->getRoleUsers($role);

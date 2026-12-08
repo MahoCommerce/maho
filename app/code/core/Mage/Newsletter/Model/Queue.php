@@ -287,8 +287,6 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     }
 
     /**
-     * Getter data for saving
-     *
      * @return array{template_id: ?int, queue_status: ?int, queue_start_at: ?string, queue_finish_at: ?string}
      */
     public function getDataForSave(): array
@@ -302,8 +300,6 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
     }
 
     /**
-     * Add subscribers to queue.
-     *
      * @param list<int> $subscriberIds
      */
     public function addSubscribersToQueue(array $subscriberIds): static
@@ -312,18 +308,12 @@ class Mage_Newsletter_Model_Queue extends Mage_Core_Model_Template
         return $this;
     }
 
-    /**
-     * Setter for save stores flag.
-     */
     public function setSaveStoresFlag(bool $value = true): static
     {
         $this->_saveStoresFlag = (bool) $value;
         return $this;
     }
 
-    /**
-     * Getter for save stores flag.
-     */
     public function getSaveStoresFlag(): bool
     {
         return $this->_saveStoresFlag;

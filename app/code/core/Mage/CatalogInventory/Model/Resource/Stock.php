@@ -63,8 +63,6 @@ class Mage_CatalogInventory_Model_Resource_Stock extends Mage_Core_Model_Resourc
     }
 
     /**
-     * Lock product items
-     *
      * @param array<int> $productIds
      */
     public function lockProductItems(Mage_CatalogInventory_Model_Stock $stock, array $productIds): static

@@ -20,9 +20,6 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
         $this->_init('salesrule/coupon');
     }
 
-    /**
-     * Add rule to filter
-     */
     public function addRuleToFilter(Mage_SalesRule_Model_Rule|int $rule): static
     {
         if ($rule instanceof Mage_SalesRule_Model_Rule) {
@@ -37,8 +34,6 @@ class Mage_SalesRule_Model_Resource_Coupon_Collection extends Mage_Core_Model_Re
     }
 
     /**
-     * Add rule IDs to filter
-     *
      * @param list<int> $ruleIds
      */
     public function addRuleIdsToFilter(array $ruleIds): static

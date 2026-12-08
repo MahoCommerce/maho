@@ -126,9 +126,6 @@ class Image extends AbstractElement
         return \Mage::helper('core/image')->init($entity, $value, $storeId)?->getUrl(self::PREVIEW_WIDTH);
     }
 
-    /**
-     * Return name
-     */
     #[\Override]
     public function getName(): ?string
     {

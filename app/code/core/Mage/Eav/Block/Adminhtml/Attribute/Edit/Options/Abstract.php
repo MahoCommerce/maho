@@ -42,17 +42,11 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
         return parent::_prepareLayout();
     }
 
-    /**
-     * Retrieve HTML of delete button
-     */
     public function getDeleteButtonHtml(): string
     {
         return $this->getChildHtml('delete_button');
     }
 
-    /**
-     * Retrieve HTML of add button
-     */
     public function getAddNewButtonHtml(): string
     {
         return $this->getChildHtml('add_button');

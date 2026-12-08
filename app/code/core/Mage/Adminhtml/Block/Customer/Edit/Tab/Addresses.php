@@ -82,8 +82,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
     }
 
     /**
-     * Initialize form object
-     *
      * @throws Mage_Core_Exception
      */
     public function initForm(): static
@@ -310,9 +308,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         return Mage::helper('core')->jsonEncode($result);
     }
 
-    /**
-     * Add specified values to name prefix element values
-     */
     public function addValuesToNamePrefixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('prefix')) {
@@ -321,9 +316,6 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Addresses extends Mage_Adminhtml_Bl
         return $this;
     }
 
-    /**
-     * Add specified values to name suffix element values
-     */
     public function addValuesToNameSuffixElement(?string $values): static
     {
         if ($this->getForm() && $this->getForm()->getElement('suffix')) {

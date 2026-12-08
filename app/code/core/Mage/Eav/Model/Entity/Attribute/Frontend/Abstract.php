@@ -46,8 +46,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
     }
 
     /**
-     * Retrieve label
-     *
      * @return string|array<mixed>
      */
     public function getLabel(): array|string|null
@@ -188,9 +186,6 @@ abstract class Mage_Eav_Model_Entity_Attribute_Frontend_Abstract implements Mage
 
     }
 
-    /**
-     * Retrieve Input Renderer Class
-     */
     public function getInputRendererClass(): ?string
     {
         $className = $this->getAttribute()->getData('frontend_input_renderer');

@@ -98,9 +98,6 @@ class Mage_Core_Model_Design_Package
         ]);
     }
 
-    /**
-     * Set store
-     */
     public function setStore(string|int|\Mage_Core_Model_Store|null $store): static
     {
         if ($this->_fallback) {
@@ -110,9 +107,6 @@ class Mage_Core_Model_Design_Package
         return $this;
     }
 
-    /**
-     * Retrieve store
-     */
     public function getStore(): Mage_Core_Model_Store|int|string
     {
         return $this->_store ?? Mage::app()->getStore();
@@ -229,9 +223,6 @@ class Mage_Core_Model_Design_Package
         return $this;
     }
 
-    /**
-     * Retrieve package name
-     */
     public function getPackageName(): string
     {
         if ($this->_name === null) {

@@ -12,9 +12,6 @@ declare(strict_types=1);
 
 class Mage_Adminhtml_Model_System_Config_Backend_Symlink extends Mage_Core_Model_Config_Data
 {
-    /**
-     * Save object data
-     */
     #[\Override]
     public function save(): static
     {

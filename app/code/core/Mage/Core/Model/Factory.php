@@ -33,8 +33,6 @@ class Mage_Core_Model_Factory
     }
 
     /**
-     * Retrieve model object
-     *
      * @param array<mixed>|object $arguments The one argument of the model constructor.
      * @return Mage_Core_Model_Abstract|false
      */
@@ -55,8 +53,6 @@ class Mage_Core_Model_Factory
     }
 
     /**
-     * Retrieve object of resource model
-     *
      * @param array<mixed> $arguments The one argument of the resource model constructor.
      */
     public function getResourceModel(string $modelClass, array $arguments = []): false|object

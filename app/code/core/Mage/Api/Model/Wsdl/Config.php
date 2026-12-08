@@ -21,9 +21,6 @@ class Mage_Api_Model_Wsdl_Config extends Mage_Api_Model_Wsdl_Config_Base
         parent::__construct($sourceData);
     }
 
-    /**
-     * Return wsdl content
-     */
     public function getWsdlContent(): string|bool
     {
         return $this->_xml->asXML();

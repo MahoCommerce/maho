@@ -26,8 +26,6 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     protected ?string $_countCacheKey = null;
 
     /**
-     * Save object data
-     *
      * @see Mage_Core_Model_Abstract::save()
      */
     #[\Override]
@@ -65,8 +63,6 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     }
 
     /**
-     * Retrieve visitor id
-     *
      * if don't exists return current visitor id
      */
     public function getVisitorId(): ?int
@@ -79,8 +75,6 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     }
 
     /**
-     * Retrieve customer id
-     *
      * if customer don't logged in return null
      */
     public function getCustomerId(): ?int
@@ -93,8 +87,6 @@ abstract class Mage_Reports_Model_Product_Index_Abstract extends Mage_Core_Model
     }
 
     /**
-     * Retrieve store id
-     *
      * default return current store id
      */
     public function getStoreId(): int

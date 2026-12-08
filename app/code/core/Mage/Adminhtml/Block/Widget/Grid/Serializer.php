@@ -63,9 +63,6 @@ class Mage_Adminhtml_Block_Widget_Grid_Serializer extends Mage_Core_Block_Templa
         return Mage::helper('core')->jsonEncode($this->_inputsToSerialize);
     }
 
-    /**
-     * Get object data as JSON
-     */
     public function getDataAsJSON(): string
     {
         $result = [];

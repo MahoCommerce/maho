@@ -76,9 +76,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
         return false;
     }
 
-    /**
-     * Validate product
-     */
     protected function _validateProduct(\Maho\DataObject $object): bool
     {
         return Mage_Rule_Model_Condition_Abstract::validate($object);
@@ -97,9 +94,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
         }
     }
 
-    /**
-     * Get attribute value
-     */
     protected function _getAttributeValue(\Maho\DataObject $object): mixed
     {
         $attrCode = $this->getAttribute();
@@ -277,9 +271,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
         return 'string';
     }
 
-    /**
-     * Get value element type
-     */
     #[\Override]
     public function getValueElementType(): string
     {
@@ -309,8 +300,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
     }
 
     /**
-     * Get value select options
-     *
      * @return list<array{value: int|string, label: string}>
      */
     #[\Override]
@@ -333,8 +322,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
     }
 
     /**
-     * Get category options
-     *
      * @return list<array{value: int|string, label: string}>
      */
     protected function _getCategoryOptions(): array
@@ -362,8 +349,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
     }
 
     /**
-     * Get product type options
-     *
      * @return list<array{value: string, label: string}>
      */
     protected function _getProductTypeOptions(): array
@@ -376,8 +361,6 @@ class Maho_FeedManager_Model_Rule_Condition_Product extends Mage_Rule_Model_Cond
     }
 
     /**
-     * Get attribute set options
-     *
      * @return list<array{value: int|string, label: string}>
      */
     protected function _getAttributeSetOptions(): array

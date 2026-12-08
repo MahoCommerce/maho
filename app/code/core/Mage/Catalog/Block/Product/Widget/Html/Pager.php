@@ -35,8 +35,6 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
     protected ?int $_lastPage = null;
 
     /**
-     * Return collection size
-     *
      * It may be limited by manual
      */
     public function getCollectionSize(): int
@@ -202,27 +200,18 @@ class Mage_Catalog_Block_Product_Widget_Html_Pager extends Mage_Page_Block_Html_
         return $pages;
     }
 
-    /**
-     * Retrieve url for previous page
-     */
     #[\Override]
     public function getPreviousPageUrl(): string
     {
         return $this->getPageUrl($this->getCurrentPage() - 1);
     }
 
-    /**
-     * Retrieve url for next page
-     */
     #[\Override]
     public function getNextPageUrl(): string
     {
         return $this->getPageUrl($this->getCurrentPage() + 1);
     }
 
-    /**
-     * Retrieve url for last page
-     */
     #[\Override]
     public function getLastPageUrl(): string
     {

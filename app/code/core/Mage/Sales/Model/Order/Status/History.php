@@ -36,9 +36,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
         $this->_init('sales/order_status_history');
     }
 
-    /**
-     * Set order object
-     */
     public function setOrder(Mage_Sales_Model_Order $order): static
     {
         $this->_order = $order;
@@ -46,8 +43,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Get store id
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     public function getStoreId(): int
@@ -67,9 +62,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
         return $this->setData('is_customer_notified', $flag);
     }
 
-    /**
-     * Customer Notification Applicable check method
-     */
     public function isCustomerNotificationNotApplicable(): bool
     {
         return $this->getIsCustomerNotified() == self::CUSTOMER_NOTIFICATION_NOT_APPLICABLE;
@@ -83,9 +75,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
         return $this->_order;
     }
 
-    /**
-     * Retrieve status label
-     */
     public function getStatusLabel(): string
     {
         if ($this->getOrder()) {
@@ -95,8 +84,6 @@ class Mage_Sales_Model_Order_Status_History extends Mage_Sales_Model_Abstract
     }
 
     /**
-     * Get store object
-     *
      * @throws Mage_Core_Model_Store_Exception
      */
     #[\Override]

@@ -98,8 +98,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     }
 
     /**
-     * Adds summary
-     *
      * @param int|list<int>|null $storeId
      */
     public function addSummary(array|int|null $storeId): static
@@ -138,18 +136,12 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
         return $this;
     }
 
-    /**
-     * Adds store visibility
-     */
     public function addStoresVisibility(): static
     {
         $this->setFlag('add_stores_after', true);
         return $this;
     }
 
-    /**
-     * Adds store visibility
-     */
     protected function _addStoresVisibility(): static
     {
         $tagIds = $this->getColumnValues('tag_id');
@@ -180,8 +172,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
     }
 
     /**
-     * Adds field to filter
-     *
      * @param list<string>|string|null $field
      * @param int|string|SqlCondition|null $condition
      */
@@ -252,9 +242,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
         return $select;
     }
 
-    /**
-     * Add filter by store
-     */
     public function addStoreFilter(int $storeId, bool $allFilter = true): static
     {
         if (!$this->getFlag('store_filter')) {
@@ -301,9 +288,6 @@ class Mage_Tag_Model_Resource_Tag_Collection extends Mage_Core_Model_Resource_Db
         return $this;
     }
 
-    /**
-     * Adds filter by status
-     */
     public function addStatusFilter(int $status): static
     {
         $this->getSelect()->where('main_table.status = ?', $status);

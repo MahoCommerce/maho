@@ -30,9 +30,6 @@ class Mage_Sales_Model_Resource_Report_Collection_Abstract extends Mage_Reports_
         return $this;
     }
 
-    /**
-     * Apply order status filter
-     */
     protected function _applyOrderStatusFilter(): static
     {
         if (is_null($this->_orderStatus)) {

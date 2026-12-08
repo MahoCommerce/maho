@@ -53,8 +53,6 @@ class Mage_Sales_Model_Resource_Order_Status extends Mage_Core_Model_Resource_Db
     }
 
     /**
-     * Store labels getter
-     *
      * @return array<int, string> The label of the status for each store ID
      */
     public function getStoreLabels(Mage_Core_Model_Abstract $status): array

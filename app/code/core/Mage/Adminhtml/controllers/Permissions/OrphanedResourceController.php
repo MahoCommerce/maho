@@ -23,9 +23,6 @@ class Mage_Adminhtml_Permissions_OrphanedResourceController extends Mage_Adminht
         return $this;
     }
 
-    /**
-     * Index action
-     */
     #[Maho\Config\Route('/admin/permissions_orphanedresource/index')]
     public function indexAction(): void
     {
@@ -40,9 +37,6 @@ class Mage_Adminhtml_Permissions_OrphanedResourceController extends Mage_Adminht
             ->renderLayout();
     }
 
-    /**
-     * Mass delete action
-     */
     #[Maho\Config\Route('/admin/permissions_orphanedresource/massDelete')]
     public function massDeleteAction(): void
     {

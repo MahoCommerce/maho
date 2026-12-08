@@ -25,9 +25,6 @@ class Mage_Adminhtml_Block_Sales_Order_Totals_Item extends Mage_Adminhtml_Block_
         return $this;
     }
 
-    /**
-     * Initialize totals object
-     */
     public function initTotals(): static
     {
         /** @var Mage_Sales_Block_Order_Totals $parent */

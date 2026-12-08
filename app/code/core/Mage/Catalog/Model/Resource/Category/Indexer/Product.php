@@ -1115,9 +1115,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
         return $tmpTable;
     }
 
-    /**
-     * Retrieve temporary table of anchor categories
-     */
     protected function _getAnchorCategoriesTemporaryTable(): string
     {
         if ($this->useIdxTable()) {
@@ -1126,9 +1123,6 @@ class Mage_Catalog_Model_Resource_Category_Indexer_Product extends Mage_Index_Mo
         return $this->getTable('catalog/category_anchor_indexer_tmp');
     }
 
-    /**
-     * Retrieve temporary table of anchor categories products
-     */
     protected function _getAnchorCategoriesProductsTemporaryTable(): string
     {
         if ($this->useIdxTable()) {

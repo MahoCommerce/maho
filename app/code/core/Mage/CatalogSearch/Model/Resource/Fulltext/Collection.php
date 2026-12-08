@@ -114,9 +114,6 @@ class Mage_CatalogSearch_Model_Resource_Fulltext_Collection extends Mage_Catalog
         return array_map(intval(...), array_keys($this->_foundData));
     }
 
-    /**
-     * Resort found data by relevance
-     */
     protected function _resortFoundDataByRelevance(): static
     {
         if (is_array($this->_foundData)) {

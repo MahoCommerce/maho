@@ -34,9 +34,6 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      */
     protected ?int $_storeId = null;
 
-    /**
-     * Set a specified store ID value
-     */
     public function setStoreId(?int $store): static
     {
         $this->_storeId = $store;

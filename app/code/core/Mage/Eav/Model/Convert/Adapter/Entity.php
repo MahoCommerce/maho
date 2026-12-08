@@ -27,9 +27,6 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     /** @var list<array{alias: string, attribute: string, field: ?string, bind: string, cond: ?string, joinType: ?string}> */
     protected array $_joinField = [];
 
-    /**
-     * Retrieve store Id
-     */
     public function getStoreId(): ?int
     {
         if (is_null($this->_store)) {
@@ -294,8 +291,6 @@ class Mage_Eav_Model_Convert_Adapter_Entity extends Mage_Dataflow_Model_Convert_
     }
 
     /**
-     * Retrieve collection for load
-     *
      * @return Mage_Eav_Model_Entity_Collection_Abstract|false
      */
     protected function _getCollectionForLoad(?string $entityType): false|object

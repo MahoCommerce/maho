@@ -208,9 +208,6 @@ class Mage_ImportExport_Model_Export_Entity_Category extends Mage_ImportExport_M
         ];
     }
 
-    /**
-     * Export categories data.
-     */
     protected function _exportCategories(): void
     {
         /** @var Mage_Catalog_Model_Resource_Category_Collection $collection */
