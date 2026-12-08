@@ -10,12 +10,6 @@
 
 class Mage_Reports_Model_Resource_Review_Collection extends Mage_Review_Model_Resource_Review_Collection
 {
-    #[\Override]
-    protected function _construct(): void
-    {
-        $this->_init('review/review');
-    }
-
     /**
      * @return $this
      */

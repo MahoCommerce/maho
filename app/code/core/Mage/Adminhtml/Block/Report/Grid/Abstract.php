@@ -293,12 +293,13 @@ class Mage_Adminhtml_Block_Report_Grid_Abstract extends Mage_Adminhtml_Block_Wid
     /**
      * Add order status filter
      *
-     * @param \Maho\DataObject $filterData
-     * @return $this
+     * @param TCollection $collection
      */
-    protected function _addOrderStatusFilter(Mage_Sales_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
+    protected function _addOrderStatusFilter(Mage_Reports_Model_Resource_Report_Collection_Abstract $collection, ?Maho\DataObject $filterData): static
     {
-        $collection->addOrderStatusFilter($filterData->getData('order_statuses'));
+        if ($collection instanceof Mage_Sales_Model_Resource_Report_Collection_Abstract) {
+            $collection->addOrderStatusFilter($filterData?->getData('order_statuses'));
+        }
         return $this;
     }
 
