@@ -52,7 +52,16 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
         // read phase runs for the PUT; it has no {id} uri variable.
         if ($operationName === 'current' || $operationName === 'me_rest' || $operationName === 'update_profile') {
             $customerId = $this->getAuthenticatedCustomerId();
-            return $customerId ? $this->getItem($customerId) : null;
+            $customer = $customerId ? $this->customerService->getById($customerId) : null;
+            if ($customer === null) {
+                return null;
+            }
+            $dto = $this->mapToDto($customer);
+            // The processor of the PUT sets the pending email after its save
+            if ($operationName !== 'update_profile') {
+                $dto->pendingEmail = $this->customerService->getPendingEmail($customer);
+            }
+            return $dto;
         }
 
 
@@ -110,14 +119,6 @@ final class CustomerProvider extends \Maho\ApiPlatform\Provider
         return $value === null ? null : $this->normalizeBoundary($value, $isUpperBound);
     }
 
-    /**
-     * Get a single customer by ID
-     */
-    private function getItem(int $id): ?Customer
-    {
-        $mahoCustomer = $this->customerService->getById($id);
-        return $mahoCustomer ? $this->mapToDto($mahoCustomer) : null;
-    }
 
     /**
      * Get customer collection with pagination and search

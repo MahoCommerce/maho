@@ -13,6 +13,7 @@ namespace Mage\Customer\Api;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Maho\ApiPlatform\Exception\ValidationException;
 use Maho\ApiPlatform\Security\ApiUser;
 use Maho\ApiPlatform\Service\StoreContext;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -100,6 +101,9 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         if ($operationName === 'create_from_order') {
             return $this->createAccountFromOrder($context);
         }
+        if ($operationName === 'confirm_email_change') {
+            return $this->confirmEmailChange($context);
+        }
 
         // Handle REST POST /customers (create customer / registration)
         if ($operation instanceof Post && !in_array($operationName, ['change_password', 'forgot_password_rest', 'reset_password_rest', 'create_from_order'])) {
@@ -115,6 +119,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             'changePassword' => $this->changePasswordGraphQl($context),
             'forgotPassword' => $this->forgotPassword($context),
             'resetPassword' => $this->resetPassword($context),
+            'confirmEmailChange' => $this->confirmEmailChange($context),
             default => $data instanceof Customer ? $data : new Customer(),
         };
     }
@@ -133,6 +138,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             lastName: $data->lastname,
             email: $data->email !== '' ? $data->email : null,
             profile: $this->extractProfileFields($data),
+            currentPassword: $data->currentPassword,
         );
     }
 
@@ -257,7 +263,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         // creation — log it and continue. A force-confirmed (privileged) create has no pending
         // confirmation key, so it gets the welcome email even on confirmation-required stores.
         try {
-            $emailType = $customer->isConfirmationRequired() && $customer->getConfirmation() ? 'confirmation' : 'registered';
+            $emailType = $customer->getConfirmation() ? 'confirmation' : 'registered';
             $customer->sendNewAccountEmail($emailType, '', $storeId);
         } catch (\Exception $e) {
             \Mage::logException($e);
@@ -333,7 +339,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         // is never emailed (the templates don't render it anyway); the customer sets their own via
         // password reset. A mail failure must not fail the already-created account.
         try {
-            $emailType = $customer->isConfirmationRequired() ? 'confirmation' : 'registered';
+            $emailType = $customer->getConfirmation() ? 'confirmation' : 'registered';
             $customer->sendNewAccountEmail($emailType, '', $storeId);
         } catch (\Exception $e) {
             \Mage::logException($e);
@@ -404,6 +410,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             firstName: $args['firstName'] ?? null,
             lastName: $args['lastName'] ?? null,
             email: $args['email'] ?? null,
+            currentPassword: $args['currentPassword'] ?? null,
         );
     }
 
@@ -427,7 +434,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
      *                                      value clears the attribute, an absent key is untouched
      */
     private function doUpdateProfile(?string $firstName, ?string $lastName, #[\SensitiveParameter]
-        ?string $email, array $profile = []): Customer
+        ?string $email, array $profile = [], #[\SensitiveParameter]
+        ?string $currentPassword = null): Customer
     {
         $customerId = $this->getAuthenticatedCustomerId();
         if (!$customerId) {
@@ -452,9 +460,23 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
             $customer->setData($field, $value);
         }
 
-        $customer = $this->customerService->save($customer);
+        // The API asks the current password for a new email only, and checks it when the client sends it
+        $dto = Customer::fromModel($this->customerService->updateAccount($customer, $currentPassword, requirePassword: false));
+        $dto->pendingEmail = $this->customerService->getPendingEmail($customer);
+        return $dto;
+    }
 
-        return Customer::fromModel($customer);
+    /**
+     * Change the email of a customer with the token of the confirmation link. The client has no token of the customer.
+     */
+    private function confirmEmailChange(array $context): Customer
+    {
+        $token = $context['args']['input']['token'] ?? null;
+        if (!is_string($token) || $token === '') {
+            throw ValidationException::requiredField('token');
+        }
+        $this->customerService->confirmEmailChange($token);
+        return new Customer();
     }
 
     /**

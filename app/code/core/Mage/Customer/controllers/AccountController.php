@@ -362,9 +362,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     protected function _successProcessRegistration(Mage_Customer_Model_Customer $customer)
     {
         $session = $this->_getSession();
-        $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
 
-        if ($customer->isConfirmationRequired()) {
+        if ($customer->getConfirmation()) {
             $app = $this->_getApp();
             $store = $app->getStore();
             $customer->sendNewAccountEmail(
@@ -382,18 +381,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                     $customerHelper->getEmailConfirmationUrl($customer->getEmail()),
                 ),
             );
-            $url = $this->_getUrl('*/*/index', ['_secure' => true]);
-        } elseif ($magicLinkMode === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD) {
-            // Passwordless mode: send magic link email instead of logging in
-            try {
-                $customer->sendMagicLinkEmail();
-                $session->addSuccess($this->__(
-                    'Thank you for registering! We have sent you an email with a login link to %s.',
-                    $customer->getEmail(),
-                ));
-            } catch (Exception) {
-                $session->addError($this->__('Registration successful, but we could not send the login link. Please use the login page.'));
-            }
             $url = $this->_getUrl('*/*/index', ['_secure' => true]);
         } else {
             $session->setRememberMe((bool) $this->getRequest()->getPost('remember_me'))
@@ -470,7 +457,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
             if ($magicLinkMode === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD) {
                 // Generate a secure random password
-                $randomPassword = Mage::helper('core')->getRandomString(32);
+                $randomPassword = $customer->generatePassword(32);
                 $customer->setPassword($randomPassword);
                 $customer->setPasswordConfirmation($randomPassword);
             } else {
@@ -1018,8 +1005,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 throw new Exception($this->__('Invalid or expired login link.'));
             }
 
-            /** @var Mage_Customer_Model_Customer $customer */
-            $customer = $customerCollection->getFirstItem();
+            // A collection item has no value IDs, so its save cannot delete the confirmation key
+            $customer = Mage::getModel('customer/customer')->load((int) $customerCollection->getFirstItem()->getId());
 
             // Validate token
             if (!$customer->validateMagicLinkToken($token) || $customer->isMagicLinkTokenExpired()) {
@@ -1034,7 +1021,21 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
             // Token consumed: identity is proven, so clear it now regardless of the 2FA outcome
             $customer->clearMagicLinkToken();
+            // The link proves the email. The person who chose the password of a pending account did not prove it.
+            $isPending = (bool) $customer->getConfirmation();
+            if ($isPending) {
+                $customer->setPassword($customer->generatePassword(32));
+                $customer->setConfirmation(null);
+            }
             $customer->save();
+            if ($isPending) {
+                $customer->setIsJustConfirmed(true);
+                try {
+                    $customer->sendNewAccountEmail('confirmed', '', (int) $customer->getStoreId());
+                } catch (Exception $e) {
+                    Mage::logException($e);
+                }
+            }
 
             // Customers who opted into 2FA must still clear it before the session is logged in
             if ($this->_getSession()->shouldChallengeTwofa($customer)) {
@@ -1152,104 +1153,102 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     #[Maho\Config\Route('/customer/account/editPost', name: 'customer.account.editPost', methods: ['POST'])]
     public function editPostAction()
     {
-        if ($this->getRequest()->isPost()) {
-            $customer = $this->_getSession()->getCustomer();
-            $customer->setOldEmail($customer->getEmail());
-            $customerForm = Mage::getModel('customer/form');
-            $customerForm->setFormCode('customer_account_edit')
-                ->setEntity($customer);
+        if (!$this->getRequest()->isPost()) {
+            $this->_redirect('*/*/edit');
+            return;
+        }
 
-            $customerData = $customerForm->extractData($this->getRequest());
+        $session = $this->_getSession();
+        $customer = $session->getCustomer();
+        $customerForm = Mage::getModel('customer/form');
+        $customerForm->setFormCode('customer_account_edit')->setEntity($customer);
+        $customerData = $customerForm->extractData($this->getRequest());
 
+        $errors = $customerForm->validateData($customerData);
+        if ($errors === true) {
             $errors = [];
-            $customerErrors = $customerForm->validateData($customerData);
-            if ($customerErrors !== true) {
-                $errors = array_merge($customerErrors, $errors);
-            } else {
-                $customerForm->compactData($customerData);
-
-                // Skip password validation in no-password mode
-                $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
-                if ($magicLinkMode !== Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD) {
-                    if (!$customer->validatePassword($this->getRequest()->getPost('current_password'))) {
-                        $errors[] = $this->__('Invalid current password');
-                    }
+            $customerForm->compactData($customerData);
+            if ($this->getRequest()->getParam('change_password')) {
+                $newPassword = (string) $this->getRequest()->getPost('password');
+                if ($newPassword === '') {
+                    $errors[] = $this->__('New password field cannot be empty.');
                 }
-
-                // If email change was requested then set flag
-                $isChangeEmail = $customer->getOldEmail() !== $customer->getEmail();
-                $customer->setIsChangeEmail($isChangeEmail);
-
-                // If password change was requested then add it to common validation scheme
-                $customer->setIsChangePassword($this->getRequest()->getParam('change_password'));
-
-                if ($customer->getIsChangePassword()) {
-                    $newPass    = $this->getRequest()->getPost('password');
-                    $confPass   = $this->getRequest()->getPost('confirmation');
-
-                    if (strlen($newPass)) {
-                        /**
-                         * Set entered password and its confirmation - they
-                         * will be validated later to match each other and be of right length
-                         */
-                        $customer->setPassword($newPass);
-                        $customer->setPasswordConfirmation($confPass);
-
-                        // Invalidate reset password token when user changes password
-                        $customer->setRpToken(null);
-                        $customer->setRpTokenCreatedAt(null);
-                        $customer->setRpCustomerId(null);
-                    } else {
-                        $errors[] = $this->__('New password field cannot be empty.');
-                    }
-                }
-
-                // Validate account and compose list of errors if any
-                $customerErrors = $customer->validate();
-                if (is_array($customerErrors)) {
-                    $errors = array_merge($errors, $customerErrors);
-                }
-            }
-
-            if (!empty($errors)) {
-                $this->_getSession()->setCustomerFormData($this->getRequest()->getPost());
-                foreach ($errors as $message) {
-                    $this->_getSession()->addError($message);
-                }
-                $this->_redirect('*/*/edit');
-                return $this;
-            }
-
-            try {
-                $customer->cleanPasswordsValidationData();
-                $customer->setPasswordCreatedAt(time());
-
-                // Reset all password reset tokens if all data was sufficient and correct on email change
-                if ($customer->getIsChangeEmail()) {
-                    $customer->setRpToken(null);
-                    $customer->setRpTokenCreatedAt(null);
-                }
-
-                $customer->save();
-                $this->_getSession()->setCustomer($customer)
-                    ->addSuccess($this->__('The account information has been saved.'));
-
-                if ($customer->getIsChangeEmail() || $customer->getIsChangePassword()) {
-                    $customer->sendChangedPasswordOrEmail();
-                }
-
-                $this->_redirect('customer/account');
-                return;
-            } catch (Mage_Core_Exception $e) {
-                $this->_getSession()->setCustomerFormData($this->getRequest()->getPost())
-                    ->addError($e->getMessage());
-            } catch (Exception $e) {
-                $this->_getSession()->setCustomerFormData($this->getRequest()->getPost())
-                    ->addException($e, $this->__('Cannot save the customer.'));
+                $customer->setPassword($newPassword)
+                    ->setPasswordConfirmation((string) $this->getRequest()->getPost('confirmation'));
             }
         }
 
+        try {
+            if ($errors === []) {
+                $newEmail = (string) $customer->getEmail();
+                Mage::getService('customer/customer')->updateAccount($customer, (string) $this->getRequest()->getPost('current_password'), requirePassword: true);
+                $session->setCustomer($customer)->addSuccess($newEmail === $customer->getEmail()
+                    ? $this->__('The account information has been saved.')
+                    : $this->__('We sent a link to %s. Your email changes when you open the link.', $newEmail));
+                $this->_redirect('customer/account');
+                return;
+            }
+            foreach ($errors as $message) {
+                $session->addError($message);
+            }
+        } catch (Mage_Core_Exception_Input $e) {
+            foreach ($e->getErrors() as $error) {
+                $session->addError($error['message']);
+            }
+        } catch (Mage_Core_Exception $e) {
+            $session->addError($e->getMessage());
+        } catch (Throwable $e) {
+            Mage::logException($e);
+            $session->addError($this->__('Cannot save the customer.'));
+        }
+        $session->setCustomerFormData($this->getRequest()->getPost());
         $this->_redirect('*/*/edit');
+    }
+
+    /**
+     * Show the new email of the link in the confirmation email, with a button that confirms it. A GET request
+     * changes nothing, so that a mail scanner that opens the link does not confirm the change.
+     */
+    #[Maho\Config\Route('/customer/account/confirmEmail', name: 'customer.account.confirmEmail', methods: ['GET'])]
+    public function confirmEmailAction(): void
+    {
+        $token = (string) $this->getRequest()->getParam('token');
+        try {
+            $email = Mage::getService('customer/customer')->getEmailByChangeToken($token);
+        } catch (Mage_Core_Exception $e) {
+            $this->_getSession()->addError($e->getMessage());
+            $this->_redirect('*/*/login');
+            return;
+        }
+        $this->loadLayout();
+        $block = $this->getLayout()->getBlock('customerConfirmEmail');
+        if ($block) {
+            $block->setData('new_email', $email)->setData('token', $token);
+        }
+        $this->_initLayoutMessages('customer/session');
+        $this->renderLayout();
+    }
+
+    /**
+     * Change the email to the new email of the link. A visitor who is not logged in can do it too.
+     */
+    #[Maho\Config\Route('/customer/account/confirmEmailPost', name: 'customer.account.confirmEmailPost', methods: ['POST'])]
+    public function confirmEmailPostAction(): void
+    {
+        $session = $this->_getSession();
+        try {
+            $customer = Mage::getService('customer/customer')->confirmEmailChange((string) $this->getRequest()->getPost('token'));
+        } catch (Mage_Core_Exception $e) {
+            $session->addError($e->getMessage());
+            $this->_redirect('*/*/login');
+            return;
+        }
+        // The change ends the sessions of the customer, so the customer logs in again with the new email
+        if ($session->isLoggedIn() && (int) $session->getCustomerId() === (int) $customer->getId()) {
+            $session->logout()->regenerateSessionId();
+        }
+        $session->addSuccess($this->__('We changed the email of your account. Log in with the new email.'));
+        $this->_redirect('*/*/login');
     }
 
     /**

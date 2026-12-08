@@ -203,14 +203,6 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
                         </email_identity>
-                        <confirm translate="label">
-                            <label>Require Emails Confirmation</label>
-                            <frontend_type>boolean</frontend_type>
-                            <sort_order>90</sort_order>
-                            <show_in_default>1</show_in_default>
-                            <show_in_website>1</show_in_website>
-                            <show_in_store>0</show_in_store>
-                        </confirm>
                         <email_confirmation_template translate="label">
                             <label>Confirmation Link Email</label>
                             <frontend_type>select</frontend_type>
@@ -265,6 +257,16 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
                         </password_or_email_template>
+                        <email_change_template translate="label comment">
+                            <label>Confirm New Email Template</label>
+                            <comment>The email with the link that confirms a new email. The store sends it to the new email each time a customer changes the email of the account.</comment>
+                            <frontend_type>select</frontend_type>
+                            <source_model>adminhtml/system_config_source_email_template</source_model>
+                            <sort_order>30</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                        </email_change_template>
                     </fields>
                 </changed_account>
                 <password translate="label">
@@ -745,6 +747,15 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_store>1</show_in_store>
                             <validate>validate-digits validate-zero-or-greater</validate>
                         </forgot_password>
+                        <confirmation_link translate="label comment" module="customer">
+                            <label>Account confirmation email</label>
+                            <comment>Per IP address and per email address. Counts each request to send the confirmation link again. Default 3 per hour. 0 to disable.</comment>
+                            <sort_order>155</sort_order>
+                            <show_in_default>1</show_in_default>
+                            <show_in_website>1</show_in_website>
+                            <show_in_store>1</show_in_store>
+                            <validate>validate-digits validate-zero-or-greater</validate>
+                        </confirmation_link>
                         <reset_password translate="label comment" module="customer">
                             <label>Reset password</label>
                             <comment>Per client. Counts only a rejected password reset link, account confirmation key or magic login link. Default 10 per hour. 0 to disable.</comment>

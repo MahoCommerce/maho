@@ -36,12 +36,14 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public const XML_PATH_FORGOT_EMAIL_TEMPLATE = 'customer/password/forgot_email_template';
     public const XML_PATH_FORGOT_EMAIL_IDENTITY = 'customer/password/forgot_email_identity';
     public const XML_PATH_DEFAULT_EMAIL_DOMAIN         = 'customer/create_account/email_domain';
+    /** @deprecated The store no longer reads this setting: each new account waits for the confirmation link */
     public const XML_PATH_IS_CONFIRM                   = 'customer/create_account/confirm';
     public const XML_PATH_CONFIRM_EMAIL_TEMPLATE       = 'customer/create_account/email_confirmation_template';
     public const XML_PATH_CONFIRMED_EMAIL_TEMPLATE     = 'customer/create_account/email_confirmed_template';
     public const XML_PATH_GENERATE_HUMAN_FRIENDLY_ID   = 'customer/create_account/generate_human_friendly_id';
     public const XML_PATH_CHANGED_PASSWORD_OR_EMAIL_TEMPLATE = 'customer/changed_account/password_or_email_template';
     public const XML_PATH_CHANGED_PASSWORD_OR_EMAIL_IDENTITY = 'customer/changed_account/password_or_email_identity';
+    public const XML_PATH_EMAIL_CHANGE_TEMPLATE = 'customer/changed_account/email_change_template';
     public const XML_PATH_PASSWORD_LINK_ACCOUNT_NEW_EMAIL_TEMPLATE = 'customer/password_link/account_new_email_template';
     public const XML_PATH_PASSWORD_LINK_EMAIL_TEMPLATE = 'customer/password_link/email_template';
     public const XML_PATH_PASSWORD_LINK_EMAIL_IDENTITY = 'customer/password_link/email_identity';
@@ -149,13 +151,6 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     protected $_cacheTag = self::CACHE_TAG;
 
     /**
-     * Confirmation requirement flag
-     *
-     * @var bool
-     */
-    private static $_isConfirmationRequired;
-
-    /**
      * The reset password link token that this instance issued. The store keeps only its hash in rp_token, so this
      * instance keeps the token for the email that carries the link.
      */
@@ -191,7 +186,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function authenticate($login, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
     {
         $this->loadByEmail($login);
-        if ($this->getConfirmation() && $this->isConfirmationRequired()) {
+        if ($this->getConfirmation()) {
             throw Mage::exception(
                 'Mage_Core',
                 Mage::helper('customer')->__('This account is not confirmed.'),
@@ -700,21 +695,16 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Check if accounts confirmation is required in config
+     * Return true when a new account must wait for the confirmation link. The link is the only proof that the
+     * customer owns the email, and other flows trust the email of the account. Staff and sign-in providers confirm
+     * the account at the save with setForceConfirmed().
      *
+     * @deprecated Each new account waits for the confirmation link: check getConfirmation() instead
      * @return bool
      */
     public function isConfirmationRequired()
     {
-        if ($this->canSkipConfirmation()) {
-            return false;
-        }
-        if (self::$_isConfirmationRequired === null) {
-            $storeId = $this->getStoreId() ?: null;
-            self::$_isConfirmationRequired = Mage::getStoreConfigFlag(self::XML_PATH_IS_CONFIRM, $storeId);
-        }
-
-        return self::$_isConfirmationRequired;
+        return !$this->canSkipConfirmation();
     }
 
     /**
@@ -769,6 +759,36 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
             ['customer' => $this],
             $storeId,
             $this->getOldEmail(),
+        );
+
+        return $this;
+    }
+
+    /**
+     * Send the link that confirms the new email $newEmail to $newEmail. $token is the plain token of the link, which
+     * works for $hours hours.
+     *
+     * @return $this
+     */
+    public function sendEmailChangeConfirmation(
+        string $newEmail,
+        #[\SensitiveParameter]
+        string $token,
+        int $hours,
+    ): static {
+        $storeId = $this->getStoreId() ?: $this->_getWebsiteStoreId();
+        $linkUrl = Mage::app()->getStore($storeId)->getUrl('customer/account/confirmEmail', [
+            '_secure' => true,
+            '_nosid' => true,
+            '_query' => ['token' => $token],
+        ]);
+
+        $this->_sendEmailTemplate(
+            self::XML_PATH_EMAIL_CHANGE_TEMPLATE,
+            self::XML_PATH_CHANGED_PASSWORD_OR_EMAIL_IDENTITY,
+            ['customer' => $this, 'new_email' => $newEmail, 'link_url' => $linkUrl, 'link_hours' => $hours],
+            $storeId,
+            $newEmail,
         );
 
         return $this;
@@ -1592,6 +1612,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Check whether confirmation may be skipped when registering using certain email address
      *
+     * @deprecated No core code sets skip_confirmation_if_email
      * @return bool
      */
     public function canSkipConfirmation()

@@ -76,8 +76,16 @@ class Maho_SocialLogin_Service_Identity
             $this->assertUsable($customer);
             // The provider proved ownership of this address, which is exactly what a
             // pending email confirmation would prove; clear it so login can proceed.
+            // The person who chose the password of a pending account did not prove the address
             if ($customer->getConfirmation()) {
+                $customer->setPassword($customer->generatePassword(32));
                 $customer->setConfirmation(null)->save();
+                $customer->setIsJustConfirmed(true);
+                try {
+                    $customer->sendNewAccountEmail('confirmed', '', (int) $customer->getStoreId());
+                } catch (Throwable $e) {
+                    Mage::logException($e);
+                }
             }
             $this->createLink($customer, $websiteId, $provider, $claims);
             Mage::log(
@@ -175,7 +183,7 @@ class Maho_SocialLogin_Service_Identity
         $customer->setFirstname($firstname !== '' ? $firstname : 'Customer');
         $customer->setLastname($lastname !== '' ? $lastname : '.');
         $customer->getGroupId();
-        $customer->setPassword(Mage::helper('core')->getRandomString(32));
+        $customer->setPassword($customer->generatePassword(32));
         // The provider verified the email; without this the resource model still
         // generates a confirmation key and the new account cannot log in
         $customer->setForceConfirmed();

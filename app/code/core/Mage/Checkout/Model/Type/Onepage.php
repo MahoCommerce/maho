@@ -648,7 +648,7 @@ class Mage_Checkout_Model_Type_Onepage
     protected function _involveNewCustomer()
     {
         $customer = $this->getQuote()->getCustomer();
-        if ($customer->isConfirmationRequired()) {
+        if ($customer->getConfirmation()) {
             $customer->sendNewAccountEmail('confirmation', '', $this->getQuote()->getStoreId());
             $url = Mage::helper('customer')->getEmailConfirmationUrl($customer->getEmail());
             $this->getCustomerSession()->addSuccess(
