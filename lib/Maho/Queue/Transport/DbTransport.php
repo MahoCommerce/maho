@@ -81,6 +81,9 @@ final class DbTransport implements TransportInterface, QueueReceiverInterface, L
 
         $messageIdStamp = $envelope->last(TransportMessageIdStamp::class);
         $redeliveryStamp = $envelope->last(RedeliveryStamp::class);
+        if (($messageIdStamp !== null && $redeliveryStamp !== null) || $envelope->last(SentToFailureTransportStamp::class) !== null) {
+            $this->assertIdle();
+        }
         // A failure-transport send carries both stamps too, but its id belongs to the origin transport: insert, not update.
         if ($messageIdStamp !== null && $redeliveryStamp !== null
             && $envelope->last(SentToFailureTransportStamp::class) === null) {
@@ -169,6 +172,7 @@ final class DbTransport implements TransportInterface, QueueReceiverInterface, L
     #[\Override]
     public function ack(Envelope $envelope): void
     {
+        $this->assertIdle();
         $where = $this->ownershipWhere($envelope);
         if ($this->completedRetentionDays > 0) {
             $now = \Mage_Core_Model_Locale::nowUtc();
@@ -186,6 +190,7 @@ final class DbTransport implements TransportInterface, QueueReceiverInterface, L
     #[\Override]
     public function reject(Envelope $envelope): void
     {
+        $this->assertIdle();
         $now = \Mage_Core_Model_Locale::nowUtc();
         // A row the retry listener already re-queued in place stays pending.
         $this->adapter->update($this->table, [
@@ -347,6 +352,7 @@ final class DbTransport implements TransportInterface, QueueReceiverInterface, L
      */
     private function claimNext(?array $queues): array
     {
+        $this->assertIdle();
         $now = \Mage_Core_Model_Locale::nowUtc();
 
         for ($attempt = 0; $attempt < 5; $attempt++) {
@@ -385,6 +391,13 @@ final class DbTransport implements TransportInterface, QueueReceiverInterface, L
         }
 
         return [];
+    }
+
+    private function assertIdle(): void
+    {
+        if ($this->adapter->getTransactionLevel() > 0) {
+            throw new TransportException('A worker cannot change message status inside a database transaction');
+        }
     }
 
     /**
