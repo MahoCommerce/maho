@@ -80,6 +80,12 @@ class Maho_SocialLogin_Service_Identity
             if ($customer->getConfirmation()) {
                 $customer->setPassword($customer->generatePassword(32));
                 $customer->setConfirmation(null)->save();
+                $customer->setIsJustConfirmed(true);
+                try {
+                    $customer->sendNewAccountEmail('confirmed', '', (int) $customer->getStoreId());
+                } catch (Throwable $e) {
+                    Mage::logException($e);
+                }
             }
             $this->createLink($customer, $websiteId, $provider, $claims);
             Mage::log(

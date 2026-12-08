@@ -186,7 +186,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     public function authenticate($login, #[\SensitiveParameter] $password, #[\SensitiveParameter] ?string $twofaVerificationCode = null)
     {
         $this->loadByEmail($login);
-        if ($this->getConfirmation() && $this->isConfirmationRequired()) {
+        if ($this->getConfirmation()) {
             throw Mage::exception(
                 'Mage_Core',
                 Mage::helper('customer')->__('This account is not confirmed.'),
@@ -699,6 +699,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
      * customer owns the email, and other flows trust the email of the account. Staff and sign-in providers confirm
      * the account at the save with setForceConfirmed().
      *
+     * @deprecated Each new account waits for the confirmation link: check getConfirmation() instead
      * @return bool
      */
     public function isConfirmationRequired()
@@ -1611,6 +1612,7 @@ class Mage_Customer_Model_Customer extends Mage_Core_Model_Abstract
     /**
      * Check whether confirmation may be skipped when registering using certain email address
      *
+     * @deprecated No core code sets skip_confirmation_if_email
      * @return bool
      */
     public function canSkipConfirmation()

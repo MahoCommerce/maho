@@ -508,6 +508,7 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     /**
      * Check is confirmation required
      *
+     * @deprecated Each new account waits for the confirmation link: check getConfirmation() of the customer instead
      * @return bool
      */
     public function isConfirmationRequired()

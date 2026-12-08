@@ -1022,11 +1022,20 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             // Token consumed: identity is proven, so clear it now regardless of the 2FA outcome
             $customer->clearMagicLinkToken();
             // The link proves the email. The person who chose the password of a pending account did not prove it.
-            if ($customer->getConfirmation()) {
+            $isPending = (bool) $customer->getConfirmation();
+            if ($isPending) {
                 $customer->setPassword($customer->generatePassword(32));
                 $customer->setConfirmation(null);
             }
             $customer->save();
+            if ($isPending) {
+                $customer->setIsJustConfirmed(true);
+                try {
+                    $customer->sendNewAccountEmail('confirmed', '', (int) $customer->getStoreId());
+                } catch (Exception $e) {
+                    Mage::logException($e);
+                }
+            }
 
             // Customers who opted into 2FA must still clear it before the session is logged in
             if ($this->_getSession()->shouldChallengeTwofa($customer)) {
@@ -1203,17 +1212,10 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     #[Maho\Config\Route('/customer/account/confirmEmail', name: 'customer.account.confirmEmail', methods: ['GET'])]
     public function confirmEmailAction(): void
     {
-        $limiter = $this->_getTokenRateLimiter();
-        if ($limiter->tooManyAttempts()) {
-            $this->_getSession()->addError($this->__('Too many attempts. Please try again later.'));
-            $this->_redirect('*/*/login');
-            return;
-        }
         $token = (string) $this->getRequest()->getParam('token');
         try {
             $email = Mage::getService('customer/customer')->getEmailByChangeToken($token);
         } catch (Mage_Core_Exception $e) {
-            $limiter->hit();
             $this->_getSession()->addError($e->getMessage());
             $this->_redirect('*/*/login');
             return;
@@ -1234,20 +1236,9 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     public function confirmEmailPostAction(): void
     {
         $session = $this->_getSession();
-        $limiter = $this->_getTokenRateLimiter();
-        if ($limiter->tooManyAttempts()) {
-            $session->addError($this->__('Too many attempts. Please try again later.'));
-            $this->_redirect('*/*/login');
-            return;
-        }
         try {
             $customer = Mage::getService('customer/customer')->confirmEmailChange((string) $this->getRequest()->getPost('token'));
-        } catch (Mage_Core_Exception_Conflict $e) {
-            $session->addError($e->getMessage());
-            $this->_redirect('*/*/login');
-            return;
         } catch (Mage_Core_Exception $e) {
-            $limiter->hit();
             $session->addError($e->getMessage());
             $this->_redirect('*/*/login');
             return;

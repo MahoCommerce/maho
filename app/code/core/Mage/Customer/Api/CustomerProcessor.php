@@ -13,6 +13,7 @@ namespace Mage\Customer\Api;
 use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Maho\ApiPlatform\Exception\ValidationException;
 use Maho\ApiPlatform\Security\ApiUser;
 use Maho\ApiPlatform\Service\StoreContext;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -262,7 +263,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         // creation — log it and continue. A force-confirmed (privileged) create has no pending
         // confirmation key, so it gets the welcome email even on confirmation-required stores.
         try {
-            $emailType = $customer->isConfirmationRequired() && $customer->getConfirmation() ? 'confirmation' : 'registered';
+            $emailType = $customer->getConfirmation() ? 'confirmation' : 'registered';
             $customer->sendNewAccountEmail($emailType, '', $storeId);
         } catch (\Exception $e) {
             \Mage::logException($e);
@@ -338,7 +339,7 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
         // is never emailed (the templates don't render it anyway); the customer sets their own via
         // password reset. A mail failure must not fail the already-created account.
         try {
-            $emailType = $customer->isConfirmationRequired() ? 'confirmation' : 'registered';
+            $emailType = $customer->getConfirmation() ? 'confirmation' : 'registered';
             $customer->sendNewAccountEmail($emailType, '', $storeId);
         } catch (\Exception $e) {
             \Mage::logException($e);
@@ -472,9 +473,8 @@ final class CustomerProcessor extends \Maho\ApiPlatform\Processor
     {
         $token = $context['args']['input']['token'] ?? null;
         if (!is_string($token) || $token === '') {
-            throw new UnprocessableEntityHttpException('Token is required');
+            throw ValidationException::requiredField('token');
         }
-        $this->checkRateLimitByIp('email_change_confirm', 'reset_password', 3600);
         $this->customerService->confirmEmailChange($token);
         return new Customer();
     }
