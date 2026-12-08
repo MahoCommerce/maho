@@ -506,7 +506,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-<<<<<<< HEAD
      * Check is confirmation required
      *
      * @return bool
@@ -517,8 +516,6 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-=======
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
      * Retrieve confirmation URL for Email
      *
      * @param string $email
@@ -1108,8 +1105,10 @@ class Mage_Customer_Helper_Data extends Mage_Core_Helper_Abstract
 
     /**
      * Check if customer is eligible for guest order association
+     *
+     * @param int|null $storeId not used: each store requires the confirmation link
      */
-    public function isCustomerEligibleForGuestOrderAssociation(?Mage_Customer_Model_Customer $customer = null): bool
+    public function isCustomerEligibleForGuestOrderAssociation(?Mage_Customer_Model_Customer $customer = null, ?int $storeId = null): bool
     {
         if (!$customer) {
             $customer = Mage::getSingleton('customer/session')->getCustomer();

@@ -118,7 +118,7 @@ class CustomerCreate extends BaseMahoCommand
             return Command::INVALID;
         }
 
-        $customer->setPassword($password)->save();
+        $customer->setPassword($password)->setForceConfirmed()->save();
 
         if (!$customer->getId()) {
             $io->writeln('<error>Unable to create customer</error>');

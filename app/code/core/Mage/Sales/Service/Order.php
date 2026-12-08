@@ -228,27 +228,10 @@ class Mage_Sales_Service_Order
             return null;
         }
 
-<<<<<<< HEAD
         // Verify access token matches
         $storedToken = $order->getData('guest_access_token');
         if (!$storedToken || !hash_equals($storedToken, $accessToken)) {
             return null;
-=======
-        return $customer->getId() ? null : Mage::helper('sales/accountToken')->generate((int) $order->getId(), $email);
-    }
-
-    /**
-     * Give $customer each guest order of the store $storeId that has the email of the customer, and return the number
-     * of orders. The email is the only proof that the orders are of the customer, so a customer who has not confirmed
-     * the email gets no order.
-     *
-     * @throws Mage_Core_Exception_Forbidden when the customer must confirm the email first
-     */
-    public function assignGuestOrders(\Mage_Customer_Model_Customer $customer, int $storeId): int
-    {
-        if (!Mage::helper('customer')->isCustomerEligibleForGuestOrderAssociation($customer)) {
-            throw new Mage_Core_Exception_Forbidden(Mage::helper('sales')->__('Please confirm your email address before associating guest orders.'));
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
         }
 
         return $order;

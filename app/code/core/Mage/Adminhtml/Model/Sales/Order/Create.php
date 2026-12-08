@@ -1472,7 +1472,8 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
                     ->setStore($store)
                     ->setDefaultBilling(null)
                     ->setDefaultShipping(null)
-                    ->setPassword($customer->generatePassword());
+                    ->setPassword($customer->generatePassword())
+                    ->setForceConfirmed();
                 $this->_setCustomerData($customer);
             }
 
@@ -1517,6 +1518,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             $customerBillingAddress = $this->getBillingAddress()->exportCustomerAddress();
             $customer->addData($customerBillingAddress->getData())
                 ->setPassword($customer->generatePassword())
+                ->setForceConfirmed()
                 ->setStore($store);
             $customer->setEmail($this->_getNewCustomerEmail($customer));
             $this->_setCustomerData($customer);

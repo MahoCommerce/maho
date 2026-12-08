@@ -51,34 +51,6 @@ class Mage_Customer_Model_Resource_Customer extends Mage_Eav_Model_Entity_Abstra
             throw Mage::exception('Mage_Customer', Mage::helper('customer')->__('Customer email is required'));
         }
 
-<<<<<<< HEAD
-=======
-        $this->assertEmailNotInUse($customer);
-
-        // set confirmation key logic
-        if ($customer->getForceConfirmed()) {
-            $customer->setConfirmation(null);
-        } elseif (!$customer->getId()) {
-            // The link proves the email, which other flows trust. Staff and sign-in providers confirm with setForceConfirmed().
-            $customer->setConfirmation($customer->getRandomConfirmationKey());
-        }
-        // remove customer confirmation key from database, if empty
-        if (!$customer->getConfirmation()) {
-            $customer->setConfirmation(null);
-        }
-
-        return $this;
-    }
-
-    /**
-     * Refuse the email of $customer when another customer uses it, in the same website when the accounts are
-     * for each website.
-     *
-     * @throws Mage_Core_Exception_Conflict
-     */
-    public function assertEmailNotInUse(Mage_Customer_Model_Customer $customer): void
-    {
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
         $adapter = $this->_getWriteAdapter();
         $bind    = ['email' => $customer->getEmail()];
 

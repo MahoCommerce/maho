@@ -150,3 +150,17 @@ it('opens the reset form with the token of a reset link and refuses the stored h
     dispatchAccountAction('resetPassword', ['id' => $this->customer->getId(), 'token' => $token]);
     expect($session->getData(Mage_Customer_AccountController::TOKEN_SESSION_NAME))->toBe($token);
 });
+
+it('confirms a pending account at a magic link login, and replaces the password that nobody proved the email for', function () {
+    Mage::app()->getStore()->setConfig('customer/login/magic_link_enabled', '1');
+    $this->customer->setConfirmation($this->customer->getRandomConfirmationKey())->save();
+    $token = $this->customer->generateMagicLinkToken();
+    $this->customer->changeResetPasswordLinkToken($token);
+
+    dispatchAccountAction('magicLinkLogin', ['token' => $token]);
+
+    $reloaded = Mage::getModel('customer/customer')->load($this->customer->getId());
+    expect((int) Mage::getSingleton('customer/session')->getCustomerId())->toBe((int) $this->customer->getId())
+        ->and($reloaded->getConfirmation())->toBeNull()
+        ->and($reloaded->validatePassword('Password123!'))->toBeFalse();
+});

@@ -131,7 +131,7 @@ class CustomerUserProvider implements UserProviderInterface
                 return null;
             }
 
-            if ($customer->getConfirmation()) {
+            if ($customer->getConfirmation() && $customer->isConfirmationRequired()) {
                 return null;
             }
 

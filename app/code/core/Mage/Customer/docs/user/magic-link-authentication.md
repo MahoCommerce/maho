@@ -55,7 +55,7 @@ Pure passwordless authentication:
 
 - Login form only shows email field - no password field
 - Registration form hides password fields
-- Account edit form hides password management, and the store refuses a new password
+- Account edit form hides password management
 - New accounts are created with auto-generated secure passwords
 - Users receive the confirmation email to complete registration
 - Recommended for maximum simplicity and security

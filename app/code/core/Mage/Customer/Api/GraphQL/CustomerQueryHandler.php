@@ -110,6 +110,8 @@ class CustomerQueryHandler
         // Generate random password (customer can reset via email)
         $password = \Mage::helper('core')->getRandomString(12);
         $customer->setPassword($password);
+        // Staff creates the customer, so the account needs no confirmation link
+        $customer->setForceConfirmed();
 
         try {
             $customer->save();

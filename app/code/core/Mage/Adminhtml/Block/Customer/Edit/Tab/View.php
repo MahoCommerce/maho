@@ -144,7 +144,10 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_View extends Mage_Adminhtml_Block_T
         if (!$this->_customer->getConfirmation()) {
             return Mage::helper('customer')->__('Confirmed');
         }
-        return Mage::helper('customer')->__('Not confirmed, cannot login');
+        if ($this->_customer->isConfirmationRequired()) {
+            return Mage::helper('customer')->__('Not confirmed, cannot login');
+        }
+        return Mage::helper('customer')->__('Not confirmed, can login');
     }
 
     public function getCreatedInStore()

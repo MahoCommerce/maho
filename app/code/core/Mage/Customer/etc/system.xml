@@ -203,17 +203,6 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
                         </email_identity>
-<<<<<<< HEAD
-                        <confirm translate="label">
-                            <label>Require Emails Confirmation</label>
-                            <frontend_type>boolean</frontend_type>
-                            <sort_order>90</sort_order>
-                            <show_in_default>1</show_in_default>
-                            <show_in_website>1</show_in_website>
-                            <show_in_store>0</show_in_store>
-                        </confirm>
-=======
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
                         <email_confirmation_template translate="label">
                             <label>Confirmation Link Email</label>
                             <frontend_type>select</frontend_type>
@@ -268,19 +257,6 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
                         </password_or_email_template>
-<<<<<<< HEAD
-=======
-                        <email_change_template translate="label comment">
-                            <label>Confirm New Email Template</label>
-                            <comment>The email with the link that confirms a new email. The store sends it to the new email each time a customer changes the email of the account.</comment>
-                            <frontend_type>select</frontend_type>
-                            <source_model>adminhtml/system_config_source_email_template</source_model>
-                            <sort_order>30</sort_order>
-                            <show_in_default>1</show_in_default>
-                            <show_in_website>1</show_in_website>
-                            <show_in_store>1</show_in_store>
-                        </email_change_template>
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
                     </fields>
                 </changed_account>
                 <password translate="label">

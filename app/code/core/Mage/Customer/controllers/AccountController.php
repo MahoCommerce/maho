@@ -363,8 +363,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
     {
         $session = $this->_getSession();
 
-<<<<<<< HEAD
-        if ($customer->isConfirmationRequired()) {
+        if ($customer->getConfirmation()) {
             $app = $this->_getApp();
             $store = $app->getStore();
             $customer->sendNewAccountEmail(
@@ -373,9 +372,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 $store->getId(),
                 $this->getRequest()->getPost('password'),
             );
-=======
-        if ($customer->getConfirmation()) {
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
             /** @var Mage_Customer_Helper_Data $customerHelper */
             $customerHelper = Mage::helper('customer');
             $session->addSuccess(
@@ -386,21 +382,6 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
                 ),
             );
             $url = $this->_getUrl('*/*/index', ['_secure' => true]);
-<<<<<<< HEAD
-        } elseif ($magicLinkMode === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD) {
-            // Passwordless mode: send magic link email instead of logging in
-            try {
-                $customer->sendMagicLinkEmail();
-                $session->addSuccess($this->__(
-                    'Thank you for registering! We have sent you an email with a login link to %s.',
-                    $customer->getEmail(),
-                ));
-            } catch (Exception) {
-                $session->addError($this->__('Registration successful, but we could not send the login link. Please use the login page.'));
-            }
-            $url = $this->_getUrl('*/*/index', ['_secure' => true]);
-=======
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
         } else {
             $session->setRememberMe((bool) $this->getRequest()->getPost('remember_me'))
                     ->setCustomerAsLoggedIn($customer);
@@ -476,7 +457,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
             $magicLinkMode = Mage::helper('customer')->getMagicLinkRegistrationMode();
             if ($magicLinkMode === Mage_Customer_Model_Config_Registrationmode::MODE_NO_PASSWORD) {
                 // Generate a secure random password
-                $randomPassword = Mage::helper('core')->getRandomString(32);
+                $randomPassword = $customer->generatePassword(32);
                 $customer->setPassword($randomPassword);
                 $customer->setPasswordConfirmation($randomPassword);
             } else {
@@ -1040,6 +1021,7 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
 
             // Token consumed: identity is proven, so clear it now regardless of the 2FA outcome
             $customer->clearMagicLinkToken();
+            $customer->confirmBySignIn();
             $customer->save();
 
             // Customers who opted into 2FA must still clear it before the session is logged in

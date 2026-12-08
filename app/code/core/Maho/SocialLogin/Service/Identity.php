@@ -76,13 +76,9 @@ class Maho_SocialLogin_Service_Identity
             $this->assertUsable($customer);
             // The provider proved ownership of this address, which is exactly what a
             // pending email confirmation would prove; clear it so login can proceed.
-<<<<<<< HEAD
             if ($customer->getConfirmation()) {
-                $customer->setConfirmation(null)->save();
+                $customer->confirmBySignIn()->save();
             }
-=======
-            $this->getAuthentication()->confirmBySignIn($customer);
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
             $this->createLink($customer, $websiteId, $provider, $claims);
             Mage::log(
                 "Auto-linked {$provider} identity to customer {$customer->getId()} by verified email",
@@ -172,7 +168,6 @@ class Maho_SocialLogin_Service_Identity
         $firstname = $claims['given_name'] ?? trim((string) ($nameHints['firstname'] ?? ''));
         $lastname = $claims['family_name'] ?? trim((string) ($nameHints['lastname'] ?? ''));
 
-<<<<<<< HEAD
         $customer = Mage::getModel('customer/customer');
         $customer->setWebsiteId((int) $store->getWebsiteId());
         $customer->setStore($store);
@@ -180,22 +175,11 @@ class Maho_SocialLogin_Service_Identity
         $customer->setFirstname($firstname !== '' ? $firstname : 'Customer');
         $customer->setLastname($lastname !== '' ? $lastname : '.');
         $customer->getGroupId();
-        $customer->setPassword(Mage::helper('core')->getRandomString(32));
+        $customer->setPassword($customer->generatePassword(32));
         // The provider verified the email; without this the resource model still
         // generates a confirmation key and the new account cannot log in
         $customer->setForceConfirmed();
         $customer->save();
-=======
-        $customer = Mage::getModel('customer/customer')
-            ->setEmail($claims['email'])
-            ->setFirstname($firstname !== '' ? $firstname : 'Customer')
-            ->setLastname($lastname !== '' ? $lastname : '.')
-            // The provider verified the email, so the account needs no confirmation
-            ->setForceConfirmed()
-            // The customer fills the required profile fields after the sign-up, see finish()
-            ->setDeferRequiredProfile();
-        $customer->setPassword($customer->generatePassword(32));
->>>>>>> 3c2e0979 (Fixed customers registering with, or changing to, an email that they do not own: the confirmation link is now always required (#2119))
 
         try {
             $customer->sendNewAccountEmail('registered', '', $storeId);
