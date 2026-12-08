@@ -35,6 +35,10 @@ abstract class Mage_Customer_Model_Api2_Customer_Rest extends Mage_Customer_Mode
             $data['confirmation'] = Mage::helper('customer')->prepareApiConfirmationForWrite($customer, $data['confirmation']);
         }
         $customer->setData($data);
+        // Staff creates the customer, so the account waits for a confirmation link only when the client asks for it
+        if (!$customer->getConfirmation()) {
+            $customer->setForceConfirmed();
+        }
 
         try {
             $customer->save();
