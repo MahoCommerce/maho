@@ -41,6 +41,13 @@ it('keeps null, arrays and values that do not fit the parameter', function () {
     expect(ArgumentCoercer::coerce($callback, ['Home', null, [1], 'abc']))->toBe(['Home', null, [1], 'abc']);
 });
 
+it('converts an object with __toString for a string parameter, as an empty layout node', function () {
+    $callback = [new ArgumentCoercerTarget(), 'call'];
+    $node = new SimpleXMLElement('<params/>');
+
+    expect(ArgumentCoercer::coerce($callback, [$node]))->toBe(['']);
+});
+
 it('leaves the arguments of a magic method as they are', function () {
     expect(ArgumentCoercer::coerce([new ArgumentCoercerTarget(), 'setPosition'], ['10']))->toBe(['10']);
 });

@@ -60,7 +60,7 @@ final class ArgumentCoercer
      */
     public static function coerceValue(mixed $value, ?ReflectionType $type): mixed
     {
-        if ($type === null || $value === null || !is_scalar($value)) {
+        if ($type === null || $value === null || (!is_scalar($value) && !$value instanceof \Stringable)) {
             return $value;
         }
         $names = [];
@@ -75,6 +75,17 @@ final class ArgumentCoercer
         }
         if (isset($names['true']) || isset($names['false'])) {
             $names['bool'] = true;
+        }
+        if ($value instanceof \Stringable) {
+            if (isset($names['object'])) {
+                return $value;
+            }
+            foreach (array_keys($names) as $name) {
+                if ($value instanceof $name) {
+                    return $value;
+                }
+            }
+            return isset($names['string']) ? (string) $value : $value;
         }
         $kind = get_debug_type($value);
         if (isset($names[$kind])) {
