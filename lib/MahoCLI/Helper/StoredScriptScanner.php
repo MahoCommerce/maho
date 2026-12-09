@@ -30,12 +30,17 @@ class StoredScriptScanner
     public const int BATCH_SIZE = 1000;
 
     /**
-     * A value that does not match cannot hold a finding, so it skips the HTML parser. Keep the
-     * element names equal to SCRIPT_ELEMENTS. An entity can hide a letter of a scheme, so any
-     * numeric entity matches.
+     * A value that matches neither pattern cannot hold a finding, so it skips the HTML parser. Keep the
+     * element names equal to SCRIPT_ELEMENTS.
      */
     private const string CANDIDATE_PATTERN = '/<(?:script|iframe|frame|object|embed|applet|base|meta|link)\b'
-        . '|[\s\/"\']on[a-z]+\s*=|script\s*(?::|&)|&(?:#|colon;|tab;|newline;)/i';
+        . '|[\s\/"\']on[a-z]+\s*=/i';
+
+    /**
+     * Applies to the value without control characters and spaces, which the browser removes from a URL.
+     * An entity can hide a letter of a scheme, so any numeric entity matches.
+     */
+    private const string CANDIDATE_URL_PATTERN = '/script(?::|&)|&(?:#|colon;|tab;|newline;)/i';
 
     /**
      * List the script elements, the event handler attributes and the script URLs in $html.
@@ -45,15 +50,23 @@ class StoredScriptScanner
     public static function findInHtml(?string $html): array
     {
         $html = (string) $html;
-        if (!str_contains($html, '<') || !preg_match(self::CANDIDATE_PATTERN, $html)) {
+        if (!str_contains($html, '<')
+            || (!preg_match(self::CANDIDATE_PATTERN, $html)
+                && !preg_match(self::CANDIDATE_URL_PATTERN, (string) preg_replace('/[\x00-\x20]+/', '', $html)))
+        ) {
             return [];
         }
 
-        $root = \Dom\HTMLDocument::createEmpty()->createElement('body');
-        $root->innerHTML = mb_scrub($html, 'UTF-8');
+        // A whole document, not a fragment: the browser moves the attributes of a <body> or an <html> tag in
+        // the content to the tags of the page, and a fragment parse drops them
+        $document = \Dom\HTMLDocument::createFromString(
+            '<!DOCTYPE html><html><head></head><body>' . mb_scrub($html, 'UTF-8') . '</body></html>',
+            LIBXML_NOERROR,
+            'UTF-8',
+        );
 
         $found = [];
-        foreach ($root->querySelectorAll('*') as $element) {
+        foreach ($document->querySelectorAll('*') as $element) {
             $tag = strtolower($element->localName);
             if (in_array($tag, self::SCRIPT_ELEMENTS, true)) {
                 $found["<{$tag}>"] = true;
@@ -143,26 +156,29 @@ class StoredScriptScanner
         $layout = self::findInLayoutXml(...);
 
         $sources = [
-            ['cms_block', 'block_id', 'identifier', 'content', self::SEVERITY_ERROR, $html, null],
-            ['cms_page', 'page_id', 'identifier', 'content', self::SEVERITY_ERROR, $html, null],
-            ['cms_page', 'page_id', 'identifier', 'layout_update_xml', self::SEVERITY_WARNING, $layout, null],
-            ['cms_page', 'page_id', 'identifier', 'custom_layout_update_xml', self::SEVERITY_WARNING, $layout, null],
-            ['checkout_agreement', 'agreement_id', 'name', 'content', self::SEVERITY_ERROR, $html, 'is_html = 1'],
-            ['checkout_agreement', 'agreement_id', 'name', 'checkbox_text', self::SEVERITY_ERROR, $html, 'is_html = 1'],
-            ['blog_post_entity', 'entity_id', 'url_key', 'content', self::SEVERITY_ERROR, $html, null],
-            ['blog_post_entity', 'entity_id', 'url_key', 'short_content', self::SEVERITY_ERROR, $html, null],
-            ['widget_instance', 'instance_id', 'title', 'widget_parameters', self::SEVERITY_WARNING, self::findInJson(...), null],
-            ['core_layout_update', 'layout_update_id', 'handle', 'xml', self::SEVERITY_WARNING, $layout, null],
+            ['cms_block', 'block_id', 'identifier', 'content', self::SEVERITY_ERROR, $html, null, true],
+            ['cms_page', 'page_id', 'identifier', 'content', self::SEVERITY_ERROR, $html, null, true],
+            ['cms_page', 'page_id', 'identifier', 'layout_update_xml', self::SEVERITY_WARNING, $layout, null, true],
+            ['cms_page', 'page_id', 'identifier', 'custom_layout_update_xml', self::SEVERITY_WARNING, $layout, null, true],
+            ['checkout_agreement', 'agreement_id', 'name', 'content', self::SEVERITY_ERROR, $html, 'is_html = 1', true],
+            ['checkout_agreement', 'agreement_id', 'name', 'checkbox_text', self::SEVERITY_ERROR, $html, 'is_html = 1', true],
+            ['blog_post_entity', 'entity_id', 'url_key', 'content', self::SEVERITY_ERROR, $html, null, true],
+            ['blog_post_entity', 'entity_id', 'url_key', 'short_content', self::SEVERITY_ERROR, $html, null, true],
+            // JSON can escape "<" as \u003c, so every row is read. A store has few widgets.
+            ['widget_instance', 'instance_id', 'title', 'widget_parameters', self::SEVERITY_WARNING, self::findInJson(...), null, false],
+            ['core_layout_update', 'layout_update_id', 'handle', 'xml', self::SEVERITY_WARNING, $layout, null, true],
         ];
 
-        foreach ($sources as [$table, $idColumn, $nameColumn, $column, $severity, $finder, $condition]) {
+        foreach ($sources as [$table, $idColumn, $nameColumn, $column, $severity, $finder, $condition, $needsBracket]) {
             $tableName = $resource->getTableName($table);
             if (!$read->isTableExists($tableName)) {
                 continue;
             }
             $select = $read->select()
-                ->from($tableName, [$idColumn, $nameColumn, $column])
-                ->where("{$column} LIKE ?", '%<%');
+                ->from($tableName, [$idColumn, $nameColumn, $column]);
+            if ($needsBracket) {
+                $select->where("{$column} LIKE ?", '%<%');
+            }
             if ($condition !== null) {
                 $select->where($condition);
             }

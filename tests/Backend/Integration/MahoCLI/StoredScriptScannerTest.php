@@ -50,6 +50,13 @@ it('reports a sanitized field as an error and a field that keeps scripts as a wa
         'value' => '<img src=x onerror="alert(1)">',
     ]);
     $configId = (int) $write->lastInsertId($configTable);
+    $widgetTable = $resource->getTableName('widget_instance');
+    $write->insert($widgetTable, [
+        'instance_type' => 'cms/widget_block', 'package_theme' => 'base/default', 'title' => 'Escaped',
+        'store_ids' => '0', 'sort_order' => 0,
+        'widget_parameters' => '{"html":"\\u003Cscript\\u003Ealert(1)\\u003C/script\\u003E"}',
+    ]);
+    $widgetId = (int) $write->lastInsertId($widgetTable);
 
     try {
         $findings = StoredScriptScanner::scan();
@@ -64,7 +71,13 @@ it('reports a sanitized field as an error and a field that keeps scripts as a wa
         expect($config)->not->toBeNull()
             ->and($config['severity'])->toBe(StoredScriptScanner::SEVERITY_WARNING)
             ->and($config['found'])->toBe(['onerror on <img>']);
+
+        $widget = storedScriptFinding($findings, "widget_instance #{$widgetId} ");
+        expect($widget)->not->toBeNull()
+            ->and($widget['severity'])->toBe(StoredScriptScanner::SEVERITY_WARNING)
+            ->and($widget['found'])->toBe(['<script>']);
     } finally {
+        $write->delete($widgetTable, ['instance_id = ?' => $widgetId]);
         $write->delete($blockTable, ['block_id IN (?)' => [$blockId, $cleanId]]);
         $write->delete($configTable, ['config_id = ?' => $configId]);
     }
