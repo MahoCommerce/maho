@@ -29,6 +29,7 @@ it('finds a script in HTML, whatever the case or the encoding', function (string
     'javascript url with a named colon' => ['<a href="javascript&colon;alert(1)">x</a>', ['javascript: in href on <a>']],
     'javascript url with a literal tab' => ["<a href=\"javascr\tipt:alert(1)\">x</a>", ['javascript: in href on <a>']],
     'javascript url with a literal new line' => ["<a href=\"java\nscript:alert(1)\">x</a>", ['javascript: in href on <a>']],
+    'javascript url with a literal carriage return' => ["<a href=\"javas\rcript:alert(1)\">x</a>", ['javascript: in href on <a>']],
     'handler on a body tag in the content' => ['<p>x</p><body onload=alert(1)>', ['onload on <body>']],
     'javascript url in xlink' => ['<svg><a xlink:href="javascript:alert(1)"><text>x</text></a></svg>', ['javascript: in xlink:href on <a>']],
 ]);
