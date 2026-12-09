@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_CatalogController extends Mage_Rss_Controller_Abstract
 {
     #[Maho\Config\Route('/rss/catalog/new', name: 'rss.catalog.new', methods: ['GET'])]
@@ -41,7 +43,7 @@ class Mage_Rss_CatalogController extends Mage_Rss_Controller_Abstract
     public function tagAction(): void
     {
         if ($this->isFeedEnable('catalog/tag')) {
-            $tagName = urldecode($this->getRequest()->getParam('tagName'));
+            $tagName = urldecode((string) $this->getRequest()->getParam('tagName'));
             $tagModel = Mage::getModel('tag/tag');
             $tagModel->loadByName($tagName);
             if ($tagModel->getId() && $tagModel->getStatus() == $tagModel->getApprovedStatus()) {
@@ -88,7 +90,7 @@ class Mage_Rss_CatalogController extends Mage_Rss_Controller_Abstract
     #[\Override]
     public function preDispatch(): static
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if ($action == 'notifystock' && $this->isFeedEnable('catalog/notifystock')) {
             $this->_currentArea = Mage_Core_Model_App_Area::AREA_ADMINHTML;
             Mage::helper('rss')->authAdmin('catalog/products');

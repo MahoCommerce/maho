@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 class Mage_Customer_Model_Entity_Address_Attribute_Source_Country extends Mage_Customer_Model_Resource_Address_Attribute_Source_Country
 {
     /**

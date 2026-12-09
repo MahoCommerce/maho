@@ -8,6 +8,8 @@
  * @package Mage_Sitemap
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -61,7 +63,7 @@ class Mage_Sitemap_Model_Resource_Catalog_Category extends Mage_Sitemap_Model_Re
     #[\Override]
     protected function _getEntityUrl(array $row, \Maho\DataObject $entity): string
     {
-        return empty($row['request_path']) ? 'catalog/category/view/id/' . $entity->getId() : $row['request_path'];
+        return empty($row['request_path']) ? 'catalog/category/view/id/' . $entity->getId() : (string) $row['request_path'];
     }
 
     /**

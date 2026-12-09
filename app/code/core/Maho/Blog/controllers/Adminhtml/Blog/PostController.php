@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 class Maho_Blog_Adminhtml_Blog_PostController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'cms/blog/posts';

@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -118,7 +120,7 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      */
     protected function _prepareFileForPath(?string $file): string
     {
-        return str_replace('/', DS, $file);
+        return str_replace('/', DS, (string) $file);
     }
 
     /**
@@ -126,7 +128,7 @@ class Mage_Downloadable_Helper_File extends Mage_Core_Helper_Abstract
      */
     public function getFileFromPathFile(?string $pathFile): string
     {
-        return substr($pathFile, strrpos($this->_prepareFileForPath($pathFile), DS) + 1);
+        return substr((string) $pathFile, strrpos($this->_prepareFileForPath($pathFile), DS) + 1);
     }
 
     /**

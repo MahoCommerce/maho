@@ -8,6 +8,8 @@
  * @package Mage_AdminNotification
  */
 
+declare(strict_types=1);
+
 class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 {
     public const string XML_FEED_URL_PATH     = 'system/adminnotification/feed_url';
@@ -20,7 +22,10 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     public function getFeedUrl(): ?string
     {
-        $this->_feedUrl ??= Mage::getStoreConfig(self::XML_FEED_URL_PATH);
+        if ($this->_feedUrl === null) {
+            $feedUrl = Mage::getStoreConfig(self::XML_FEED_URL_PATH);
+            $this->_feedUrl = $feedUrl === null ? null : (string) $feedUrl;
+        }
         return $this->_feedUrl;
     }
 
@@ -63,7 +68,7 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
      */
     public function getDate(string $rssDate): string
     {
-        return gmdate(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT, strtotime($rssDate));
+        return gmdate(Maho\Db\Adapter\Pdo\Mysql::TIMESTAMP_FORMAT, (int) strtotime($rssDate));
     }
 
     /**
@@ -116,13 +121,6 @@ class Mage_AdminNotification_Model_Feed extends Mage_Core_Model_Abstract
 
     public function getFeedXml(): SimpleXMLElement
     {
-        try {
-            $data = $this->getFeedData();
-            $xml  = new SimpleXMLElement($data);
-        } catch (Exception) {
-            $xml  = new SimpleXMLElement('<?xml version="1.0" encoding="utf-8" ?><feed />');
-        }
-
-        return $xml;
+        return $this->getFeedData() ?: new SimpleXMLElement('<?xml version="1.0" encoding="utf-8" ?><feed />');
     }
 }

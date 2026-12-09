@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 /**
  * Directory Country Resource Collection
  *
@@ -46,7 +48,8 @@ class Mage_Directory_Model_Resource_Country_Collection extends Mage_Core_Model_R
 
     protected function _getStoreConfig(string $path, int|string|null $store = null): ?string
     {
-        return Mage::getStoreConfig($path, $store);
+        $value = Mage::getStoreConfig($path, $store);
+        return $value === null ? null : (string) $value;
     }
 
     /**

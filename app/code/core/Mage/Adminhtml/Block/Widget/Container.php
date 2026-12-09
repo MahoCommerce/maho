@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * The settings of a button of a container, with the attributes of the button and these keys.
  * - onclick, on_click: the JavaScript of the click

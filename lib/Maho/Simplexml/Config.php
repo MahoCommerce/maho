@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Simplexml;
 
 use InvalidArgumentException;
@@ -272,7 +274,7 @@ class Config
             $this->_saveCache($this->getCacheChecksum(), $this->getCacheChecksumId(), $tags, $this->getCacheLifetime());
         }
 
-        $xmlString = $this->getXmlString();
+        $xmlString = (string) $this->getXmlString();
         $this->_saveCache($xmlString, $this->getCacheId(), $tags, $this->getCacheLifetime());
 
         $this->setCacheSaved(true);
@@ -321,7 +323,7 @@ class Config
      */
     public function loadFile(string|false $filePath): bool|static
     {
-        if (!strlen($filePath)) {
+        if ($filePath === false || $filePath === '') {
             return false;
         }
 
@@ -330,15 +332,16 @@ class Config
          * 3rd party modules we will alternatively use Maho::findFile()
          */
         if (!is_readable($filePath)) {
-            $filePath = Maho::findFile($filePath);
+            $filePath = (string) Maho::findFile($filePath);
             if (!is_readable($filePath)) {
                 //throw new Exception('Can not read xml file '.$filePath);
                 return false;
             }
         }
 
-        $fileData = file_get_contents($filePath);
+        $fileData = (string) file_get_contents($filePath);
         if (strlen($fileData) == 0) {
+
             return true;
         }
 

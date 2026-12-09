@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Class Mage_Adminhtml_Block_Checkout_Agreement_Grid
  *
@@ -118,7 +120,7 @@ class Mage_Adminhtml_Block_Checkout_Agreement_Grid extends Mage_Adminhtml_Block_
     protected function _filterStoreCondition(Mage_Checkout_Model_Resource_Agreement_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
     {
         if ($value = $column->getFilter()->getValue()) {
-            $collection->addStoreFilter($value);
+            $collection->addStoreFilter((int) $value);
         }
     }
 

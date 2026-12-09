@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Backend_Locale extends Mage_Core_Model_Config_Data
 {
     /**
@@ -39,14 +41,15 @@ class Mage_Adminhtml_Model_System_Config_Backend_Locale extends Mage_Core_Model_
             ->getCollection()
             ->addPathFilter('currency/options');
 
-        $values     = explode(',', $this->getValue());
+        $values     = explode(',', (string) $this->getValue());
         $exceptions = [];
 
         foreach ($collection as $data) {
             $match = false;
             $scopeName = Mage::helper('adminhtml')->__('Default scope');
 
-            if (preg_match('/(base|default)$/', $data->getPath(), $match)) {
+            if (preg_match('/(base|default)$/', (string) $data->getPath(), $match)) {
+
                 if (!in_array($data->getValue(), $values)) {
                     $currencyName = $data->getValue();
                     if ($match[1] == 'base') {

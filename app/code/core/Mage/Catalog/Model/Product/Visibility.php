@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Product_Visibility extends \Maho\DataObject
 {
     public const int VISIBILITY_NOT_VISIBLE    = 1;

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Customer_Edit_Tab_Account extends Mage_Adminhtml_Block_Widget_Form
 {
     /**
@@ -111,12 +113,12 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Account extends Mage_Adminhtml_Bloc
             $helper = $this->helper('customer');
             $prefixOptions = $helper->getNamePrefixOptions($customerStoreId);
             if (!empty($prefixOptions)) {
-                $fieldset->removeField($prefixElement->getId());
+                $fieldset->removeField((string) $prefixElement->getId());
                 $prefixField = $fieldset->addField(
-                    $prefixElement->getId(),
+                    (string) $prefixElement->getId(),
                     'select',
                     $prefixElement->getData(),
-                    $form->getElement('group_id')->getId(),
+                    (string) $form->getElement('group_id')->getId(),
                 );
                 $prefixField->setValues($prefixOptions);
                 if ($customer->getId()) {
@@ -131,12 +133,12 @@ class Mage_Adminhtml_Block_Customer_Edit_Tab_Account extends Mage_Adminhtml_Bloc
             $helper = $this->helper('customer');
             $suffixOptions = $helper->getNameSuffixOptions($customerStoreId);
             if (!empty($suffixOptions)) {
-                $fieldset->removeField($suffixElement->getId());
+                $fieldset->removeField((string) $suffixElement->getId());
                 $suffixField = $fieldset->addField(
-                    $suffixElement->getId(),
+                    (string) $suffixElement->getId(),
                     'select',
                     $suffixElement->getData(),
-                    $form->getElement('lastname')->getId(),
+                    (string) $form->getElement('lastname')->getId(),
                 );
                 $suffixField->setValues($suffixOptions);
                 if ($customer->getId()) {

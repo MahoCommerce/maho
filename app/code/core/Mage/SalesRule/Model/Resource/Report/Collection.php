@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 class Mage_SalesRule_Model_Resource_Report_Collection extends Mage_Sales_Model_Resource_Report_Collection_Abstract
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of \Maho\DataObject = \Maho\DataObject
  * @extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract<TModel>
@@ -60,8 +62,10 @@ class Mage_Eav_Model_Entity_Attribute_Backend_Datetime extends Mage_Eav_Model_En
             return $date->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
         }
 
+        $date = (string) $date;
+
         // Handle MySQL zero dates and invalid dates
-        if (is_string($date) && preg_match('/^0000-00-00/', $date)) {
+        if (preg_match('/^0000-00-00/', $date)) {
             return null;
         }
 

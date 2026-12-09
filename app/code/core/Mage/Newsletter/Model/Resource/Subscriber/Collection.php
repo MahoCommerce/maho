@@ -8,6 +8,8 @@
  * @package Mage_Newsletter
  */
 
+declare(strict_types=1);
+
 class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**
@@ -113,7 +115,7 @@ class Mage_Newsletter_Model_Resource_Subscriber_Collection extends Mage_Core_Mod
     public function addSubscriberTypeField(): static
     {
         $this->getSelect()
-            ->columns(['type' => new Maho\Db\Expr($this->_getMappedField('type'))]);
+            ->columns(['type' => new Maho\Db\Expr((string) $this->_getMappedField('type'))]);
         return $this;
     }
 

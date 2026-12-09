@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 {
     /**
@@ -65,7 +67,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
             $this->_ajaxRedirectResponse();
             return true;
         }
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if (Mage::getSingleton('checkout/session')->getCartWasUpdated(true)
             && !in_array($action, ['index', 'progress'])
         ) {
@@ -320,7 +322,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
         if ($this->getRequest()->isPost()) {
             $method = $this->getRequest()->getPost('method');
-            $result = $this->getOnepage()->saveCheckoutMethod($method);
+            $result = $this->getOnepage()->saveCheckoutMethod(is_string($method) ? $method : null);
             $this->_prepareDataJSON($result);
         }
     }
@@ -339,7 +341,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
             $data = $this->getRequest()->getPost('billing', []);
             $customerAddressId = (int) $this->getRequest()->getPost('billing_address_id', 0);
 
-            if (isset($data['email'])) {
+            if (is_string($data['email'] ?? null)) {
                 $data['email'] = trim($data['email']);
             }
             $result = $this->getOnepage()->saveBilling($data, $customerAddressId);
@@ -476,7 +478,7 @@ class Mage_Checkout_OnepageController extends Mage_Checkout_Controller_Action
 
         if ($this->getRequest()->isPost()) {
             $data = $this->getRequest()->getPost('shipping_method', '');
-            $result = $this->getOnepage()->saveShippingMethod($data);
+            $result = $this->getOnepage()->saveShippingMethod(is_string($data) ? $data : null);
             // $result will contain error data if shipping method is empty
             if (!$result) {
                 Mage::dispatchEvent(

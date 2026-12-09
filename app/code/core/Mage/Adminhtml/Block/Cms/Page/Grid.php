@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Cms_Page_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
     public function __construct()
@@ -112,7 +114,7 @@ class Mage_Adminhtml_Block_Cms_Page_Grid extends Mage_Adminhtml_Block_Widget_Gri
     protected function _filterStoreCondition(Mage_Cms_Model_Resource_Page_Collection $collection, Mage_Adminhtml_Block_Widget_Grid_Column $column): void
     {
         if ($value = $column->getFilter()->getValue()) {
-            $collection->addStoreFilter($value);
+            $collection->addStoreFilter((int) $value);
         }
     }
 

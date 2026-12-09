@@ -7,6 +7,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 class Mage_Reports_Model_Observer
 {
     /**

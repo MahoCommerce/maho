@@ -8,6 +8,8 @@
  * @package Mage_Shipping
  */
 
+declare(strict_types=1);
+
 class Mage_Shipping_TrackingController extends Mage_Core_Controller_Front_Action
 {
     #[Maho\Config\Route('/shipping/tracking/ajax', name: 'shipping.tracking.ajax')]
@@ -52,7 +54,7 @@ class Mage_Shipping_TrackingController extends Mage_Core_Controller_Front_Action
             $this->norouteAction();
             return;
         }
-        $shippingInfoModel = Mage::getModel('shipping/info')->loadByHash($this->getRequest()->getParam('hash', ''));
+        $shippingInfoModel = Mage::getModel('shipping/info')->loadByHash((string) $this->getRequest()->getParam('hash', ''));
         Mage::register('current_shipping_info', $shippingInfoModel);
         if (count($shippingInfoModel->getTrackingInfo()) == 0) {
             $limiter->hit();

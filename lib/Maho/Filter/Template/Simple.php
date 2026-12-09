@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Filter\Template;
 
 use Maho\DataObject;
@@ -54,7 +56,8 @@ class Simple extends DataObject
         return preg_replace_callback(
             '#' . $this->_startTag . '(.*?)' . $this->_endTag . '#',
             $this->_filterDataItem(...),
-            $value,
+            (string) $value,
         );
+
     }
 }

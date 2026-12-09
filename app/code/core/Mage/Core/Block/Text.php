@@ -20,7 +20,8 @@ class Mage_Core_Block_Text extends Mage_Core_Block_Abstract
 
     public function getText(): ?string
     {
-        return $this->getData('text');
+        $value = $this->getData('text');
+        return $value === null ? null : (string) $value;
     }
 
     public function addText(string $text, bool $before = false): void

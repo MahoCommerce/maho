@@ -6,6 +6,8 @@
  * @package Mage_Cron
  */
 
+declare(strict_types=1);
+
 use Maho\Job\StepState;
 
 class Mage_Cron_Adminhtml_System_Tools_CronjobsController extends Mage_Adminhtml_Controller_Action
@@ -205,7 +207,7 @@ class Mage_Cron_Adminhtml_System_Tools_CronjobsController extends Mage_Adminhtml
     public function toggleAction(): void
     {
         $jobCode = $this->getRequest()->getParam('job_code');
-        if (!$jobCode) {
+        if (!$jobCode || !is_string($jobCode)) {
             Mage::getSingleton('adminhtml/session')->addError($this->__('No job code specified.'));
             $this->_redirect('*/*/index');
             return;

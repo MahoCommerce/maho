@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 /**
  * The data that the search index keeps for a product: the values of each attribute by attribute code. A value
  * is one value, or the values of the product and of its children by product ID.
@@ -113,7 +115,10 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getQueryText(): string
     {
-        $this->_queryText ??= $this->_cleanQueryText($this->_getRequest()->getParam($this->getQueryParamName()));
+        if ($this->_queryText === null) {
+            $text = $this->_getRequest()->getParam($this->getQueryParamName());
+            $this->_queryText = $this->_cleanQueryText(is_string($text) || is_array($text) ? $text : null);
+        }
         return $this->_queryText;
     }
 
@@ -142,7 +147,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
         }
         /** @var Mage_Core_Helper_String $stringHelper */
         $stringHelper = Mage::helper('core/string');
-        $text = $stringHelper->cleanString(trim((string) $text));
+        $text = (string) $stringHelper->cleanString(trim((string) $text));
 
         // No search needs 4-byte characters such as emoji. Before ./maho migrate, the
         // utf8mb3 query column also refuses them, and the failed insert shows an error page.
@@ -153,7 +158,7 @@ class Mage_CatalogSearch_Helper_Data extends Mage_Core_Helper_Abstract
 
         $maxQueryLength = $this->getMaxQueryLength();
         if ($maxQueryLength !== null && $stringHelper->strlen($text) > $maxQueryLength) {
-            $text = $stringHelper->substr($text, 0, $maxQueryLength);
+            $text = (string) $stringHelper->substr($text, 0, $maxQueryLength);
             $this->_isMaxLength = true;
         }
         return $text;

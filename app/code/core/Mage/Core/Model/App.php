@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * Application model
  *
@@ -592,7 +594,7 @@ class Mage_Core_Model_App
             if ($store->getWebsite()->getDefaultStore()->getId() == $store->getId()) {
                 $this->getCookie()->delete(Mage_Core_Model_Store::COOKIE_NAME);
             } else {
-                $this->getCookie()->set(Mage_Core_Model_Store::COOKIE_NAME, $this->_currentStore, true);
+                $this->getCookie()->set(Mage_Core_Model_Store::COOKIE_NAME, (string) $this->_currentStore, true);
             }
         }
         return $this;
@@ -1174,7 +1176,7 @@ class Mage_Core_Model_App
     {
         if (session_module_name() == 'files') {
             $dir = session_save_path();
-            mageDelTree($dir);
+            mageDelTree((string) $dir);
         }
         return $this;
     }
@@ -1210,7 +1212,7 @@ class Mage_Core_Model_App
         if (Mage::isInstalled()) {
             $offloaderHeader = strtoupper(trim((string) Mage::getConfig()->getNode(Mage_Core_Model_Store::XML_PATH_OFFLOADER_HEADER, 'default')));
             if ($offloaderHeader) {
-                $offloaderHeader = preg_replace('/[^A-Z]+/', '_', $offloaderHeader);
+                $offloaderHeader = (string) preg_replace('/[^A-Z]+/', '_', $offloaderHeader);
                 $offloaderHeader = str_starts_with($offloaderHeader, 'HTTP_') ? $offloaderHeader : 'HTTP_' . $offloaderHeader;
                 if (!empty($_SERVER[$offloaderHeader]) && $_SERVER[$offloaderHeader] !== 'http') {
                     return true;
@@ -1273,7 +1275,7 @@ class Mage_Core_Model_App
                 }
 
                 foreach (Maho::getCompiledAttributes()['observers'][$area][$eventName] ?? [] as $entry) {
-                    if (!empty($entry['module']) && !Mage::helper('core')->isModuleEnabled($entry['module'])) {
+                    if (!empty($entry['module']) && !Mage::helper('core')->isModuleEnabled((string) $entry['module'])) {
                         continue;
                     }
                     $observers[$entry['name']] = [

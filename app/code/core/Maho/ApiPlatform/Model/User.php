@@ -49,7 +49,8 @@ class Maho_ApiPlatform_Model_User extends Mage_Core_Model_Abstract
 
     public function getUsername(): ?string
     {
-        return $this->getData('username');
+        $value = $this->getData('username');
+        return $value === null ? null : (string) $value;
     }
 
     public function setUsername(?string $value): static
@@ -59,7 +60,8 @@ class Maho_ApiPlatform_Model_User extends Mage_Core_Model_Abstract
 
     public function getFirstname(): ?string
     {
-        return $this->getData('firstname');
+        $value = $this->getData('firstname');
+        return $value === null ? null : (string) $value;
     }
 
     public function setFirstname(?string $value): static
@@ -69,7 +71,8 @@ class Maho_ApiPlatform_Model_User extends Mage_Core_Model_Abstract
 
     public function getLastname(): ?string
     {
-        return $this->getData('lastname');
+        $value = $this->getData('lastname');
+        return $value === null ? null : (string) $value;
     }
 
     public function setLastname(?string $value): static
@@ -79,7 +82,8 @@ class Maho_ApiPlatform_Model_User extends Mage_Core_Model_Abstract
 
     public function getEmail(): ?string
     {
-        return $this->getData('email');
+        $value = $this->getData('email');
+        return $value === null ? null : (string) $value;
     }
 
     public function setEmail(?string $value): static
@@ -92,7 +96,8 @@ class Maho_ApiPlatform_Model_User extends Mage_Core_Model_Abstract
      */
     public function getApiKey(): ?string
     {
-        return $this->getData('api_key');
+        $value = $this->getData('api_key');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -116,17 +121,20 @@ class Maho_ApiPlatform_Model_User extends Mage_Core_Model_Abstract
 
     public function getClientId(): ?string
     {
-        return $this->getData('client_id');
+        $value = $this->getData('client_id');
+        return $value === null ? null : (string) $value;
     }
 
     public function getCreated(): ?string
     {
-        return $this->getData('created');
+        $value = $this->getData('created');
+        return $value === null ? null : (string) $value;
     }
 
     public function getModified(): ?string
     {
-        return $this->getData('modified');
+        $value = $this->getData('modified');
+        return $value === null ? null : (string) $value;
     }
 
     /**

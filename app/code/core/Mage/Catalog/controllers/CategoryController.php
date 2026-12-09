@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_CategoryController extends Mage_Core_Controller_Front_Action
 {
     /**
@@ -69,7 +71,7 @@ class Mage_Catalog_CategoryController extends Mage_Core_Controller_Front_Action
 
             // apply custom design
             if ($settings->getCustomDesign()) {
-                $design->applyCustomDesign($settings->getCustomDesign());
+                $design->applyCustomDesign((string) $settings->getCustomDesign());
             }
 
             Mage::getSingleton('catalog/session')->setLastViewedCategoryId($category->getId());
@@ -98,7 +100,7 @@ class Mage_Catalog_CategoryController extends Mage_Core_Controller_Front_Action
             $this->generateLayoutXml()->generateLayoutBlocks();
             // apply custom layout (page) template once the blocks are generated
             if ($settings->getPageLayout()) {
-                $this->getLayout()->helper('page/layout')->applyTemplate($settings->getPageLayout());
+                $this->getLayout()->helper('page/layout')->applyTemplate((string) $settings->getPageLayout());
             }
 
             /** @var Mage_Page_Block_Html $root */

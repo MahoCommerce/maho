@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  */

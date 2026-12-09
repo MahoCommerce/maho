@@ -8,6 +8,8 @@
  * @package Mage_Rule
  */
 
+declare(strict_types=1);
+
 class Mage_Rule_Block_Editable extends Mage_Core_Block_Abstract implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
@@ -17,9 +19,9 @@ class Mage_Rule_Block_Editable extends Mage_Core_Block_Abstract implements \Maho
     public function render(\Maho\Data\Form\Element\AbstractElement $element): string
     {
         $element->addClass('element-value-changer');
-        $valueName = $element->getValueName();
+        $valueName = (string) $element->getValueName();
 
-        if ($valueName === '' || $valueName === null) {
+        if ($valueName === '') {
             $valueName = '...';
         }
 

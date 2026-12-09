@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
 {
     /**
@@ -58,7 +60,7 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
             $username = $postLogin['username'] ?? '';
             $password = $postLogin['password'] ?? '';
 
-            $adminSession->prelogin($username, $password, $this->getRequest());
+            $adminSession->prelogin(is_string($username) ? $username : '', is_string($password) ? $password : '', $this->getRequest());
             if ($adminSession->getRequireTwofa()) {
                 $result['require_twofa'] = true;
                 $adminSession->unsRequireTwofa();
@@ -333,7 +335,7 @@ class Mage_Adminhtml_IndexController extends Mage_Adminhtml_Controller_Action
 
             $postLogin = $this->getRequest()->getPost('login');
             $username = $postLogin['username'] ?? '';
-            $user = Mage::getModel('admin/user')->loadByUsername($username);
+            $user = Mage::getModel('admin/user')->loadByUsername(is_string($username) ? $username : '');
             $this->getResponse()->setBodyJson($user->getPasskeyGetArgs());
 
         } catch (Mage_Core_Exception $e) {

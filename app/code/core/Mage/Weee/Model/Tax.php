@@ -8,6 +8,8 @@
  * @package Mage_Weee
  */
 
+declare(strict_types=1);
+
 /**
  * Model to calculate Weee amount
  *

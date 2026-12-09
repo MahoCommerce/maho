@@ -8,6 +8,8 @@
  * @package Mage_ConfigurableSwatches
  */
 
+declare(strict_types=1);
+
 class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string CONFIG_PATH_BASE = 'configswatches';
@@ -39,7 +41,7 @@ class Mage_ConfigurableSwatches_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getHyphenatedString(?string $str): ?string
     {
-        $result = @iconv('UTF-8', 'ASCII//TRANSLIT', $str); // will issue a notice on failure, we handle failure
+        $result = @iconv('UTF-8', 'ASCII//TRANSLIT', (string) $str); // will issue a notice on failure, we handle failure
 
         if (!$result) {
             $result = dechex(crc32(self::normalizeKey($str)));

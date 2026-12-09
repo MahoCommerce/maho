@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract<Mage_Catalog_Model_Product>
  */
@@ -85,15 +87,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Pcompared extends Mage_Adm
     #[\Override]
     public function getIdentifierId(\Maho\DataObject $item): ?int
     {
-        return $item->getId();
-    }
-
-    /**
-     * Retrieve product identifier of block item
-     */
-    #[\Override]
-    public function getProductId(Maho\DataObject $item): ?int
-    {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 }

@@ -6,6 +6,8 @@
  * @package Mage_Cron
  */
 
+declare(strict_types=1);
+
 class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
     public function __construct()
@@ -257,7 +259,7 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
         if ($value === '') {
             return $human ?: '';
         }
-        return '<code>' . htmlspecialchars($value) . '</code><br><span style="color:#888; font-size:12px">' . htmlspecialchars($human) . '</span>';
+        return '<code>' . htmlspecialchars($value) . '</code><br><span style="color:#888; font-size:12px">' . htmlspecialchars((string) $human) . '</span>';
     }
 
     public function decorateLastStatus(string $value, \Maho\DataObject $row, Mage_Adminhtml_Block_Widget_Grid_Column $column, bool $isExport): string
@@ -289,7 +291,7 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
 
         $html = '<span class="grid-severity-' . $class . '"><span>' . $label . '</span></span>';
         if ($duration) {
-            $html .= '<br><span style="color:#888; font-size:12px">' . htmlspecialchars($duration) . '</span>';
+            $html .= '<br><span style="color:#888; font-size:12px">' . htmlspecialchars((string) $duration) . '</span>';
         }
         return $html;
     }
@@ -313,8 +315,8 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
         }
 
         $toggleUrl = $this->getUrl('*/*/toggle');
-        $jobCode = htmlspecialchars($row->getData('job_code'), ENT_QUOTES);
-        $formKey = htmlspecialchars(Mage::getSingleton('core/session')->getFormKey(), ENT_QUOTES);
+        $jobCode = htmlspecialchars((string) $row->getData('job_code'), ENT_QUOTES);
+        $formKey = htmlspecialchars((string) Mage::getSingleton('core/session')->getFormKey(), ENT_QUOTES);
 
         return '<span class="grid-severity-' . $class . '"><span>' . $label . '</span></span>'
             . '<br><form method="POST" action="' . $toggleUrl . '" style="display:inline">'
@@ -330,7 +332,7 @@ class Mage_Cron_Block_Adminhtml_System_Tools_Cronjobs_Grid extends Mage_Adminhtm
             return '';
         }
 
-        $jobCode = $this->jsQuoteEscape($row->getData('job_code'));
+        $jobCode = $this->jsQuoteEscape((string) $row->getData('job_code'));
         $runLabel = Mage::helper('cron')->__('Run Now');
         $historyLabel = Mage::helper('cron')->__('History');
 

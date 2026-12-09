@@ -8,6 +8,8 @@
  * @package Mage_CatalogIndex
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type MinimalPrice from Mage_CatalogIndex_Model_Data_Abstract
  */
@@ -59,7 +61,7 @@ class Mage_CatalogIndex_Model_Resource_Data_Grouped extends Mage_CatalogIndex_Mo
                         }
                         if (($resultMinimal === null) || ($tier['value'] < $resultMinimal)) {
                             $resultMinimal    = $tier['value'];
-                            $resultTaxClassId = $retreiver->getTaxClassId($tier['entity_id'], $store);
+                            $resultTaxClassId = $retreiver->getTaxClassId((int) $tier['entity_id'], $store);
                         }
                     }
                 }

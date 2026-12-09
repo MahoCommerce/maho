@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * Modifier of queries, developed for backwards compatibility on MySQL,
  * while creating foreign keys
@@ -152,7 +154,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
     {
         $description = $this->_adapter->fetchAll('DESCRIBE ' . $table);
         foreach ($description as $columnData) {
-            $columnName = $this->_prepareIdentifier($columnData['Field']);
+            $columnName = $this->_prepareIdentifier((string) $columnData['Field']);
             if ($columnName != $column) {
                 continue;
             }
@@ -203,7 +205,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
     {
         $rows = $this->_adapter->fetchAll('SHOW TABLES');
         foreach ($rows as $row) {
-            $tableFound = strtolower(current($row));
+            $tableFound = strtolower((string) current($row));
             if ($table == $tableFound) {
                 return true;
             }
@@ -216,7 +218,7 @@ class Mage_Core_Model_Resource_Setup_Query_Modifier
      */
     protected function _prepareIdentifier(?string $identifier): string
     {
-        return strtolower(trim($identifier, "`\n\r\t"));
+        return strtolower(trim((string) $identifier, "`\n\r\t"));
     }
 
     /**

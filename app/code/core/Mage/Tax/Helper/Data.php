@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
@@ -374,6 +376,7 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         if (!$price) {
             return 0.0;
         }
+        $price = (float) $price;
         $store = $this->_app->getStore($store);
         if (!$this->needPriceConversion($store)) {
             return $store->roundPrice($price);
@@ -409,6 +412,8 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
         }
 
         $product->setTaxPercent($percent);
+        $percent = $percent === null ? null : (float) $percent;
+        $includingPercent = $includingPercent === null ? null : (float) $includingPercent;
         if ($product->getAppliedRates() == null) {
             $request = Mage::getSingleton('tax/calculation')
                     ->getRateRequest($shippingAddress, $billingAddress, $ctc, $store);

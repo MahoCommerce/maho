@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * Builds the invoices, the shipments and the credit memos of one order through Mage_Sales_Service_Order_Document.
  * When a store rewrites this model, the service builds each document through the rewrite. New code calls

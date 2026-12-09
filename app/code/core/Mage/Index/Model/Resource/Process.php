@@ -8,6 +8,8 @@
  * @package Mage_Index
  */
 
+declare(strict_types=1);
+
 class Mage_Index_Model_Resource_Process extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]

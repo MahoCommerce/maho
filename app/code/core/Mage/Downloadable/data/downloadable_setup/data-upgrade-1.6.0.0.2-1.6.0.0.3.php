@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 /** @var Mage_Catalog_Model_Resource_Setup $this */
 $installer = $this;
 $installer->startSetup();

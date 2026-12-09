@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text<Mage_Catalog_Model_Product>
  */

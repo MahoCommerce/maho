@@ -8,6 +8,8 @@
  * @package Mage_Paygate
  */
 
+declare(strict_types=1);
+
 class Mage_Paygate_Adminhtml_Paygate_Authorizenet_PaymentController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'sales/order/actions/review_payment';

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type RouteParams from Mage_Core_Model_Url
  */
@@ -110,7 +112,8 @@ class Mage_Adminhtml_Helper_Data extends Mage_Core_Helper_Abstract
 
         $baseUrl = Mage::app()->getRequest()->getBaseUrl();
 
-        $path = parse_url($url, PHP_URL_PATH) ?? '/';
+        $path = (string) (parse_url($url, PHP_URL_PATH) ?? '/');
+
         if (str_starts_with($path, $baseUrl)) {
             $path = substr($path, strlen($baseUrl));
         }

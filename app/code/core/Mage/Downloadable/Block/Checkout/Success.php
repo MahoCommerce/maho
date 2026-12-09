@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Block_Checkout_Success extends Mage_Checkout_Block_Onepage_Success
 {
     /**

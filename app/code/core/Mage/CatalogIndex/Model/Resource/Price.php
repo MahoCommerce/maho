@@ -8,6 +8,8 @@
  * @package Mage_CatalogIndex
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */

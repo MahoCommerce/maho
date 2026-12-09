@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Customer_Edit_Renderer_Region extends Mage_Adminhtml_Block_Abstract implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
@@ -45,7 +47,7 @@ class Mage_Adminhtml_Block_Customer_Edit_Renderer_Region extends Mage_Adminhtml_
         $html .= '<td class="label">' . $element->getLabelHtml() . '</td><td class="value">';
         $html .= $element->getElementHtml();
 
-        $selectName = str_replace('region', 'region_id', $element->getName());
+        $selectName = str_replace('region', 'region_id', (string) $element->getName());
         $selectId = $element->getHtmlId() . '_id';
         $html .= '<select id="' . $selectId . '" name="' . $selectName
             . '" class="select required-entry" style="display:none">';

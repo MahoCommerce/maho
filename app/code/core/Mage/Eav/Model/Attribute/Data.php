@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 class Mage_Eav_Model_Attribute_Data
 {
     public const string OUTPUT_FORMAT_JSON    = 'json';

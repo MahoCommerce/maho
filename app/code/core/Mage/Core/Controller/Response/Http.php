@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 /**
@@ -129,8 +131,8 @@ class Mage_Core_Controller_Response_Http implements \Stringable
 
         $this->canSendHeaders(true);
         $code = self::$_transportObject->getCode();
-        $this->setHeader('Location', self::$_transportObject->getUrl(), true)
-             ->setHttpResponseCode($code);
+        $this->setHeader('Location', (string) self::$_transportObject->getUrl(), true)
+             ->setHttpResponseCode((int) $code);
 
         // Keep permanent redirects browser-cacheable; the header bag default
         // (no-cache, private) would force a re-request of the old URL every visit
@@ -910,7 +912,7 @@ class Mage_Core_Controller_Response_Http implements \Stringable
         }
 
         // Same rule as the HTML spec: an empty type, "module" or a JavaScript MIME type runs, anything else is data
-        $type = strtolower(trim(explode(';', $script->getAttribute('type'))[0]));
+        $type = strtolower(trim(explode(';', (string) $script->getAttribute('type'))[0]));
 
         return in_array($type, ['', 'module', 'text/javascript', 'application/javascript', 'application/ecmascript', 'text/ecmascript'], true);
     }

@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 use Dompdf\Dompdf;
 use Dompdf\Options;
 

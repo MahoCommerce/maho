@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 class Mage_ImportExport_Helper_Data extends Mage_Core_Helper_Data
 {
     /**
@@ -25,8 +27,8 @@ class Mage_ImportExport_Helper_Data extends Mage_Core_Helper_Data
      */
     public function getMaxUploadSize(): int
     {
-        $postMaxSizeBytes = ini_parse_quantity(ini_get('post_max_size'));
-        $uploadMaxSizeBytes = ini_parse_quantity(ini_get('upload_max_filesize'));
+        $postMaxSizeBytes = ini_parse_quantity((string) ini_get('post_max_size'));
+        $uploadMaxSizeBytes = ini_parse_quantity((string) ini_get('upload_max_filesize'));
         return min($postMaxSizeBytes, $uploadMaxSizeBytes);
     }
 

@@ -8,6 +8,8 @@
  * @package Mage_Log
  */
 
+declare(strict_types=1);
+
 class Mage_Log_Model_Cron extends Mage_Core_Model_Abstract
 {
     public const string XML_PATH_EMAIL_LOG_CLEAN_TEMPLATE     = 'system/log/error_email_template';

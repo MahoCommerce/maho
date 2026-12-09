@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of \Maho\DataObject = \Maho\DataObject
  * @implements Mage_Eav_Model_Entity_Attribute_Backend_Interface<TModel>

@@ -8,6 +8,8 @@
  * @package Mage_CatalogIndex
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogIndex_Model_Catalog_Index_Flag extends Mage_Core_Model_Flag
 {
     #[\Override]

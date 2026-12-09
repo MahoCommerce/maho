@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * Places the order of one quote through Mage_Sales_Service_Order::submit(), as a staff member: the shopper rules
  * do not apply, and the new order email is not sent.

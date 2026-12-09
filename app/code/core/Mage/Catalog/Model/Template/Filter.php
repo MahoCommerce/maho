@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * Catalog Template Filter Model
  *
@@ -40,7 +42,7 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
         $params = $this->_getIncludeParameters($construction[2]);
         $params['_absolute'] = $this->_useAbsoluteLinks;
 
-        return Mage::getDesign()->getSkinUrl($params['url'], $params);
+        return Mage::getDesign()->getSkinUrl(isset($params['url']) ? (string) $params['url'] : null, $params);
     }
 
     /**
@@ -95,6 +97,6 @@ class Mage_Catalog_Model_Template_Filter extends \Maho\Filter\Template
             unset($params['url']);
         }
 
-        return Mage::app()->getStore(Mage::getDesign()->getStore())->getUrl($path, $params);
+        return Mage::app()->getStore(Mage::getDesign()->getStore())->getUrl((string) $path, $params);
     }
 }

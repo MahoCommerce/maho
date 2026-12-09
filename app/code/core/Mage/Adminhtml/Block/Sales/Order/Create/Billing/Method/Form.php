@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_Payment_Block_Form_Container
 {
     /**
@@ -62,7 +64,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Billing_Method_Form extends Mage_P
     */
     public function hasSsCardType(): bool
     {
-        $availableTypes = explode(',', $this->getQuote()->getPayment()->getMethodInstance()->getConfigData('cctypes'));
+        $availableTypes = explode(',', (string) $this->getQuote()->getPayment()->getMethodInstance()->getConfigData('cctypes'));
         $ssPresenations = array_intersect(['SS', 'SM', 'SO'], $availableTypes);
         if ($availableTypes && count($ssPresenations) > 0) {
             return true;

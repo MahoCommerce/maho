@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_CurrencyController extends Mage_Core_Controller_Front_Action
 {
     #[Maho\Config\Route('/directory/currency/switch', name: 'directory.currency.switch')]

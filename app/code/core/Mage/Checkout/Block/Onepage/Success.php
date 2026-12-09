@@ -22,7 +22,8 @@ class Mage_Checkout_Block_Onepage_Success extends Mage_Core_Block_Template
      */
     public function getViewOrderUrl(): ?string
     {
-        return $this->_getData('view_order_id');
+        $value = $this->_getData('view_order_id');
+        return $value === null ? null : (string) $value;
     }
 
     /**

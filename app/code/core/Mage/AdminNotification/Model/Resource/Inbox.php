@@ -8,6 +8,8 @@
  * @package Mage_AdminNotification
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type Notice array{severity: int, date_added: string, title: string, description: string, url: string, internal?: bool, admin_user_id?: ?int, acl_resource?: ?string}
  */

@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 class Mage_ProductAlert_Helper_Data extends Mage_Core_Helper_Url
 {
     #[\Override]

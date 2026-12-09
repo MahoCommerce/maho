@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of \Maho\DataObject = \Maho\DataObject
  *
@@ -319,7 +321,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
                     ->setIsGlobal(1)
                     ->setEntity($this)
                     ->setEntityType($this->getEntityType())
-                    ->setEntityTypeId($this->getEntityType()->getId());
+                    ->setEntityTypeId($this->getEntityType()->getEntityTypeId());
             }
         } elseif ($attribute instanceof Mage_Eav_Model_Entity_Attribute_Abstract) {
             $attributeInstance = $attribute;
@@ -364,7 +366,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
                 ->setBackendType(Mage_Eav_Model_Entity_Attribute_Abstract::TYPE_STATIC)
                 ->setIsGlobal(1)
                 ->setEntityType($this->getEntityType())
-                ->setEntityTypeId($this->getEntityType()->getId());
+                ->setEntityTypeId($this->getEntityType()->getEntityTypeId());
             self::$_defaultAttributes[$entityTypeId][$attributeCode] = $attribute;
         }
 
@@ -723,7 +725,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
             return $this;
         }
 
-        $incrementId = $this->getEntityType()->fetchNewIncrementId($object->getStoreId());
+        $incrementId = $this->getEntityType()->fetchNewIncrementId($object->getStoreId() === null ? null : (int) $object->getStoreId());
 
         if ($incrementId !== false) {
             $object->setIncrementId($incrementId);
@@ -740,7 +742,7 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
             $value = $object->getData($attribute->getAttributeCode());
             $bind = [
                 'entity_type_id' => $this->getTypeId(),
-                'attribute_code' => trim($value),
+                'attribute_code' => trim((string) $value),
             ];
 
             $select
@@ -750,13 +752,13 @@ abstract class Mage_Eav_Model_Entity_Abstract extends Mage_Core_Model_Resource_A
         } else {
             $value = $object->getData($attribute->getAttributeCode());
             if ($attribute->getBackend()->getType() === 'datetime') {
-                $date  = DateTime::createFromFormat(Mage_Core_Model_Locale::DATE_FORMAT, $value) ?: new DateTime($value);
+                $date  = DateTime::createFromFormat(Mage_Core_Model_Locale::DATE_FORMAT, (string) $value) ?: new DateTime((string) $value);
                 $value = $date->format(Mage_Core_Model_Locale::DATETIME_FORMAT);
             }
             $bind = [
                 'entity_type_id' => $this->getTypeId(),
                 'attribute_id'   => $attribute->getId(),
-                'value'          => trim($value),
+                'value'          => trim((string) $value),
             ];
             $select
                 ->from($attribute->getBackend()->getTable(), $attribute->getBackend()->getEntityIdField())

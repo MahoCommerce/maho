@@ -8,6 +8,8 @@
  * @package Mage_CatalogIndex
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-import-type TierPriceRow from Mage_CatalogIndex_Model_Data_Abstract
@@ -389,7 +391,7 @@ class Mage_CatalogIndex_Model_Resource_Indexer extends Mage_Core_Model_Resource_
             if ($id && $index['attribute_id'] && isset($index['value'])) {
                 $attribute = $this->_loadAttribute((int) $index['attribute_id']);
                 if ($attribute->getFrontendInput() == 'multiselect') {
-                    $index['value'] = explode(',', $index['value']);
+                    $index['value'] = explode(',', (string) $index['value']);
                 }
 
                 if (is_array($index['value'])) {

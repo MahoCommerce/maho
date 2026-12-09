@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_Resource_Product_Indexer_Price_Default
 {
     /**
@@ -141,8 +143,8 @@ class Mage_Downloadable_Model_Resource_Indexer_Price extends Mage_Catalog_Model_
             ->columns([
                 'min_price'   => new Maho\Db\Expr('i.min_price + id.min_price'),
                 'max_price'   => new Maho\Db\Expr('i.max_price + id.max_price'),
-                'tier_price'  => new Maho\Db\Expr($ifTierPrice),
-                'group_price' => new Maho\Db\Expr($ifGroupPrice),
+                'tier_price'  => $ifTierPrice,
+                'group_price' => $ifGroupPrice,
             ]);
 
         $query = $select->crossUpdateFromSelect(['i' => $this->_getDefaultFinalPriceTable()]);

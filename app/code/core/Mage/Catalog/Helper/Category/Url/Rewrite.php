@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Helper_Category_Url_Rewrite extends Mage_Core_Helper_Abstract implements Mage_Catalog_Helper_Category_Url_Rewrite_Interface
 {
     /**

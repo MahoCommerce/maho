@@ -119,7 +119,8 @@ class Mage_Core_Block_Template extends Mage_Core_Block_Abstract
      */
     public function getArea(): ?string
     {
-        return $this->_getData('area');
+        $value = $this->_getData('area');
+        return $value === null ? null : (string) $value;
     }
 
     /**

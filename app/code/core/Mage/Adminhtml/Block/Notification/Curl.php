@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Notification_Curl extends Mage_Adminhtml_Block_Template
 {
     public const string REQUIRED_CURL_VERSION = '7.34.0';

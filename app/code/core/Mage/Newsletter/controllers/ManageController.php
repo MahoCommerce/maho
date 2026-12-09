@@ -8,6 +8,8 @@
  * @package Mage_Newsletter
  */
 
+declare(strict_types=1);
+
 class Mage_Newsletter_ManageController extends Mage_Core_Controller_Front_Action
 {
     /**

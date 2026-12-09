@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Eav_Model_Entity_Attribute_Set>
  *
@@ -68,7 +70,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
     {
         if ($object->getGroups()) {
             foreach ($object->getGroups() as $group) {
-                $group->setAttributeSetId($object->getId());
+                $group->setAttributeSetId((int) $object->getId());
                 if ($group->itemExists() && !$group->getId()) {
                     continue;
                 }
@@ -179,7 +181,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Set extends Mage_Core_Model_Resou
             ->where('attribute_set_id = :attribute_set_id')
             ->where('default_id = 1')
             ->limit(1);
-        return $adapter->fetchOne($select, $bind);
+        $groupId = $adapter->fetchOne($select, $bind);
+        return $groupId === null ? null : (string) $groupId;
     }
 
     /**

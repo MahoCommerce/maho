@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 /**
  * Cart Item Configure block
  * Updates templates and blocks to show 'Update Cart' button and set right form submit url

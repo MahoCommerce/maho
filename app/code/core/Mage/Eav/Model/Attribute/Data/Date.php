@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type InputValue from Mage_Eav_Model_Attribute_Data_Abstract
  * @phpstan-import-type OutputValue from Mage_Eav_Model_Attribute_Data_Abstract
@@ -65,8 +67,8 @@ class Mage_Eav_Model_Attribute_Data_Date extends Mage_Eav_Model_Attribute_Data_A
 
         //range validation
         $validateRules = $attribute->getValidateRules();
-        if ((!empty($validateRules['date_range_min']) && (strtotime($value) < $validateRules['date_range_min']))
-            || (!empty($validateRules['date_range_max']) && (strtotime($value) > $validateRules['date_range_max']))
+        if ((!empty($validateRules['date_range_min']) && (strtotime((string) $value) < $validateRules['date_range_min']))
+            || (!empty($validateRules['date_range_max']) && (strtotime((string) $value) > $validateRules['date_range_max']))
         ) {
             if (!empty($validateRules['date_range_min']) && !empty($validateRules['date_range_max'])) {
                 $errors[] = Mage::helper('customer')->__('Please enter a valid date between %s and %s at %s.', date('d/m/Y', $validateRules['date_range_min']), date('d/m/Y', $validateRules['date_range_max']), $label);

@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Model_Observer
 {
     public const string CRON_STRING_PATH = 'crontab/jobs/currency_rates_update/schedule/cron_expr';
@@ -126,6 +128,8 @@ class Mage_Directory_Model_Observer
      */
     protected function _sendImportWarnings(array $importWarnings): void
     {
+        $identity = Mage::getStoreConfig(self::XML_PATH_ERROR_IDENTITY);
+        $recipient = Mage::getStoreConfig(self::XML_PATH_ERROR_RECIPIENT);
         /** @var Mage_Core_Model_Email_Template $mailTemplate */
         $mailTemplate = Mage::getModel('core/email_template');
         $mailTemplate
@@ -134,8 +138,8 @@ class Mage_Directory_Model_Observer
             ])
             ->sendTransactional(
                 Mage::getStoreConfig(self::XML_PATH_ERROR_TEMPLATE),
-                Mage::getStoreConfig(self::XML_PATH_ERROR_IDENTITY),
-                Mage::getStoreConfig(self::XML_PATH_ERROR_RECIPIENT),
+                $identity === null ? null : (string) $identity,
+                $recipient === null ? null : (string) $recipient,
                 null,
                 [
                     'warnings' => implode("\n", $importWarnings),

@@ -8,6 +8,8 @@
  * @package Mage_Index
  */
 
+declare(strict_types=1);
+
 class Mage_Index_Block_Adminhtml_Notifications extends Mage_Adminhtml_Block_Template
 {
     /**

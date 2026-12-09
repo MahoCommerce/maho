@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 class Mage_Review_Model_Observer
 {
     /**

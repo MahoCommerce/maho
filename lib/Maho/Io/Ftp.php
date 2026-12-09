@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Io;
 
 use FTP\Connection;
@@ -180,7 +182,7 @@ class Ftp extends \Maho\Io
     public function read(string $filename, mixed $dest = null): string|bool
     {
         if (is_string($dest)) {
-            $result = ftp_get($this->_conn, $dest, $filename, $this->_config['file_mode']);
+            $result = ftp_get($this->_conn, $dest, $filename, $this->_getFileMode());
         } else {
             if (is_resource($dest)) {
                 $stream = $dest;
@@ -191,7 +193,7 @@ class Ftp extends \Maho\Io
                 return false;
             }
 
-            $result = ftp_fget($this->_conn, $stream, $filename, $this->_config['file_mode']);
+            $result = ftp_fget($this->_conn, $stream, $filename, $this->_getFileMode());
 
             if (is_null($dest)) {
                 if ($result) {
@@ -216,7 +218,7 @@ class Ftp extends \Maho\Io
     public function write(string $filename, mixed $src, ?int $mode = null): bool
     {
         if (is_string($src) && is_readable($src)) {
-            return @ftp_put($this->_conn, $filename, $src, $this->_config['file_mode']);
+            return @ftp_put($this->_conn, $filename, $src, $this->_getFileMode());
         }
         if (is_string($src)) {
             $stream = tmpfile();
@@ -228,7 +230,7 @@ class Ftp extends \Maho\Io
             $this->_error = self::ERROR_INVALID_SOURCE;
             return false;
         }
-        $result = ftp_fput($this->_conn, $filename, $stream, $this->_config['file_mode']);
+        $result = ftp_fput($this->_conn, $filename, $stream, $this->_getFileMode());
         if (is_string($src)) {
             fclose($stream);
         }
@@ -289,5 +291,13 @@ class Ftp extends \Maho\Io
             $this->_tmpFilename = tempnam(md5(uniqid((string) random_int(0, mt_getrandmax()), true)), '');
         }
         return $this->_tmpFilename;
+    }
+
+    /**
+     * @return 1|2
+     */
+    protected function _getFileMode(): int
+    {
+        return (int) $this->_config['file_mode'] === FTP_ASCII ? FTP_ASCII : FTP_BINARY;
     }
 }

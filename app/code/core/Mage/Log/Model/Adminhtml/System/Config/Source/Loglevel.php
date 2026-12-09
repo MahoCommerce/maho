@@ -8,6 +8,8 @@
  * @package Mage_Log
  */
 
+declare(strict_types=1);
+
 class Mage_Log_Model_Adminhtml_System_Config_Source_Loglevel
 {
     /**

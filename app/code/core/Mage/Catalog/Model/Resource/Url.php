@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * The data of a product attribute that the URL rewrite index reads.
@@ -152,7 +154,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             ->getCastToIntExpression($adapter->getSubstringSql(
                 $requestPathField,
                 strlen($prefix) + 1,
-                $adapter->getLengthSql($requestPathField) . ' - ' . strlen($prefix) . ' - ' . strlen($suffix),
+                $adapter->getLengthSql((string) $requestPathField) . ' - ' . strlen($prefix) . ' - ' . strlen($suffix),
             ));
         $select = $adapter->select()
             ->from($this->getMainTable(), new Maho\Db\Expr('MAX(' . $urlIncrementPartExpression . ')'))
@@ -315,7 +317,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     {
         $rewriteData = new \Maho\DataObject($rewriteData);
         // check if rewrite exists with save request_path
-        $rewrite = $this->getRewriteByRequestPath($rewriteData->getRequestPath(), $rewriteData->getStoreId());
+        $rewrite = $this->getRewriteByRequestPath((string) $rewriteData->getRequestPath(), (int) $rewriteData->getStoreId());
         if ($rewrite === false) {
             // create permanent redirect
             $this->_getWriteAdapter()->insert($this->getMainTable(), $rewriteData->getData());
@@ -542,7 +544,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
     protected function _prepareCategoryParentId(\Maho\DataObject $category): static
     {
         if ($category->getPath() != $category->getId()) {
-            $split = explode('/', $category->getPath());
+            $split = explode('/', (string) $category->getPath());
             $category->setParentId($split[(count($split) - 2)]);
         } else {
             $category->setParentId(0);
@@ -567,7 +569,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         foreach ($stores as $store) {
             $rootCategoryId = $store->getRootCategoryId();
             if (isset($categories[$rootCategoryId])) {
-                $store->setRootCategoryPath($categories[$rootCategoryId]->getPath());
+                $store->setRootCategoryPath((string) $categories[$rootCategoryId]->getPath());
                 $store->setRootCategory($categories[$rootCategoryId]);
             } else {
                 unset($stores[$store->getId()]);
@@ -625,7 +627,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
 
         if ($storeId !== null) {
             $rootCategoryPath = $this->getStores($storeId)->getRootCategoryPath();
-            $rootCategoryPathLength = strlen($rootCategoryPath);
+            $rootCategoryPathLength = strlen((string) $rootCategoryPath);
         }
         $bind = [
             'attribute_id' => (int) $isActiveAttribute->getId(),
@@ -637,11 +639,11 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             if ($storeId !== null) {
                 // Check the category to be either store's root or its descendant
                 // First - check that category's start is the same as root category
-                if (substr($row['path'], 0, $rootCategoryPathLength) != $rootCategoryPath) {
+                if (substr((string) $row['path'], 0, $rootCategoryPathLength) != $rootCategoryPath) {
                     continue;
                 }
                 // Second - check non-root category - that it's really a descendant, not a simple string match
-                if ((strlen($row['path']) > $rootCategoryPathLength)
+                if ((strlen((string) $row['path']) > $rootCategoryPathLength)
                     && ($row['path'][$rootCategoryPathLength] !== '/')
                 ) {
                     continue;
@@ -662,7 +664,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
                 $attributes = $this->_getCategoryAttribute(
                     $attributeCode,
                     array_keys($categories),
-                    $category->getStoreId(),
+                    $storeId,
                 );
                 foreach ($attributes as $categoryId => $attributeValue) {
                     $categories[$categoryId]->setData($attributeCode, $attributeValue);
@@ -707,7 +709,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             return $category;
         }
 
-        $categories = $this->_getCategories(null, $category->getStoreId(), $category->getPath() . '/');
+        $categories = $this->_getCategories(null, (int) $category->getStoreId(), $category->getPath() . '/');
         $category->setChilds([]);
         foreach ($categories as $child) {
             if (!is_array($child->getChilds())) {
@@ -742,7 +744,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
             return '';
         }
 
-        $parentCategory = $this->getCategory($category->getParentId(), $store->getId());
+        $parentCategory = $this->getCategory($category->getParentId() === null ? null : (int) $category->getParentId(), $store->getId());
         if (!$parentCategory || (string) $parentCategory->getUrlPath() === '') {
             return '';
         }
@@ -857,7 +859,7 @@ class Mage_Catalog_Model_Resource_Url extends Mage_Core_Model_Resource_Db_Abstra
         if (!$productIds) {
             return [];
         }
-        return $this->_getProducts($productIds, $category->getStoreId(), $lastEntityId, $lastEntityId);
+        return $this->_getProducts($productIds, (int) $category->getStoreId(), $lastEntityId, $lastEntityId);
     }
 
     /**

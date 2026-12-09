@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 class Mage_Usa_Model_Shipping_Carrier_Fedex_Source_Freemethod extends Mage_Usa_Model_Shipping_Carrier_Fedex_Source_Method
 {
     #[\Override]

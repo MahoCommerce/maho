@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * Entity/Attribute/Model - attribute selection source from configuration
  * This class should be abstract, but kept usual for legacy purposes

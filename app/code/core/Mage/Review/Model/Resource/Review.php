@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -143,9 +145,10 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
         }
 
         // reaggregate ratings, that depend on this review
+        $entityPkValue = $object->getEntityPkValue();
         $this->_aggregateRatings(
             $this->_loadVotedRatingIds($object->getId()),
-            $object->getEntityPkValue(),
+            $entityPkValue === null ? null : (int) $entityPkValue,
         );
 
         return $this;
@@ -246,7 +249,7 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             $select->where("{$this->_reviewTable}.status_id = :status_id");
             $bind[':status_id'] = Mage_Review_Model_Review::STATUS_APPROVED;
         }
-        return $adapter->fetchOne($select, $bind);
+        return (string) $adapter->fetchOne($select, $bind);
     }
 
     public function aggregate(Mage_Core_Model_Abstract $object): void
@@ -258,9 +261,11 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
             $object->load($object->getReviewId());
         }
 
+        $entityPkValue = $object->getEntityPkValue();
+        $entityPkValue = $entityPkValue === null ? null : (int) $entityPkValue;
         $isRatingEnabled = Mage::helper('review')->isModuleEnabled('Mage_Rating');
         if ($isRatingEnabled) {
-            $ratingSummaries = Mage::getModel('rating/rating')->getEntitySummary($object->getEntityPkValue(), false);
+            $ratingSummaries = Mage::getModel('rating/rating')->getEntitySummary($entityPkValue, false);
         } else {
             // Without ratings, each store still gets its count of reviews
             $ratingSummaries = [];
@@ -276,10 +281,11 @@ class Mage_Review_Model_Resource_Review extends Mage_Core_Model_Resource_Db_Abst
                 $ratingSummary = $ratingSummaryObject->getSum();
             }
 
+            $summaryStoreId = $ratingSummaryObject->getStoreId();
             $reviewsCount = $this->getTotalReviews(
-                $object->getEntityPkValue(),
+                $entityPkValue,
                 true,
-                $ratingSummaryObject->getStoreId(),
+                $summaryStoreId === null ? null : (int) $summaryStoreId,
             );
             $select = $readAdapter->select()
                 ->from($this->_aggregateTable)

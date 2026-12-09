@@ -146,7 +146,8 @@ class Mage_Page_Block_Html extends Mage_Core_Block_Template
 
     public function getBodyClass(): ?string
     {
-        return $this->_getData('body_class');
+        $value = $this->_getData('body_class');
+        return $value === null ? null : (string) $value;
     }
 
     public function getAbsoluteFooter(): ?string

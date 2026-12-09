@@ -8,6 +8,8 @@
  * @package Mage_CatalogRule
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type AssociatedEntityInfo from Mage_Rule_Model_Resource_Abstract
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface

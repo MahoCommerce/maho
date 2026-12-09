@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 class Mage_Page_Block_Html_Footer extends Mage_Core_Block_Template
 {
     protected ?string $_copyright = null;

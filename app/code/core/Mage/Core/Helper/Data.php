@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Transport\TransportInterface;
 use Symfony\Component\Mime\MimeTypes;
@@ -94,7 +96,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public static function currency(float|int|string|null $value, bool $format = true, bool $includeContainer = true): float|string
     {
-        return self::currencyByStore($value, null, $format, $includeContainer);
+        return self::currencyByStore(is_string($value) ? (float) $value : $value, null, $format, $includeContainer);
     }
 
     /**
@@ -122,7 +124,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function formatCurrency(float $value, bool $includeContainer = true): ?string
     {
-        return self::currency($value, true, $includeContainer);
+        return (string) self::currency($value, true, $includeContainer);
     }
 
     public function formatPrice(float $price, bool $includeContainer = true): string
@@ -230,7 +232,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
             $date->getTimezone(),
         );
 
-        return $formatter->format($date);
+        return (string) $formatter->format($date);
     }
 
     /**
@@ -248,7 +250,7 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
         } elseif ($time instanceof DateTimeInterface) {
             $date = $time;
         } else {
-            $date = $locale->utcToStore(null, strtotime($time));
+            $date = $locale->utcToStore(null, (int) strtotime($time));
         }
 
         // Use IntlDateFormatter to format with locale-specific patterns
@@ -711,7 +713,8 @@ XML;
      */
     public function getDefaultCountry(int|Mage_Core_Model_Store|string|null $store = null): ?string
     {
-        return Mage::getStoreConfig(self::XML_PATH_DEFAULT_COUNTRY, $store);
+        $country = Mage::getStoreConfig(self::XML_PATH_DEFAULT_COUNTRY, $store);
+        return $country === null ? null : (string) $country;
     }
 
     /**
@@ -1058,7 +1061,7 @@ XML;
             'url' => $this->filterUrl($value),
             'int' => $this->filterInt($value),
             'float' => $this->filterFloat($value),
-            'alnum' => $this->filterAlnum($value, $args[0] ?? false),
+            'alnum' => $this->filterAlnum($value, (bool) ($args[0] ?? false)),
             'alpha' => $this->filterAlpha($value),
             'digits' => $this->filterDigits($value),
             'striptags' => $this->filterStripTags($value, $args[0] ?? null),
@@ -1166,8 +1169,8 @@ XML;
     {
         $coreHelper = Mage::helper('core');
         $emailTransport = Mage::getStoreConfig('system/smtp/enabled');
-        $user = urlencode($coreHelper->decrypt(Mage::getStoreConfig('system/smtp/username')));
-        $pass = urlencode($coreHelper->decrypt(Mage::getStoreConfig('system/smtp/password')));
+        $user = urlencode($coreHelper->decrypt((string) Mage::getStoreConfig('system/smtp/username')));
+        $pass = urlencode($coreHelper->decrypt((string) Mage::getStoreConfig('system/smtp/password')));
         $host = Mage::getStoreConfig('system/smtp/host');
         $port = Mage::getStoreConfig('system/smtp/port');
         $region = Mage::getStoreConfig('system/smtp/region');
@@ -1377,7 +1380,7 @@ XML;
         $useCache = Mage::app()->useCache('icons');
 
         if ($useCache && $cachedIcon = $cache->load($cacheId)) {
-            $cachedIcon = str_replace('<svg ', '<svg role="' . $role . '" ', $cachedIcon);
+            $cachedIcon = str_replace('<svg ', '<svg role="' . $role . '" ', (string) $cachedIcon);
             return $cachedIcon;
         }
 

@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type PdfTotal from Mage_Sales_Model_Order_Pdf_Total_Default
  */

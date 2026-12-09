@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_Model_Config_Source_Cart_Summary
 {
     /**

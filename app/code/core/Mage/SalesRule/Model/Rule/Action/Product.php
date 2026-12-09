@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 class Mage_SalesRule_Model_Rule_Action_Product extends Mage_Rule_Model_Action_Abstract
 {
     #[\Override]

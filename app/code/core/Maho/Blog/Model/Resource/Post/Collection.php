@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 /**
  * @method Maho_Blog_Model_Resource_Post getEntity()
  * @extends Mage_Eav_Model_Entity_Collection_Abstract<Maho_Blog_Model_Post>
@@ -112,8 +114,10 @@ class Maho_Blog_Model_Resource_Post_Collection extends Mage_Eav_Model_Entity_Col
         // Convert comma-separated stores string to array
         foreach ($this->_items as $item) {
             $storesString = $item->getData('stores');
-            if ($storesString) {
-                $stores = explode(',', $storesString);
+            if (is_array($storesString)) {
+                $item->setStores($storesString);
+            } elseif ($storesString) {
+                $stores = explode(',', (string) $storesString);
                 $item->setStores($stores);
             } else {
                 $item->setStores([]);

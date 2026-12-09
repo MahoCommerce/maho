@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Order_Config extends Mage_Core_Model_Config_Base
 {
     /**

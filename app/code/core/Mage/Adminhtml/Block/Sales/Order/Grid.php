@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 use Mage_Adminhtml_Block_Widget_Grid_Massaction_Abstract as MassAction;
 
 class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_Grid
@@ -149,7 +151,7 @@ class Mage_Adminhtml_Block_Sales_Order_Grid extends Mage_Adminhtml_Block_Widget_
 
             $filterString = $this->getParam($this->getVarNameFilter(), '');
             if ($filterString) {
-                $filter = Mage::helper('adminhtml')->prepareFilterString($filterString);
+                $filter = Mage::helper('adminhtml')->prepareFilterString((string) $filterString);
                 $storeId = $filter['store_id'] ?? null;
             }
 

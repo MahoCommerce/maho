@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Longtext extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     /**
@@ -27,12 +29,13 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Longtext extends Mage_Adm
         if ($this->getColumn()->getTruncate()) {
             $truncateLength = $this->getColumn()->getTruncate();
         }
-        $text = Mage::helper('core/string')->truncate((string) parent::_getValue($row), $truncateLength);
+        $text = Mage::helper('core/string')->truncate((string) parent::_getValue($row), (int) $truncateLength);
         if ($this->getColumn()->getEscape() !== false) {
             $text = $this->escapeHtml($text);
         }
         if ($this->getColumn()->getNl2br()) {
-            $text = nl2br($text);
+            $text = nl2br((string) $text);
+
         }
         return $text;
     }

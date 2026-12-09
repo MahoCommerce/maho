@@ -6,6 +6,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Block_Order_Pdf_Invoice extends Mage_Sales_Block_Order_Pdf_Abstract
 {
     protected const string ITEM_RENDERER_SECTION = 'invoice';
@@ -146,7 +148,7 @@ class Mage_Sales_Block_Order_Pdf_Invoice extends Mage_Sales_Block_Order_Pdf_Abst
         ];
 
         // Discount
-        if (abs($this->_invoice->getDiscountAmount()) > 0.01) {
+        if (abs((float) $this->_invoice->getDiscountAmount()) > 0.01) {
             $totals[] = [
                 'label' => $this->__('Discount'),
                 'value' => $this->formatPrice(-$this->_invoice->getDiscountAmount()),
@@ -162,7 +164,7 @@ class Mage_Sales_Block_Order_Pdf_Invoice extends Mage_Sales_Block_Order_Pdf_Abst
         }
 
         // Tax
-        if (abs($this->_invoice->getTaxAmount()) > 0.01) {
+        if (abs((float) $this->_invoice->getTaxAmount()) > 0.01) {
             $totals[] = [
                 'label' => $this->__('Tax'),
                 'value' => $this->formatPrice($this->_invoice->getTaxAmount()),
@@ -181,7 +183,7 @@ class Mage_Sales_Block_Order_Pdf_Invoice extends Mage_Sales_Block_Order_Pdf_Abst
             }
             $totals[] = [
                 'label' => $label,
-                'value' => $this->formatPrice(-abs($this->_invoice->getGiftcardAmount())),
+                'value' => $this->formatPrice(-abs((float) $this->_invoice->getGiftcardAmount())),
             ];
         }
 

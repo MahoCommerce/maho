@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ChildNodeJson from Mage_Adminhtml_Block_Catalog_Category_Abstract
  */

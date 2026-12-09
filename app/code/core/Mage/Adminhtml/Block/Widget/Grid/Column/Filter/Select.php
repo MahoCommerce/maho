@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * One option in a group of options of a select filter: the value, the label and an optional title
  * @phpstan-type FilterSubOption array{value: int|string|null, label: string, title?: string|null}
@@ -57,6 +59,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Filter_Select extends Mage_Adminht
     {
         $html = '<select name="' . $this->_getHtmlName() . '" id="' . $this->_getHtmlId() . '" class="no-changes"' . $this->_getUnboundFormAttribute() . '>';
         $value = $this->getValue();
+        $value = $value === null ? null : (string) $value;
         foreach ($this->_getOptions() as $option) {
             if (is_array($option['value'])) {
                 $html .= '<optgroup label="' . $this->escapeHtml($option['label']) . '">';

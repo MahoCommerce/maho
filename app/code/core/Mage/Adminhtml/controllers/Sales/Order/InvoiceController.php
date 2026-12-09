@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Sales_Order_InvoiceController extends Mage_Adminhtml_Controller_Sales_Invoice
 {
     /**
@@ -295,7 +297,7 @@ class Mage_Adminhtml_Sales_Order_InvoiceController extends Mage_Adminhtml_Contro
         }
 
         $request = $this->getRequest();
-        $action = strtolower($request->getActionName());
+        $action = strtolower((string) $request->getActionName());
         $aclResource = match ($action) {
             'start', 'new', 'updateqty', 'save' => 'sales/order/actions/invoice',
             'capture' => 'sales/order/actions/capture',

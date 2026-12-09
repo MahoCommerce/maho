@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ContainerFilter from Mage_Usa_Model_Shipping_Carrier_Abstract
  */
@@ -269,7 +271,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
         $shippingWeight = $request->getPackageWeight();
 
-        $requestObject->setValue(round($request->getPackageValue(), 2))
+        $requestObject->setValue(round((float) $request->getPackageValue(), 2))
             ->setValueWithDiscount($request->getPackageValueWithDiscount())
             ->setCustomsValue($request->getPackageCustomsValue())
             ->setDestStreet(
@@ -343,16 +345,16 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $contentType = $this->getConfigData('content_type');
         if ($this->_isDomestic) {
             $allowedMethods = array_merge(
-                explode(',', $this->getConfigData('doc_methods')),
-                explode(',', $this->getConfigData('nondoc_methods')),
+                explode(',', (string) $this->getConfigData('doc_methods')),
+                explode(',', (string) $this->getConfigData('nondoc_methods')),
             );
         } else {
             switch ($contentType) {
                 case self::DHL_CONTENT_TYPE_DOC:
-                    $allowedMethods = explode(',', $this->getConfigData('doc_methods'));
+                    $allowedMethods = explode(',', (string) $this->getConfigData('doc_methods'));
                     break;
                 case self::DHL_CONTENT_TYPE_NON_DOC:
-                    $allowedMethods = explode(',', $this->getConfigData('nondoc_methods'));
+                    $allowedMethods = explode(',', (string) $this->getConfigData('nondoc_methods'));
                     break;
                 default:
                     Mage::throwException(Mage::helper('usa')->__('Wrong Content Type.'));
@@ -410,9 +412,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     }
 
     #[\Override]
-    public function getCodeValue(string $type, string $code): ?string
+    public function getCodeValue(string $type, int|string $code): ?string
     {
-        return parent::getCodeValue($type, strtoupper($code));
+        return parent::getCodeValue($type, strtoupper((string) $code));
     }
 
     /**
@@ -591,7 +593,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 foreach ($decimalItems as $decimalItem) {
                     $fullItems = array_merge(
                         $fullItems,
-                        array_fill(0, $decimalItem['qty'] * $qty, $decimalItem['weight']),
+                        array_fill(0, (int) ($decimalItem['qty'] * $qty), $decimalItem['weight']),
                     );
                 }
             } else {
@@ -599,7 +601,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 if ($convertedWeight - $maxWeight > $roundingTolerance) {
                     return [];
                 }
-                $fullItems = array_merge($fullItems, array_fill(0, $qty, min($convertedWeight, $maxWeight)));
+                $fullItems = array_merge($fullItems, array_fill(0, (int) $qty, min($convertedWeight, $maxWeight)));
             }
         }
         sort($fullItems);
@@ -706,10 +708,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 $debugPoint = &$debugData['try-' . $offset];
 
                 $requestXml = $this->_buildQuotesRequestXml();
-                $date = date(self::REQUEST_DATE_FORMAT, strtotime($this->_getShipDate() . " +$offset days"));
+                $date = date(self::REQUEST_DATE_FORMAT, (int) strtotime($this->_getShipDate() . " +$offset days"));
                 $this->_setQuotesRequestXmlDate($requestXml, $date);
 
-                $request = $requestXml->asXML();
+                $request = (string) $requestXml->asXML();
                 $debugPoint['request'] = $this->_maskCredentials($request);
                 $responseBody = $this->_getCachedQuotes($request);
 
@@ -833,6 +835,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
     {
         $responseError =  Mage::helper('usa')->__('The response is in wrong format.');
 
+        $response = (string) $response;
         if (trim($response) !== '') {
             if (str_starts_with(trim($response), '<?xml')) {
                 $xml = simplexml_load_string($response);
@@ -852,12 +855,12 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                                     break;
                                 }
                             }
-                            Mage::throwException(Mage::helper('usa')->__('Error #%s : %s', trim($code), trim($data)));
+                            Mage::throwException(Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim((string) $data)));
                         }
 
                         $code = isset($nodeCondition->ConditionCode) ? (string) $nodeCondition->ConditionCode : 0;
                         $data = isset($nodeCondition->ConditionData) ? (string) $nodeCondition->ConditionData : '';
-                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim($code), trim($data));
+                        $this->_errors[$code] = Mage::helper('usa')->__('Error #%s : %s', trim((string) $code), trim((string) $data));
                     } else {
                         if (isset($xml->GetQuoteResponse->BkgDetails->QtdShp)) {
                             foreach ($xml->GetQuoteResponse->BkgDetails->QtdShp as $quotedShipment) {
@@ -896,7 +899,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 $rate->setCarrier(self::CODE);
                 $rate->setCarrierTitle($this->getConfigData('title'));
                 $rate->setMethod($method);
-                $rate->setMethodTitle($data['term']);
+                $rate->setMethodTitle((string) $data['term']);
                 $rate->setCost($data['price_total']);
                 $rate->setPrice($data['price_total']);
                 $result->append($rate);
@@ -999,7 +1002,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         if (empty($this->_countryParams)) {
             $moduleDirectory = Mage::getModuleDir('etc', 'Mage_Usa');
             $countriesFile = $moduleDirectory . DS . 'dhl' . DS . 'international' . DS . 'countries.xml';
-            $countriesXml = file_get_contents(Maho::findFile($countriesFile) ?: $countriesFile);
+            $countriesXml = (string) file_get_contents(Maho::findFile($countriesFile) ?: $countriesFile);
             $this->_countryParams = new \Maho\Simplexml\Element($countriesXml);
         }
         if (isset($this->_countryParams->$countryCode)) {
@@ -1097,6 +1100,11 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             }
 
             $weightUnits = $piece['params']['weight_units'];
+            foreach (['height', 'length', 'width', 'weight'] as $key) {
+                if ($piece['params'][$key] !== null) {
+                    $piece['params'][$key] = (float) $piece['params'][$key];
+                }
+            }
             $piece['params']['height']          =  $this->_getDimension($piece['params']['height'], $weightUnits);
             $piece['params']['length']          =  $this->_getDimension($piece['params']['length'], $weightUnits);
             $piece['params']['width']           =  $this->_getDimension($piece['params']['width'], $weightUnits);
@@ -1274,7 +1282,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
 
         $xml->addChild('LabelImageFormat', 'PDF', '');
 
-        $request = $xml->asXML();
+        $request = (string) $xml->asXML();
 
         $responseBody = $this->_getCachedQuotes($request);
         if ($responseBody === null) {
@@ -1341,17 +1349,17 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
             }
             $nodePiece->addChild('PieceID', (string) ++$i);
             $nodePiece->addChild('PackageType', $packageType);
-            $nodePiece->addChild('Weight', (string) round($package['params']['weight'], 1));
+            $nodePiece->addChild('Weight', (string) round((float) $package['params']['weight'], 1));
             $params = $package['params'];
             if ($params['width'] && $params['length'] && $params['height']) {
                 if (!$originRegion) {
-                    $nodePiece->addChild('Width', (string) round($params['width']));
-                    $nodePiece->addChild('Height', (string) round($params['height']));
-                    $nodePiece->addChild('Depth', (string) round($params['length']));
+                    $nodePiece->addChild('Width', (string) round((float) $params['width']));
+                    $nodePiece->addChild('Height', (string) round((float) $params['height']));
+                    $nodePiece->addChild('Depth', (string) round((float) $params['length']));
                 } else {
-                    $nodePiece->addChild('Depth', (string) round($params['length']));
-                    $nodePiece->addChild('Width', (string) round($params['width']));
-                    $nodePiece->addChild('Height', (string) round($params['height']));
+                    $nodePiece->addChild('Depth', (string) round((float) $params['length']));
+                    $nodePiece->addChild('Width', (string) round((float) $params['width']));
+                    $nodePiece->addChild('Height', (string) round((float) $params['height']));
                 }
             }
             $content = [];
@@ -1363,9 +1371,9 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
         $lastPackage = $packages === [] ? [] : end($packages);
 
         if (!$originRegion) {
-            $nodeShipmentDetails->addChild('Weight', (string) round($rawRequest->getPackageWeight(), 1));
+            $nodeShipmentDetails->addChild('Weight', (string) round((float) $rawRequest->getPackageWeight(), 1));
 
-            $nodeShipmentDetails->addChild('WeightUnit', substr($this->_getWeightUnit(), 0, 1));
+            $nodeShipmentDetails->addChild('WeightUnit', substr((string) $this->_getWeightUnit(), 0, 1));
 
             $nodeShipmentDetails->addChild('GlobalProductCode', $rawRequest->getShippingMethod());
             $nodeShipmentDetails->addChild('LocalProductCode', $rawRequest->getShippingMethod());
@@ -1378,7 +1386,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
              * Door non-compliant)
              */
             $nodeShipmentDetails->addChild('DoorTo', 'DD');
-            $nodeShipmentDetails->addChild('DimensionUnit', substr($this->_getDimensionUnit(), 0, 1));
+            $nodeShipmentDetails->addChild('DimensionUnit', substr((string) $this->_getDimensionUnit(), 0, 1));
             if ($lastPackage['params']['container'] == self::DHL_CONTENT_TYPE_NON_DOC) {
                 $packageType = 'CP';
             }
@@ -1395,10 +1403,10 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
                 $packageType = 'CP';
             }
             $nodeShipmentDetails->addChild('PackageType', $packageType);
-            $nodeShipmentDetails->addChild('Weight', $rawRequest->getPackageWeight());
+            $nodeShipmentDetails->addChild('Weight', (string) $rawRequest->getPackageWeight());
 
-            $nodeShipmentDetails->addChild('DimensionUnit', substr($this->_getDimensionUnit(), 0, 1));
-            $nodeShipmentDetails->addChild('WeightUnit', substr($this->_getWeightUnit(), 0, 1));
+            $nodeShipmentDetails->addChild('DimensionUnit', substr((string) $this->_getDimensionUnit(), 0, 1));
+            $nodeShipmentDetails->addChild('WeightUnit', substr((string) $this->_getWeightUnit(), 0, 1));
 
             $nodeShipmentDetails->addChild('GlobalProductCode', $rawRequest->getShippingMethod());
             $nodeShipmentDetails->addChild('LocalProductCode', $rawRequest->getShippingMethod());
@@ -1470,7 +1478,7 @@ class Mage_Usa_Model_Shipping_Carrier_Dhl_International extends Mage_Usa_Model_S
          */
         //$xml->addChild('PiecesEnabled', 'ALL_CHECK_POINTS');
 
-        $request = $xml->asXML();
+        $request = (string) $xml->asXML();
 
         $responseBody = $this->_getCachedQuotes($request);
         if ($responseBody === null) {

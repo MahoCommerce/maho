@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type ItemOption array{label: string, value: string|list<string>, print_value?: string, option_id?: int|string, option_type?: string, option_value?: string, custom_view?: bool}
  */
@@ -29,7 +31,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
         $options = [];
         $optionIds = $item->getOptionByCode('option_ids');
         if ($optionIds) {
-            foreach (explode(',', $optionIds->getValue()) as $optionId) {
+            foreach (explode(',', (string) $optionIds->getValue()) as $optionId) {
                 $option = $product->getOptionById($optionId);
                 if ($option) {
                     $itemOption = $item->getOptionByCode('option_' . $option->getId());
@@ -119,7 +121,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
     {
         foreach ($options as $key => $option) {
             if (is_array($option) && isset($option['value'])) {
-                $options[$key]['value'] = $this->escapeHtml($option['value']);
+                $options[$key]['value'] = $this->escapeHtml(is_array($option['value']) ? $option['value'] : (string) $option['value']);
             }
         }
 
@@ -226,7 +228,7 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
             $_default = ['value' => $optionValue];
             if (isset($optionInfo['option_type'])) {
                 try {
-                    $group = Mage::getModel('catalog/product_option')->groupFactory($optionInfo['option_type']);
+                    $group = Mage::getModel('catalog/product_option')->groupFactory((string) $optionInfo['option_type']);
                     return ['value' => $group->getCustomizedView($optionInfo)];
                 } catch (Exception) {
                     return $_default;
@@ -246,13 +248,13 @@ class Mage_Catalog_Helper_Product_Configuration extends Mage_Core_Helper_Abstrac
         } else {
             $truncatedValue = $optionValue;
         }
-        $truncatedValue = nl2br($truncatedValue);
+        $truncatedValue = nl2br((string) $truncatedValue);
 
         $result = ['value' => $truncatedValue];
 
         if ($maxLength && (Mage::helper('core/string')->strlen($optionValue) > $maxLength)) {
             $result['value'] = $result['value'] . $cutReplacer;
-            $optionValue = nl2br($optionValue);
+            $optionValue = nl2br((string) $optionValue);
             $result['full_view'] = $optionValue;
         }
 

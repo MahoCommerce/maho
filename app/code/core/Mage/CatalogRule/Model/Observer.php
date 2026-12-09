@@ -8,6 +8,8 @@
  * @package Mage_CatalogRule
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogRule_Model_Observer
 {
     /**
@@ -159,7 +161,7 @@ class Mage_CatalogRule_Model_Observer
         $key = $this->_getRulePricesKey([$date, $wId, $gId, $pId]);
         if (!isset($this->_rulePrices[$key])) {
             $rulePrice = Mage::getResourceModel('catalogrule/rule')
-                ->getRulePrice($date, $wId, $gId, $pId);
+                ->getRulePrice($date, $wId === null ? null : (int) $wId, $gId === null ? null : (int) $gId, $pId);
             $this->_rulePrices[$key] = $rulePrice;
         }
         if ($this->_rulePrices[$key] !== false) {
@@ -253,7 +255,7 @@ class Mage_CatalogRule_Model_Observer
      * we should generate data for interval -1 day ... +1 day
      */
     #[Maho\Config\CronJob('catalogrule_apply_all', schedule: '0 1 * * *')]
-    public function dailyCatalogUpdate(Maho\Event\Observer $observer): static
+    public function dailyCatalogUpdate(Mage_Cron_Model_Schedule $schedule): static
     {
         /** @var Mage_CatalogRule_Model_Rule $model */
         $model = Mage::getSingleton('catalogrule/rule');

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model_Resource_Abstract
 {
     /**
@@ -516,7 +518,7 @@ class Mage_Catalog_Model_Resource_Product_Indexer_Price extends Mage_Index_Model
 
         $data = [];
         foreach ($write->fetchAll($select) as $item) {
-            $store = Mage::app()->getStore($item['store_id']);
+            $store = Mage::app()->getStore((int) $item['store_id']);
 
             // Every price indexer inner joins this table: a website with no rate sells nothing,
             // so leaving its row out drops its catalog from the index in one place

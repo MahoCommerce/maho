@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * One entry of the order history tab: a status comment, an invoice, a credit memo, a shipment or a tracking number.
  * - title: the label of the entry

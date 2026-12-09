@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type ItemRender array{block: string, template: string, blockInstance: Mage_Checkout_Block_Cart_Item_Renderer|null}
  */

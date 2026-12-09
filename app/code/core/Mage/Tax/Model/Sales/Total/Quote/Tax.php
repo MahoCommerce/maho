@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type TotalConfig from Mage_Sales_Model_Quote_Address_Total_Abstract
  * @phpstan-import-type CalculationStep from Mage_Tax_Model_Resource_Calculation
@@ -208,8 +210,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
                 $baseHiddenTax = $this->_calculator->round($baseHiddenTax);
                 $item->setHiddenTaxAmount(max(0, $qty * $hiddenTax));
                 $item->setBaseHiddenTaxAmount(max(0, $qty * $baseHiddenTax));
-                $this->_getAddress()->addTotalAmount('hidden_tax', $item->getHiddenTaxAmount());
-                $this->_getAddress()->addBaseTotalAmount('hidden_tax', $item->getBaseHiddenTaxAmount());
+                $this->_getAddress()->addTotalAmount('hidden_tax', (float) $item->getHiddenTaxAmount());
+                $this->_getAddress()->addBaseTotalAmount('hidden_tax', (float) $item->getBaseHiddenTaxAmount());
             } else {
                 // Shipping hidden taxes
                 $hiddenTax = $taxInfoItem['value'];
@@ -1178,15 +1180,15 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     {
         foreach ($this->_weeeHelper->getApplied($item) as $tax) {
             if ($base) {
-                $weeeAmountInclTax = $tax['base_amount_incl_tax'] ?? 0;
-                $weeeAmountExclTax = $tax['base_amount'] ?? 0;
-                $weeeRowAmountInclTax = $tax['base_row_amount_incl_tax'] ?? 0;
-                $weeeRowAmountExclTax = $tax['base_row_amount'] ?? 0;
+                $weeeAmountInclTax = (float) ($tax['base_amount_incl_tax'] ?? 0);
+                $weeeAmountExclTax = (float) ($tax['base_amount'] ?? 0);
+                $weeeRowAmountInclTax = (float) ($tax['base_row_amount_incl_tax'] ?? 0);
+                $weeeRowAmountExclTax = (float) ($tax['base_row_amount'] ?? 0);
             } else {
-                $weeeAmountInclTax = $tax['amount_incl_tax'] ?? 0;
-                $weeeAmountExclTax = $tax['amount'] ?? 0;
-                $weeeRowAmountInclTax = $tax['row_amount_incl_tax'] ?? 0;
-                $weeeRowAmountExclTax = $tax['row_amount'] ?? 0;
+                $weeeAmountInclTax = (float) ($tax['amount_incl_tax'] ?? 0);
+                $weeeAmountExclTax = (float) ($tax['amount'] ?? 0);
+                $weeeRowAmountInclTax = (float) ($tax['row_amount_incl_tax'] ?? 0);
+                $weeeRowAmountExclTax = (float) ($tax['row_amount'] ?? 0);
             }
 
             $weeeTax = [];
@@ -1246,11 +1248,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
         foreach ($this->_weeeHelper->getApplied($item) as $tax) {
             if ($base) {
-                $weeeAmountInclTax = $tax['base_amount_incl_tax'] ?? 0;
-                $weeeAmountExclTax = $tax['base_amount'] ?? 0;
+                $weeeAmountInclTax = (float) ($tax['base_amount_incl_tax'] ?? 0);
+                $weeeAmountExclTax = (float) ($tax['base_amount'] ?? 0);
             } else {
-                $weeeAmountInclTax = $tax['amount_incl_tax'] ?? 0;
-                $weeeAmountExclTax = $tax['amount'] ?? 0;
+                $weeeAmountInclTax = (float) ($tax['amount_incl_tax'] ?? 0);
+                $weeeAmountExclTax = (float) ($tax['amount'] ?? 0);
             }
 
             $weeeTaxWithOutDiscount = $this->_getWeeeTax($rate, $item, 0, $weeeAmountInclTax, $weeeAmountExclTax);
@@ -1293,11 +1295,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
         foreach ($this->_weeeHelper->getApplied($item) as $tax) {
             if ($base) {
-                $weeeAmountInclTax = $tax['base_row_amount_incl_tax'] ?? 0;
-                $weeeAmountExclTax = $tax['base_row_amount'] ?? 0;
+                $weeeAmountInclTax = (float) ($tax['base_row_amount_incl_tax'] ?? 0);
+                $weeeAmountExclTax = (float) ($tax['base_row_amount'] ?? 0);
             } else {
-                $weeeAmountInclTax = $tax['row_amount_incl_tax'] ?? 0;
-                $weeeAmountExclTax = $tax['row_amount'] ?? 0;
+                $weeeAmountInclTax = (float) ($tax['row_amount_incl_tax'] ?? 0);
+                $weeeAmountExclTax = (float) ($tax['row_amount'] ?? 0);
             }
 
             $weeeTaxWithOutDiscount = $this->_getWeeeTax($rate, $item, 0, $weeeAmountInclTax, $weeeAmountExclTax);

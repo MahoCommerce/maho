@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ProductIndex from Mage_CatalogSearch_Helper_Data
  */

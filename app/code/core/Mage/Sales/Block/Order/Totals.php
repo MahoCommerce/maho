@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Block_Order_Totals extends Mage_Core_Block_Template
 {
     /**

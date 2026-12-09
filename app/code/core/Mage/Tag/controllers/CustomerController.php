@@ -8,6 +8,8 @@
  * @package Mage_Tag
  */
 
+declare(strict_types=1);
+
 class Mage_Tag_CustomerController extends Mage_Core_Controller_Front_Action
 {
     #[\Override]

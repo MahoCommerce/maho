@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @method bool hasEntityTypes()
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Eav_Model_Form_Type>

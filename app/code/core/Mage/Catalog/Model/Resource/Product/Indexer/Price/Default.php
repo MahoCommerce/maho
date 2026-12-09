@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * Default Product Type Price Indexer Resource model
  * For correctly work need define product type id

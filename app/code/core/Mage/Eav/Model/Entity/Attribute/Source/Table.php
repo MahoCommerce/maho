@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
  * @extends Mage_Eav_Model_Entity_Attribute_Source_Abstract<Mage_Catalog_Model_Resource_Collection_Abstract>

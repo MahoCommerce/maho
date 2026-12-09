@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * The parameters of a URL that adds a product to the compare list, with these keys.
  * - product: the product ID
@@ -255,7 +257,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
     public function getAddToWishlistUrlCustom(Mage_Catalog_Model_Product $product, bool $addFormKey = true): string
     {
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
-        $params = $this->_getUrlCustomParams($product, $addFormKey, $beforeCompareUrl);
+        $params = $this->_getUrlCustomParams($product, $addFormKey, $beforeCompareUrl === null ? null : (string) $beforeCompareUrl);
 
         return $this->_getUrl('wishlist/index/add', $params);
     }
@@ -268,7 +270,7 @@ class Mage_Catalog_Helper_Product_Compare extends Mage_Core_Helper_Url
         $beforeCompareUrl = $this->_catalogSession->getBeforeCompareUrl();
         $params = [
             'product' => $product->getId(),
-            Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => $this->getEncodedUrl($beforeCompareUrl),
+            Mage_Core_Controller_Front_Action::PARAM_NAME_URL_ENCODED => $this->getEncodedUrl($beforeCompareUrl === null ? null : (string) $beforeCompareUrl),
         ];
         if ($addFormKey) {
             $params[Mage_Core_Model_Url::FORM_KEY] = $this->_coreSession->getFormKey();

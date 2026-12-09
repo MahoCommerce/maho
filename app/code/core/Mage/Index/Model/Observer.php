@@ -8,6 +8,8 @@
  * @package Mage_Index
  */
 
+declare(strict_types=1);
+
 class Mage_Index_Model_Observer
 {
     public const int OLD_INDEX_EVENT_THRESHOLD_SECONDS = 24 * 60 * 60;
@@ -177,12 +179,7 @@ class Mage_Index_Model_Observer
             }
 
             if (!empty($eventList)) {
-                $where = new Maho\Db\Expr(
-                    sprintf(
-                        'event_id in (%s)',
-                        implode(',', $eventList),
-                    ),
-                );
+                $where = sprintf('event_id in (%s)', implode(',', $eventList));
                 $writeConnection->delete($indexEventTableName, $where);
             }
         }

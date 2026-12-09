@@ -6,6 +6,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 /**
  * Payment restriction rule product condition
  */
@@ -50,9 +52,13 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product extends Mage_Rule_Mo
             return false;
         }
 
-        $product->setQuoteItemQty($object->getQty())
-            ->setQuoteItemPrice($object->getPrice())
-            ->setQuoteItemRowTotal($object->getBaseRowTotal());
+        $qty = $object->getQty();
+        $price = $object->getPrice();
+        $rowTotal = $object->getBaseRowTotal();
+        $product->setQuoteItemQty($qty === null ? null : (int) $qty)
+            ->setQuoteItemPrice($price === null ? null : (float) $price)
+            ->setQuoteItemRowTotal($rowTotal === null ? null : (float) $rowTotal);
+
 
         return $this->validateAttribute($product->getData($this->getAttribute()));
     }

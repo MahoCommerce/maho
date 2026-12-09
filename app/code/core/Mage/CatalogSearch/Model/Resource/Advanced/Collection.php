@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SearchCondition from Mage_CatalogSearch_Model_Resource_Advanced
  */
@@ -99,13 +101,13 @@ class Mage_CatalogSearch_Model_Resource_Advanced_Collection extends Mage_Catalog
                     }
 
                     if (!is_null($previousSelect)) {
-                        $select->where('t1.entity_id IN (?)', new Maho\Db\Expr($previousSelect));
+                        $select->where('t1.entity_id IN (?)', new Maho\Db\Expr((string) $previousSelect));
                     }
                     $previousSelect = $select;
                 }
             }
             if (isset($select)) {
-                $this->addFieldToFilter('entity_id', ['in' => new Maho\Db\Expr($select)]);
+                $this->addFieldToFilter('entity_id', ['in' => new Maho\Db\Expr((string) $select)]);
             }
         }
 

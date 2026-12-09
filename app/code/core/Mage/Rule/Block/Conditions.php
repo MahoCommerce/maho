@@ -8,6 +8,8 @@
  * @package Mage_Rule
  */
 
+declare(strict_types=1);
+
 class Mage_Rule_Block_Conditions implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     #[\Override]

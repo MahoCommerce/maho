@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -88,7 +90,7 @@ class Mage_Eav_Model_Resource_Config extends Mage_Core_Model_Resource_Db_Abstrac
         $data = [];
         if ($info) {
             $data['entity']     = $info;
-            $attributes         = $this->_loadTypeAttributes($info['entity_type_id']);
+            $attributes         = $this->_loadTypeAttributes((int) $info['entity_type_id']);
             $data['attributes'] = [];
             foreach ($attributes as $attribute) {
                 $data['attributes'][$attribute['attribute_id']] = $attribute;

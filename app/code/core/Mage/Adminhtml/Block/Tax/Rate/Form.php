@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Tax_Rate_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     /**
@@ -41,7 +43,7 @@ class Mage_Adminhtml_Block_Tax_Rate_Form extends Mage_Adminhtml_Block_Widget_For
 
         $regionCollection = Mage::getModel('directory/region')
             ->getCollection()
-            ->addCountryFilter($rateObject->getTaxCountryId());
+            ->addCountryFilter($rateObject->getTaxCountryId() === null ? null : (string) $rateObject->getTaxCountryId());
 
         $regions = $regionCollection->toOptionArray();
         if ($regions) {
@@ -137,7 +139,8 @@ class Mage_Adminhtml_Block_Tax_Rate_Form extends Mage_Adminhtml_Block_Widget_For
 
         $rateData = $rateObject->getData();
         if ($rateObject->getZipIsRange()) {
-            [$rateData['zip_from'], $rateData['zip_to']] = explode('-', $rateData['tax_postcode']);
+            [$rateData['zip_from'], $rateData['zip_to']] = explode('-', (string) $rateData['tax_postcode'])
+            ;
         }
         $form->setValues($rateData);
         $this->setForm($form);

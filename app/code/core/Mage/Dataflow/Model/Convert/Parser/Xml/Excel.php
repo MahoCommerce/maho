@@ -8,6 +8,8 @@
  * @package Mage_Dataflow
  */
 
+declare(strict_types=1);
+
 class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_Convert_Parser_Abstract
 {
     /**
@@ -218,7 +220,7 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
 
         $this->getBatchImportModel()
             ->setId(null)
-            ->setBatchId($this->getBatchModel()->getId())
+            ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId())
             ->setBatchData($itemData)
             ->setStatus(1)
             ->save();
@@ -230,7 +232,7 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
     public function unparse(): static
     {
         $batchExport = $this->getBatchExportModel()
-            ->setBatchId($this->getBatchModel()->getId());
+            ->setBatchId($this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId());
         $fieldList = $this->getBatchModel()->getFieldList();
         $batchExportIds = $batchExport->getIdCollection();
 
@@ -301,9 +303,9 @@ class Mage_Dataflow_Model_Convert_Parser_Xml_Excel extends Mage_Dataflow_Model_C
         $xmlData = [];
         $xmlData[] = '<Row>';
         foreach ($fields as $value) {
-            $this->_xmlElement->row = htmlspecialchars($value);
-            $value = str_replace($xmlHeader, '', $this->_xmlElement->asXML());
-            $value = preg_replace($xmlRegexp, '\\1', $value);
+            $this->_xmlElement->row = htmlspecialchars((string) $value);
+            $value = str_replace($xmlHeader, '', (string) $this->_xmlElement->asXML());
+            $value = (string) preg_replace($xmlRegexp, '\\1', $value);
             if (is_numeric($value)) {
                 $value = trim($value);
                 $dataType = 'Number';

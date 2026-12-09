@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 class Mage_Reports_Model_Resource_Report_Product_Viewed extends Mage_Sales_Model_Resource_Report_Abstract
 {
     public const string AGGREGATION_DAILY   = 'reports/viewed_aggregated_daily';
@@ -166,9 +168,9 @@ class Mage_Reports_Model_Resource_Report_Product_Viewed extends Mage_Sales_Model
 
         // The clear step deleted whole periods: rebuild every one of them, not only rows since $from
         if ($subSelect !== null) {
-            $select->where($this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
+            $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
         }
-        $select->having($adapter->prepareSqlCondition($viewsNumExpr, ['gt' => 0]));
+        $select->having($adapter->prepareSqlCondition((string) $viewsNumExpr, ['gt' => 0]));
 
         $select->useStraightJoin();
         $insertQuery = $helper->getInsertFromSelectUsingAnalytic(

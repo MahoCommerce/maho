@@ -125,7 +125,8 @@ class Mage_Customer_Model_Address_Abstract extends Mage_Core_Model_Abstract
 
     public function getStreetFull(): ?string
     {
-        return $this->getData('street');
+        $value = $this->getData('street');
+        return $value === null ? null : (string) $value;
     }
 
     public function setStreetFull(string $street): static

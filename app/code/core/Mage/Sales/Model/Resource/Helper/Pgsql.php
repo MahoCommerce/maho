@@ -6,6 +6,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Helper_Pgsql implements Mage_Sales_Model_Resource_Helper_Interface
 {
     /**

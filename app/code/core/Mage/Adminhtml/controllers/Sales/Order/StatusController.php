@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Sales_Order_StatusController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/order_statuses';
@@ -177,7 +179,7 @@ class Mage_Adminhtml_Sales_Order_StatusController extends Mage_Adminhtml_Control
             $status = $this->_initStatus();
             if ($status && $status->getStatus()) {
                 try {
-                    $status->assignState($state, $isDefault);
+                    $status->assignState($state, $isDefault === null ? null : (bool) $isDefault);
                     $this->_getSession()->addSuccess(Mage::helper('sales')->__('The order status has been assigned.'));
                     $this->_redirect('*/*/');
                     return;

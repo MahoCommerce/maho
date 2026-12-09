@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -71,7 +73,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      */
     protected function _prepareString(string $string): string
     {
-        $string = preg_replace('#[^0-9a-z]+#i', '-', $string);
+        $string = (string) preg_replace('#[^0-9a-z]+#i', '-', $string);
         $string = strtolower($string);
         $string = trim($string, '-');
 
@@ -115,9 +117,9 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
         foreach ($params as $key => $val) {
             $regex = "/\/{$key}\/(.*?)\//";
             if ($val === null || $val === false) {
-                $parts['path'] = preg_replace($regex, '/', $parts['path']);
+                $parts['path'] = (string) preg_replace($regex, '/', $parts['path']);
             } elseif (preg_match($regex, $parts['path'])) {
-                $parts['path'] = preg_replace($regex, "/{$key}/{$val}/", $parts['path']);
+                $parts['path'] = (string) preg_replace($regex, "/{$key}/{$val}/", $parts['path']);
             } else {
                 $parts['path'] .= "{$key}/{$val}/";
             }
@@ -315,7 +317,7 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
         $parsedUrl = parse_url($url);
         if (!$this->_isPunycode($parsedUrl['host'])) {
             $host = idn_to_ascii($parsedUrl['host']);
-            return str_replace($parsedUrl['host'], $host, $url);
+            return str_replace($parsedUrl['host'], (string) $host, $url);
         }
 
         return $url;
@@ -329,10 +331,10 @@ class Mage_Core_Helper_Url extends Mage_Core_Helper_Abstract
      */
     public function decodePunycode(?string $url): string
     {
-        $parsedUrl = parse_url($url);
+        $parsedUrl = parse_url((string) $url);
         if ($this->_isPunycode($parsedUrl['host'])) {
             $host = idn_to_utf8($parsedUrl['host']);
-            return str_replace($parsedUrl['host'], $host, $url);
+            return str_replace($parsedUrl['host'], (string) $host, (string) $url);
         }
 
         return $url;

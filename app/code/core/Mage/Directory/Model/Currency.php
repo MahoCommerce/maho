@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 /**
  * Currency model
  *
@@ -53,12 +55,14 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      */
     public function getCode(): ?string
     {
-        return $this->_getData('currency_code');
+        $value = $this->_getData('currency_code');
+        return $value === null ? null : (string) $value;
     }
 
     public function getCurrencyCode(): ?string
     {
-        return $this->_getData('currency_code');
+        $value = $this->_getData('currency_code');
+        return $value === null ? null : (string) $value;
     }
 
     /**

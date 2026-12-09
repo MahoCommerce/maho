@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 class Mage_Eav_Model_Entity extends Mage_Eav_Model_Entity_Abstract
 {
     public const string DEFAULT_ENTITY_MODEL      = 'eav/entity';

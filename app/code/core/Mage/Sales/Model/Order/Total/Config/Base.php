@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @template TTotal of Mage_Sales_Model_Order_Total_Abstract = Mage_Sales_Model_Order_Total_Abstract
  * @extends Mage_Sales_Model_Config_Ordered<TTotal>

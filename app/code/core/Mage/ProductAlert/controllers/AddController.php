@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 class Mage_ProductAlert_AddController extends Mage_Core_Controller_Front_Action
 {
     #[\Override]

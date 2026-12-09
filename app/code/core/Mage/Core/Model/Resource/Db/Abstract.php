@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
  *
@@ -179,7 +181,7 @@ abstract class Mage_Core_Model_Resource_Db_Abstract extends Mage_Core_Model_Reso
             return $this->_tables[$cacheName];
         }
 
-        if (strpos($entityName, '/')) {
+        if (strpos((string) $entityName, '/')) {
             if (!is_null($entitySuffix)) {
                 $modelEntity = [$entityName, $entitySuffix];
             } else {

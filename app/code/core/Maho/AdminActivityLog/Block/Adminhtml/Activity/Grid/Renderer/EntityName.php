@@ -6,6 +6,8 @@
  * @package Maho_AdminActivityLog
  */
 
+declare(strict_types=1);
+
 class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_EntityName extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     #[\Override]
@@ -24,7 +26,7 @@ class Maho_AdminActivityLog_Block_Adminhtml_Activity_Grid_Renderer_EntityName ex
         }
 
         // Convert newlines to <br> tags for HTML display
-        return nl2br($this->escapeHtml($entityName));
+        return nl2br((string) $this->escapeHtml($entityName));
     }
 
     #[\Override]

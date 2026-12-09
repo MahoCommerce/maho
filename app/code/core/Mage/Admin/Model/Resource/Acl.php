@@ -8,6 +8,8 @@
  * @package Mage_Admin
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -102,17 +104,17 @@ class Mage_Admin_Model_Resource_Acl extends Mage_Core_Model_Resource_Db_Abstract
         $orphanedResources = [];
         foreach ($rulesArr as $rule) {
             $role = $rule['role_type'] . $rule['role_id'];
-            $resource = $rule['resource_id'];
+            $resource = $rule['resource_id'] === null ? null : (string) $rule['resource_id'];
             $privileges = empty($rule['privileges']) ? null : explode(',', $rule['privileges']);
 
             $assert = null;
             if ($rule['assert_id'] != 0) {
-                $assertConfig = Mage::getSingleton('admin/config')->getAclAssert($rule['assert_type']);
+                $assertConfig = Mage::getSingleton('admin/config')->getAclAssert((string) $rule['assert_type']);
                 $assertClass = $assertConfig instanceof Mage_Core_Model_Config_Element ? $assertConfig->getClassName() : false;
                 if (!$assertClass) {
                     throw new \RuntimeException(sprintf('The ACL assert type "%s" is not configured.', $rule['assert_type']));
                 }
-                $assert = new $assertClass(unserialize($rule['assert_data'], ['allowed_classes' => false]));
+                $assert = new $assertClass(unserialize((string) $rule['assert_data'], ['allowed_classes' => false]));
             }
             try {
                 if ($rule['permission'] == 'allow') {

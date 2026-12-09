@@ -8,6 +8,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 /**
  * The configuration of a payment method under payment/<code>, with these keys and the other fields of the method.
  * - model: the model alias of the method
@@ -36,7 +38,8 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
     public function getMethodModelClassName(?string $code): ?string
     {
         $key = self::XML_PATH_PAYMENT_METHODS . '/' . $code . '/model';
-        return Mage::getStoreConfig($key);
+        $value = Mage::getStoreConfig($key);
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -283,7 +286,8 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getZeroSubTotalOrderStatus(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
-        return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ORDER_STATUS, $store);
+        $value = Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_ORDER_STATUS, $store);
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -291,6 +295,8 @@ class Mage_Payment_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function getZeroSubTotalPaymentAutomaticInvoice(Mage_Core_Model_Store|int|string|null $store = null): ?string
     {
-        return Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_PAYMENT_ACTION, $store);
+        $value = Mage::getStoreConfig(Mage_Payment_Model_Method_Free::XML_PATH_PAYMENT_FREE_PAYMENT_ACTION, $store);
+        return $value === null ? null : (string) $value;
+
     }
 }

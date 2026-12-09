@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Product Chooser for "Product Link" Cms Widget Plugin
  *
@@ -36,7 +38,7 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
 
     public function prepareElementHtml(\Maho\Data\Form\Element\AbstractElement $element): \Maho\Data\Form\Element\AbstractElement
     {
-        $uniqId = Mage::helper('core')->uniqHash($element->getId());
+        $uniqId = Mage::helper('core')->uniqHash((string) $element->getId());
         $sourceUrl = $this->getUrl('*/catalog_product_widget/chooser', [
             'uniq_id' => $uniqId,
             'use_massaction' => false,
@@ -46,12 +48,13 @@ class Mage_Adminhtml_Block_Catalog_Product_Widget_Chooser extends Mage_Adminhtml
             ->setElement($element)
             ->setTranslationHelper($this->getTranslationHelper())
             ->setConfig($this->getConfig())
-            ->setFieldsetId($this->getFieldsetId())
+            ->setFieldsetId($this->getFieldsetId() === null ? null : (string) $this->getFieldsetId())
             ->setSourceUrl($sourceUrl)
             ->setUniqId($uniqId);
 
         if ($element->getValue()) {
-            $value = explode('/', $element->getValue());
+            $value = explode('/', (string) $element->getValue());
+
             $productId = false;
             if (isset($value[0], $value[1]) && $value[0] === 'product') {
                 $productId = (int) $value[1];

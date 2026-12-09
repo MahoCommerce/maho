@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 class Mage_ProductAlert_Model_Observer
 {
     /**
@@ -245,13 +247,15 @@ class Mage_ProductAlert_Model_Observer
                 return $this;
             }
 
+            $sender = Mage::getStoreConfig(self::XML_PATH_ERROR_IDENTITY);
+            $recipient = Mage::getStoreConfig(self::XML_PATH_ERROR_RECIPIENT);
             $emailTemplate = Mage::getModel('core/email_template');
             /** @var Mage_Core_Model_Email_Template $emailTemplate */
             $emailTemplate->setDesignConfig(['area'  => 'backend'])
                 ->sendTransactional(
                     Mage::getStoreConfig(self::XML_PATH_ERROR_TEMPLATE),
-                    Mage::getStoreConfig(self::XML_PATH_ERROR_IDENTITY),
-                    Mage::getStoreConfig(self::XML_PATH_ERROR_RECIPIENT),
+                    $sender === null ? null : (string) $sender,
+                    $recipient === null ? null : (string) $recipient,
                     null,
                     ['warnings' => implode("\n", $this->_errors)],
                 );

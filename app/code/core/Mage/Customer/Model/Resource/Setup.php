@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type AttributeDefinition from Mage_Eav_Model_Entity_Setup
  * @phpstan-import-type AttributeRow from Mage_Eav_Model_Entity_Setup

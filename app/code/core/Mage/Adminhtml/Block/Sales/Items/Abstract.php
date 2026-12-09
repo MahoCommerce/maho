@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Template
 {
     /**
@@ -209,18 +211,22 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
      */
     public function displayPriceAttribute(string $code, bool $strong = false, string $separator = '<br>'): string
     {
+        $basePrice = $this->getPriceDataObject()->getData('base_' . $code);
+        $basePrice = $basePrice === null ? null : (float) $basePrice;
+        $price = $this->getPriceDataObject()->getData($code);
+        $price = $price === null ? null : (float) $price;
         if ($code == 'tax_amount' && $this->getOrder()->getRowTaxDisplayPrecision()) {
             return $this->displayRoundedPrices(
-                $this->getPriceDataObject()->getData('base_' . $code),
-                $this->getPriceDataObject()->getData($code),
+                $basePrice,
+                $price,
                 $this->getOrder()->getRowTaxDisplayPrecision(),
                 $strong,
                 $separator,
             );
         }
         return $this->displayPrices(
-            $this->getPriceDataObject()->getData('base_' . $code),
-            $this->getPriceDataObject()->getData($code),
+            $basePrice,
+            $price,
             $strong,
             $separator,
         );
@@ -298,7 +304,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
         if ($item->getTaxPercent() && $item->getTaxString() == '') {
             $percents = [$item->getTaxPercent()];
         } elseif ($item->getTaxString()) {
-            $percents = explode(Mage_Tax_Model_Config::CALCULATION_STRING_SEPARATOR, $item->getTaxString());
+            $percents = explode(Mage_Tax_Model_Config::CALCULATION_STRING_SEPARATOR, (string) $item->getTaxString());
         } else {
             return '0%';
         }
@@ -429,7 +435,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
             }
             $canReturnToStock = $item->getCanReturnToStock();
         }
-        return $canReturnToStock;
+        return $canReturnToStock === null ? null : (bool) $canReturnToStock;
     }
     /**
      * Whether to show 'Return to stock' column for item parent
@@ -444,7 +450,7 @@ class Mage_Adminhtml_Block_Sales_Items_Abstract extends Mage_Adminhtml_Block_Tem
         } elseif ($this->getOrder()->hasCanReturnToStock()) {
             $canReturnToStock = $this->getOrder()->getCanReturnToStock();
         }
-        return $canReturnToStock;
+        return $canReturnToStock === null ? null : (bool) $canReturnToStock;
     }
 
     /**

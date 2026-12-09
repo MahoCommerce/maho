@@ -379,7 +379,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Calculate price considering free shipping and handling fee
      */
-    public function getMethodPrice(float $cost, string $method = ''): float
+    public function getMethodPrice(float $cost, int|string $method = ''): float
     {
         return $method == $this->getConfigData($this->_freeMethod)
             && $this->getConfigFlag('free_shipping_enable')
@@ -614,7 +614,7 @@ abstract class Mage_Shipping_Model_Carrier_Abstract extends \Maho\DataObject
     /**
      * Return the value of one code of a type, or null when the type has no string value for the code.
      */
-    public function getCodeValue(string $type, string $code): ?string
+    public function getCodeValue(string $type, int|string $code): ?string
     {
         $value = $this->getCodes($type)[$code] ?? null;
         return is_string($value) ? $value : null;

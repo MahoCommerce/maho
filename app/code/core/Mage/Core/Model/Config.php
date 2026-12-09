@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * A module of the configuration. depends holds the names of the modules that it depends on, as keys.
  * @phpstan-type ModuleDepends array{module: string, depends: array<string, true>, active: bool}
@@ -339,7 +341,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
         $useCache = Mage::app()->useCache('config');
         $xmlString = $useCache ? Mage::app()->loadCache($cacheId) : false;
         if (!is_string($xmlString) || $xmlString === '') {
-            $xmlString = $this->loadShippedDefaults()->asXML();
+            $xmlString = (string) $this->loadShippedDefaults()->asXML();
             if ($useCache) {
                 Mage::app()->saveCache($xmlString, $cacheId, [self::CACHE_TAG]);
             }
@@ -1042,7 +1044,7 @@ class Mage_Core_Model_Config extends Mage_Core_Model_Config_Base
                 $secure = (!empty($_SERVER['HTTPS']) && ($_SERVER['HTTPS'] != 'off')) || $_SERVER['SERVER_PORT'] == '443';
                 $scheme = ($secure ? 'https' : 'http') . '://' ;
 
-                $hostArr = explode(':', $_SERVER['HTTP_HOST']);
+                $hostArr = explode(':', (string) $_SERVER['HTTP_HOST']);
                 $host = $hostArr[0];
                 $port = isset(
                     $hostArr[1],

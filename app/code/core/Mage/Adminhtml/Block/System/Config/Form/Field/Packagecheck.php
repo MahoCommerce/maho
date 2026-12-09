@@ -6,6 +6,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * System-config field renderer that appends a "⚠️ Install <package>"
  * hint to the field's comment when its declared <mandatory_package> isn't

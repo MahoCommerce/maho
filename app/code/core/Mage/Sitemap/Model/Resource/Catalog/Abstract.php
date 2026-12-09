@@ -8,6 +8,8 @@
  * @package Mage_Sitemap
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type AttributeInfo array{entity_type_id: int, attribute_id: int, table: ?string, is_global: bool, backend_type: string}

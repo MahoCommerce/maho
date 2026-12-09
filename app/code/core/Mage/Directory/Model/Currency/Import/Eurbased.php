@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Directory_Model_Currency_Import_Eurbased extends Mage_Directory_Model_Currency_Import_Abstract
 {
     protected ?\Symfony\Contracts\HttpClient\HttpClientInterface $_httpClient = null;

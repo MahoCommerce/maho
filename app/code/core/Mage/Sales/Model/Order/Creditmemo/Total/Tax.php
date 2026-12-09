@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order_Creditmemo_Total_Abstract
 {
     /**
@@ -466,8 +468,8 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 $items = $invoice->getAllItems();
                 $fees = ['regular' => 0.0, 'base' => 0.0];
                 $lineFees = [];
-                $subtotal = $invoice->getSubtotal();
-                $baseSubtotal = $invoice->getBaseSubtotal();
+                $subtotal = (float) $invoice->getSubtotal();
+                $baseSubtotal = (float) $invoice->getBaseSubtotal();
                 foreach ($items as $line) {
                     $tax -= $line->getTaxAmount();
                     $baseTax -= $line->getBaseTaxAmount();

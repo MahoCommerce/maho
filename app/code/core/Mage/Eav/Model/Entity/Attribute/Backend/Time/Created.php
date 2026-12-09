@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract<Mage_Core_Model_Abstract>
  */

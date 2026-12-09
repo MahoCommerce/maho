@@ -251,7 +251,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      */
     public function getEntity(): ?string
     {
-        return $this->_getData('entity');
+        $value = $this->_getData('entity');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -260,7 +261,8 @@ class Mage_Index_Model_Event extends Mage_Core_Model_Abstract
      */
     public function getType(): ?string
     {
-        return $this->_getData('type');
+        $value = $this->_getData('type');
+        return $value === null ? null : (string) $value;
     }
 
     /**

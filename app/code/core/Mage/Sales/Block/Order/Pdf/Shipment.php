@@ -6,6 +6,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Block_Order_Pdf_Shipment extends Mage_Sales_Block_Order_Pdf_Abstract
 {
     protected const string ITEM_RENDERER_SECTION = 'shipment';

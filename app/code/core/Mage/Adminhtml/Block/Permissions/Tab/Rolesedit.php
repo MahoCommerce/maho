@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * A node of the ACL tree below the second level, for the tree script, with these keys.
  * - text: the title of the ACL resource

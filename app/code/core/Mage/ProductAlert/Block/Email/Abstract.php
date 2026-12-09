@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 abstract class Mage_ProductAlert_Block_Email_Abstract extends Mage_Core_Block_Template
 {
     /**

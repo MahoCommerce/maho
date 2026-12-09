@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Newsletter_Subscriber extends Mage_Adminhtml_Block_Template
 {
     protected ?Mage_Newsletter_Model_Resource_Queue_Collection $_queueCollection = null;

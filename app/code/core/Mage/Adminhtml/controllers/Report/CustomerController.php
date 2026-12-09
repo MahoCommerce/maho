@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Customer reports admin controller
  *
@@ -136,7 +138,7 @@ class Mage_Adminhtml_Report_CustomerController extends Mage_Adminhtml_Controller
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'accounts', 'exportaccountscsv', 'exportaccountsexcel' => Mage::getSingleton('admin/session')->isAllowed('report/customers/accounts'),
             'orders', 'exportorderscsv', 'exportordersexcel' => Mage::getSingleton('admin/session')->isAllowed('report/customers/orders'),

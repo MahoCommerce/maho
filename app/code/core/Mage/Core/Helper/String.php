@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * PHPStan cannot declare a recursive alias, so the values of a nested array are mixed.
  *
@@ -47,7 +49,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
             $preparedString = $string;
             $preparedlength = $length;
             if (!$breakWords) {
-                $preparedString = preg_replace('/\s+?(\S+)?$/u', '', $this->substr($string, 0, $length + 1));
+                $preparedString = preg_replace('/\s+?(\S+)?$/u', '', (string) $this->substr($string, 0, $length + 1));
                 $preparedlength = $this->strlen($preparedString);
             }
             $remainder = $this->substr($string, $preparedlength, $originalLength);
@@ -62,7 +64,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
      */
     public function strlen(bool|float|int|string|null $string): false|int
     {
-        return is_null($string) ? 0 : iconv_strlen($string, self::ICONV_CHARSET);
+        return is_null($string) ? 0 : iconv_strlen((string) $string, self::ICONV_CHARSET);
     }
 
     /**
@@ -73,9 +75,9 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         if (is_null($string)) {
             return '';
         }
-        $string = $this->cleanString($string);
+        $string = (string) $this->cleanString($string);
         $length ??= $this->strlen($string) - $offset;
-        return iconv_substr($string, $offset, $length, self::ICONV_CHARSET);
+        return iconv_substr($string, (int) $offset, (int) $length, self::ICONV_CHARSET);
     }
 
     /**
@@ -131,7 +133,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         }
         // trim
         if ($trim) {
-            $str = trim(preg_replace('/\s{2,}/siu', ' ', $str));
+            $str = trim((string) preg_replace('/\s{2,}/siu', ' ', (string) $str));
             /**
              * In cases like:
              * Mage::helper('core/string')->str_split('0 1 2   ', 2, false, true);
@@ -146,7 +148,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
                 $result[] = $this->substr($str, $offset, $length);
             }
         } else { // split smartly, keeping words
-            $split = preg_split('/(' . $wordSeparatorRegex . '+)/siu', $str, -1, PREG_SPLIT_DELIM_CAPTURE);
+            $split = preg_split('/(' . $wordSeparatorRegex . '+)/siu', (string) $str, -1, PREG_SPLIT_DELIM_CAPTURE);
             $i        = 0;
             $space    = '';
             $spaceLen = 0;
@@ -250,8 +252,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
             return '';
         }
         return '"libiconv"' == ICONV_IMPL
-            ? iconv(self::ICONV_CHARSET, self::ICONV_CHARSET . '//IGNORE', $string)
-            : $string;
+            ? iconv(self::ICONV_CHARSET, self::ICONV_CHARSET . '//IGNORE', (string) $string)
+            : (string) $string;
     }
 
     /**
@@ -367,8 +369,8 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
     {
         $preparedParam = [];
         $param = explode('=', $str);
-        $preparedParam['key'] = urldecode(array_shift($param));
-        $preparedParam['value'] = urldecode(array_shift($param));
+        $preparedParam['key'] = urldecode((string) array_shift($param));
+        $preparedParam['value'] = urldecode((string) array_shift($param));
 
         return $preparedParam;
     }
@@ -425,7 +427,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
 
     protected function _removeSubkeyPartFromKey(string $key, string $subKeyBrackets): string
     {
-        return substr($key, 0, strrpos($key, $subKeyBrackets));
+        return substr($key, 0, (int) strrpos($key, $subKeyBrackets));
     }
 
     /**
@@ -444,7 +446,7 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
             && $firstPos < $lastPos
         ) {
             $keyLenght = $lastPos - $firstPos + 1;
-            $subKey = substr($key, $firstPos, $keyLenght);
+            $subKey = substr($key, (int) $firstPos, $keyLenght);
             if (!$withBrackets) {
                 $subKey = ltrim($subKey, $leftBracketSymbol);
                 $subKey = rtrim($subKey, $rightBracketSymbol);
@@ -543,11 +545,11 @@ class Mage_Core_Helper_String extends Mage_Core_Helper_Abstract
         }
 
         // JSON cannot encode PHP objects — unserialize() must never run on it
-        if (json_validate($str)) {
+        if (json_validate((string) $str)) {
             return true;
         }
 
-        if (!unserialize($str, ['allowed_classes' => false])) {
+        if (!unserialize((string) $str, ['allowed_classes' => false])) {
             return false;
         }
 

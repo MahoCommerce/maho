@@ -8,6 +8,8 @@
  * @package Mage_Weee
  */
 
+declare(strict_types=1);
+
 class Mage_Weee_Model_Observer extends Mage_Core_Model_Abstract
 {
     /**

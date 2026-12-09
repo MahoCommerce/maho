@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 class Mage_Customer_Model_Config_Share extends Mage_Core_Model_Config_Data
 {
     /**

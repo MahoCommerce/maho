@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Tag extends Mage_Adminhtml_Block_Widget_Grid
 {
     public function __construct()
@@ -22,9 +24,11 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Tag extends Mage_Adminhtml_B
     #[\Override]
     protected function _prepareCollection(): static
     {
+        $productId = $this->getProductId();
         $collection = Mage::getModel('tag/tag')
             ->getResourceCollection()
-            ->addProductFilter($this->getProductId())
+            ->addProductFilter($productId === null ? null : (int) $productId)
+
             ->addPopularity();
 
         $this->setCollection($collection);

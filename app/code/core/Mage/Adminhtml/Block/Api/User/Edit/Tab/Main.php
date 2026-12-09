@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -30,7 +32,7 @@ class Mage_Adminhtml_Block_Api_User_Edit_Tab_Main extends Mage_Adminhtml_Block_W
             ]);
         } else {
             if (!$model->hasData('is_active')) {
-                $model->setIsActive(1);
+                $model->setIsActive();
             }
         }
 

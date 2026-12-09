@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -161,7 +163,7 @@ class Mage_Catalog_Helper_Product_Type_Composite extends Mage_Core_Helper_Abstra
 
             $_tierPrice = $isBundle
                 ? (float) $tierPrice['website_price']
-                : $store->roundPrice($store->convertPrice($tierPrice['website_price']));
+                : $store->roundPrice($store->convertPrice((float) $tierPrice['website_price']));
             $_tierPrices[] = $toCurrentCurrency(
                 Mage::helper('tax')->getPrice($product, $_tierPrice, false) - $_priceExclTax,
             );

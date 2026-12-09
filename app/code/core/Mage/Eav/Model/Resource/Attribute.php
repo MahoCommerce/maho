@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of Mage_Eav_Model_Attribute = Mage_Eav_Model_Attribute
  * @extends Mage_Eav_Model_Resource_Entity_Attribute<TModel>

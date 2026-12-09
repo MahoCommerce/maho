@@ -1112,7 +1112,7 @@ abstract class AbstractPdoAdapter implements AdapterInterface, CommitCallbacksIn
      * Generate IFNULL/COALESCE SQL expression
      */
     #[\Override]
-    abstract public function getIfNullSql(string $expression, string|int $value = '0'): Expr;
+    abstract public function getIfNullSql(Expr|Select|string $expression, Expr|string|int $value = '0'): Expr;
 
     /**
      * Generate date add SQL expression

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_Product_Option_Type_Default
 {
     /**
@@ -106,7 +108,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
         $option = $this->getOption();
         $result = '';
         if (!$this->_isSingleSelection()) {
-            foreach (explode(',', $optionValue) as $value) {
+            foreach (explode(',', (string) $optionValue) as $value) {
                 if ($_result = $option->getValueById($value)) {
                     $result .= $_result->getTitle() . ', ';
                 } else {
@@ -121,7 +123,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
                     }
                 }
             }
-            $result = Mage::helper('core/string')->substr($result, 0, -2);
+            $result = (string) Mage::helper('core/string')->substr($result, 0, -2);
         } else {
             if ($_result = $option->getValueById($optionValue)) {
                 $result = $_result->getTitle();
@@ -172,7 +174,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
     public function prepareOptionValueForRequest(?string $optionValue): array|string
     {
         if (!$this->_isSingleSelection()) {
-            return explode(',', $optionValue);
+            return explode(',', (string) $optionValue);
         }
         return $optionValue;
     }
@@ -189,7 +191,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
         $result = 0;
 
         if (!$this->_isSingleSelection()) {
-            foreach (explode(',', $optionValue) as $value) {
+            foreach (explode(',', (string) $optionValue) as $value) {
                 if ($_result = $option->getValueById($value)) {
                     $result += $this->_getChargableOptionPrice(
                         $_result->getPrice(),
@@ -241,7 +243,7 @@ class Mage_Catalog_Model_Product_Option_Type_Select extends Mage_Catalog_Model_P
 
         if (!$this->_isSingleSelection()) {
             $skus = [];
-            foreach (explode(',', $optionValue) as $value) {
+            foreach (explode(',', (string) $optionValue) as $value) {
                 if ($optionSku = $option->getValueById($value)) {
                     $skus[] = $optionSku->getSku();
                 } else {

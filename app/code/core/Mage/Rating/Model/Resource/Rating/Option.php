@@ -8,6 +8,8 @@
  * @package Mage_Rating
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -98,7 +100,7 @@ class Mage_Rating_Model_Resource_Rating_Option extends Mage_Core_Model_Resource_
                 $this->aggregate($option);
             } else {
                 $adapter->insert($this->_ratingVoteTable, $data);
-                $option->setVoteId($adapter->lastInsertId($this->_ratingVoteTable));
+                $option->setVoteId((int) $adapter->lastInsertId($this->_ratingVoteTable));
                 $this->aggregate($option);
             }
             $adapter->commit();

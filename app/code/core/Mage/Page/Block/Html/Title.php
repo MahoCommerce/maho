@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Page_Block_Html_Title extends Mage_Core_Block_Template
 {
     protected ?string $title = null;

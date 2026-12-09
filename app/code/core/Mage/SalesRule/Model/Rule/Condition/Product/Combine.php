@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ChildSelectOption from Mage_Rule_Model_Condition_Abstract
  * @phpstan-import-type SelectOption from Mage_Rule_Model_Condition_Abstract
@@ -187,10 +189,13 @@ class Mage_SalesRule_Model_Rule_Condition_Product_Combine extends Mage_Rule_Mode
 
                 /** @var Mage_Catalog_Model_Product $childProduct */
                 $childProduct = Mage::getModel('catalog/product')->load($child->getProductId());
+                $qty = $object->getQty();
+                $price = $object->getPrice();
+                $baseRowTotal = $object->getBaseRowTotal();
                 $childProduct
-                    ->setQuoteItemQty($object->getQty())
-                    ->setQuoteItemPrice($object->getPrice())
-                    ->setQuoteItemRowTotal($object->getBaseRowTotal());
+                    ->setQuoteItemQty($qty === null ? null : (int) $qty)
+                    ->setQuoteItemPrice($price === null ? null : (float) $price)
+                    ->setQuoteItemRowTotal($baseRowTotal === null ? null : (float) $baseRowTotal);
 
                 if (!$childProduct->isVisibleInSiteVisibility()) {
                     $childProduct->setCategoryIds($product->getCategoryIds());

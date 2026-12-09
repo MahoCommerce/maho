@@ -8,13 +8,16 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Country extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     #[\Override]
     public function render(\Maho\DataObject $row): string
     {
         if ($data = $row->getData($this->getColumn()->getIndex())) {
-            $name = Mage::app()->getLocale()->getCountryTranslation($data);
+            $name = Mage::app()->getLocale()->getCountryTranslation((string) $data)
+            ;
             if (empty($name)) {
                 $name = $this->escapeHtml($data);
             }

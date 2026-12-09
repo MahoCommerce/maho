@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Crossell products admin grid
  *
@@ -89,7 +91,8 @@ class Mage_Adminhtml_Block_Catalog_Product_Edit_Tab_Crosssell extends Mage_Admin
      */
     public function isReadonly(): ?bool
     {
-        return $this->_getProduct()->getCrosssellReadonly();
+        $readonly = $this->_getProduct()->getCrosssellReadonly();
+        return $readonly === null ? null : (bool) $readonly;
     }
 
     #[\Override]

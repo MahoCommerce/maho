@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_Customer_Renderer_Region implements \Maho\Data\Form\Element\Renderer\RendererInterface
 {
     /**
@@ -51,7 +53,7 @@ class Mage_Adminhtml_Model_Customer_Renderer_Region implements \Maho\Data\Form\E
         // otherwise old value can be left in region_id attribute and saved to DB.
         // Depending on country selected either 'region' (input text) or 'region_id' (selectbox) is visible to user
         $regionHtmlName = $element->getName();
-        $regionIdHtmlName = str_replace('region', 'region_id', $regionHtmlName);
+        $regionIdHtmlName = str_replace('region', 'region_id', (string) $regionHtmlName);
         $regionHtmlId = $element->getHtmlId();
         $regionIdHtmlId = str_replace('region', 'region_id', $regionHtmlId);
 

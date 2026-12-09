@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Main extends Mage_Adminhtml_Block_Widget_Form implements Mage_Adminhtml_Block_Widget_Tab_Interface
 {
     /**
@@ -216,7 +218,7 @@ class Mage_Adminhtml_Block_Promo_Quote_Edit_Tab_Main extends Mage_Adminhtml_Bloc
 
         if (!$model->getId()) {
             //set the default value for is_rss feed to yes for new promotion
-            $model->setIsRss(1);
+            $model->setIsRss();
         }
 
         $form->setValues($model->getData());

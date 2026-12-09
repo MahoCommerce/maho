@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Data\Collection;
 
 use Mage_Core_Model_Cache;
@@ -291,7 +293,8 @@ class Db extends Collection
                     $this->_select->where($filter['value']);
                     break;
                 case 'public':
-                    $field = $this->_getMappedField($filter['field']);
+                    $field = $this->_getMappedField((string) $filter['field']);
+
                     $condition = $filter['value'];
                     $this->_select->where(
                         $this->_getConditionSql($field, $condition),
@@ -415,7 +418,7 @@ class Db extends Collection
      */
     protected function _getConditionSql(Expr|string|null $fieldName, array|int|string|null $condition): string
     {
-        return $this->getConnection()->prepareSqlCondition($fieldName, $condition);
+        return $this->getConnection()->prepareSqlCondition($fieldName instanceof Expr ? (string) $fieldName : $fieldName, $condition);
     }
 
     protected function _getConditionFieldName(string $fieldName): string

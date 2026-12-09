@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Resource_Order_Collection implements Mage_Reports_Model_Report_CollectionInterface
 {
     /**
@@ -183,7 +185,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
     protected function _getRangeExpressionForAttribute(?string $range, string $attribute): string
     {
         $expression = $this->_getRangeExpression($range);
-        return str_replace('{{attribute}}', $this->getConnection()->quoteIdentifier($attribute), $expression);
+        return str_replace('{{attribute}}', $this->getConnection()->quoteIdentifier($attribute), (string) $expression);
     }
 
     /**
@@ -194,9 +196,9 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         return str_replace(
             '{{attribute}}',
             // Keep the time, so that the hours of the period 24h survive the shift to the store time zone
-            Mage::getResourceModel('sales/report_order')
+            (string) Mage::getResourceModel('sales/report_order')
                     ->getStoreTZOffsetQuery($this->getMainTable(), $attribute, $from, $to, null, true),
-            $this->_getRangeExpression($range),
+            (string) $this->_getRangeExpression($range),
         );
     }
 
@@ -213,7 +215,7 @@ class Mage_Reports_Model_Resource_Order_Collection extends Mage_Sales_Model_Reso
         $attribute  = $adapter->quoteIdentifier($attribute);
         $periodExpr = $adapter->getDateTimeAddSql($attribute, $tzTo, Maho\Db\Adapter\AdapterInterface::INTERVAL_HOUR);
 
-        return str_replace('{{attribute}}', $periodExpr, $expression);
+        return str_replace('{{attribute}}', (string) $periodExpr, (string) $expression);
     }
 
     /**

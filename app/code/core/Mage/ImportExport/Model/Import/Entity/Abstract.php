@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  * The parameters of an import, with these keys. The others are the fields of the import form.
@@ -331,8 +333,8 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
                 foreach ($attribute->getSource()->getAllOptions(false) as $option) {
                     $value = is_array($option['value']) ? $option['value'] : [$option];
                     foreach ($value as $innerOption) {
-                        if (strlen($innerOption['value'])) { // skip ' -- Please Select -- ' option
-                            $options[strtolower($innerOption[$index])] = $innerOption['value'];
+                        if (strlen((string) $innerOption['value'])) { // skip ' -- Please Select -- ' option
+                            $options[strtolower((string) $innerOption[$index])] = $innerOption['value'];
                         }
                     }
                 }
@@ -506,21 +508,21 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
                 $valid = Mage::helper('core/string')->strlen($val) < self::DB_MAX_VARCHAR_LENGTH;
                 break;
             case 'decimal':
-                $val   = trim($rowData[$attrCode]);
+                $val   = trim((string) $rowData[$attrCode]);
                 $valid = (float) $val == $val;
                 break;
             case 'select':
-                $valid = isset($attrParams['options'][strtolower($rowData[$attrCode])]);
+                $valid = isset($attrParams['options'][strtolower((string) $rowData[$attrCode])]);
                 break;
             case 'multiselect':
                 $valid = self::multiselectOptionIds($attrParams['options'], $rowData[$attrCode]) !== null;
                 break;
             case 'int':
-                $val   = trim($rowData[$attrCode]);
+                $val   = trim((string) $rowData[$attrCode]);
                 $valid = (int) $val == $val;
                 break;
             case 'datetime':
-                $val   = trim($rowData[$attrCode]);
+                $val   = trim((string) $rowData[$attrCode]);
                 $valid = strtotime($val) !== false
                     || preg_match('/^\d{2}.\d{2}.\d{2,4}(?:\s+\d{1,2}.\d{1,2}(?:.\d{1,2})?)?$/', $val);
                 break;
@@ -607,7 +609,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Abstract
         if (!$this->_dataValidated) {
             // does all permanent columns exists?
             if (($colsAbsent = array_diff($this->_permanentAttributes, $this->_getSource()->getColNames()))) {
-                file_put_contents($this->_getSource()->getSource(), '');
+                file_put_contents((string) $this->_getSource()->getSource(), '');
                 Mage::throwException(
                     Mage::helper('importexport')->__('Can not find required columns: %s', implode(', ', $colsAbsent)),
                 );

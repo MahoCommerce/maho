@@ -8,6 +8,8 @@
  * @package Mage_Paygate
  */
 
+declare(strict_types=1);
+
 class Mage_Paygate_Model_Authorizenet_Source_PaymentAction
 {
     /**

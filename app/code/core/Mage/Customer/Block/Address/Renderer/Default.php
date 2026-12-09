@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstract implements Mage_Customer_Block_Address_Renderer_Interface
 {
     /**
@@ -35,13 +37,13 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
     {
         $countryFormat = is_null($address)
             ? false
-            : $address->getCountryModel()->getFormat($this->getType()->getCode());
+            : $address->getCountryModel()->getFormat($this->getType()->getCode() === null ? null : (string) $this->getType()->getCode());
         if ($countryFormat) {
             $format = $countryFormat->getFormat();
         } else {
             $regExp = "/^[^()\n]*+(\((?>[^()\n]|(?1))*+\)[^()\n]*+)++$|^[^()]+?$/m";
-            preg_match_all($regExp, $this->getType()->getDefaultFormat(), $matches, PREG_SET_ORDER);
-            $format = count($matches) ? $this->_prepareAddressTemplateData($this->getType()->getDefaultFormat()) : null;
+            preg_match_all($regExp, (string) $this->getType()->getDefaultFormat(), $matches, PREG_SET_ORDER);
+            $format = count($matches) ? $this->_prepareAddressTemplateData((string) $this->getType()->getDefaultFormat()) : null;
         }
         return $format;
     }
@@ -134,7 +136,8 @@ class Mage_Customer_Block_Address_Renderer_Default extends Mage_Core_Block_Abstr
                 || !$attribute->getIsVisible()
                 || !isset($data[$code])
                 || $data[$code] === ''
-                || preg_match('/\{\{(?:var|depend|if)\s+' . preg_quote($code, '/') . '\b/', $format)
+                || preg_match('/\{\{(?:var|depend|if)\s+' . preg_quote((string) $code, '/')
+ . '\b/', $format)
                 || !array_filter($attribute->getUsedInForms(), fn(string $form): bool => !str_starts_with($form, 'adminhtml_'))
             ) {
                 continue;

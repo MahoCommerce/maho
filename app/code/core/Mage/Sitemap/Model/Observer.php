@@ -8,6 +8,8 @@
  * @package Mage_Sitemap
  */
 
+declare(strict_types=1);
+
 class Mage_Sitemap_Model_Observer
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Backend_Encrypted extends Mage_Core_Model_Config_Data
 {
     /**
@@ -31,7 +33,8 @@ class Mage_Adminhtml_Model_System_Config_Backend_Encrypted extends Mage_Core_Mod
     {
         $value = (string) $this->getValue();
         // don't change value, if an obscured value came
-        if (preg_match('/^\*+$/', $this->getValue())) {
+        if (preg_match('/^\*+$/', $value)) {
+
             $value = (string) parent::getOldValue();
         }
         if ($value !== '') {

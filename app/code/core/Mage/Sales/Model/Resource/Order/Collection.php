@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Resource_Collection_Abstract<Mage_Sales_Model_Order>
  * @phpstan-import-type QuoteValue from \Maho\Db\Adapter\AdapterInterface

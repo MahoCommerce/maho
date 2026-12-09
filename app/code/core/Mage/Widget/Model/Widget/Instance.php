@@ -243,7 +243,8 @@ class Mage_Widget_Model_Widget_Instance extends Mage_Core_Model_Abstract
      */
     public function getPackageTheme(): ?string
     {
-        return $this->_getData('package_theme');
+        $value = $this->_getData('package_theme');
+        return $value === null ? null : (string) $value;
     }
 
     /**

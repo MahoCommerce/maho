@@ -7,6 +7,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 /** @var Mage_Core_Model_Resource_Setup $this */
 $installer = $this;
 

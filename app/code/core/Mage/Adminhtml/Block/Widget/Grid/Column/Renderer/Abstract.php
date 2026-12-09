@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 
 /**
  * @template TRow of \Maho\DataObject = \Maho\DataObject
@@ -81,7 +83,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
 
     protected function _getInputValue(\Maho\DataObject $row): ?string
     {
-        return $this->_getValue($row);
+        $value = $this->_getValue($row);
+        return $value === null ? null : (string) $value;
     }
 
     public function renderHeader(): string
@@ -110,7 +113,8 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
             $customWidth = $this->getColumn()->getData('width');
             if (($customWidth === null) || (preg_match('/^[0-9]+%?$/', (string) $customWidth))) {
                 $width = $customWidth;
-            } elseif (preg_match('/^([0-9]+)px$/', $customWidth, $matches)) {
+            } elseif (preg_match('/^([0-9]+)px$/', (string) $customWidth, $matches)
+            ) {
                 $width = (int) $matches[1];
             }
         }
@@ -129,6 +133,7 @@ abstract class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract extends
 
     public function getCopyableText(\Maho\DataObject $row): ?string
     {
-        return $this->_getValue($row);
+        $value = $this->_getValue($row);
+        return $value === null ? null : (string) $value;
     }
 }

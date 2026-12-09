@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type QuoteValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -153,7 +155,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
      * Make condition for using in where section
      * from select statement with single date column
      */
-    protected function _makeConditionFromDateRangeSelect(Maho\Db\Select|string $select, string $periodColumn): string|false
+    protected function _makeConditionFromDateRangeSelect(Maho\Db\Select|string $select, string|Maho\Db\Expr $periodColumn): string|false
     {
         static $selectResultCache = [];
         $cacheKey = (string) $select;
@@ -299,7 +301,7 @@ abstract class Mage_Reports_Model_Resource_Report_Abstract extends Mage_Core_Mod
 
         $periods = $this->_getTZOffsetTransitions(
             Mage::app()->getLocale()->utcToStore($store)->getTimezone()->getName(),
-            $from,
+            $from ?: null,
             $to,
         );
         if (empty($periods)) {

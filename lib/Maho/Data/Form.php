@@ -228,7 +228,8 @@ class Form extends AbstractForm
 
     public function getFieldContainerIdPrefix(): ?string
     {
-        return $this->getData('field_container_id_prefix');
+        $value = $this->getData('field_container_id_prefix');
+        return $value === null ? null : (string) $value;
     }
 
     public function toHtml(): string

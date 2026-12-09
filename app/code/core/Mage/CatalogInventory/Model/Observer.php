@@ -8,6 +8,8 @@
  * @package Mage_CatalogInventory
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ProductQty from Mage_CatalogInventory_Model_Stock
  */
@@ -111,7 +113,7 @@ class Mage_CatalogInventory_Model_Observer
         if (is_null($product->getStockData())) {
             if ($product->getIsChangedWebsites() || $product->dataHasChangedFor('status')) {
                 Mage::getSingleton('cataloginventory/stock_status')
-                    ->updateStatus($product->getId());
+                    ->updateStatus((int) $product->getId());
             }
             return $this;
         }
@@ -167,7 +169,7 @@ class Mage_CatalogInventory_Model_Observer
         $service = Mage::getService('cataloginventory/stock');
         $service->applyTo($item, $product->getStockData());
         $item->setProduct($product)
-            ->setProductId($product->getId())
+            ->setProductId($product->getId() === null ? null : (int) $product->getId())
             ->setStockId($item->getStockId());
         $originalQty = $product->getData('stock_data/original_inventory_qty');
         if (is_numeric($originalQty)) {
@@ -285,14 +287,14 @@ class Mage_CatalogInventory_Model_Observer
                     $quoteItem->addErrorInfo(
                         'cataloginventory',
                         Mage_CatalogInventory_Helper_Data::ERROR_QTY_INCREMENTS,
-                        $result->getMessage(),
+                        $result->getMessage() === null ? null : (string) $result->getMessage(),
                     );
 
                     $quoteItem->getQuote()->addErrorInfo(
-                        $result->getQuoteMessageIndex(),
+                        $result->getQuoteMessageIndex() === null ? null : (string) $result->getQuoteMessageIndex(),
                         'cataloginventory',
                         Mage_CatalogInventory_Helper_Data::ERROR_QTY_INCREMENTS,
-                        $result->getQuoteMessage(),
+                        $result->getQuoteMessage() === null ? null : (string) $result->getQuoteMessage(),
                     );
                 } else {
                     // Delete error from item and its quote, if it was set due to qty problems
@@ -342,24 +344,24 @@ class Mage_CatalogInventory_Model_Observer
                 $result = $stockItem->checkQuoteItemQty($optionQty, $qtyForCheck, $optionValue);
 
                 if (!is_null($result->getItemIsQtyDecimal())) {
-                    $option->setIsQtyDecimal($result->getItemIsQtyDecimal());
+                    $option->setIsQtyDecimal((bool) $result->getItemIsQtyDecimal());
                 }
 
                 if ($result->getHasQtyOptionUpdate()) {
                     $option->setHasQtyOptionUpdate();
-                    $quoteItem->updateQtyOption($option, $result->getOrigQty());
-                    $option->setValue($result->getOrigQty());
+                    $quoteItem->updateQtyOption($option, (float) $result->getOrigQty());
+                    $option->setValue((string) $result->getOrigQty());
                     /**
                      * if option's qty was updates we also need to update quote item qty
                      */
                     $quoteItem->setData('qty', (int) $qty);
                 }
                 if (!is_null($result->getMessage())) {
-                    $option->setMessage($result->getMessage());
-                    $quoteItem->setMessage($result->getMessage());
+                    $option->setMessage((string) $result->getMessage());
+                    $quoteItem->setMessage((string) $result->getMessage());
                 }
                 if (!is_null($result->getItemBackorders())) {
-                    $option->setBackorders($result->getItemBackorders());
+                    $option->setBackorders((float) $result->getItemBackorders());
                 }
 
                 if ($result->getHasError()) {
@@ -369,14 +371,14 @@ class Mage_CatalogInventory_Model_Observer
                     $quoteItem->addErrorInfo(
                         'cataloginventory',
                         Mage_CatalogInventory_Helper_Data::ERROR_QTY,
-                        $result->getMessage(),
+                        $result->getMessage() === null ? null : (string) $result->getMessage(),
                     );
 
                     $quoteItem->getQuote()->addErrorInfo(
-                        $result->getQuoteMessageIndex(),
+                        $result->getQuoteMessageIndex() === null ? null : (string) $result->getQuoteMessageIndex(),
                         'cataloginventory',
                         Mage_CatalogInventory_Helper_Data::ERROR_QTY,
-                        $result->getQuoteMessage(),
+                        $result->getQuoteMessage() === null ? null : (string) $result->getQuoteMessage(),
                     );
                 } elseif (!$quoteItemHasErrors) {
                     // Delete error from item and its quote, if it was set due to qty lack
@@ -430,9 +432,9 @@ class Mage_CatalogInventory_Model_Observer
             }
 
             if (!is_null($result->getItemIsQtyDecimal())) {
-                $quoteItem->setIsQtyDecimal($result->getItemIsQtyDecimal());
+                $quoteItem->setIsQtyDecimal((bool) $result->getItemIsQtyDecimal());
                 if ($quoteItem->getParentItem()) {
-                    $quoteItem->getParentItem()->setIsQtyDecimal($result->getItemIsQtyDecimal());
+                    $quoteItem->getParentItem()->setIsQtyDecimal((bool) $result->getItemIsQtyDecimal());
                 }
             }
 
@@ -455,25 +457,25 @@ class Mage_CatalogInventory_Model_Observer
                 $quoteItem->setUseOldQty($result->getItemUseOldQty());
             }
             if (!is_null($result->getMessage())) {
-                $quoteItem->setMessage($result->getMessage());
+                $quoteItem->setMessage((string) $result->getMessage());
             }
 
             if (!is_null($result->getItemBackorders())) {
-                $quoteItem->setBackorders($result->getItemBackorders());
+                $quoteItem->setBackorders((int) $result->getItemBackorders());
             }
 
             if ($result->getHasError()) {
                 $quoteItem->addErrorInfo(
                     'cataloginventory',
                     Mage_CatalogInventory_Helper_Data::ERROR_QTY,
-                    $result->getMessage(),
+                    $result->getMessage() === null ? null : (string) $result->getMessage(),
                 );
 
                 $quoteItem->getQuote()->addErrorInfo(
-                    $result->getQuoteMessageIndex(),
+                    $result->getQuoteMessageIndex() === null ? null : (string) $result->getQuoteMessageIndex(),
                     'cataloginventory',
                     Mage_CatalogInventory_Helper_Data::ERROR_QTY,
-                    $result->getQuoteMessage(),
+                    $result->getQuoteMessage() === null ? null : (string) $result->getQuoteMessage(),
                 );
             } else {
                 // Delete error from item and its quote, if it was set due to qty lack
@@ -759,7 +761,7 @@ class Mage_CatalogInventory_Model_Observer
     {
         $productId = $observer->getEvent()->getProductId();
         Mage::getSingleton('cataloginventory/stock_status')
-            ->updateStatus($productId);
+            ->updateStatus((int) $productId);
         return $this;
     }
 
@@ -771,7 +773,7 @@ class Mage_CatalogInventory_Model_Observer
         foreach ($websiteIds as $websiteId) {
             foreach ($productIds as $productId) {
                 Mage::getSingleton('cataloginventory/stock_status')
-                    ->updateStatus($productId, null, $websiteId);
+                    ->updateStatus((int) $productId, null, (int) $websiteId);
             }
         }
 
@@ -802,7 +804,7 @@ class Mage_CatalogInventory_Model_Observer
         $website    = $observer->getEvent()->getWebsiteField();
 
         Mage::getSingleton('cataloginventory/stock_status')
-            ->prepareCatalogProductIndexSelect($select, $entity, $website);
+            ->prepareCatalogProductIndexSelect($select, $entity instanceof Maho\Db\Expr ? $entity : (string) $entity, $website);
 
         return $this;
     }
@@ -818,10 +820,10 @@ class Mage_CatalogInventory_Model_Observer
         }
 
         if (!($entityField instanceof Maho\Db\Expr)) {
-            $entityField = new Maho\Db\Expr($entityField);
+            $entityField = new Maho\Db\Expr((string) $entityField);
         }
         if (!($websiteField instanceof Maho\Db\Expr)) {
-            $websiteField = new Maho\Db\Expr($websiteField);
+            $websiteField = new Maho\Db\Expr((string) $websiteField);
         }
 
         Mage::getResourceSingleton('cataloginventory/stock_status')

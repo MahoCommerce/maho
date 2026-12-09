@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type ExportRow array<string, scalar|null>
  */
@@ -91,7 +93,7 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
      */
     public function getContents(): false|string
     {
-        return file_get_contents($this->_destination);
+        return file_get_contents((string) $this->_destination);
     }
 
     /**
@@ -133,7 +135,7 @@ abstract class Mage_ImportExport_Model_Export_Adapter_Abstract
             foreach ($headerCols as $colName) {
                 $this->_headerCols[$colName] = false;
             }
-            fputcsv($this->_fileHandler, array_keys($this->_headerCols), $this->_delimiter, $this->_enclosure, $this->_escape);
+            fputcsv($this->_fileHandler, array_keys($this->_headerCols), (string) $this->_delimiter, (string) $this->_enclosure, (string) $this->_escape);
         }
         return $this;
     }

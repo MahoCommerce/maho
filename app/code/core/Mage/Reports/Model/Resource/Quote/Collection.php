@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 /**
  * The filter of the abandoned carts grid, with these keys. Each value is the text that the admin user typed.
  * - customer_name: a part of the name of the customer

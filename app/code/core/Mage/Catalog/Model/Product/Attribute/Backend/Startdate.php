@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * Start Date attribute backend
  *
@@ -60,7 +62,7 @@ class Mage_Catalog_Model_Product_Attribute_Backend_Startdate extends Mage_Eav_Mo
         }
 
         if ($maxDate) {
-            if (strtotime($startDate) > strtotime($maxDate)) {
+            if (strtotime((string) $startDate) > strtotime((string) $maxDate)) {
                 $message = Mage::helper('catalog')->__('The From Date value should be less than or equal to the To Date value.');
                 $eavExc  = new Mage_Eav_Model_Entity_Attribute_Exception($message);
                 $eavExc->setAttributeCode($attr->getName());

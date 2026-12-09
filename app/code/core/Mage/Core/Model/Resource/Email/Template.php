@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Core_Model_Email_Template>
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface

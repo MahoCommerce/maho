@@ -8,6 +8,8 @@
  * @package Mage_CatalogRule
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SelectOption from Mage_Rule_Model_Condition_Abstract
  */

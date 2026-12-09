@@ -8,6 +8,8 @@
  * @package Mage_Paygate
  */
 
+declare(strict_types=1);
+
 class Mage_Paygate_Authorizenet_PaymentController extends Mage_Core_Controller_Front_Action
 {
     /**

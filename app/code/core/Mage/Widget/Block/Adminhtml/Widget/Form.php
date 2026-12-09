@@ -8,6 +8,8 @@
  * @package Mage_Widget
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type WidgetInfo from Mage_Widget_Model_Widget
  */

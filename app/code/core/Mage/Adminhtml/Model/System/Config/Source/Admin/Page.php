@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * An entry of the admin menu, with these keys.
  * - url: the route of the page, or an empty string for an entry that only opens its children

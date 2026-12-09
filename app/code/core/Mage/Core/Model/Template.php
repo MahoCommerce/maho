@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
 {
     /**

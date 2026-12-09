@@ -8,13 +8,15 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Report_Sales_Grid_Column_Renderer_Date extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Date
 {
     protected function _getFormat(): string
     {
         $column = $this->getColumn();
-        return $column->getFormat()
-            ?: Mage::app()->getLocale()->getDateFormatByPeriodType($column->getPeriodType());
+        return (string) $column->getFormat()
+            ?: Mage::app()->getLocale()->getDateFormatByPeriodType($column->getPeriodType() === null ? null : (string) $column->getPeriodType());
     }
 
     #[\Override]
@@ -42,22 +44,22 @@ class Mage_Adminhtml_Block_Report_Sales_Grid_Column_Renderer_Date extends Mage_A
             try {
                 $dateObj = ($column->getGmtoffset())
                     ? Mage::app()->getLocale()->utcToStore(null, $data)
-                    : new DateTime($data);
+                    : new DateTime((string) $data);
 
-                return $this->_getFormatter()->format($dateObj);
+                return (string) $this->_getFormatter()->format($dateObj);
             } catch (Exception) {
                 try {
                     $dateObj = ($column->getTimezone())
                         ? Mage::app()->getLocale()->utcToStore(null, $data)
-                        : new DateTime($data);
+                        : new DateTime((string) $data);
 
-                    return $this->_getFormatter()->format($dateObj);
+                    return (string) $this->_getFormatter()->format($dateObj);
                 } catch (Exception) {
                     // Final fallback: return raw data
                     return (string) $data;
                 }
             }
         }
-        return $column->getDefault();
+        return (string) $column->getDefault();
     }
 }

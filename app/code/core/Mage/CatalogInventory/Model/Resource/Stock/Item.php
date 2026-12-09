@@ -8,6 +8,8 @@
  * @package Mage_CatalogInventory
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_CatalogInventory_Model_Stock_Item>
  * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
@@ -67,7 +69,7 @@ class Mage_CatalogInventory_Model_Resource_Stock_Item extends Mage_Core_Model_Re
             ['cisi' => 'cataloginventory/stock_item'],
             'product_id=entity_id',
             [
-                'is_saleable' => new Maho\Db\Expr($stockExpr),
+                'is_saleable' => $stockExpr,
                 'inventory_in_stock' => 'is_in_stock',
             ],
             null,

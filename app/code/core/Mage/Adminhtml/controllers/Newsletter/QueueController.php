@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 use Mage_Newsletter_Model_Queue as Queue;
 
 class Mage_Adminhtml_Newsletter_QueueController extends Mage_Adminhtml_Controller_Action

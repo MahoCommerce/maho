@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Data\Collection;
 
 use Maho\Data\Collection;
@@ -343,11 +345,11 @@ class Filesystem extends Collection
     {
         $row = [
             'filename' => $filename,
-            'basename' => basename($filename),
-            'mtime'    => filemtime($filename),
+            'basename' => basename((string) $filename),
+            'mtime'    => filemtime((string) $filename),
         ];
 
-        if ($this->_collectSubdirCount && is_dir($filename)) {
+        if ($this->_collectSubdirCount && is_dir((string) $filename)) {
             $children = glob($filename . DIRECTORY_SEPARATOR . '*', GLOB_ONLYDIR);
             if ($children !== false) {
                 $row['subdir_count'] = count($children);
@@ -396,7 +398,7 @@ class Filesystem extends Collection
                         . $this->_filterBrackets[$i]['value'];
                 } else {
                     $f = '$this->_filters[' . $i . ']';
-                    $eval .= $this->_renderConditionBeforeFilterElement($i, $this->_filters[$i]['is_and'])
+                    $eval .= $this->_renderConditionBeforeFilterElement($i, (bool) $this->_filters[$i]['is_and'])
                         . ($this->_filters[$i]['is_inverted'] ? '!' : '')
                         . '$this->_invokeFilter(' . "{$f}['callback'], array({$f}['field'], {$f}['value'], " . '$row))';
                 }
@@ -493,7 +495,7 @@ class Filesystem extends Collection
             return $this->addCallbackFilter($field, $cond['lteq'], $type, $this->filterCallbackIsMoreThan(...), $inverted);
         }
         if (isset($cond['finset'])) {
-            $filterValue = ($cond['finset'] ? explode(',', $cond['finset']) : []);
+            $filterValue = ($cond['finset'] ? explode(',', (string) $cond['finset']) : []);
             return $this->addCallbackFilter($field, $filterValue, $type, $this->filterCallbackInArray(...));
         }
 
@@ -570,7 +572,8 @@ class Filesystem extends Collection
     public function filterCallbackLike(string $field, string $filterValue, array $row): bool
     {
         $filterValueRegex = str_replace('%', '(.*?)', preg_quote($filterValue, '/'));
-        return (bool) preg_match("/^{$filterValueRegex}$/i", $row[$field]);
+        return (bool) preg_match("/^{$filterValueRegex}$/i", (string) $row[$field]);
+
     }
 
     /**

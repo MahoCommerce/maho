@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * Object destructor
  */
@@ -28,7 +30,7 @@ function destruct(mixed $object): void
  */
 function uc_words(?string $str, string $destSep = '_', string $srcSep = '_'): string
 {
-    return str_replace(' ', $destSep, ucwords(str_replace($srcSep, ' ', $str)));
+    return str_replace(' ', $destSep, ucwords(str_replace($srcSep, ' ', (string) $str)));
 }
 
 /**
@@ -201,8 +203,8 @@ function mageParseCsv(string $string, string $delimiter = ',', string $enclosure
         if ($nquotes > 0) {
             // Remove first and last quotes, then merge pairs of quotes
             $qstr = & $elements[$i];
-            $qstr = substr_replace($qstr, '', strpos($qstr, $enclosure), 1);
-            $qstr = substr_replace($qstr, '', strrpos($qstr, $enclosure), 1);
+            $qstr = substr_replace($qstr, '', (int) strpos($qstr, $enclosure), 1);
+            $qstr = substr_replace($qstr, '', (int) strrpos($qstr, $enclosure), 1);
             $qstr = str_replace($enclosure . $enclosure, $enclosure, $qstr);
         }
     }

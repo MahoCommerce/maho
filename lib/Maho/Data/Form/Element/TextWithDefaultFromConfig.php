@@ -58,6 +58,7 @@ class TextWithDefaultFromConfig extends Text
      */
     public function getConfigPath(): ?string
     {
-        return $this->getData('config_path');
+        $value = $this->getData('config_path');
+        return $value === null ? null : (string) $value;
     }
 }

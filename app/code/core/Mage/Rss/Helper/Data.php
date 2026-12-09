@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_Helper_Data extends Mage_Core_Helper_Abstract
 {
     /**

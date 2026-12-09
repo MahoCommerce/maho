@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Usa_Model_Shipping_Carrier_Dhl_Abstract extends Mage_Usa_Model_Shipping_Carrier_Abstract
 {
     /**
@@ -47,12 +49,12 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Dhl_Abstract extends Mage_Usa_Mod
         $shippingDays = explode(',', $shippingDays);
 
         $i = 0;
-        $weekday = date('D', strtotime($date));
+        $weekday = date('D', (int) strtotime($date));
         while (!in_array($weekday, $shippingDays) && $i < 10) {
             $i++;
-            $weekday = date('D', strtotime("$date +$i day"));
+            $weekday = date('D', (int) strtotime("$date +$i day"));
         }
 
-        return date(self::REQUEST_DATE_FORMAT, strtotime("$date +$i day"));
+        return date(self::REQUEST_DATE_FORMAT, (int) strtotime("$date +$i day"));
     }
 }

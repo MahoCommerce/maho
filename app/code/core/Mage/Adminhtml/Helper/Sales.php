@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -18,10 +20,12 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
      */
     public function displayPriceAttribute(\Maho\DataObject $dataObject, string $code, bool $strong = false, string $separator = '<br>'): string
     {
+        $basePrice = $dataObject->getData('base_' . $code);
+        $price = $dataObject->getData($code);
         return $this->displayPrices(
             $dataObject,
-            $dataObject->getData('base_' . $code),
-            $dataObject->getData($code),
+            $basePrice === null ? null : (float) $basePrice,
+            $price === null ? null : (float) $price,
             $strong,
             $separator,
         );
@@ -99,7 +103,7 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
                 $text = str_replace('%%', '%', $matches[3]);
                 //Check for a valid url
                 if ($url) {
-                    $urlScheme = strtolower(parse_url($url, PHP_URL_SCHEME));
+                    $urlScheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
                     if ($urlScheme !== 'http' && $urlScheme !== 'https') {
                         $url = null;
                     }
@@ -118,7 +122,7 @@ class Mage_Adminhtml_Helper_Sales extends Mage_Core_Helper_Abstract
                 ++$i;
             }
             $data = parent::escapeHtml($data, $allowedTags);
-            return vsprintf($data, $links);
+            return vsprintf((string) $data, $links);
         }
         return (string) parent::escapeHtml($data, $allowedTags);
     }

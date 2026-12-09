@@ -253,7 +253,8 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      */
     public function getCode(): ?string
     {
-        return $this->_getData('code');
+        $value = $this->_getData('code');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -872,8 +873,9 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
      * @param   bool $includeContainer   Enclose into <span class="price"><span>
      * @return  float|string The formatted string when $format is true
      */
-    public function convertPrice(?float $price, bool $format = false, bool $includeContainer = true): float|string
+    public function convertPrice(float|int|string|null $price, bool $format = false, bool $includeContainer = true): float|string
     {
+        $price = $price === null ? null : (float) $price;
         if ($this->getCurrentCurrency() && $this->getBaseCurrency()) {
             $value = (float) $price * $this->getCurrentCurrencyRate();
         } else {
@@ -897,7 +899,7 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
     public function formatPrice(float|int|string|null $price, bool $includeContainer = true): string
     {
         if ($this->getCurrentCurrency()) {
-            return $this->getCurrentCurrency()->format($price, [], $includeContainer);
+            return $this->getCurrentCurrency()->format($price === null ? null : (float) $price, [], $includeContainer);
         }
         return (string) $price;
     }

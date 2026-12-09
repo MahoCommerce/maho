@@ -8,13 +8,15 @@
  * @package Mage
  */
 
+declare(strict_types=1);
+
 define('MAHO_ROOT_DIR', dirname(__DIR__));
 define('MAHO_PUBLIC_DIR', __DIR__);
 
 // Early exit for missing static assets — avoids full bootstrap just to return a 404.
 // Web servers should handle this natively, but this is a safety net for environments
 // where that's not configured (php -S dev server, FrankenPHP defaults, shared hosting).
-$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '/';
+$requestPath = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '/';
 if ($requestPath !== '/') {
     $ext = strtolower(pathinfo($requestPath, PATHINFO_EXTENSION));
     $staticExts = [

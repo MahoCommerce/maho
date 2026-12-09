@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * Filter data collector
  *
@@ -209,7 +211,7 @@ class Mage_Core_Model_Input_Filter
                         if (isset($filterData['helper'])) {
                             $value = $this->_applyFiltrationWithHelper($value, Mage::helper($filterData['helper']), $filterData);
                         } elseif (isset($filterData['filter'])) {
-                            $value = Mage::helper('core')->filter($value, $filterData['filter']);
+                            $value = Mage::helper('core')->filter($value, (string) $filterData['filter']);
                         }
                     }
                 }

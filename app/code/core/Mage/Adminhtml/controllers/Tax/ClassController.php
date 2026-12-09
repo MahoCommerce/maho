@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Tax_ClassController extends Mage_Adminhtml_Controller_Action
 {
     #[Maho\Config\Route('/admin/tax_class/save')]
@@ -48,7 +50,7 @@ class Mage_Adminhtml_Tax_ClassController extends Mage_Adminhtml_Controller_Actio
 
     protected function _initAction(): static
     {
-        $classType = strtolower($this->getRequest()->getParam('classType'));
+        $classType = strtolower((string) $this->getRequest()->getParam('classType'));
         $this->loadLayout()
             ->_setActiveMenu('sales/tax/classes_' . $classType)
             ->_addBreadcrumb(Mage::helper('tax')->__('Sales'), Mage::helper('tax')->__('Sales'))
@@ -67,7 +69,7 @@ class Mage_Adminhtml_Tax_ClassController extends Mage_Adminhtml_Controller_Actio
         }
 
         $request = $this->getRequest();
-        if (strtolower($request->getActionName()) !== 'save' || !$request->isPost()) {
+        if (strtolower((string) $request->getActionName()) !== 'save' || !$request->isPost()) {
             return true;
         }
 

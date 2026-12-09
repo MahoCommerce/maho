@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * Email information model
  * Email message may contain addresses in any of these three fields:

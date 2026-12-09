@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
 {
     public const string LINK_TYPE_URL         = 'url';
@@ -97,7 +99,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
                 fwrite($this->_handle, $headers);
 
                 while (!feof($this->_handle)) {
-                    $str = fgets($this->_handle, 1024);
+                    $str = (string) fgets($this->_handle, 1024);
                     if ($str == "\r\n") {
                         break;
                     }
@@ -175,7 +177,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     {
         $this->_prepareResource();
         if ($this->_linkType == self::LINK_TYPE_FILE) {
-            $extension = pathinfo($this->_resourceFile, PATHINFO_EXTENSION);
+            $extension = pathinfo((string) $this->_resourceFile, PATHINFO_EXTENSION);
 
             // A type that global/mime/types declares for this extension is more exact than
             // content sniffing, which reads a container format as zip.
@@ -204,7 +206,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
     {
         $this->_prepareResource();
         if ($this->_linkType == self::LINK_TYPE_FILE) {
-            return pathinfo($this->_resourceFile, PATHINFO_BASENAME);
+            return pathinfo((string) $this->_resourceFile, PATHINFO_BASENAME);
         }
         if ($this->_linkType == self::LINK_TYPE_URL) {
             if (isset($this->_urlHeaders['content-disposition'])) {
@@ -213,7 +215,7 @@ class Mage_Downloadable_Helper_Download extends Mage_Core_Helper_Abstract
                     return substr($contentDisposition[1], 9);
                 }
             }
-            if ($fileName = @pathinfo($this->_resourceFile, PATHINFO_BASENAME)) {
+            if ($fileName = @pathinfo((string) $this->_resourceFile, PATHINFO_BASENAME)) {
                 return $fileName;
             }
         }

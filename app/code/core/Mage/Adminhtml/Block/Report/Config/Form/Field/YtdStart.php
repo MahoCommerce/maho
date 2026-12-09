@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Report_Config_Form_Field_YtdStart extends Mage_Adminhtml_Block_System_Config_Form_Field
 {
     #[\Override]
@@ -16,7 +18,7 @@ class Mage_Adminhtml_Block_Report_Config_Form_Field_YtdStart extends Mage_Adminh
         $_months = [];
         for ($i = 1; $i <= 12; $i++) {
             $_months[$i] = Mage::app()->getLocale()
-                ->utcToStore(null, mktime(0, 0, 0, $i))
+                ->utcToStore(null, (int) mktime(0, 0, 0, $i))
                 ->format('F');
         }
 
@@ -26,7 +28,7 @@ class Mage_Adminhtml_Block_Report_Config_Form_Field_YtdStart extends Mage_Adminh
         }
 
         if ($element->getValue()) {
-            $values = explode(',', $element->getValue());
+            $values = explode(',', (string) $element->getValue());
         } else {
             $values = [];
         }

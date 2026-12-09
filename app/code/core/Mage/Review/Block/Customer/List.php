@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 class Mage_Review_Block_Customer_List extends Mage_Customer_Block_Account_Dashboard
 {
     /**

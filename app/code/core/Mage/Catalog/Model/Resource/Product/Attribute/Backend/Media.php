@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  * One image of a product gallery, as a database row with these keys.
@@ -253,7 +255,7 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Media extends Mage_C
             $attribute = Mage::getModel('eav/entity_attribute')
                 ->loadByCode(Mage_Catalog_Model_Product::ENTITY, 'media_gallery');
 
-            $this->_attributeId = $attribute->getId();
+            $this->_attributeId = $attribute->getId() === null ? null : (int) $attribute->getId();
         }
         return $this->_attributeId;
     }

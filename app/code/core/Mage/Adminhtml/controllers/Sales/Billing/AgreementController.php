@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Sales_Billing_AgreementController extends Mage_Adminhtml_Controller_Action
 {
     /**
@@ -175,7 +177,7 @@ class Mage_Adminhtml_Sales_Billing_AgreementController extends Mage_Adminhtml_Co
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'index', 'grid', 'view' => Mage::getSingleton('admin/session')->isAllowed('sales/billing_agreement/actions/view'),
             'cancel', 'delete' => Mage::getSingleton('admin/session')->isAllowed('sales/billing_agreement/actions/manage'),

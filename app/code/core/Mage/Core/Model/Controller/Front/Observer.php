@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Controller_Front_Observer
 {
     /**
@@ -122,7 +124,7 @@ class Mage_Core_Model_Controller_Front_Observer
         }
 
         // A leading "//" or "/\" makes the browser read the Location as another origin.
-        $path = '/' . ltrim(preg_replace('#/{2,}#', '/', $path), '/\\');
+        $path = '/' . ltrim((string) preg_replace('#/{2,}#', '/', $path), '/\\');
         $onlyTrailingSlashDiffers = $path . $query === $requestUri;
         $urlHelper = Mage::helper('core/url');
         $path = $urlHelper->keepBasePathSlash($urlHelper->addOrRemoveTrailingSlash($path));
@@ -238,7 +240,7 @@ class Mage_Core_Model_Controller_Front_Observer
     ): void {
         $isPermanentRedirect = $rewrite->hasOption('RP');
 
-        $external = substr($rewrite->getTargetPath(), 0, 6);
+        $external = substr((string) $rewrite->getTargetPath(), 0, 6);
         if ($external === 'http:/' || $external === 'https:') {
             $this->setStoreCodeCookie(Mage::app()->getStore($rewrite->getStoreId())->getCode());
             $response->setRedirect($rewrite->getTargetPath(), $isPermanentRedirect ? 301 : 302);

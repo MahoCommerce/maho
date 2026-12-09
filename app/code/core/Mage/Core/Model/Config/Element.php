@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Config_Element extends \Maho\Simplexml\Element
 {
     public function is(string $var, string|true $value = true): bool
