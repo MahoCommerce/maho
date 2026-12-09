@@ -173,7 +173,7 @@ it('refreshes missing and cached cart prices when catalog rules are applied', fu
             $app->setCurrentStore(Mage_Core_Model_Store::ADMIN_CODE);
             $rule->setDiscountAmount($discount)->save();
             if ($area === 'crontab') {
-                Mage::getSingleton('catalogrule/observer')->dailyCatalogUpdate(new Maho\Event\Observer());
+                Mage::getSingleton('catalogrule/observer')->dailyCatalogUpdate(Mage::getModel('cron/schedule'));
             } else {
                 Mage::getModel('catalogrule/rule')->applyAll();
             }
