@@ -12,6 +12,7 @@ migration, after an upgrade, after removing a module, and periodically in produc
 ```bash
 ./maho health-check
 ./maho health-check --check-zero-dates   # also scan every date column for stored zero dates (slow)
+./maho health-check --check-catalog-scripts   # also scan the catalog attribute values for scripts (slow)
 ```
 
 The same report is available in the admin under **System > Tools > Health Check**, next to the PHP,
@@ -43,6 +44,22 @@ they look at.
 |---|---|---|
 | Encryption key | A missing, malformed or legacy mcrypt key in `local.xml` | `./maho sys:encryptionkey:regenerate` |
 | Encrypted data | Configuration values and admin 2FA secrets that the current key cannot decrypt | Restore the original key, then regenerate |
+
+**Scripts in stored content** <span class="version-badge">v27.1+</span>
+
+Maho removes scripts from CMS blocks, CMS pages, WYSIWYG catalog attributes, HTML checkout agreements
+and blog posts when you save them. A value that a migration, an import or a direct database write puts
+in the table does not go through that save. The check finds `<script>`, `<iframe>`, `<object>`,
+`<embed>`, `<meta>`, `<link>` and `<base>` elements, event handler attributes such as `onclick`, and
+`javascript:` URLs.
+
+| Where | Result | Fix |
+|---|---|---|
+| A field that the save sanitizes | Error: a save removes this script, so something wrote it past the sanitizer | Remove the script, or open and save the record |
+| A field that keeps scripts on save: configuration values (such as **Miscellaneous Scripts** and **Miscellaneous HTML**), widget parameters, layout updates, catalog attributes that allow HTML without the WYSIWYG editor | Warning | Make sure that you added each script. A script that you do not know can be a card skimmer |
+
+The catalog can hold millions of values, so the CLI scans it only with `--check-catalog-scripts`. The
+admin page does not scan the catalog.
 
 **Leftovers of removed modules** <span class="version-badge">v26.9+</span>
 
@@ -145,3 +162,7 @@ The CLI exits with a non-zero code when a check fails, so it fits a cron job or 
 
 Keep `--check-zero-dates` out of the scheduled run on a large store: it scans every date column of
 every table.
+
+A script in a field that the save sanitizes makes the run fail, so a daily run tells you when a script
+gets into the database past the admin. A script in a field that keeps scripts is only a warning, and
+does not change the exit code.

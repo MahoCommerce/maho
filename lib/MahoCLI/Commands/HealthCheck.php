@@ -910,6 +910,27 @@ class HealthCheck extends BaseMahoCommand
     }
 
     /**
+     * @param list<array{severity: string, record: string, found: list<string>}> $findings
+     */
+    private static function formatStoredScriptSummary(array $findings): string
+    {
+        $parts = [];
+        foreach ([
+            \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR => '%d value(s) hold a script that a save removes, so something wrote them past the sanitizer: %s%s. Remove the script, or open and save each record.',
+            \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING => '%d value(s) hold a script in a field that keeps it on save. Make sure that you added each one: %s%s.',
+        ] as $severity => $format) {
+            $records = array_column(array_filter($findings, fn(array $f) => $f['severity'] === $severity), 'record');
+            if ($records === []) {
+                continue;
+            }
+            $shown = array_slice($records, 0, 10);
+            $parts[] = sprintf($format, count($records), implode(', ', $shown), count($records) > count($shown) ? ', ...' : '');
+        }
+
+        return implode(' ', $parts);
+    }
+
+    /**
      * Detect a legacy `<admin><routers><adminhtml><args><frontName>` declaration
      * in `app/etc/local.xml`. The constant `Mage_Adminhtml_Helper_Data::XML_PATH_ADMINHTML_ROUTER_FRONTNAME`
      * now resolves to `admin/base_path`; an entry at the old path is silently ignored,
@@ -1434,6 +1455,26 @@ class HealthCheck extends BaseMahoCommand
             }
         }
 
+        try {
+            $scripts = \MahoCLI\Helper\StoredScriptScanner::scan();
+            $severities = array_column($scripts, 'severity');
+            $checks[] = [
+                'check' => 'Scripts in Stored Content',
+                'severity' => match (true) {
+                    in_array(\MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR, $severities, true) => 'error',
+                    $severities !== [] => 'warning',
+                    default => 'ok',
+                },
+                'details' => $scripts === [] ? '' : self::formatStoredScriptSummary($scripts),
+            ];
+        } catch (\Throwable) {
+            $checks[] = [
+                'check' => 'Scripts in Stored Content',
+                'severity' => 'error',
+                'details' => 'Unable to check the stored content for scripts.',
+            ];
+        }
+
         $legacyAdminPath = self::findLegacyLocalXmlAdminPath();
         $checks[] = [
             'check' => 'Legacy Admin Frontname in local.xml',
@@ -1878,6 +1919,8 @@ class HealthCheck extends BaseMahoCommand
         OutputInterface $output,
         #[Option(description: 'Also scan every date column for stored zero-date values (full table scans, slow on large stores)')]
         bool $checkZeroDates = false,
+        #[Option(description: 'Also scan the catalog attribute values for scripts (slow on large catalogs)')]
+        bool $checkCatalogScripts = false,
     ): int {
         $hasErrors = false;
 
@@ -2121,6 +2164,10 @@ class HealthCheck extends BaseMahoCommand
             $hasErrors = true;
         }
 
+        if (!$this->checkStoredScripts($output, $checkCatalogScripts)) {
+            $hasErrors = true;
+        }
+
         $this->checkOrphanedResources($input, $output, Mage::getResourceModel('admin/rules'), 'admin');
         $this->checkOrphanedResources($input, $output, Mage::getResourceModel('api/rules'), 'API');
         $this->checkOrphanedCronJobs($input, $output);
@@ -2193,6 +2240,60 @@ class HealthCheck extends BaseMahoCommand
         $output->writeln('');
 
         return false;
+    }
+
+    /**
+     * Report stored content that can run a script on the storefront.
+     * Returns false when a value holds a script that the save-time sanitizer removes.
+     */
+    private function checkStoredScripts(OutputInterface $output, bool $includeCatalog): bool
+    {
+        $output->write('Checking stored content for scripts... ');
+        try {
+            $findings = \MahoCLI\Helper\StoredScriptScanner::scan($includeCatalog);
+        } catch (\Throwable $e) {
+            $output->writeln('');
+            $output->writeln('<error>Error: unable to check the stored content for scripts: ' . $e->getMessage() . '</error>');
+            $output->writeln('');
+            return false;
+        }
+
+        $catalogNote = '(catalog not scanned; add --check-catalog-scripts to scan it, slow on large catalogs)';
+        if ($findings === []) {
+            $output->writeln('<info>OK</info>');
+            if (!$includeCatalog) {
+                $output->writeln($catalogNote);
+            }
+            return true;
+        }
+
+        $errors = array_filter($findings, fn(array $f) => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR);
+        $warnings = array_filter($findings, fn(array $f) => $f['severity'] === \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING);
+
+        $output->writeln('');
+        if ($errors !== []) {
+            $output->writeln(sprintf('<error>Error: %d stored value(s) hold a script that a save removes:</error>', count($errors)));
+            foreach ($errors as $finding) {
+                $output->writeln('- ' . $finding['record'] . ': ' . implode(', ', $finding['found']));
+            }
+            $output->writeln('Something wrote these values past the save-time sanitizer, such as a migration,');
+            $output->writeln('an import or a direct database write. Remove the script, or open and save each record.');
+            $output->writeln('');
+        }
+        if ($warnings !== []) {
+            $output->writeln(sprintf('<comment>Warning: %d stored value(s) hold a script in a field that keeps it on save:</comment>', count($warnings)));
+            foreach ($warnings as $finding) {
+                $output->writeln('- ' . $finding['record'] . ': ' . implode(', ', $finding['found']));
+            }
+            $output->writeln('Make sure that you added each one. A script that you do not know can be a card skimmer.');
+            $output->writeln('');
+        }
+        if (!$includeCatalog) {
+            $output->writeln($catalogNote);
+            $output->writeln('');
+        }
+
+        return $errors === [];
     }
 
     /**

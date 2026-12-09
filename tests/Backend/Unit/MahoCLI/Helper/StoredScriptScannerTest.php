@@ -1,0 +1,57 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ * @package MahoCLI
+ */
+
+declare(strict_types=1);
+
+use MahoCLI\Helper\StoredScriptScanner;
+
+uses(Tests\MahoBackendTestCase::class);
+
+it('finds a script in HTML, whatever the case or the encoding', function (string $html, array $expected) {
+    expect(StoredScriptScanner::findInHtml($html))->toBe($expected);
+})->with([
+    'script element' => ['<p>a</p><SCRIPT SRC=//evil.example></SCRIPT>', ['<script>']],
+    'script in svg' => ['<svg><script>alert(1)</script></svg>', ['<script>']],
+    'iframe' => ['<iframe src="https://evil.example"></iframe>', ['<iframe>']],
+    'meta refresh' => ['<meta http-equiv="refresh" content="0;url=https://evil.example">', ['<meta>']],
+    'event handler' => ['<img src=x onerror=alert(1)>', ['onerror on <img>']],
+    'handler after a slash' => ['<img/onerror=alert(1) src=x>', ['onerror on <img>']],
+    'handler with no space before it' => ['<a href="x"onclick="y">z</a>', ['onclick on <a>']],
+    'handler on svg' => ['<svg onload=alert(1)>', ['onload on <svg>']],
+    'javascript url' => ['<a href=" JaVaScRiPt:alert(1)">x</a>', ['javascript: in href on <a>']],
+    'javascript url with an entity' => ['<a href="&#106;avascript:alert(1)">x</a>', ['javascript: in href on <a>']],
+    'javascript url with a tab' => ['<a href="java&#x09;script:alert(1)">x</a>', ['javascript: in href on <a>']],
+    'javascript url with a named colon' => ['<a href="javascript&colon;alert(1)">x</a>', ['javascript: in href on <a>']],
+    'javascript url in xlink' => ['<svg><a xlink:href="javascript:alert(1)"><text>x</text></a></svg>', ['javascript: in xlink:href on <a>']],
+]);
+
+it('finds nothing in content without a script', function (?string $html) {
+    expect(StoredScriptScanner::findInHtml($html))->toBe([]);
+})->with([
+    'null' => [null],
+    'plain text' => ['Click on = here, the script: is text'],
+    'ordinary markup' => ['<p class="lead">A <b>description</b>&nbsp;&#39;quoted&#39; <a href="/sale">sale</a></p>'],
+    'attribute that only contains "on"' => ['<div data-on-click="x" content="y">ok</div>'],
+    'http url' => ['<a href="https://example.com/javascript:guide">guide</a>'],
+]);
+
+it('finds a script in the text of a layout update', function () {
+    $cdata = '<reference name="footer"><block type="core/text" name="x"><action method="setText">'
+        . '<text><![CDATA[<script src="//evil.example"></script>]]></text></action></block></reference>';
+    $escaped = '<reference name="footer"><action method="setText"><text>&lt;img src=x onerror=alert(1)&gt;</text></action></reference>';
+
+    expect(StoredScriptScanner::findInLayoutXml($cdata))->toBe(['<script>'])
+        ->and(StoredScriptScanner::findInLayoutXml($escaped))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInLayoutXml('<reference name="head"><action method="addJs"><script>x.js</script></action></reference>'))->toBe([]);
+});
+
+it('finds a script in each string of a JSON value', function () {
+    expect(StoredScriptScanner::findInJson('{"block_id":"3","nested":{"text":"<img src=x onerror=alert(1)>"}}'))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInJson('{"block_id":"3","title":"<b>Sale</b>"}'))->toBe([])
+        ->and(StoredScriptScanner::findInJson('not json <script>x</script>'))->toBe(['<script>']);
+});
