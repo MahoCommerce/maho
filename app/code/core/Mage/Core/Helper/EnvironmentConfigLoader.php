@@ -24,6 +24,8 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
     protected ?string $_moduleName = 'Mage_Core';
     /** @var array<string, string> */
     protected array $envStore = [];
+    /** @var list<array{variable: string, scope: string, code: string, path: string, value: string}>|null */
+    protected ?array $overrides = null;
 
     /**
      * Load configuration values from ENV variables into xml config object
@@ -37,6 +39,10 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
      *                           <SYSTEM_VARIABLE_NAME>
      *                                   ^ Where GROUP, SECTION and FIELD are separated by self::ENV_KEY_SEPARATOR
      *
+     * A DEFAULT value also goes to every website and store view, and a WEBSITES value to every store view of
+     * the website. The database copied its values into those scopes already, so the variable must replace them
+     * there. A STORES value wins over a WEBSITES value, which wins over a DEFAULT value.
+     *
      * Each example will override the 'general/store_information/name' value.
      * Override from the default configuration:
      * @example MAHO_CONFIG__DEFAULT__GENERAL__STORE_INFORMATION__NAME=default
@@ -47,31 +53,135 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
      */
     public function overrideEnvironment(\Maho\Simplexml\Config $xmlConfig): void
     {
-        $env = $this->getEnv();
+        foreach ($this->getOverrides() as $override) {
+            $path = $override['path'];
+            $value = $override['value'];
 
-        foreach ($env as $configKey => $value) {
-            if (!$this->isConfigKeyValid($configKey)) {
-                continue;
-            }
-
-            [$configKeyParts, $scope] = $this->getConfigKey($configKey);
-
-            switch ($scope) {
+            switch ($override['scope']) {
                 case static::CONFIG_KEY_DEFAULT:
-                    [, , $section, $group, $field] = $configKeyParts;
-                    $path = $this->buildPath($section, $group, $field);
-                    $xmlConfig->setNode($this->buildNodePath($scope, $path), $value);
+                    $xmlConfig->setNode('default/' . $path, $value);
+                    foreach ($this->getChildNames($xmlConfig, 'websites') as $website) {
+                        $xmlConfig->setNode("websites/{$website}/{$path}", $value);
+                    }
+                    foreach ($this->getChildNames($xmlConfig, 'stores') as $store) {
+                        $xmlConfig->setNode("stores/{$store}/{$path}", $value);
+                    }
                     break;
 
                 case static::CONFIG_KEY_WEBSITES:
+                    $website = $this->findChildName($xmlConfig, 'websites', $override['code']);
+                    if ($website === null) {
+                        break;
+                    }
+                    $xmlConfig->setNode("websites/{$website}/{$path}", $value);
+                    foreach ($this->getChildNames($xmlConfig, "websites/{$website}/system/stores") as $store) {
+                        $xmlConfig->setNode("stores/{$store}/{$path}", $value);
+                    }
+                    break;
+
                 case static::CONFIG_KEY_STORES:
-                    [, , $code, $section, $group, $field] = $configKeyParts;
-                    $path = $this->buildPath($section, $group, $field);
-                    $nodePath = sprintf('%s/%s/%s', strtolower($scope), strtolower($code), $path);
-                    $xmlConfig->setNode($nodePath, $value);
+                    $store = $this->findChildName($xmlConfig, 'stores', $override['code']);
+                    if ($store !== null) {
+                        $xmlConfig->setNode("stores/{$store}/{$path}", $value);
+                    }
                     break;
             }
         }
+    }
+
+    /**
+     * Find the variable that sets $path in a scope, as the storefront reads it. Pass no code for the default
+     * scope, the website code for a website, and both codes for a store view.
+     *
+     * @return array{variable: string, value: string}|null
+     */
+    public function findOverride(string $path, string $websiteCode = '', string $storeCode = ''): ?array
+    {
+        $found = null;
+        foreach ($this->getOverrides() as $override) {
+            if ($override['path'] !== $path) {
+                continue;
+            }
+            $applies = match ($override['scope']) {
+                static::CONFIG_KEY_DEFAULT => true,
+                static::CONFIG_KEY_WEBSITES => $websiteCode !== '' && $override['code'] === strtolower($websiteCode),
+                static::CONFIG_KEY_STORES => $storeCode !== '' && $override['code'] === strtolower($storeCode),
+                default => false,
+            };
+            if ($applies) {
+                $found = ['variable' => $override['variable'], 'value' => $override['value']];
+            }
+        }
+
+        return $found;
+    }
+
+    /**
+     * The valid variables, the DEFAULT ones first and the STORES ones last, so that a narrower scope wins.
+     *
+     * @return list<array{variable: string, scope: string, code: string, path: string, value: string}>
+     */
+    public function getOverrides(): array
+    {
+        if ($this->overrides !== null) {
+            return $this->overrides;
+        }
+
+        $overrides = [];
+        foreach ($this->getEnv() as $configKey => $value) {
+            if (!$this->isConfigKeyValid((string) $configKey)) {
+                continue;
+            }
+
+            [$configKeyParts, $scope] = $this->getConfigKey((string) $configKey);
+            if ($scope === static::CONFIG_KEY_DEFAULT) {
+                [, , $section, $group, $field] = $configKeyParts;
+                $code = '';
+            } else {
+                [, , $code, $section, $group, $field] = $configKeyParts;
+            }
+
+            $overrides[] = [
+                'variable' => (string) $configKey,
+                'scope' => $scope,
+                'code' => strtolower($code),
+                'path' => $this->buildPath($section, $group, $field),
+                'value' => (string) $value,
+            ];
+        }
+
+        $order = [static::CONFIG_KEY_DEFAULT => 0, static::CONFIG_KEY_WEBSITES => 1, static::CONFIG_KEY_STORES => 2];
+        usort($overrides, fn(array $a, array $b): int => $order[$a['scope']] <=> $order[$b['scope']]);
+
+        return $this->overrides = $overrides;
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function getChildNames(\Maho\Simplexml\Config $xmlConfig, string $path): array
+    {
+        $names = [];
+        $node = $xmlConfig->getNode($path);
+        if ($node !== false) {
+            foreach ($node->children() as $child) {
+                $names[] = $child->getName();
+            }
+        }
+        return $names;
+    }
+
+    /**
+     * The name of the child of $path whose code is $code. The variable holds the code in upper case.
+     */
+    protected function findChildName(\Maho\Simplexml\Config $xmlConfig, string $path, string $code): ?string
+    {
+        foreach ($this->getChildNames($xmlConfig, $path) as $name) {
+            if (strtolower($name) === $code) {
+                return $name;
+            }
+        }
+        return null;
     }
 
     /**
@@ -81,6 +191,7 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
     public function setEnvStore(array $envStorage): void
     {
         $this->envStore = $envStorage;
+        $this->overrides = null;
     }
 
     /**
@@ -128,13 +239,5 @@ class Mage_Core_Helper_EnvironmentConfigLoader extends Mage_Core_Helper_Abstract
     protected function buildPath(string $section, string $group, string $field): string
     {
         return strtolower(implode('/', [$section, $group, $field]));
-    }
-
-    /**
-     * Build configuration node path.
-     */
-    protected function buildNodePath(string $scope, string $path): string
-    {
-        return strtolower($scope) . '/' . $path;
     }
 }

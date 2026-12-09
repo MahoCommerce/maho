@@ -343,7 +343,20 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                     $data = $model->getValue();
                 }
 
+                $envOverride = $this->getEnvOverride($path);
+                if ($envOverride !== null) {
+                    $data = $envOverride['value'];
+                    $inherit = false;
+                }
+
                 $comment = $this->_prepareFieldComment($element, $helperName, $data);
+                if ($envOverride !== null) {
+                    $envComment = Mage::helper('adminhtml')->__(
+                        'The environment variable %s sets this value.',
+                        '<code>' . $this->escapeHtml($envOverride['variable']) . '</code>',
+                    );
+                    $comment = $comment === '' ? $envComment : $envComment . '<br>' . $comment;
+                }
                 $tooltip = $this->_prepareFieldTooltip($element, $helperName);
                 $id = $section->getName() . '_' . $group->getName() . '_' . $fieldPrefix . $element->getName();
 
@@ -383,9 +396,10 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
                     'scope'                 => $this->getScope(),
                     'scope_id'              => $this->getScopeId(),
                     'scope_label'           => $this->getScopeLabel($element),
-                    'can_use_default_value' => $this->canUseDefaultValue($element->is('show_in_default')),
-                    'can_use_website_value' => $this->canUseWebsiteValue($element->is('show_in_website')),
-                    'can_use_system_value'  => $this->canUseSystemValue($path, $element),
+                    'disabled'              => $envOverride !== null,
+                    'can_use_default_value' => $envOverride === null && $this->canUseDefaultValue($element->is('show_in_default')),
+                    'can_use_website_value' => $envOverride === null && $this->canUseWebsiteValue($element->is('show_in_website')),
+                    'can_use_system_value'  => $envOverride === null && $this->canUseSystemValue($path, $element),
                 ]);
                 $this->_prepareFieldOriginalData($field, $element);
 
@@ -606,6 +620,25 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
         }
 
         return $scope;
+    }
+
+    /**
+     * The environment variable that sets $path in the scope of this form. The storefront uses its value,
+     * so the field cannot change it.
+     *
+     * @return array{variable: string, value: string}|null
+     */
+    public function getEnvOverride(string $path): ?array
+    {
+        $storeCode = (string) $this->getStoreCode();
+        $websiteCode = (string) $this->getWebsiteCode();
+        if ($storeCode !== '') {
+            $websiteCode = (string) Mage::app()->getStore($storeCode)->getWebsite()->getCode();
+        }
+
+        /** @var Mage_Core_Helper_EnvironmentConfigLoader $loader */
+        $loader = Mage::helper('core/environmentConfigLoader');
+        return $loader->findOverride($path, $websiteCode, $storeCode);
     }
 
     public function getScopeLabel(?Mage_Core_Model_Config_Element $element): string

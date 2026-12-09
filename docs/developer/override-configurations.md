@@ -31,6 +31,35 @@ set the `MAHO_CONFIG__WEBSITES__BASE__GENERAL__STORE_INFORMATION__NAME` env vari
 To override `general/store_information/name` for the `german` store view,
 set the `MAHO_CONFIG__STORES__GERMAN__GENERAL__STORE_INFORMATION__NAME` env variable to the value you want.
 
+## Scopes
+
+A `DEFAULT` variable sets the value in the default scope, in every website and in every store view. A
+`WEBSITES` variable sets it in the website and in each store view of that website. A value saved in the
+database at a narrower scope does not change what the store uses. <span class="version-badge">v27.1+</span>
+
+When more than one variable sets the same path, the narrowest scope wins: `STORES` over `WEBSITES`, and
+`WEBSITES` over `DEFAULT`.
+
+An empty variable is a value too. To make sure that nothing in the database can add a script to every page,
+set the two fields of **System > Configuration > Design** that print raw HTML to an empty value:
+
+```bash
+MAHO_CONFIG__DEFAULT__DESIGN__HEAD__INCLUDES=
+MAHO_CONFIG__DEFAULT__DESIGN__FOOTER__ABSOLUTE_FOOTER=
+```
+
+## The admin
+
+In **System > Configuration**, a field that a variable sets shows the value of the variable, and you
+cannot change it. The note under the field names the variable. <span class="version-badge">v27.1+</span>
+
+## The configuration cache
+
+Maho reads the variables when it builds the configuration cache. After you add, change or remove a
+variable, flush the cache from a process that has the same variables as the web server.
+
+## The schema
+
 This schema should be self-explanatory, but here you have it detailed:
 ```
 MAHO_CONFIG__
