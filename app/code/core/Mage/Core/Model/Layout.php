@@ -269,35 +269,28 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
             $block = $this->getBlock($parentName);
         }
         if (!empty($block)) {
-            $args = (array) $node->children();
-            unset($args['@attributes']);
-
-            foreach ($args as $key => $arg) {
-                if (($arg instanceof Mage_Core_Model_Layout_Element)) {
-                    if (isset($arg['helper'])) {
-                        $helperName = explode('/', (string) $arg['helper']);
-                        $helperMethod = array_pop($helperName);
-                        $helperName = implode('/', $helperName);
-                        $arg = $arg->asArray();
-                        unset($arg['@']);
-                        $helperCallback = [Mage::helper($helperName), $helperMethod];
-                        $args[$key] = call_user_func_array($helperCallback, \Maho\ArgumentCoercer::coerce($helperCallback, $arg));
-                    } else {
-                        /**
-                         * if there is no helper we hope that this is assoc array
-                         */
-                        $arr = [];
-                        /**
-                         * @var string $subkey
-                         * @var Mage_Core_Model_Layout_Element $value
-                         */
-                        foreach ($arg as $subkey => $value) {
-                            $arr[(string) $subkey] = $value->asArray();
-                        }
-                        if (!empty($arr)) {
-                            $args[$key] = $arr;
-                        }
+            $args = [];
+            $repeated = [];
+            foreach ($node->children() as $key => $arg) {
+                if (isset($arg['helper'])) {
+                    $helperName = explode('/', (string) $arg['helper']);
+                    $helperMethod = array_pop($helperName);
+                    $helperName = implode('/', $helperName);
+                    $helperArgs = [];
+                    foreach ($arg->children() as $helperArgName => $helperArg) {
+                        $helperArgs[$helperArgName] = $this->_getActionArgumentValue($helperArg);
                     }
+                    $value = call_user_func_array([Mage::helper($helperName), $helperMethod], $helperArgs);
+                } else {
+                    $value = $this->_getActionArgumentValue($arg);
+                }
+                if (!array_key_exists($key, $args)) {
+                    $args[$key] = $value;
+                } elseif (is_array($args[$key]) && array_is_list($args[$key]) && isset($repeated[$key])) {
+                    $args[$key][] = $value;
+                } else {
+                    $args[$key] = [$args[$key], $value];
+                    $repeated[$key] = true;
                 }
             }
 
@@ -311,12 +304,44 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
             Mage::helper('core/security')->ensureBlockMethodAllowed($block, $method, $args);
 
             $this->_translateLayoutNode($node, $args);
-            call_user_func_array([$block, $method], \Maho\ArgumentCoercer::coerce([$block, $method], array_values($args)));
+            call_user_func_array([$block, $method], array_values($args));
         }
 
         \Maho\Profiler::stop($profilerKey);
 
         return $this;
+    }
+
+    /**
+     * Read the value of one argument node of an <action>. A node with children gives an array, other nodes give
+     * their text. The type attribute converts the text: int, float, bool or null.
+     *
+     * @return array<string, mixed>|bool|float|int|string|null
+     * @throws Mage_Core_Exception when the text does not match the type
+     */
+    protected function _getActionArgumentValue(Maho\Simplexml\Element $arg): array|bool|float|int|string|null
+    {
+        if ($arg->hasChildren()) {
+            $value = [];
+            foreach ($arg->children() as $name => $child) {
+                $value[(string) $name] = $child->asArray();
+            }
+            return $value;
+        }
+        $text = (string) $arg;
+        $type = isset($arg['type']) ? (string) $arg['type'] : 'string';
+        $value = match ($type) {
+            'string' => $text,
+            'int' => filter_var(trim($text), FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE),
+            'float' => filter_var(trim($text), FILTER_VALIDATE_FLOAT, FILTER_NULL_ON_FAILURE),
+            'bool' => trim($text) === '' ? false : filter_var(trim($text), FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE),
+            'null' => null,
+            default => throw new Mage_Core_Exception(sprintf('The layout argument "%s" has the unknown type "%s".', $arg->getName(), $type)),
+        };
+        if ($value === null && $type !== 'null') {
+            throw new Mage_Core_Exception(sprintf('The layout argument "%s" is not a valid %s: "%s".', $arg->getName(), $type, $text));
+        }
+        return $value;
     }
 
     /**

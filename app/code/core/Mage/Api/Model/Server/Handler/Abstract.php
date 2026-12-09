@@ -253,9 +253,9 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
                 if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) == 'array') {
                     $result = $model->$method((is_array($args) ? $args : [$args]));
                 } elseif (!is_array($args)) {
-                    $result = $model->$method(...\Maho\ArgumentCoercer::coerce([$model, $method], [$args]));
+                    $result = $model->$method(...$this->_prepareArguments($model, $method, [$args]));
                 } else {
-                    $result = call_user_func_array([&$model, $method], \Maho\ArgumentCoercer::coerce([$model, $method], $args));
+                    $result = $model->$method(...$this->_prepareArguments($model, $method, $args));
                 }
                 return $this->processingMethodResult($result);
             }
@@ -371,9 +371,9 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
                     if (isset($methodInfo->arguments) && ((string) $methodInfo->arguments) == 'array') {
                         $callResult = $model->$method((is_array($args) ? $args : [$args]));
                     } elseif (!is_array($args)) {
-                        $callResult = $model->$method(...\Maho\ArgumentCoercer::coerce([$model, $method], [$args]));
+                        $callResult = $model->$method(...$this->_prepareArguments($model, $method, [$args]));
                     } else {
-                        $callResult = call_user_func_array([&$model, $method], \Maho\ArgumentCoercer::coerce([$model, $method], $args));
+                        $callResult = $model->$method(...$this->_prepareArguments($model, $method, $args));
                     }
                     $result[] = $this->processingMethodResult($callResult);
                 } else {
@@ -507,6 +507,43 @@ abstract class Mage_Api_Model_Server_Handler_Abstract
         $this->_instaLogin($sessionId)
             ->_startSession($sessionId);
         return array_values($this->_getConfig()->getFaults());
+    }
+
+    /**
+     * Convert the arguments of an API call to the scalar types of the parameters of $method.
+     * SOAP v1, XML-RPC and JSON-RPC carry no types for the method, so a client sends an ID as "5" or 5.
+     *
+     * @param array<array-key, mixed> $args
+     * @return array<array-key, mixed>
+     */
+    protected function _prepareArguments(object $model, string $method, array $args): array
+    {
+        $params = new ReflectionMethod($model, $method)->getParameters();
+        $position = 0;
+        foreach ($args as $key => $value) {
+            $param = is_string($key)
+                ? array_find($params, fn(ReflectionParameter $candidate): bool => $candidate->getName() === $key)
+                : $params[$position++] ?? null;
+            $type = $param?->getType();
+            if ($type === null || !is_scalar($value)) {
+                continue;
+            }
+            $names = array_map(
+                fn(ReflectionType $named): string => $named instanceof ReflectionNamedType ? $named->getName() : 'mixed',
+                $type instanceof ReflectionUnionType ? $type->getTypes() : [$type],
+            );
+            if (in_array('mixed', $names, true) || in_array(get_debug_type($value), $names, true)) {
+                continue;
+            }
+            $args[$key] = match (true) {
+                in_array('int', $names, true) && is_numeric($value) && (int) $value == $value => (int) $value,
+                in_array('float', $names, true) && is_numeric($value) => (float) $value,
+                in_array('string', $names, true) => (string) $value,
+                in_array('bool', $names, true) => filter_var($value, FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE) ?? $value,
+                default => $value,
+            };
+        }
+        return $args;
     }
 
     /**

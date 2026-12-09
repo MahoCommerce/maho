@@ -185,7 +185,7 @@ Product view
 
                 <block type="catalog/product_list_upsell" name="product.info.upsell" as="upsell_products" template="catalog/product/list/upsell.phtml">
                     <action method="setColumnCount"><columns>6</columns></action>
-                    <action method="setItemLimit"><type>upsell</type><limit>6</limit></action>
+                    <action method="setItemLimit"><type>upsell</type><limit type="int">6</limit></action>
                 </block>
 
                 <block type="catalog/product_view_additional" name="product.info.additional" as="product_additional_data" />

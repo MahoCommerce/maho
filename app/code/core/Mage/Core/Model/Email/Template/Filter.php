@@ -395,7 +395,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
                     $callback = $modifier;
                 }
                 array_unshift($params, $value);
-                $value = call_user_func_array($callback, \Maho\ArgumentCoercer::coerce($callback, $params));
+                $value = call_user_func_array($callback, $params);
             }
         }
         return $value;

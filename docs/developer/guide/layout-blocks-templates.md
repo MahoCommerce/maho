@@ -456,6 +456,34 @@ All arguments to the action's method need to be wrapped in an individual child n
 
 This is just to illustrate that the action's argument node names are arbitrary.
 
+### Argument types
+
+Maho calls the method with strict types. An argument node gives the method a string, so a parameter of another type needs a `type` attribute on the node:
+
+```xml
+<action method="addLink" translate="label title" module="customer">
+    <label>My Account</label>
+    <url helper="customer/getAccountUrl"/>
+    <title>My Account</title>
+    <prepare/>
+    <urlParams/>
+    <position type="int">10</position>
+</action>
+```
+
+| Node | Value that the method gets |
+|------|----------------------------|
+| `<limit>6</limit>` | the string `"6"` |
+| `<limit type="int">6</limit>` | the int `6` |
+| `<price type="float">9.5</price>` | the float `9.5` |
+| `<visible type="bool">0</visible>` | `false`: `1`, `true`, `yes` and `on` give `true`, an empty node gives `false` |
+| `<parent type="null"/>` | `null` |
+| `<prepare/>` | the empty string `""` |
+| A node with child nodes | an array of the child values, by node name |
+| Two or more nodes with the same name | one list of their values, as one argument |
+
+If the text does not match the type, for example `<limit type="int">six</limit>`, the layout stops with an error that names the node. Without a `type` attribute, an `int` parameter gets a string and PHP throws a `TypeError`.
+
 ## Wrapup
 
 That covers Layout fundamentals. We have covered the tags `<block />`, `<reference />`, `<update />` and `<action />`, and also layout update handles like `<default />` and `<cms_index_index />`. These make up most of the layout configuration used in Maho. If you found it somewhat daunting, don't worry, you'll rarely need to work with layouts on such a fundamental level. Maho provides a number of pre-built layouts which can be modified and skinned to meet the needs of your store. Understanding how the entire Layout system works can be a great help when you're trouble shooting Layout issues, or adding new functionality to an existing Maho system.

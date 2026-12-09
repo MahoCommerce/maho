@@ -91,7 +91,7 @@ Partof block for simple products
         -->
         <reference name="product.info.upsell">
             <action method="addPriceBlockType"><type>bundle</type><block>bundle/catalog_product_price</block><template>bundle/catalog/product/price.phtml</template></action>
-            <action method="setItemLimit"><type>bundle</type><limit>4</limit></action>
+            <action method="setItemLimit"><type>bundle</type><limit type="int">4</limit></action>
         </reference>
     </PRODUCT_TYPE_simple>
 
