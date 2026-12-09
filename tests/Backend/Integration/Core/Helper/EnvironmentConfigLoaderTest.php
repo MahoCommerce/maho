@@ -125,3 +125,19 @@ it('locks a field that a variable sets in the admin configuration form', functio
         ->toBe(['variable' => 'MAHO_CONFIG__WEBSITES__BASE__ENVTEST__GROUP__FIELD', 'value' => 'website'])
         ->and($form->getEnvOverride('envtest/group/other'))->toBeNull();
 });
+
+it('keeps a field with a dependency disabled in the admin configuration form', function () {
+    envLoader(['MAHO_CONFIG__DEFAULT__CATALOG__LAYERED_NAVIGATION__PRICE_RANGE_STEP' => '20']);
+    Mage::app()->loadArea('adminhtml');
+    Mage::getDesign()->setArea('adminhtml');
+    $request = Mage::app()->getRequest()->setParam('section', 'catalog');
+    require_once Mage::getModuleDir('controllers', 'Mage_Adminhtml') . '/System/ConfigController.php';
+    Mage::app()->getFrontController()->setAction(new Mage_Adminhtml_System_ConfigController($request, Mage::app()->getResponse()));
+
+    // A met condition would enable the field, and a save would then post the value of the variable
+    $form = Mage::app()->getLayout()->createBlock('adminhtml/system_config_form')->initForm();
+
+    expect($form->getForm()->getElement('catalog_layered_navigation_price_range_step')->getDisabled())->toBeTruthy()
+        ->and($form->getChild('element_dependense')->toHtml())
+        ->toContain('"keep_disabled":["catalog_layered_navigation_price_range_step"]');
+});

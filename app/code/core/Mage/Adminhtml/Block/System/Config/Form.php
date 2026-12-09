@@ -57,6 +57,9 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
      */
     protected array $_scopeLabels;
 
+    /** @var list<string> HTML IDs of the fields with a dependency that an environment variable sets */
+    protected array $envLockedFieldIds = [];
+
     public function __construct()
     {
         parent::__construct();
@@ -362,6 +365,11 @@ class Mage_Adminhtml_Block_System_Config_Form extends Mage_Adminhtml_Block_Widge
 
                 if ($element->depends) {
                     $dependenceBlock = $this->_getDependence();
+                    if ($envOverride !== null) {
+                        // A condition that is met enables the field, and the form then posts the value of the variable
+                        $this->envLockedFieldIds[] = $id;
+                        $dependenceBlock->addConfigOptions(['keep_disabled' => $this->envLockedFieldIds]);
+                    }
                     foreach ($element->depends->children() as $child) {
                         $result = $this->_buildDependenceCondition($child, $group, $section, $fieldPrefix);
                         if ($dependenceBlock->isLogicalOperator($result[0])) {
