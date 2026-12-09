@@ -1455,7 +1455,7 @@ class Mage_Sales_Model_Order extends Mage_Sales_Model_Abstract
         return $this->_baseCurrency;
     }
 
-    public function formatBasePrice(float $price): string
+    public function formatBasePrice(?float $price): string
     {
         return $this->formatBasePricePrecision($price, 2);
     }

@@ -45,9 +45,9 @@ class Mage_Adminhtml_Block_Sales_Order_Invoice_Create_Tracking extends Mage_Admi
     }
 
     /**
-     * Retrieve shipment model instance
+     * Retrieve invoice model instance
      */
-    public function getInvoice(): ?Mage_Sales_Model_Order_Shipment
+    public function getInvoice(): ?Mage_Sales_Model_Order_Invoice
     {
         return Mage::registry('current_invoice');
     }

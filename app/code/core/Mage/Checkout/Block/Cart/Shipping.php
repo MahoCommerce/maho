@@ -85,7 +85,7 @@ class Mage_Checkout_Block_Cart_Shipping extends Mage_Checkout_Block_Cart_Abstrac
         return $this->getAddress()->getRegionId();
     }
 
-    public function getEstimateRegion(): string
+    public function getEstimateRegion(): ?string
     {
         return $this->getAddress()->getRegion();
     }

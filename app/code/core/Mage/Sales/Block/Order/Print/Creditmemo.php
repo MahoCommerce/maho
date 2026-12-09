@@ -50,7 +50,7 @@ class Mage_Sales_Block_Order_Print_Creditmemo extends Mage_Sales_Block_Items_Abs
         return Mage::registry('current_order');
     }
 
-    public function getCreditmemo(): ?Mage_Sales_Model_Order_Invoice
+    public function getCreditmemo(): ?Mage_Sales_Model_Order_Creditmemo
     {
         return Mage::registry('current_creditmemo');
     }

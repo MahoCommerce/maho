@@ -205,7 +205,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @param array{precision?: int, currency?: string} $options
      */
-    public function format(?float $price, array $options = [], bool $includeContainer = true, ?bool $addBrackets = false): string
+    public function format(float|int|string|null $price, array $options = [], bool $includeContainer = true, ?bool $addBrackets = false): string
     {
         return $this->formatPrecision($price, 2, $options, $includeContainer, $addBrackets);
     }
