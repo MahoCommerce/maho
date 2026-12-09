@@ -456,33 +456,28 @@ All arguments to the action's method need to be wrapped in an individual child n
 
 This is just to illustrate that the action's argument node names are arbitrary.
 
-### Argument types
+### Argument values
 
-Maho calls the method with strict types. An argument node gives the method a string, so a parameter of another type needs a `type` attribute on the node:
-
-```xml
-<action method="addLink" translate="label title" module="customer">
-    <label>My Account</label>
-    <url helper="customer/getAccountUrl"/>
-    <title>My Account</title>
-    <prepare/>
-    <urlParams/>
-    <position type="int">10</position>
-</action>
-```
+Layout XML is text, so the method gets each argument as a string:
 
 | Node | Value that the method gets |
 |------|----------------------------|
-| `<limit>6</limit>` | the string `"6"` |
-| `<limit type="int">6</limit>` | the int `6` |
-| `<price type="float">9.5</price>` | the float `9.5` |
-| `<visible type="bool">0</visible>` | `false`: `1`, `true`, `yes` and `on` give `true`, an empty node gives `false` |
-| `<parent type="null"/>` | `null` |
+| `<position>10</position>` | the string `"10"` |
 | `<prepare/>` | the empty string `""` |
 | A node with child nodes | an array of the child values, by node name |
 | Two or more nodes with the same name | one list of their values, as one argument |
 
-If the text does not match the type, for example `<limit type="int">six</limit>`, the layout stops with an error that names the node. Without a `type` attribute, an `int` parameter gets a string and PHP throws a `TypeError`.
+Maho calls the method with strict types. A method that layout XML calls takes the string form of a number or a flag and converts it, as `addLink()` does for its position:
+
+```php
+public function addLink(false|string|null $label, string $url = '', /* ... */ int|string|null $position = null): static
+{
+    $this->_addIntoPosition($link, $position === null || $position === '' ? null : (int) $position);
+    // ...
+}
+```
+
+A parameter that takes only `int`, `float` or `bool` gets a string from layout XML, and PHP throws a `TypeError`.
 
 ## Wrapup
 

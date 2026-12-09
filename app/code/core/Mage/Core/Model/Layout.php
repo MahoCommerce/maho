@@ -314,12 +314,11 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 
     /**
      * Read the value of one argument node of an <action>. A node with children gives an array, other nodes give
-     * their text. The type attribute converts the text: int, float, bool or null.
+     * their text, so a method that layout XML calls takes the string form of its values.
      *
-     * @return array<string, mixed>|bool|float|int|string|null
-     * @throws Mage_Core_Exception when the text does not match the type
+     * @return array<string, mixed>|string
      */
-    protected function _getActionArgumentValue(Maho\Simplexml\Element $arg): array|bool|float|int|string|null
+    protected function _getActionArgumentValue(Maho\Simplexml\Element $arg): array|string
     {
         if ($arg->hasChildren()) {
             $value = [];
@@ -328,20 +327,7 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
             }
             return $value;
         }
-        $text = (string) $arg;
-        $type = isset($arg['type']) ? (string) $arg['type'] : 'string';
-        $value = match ($type) {
-            'string' => $text,
-            'int' => filter_var(trim($text), FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE),
-            'float' => filter_var(trim($text), FILTER_VALIDATE_FLOAT, FILTER_NULL_ON_FAILURE),
-            'bool' => trim($text) === '' ? false : filter_var(trim($text), FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE),
-            'null' => null,
-            default => throw new Mage_Core_Exception(sprintf('The layout argument "%s" has the unknown type "%s".', $arg->getName(), $type)),
-        };
-        if ($value === null && $type !== 'null') {
-            throw new Mage_Core_Exception(sprintf('The layout argument "%s" is not a valid %s: "%s".', $arg->getName(), $type, $text));
-        }
-        return $value;
+        return (string) $arg;
     }
 
     /**

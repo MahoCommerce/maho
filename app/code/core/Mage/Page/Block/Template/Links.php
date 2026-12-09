@@ -48,6 +48,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
      *
      * @param bool|string|null $prepare an empty layout node arrives as '' and counts as false
      * @param array<string, mixed>|string|null $urlParams the route parameters for getUrl(), an empty layout node arrives as ''
+     * @param int|string|null $position a layout node arrives as a string
      * @param string|array<string, string>|null $liParams
      * @param string|array<string, string>|null $aParams
      */
@@ -57,7 +58,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
         string $title = '',
         bool|string|null $prepare = false,
         array|string|null $urlParams = [],
-        ?int $position = null,
+        int|string|null $position = null,
         array|string|null $liParams = null,
         array|string|null $aParams = null,
         string $beforeText = '',
@@ -76,7 +77,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
             'after_text'    => $afterText,
         ]);
 
-        $this->_addIntoPosition($link, $position);
+        $this->_addIntoPosition($link, $position === null || $position === '' ? null : (int) $position);
 
         return $this;
     }

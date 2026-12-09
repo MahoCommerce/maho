@@ -770,15 +770,15 @@ SPDX-License-Identifier: AFL-3.0
                 <block type="sales/adminhtml_report_filter_form" name="grid.filter.form">
                     <action method="setFieldVisibility">
                         <field>report_type</field>
-                        <visibility type="bool">0</visibility>
+                        <visibility>0</visibility>
                     </action>
                     <action method="setFieldVisibility">
                         <field>show_order_statuses</field>
-                        <visibility type="bool">0</visibility>
+                        <visibility>0</visibility>
                     </action>
                     <action method="setFieldVisibility">
                         <field>order_statuses</field>
-                        <visibility type="bool">0</visibility>
+                        <visibility>0</visibility>
                     </action>
                 </block>
             </block>
