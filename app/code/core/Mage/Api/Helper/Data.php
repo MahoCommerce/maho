@@ -8,6 +8,8 @@
  * @package Mage_Api
  */
 
+declare(strict_types=1);
+
 /**
  * @deprecated since 26.7 Use Maho_ApiPlatform instead.
  */
@@ -28,7 +30,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
 
     public function isComplianceWSI(): bool
     {
-        return Mage::getStoreConfig(self::XML_PATH_API_WSI);
+        return (bool) Mage::getStoreConfig(self::XML_PATH_API_WSI);
     }
 
     /**
@@ -333,7 +335,7 @@ class Mage_Api_Helper_Data extends Mage_Core_Helper_Abstract
             'host' => ($authority['host'] ?? '') . (isset($authority['port']) ? ':' . $authority['port'] : ''),
             'path' => $urlModel->getRouteFrontName()
                 ? $request->getBaseUrl() . $request->getPathInfo()
-                : '/' . trim($request->getBasePath() . '/' . basename(getenv('SCRIPT_FILENAME')), '/'),
+                : '/' . trim($request->getBasePath() . '/' . basename((string) getenv('SCRIPT_FILENAME')), '/'),
             'query' => $parsedUrl['query'] ?? null,
             'fragment' => $parsedUrl['fragment'] ?? null,
         ];

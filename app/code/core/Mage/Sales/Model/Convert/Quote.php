@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
 {
     /**
@@ -21,7 +23,7 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
 
         $order->setIncrementId($quote->getReservedOrderId())
             ->setStoreId($quote->getStoreId())
-            ->setQuoteId($quote->getId())
+            ->setQuoteId($quote->getId() === null ? null : (int) $quote->getId())
             ->setQuote($quote)
             ->setCustomer($quote->getCustomer());
 
@@ -91,7 +93,7 @@ class Mage_Sales_Model_Convert_Quote extends \Maho\DataObject
     {
         $orderItem = Mage::getModel('sales/order_item')
             ->setStoreId($item->getStoreId())
-            ->setQuoteItemId($item->getId())
+            ->setQuoteItemId($item->getId() === null ? null : (int) $item->getId())
             ->setQuoteParentItemId($item->getParentItemId())
             ->setProductId($item->getProductId())
             ->setProductType($item->getProductType())

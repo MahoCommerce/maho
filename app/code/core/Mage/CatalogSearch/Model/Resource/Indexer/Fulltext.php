@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogSearch_Model_Resource_Indexer_Fulltext extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]

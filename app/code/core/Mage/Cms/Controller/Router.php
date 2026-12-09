@@ -8,6 +8,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 class Mage_Cms_Controller_Router extends Mage_Core_Controller_Varien_Router_Abstract
 {
     #[Maho\Config\Observer('controller_front_init_routers')]
@@ -49,11 +51,12 @@ class Mage_Cms_Controller_Router extends Mage_Core_Controller_Varien_Router_Abst
             'router'    => $this,
             'condition' => $condition,
         ]);
-        $identifier = $condition->getIdentifier();
+        $identifier = (string) $condition->getIdentifier();
 
         if ($condition->getRedirectUrl()) {
             Mage::app()->getFrontController()->getResponse()
-                ->setRedirect($condition->getRedirectUrl())
+                ->setRedirect((string) $condition->getRedirectUrl())
+
                 ->sendResponse();
             $request->setDispatched(true);
             return true;

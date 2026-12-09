@@ -43,7 +43,8 @@ class Mage_Catalog_Model_Session extends Mage_Core_Model_Session_Abstract
 
     public function getDisplayMode(): ?string
     {
-        return $this->_getData('display_mode');
+        $value = $this->_getData('display_mode');
+        return $value === null ? null : (string) $value;
     }
 
     public function setBeforeCompareUrl(?string $value): static

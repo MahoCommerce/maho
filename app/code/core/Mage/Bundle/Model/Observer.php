@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 class Mage_Bundle_Model_Observer
 {
     /**
@@ -84,7 +86,7 @@ class Mage_Bundle_Model_Observer
             ->addTaxPercents();
 
         if (!is_null($limit)) {
-            $bundleCollection->setPageSize($limit);
+            $bundleCollection->setPageSize((int) $limit);
         }
         $bundleCollection->addFieldToFilter('entity_id', ['in' => $bundleIds])
             ->setFlag('do_not_use_category_id', true);

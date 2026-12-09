@@ -8,6 +8,8 @@
  * @package Mage_ProductAlert
  */
 
+declare(strict_types=1);
+
 class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
 {
     public const string XML_PATH_EMAIL_PRICE_TEMPLATE = 'catalog/productalert/email_price_template';
@@ -190,6 +192,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
             return $this->_getStockBlock()->toHtml();
         });
         $templateId = Mage::getStoreConfig($this->_type == 'price' ? self::XML_PATH_EMAIL_PRICE_TEMPLATE : self::XML_PATH_EMAIL_STOCK_TEMPLATE, $storeId);
+        $sender = Mage::getStoreConfig(self::XML_PATH_EMAIL_IDENTITY, $storeId);
 
         Mage::getModel('core/email_template')
             ->setDesignConfig([
@@ -198,7 +201,7 @@ class Mage_ProductAlert_Model_Email extends Mage_Core_Model_Abstract
             ])
             ->sendTransactional(
                 $templateId,
-                Mage::getStoreConfig(self::XML_PATH_EMAIL_IDENTITY, $storeId),
+                $sender === null ? null : (string) $sender,
                 $this->_customer->getEmail(),
                 $this->_customer->getName(),
                 [

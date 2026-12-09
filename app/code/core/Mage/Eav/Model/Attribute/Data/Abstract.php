@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * A value is a text, a list of texts for a multiline or multiselect attribute, or an upload of $_FILES for a file
  * attribute: the keys name, type, tmp_name, error and size, and the key delete when the form removes the file.

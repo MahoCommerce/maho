@@ -6,6 +6,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 /**
  * Payment restriction rule product found condition
  *
@@ -25,8 +27,11 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Found extends Mage_P
     #[\Override]
     public function loadArray(array $arr, string $key = 'conditions'): static
     {
-        $this->setAttribute($arr['attribute'] ?? null);
-        $this->setOperator($arr['operator'] ?? null);
+        $attribute = $arr['attribute'] ?? null;
+        $operator = $arr['operator'] ?? null;
+        $this->setAttribute($attribute === null ? null : (string) $attribute);
+        $this->setOperator($operator === null ? null : (string) $operator);
+
         parent::loadArray($arr, $key);
         return $this;
     }

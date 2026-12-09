@@ -8,6 +8,8 @@
  * @package Mage_Wishlist
  */
 
+declare(strict_types=1);
+
 class Mage_Wishlist_Model_Resource_Item extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]

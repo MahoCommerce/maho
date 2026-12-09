@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Data;
 
 use Maho\Data\Tree\Node;
@@ -120,7 +122,7 @@ class Tree
     {
         if ($node instanceof Node) {
         } elseif (is_numeric($node)) {
-            if ($_node = $this->getNodeById($node)) {
+            if ($_node = $this->getNodeById(is_float($node) ? (int) $node : $node)) {
                 return $_node->getPath();
             }
         }

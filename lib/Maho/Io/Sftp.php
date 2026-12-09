@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Io;
 
 use phpseclib\Net\SFTP as PhpSecLibSftp;
@@ -29,8 +31,9 @@ class Sftp extends \Maho\Io
     public function open(array $args = []): bool
     {
         $args['timeout'] ??= self::REMOTE_TIMEOUT;
-        if (str_contains($args['host'], ':')) {
-            [$host, $port] = explode(':', $args['host'], 2);
+        if (str_contains((string) $args['host'], ':')) {
+            [$host, $port] = explode(':', (string) $args['host'], 2);
+
         } else {
             $host = $args['host'];
             $port = self::SSH2_PORT;

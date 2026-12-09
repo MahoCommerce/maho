@@ -8,6 +8,8 @@
  * @package Mage_Review
  */
 
+declare(strict_types=1);
+
 class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
 {
     protected ?Mage_Review_Model_Resource_Review_Collection $_reviewsCollection = null;
@@ -27,18 +29,18 @@ class Mage_Review_Block_Product_View extends Mage_Catalog_Block_Product_View
      * Replace review summary html with more detailed review summary
      * Reviews collection count will be jerked here
      *
-     * @param string|false $templateType
      * @throws Mage_Core_Model_Store_Exception|Mage_Core_Exception
      */
     #[\Override]
-    public function getReviewsSummaryHtml(Mage_Catalog_Model_Product $product, string|bool $templateType = false, bool $displayIfNoReviews = false): string
+    public function getReviewsSummaryHtml(Mage_Catalog_Model_Product $product, string|false $templateType = false, bool $displayIfNoReviews = false): string
     {
         /** @var Mage_Core_Block_Template $reviewContBlock */
         $reviewContBlock = $this->getLayout()->getBlock('product_review_list.count');
         $ratingHtml = '';
         if (Mage::helper('review')->isModuleEnabled('Mage_Rating')) {
+            $productId = $this->getProduct()->getId();
             $ratingHtml = $this->getLayout()->createBlock('rating/entity_detailed')
-                ->setEntityId($this->getProduct()->getId())
+                ->setEntityId($productId === null ? null : (int) $productId)
                 ->toHtml();
         }
         return $ratingHtml

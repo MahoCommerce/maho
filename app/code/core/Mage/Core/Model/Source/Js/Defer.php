@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Source_Js_Defer
 {
     public const int MODE_DISABLED = 0;

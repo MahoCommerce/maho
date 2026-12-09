@@ -8,6 +8,8 @@
  * @package Mage_Widget
  */
 
+declare(strict_types=1);
+
 class Mage_Widget_Model_Template_Filter extends Mage_Cms_Model_Template_Filter
 {
     /**

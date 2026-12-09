@@ -6,6 +6,8 @@
  * @package Maho_AdminActivityLog
  */
 
+declare(strict_types=1);
+
 class Maho_AdminActivityLog_Model_Resource_Login extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]

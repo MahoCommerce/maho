@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 class Mage_SalesRule_Model_Resource_Coupon_Usage extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]

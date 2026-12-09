@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Eav_Model_Entity_Attribute_Group>
  */
@@ -88,7 +90,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute_Group extends Mage_Core_Model_Res
             foreach ($object->getAttributes() as $attribute) {
                 // Write only the place in the set: a full save writes the sort order of the set into the table of
                 // the attribute, and customer_eav_attribute.sort_order gives the order of the customer forms
-                $attribute->setAttributeGroupId($object->getId());
+                $attribute->setAttributeGroupId((int) $object->getId());
                 $attribute->getResource()->saveInSetIncluding($attribute);
             }
         }

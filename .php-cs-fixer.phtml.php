@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 /*
 * Templates need the same rules as the PHP sources, minus the four that
 * misbehave on files with inline HTML.

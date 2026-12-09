@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_UrlrewriteController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'catalog/urlrewrite';
@@ -126,11 +128,12 @@ class Mage_Adminhtml_UrlrewriteController extends Mage_Adminhtml_Controller_Acti
                 $service = $this->getUrlRewriteService();
                 $id = (int) $request->getParam('id');
                 $model = $id ? $service->getById($id) : $service->newRewrite();
-                $model->setIdPath($request->getParam('id_path'))
-                    ->setTargetPath($request->getParam('target_path'))
-                    ->setOptions($request->getParam('options'))
-                    ->setDescription($request->getParam('description'))
-                    ->setRequestPath($request->getParam('request_path'));
+                $param = fn(string $key): ?string => is_string($value = $request->getParam($key)) ? $value : null;
+                $model->setIdPath($param('id_path'))
+                    ->setTargetPath($param('target_path'))
+                    ->setOptions($param('options'))
+                    ->setDescription($param('description'))
+                    ->setRequestPath($param('request_path'));
                 // The form disables the store of a system rewrite
                 if (!$model->getIsSystem()) {
                     $model->setStoreId((int) $request->getParam('store_id', 0));

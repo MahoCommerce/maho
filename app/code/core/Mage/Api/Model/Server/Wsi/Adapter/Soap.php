@@ -8,6 +8,8 @@
  * @package Mage_Api
  */
 
+declare(strict_types=1);
+
 use Laminas\Soap\Exception\ExceptionInterface as LaminasSoapException;
 
 /**
@@ -84,7 +86,7 @@ class Mage_Api_Model_Server_Wsi_Adapter_Soap extends Mage_Api_Model_Server_Adapt
                 $this->getController()->getResponse()
                     ->clearHeaders()
                     ->setHeader('Content-Type', 'text/xml; charset=' . $apiConfigCharset)
-                    ->setHeader('Content-Length', strlen($content), true)
+                    ->setHeader('Content-Length', (string) strlen($content), true)
                     ->setBody($content);
             } catch (LaminasSoapException|Exception $e) {
                 $this->fault($e->getCode(), $e->getMessage());

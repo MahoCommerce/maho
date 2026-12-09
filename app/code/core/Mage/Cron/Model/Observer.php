@@ -8,6 +8,8 @@
  * @package Mage_Cron
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type CompiledJob from Mage_Cron_Helper_Data
  */
@@ -94,7 +96,7 @@ class Mage_Cron_Model_Observer
 
             try {
                 if (isset($compiledJobs[$jobCode])) {
-                    if (!empty($compiledJobs[$jobCode]['module']) && !Mage::helper('core')->isModuleEnabled($compiledJobs[$jobCode]['module'])) {
+                    if (!empty($compiledJobs[$jobCode]['module']) && !Mage::helper('core')->isModuleEnabled((string) $compiledJobs[$jobCode]['module'])) {
                         continue;
                     }
                     $this->_processCompiledJob($schedule, $compiledJobs[$jobCode]);
@@ -148,7 +150,7 @@ class Mage_Cron_Model_Observer
             if (!$cronHelper->isJobEnabled($jobCode)) {
                 continue;
             }
-            if (!empty($jobDef['module']) && !Mage::helper('core')->isModuleEnabled($jobDef['module'])) {
+            if (!empty($jobDef['module']) && !Mage::helper('core')->isModuleEnabled((string) $jobDef['module'])) {
                 continue;
             }
             $schedule = $this->_getAlwaysJobSchedule($jobCode);
@@ -238,7 +240,7 @@ class Mage_Cron_Model_Observer
             $now = time();
             $timeAhead = $now + $scheduleAheadFor;
             $schedule->setJobCode($jobCode)
-                ->setCronExpr($cronExpr)
+                ->setCronExpr((string) $cronExpr)
                 ->setStatus(Mage_Cron_Model_Schedule::STATUS_PENDING);
 
             for ($time = $now; $time < $timeAhead; $time += 60) {
@@ -434,7 +436,7 @@ class Mage_Cron_Model_Observer
         if (!$isAlways) {
             $scheduleLifetime = Mage::getStoreConfig(self::XML_PATH_SCHEDULE_LIFETIME) * 60;
             $now = time();
-            $time = strtotime($schedule->getScheduledAt());
+            $time = strtotime((string) $schedule->getScheduledAt());
             if ($time > $now) {
                 return $this;
             }
@@ -504,7 +506,7 @@ class Mage_Cron_Model_Observer
             if (!$cronHelper->isJobEnabled($jobCode)) {
                 continue;
             }
-            if (!empty($jobDef['module']) && !Mage::helper('core')->isModuleEnabled($jobDef['module'])) {
+            if (!empty($jobDef['module']) && !Mage::helper('core')->isModuleEnabled((string) $jobDef['module'])) {
                 continue;
             }
 
@@ -517,7 +519,7 @@ class Mage_Cron_Model_Observer
                 continue;
             }
             $schedule->setJobCode($jobCode)
-                ->setCronExpr($cronExpr)
+                ->setCronExpr((string) $cronExpr)
                 ->setStatus(Mage_Cron_Model_Schedule::STATUS_PENDING);
 
             for ($time = $now; $time < $timeAhead; $time += 60) {

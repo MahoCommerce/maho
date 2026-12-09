@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Sales_Transactions_Detail extends Mage_Adminhtml_Block_Widget_Container
 {
     /**
@@ -27,7 +29,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail extends Mage_Adminhtml_Bloc
         $backUrl = $this->_txn->getOrderUrl() ?: $this->getUrl('*/*/');
         $this->_addButton('back', [
             'label'   => Mage::helper('sales')->__('Back'),
-            'onclick' => Mage::helper('core/js')->getSetLocationJs($backUrl),
+            'onclick' => Mage::helper('core/js')->getSetLocationJs((string) $backUrl),
             'class'   => 'back',
         ]);
 
@@ -84,7 +86,7 @@ class Mage_Adminhtml_Block_Sales_Transactions_Detail extends Mage_Adminhtml_Bloc
             ($this->_txn->getIsClosed()) ? Mage::helper('sales')->__('Yes') : Mage::helper('sales')->__('No'),
         );
 
-        $createdAt = (strtotime($this->_txn->getCreatedAt()))
+        $createdAt = (strtotime((string) $this->_txn->getCreatedAt()))
             ? $this->formatDate($this->_txn->getCreatedAt(), Mage_Core_Model_Locale::FORMAT_TYPE_MEDIUM, true)
             : $this->__('N/A');
         $this->setCreatedAtHtml($this->escapeHtml($createdAt));

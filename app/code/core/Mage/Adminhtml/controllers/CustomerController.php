@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'customer/manage';
@@ -23,7 +25,7 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
         }
 
         $session = Mage::getSingleton('admin/session');
-        return match (strtolower($this->getRequest()->getActionName())) {
+        return match (strtolower((string) $this->getRequest()->getActionName())) {
             'orders', 'lastorders' => $session->isAllowed('sales/order/actions/view'),
             'newsletter' => $session->isAllowed('newsletter/subscriber'),
             'productreviews' => $session->isAllowed('catalog/reviews_ratings/reviews/all'),
@@ -320,7 +322,7 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
             }
 
             if (isset($data['account']['sendemail_store_id'])) {
-                $customer->setSendemailStoreId($data['account']['sendemail_store_id']);
+                $customer->setSendemailStoreId((int) $data['account']['sendemail_store_id']);
             }
 
             $isNewCustomer = $customer->isObjectNew();

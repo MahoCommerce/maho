@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Eav_Model_Form<Mage_Customer_Model_Attribute>
  */

@@ -6,6 +6,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceOption from Mage_Eav_Model_Entity_Attribute_Source_Interface
  */

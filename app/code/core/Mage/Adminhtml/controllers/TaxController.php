@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_TaxController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/config/tax';
@@ -19,7 +21,8 @@ class Mage_Adminhtml_TaxController extends Mage_Adminhtml_Controller_Action
     public function ignoreTaxNotificationAction(): void
     {
         $section = $this->getRequest()->getParam('section');
-        if ($section && preg_match('/^[a-zA-Z0-9_]+$/', $section)) {
+        if ($section && preg_match('/^[a-zA-Z0-9_]+$/', (string) $section)
+        ) {
             Mage::helper('tax')->setIsIgnored('tax/ignore_notification/' . $section, true);
         }
         $this->_redirectReferer();

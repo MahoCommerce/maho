@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 /**
  * The fields of one item of the cart form, as the browser posts them, with these keys.
  * - qty: the quantity that the customer typed. suggestItemsQty() replaces it with the quantity that the stock allows.
@@ -220,7 +222,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
             throw $e;
         }
 
-        $this->getCheckoutSession()->setLastAddedProductId($product->getId());
+        $this->getCheckoutSession()->setLastAddedProductId($product->getId() === null ? null : (int) $product->getId());
         return $this;
     }
 
@@ -516,7 +518,7 @@ class Mage_Checkout_Model_Cart extends \Maho\DataObject implements Mage_Checkout
             throw $e;
         }
 
-        $this->getCheckoutSession()->setLastAddedProductId($productId);
+        $this->getCheckoutSession()->setLastAddedProductId($productId === null ? null : (int) $productId);
         return $result;
     }
 }

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Tax_Rate_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
     public function __construct()
@@ -35,10 +37,11 @@ class Mage_Adminhtml_Block_Tax_Rate_Grid extends Mage_Adminhtml_Block_Widget_Gri
         $collection = $this->getCollection();
         if ($collection) {
             $columnIndex = $column->getFilterIndex() ?: $column->getIndex();
-            $collection->setOrder($columnIndex, strtoupper($column->getDir()));
+            $collection->setOrder($columnIndex, strtoupper((string) $column->getDir()));
 
             if ($columnIndex === 'region_table.code') {
-                $collection->setOrder('code', strtoupper($column->getDir()));
+                $collection->setOrder('code', strtoupper((string) $column->getDir()));
+
             }
         }
         return $this;

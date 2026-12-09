@@ -8,6 +8,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 use Maho\Storage\Mount;
 
 /**
@@ -241,7 +243,7 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      */
     public function idDecode(?string $string): string
     {
-        $string = strtr($string, ':_-', '+/=');
+        $string = strtr((string) $string, ':_-', '+/=');
         return base64_decode($string);
     }
 
@@ -253,7 +255,9 @@ class Mage_Cms_Helper_Wysiwyg_Images extends Mage_Core_Helper_Abstract
      */
     public function getShortFilename(?string $filename, int $maxLength = 20): string
     {
+        $filename = (string) $filename;
         if (strlen($filename) <= $maxLength) {
+
             return $filename;
         }
         return substr($filename, 0, $maxLength) . '...';

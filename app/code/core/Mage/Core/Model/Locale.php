@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * The names of the days of the week in the locale, in three widths. The key is the English day name in lowercase,
  * such as monday. A value is false when the formatter fails.
@@ -331,7 +333,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         foreach ($days as $code => $name) {
             $options[] = [
                 'label' => $name,
-                'value' => $preserveCodes ? ($ucFirstCode ? ucfirst($code) : $code) : $code,
+                'value' => $preserveCodes ? ($ucFirstCode ? ucfirst((string) $code) : $code) : $code,
             ];
         }
 
@@ -425,7 +427,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
                 continue;
             }
             foreach ($currencyData as $code => $data) {
-                if (strlen($code) === 3 && ctype_alpha($code)) {
+                if (strlen((string) $code) === 3 && ctype_alpha($code)) {
                     $displayName = $data->get(1);
                     $currencies[$code] = $displayName ?? $code;
                 }
@@ -475,7 +477,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
     {
         if (Mage::isInstalled()) {
             $data = Mage::app()->getStore()->getConfig(self::XML_PATH_ALLOW_CURRENCIES_INSTALLED);
-            return explode(',', $data);
+            return explode(',', (string) $data);
         }
         return Mage::getSingleton('core/locale_config')->getAllowedCurrencies();
     }
@@ -500,7 +502,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             IntlDateFormatter::NONE,
         );
 
-        return $formatter->getPattern();
+        return (string) $formatter->getPattern();
     }
 
 
@@ -547,7 +549,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             $timeStyle,
         );
 
-        return $formatter->getPattern();
+        return (string) $formatter->getPattern();
     }
 
 
@@ -653,7 +655,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             try {
                 $timezone = Mage::app()->getStore($store)->getConfig(self::XML_PATH_DEFAULT_TIMEZONE);
                 $dateObj = $date instanceof DateTimeInterface ? DateTime::createFromInterface($date) : new DateTime($date);
-                $dateObj->setTimezone(new DateTimeZone($timezone));
+                $dateObj->setTimezone(new DateTimeZone((string) $timezone));
                 if (!$includeTime) {
                     $dateObj->setTime(0, 0, 0);
                 }
@@ -719,7 +721,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         if ($format === 'html5' && is_string($date)) {
             // Parse date in store timezone so midnight/time values are correct for the store
             $storeTimezone = Mage::app()->getStore($store)->getConfig(self::XML_PATH_DEFAULT_TIMEZONE);
-            $storeTz = new DateTimeZone($storeTimezone);
+            $storeTz = new DateTimeZone((string) $storeTimezone);
 
             if (preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $date)) {
                 // datetime-local format - validate the datetime
@@ -965,10 +967,10 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             // Apply custom options if any
             if ($options->hasData()) {
                 if ($options->hasData('symbol')) {
-                    $formatter->setSymbol(NumberFormatter::CURRENCY_SYMBOL, $options->getData('symbol'));
+                    $formatter->setSymbol(NumberFormatter::CURRENCY_SYMBOL, (string) $options->getData('symbol'));
                 }
                 if ($options->hasData('pattern')) {
-                    $formatter->setPattern($options->getData('pattern'));
+                    $formatter->setPattern((string) $options->getData('pattern'));
                 }
             }
 
@@ -983,7 +985,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
      */
     public function formatCurrency(float|int|string|null $value, string $currencyCode): string
     {
-        return $this->currency($currencyCode)->format((float) $value);
+        return (string) $this->currency($currencyCode)->format((float) $value);
     }
 
     /**
@@ -1018,7 +1020,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             $pattern = substr($pattern, 0, $pos);
         }
 
-        $pattern = preg_replace('/[#0,\.]+/', '%s', $pattern);
+        $pattern = (string) preg_replace('/[#0,\.]+/', '%s', $pattern);
 
         return strtr($pattern, [
             '¤¤¤' => $currencyCode,
@@ -1114,9 +1116,9 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         if ($decimalPos !== false) {
             $decimalPart = substr($currencyPattern, $decimalPos + 1);
             // Count all decimal pattern characters
-            $totalPrecision = strlen(preg_replace('/[^0#]/', '', $decimalPart));
+            $totalPrecision = strlen((string) preg_replace('/[^0#]/', '', $decimalPart));
             // Count required decimal places (0s)
-            $requiredPrecision = strlen(preg_replace('/[^0]/', '', $decimalPart));
+            $requiredPrecision = strlen((string) preg_replace('/[^0]/', '', $decimalPart));
         }
 
         // Determine grouping length from currency pattern
@@ -1125,7 +1127,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
         $lastComma = strrpos($integerPart, ',');
         if ($lastComma !== false) {
             $afterComma = substr($integerPart, $lastComma + 1);
-            $groupLength = strlen(preg_replace('/[^0#¤]/', '', $afterComma));
+            $groupLength = strlen((string) preg_replace('/[^0#¤]/', '', $afterComma));
         }
 
         // Count required integer digits from currency pattern
@@ -1154,7 +1156,8 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             $this->_emulatedLocales[] = $this->getLocaleCode();
             $this->emulatedTranslatorStates[] = $translator->getState();
             $storeId = $store instanceof Mage_Core_Model_Store ? $store->getId() : $store;
-            $this->_localeCode = Mage::getStoreConfig(self::XML_PATH_DEFAULT_LOCALE, $storeId);
+            $localeCode = Mage::getStoreConfig(self::XML_PATH_DEFAULT_LOCALE, $storeId);
+            $this->_localeCode = $localeCode === null ? null : (string) $localeCode;
             $translator->setLocale($this->_localeCode)->init(Mage_Core_Model_App_Area::AREA_FRONTEND);
         } else {
             $this->_emulatedLocales[] = false;
@@ -1252,7 +1255,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
                         // Get list of all currency codes
                         $allCodes = [];
                         foreach ($currencyData as $code => $data) {
-                            if (strlen($code) === 3 && ctype_alpha($code)) {
+                            if (strlen((string) $code) === 3 && ctype_alpha($code)) {
                                 $allCodes[] = $code;
                             }
                         }
@@ -1413,7 +1416,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
 
         $useLocale = $locale ?: $this->getLocaleCode();
 
-        return match ($path) {
+        $translation = match ($path) {
             'language' => Locale::getDisplayLanguage($value, $useLocale),
             'script' => Locale::getDisplayScript($value, $useLocale),
             'territory', 'country' => Locale::getDisplayRegion('-' . $value, $useLocale),
@@ -1455,6 +1458,7 @@ class Mage_Core_Model_Locale extends \Maho\DataObject
             'monthdays' => ($this->getTranslationList('monthdays'))[$value] ?? false,
             default => false,
         };
+        return is_int($translation) ? (string) $translation : $translation;
     }
 
     /**

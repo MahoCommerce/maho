@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_RatingController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'catalog/reviews_ratings/ratings';
@@ -63,12 +65,15 @@ class Mage_Adminhtml_RatingController extends Mage_Adminhtml_Controller_Action
         if ($this->getRequest()->getPost()) {
             try {
                 $ratingModel = Mage::getModel('rating/rating');
-                $ratingModel->setRatingCode($this->getRequest()->getParam('rating_code'))
+                $ratingCode = $this->getRequest()->getParam('rating_code');
+                $entityId = Mage::registry('entityId');
+                $ratingModel->setRatingCode($ratingCode === null ? null : (string) $ratingCode)
                     ->setRatingCodes($this->getRequest()->getParam('rating_codes'))
                     ->setStores((array) $this->getRequest()->getParam('stores'))
                     ->setPosition((int) $this->getRequest()->getParam('position'))
                     ->setId($this->getRequest()->getParam('id'))
-                    ->setEntityId(Mage::registry('entityId'));
+                    ->setEntityId($entityId === null ? null : (int) $entityId);
+
                 /** @var Mage_Rating_Service_Rating $service */
                 $service = Mage::getService('rating/rating');
                 $service->save($ratingModel);

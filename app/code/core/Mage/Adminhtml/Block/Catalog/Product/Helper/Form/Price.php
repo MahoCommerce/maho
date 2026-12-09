@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ElementConfig from \Maho\Data\Form\Element\AbstractElement
  */

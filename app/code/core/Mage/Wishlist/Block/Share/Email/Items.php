@@ -8,6 +8,8 @@
  * @package Mage_Wishlist
  */
 
+declare(strict_types=1);
+
 class Mage_Wishlist_Block_Share_Email_Items extends Mage_Wishlist_Block_Abstract
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 use PhpUnitsOfMeasure\PhysicalQuantity\Mass;
 use PhpUnitsOfMeasure\PhysicalQuantity\Length;
 

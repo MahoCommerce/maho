@@ -6,6 +6,8 @@
  * @package Mage_Api2
  */
 
+declare(strict_types=1);
+
 /**
  * Base route class for API2 routing
  *

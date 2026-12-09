@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Layout extends Maho\Simplexml\Config
 {
     /**
@@ -267,34 +269,28 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
             $block = $this->getBlock($parentName);
         }
         if (!empty($block)) {
-            $args = (array) $node->children();
-            unset($args['@attributes']);
-
-            foreach ($args as $key => $arg) {
-                if (($arg instanceof Mage_Core_Model_Layout_Element)) {
-                    if (isset($arg['helper'])) {
-                        $helperName = explode('/', (string) $arg['helper']);
-                        $helperMethod = array_pop($helperName);
-                        $helperName = implode('/', $helperName);
-                        $arg = $arg->asArray();
-                        unset($arg['@']);
-                        $args[$key] = call_user_func_array([Mage::helper($helperName), $helperMethod], $arg);
-                    } else {
-                        /**
-                         * if there is no helper we hope that this is assoc array
-                         */
-                        $arr = [];
-                        /**
-                         * @var string $subkey
-                         * @var Mage_Core_Model_Layout_Element $value
-                         */
-                        foreach ($arg as $subkey => $value) {
-                            $arr[(string) $subkey] = $value->asArray();
-                        }
-                        if (!empty($arr)) {
-                            $args[$key] = $arr;
-                        }
+            $args = [];
+            $repeated = [];
+            foreach ($node->children() as $key => $arg) {
+                if (isset($arg['helper'])) {
+                    $helperName = explode('/', (string) $arg['helper']);
+                    $helperMethod = array_pop($helperName);
+                    $helperName = implode('/', $helperName);
+                    $helperArgs = [];
+                    foreach ($arg->children() as $helperArgName => $helperArg) {
+                        $helperArgs[$helperArgName] = $this->_getActionArgumentValue($helperArg);
                     }
+                    $value = call_user_func_array([Mage::helper($helperName), $helperMethod], $helperArgs);
+                } else {
+                    $value = $this->_getActionArgumentValue($arg);
+                }
+                if (!array_key_exists($key, $args)) {
+                    $args[$key] = $value;
+                } elseif (is_array($args[$key]) && array_is_list($args[$key]) && isset($repeated[$key])) {
+                    $args[$key][] = $value;
+                } else {
+                    $args[$key] = [$args[$key], $value];
+                    $repeated[$key] = true;
                 }
             }
 
@@ -314,6 +310,24 @@ class Mage_Core_Model_Layout extends Maho\Simplexml\Config
         \Maho\Profiler::stop($profilerKey);
 
         return $this;
+    }
+
+    /**
+     * Read the value of one argument node of an <action>. A node with children gives an array, other nodes give
+     * their text, so a method that layout XML calls takes the string form of its values.
+     *
+     * @return array<string, mixed>|string
+     */
+    protected function _getActionArgumentValue(Maho\Simplexml\Element $arg): array|string
+    {
+        if ($arg->hasChildren()) {
+            $value = [];
+            foreach ($arg->children() as $name => $child) {
+                $value[(string) $name] = $child->asArray();
+            }
+            return $value;
+        }
+        return (string) $arg;
     }
 
     /**

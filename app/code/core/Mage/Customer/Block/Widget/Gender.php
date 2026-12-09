@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 class Mage_Customer_Block_Widget_Gender extends Mage_Customer_Block_Widget_Abstract
 {
     /**

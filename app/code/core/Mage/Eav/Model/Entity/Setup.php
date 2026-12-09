@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ColumnDescription from \Maho\Db\Adapter\AdapterInterface
  * @phpstan-type AttributeDefinition array{option?: AttributeOption, ...<string, scalar|null>}
@@ -348,7 +350,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
             $data['sort_order'] = $sortOrder;
         }
 
-        $groupId = $this->getAttributeGroup($entityTypeId, $setId, $name, 'attribute_group_id');
+        $groupId = $this->getAttributeGroup($entityTypeId, $setId, (string) $name, 'attribute_group_id');
         if ($groupId) {
             $this->updateAttributeGroup($entityTypeId, $setId, $groupId, $data);
         } else {
@@ -412,11 +414,11 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
     public function getAttributeGroupId(int|string|null $entityTypeId, int|string|null $setId, int|string|true|null $groupId): int
     {
         if (!is_numeric($groupId)) {
-            $groupId = $this->getAttributeGroup($entityTypeId, $setId, $groupId, 'attribute_group_id');
+            $groupId = $this->getAttributeGroup($entityTypeId, $setId, (string) $groupId, 'attribute_group_id');
         }
 
         if (!is_numeric($groupId)) {
-            $groupId = $this->getDefaultAttributeGroupId($entityTypeId, $setId);
+            $groupId = $this->getDefaultAttributeGroupId($entityTypeId, is_numeric($setId) ? (int) $setId : null);
         }
 
         if (!is_numeric($groupId)) {
@@ -454,7 +456,8 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
             ->order(['default_id ' . Maho\Db\Select::SQL_DESC, 'sort_order'])
             ->limit(1);
 
-        return $this->getConnection()->fetchOne($select, $bind);
+        $groupId = $this->getConnection()->fetchOne($select, $bind);
+        return $groupId === null ? null : (string) $groupId;
     }
 
     /******************* ATTRIBUTES *****************/
@@ -510,7 +513,7 @@ class Mage_Eav_Model_Entity_Setup extends Mage_Core_Model_Resource_Setup
         $attributeCodeMaxLength = Mage_Eav_Model_Entity_Attribute::ATTRIBUTE_CODE_MAX_LENGTH;
 
         if (isset($data['attribute_code'])) {
-            if (!Mage::helper('core')->isValidLength($data['attribute_code'], null, $attributeCodeMaxLength)) {
+            if (!Mage::helper('core')->isValidLength((string) $data['attribute_code'], null, $attributeCodeMaxLength)) {
                 throw Mage::exception(
                     'Mage_Eav',
                     Mage::helper('eav')->__('Maximum length of attribute code must be less then %s symbols', $attributeCodeMaxLength),

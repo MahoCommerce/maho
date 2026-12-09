@@ -8,6 +8,8 @@
  * @package Mage_GoogleAnalytics
  */
 
+declare(strict_types=1);
+
 class Mage_GoogleAnalytics_Block_Ga extends Mage_Core_Block_Template
 {
     protected const string CHECKOUT_MODULE_NAME = 'checkout';
@@ -162,7 +164,7 @@ gtag('set', 'user_id', '{$customer->getId()}');
             $pageSize = $toolbarBlock->getLimit();
             $currentPage = $toolbarBlock->getCurrentPage();
             if ($pageSize !== 'all') {
-                $productCollection->setPageSize($pageSize)->setCurPage($currentPage);
+                $productCollection->setPageSize($pageSize === null ? null : (int) $pageSize)->setCurPage((int) $currentPage);
             }
             $eventData = [];
             $eventData['currency'] = Mage::app()->getStore()->getCurrentCurrencyCode();
@@ -282,7 +284,7 @@ gtag('set', 'user_id', '{$customer->getId()}');
         $result = $ga4DataTransport->getData();
 
         if ($this->helper('googleanalytics')->isDebugModeEnabled() && count($result) > 0) {
-            $this->helper('googleanalytics')->log($result);
+            $this->helper('googleanalytics')->log(print_r($result, true));
         }
 
         foreach ($result as $k => $ga4Event) {

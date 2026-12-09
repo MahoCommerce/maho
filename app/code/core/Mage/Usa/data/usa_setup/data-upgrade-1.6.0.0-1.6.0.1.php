@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 $codes = [
     'method' => [
         'EUROPEFIRSTINTERNATIONALPRIORITY'  => 'EUROPE_FIRST_INTERNATIONAL_PRIORITY',
@@ -75,7 +77,7 @@ foreach ($mapsOld as $mapOld) {
         $mapNew = $codes['method'][$mapOld['value']];
     } elseif (stripos($mapOld['path'], 'allowed_methods')) {
         $mapNew = [];
-        foreach (explode(',', $mapOld['value']) as $shippingMethod) {
+        foreach (explode(',', (string) $mapOld['value']) as $shippingMethod) {
             if (isset($codes['method'][$shippingMethod])) {
                 $mapNew[] = $codes['method'][$shippingMethod];
             } else {

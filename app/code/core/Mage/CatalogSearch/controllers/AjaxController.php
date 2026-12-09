@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogSearch_AjaxController extends Mage_Core_Controller_Front_Action
 {
     #[Maho\Config\Route('/catalogsearch/ajax/suggest', name: 'catalogsearch.ajax.suggest', methods: ['GET'])]

@@ -8,6 +8,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Cms_Model_Page>
  */

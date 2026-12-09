@@ -8,6 +8,8 @@
  * @package Mage_GiftMessage
  */
 
+declare(strict_types=1);
+
 /** @var Mage_GiftMessage_Model_Resource_Setup $this */
 $installer = $this;
 

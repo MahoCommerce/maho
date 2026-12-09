@@ -8,6 +8,8 @@
  * @package Mage_Tag
  */
 
+declare(strict_types=1);
+
 class Mage_Tag_Model_Resource_Popular_Collection extends Mage_Core_Model_Resource_Db_Collection_Abstract
 {
     /**

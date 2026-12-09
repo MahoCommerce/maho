@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @template TRow of \Maho\DataObject = \Maho\DataObject
  * @extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract<TRow>
@@ -32,13 +34,15 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text extends Mage_Adminht
             // If no format and it column not filtered specified return data as is.
             $data = parent::_getValue($row);
             $string = $data ?? $defaultValue ?? '';
-            return $this->escapeHtml($string);
+            return $this->escapeHtml(is_bool($string) ? (string) $string : $string);
         }
+        $format = (string) $format;
         if (preg_match_all($this->_variablePattern, $format, $matches)) {
             // Parsing of format string
             $formattedString = $format;
             foreach ($matches[0] as $matchIndex => $match) {
-                $value = $this->escapeHtml($row->getData($matches[1][$matchIndex]));
+                $value = (string) $this->escapeHtml($row->getData($matches[1][$matchIndex]));
+
                 $formattedString = str_replace($match, $value, $formattedString);
             }
             return $formattedString;

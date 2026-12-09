@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @template TItem of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<TItem>

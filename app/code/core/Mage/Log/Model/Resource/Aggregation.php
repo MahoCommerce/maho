@@ -8,6 +8,8 @@
  * @package Mage_Log
  */
 
+declare(strict_types=1);
+
 /**
  * The number of customers and of visitors of a store in a period.
  * @phpstan-type VisitorCounts array{customers: int, visitors: int}
@@ -110,6 +112,7 @@ class Mage_Log_Model_Resource_Aggregation extends Mage_Core_Model_Resource_Db_Ab
             ->where('add_date >= ?', $from)
             ->where('add_date <= ?', $to);
 
-        return $adapter->fetchOne($select);
+        $logId = $adapter->fetchOne($select);
+        return $logId === null ? null : (string) $logId;
     }
 }

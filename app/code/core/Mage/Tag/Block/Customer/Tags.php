@@ -8,6 +8,8 @@
  * @package Mage_Tag
  */
 
+declare(strict_types=1);
+
 class Mage_Tag_Block_Customer_Tags extends Mage_Customer_Block_Account_Dashboard
 {
     /**

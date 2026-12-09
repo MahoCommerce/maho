@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_Block_Wishlist extends Mage_Wishlist_Block_Abstract
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Report_SalesController extends Mage_Adminhtml_Controller_Report_Abstract
 {
     /**
@@ -333,7 +335,7 @@ class Mage_Adminhtml_Report_SalesController extends Mage_Adminhtml_Controller_Re
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'sales', 'exportsalescsv', 'exportsalesexcel' => $this->_getSession()->isAllowed('report/salesroot/sales'),
             'tax', 'exporttaxcsv', 'exporttaxexcel' => $this->_getSession()->isAllowed('report/salesroot/tax'),

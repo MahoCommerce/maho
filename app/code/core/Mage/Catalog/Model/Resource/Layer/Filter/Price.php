@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -82,7 +84,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
 
         // processing FROM part
         $priceIndexJoinPart = $fromPart[Mage_Catalog_Model_Resource_Product_Collection::INDEX_TABLE_ALIAS];
-        $priceIndexJoinConditions = explode('AND', $priceIndexJoinPart['joinCondition']);
+        $priceIndexJoinConditions = explode('AND', (string) $priceIndexJoinPart['joinCondition']);
         $priceIndexJoinPart['joinType'] = Maho\Db\Select::FROM;
         $priceIndexJoinPart['joinCondition'] = null;
         $fromPart[Mage_Catalog_Model_Resource_Product_Collection::MAIN_TABLE_ALIAS] = $priceIndexJoinPart;
@@ -216,7 +218,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
         if (!is_null($upperPrice)) {
             $select->where("$priceExpression < " . $this->_getComparingValue($upperPrice, $filter));
         }
-        $select->order(new Maho\Db\Expr("$priceExpression ASC"))->limit($limit, $offset);
+        $select->order(new Maho\Db\Expr("$priceExpression ASC"))->limit((int) $limit, $offset === null ? null : (int) $offset);
 
         return $this->_getReadAdapter()->fetchCol($select);
     }
@@ -271,7 +273,7 @@ class Mage_Catalog_Model_Resource_Layer_Filter_Price extends Mage_Core_Model_Res
         if (!is_null($upperPrice)) {
             $pricesSelect->where("$priceExpression < " . $this->_getComparingValue($upperPrice, $filter));
         }
-        $pricesSelect->order(new Maho\Db\Expr("$priceExpression DESC"))->limit($rightIndex - $offset + 1, $offset - 1);
+        $pricesSelect->order(new Maho\Db\Expr("$priceExpression DESC"))->limit((int) ($rightIndex - $offset + 1), $offset - 1);
 
         return array_reverse($this->_getReadAdapter()->fetchCol($pricesSelect));
     }

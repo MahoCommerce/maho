@@ -8,6 +8,8 @@
  * @package Mage
  */
 
+declare(strict_types=1);
+
 define('MAHO_ROOT_DIR', dirname(__DIR__));
 define('MAHO_PUBLIC_DIR', __DIR__);
 
@@ -44,7 +46,7 @@ if ($isRest) {
     /* @var $server Mage_Api_Model_Server */
     $server = Mage::getSingleton('api/server');
     // if no adapters found in aliases - find it by default, by code
-    $adapterCode = $apiAlias ? ($server->getAdapterCodeByAlias($apiAlias) ?? $apiAlias) : 'default';
+    $adapterCode = $apiAlias ? ($server->getAdapterCodeByAlias($apiAlias) ?? (string) $apiAlias) : 'default';
     $protocol = $apiHelper->getProtocolForAdapter($adapterCode === 'default'
         ? (string) Mage::getSingleton('api/config')->getNode('adapters/default/use')
         : (string) $adapterCode);

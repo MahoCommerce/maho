@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type SourceRow array<string, scalar|null>
  * @phpstan-type ArraySource array<int|string, array<int|string, scalar|null>>
@@ -118,7 +120,7 @@ abstract class Mage_ImportExport_Model_Import_Adapter_Abstract implements Seekab
         return array_combine(
             $this->_colNames,
             count($this->_currentRow) != $this->_colQuantity
-                    ? array_pad($this->_currentRow, $this->_colQuantity, '')
+                    ? array_pad($this->_currentRow, (int) $this->_colQuantity, '')
                     : $this->_currentRow,
         );
     }

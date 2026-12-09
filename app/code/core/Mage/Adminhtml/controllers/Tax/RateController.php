@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Tax_RateController extends Mage_Adminhtml_Controller_Action
 {
     /**
@@ -219,7 +221,7 @@ class Mage_Adminhtml_Tax_RateController extends Mage_Adminhtml_Controller_Action
         }
 
         try {
-            foreach ($this->rateService()->import(new \Maho\File\Csv()->getData($fileName)) as $error) {
+            foreach ($this->rateService()->import(new \Maho\File\Csv()->getData((string) $fileName)) as $error) {
                 $session->addError($error);
             }
             $session->addSuccess(Mage::helper('tax')->__('The tax rate has been imported.'));
@@ -296,7 +298,7 @@ class Mage_Adminhtml_Tax_RateController extends Mage_Adminhtml_Controller_Action
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'importexport', 'importpost', 'exportpost' => Mage::getSingleton('admin/session')->isAllowed('sales/tax/import_export'),
             default => Mage::getSingleton('admin/session')->isAllowed('sales/tax/rates'),

@@ -8,6 +8,8 @@
  * @package Mage_GoogleAnalytics
  */
 
+declare(strict_types=1);
+
 class Mage_GoogleAnalytics_Block_Gtm extends Mage_Core_Block_Template
 {
     protected function _isAvailable(): bool

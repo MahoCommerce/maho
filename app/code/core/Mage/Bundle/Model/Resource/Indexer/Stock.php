@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Model_Resource_Indexer_Stock_Default
 {
     /**
@@ -147,8 +149,8 @@ class Mage_Bundle_Model_Resource_Indexer_Stock extends Mage_CatalogInventory_Mod
         // Wrap MIN() with COALESCE to handle cases where there are no rows (MIN returns NULL for empty set)
         // SQLite's MIN() in scalar context also returns NULL if any argument is NULL
         $select->columns(['status' => $adapter->getLeastSql([
-            new Maho\Db\Expr($adapter->getIfNullSql('MIN(' . $adapter->getCheckSql('o.stock_status IS NOT NULL', 'o.stock_status', '0') . ')', '0')),
-            new Maho\Db\Expr($adapter->getIfNullSql('MIN(' . $statusExpr . ')', '0')),
+            $adapter->getIfNullSql('MIN(' . $adapter->getCheckSql('o.stock_status IS NOT NULL', 'o.stock_status', '0') . ')', '0'),
+            $adapter->getIfNullSql('MIN(' . $statusExpr . ')', '0'),
         ])]);
 
         if (!is_null($entityIds)) {

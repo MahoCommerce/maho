@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
 {
     /**
@@ -20,7 +22,7 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
         }
 
         $quote->setStoreId($order->getStoreId())
-            ->setOrderId($order->getId());
+            ->setOrderId($order->getId() === null ? null : (int) $order->getId());
 
         Mage::helper('core')->copyFieldset('sales_convert_order', 'to_quote', $order, $quote);
 
@@ -77,7 +79,7 @@ class Mage_Sales_Model_Convert_Order extends \Maho\DataObject
     {
         $quoteItem = Mage::getModel('sales/quote_item')
             ->setStoreId($item->getOrder()->getStoreId())
-            ->setQuoteItemId($item->getId())
+            ->setQuoteItemId($item->getId() === null ? null : (int) $item->getId())
             ->setProductId($item->getProductId())
             ->setParentProductId($item->getParentProductId());
 

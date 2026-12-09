@@ -8,6 +8,8 @@
  * @package Mage_Admin
  */
 
+declare(strict_types=1);
+
 class Mage_Admin_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abstract
 {
     public const string CACHE_ID = 'permission_variable_allowlist';
@@ -54,7 +56,7 @@ class Mage_Admin_Model_Resource_Variable extends Mage_Core_Model_Resource_Db_Abs
                 return $paths;
             }
         }
-        $decoded = Mage::helper('core')->jsonDecode($data);
+        $decoded = Mage::helper('core')->jsonDecode((string) $data);
         return is_array($decoded) ? $decoded : [];
     }
 

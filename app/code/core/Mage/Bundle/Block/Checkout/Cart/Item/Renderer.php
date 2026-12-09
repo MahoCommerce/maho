@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ItemOption from Mage_Catalog_Helper_Product_Configuration
  */

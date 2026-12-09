@@ -1,11 +1,14 @@
 <?php
 
 /**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
  * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Cms
  */
+
+declare(strict_types=1);
 
 $pageContent = <<<EOD
 <p style="color: #ff0000; font-weight: bold; font-size: 13px">
@@ -242,7 +245,8 @@ Mage::getModel('cms/page')->setData($privacyPageData)->save();
 $footerLinksBlock = Mage::getModel('cms/block')->load('footer_links', 'identifier');
 
 if ($footerLinksBlock->getId()) {
-    $content = $footerLinksBlock->getContent();
+    $content = (string) $footerLinksBlock->getContent();
+
     if (preg_match('/<ul>(.*?)<\\/ul>/ims', $content, $matches)) {
         $content = preg_replace('/<li class="last">/ims', '<li>', $content);
         $replacment = '<li class="last privacy">'

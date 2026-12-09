@@ -8,12 +8,14 @@
  * @package Mage_GiftMessage
  */
 
+declare(strict_types=1);
+
 class Mage_GiftMessage_Block_Adminhtml_Sales_Order_Create_Giftoptions extends Mage_Adminhtml_Block_Template
 {
     /**
-     * Get order item object from parent block
+     * Get quote item object from parent block
      */
-    public function getItem(): ?Mage_Sales_Model_Order_Item
+    public function getItem(): ?Mage_Sales_Model_Quote_Item
     {
         return $this->getParentBlock()->getData('item');
     }

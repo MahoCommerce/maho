@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_Adapter_Entity
 {
     public const string MULTI_DELIMITER   = ' , ';
@@ -384,7 +386,8 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     public function getProduct(): ?Mage_Catalog_Model_Product
     {
-        return Mage::objects()->load(Mage::registry('Object_Cache_Product'));
+        $id = Mage::registry('Object_Cache_Product');
+        return Mage::objects()->load($id === null ? null : (string) $id);
     }
 
     /**
@@ -399,7 +402,8 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
 
     public function getStockItem(): ?Mage_CatalogInventory_Model_Stock_Item
     {
-        return Mage::objects()->load(Mage::registry('Object_Cache_StockItem'));
+        $id = Mage::registry('Object_Cache_StockItem');
+        return Mage::objects()->load($id === null ? null : (string) $id);
     }
 
     #[\Override]
@@ -521,7 +525,7 @@ class Mage_Catalog_Model_Convert_Adapter_Product extends Mage_Eav_Model_Convert_
             'disabled'      => $importData['_media_is_disabled'],
         ];
 
-        $imageFile = trim($importData['_media_image']);
+        $imageFile = trim((string) $importData['_media_image']);
         $imageFile = ltrim($imageFile, DS);
         $importDir = $this->prepareImportImages([$imageFile]);
         try {

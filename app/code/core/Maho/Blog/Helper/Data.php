@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]
@@ -160,7 +162,7 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function truncateContent(Maho_Blog_Model_Post $post, int $length = 150): string
     {
-        $content = strip_tags($post->getContent());
+        $content = strip_tags((string) $post->getContent());
         if (mb_strlen($content) <= $length) {
             return $content;
         }
@@ -262,7 +264,7 @@ class Maho_Blog_Helper_Data extends Mage_Core_Helper_Abstract
 
         if ($category) {
             // Walk up the path to add all parent categories
-            $pathIds = explode('/', $category->getPath());
+            $pathIds = explode('/', (string) $category->getPath());
             $rootId = Maho_Blog_Model_Category::ROOT_PARENT_ID;
             $parentIds = array_filter($pathIds, fn(string $id): bool => (int) $id !== $rootId && (int) $id !== (int) $category->getId());
 

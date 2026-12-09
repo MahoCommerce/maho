@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_Parser_Abstract
 {
     public const string MULTI_DELIMITER = ' , ';
@@ -194,7 +196,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
     public function parse(): static
     {
         $data            = $this->getData();
-        $entityTypeId    = Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getId();
+        $entityTypeId    = (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getId();
         $inventoryFields = [];
 
         foreach ($data as $i => $row) {
@@ -220,7 +222,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
                     $row['attribute_set'] = 'Default';
                 }
                 // get attribute_set_id, if not throw error
-                $row['attribute_set_id'] = $this->getAttributeSetId($entityTypeId, $row['attribute_set']);
+                $row['attribute_set_id'] = $this->getAttributeSetId($entityTypeId, (string) $row['attribute_set']);
                 if (!$row['attribute_set_id']) {
                     $this->addException(
                         Mage::helper('catalog')->__('Invalid attribute set specified, skipping the record.'),
@@ -233,7 +235,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
                     $row['type'] = 'Simple';
                 }
                 // get product type_id, if not throw error
-                $row['type_id'] = $this->getProductTypeId($row['type']);
+                $row['type_id'] = $this->getProductTypeId((string) $row['type']);
                 if (!$row['type_id']) {
                     $this->addException(
                         Mage::helper('catalog')->__('Invalid product type specified, skipping the record.'),
@@ -243,7 +245,8 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
                 }
 
                 // get store ids
-                $storeIds = $this->getStoreIds($row['store'] ?? $this->getVar('store'));
+                $stores = $row['store'] ?? $this->getVar('store');
+                $storeIds = $this->getStoreIds($stores === null ? null : (string) $stores);
                 if (!$storeIds) {
                     $this->addException(
                         Mage::helper('catalog')->__('Invalid store specified, skipping the record.'),
@@ -381,7 +384,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
                     continue;
                 }
 
-                $attribute = $this->getAttribute($field);
+                $attribute = $this->getAttribute((string) $field);
                 if (!$attribute) {
                     continue;
                 }
@@ -432,7 +435,7 @@ class Mage_Catalog_Model_Convert_Parser_Product extends Mage_Eav_Model_Convert_P
             }
             $processedImageList = array_unique($processedImageList);
 
-            $batchModelId = $this->getBatchModel()->getId();
+            $batchModelId = $this->getBatchModel()->getId() === null ? null : (int) $this->getBatchModel()->getId();
             $this->getBatchExportModel()
                 ->setId(null)
                 ->setBatchId($batchModelId)

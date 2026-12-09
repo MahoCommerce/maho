@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Concat extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     #[\Override]
@@ -33,6 +35,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Concat extends Mage_Admin
                 $dataArr[] = $data;
             }
         }
-        return implode($this->getColumn()->getSeparator(), $dataArr);
+        return implode((string) $this->getColumn()->getSeparator(), $dataArr)
+        ;
     }
 }

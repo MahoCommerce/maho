@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 class Mage_Tax_Model_Resource_Report_Tax_Createdat extends Mage_Reports_Model_Resource_Report_Abstract
 {
     #[\Override]
@@ -83,7 +85,7 @@ class Mage_Tax_Model_Resource_Report_Tax_Createdat extends Mage_Reports_Model_Re
 
             // The clear step deleted whole periods: rebuild every one of them, not only rows since $from
             if ($subSelect !== null) {
-                $select->where($this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
+                $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
             }
 
             $select->group([$periodExpr, 'e.store_id', 'code', 'tax.percent', 'e.status']);
@@ -108,7 +110,7 @@ class Mage_Tax_Model_Resource_Report_Tax_Createdat extends Mage_Reports_Model_Re
                 ->where('store_id <> ?', 0);
 
             if ($subSelect !== null) {
-                $select->where($this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
+                $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
             }
 
             $select->group(['period', 'code', 'percent', 'order_status']);

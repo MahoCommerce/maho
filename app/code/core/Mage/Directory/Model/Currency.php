@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 /**
  * Currency model
  *
@@ -53,12 +55,14 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      */
     public function getCode(): ?string
     {
-        return $this->_getData('currency_code');
+        $value = $this->_getData('currency_code');
+        return $value === null ? null : (string) $value;
     }
 
     public function getCurrencyCode(): ?string
     {
-        return $this->_getData('currency_code');
+        $value = $this->_getData('currency_code');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -201,7 +205,7 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
      *
      * @param array{precision?: int, currency?: string} $options
      */
-    public function format(?float $price, array $options = [], bool $includeContainer = true, ?bool $addBrackets = false): string
+    public function format(float|int|string|null $price, array $options = [], bool $includeContainer = true, ?bool $addBrackets = false): string
     {
         return $this->formatPrecision($price, 2, $options, $includeContainer, $addBrackets);
     }

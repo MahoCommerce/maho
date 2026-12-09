@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * The scope of the translator: the area, the locale, the store ID, and the package and the theme of the
  * translate.csv of the theme. Each value is also a part of the cache ID.
@@ -197,7 +199,7 @@ class Mage_Core_Model_Translate
 
     protected function _prepareDataString(string|int $string): string
     {
-        return str_replace('""', '"', $string);
+        return str_replace('""', '"', (string) $string);
     }
 
     /**
@@ -444,7 +446,8 @@ class Mage_Core_Model_Translate
      */
     protected function _getTranslatedString(DateTimeInterface|float|int|string|Stringable|true $text, ?string $code): string
     {
-        if (array_key_exists($code, $this->getData())) {
+        $text = $text instanceof DateTimeInterface ? $text->format(Mage_Core_Model_Locale::DATETIME_FORMAT) : (string) $text;
+        if (array_key_exists((string) $code, $this->getData())) {
             $translated = $this->_data[$code];
         } elseif (array_key_exists($text, $this->getData())) {
             $translated = $this->_data[$text];

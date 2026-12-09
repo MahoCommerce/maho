@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of Mage_Eav_Model_Entity_Attribute_Abstract = Mage_Eav_Model_Entity_Attribute_Abstract
  * @extends Mage_Core_Model_Resource_Db_Abstract<TModel>
@@ -190,7 +192,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
                 $adapter->delete($this->getTable('eav/attribute_label'), $condition);
             }
             foreach ($storeLabels as $storeId => $label) {
-                if ($storeId == 0 || !strlen($label)) {
+                if ($storeId == 0 || !strlen((string) $label)) {
                     continue;
                 }
                 $bind = [
@@ -393,7 +395,8 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
             ->where('t.entity_type_code = :entity_type_code')
             ->where('a.attribute_code = :attribute_code');
 
-        return $adapter->fetchOne($select, $bind);
+        $attributeId = $adapter->fetchOne($select, $bind);
+        return $attributeId === null ? null : (string) $attributeId;
     }
 
     /**

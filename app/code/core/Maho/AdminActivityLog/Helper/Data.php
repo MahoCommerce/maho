@@ -6,6 +6,8 @@
  * @package Maho_AdminActivityLog
  */
 
+declare(strict_types=1);
+
 class Maho_AdminActivityLog_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public function isEnabled(): bool

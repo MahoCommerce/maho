@@ -8,6 +8,8 @@
  * @package Mage_Shipping
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type TablerateRow array{pk: int|string, website_id: int|string, dest_country_id: string, dest_region_id: int|string, dest_zip: string, condition_name: string, condition_value: float|string, price: float|string, cost: float|string}
  * @phpstan-type TablerateImportRow array{int, string, int, string, string, float, float}
@@ -165,7 +167,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
         $this->_importedRows        = 0;
 
         $io     = new \Maho\Io\File();
-        $info   = pathinfo($csvFile);
+        $info   = pathinfo((string) $csvFile);
         $io->open(['path' => $info['dirname']]);
         $io->streamOpen($info['basename'], 'r');
 
@@ -304,7 +306,7 @@ class Mage_Shipping_Model_Resource_Carrier_Tablerate extends Mage_Core_Model_Res
 
         // strip whitespace from the beginning and end of each row
         foreach ($row as $k => $v) {
-            $row[$k] = trim($v);
+            $row[$k] = trim((string) $v);
         }
 
         // validate country

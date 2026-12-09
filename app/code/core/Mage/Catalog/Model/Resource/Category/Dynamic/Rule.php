@@ -6,6 +6,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Abstract<Mage_Catalog_Model_Category_Dynamic_Rule>
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface

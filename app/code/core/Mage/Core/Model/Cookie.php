@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Cookie
 {
     public const string XML_PATH_COOKIE_DOMAIN    = 'web/cookie/cookie_domain';
@@ -118,7 +120,7 @@ class Mage_Core_Model_Cookie
             return 'Lax';
         }
 
-        return $value;
+        return (string) $value;
     }
 
     /**
@@ -187,7 +189,7 @@ class Mage_Core_Model_Cookie
     public function renew(string $name, ?int $period = null, ?string $path = null, ?string $domain = null, bool|int|null $secure = null, ?bool $httponly = null, ?string $sameSite = null): static
     {
         $value = $this->_getRequest()->getCookie($name, false);
-        if ($value !== false) {
+        if (is_string($value)) {
             $this->set($name, $value, $period, $path, $domain, $secure, $httponly, $sameSite);
         }
         return $this;

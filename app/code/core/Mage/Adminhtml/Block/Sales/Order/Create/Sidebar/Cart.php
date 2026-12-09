@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract<Mage_Sales_Model_Quote_Item>
  */
@@ -58,7 +60,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Cart extends Mage_Adminhtm
     #[\Override]
     public function getIdentifierId(\Maho\DataObject $item): ?int
     {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Sales_Controller_Abstract extends Mage_Core_Controller_Front_Action
 {
     /**

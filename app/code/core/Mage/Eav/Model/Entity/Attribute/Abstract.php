@@ -122,7 +122,7 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
      */
     public function getName(): ?string
     {
-        $value = $this->getData('attribute_code');
+        $value = $this->_getData('attribute_code');
         return $value === null ? null : (string) $value;
     }
 
@@ -152,7 +152,8 @@ abstract class Mage_Eav_Model_Entity_Attribute_Abstract extends Mage_Core_Model_
     #[\Override]
     public function getAttributeCode(): ?string
     {
-        return $this->_getData('attribute_code');
+        $value = $this->_getData('attribute_code');
+        return $value === null ? null : (string) $value;
     }
 
     public function setAttributeModel(string $data): static

@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 class Mage_Eav_Model_Resource_Entity_Type extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -35,6 +37,7 @@ class Mage_Eav_Model_Resource_Entity_Type extends Mage_Core_Model_Resource_Db_Ab
             ->from($this->getMainTable(), ['additional_attribute_table'])
             ->where('entity_type_id = :entity_type_id');
 
-        return $adapter->fetchOne($select, $bind);
+        $table = $adapter->fetchOne($select, $bind);
+        return $table === null ? null : (string) $table;
     }
 }

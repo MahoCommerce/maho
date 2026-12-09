@@ -6,6 +6,8 @@
  * @package Maho_Captcha
  */
 
+declare(strict_types=1);
+
 use AltchaOrg\Altcha\Algorithm\Pbkdf2;
 use AltchaOrg\Altcha\Altcha;
 use AltchaOrg\Altcha\Challenge;
@@ -117,11 +119,11 @@ class Maho_Captcha_Helper_Data extends Mage_Core_Helper_Abstract
             $payloadObj = new Payload(
                 challenge: new Challenge(
                     parameters: ChallengeParameters::fromArray($challengeData['parameters'] ?? []),
-                    signature: $challengeData['signature'] ?? null,
+                    signature: isset($challengeData['signature']) ? (string) $challengeData['signature'] : null,
                 ),
                 solution: new Solution(
                     counter: (int) ($solutionData['counter'] ?? 0),
-                    derivedKey: $solutionData['derivedKey'] ?? '',
+                    derivedKey: (string) ($solutionData['derivedKey'] ?? ''),
                 ),
             );
 
@@ -131,7 +133,9 @@ class Maho_Captcha_Helper_Data extends Mage_Core_Helper_Abstract
             ));
             $isValid = $result->verified;
             if ($isValid) {
-                $this->rememberPayload($cacheKey, $owner, $payloadObj->challenge->parameters->expiresAt);
+                $expiresAt = $payloadObj->challenge->parameters->expiresAt;
+                $this->rememberPayload($cacheKey, $owner, $expiresAt === null ? null : (int) $expiresAt);
+
             }
         } catch (Exception $e) {
             $isValid = false;

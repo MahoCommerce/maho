@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'promo/catalog';
@@ -178,7 +180,7 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
     public function newConditionHtmlAction(): void
     {
         $id = $this->getRequest()->getParam('id');
-        $typeArr = explode('|', str_replace('-', '/', $this->getRequest()->getParam('type')));
+        $typeArr = explode('|', str_replace('-', '/', (string) $this->getRequest()->getParam('type')));
         $type = $typeArr[0];
 
         $model = Mage::getModel($type);
@@ -191,7 +193,8 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
             if (!empty($typeArr[1])) {
                 $model->setAttribute($typeArr[1]);
             }
-            $model->setJsFormObject($this->getRequest()->getParam('form'));
+            $form = $this->getRequest()->getParam('form');
+            $model->setJsFormObject($form === null ? null : (string) $form);
             $html = $model->asHtmlRecursive();
         }
         $this->getResponse()->setBody($html);
@@ -201,7 +204,7 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
     public function newActionHtmlAction(): void
     {
         $id = $this->getRequest()->getParam('id');
-        $typeArr = explode('|', str_replace('-', '/', $this->getRequest()->getParam('type')));
+        $typeArr = explode('|', str_replace('-', '/', (string) $this->getRequest()->getParam('type')));
         $type = $typeArr[0];
 
         $model = Mage::getModel($type);
@@ -214,7 +217,8 @@ class Mage_Adminhtml_Promo_CatalogController extends Mage_Adminhtml_Controller_A
             if (!empty($typeArr[1])) {
                 $model->setAttribute($typeArr[1]);
             }
-            $model->setJsFormObject($this->getRequest()->getParam('form'));
+            $form = $this->getRequest()->getParam('form');
+            $model->setJsFormObject($form === null ? null : (string) $form);
             $html = $model->asHtmlRecursive();
         }
         $this->getResponse()->setBody($html);

@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
 {
     /**
@@ -44,20 +46,21 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Add link to the list
      *
-     * @param bool|Mage_Core_Model_Layout_Element|null $prepare An empty layout node counts as false
-     * @param array<string, mixed>|Mage_Core_Model_Layout_Element $urlParams the route parameters for getUrl(), an empty element in layout XML arrives as an object
-     * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $liParams
-     * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $aParams
+     * @param bool|string|null $prepare an empty layout node arrives as '' and counts as false
+     * @param array<string, mixed>|string|null $urlParams the route parameters for getUrl(), an empty layout node arrives as ''
+     * @param int|string|null $position a layout node arrives as a string
+     * @param string|array<string, string>|null $liParams
+     * @param string|array<string, string>|null $aParams
      */
     public function addLink(
         false|string|null $label,
         string $url = '',
         string $title = '',
-        bool|Mage_Core_Model_Layout_Element|null $prepare = false,
-        array|Mage_Core_Model_Layout_Element|null $urlParams = [],
-        ?int $position = null,
-        array|Mage_Core_Model_Layout_Element|string|null $liParams = null,
-        array|Mage_Core_Model_Layout_Element|string|null $aParams = null,
+        bool|string|null $prepare = false,
+        array|string|null $urlParams = [],
+        int|string|null $position = null,
+        array|string|null $liParams = null,
+        array|string|null $aParams = null,
         string $beforeText = '',
         string $afterText = '',
     ): static {
@@ -74,7 +77,7 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
             'after_text'    => $afterText,
         ]);
 
-        $this->_addIntoPosition($link, $position);
+        $this->_addIntoPosition($link, $position === null || $position === '' ? null : (int) $position);
 
         return $this;
     }
@@ -160,9 +163,9 @@ class Mage_Page_Block_Template_Links extends Mage_Core_Block_Template
     /**
      * Prepare tag attributes
      *
-     * @param string|array<string, string>|Mage_Core_Model_Layout_Element|null $params an empty element in layout XML arrives as an object
+     * @param string|array<string, string>|null $params
      */
-    protected function _prepareParams(string|array|Mage_Core_Model_Layout_Element|null $params): string
+    protected function _prepareParams(string|array|null $params): string
     {
         if (is_string($params)) {
             return $params;

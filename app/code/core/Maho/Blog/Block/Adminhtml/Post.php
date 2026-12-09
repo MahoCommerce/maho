@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 class Maho_Blog_Block_Adminhtml_Post extends Mage_Adminhtml_Block_Widget_Container
 {
     public function __construct()

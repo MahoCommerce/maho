@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/acl/roles';
@@ -114,7 +116,7 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
         //Validate current admin password
         $currentPassword = $this->getRequest()->getParam('current_password');
         $this->getRequest()->setParam('current_password', null);
-        $result = $this->_validateCurrentPassword($currentPassword);
+        $result = $this->_validateCurrentPassword(is_string($currentPassword) ? $currentPassword : null);
 
         if (is_array($result)) {
             foreach ($result as $error) {
@@ -150,13 +152,14 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
     public function saveRoleAction(): void
     {
         $rid        = $this->getRequest()->getParam('role_id', false);
-        $resource   = explode(',', $this->getRequest()->getParam('resource', false));
+        $resource   = $this->getRequest()->getParam('resource', false);
+        $resource   = explode(',', is_string($resource) ? $resource : '');
         $roleUsers  = $this->getRequest()->getParam('in_role_user');
-        parse_str($roleUsers, $roleUsers);
+        parse_str(is_string($roleUsers) ? $roleUsers : '', $roleUsers);
         $roleUsers = array_keys($roleUsers);
 
         $oldRoleUsers = $this->getRequest()->getParam('in_role_user_old');
-        parse_str($oldRoleUsers, $oldRoleUsers);
+        parse_str(is_string($oldRoleUsers) ? $oldRoleUsers : '', $oldRoleUsers);
         $oldRoleUsers = array_keys($oldRoleUsers);
 
         $isAll = $this->getRequest()->getParam('all');
@@ -174,7 +177,7 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
         //Validate current admin password
         $currentPassword = $this->getRequest()->getParam('current_password');
         $this->getRequest()->setParam('current_password', null);
-        $result = $this->_validateCurrentPassword($currentPassword);
+        $result = $this->_validateCurrentPassword(is_string($currentPassword) ? $currentPassword : null);
 
         if (is_array($result)) {
             foreach ($result as $error) {
@@ -203,7 +206,7 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
             $role->save();
 
             Mage::getModel('admin/rules')
-                ->setRoleId($role->getId())
+                ->setRoleId($role->getId() === null ? null : (int) $role->getId())
                 ->setResources($resource)
                 ->saveRel();
 
@@ -318,7 +321,7 @@ class Mage_Adminhtml_Permissions_RoleController extends Mage_Adminhtml_Controlle
                 }
 
                 Mage::getModel('admin/rules')
-                    ->setRoleId($role->getId())
+                    ->setRoleId($role->getId() === null ? null : (int) $role->getId())
                     ->setResources($selectedResourceIds)
                     ->saveRel();
             }

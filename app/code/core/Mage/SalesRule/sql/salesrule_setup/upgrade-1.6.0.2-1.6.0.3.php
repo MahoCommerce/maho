@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 /**
  * Data migration for the salesrule/website and salesrule/customer_group
  * relation tables introduced in 1.6.0.3. Original upgrade also created the

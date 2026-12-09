@@ -8,6 +8,8 @@
  * @package Mage_Install
  */
 
+declare(strict_types=1);
+
 class Mage_Install_Model_Config extends Maho\Simplexml\Config
 {
     public const string XML_PATH_WIZARD_STEPS     = 'wizard/steps';
@@ -71,7 +73,7 @@ class Mage_Install_Model_Config extends Maho\Simplexml\Config
                 $configKey = $this->_optionsMapping[self::XML_PATH_CHECK_WRITEABLE][$nodeKey];
                 $value = ['path' => Mage::app()->getConfig()->getOptions()->getData($configKey)];
             } else {
-                $value = ['path' => dirname(Mage::getRoot()) . $item->path];
+                $value = ['path' => dirname((string) Mage::getRoot()) . $item->path];
             }
             if (isset($item->existence)) {
                 $value['existence'] = (string) $item->existence;

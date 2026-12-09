@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  * @phpstan-type ProductAttributeParams array{id: int, code: string, for_configurable: ?bool, is_global: ?int, is_required: ?bool, is_unique: ?bool, frontend_label: array<int|string, string>|string|null, is_static: bool, apply_to: list<string>, type: string, default_value: ?string, options: array<int|string, int|string>}
@@ -157,7 +159,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
                         'options'          => $this->_entityModel
                                                   ->getAttributeOptions($attribute, $this->_indexValueAttributes),
                     ];
-                    $this->_addAttributeParams($attributeSet->getAttributeSetName(), $attributesCache[$attributeId]);
+                    $this->_addAttributeParams((string) $attributeSet->getAttributeSetName(), $attributesCache[$attributeId]);
                 }
             }
         }
@@ -214,7 +216,7 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
         if (Mage_ImportExport_Model_Import_Entity_Product::SCOPE_NULL != $rowScope) {
             foreach ($this->_getProductAttributes($rowData) as $attrCode => $attrParams) {
                 // check value for non-empty in the case of required attribute?
-                if (isset($rowData[$attrCode]) && strlen($rowData[$attrCode])) {
+                if (isset($rowData[$attrCode]) && strlen((string) $rowData[$attrCode])) {
                     $error |= !$this->_entityModel->isAttributeValid($attrCode, $attrParams, $rowData, $rowNum);
                 } elseif ($this->_isAttributeRequiredCheckNeeded($attrCode)
                     && $attrParams['is_required']
@@ -259,9 +261,9 @@ abstract class Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
 
         foreach ($this->_getProductAttributes($rowData) as $attrCode => $attrParams) {
             if (!$attrParams['is_static']) {
-                if (isset($rowData[$attrCode]) && strlen($rowData[$attrCode])) {
+                if (isset($rowData[$attrCode]) && strlen((string) $rowData[$attrCode])) {
                     $resultAttrs[$attrCode] = match ($attrParams['type']) {
-                        'select' => $attrParams['options'][strtolower($rowData[$attrCode])],
+                        'select' => $attrParams['options'][strtolower((string) $rowData[$attrCode])],
                         'multiselect' => implode(',', Mage_ImportExport_Model_Import_Entity_Abstract::multiselectOptionIds($attrParams['options'], $rowData[$attrCode]) ?? []),
                         default => $rowData[$attrCode],
                     };

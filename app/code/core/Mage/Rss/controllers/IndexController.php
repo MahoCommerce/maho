@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_IndexController extends Mage_Rss_Controller_Abstract
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Weee
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Catalog_Model_Product_Attribute_Backend_Price<Mage_Catalog_Model_Product>
  */

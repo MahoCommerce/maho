@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 class Mage_Page_Block_Html_CookieNotice extends Mage_Core_Block_Template
 {
     public function getCookieRestrictionBlockContent(): string

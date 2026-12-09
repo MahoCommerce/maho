@@ -8,6 +8,8 @@
  * @package Mage_Dataflow
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ContainerVars from Mage_Dataflow_Model_Convert_Container_Interface
  */

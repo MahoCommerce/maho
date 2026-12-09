@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Compared extends Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract
 {
     #[\Override]
@@ -51,6 +53,7 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Compared extends Mage_Admi
     #[\Override]
     public function getItemId(Maho\DataObject $item): ?int
     {
-        return $item->getCatalogCompareItemId();
+        $id = $item->getCatalogCompareItemId();
+        return $id === null ? null : (int) $id;
     }
 }

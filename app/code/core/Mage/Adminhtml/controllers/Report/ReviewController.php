@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Report_ReviewController extends Mage_Adminhtml_Controller_Action
 {
     #[Maho\Config\Route('/admin/report_review/_init')]
@@ -126,7 +128,7 @@ class Mage_Adminhtml_Report_ReviewController extends Mage_Adminhtml_Controller_A
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'customer', 'exportcustomercsv', 'exportcustomerexcel' => Mage::getSingleton('admin/session')->isAllowed('report/review/customer'),
             'product', 'exportproductcsv', 'exportproductexcel',

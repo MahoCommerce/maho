@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Catalog_Model_Layer<Mage_CatalogSearch_Model_Resource_Fulltext_Collection>
  */

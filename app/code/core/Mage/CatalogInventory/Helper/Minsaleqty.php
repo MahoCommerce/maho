@@ -8,6 +8,8 @@
  * @package Mage_CatalogInventory
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type QtyRow array{customer_group_id: int|string, min_sale_qty: scalar|null}
  */

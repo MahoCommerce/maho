@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Sales_Order_EditController extends Mage_Adminhtml_Sales_Order_CreateController
 {
     public const string ADMIN_RESOURCE = 'sales/order/actions/edit';
@@ -86,7 +88,7 @@ class Mage_Adminhtml_Sales_Order_EditController extends Mage_Adminhtml_Sales_Ord
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         if ($action === 'reorder' || !Mage::getSingleton('admin/session')->isAllowed(self::ADMIN_RESOURCE)) {
             return false;
         }

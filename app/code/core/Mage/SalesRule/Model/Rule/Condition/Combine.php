@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type ChildSelectOption from Mage_Rule_Model_Condition_Abstract
  */

@@ -8,6 +8,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
 {
     #[\Override]
@@ -27,17 +29,18 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
         if (!($data instanceof \Maho\DataObject)) {
             $data = new \Maho\DataObject($data);
         }
+        $toString = static fn(mixed $value): ?string => $value === null ? null : (string) $value;
         $info = $this->getInfoInstance();
-        $info->setCcType($data->getCcType())
-            ->setCcOwner($data->getCcOwner())
-            ->setCcLast4(substr($data->getCcNumber(), -4))
-            ->setCcNumber($data->getCcNumber())
-            ->setCcCid($data->getCcCid())
-            ->setCcExpMonth($data->getCcExpMonth())
-            ->setCcExpYear($data->getCcExpYear())
-            ->setCcSsIssue($data->getCcSsIssue())
-            ->setCcSsStartMonth($data->getCcSsStartMonth())
-            ->setCcSsStartYear($data->getCcSsStartYear())
+        $info->setCcType($toString($data->getCcType()))
+            ->setCcOwner($toString($data->getCcOwner()))
+            ->setCcLast4(substr((string) $data->getCcNumber(), -4))
+            ->setCcNumber($toString($data->getCcNumber()))
+            ->setCcCid($toString($data->getCcCid()))
+            ->setCcExpMonth($toString($data->getCcExpMonth()))
+            ->setCcExpYear($toString($data->getCcExpYear()))
+            ->setCcSsIssue($toString($data->getCcSsIssue()))
+            ->setCcSsStartMonth($toString($data->getCcSsStartMonth()))
+            ->setCcSsStartYear($toString($data->getCcSsStartYear()))
         ;
         return $this;
     }
@@ -73,12 +76,12 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
 
         $info = $this->getInfoInstance();
         $errorMsg = false;
-        $availableTypes = explode(',', $this->getConfigData('cctypes'));
+        $availableTypes = explode(',', (string) $this->getConfigData('cctypes'));
 
         $ccNumber = $info->getCcNumber();
 
         // remove credit card number delimiters such as "-" and space
-        $ccNumber = preg_replace('/[\-\s]+/', '', $ccNumber);
+        $ccNumber = (string) preg_replace('/[\-\s]+/', '', (string) $ccNumber);
         $info->setCcNumber($ccNumber);
 
         if (in_array($info->getCcType(), $availableTypes)) {
@@ -197,7 +200,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      */
     public function validateCcNum(?string $ccNumber): bool
     {
-        $cardNumber = strrev($ccNumber);
+        $cardNumber = strrev((string) $ccNumber);
         $numSum = 0;
 
         for ($i = 0; $i < strlen($cardNumber); $i++) {
@@ -233,7 +236,7 @@ class Mage_Payment_Model_Method_Cc extends Mage_Payment_Model_Method_Abstract
      */
     public function validateCcNumOther(?string $ccNumber): int|false
     {
-        return preg_match('/^\\d+$/', $ccNumber);
+        return preg_match('/^\\d+$/', (string) $ccNumber);
     }
 
     /**

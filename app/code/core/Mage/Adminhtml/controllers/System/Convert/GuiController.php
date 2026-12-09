@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_System_Convert_GuiController extends Mage_Adminhtml_System_Convert_ProfileController
 {
     public const string ADMIN_RESOURCE = 'admin/system/convert/gui';
@@ -175,7 +177,7 @@ class Mage_Adminhtml_System_Convert_GuiController extends Mage_Adminhtml_System_
         }
 
         $request = $this->getRequest();
-        $action = strtolower($request->getActionName());
+        $action = strtolower((string) $request->getActionName());
         if ($action === 'batchrun' || $action === 'batchfinish') {
             $batchId = (int) ($action === 'batchrun' ? $request->getPost('batch_id') : $request->getParam('id'));
             return $batchId === 0 || $this->_isGuiBatch($this->_loadBatch($batchId));

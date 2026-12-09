@@ -141,14 +141,15 @@ class Mage_CatalogSearch_Block_Result extends Mage_Core_Block_Template
     /**
      * Retrieve search result count
      */
-    public function getResultCount(): ?string
+    public function getResultCount(): ?int
     {
         if (!$this->getData('result_count')) {
             $size = $this->_getProductCollection()->getSize();
             $this->_getQuery()->setNumResults($size);
             $this->setResultCount($size);
         }
-        return $this->getData('result_count');
+        $value = $this->getData('result_count');
+        return $value === null ? null : (int) $value;
     }
 
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Checkout_Controller_Action extends Mage_Core_Controller_Front_Action
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type FallbackScheme list<array{_package?: string, _theme?: string}>
  */
@@ -142,6 +144,7 @@ class Mage_Core_Model_Design_Fallback
      */
     protected function _getFallbackTheme(): ?string
     {
-        return $this->getStore()->getConfig('design/theme/default');
+        $theme = $this->getStore()->getConfig('design/theme/default');
+        return $theme === null ? null : (string) $theme;
     }
 }

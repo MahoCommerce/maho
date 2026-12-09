@@ -6,6 +6,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 class Mage_Payment_Model_Restriction_Rule_Condition_Product_Combine extends Mage_Rule_Model_Condition_Combine
 {
     public function __construct()

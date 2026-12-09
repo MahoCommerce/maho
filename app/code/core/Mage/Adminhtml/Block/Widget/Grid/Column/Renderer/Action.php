@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @template TRow of \Maho\DataObject = \Maho\DataObject
  * @extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Text<TRow>
@@ -91,7 +93,7 @@ class Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Action extends Mage_Admin
         foreach (array_keys($action) as $attribute) {
             $rendered = '';
             if (isset($action[$attribute]) && !is_array($action[$attribute])) {
-                $this->getColumn()->setFormat($action[$attribute]);
+                $this->getColumn()->setFormat((string) $action[$attribute]);
                 $rendered = parent::render($row);
                 $action[$attribute] = $rendered;
             } else {

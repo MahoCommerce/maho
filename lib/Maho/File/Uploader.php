@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\File;
 
 use Maho\Storage\Mount;
@@ -152,7 +154,7 @@ class Uploader
         if (empty($this->_file['tmp_name']) || !file_exists($this->_file['tmp_name'])) {
             $errorCode = $this->_file['error'] ?? 0;
             if (isset(self::UPLOAD_ERRORS[$errorCode])) {
-                throw new \Exception(self::UPLOAD_ERRORS[$errorCode], $errorCode);
+                throw new \Exception(self::UPLOAD_ERRORS[$errorCode], (int) $errorCode);
             }
         } else {
             $this->_fileExists = true;
@@ -207,7 +209,7 @@ class Uploader
 
         $destinationFile = self::_addDirSeparator($destinationFile) . $fileName;
 
-        $this->_result = $this->_moveFile($this->_file['tmp_name'], $destinationFile);
+        $this->_result = $this->_moveFile((string) $this->_file['tmp_name'], $destinationFile);
 
         if ($this->_result) {
             chmod($destinationFile, 0666);
@@ -291,7 +293,7 @@ class Uploader
      */
     protected function _storeFile(Mount $mount, string $path): bool
     {
-        $tmpPath = $this->_file['tmp_name'];
+        $tmpPath = (string) $this->_file['tmp_name'];
         if (!is_uploaded_file($tmpPath)) {
             return false;
         }
@@ -337,7 +339,7 @@ class Uploader
      */
     public function getFileExtension(): string
     {
-        return $this->_fileExists ? pathinfo($this->_file['name'], PATHINFO_EXTENSION) : '';
+        return $this->_fileExists ? pathinfo((string) $this->_file['name'], PATHINFO_EXTENSION) : '';
     }
 
     /**
@@ -511,7 +513,8 @@ class Uploader
 
     private function _getMimeType(): string
     {
-        return $this->_file['type'];
+        return (string) $this->_file['type'];
+
     }
 
     /**

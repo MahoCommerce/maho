@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type AttributeDefinition from Mage_Eav_Model_Entity_Setup
  * @phpstan-import-type ColumnDefinition from \Maho\Db\Adapter\AdapterInterface

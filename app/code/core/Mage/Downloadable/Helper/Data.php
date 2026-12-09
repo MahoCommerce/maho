@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Helper_Data extends Mage_Core_Helper_Abstract
 {
     #[\Override]

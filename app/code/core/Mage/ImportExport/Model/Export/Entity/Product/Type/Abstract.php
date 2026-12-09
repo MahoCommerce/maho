@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 abstract class Mage_ImportExport_Model_Export_Entity_Product_Type_Abstract
 {
     /**

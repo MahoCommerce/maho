@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * An option of a store view select: the empty option (''), the "All Store Views" option (0), a website with an
  * empty list, or a store group with the list of its store views. The value of a store view is its ID.
@@ -344,7 +346,7 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         if (is_array($storeId)) {
             $names = [];
             foreach ($storeId as $id) {
-                $names[] = $this->getStoreNameWithWebsite($id);
+                $names[] = $this->getStoreNameWithWebsite((int) $id);
             }
             $name = implode(', ', $names);
         } else {
@@ -427,7 +429,8 @@ class Mage_Adminhtml_Model_System_Store extends \Maho\DataObject
         if (is_array($storeId)) {
             $names = [];
             foreach ($storeId as $id) {
-                $names[] = $this->getStoreNamePath($id);
+                $names[] = $this->getStoreNamePath((int) $id);
+
             }
             $name = implode(', ', $names);
         } else {

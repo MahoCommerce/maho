@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 class Mage_Page_Model_Source_Layout
 {
     /**

@@ -474,7 +474,7 @@ class Pgsql extends AbstractPdoAdapter
      * Returns valid COALESCE expression (PostgreSQL equivalent of IFNULL)
      */
     #[\Override]
-    public function getIfNullSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, string|int $value = '0'): \Maho\Db\Expr
+    public function getIfNullSql(\Maho\Db\Expr|\Maho\Db\Select|string $expression, \Maho\Db\Expr|string|int $value = '0'): \Maho\Db\Expr
     {
         if ($expression instanceof \Maho\Db\Expr || $expression instanceof \Maho\Db\Select) {
             $expression = sprintf('COALESCE((%s), %s)', $expression, $value);

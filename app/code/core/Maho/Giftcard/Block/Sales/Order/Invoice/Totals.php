@@ -6,6 +6,8 @@
  * @package Maho_Giftcard
  */
 
+declare(strict_types=1);
+
 class Maho_Giftcard_Block_Sales_Order_Invoice_Totals extends Mage_Sales_Block_Order_Invoice_Totals
 {
     /**
@@ -44,8 +46,8 @@ class Maho_Giftcard_Block_Sales_Order_Invoice_Totals extends Mage_Sales_Block_Or
 
             $this->addTotalBefore(new Maho\DataObject([
                 'code'      => 'giftcard',
-                'value'     => -abs($giftcardAmount),
-                'base_value' => -abs($order->getBaseGiftcardAmount()),
+                'value'     => -abs((float) $giftcardAmount),
+                'base_value' => -abs((float) $order->getBaseGiftcardAmount()),
                 'label'     => $label,
                 'area'      => 'footer',
             ]), 'grand_total');

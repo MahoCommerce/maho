@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
 {
     public const int APPLY_FOR_PRODUCT     = 1;
@@ -25,7 +27,7 @@ class Mage_Catalog_Model_Design extends Mage_Core_Model_Abstract
 
     public function applyCustomDesign(?string $design): ?false
     {
-        $designInfo = explode('/', $design);
+        $designInfo = explode('/', (string) $design);
         if (count($designInfo) != 2) {
             return false;
         }

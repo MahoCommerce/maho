@@ -8,6 +8,8 @@
  * @package Mage_Dataflow
  */
 
+declare(strict_types=1);
+
 class Mage_Dataflow_Model_Convert_Profile_Collection
 {
     protected ?\SimpleXMLElement $_xml = null;

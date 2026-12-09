@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Controller_Varien_Router_Default extends Mage_Core_Controller_Varien_Router_Abstract
 {
     /**
@@ -121,7 +123,7 @@ class Mage_Core_Controller_Varien_Router_Default extends Mage_Core_Controller_Va
 
     protected function _getNoRouteConfig(): string
     {
-        return Mage::app()->getStore()->getConfig('web/default/no_route');
+        return (string) Mage::app()->getStore()->getConfig('web/default/no_route');
     }
 
     protected function _isAdmin(): bool

@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SelectionAttributes from Mage_Bundle_Model_Product_Type
  */

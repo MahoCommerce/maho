@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
 {
     public const string XML_NODE_REMOTE_ADDR_HEADERS  = 'global/remote_addr_headers';
@@ -50,10 +52,10 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
         } elseif (!empty($_SERVER['HTTP_AUTHORIZATION'])) {
             // IIS Note:: For HTTP Authentication to work with IIS,
             // the PHP directive cgi.rfc2616_headers must be set to 0 (the default value).
-            $auth = $_SERVER['HTTP_AUTHORIZATION'];
+            $auth = (string) $_SERVER['HTTP_AUTHORIZATION'];
             [$user, $pass] = explode(':', base64_decode(substr($auth, strpos($auth, ' ') + 1)));
         } elseif (!empty($_SERVER['Authorization'])) {
-            $auth = $_SERVER['Authorization'];
+            $auth = (string) $_SERVER['Authorization'];
             [$user, $pass] = explode(':', base64_decode(substr($auth, strpos($auth, ' ') + 1)));
         }
 
@@ -141,7 +143,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
         if (!$address) {
             return false;
         }
-        return $ipToLong ? inet_pton($address) : $address;
+        return $ipToLong ? inet_pton((string) $address) : $address;
     }
 
     /**
@@ -209,7 +211,7 @@ class Mage_Core_Helper_Http extends Mage_Core_Helper_Abstract
     {
         $uri = $this->_getRequest()->getRequestUri();
         if ($clean) {
-            $uri = Mage::helper('core/string')->cleanString($uri);
+            $uri = (string) Mage::helper('core/string')->cleanString($uri);
         }
         return $uri;
     }

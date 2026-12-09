@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Sales_Model_Config_Ordered<Mage_Sales_Model_Quote_Address_Total_Abstract>
  */

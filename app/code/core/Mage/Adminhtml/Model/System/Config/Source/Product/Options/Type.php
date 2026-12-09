@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Source_Product_Options_Type
 {
     public const string PRODUCT_OPTIONS_GROUPS_PATH = 'global/catalog/product/options/custom/groups';

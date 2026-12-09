@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * One column of the field rows.
  * - size: the size attribute of the input, false for none

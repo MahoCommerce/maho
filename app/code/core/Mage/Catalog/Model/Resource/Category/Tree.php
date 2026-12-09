@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -224,7 +226,8 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
                 ->where('entity_type_code = :entity_type_code')
                 ->where('attribute_code = :attribute_code');
 
-            $this->_isActiveAttributeId = $this->_conn->fetchOne($select, $bind);
+            $attributeId = $this->_conn->fetchOne($select, $bind);
+            $this->_isActiveAttributeId = $attributeId === null ? null : (string) $attributeId;
         }
         return $this->_isActiveAttributeId;
     }
@@ -400,10 +403,10 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
                 ->where('entity_id IN (?)', $ids);
 
             foreach ($this->_conn->fetchAll($select) as $item) {
-                if (!preg_match("#^[0-9\/]+$#", $item['path'])) {
+                if (!preg_match("#^[0-9\/]+$#", (string) $item['path'])) {
                     $item['path'] = '';
                 }
-                $pathIds  = explode('/', $item['path']);
+                $pathIds  = explode('/', (string) $item['path']);
                 $level = (int) $item['level'];
                 while ($level > $recursionLevel) {
                     $path = implode('/', $pathIds) . '/%';
@@ -436,7 +439,7 @@ class Mage_Catalog_Model_Resource_Category_Tree extends \Maho\Data\Tree\Dbp
         }
         $childrenItems = [];
         foreach ($arrNodes as $nodeInfo) {
-            $pathToParent = explode('/', $nodeInfo[$this->_pathField]);
+            $pathToParent = explode('/', (string) $nodeInfo[$this->_pathField]);
             array_pop($pathToParent);
             $pathToParent = implode('/', $pathToParent);
             $childrenItems[$pathToParent][] = $nodeInfo;

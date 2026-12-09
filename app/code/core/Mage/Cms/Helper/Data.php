@@ -8,6 +8,8 @@
  * @package Mage_Cms
  */
 
+declare(strict_types=1);
+
 class Mage_Cms_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string XML_NODE_PAGE_TEMPLATE_FILTER     = 'global/cms/page/tempate_filter';

@@ -8,6 +8,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
 {
     #[\Override]
@@ -93,7 +95,8 @@ class Mage_Payment_Block_Form_Cc extends Mage_Payment_Block_Form
      */
     public function hasSsCardType(): bool
     {
-        $availableTypes = explode(',', $this->getMethod()->getConfigData('cctypes'));
+        $availableTypes = explode(',', (string) $this->getMethod()->getConfigData('cctypes'))
+        ;
         $ssPresenations = array_intersect(['SS', 'SM', 'SO'], $availableTypes);
         if ($availableTypes && count($ssPresenations) > 0) {
             return true;

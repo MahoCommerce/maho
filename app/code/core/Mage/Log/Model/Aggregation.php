@@ -8,6 +8,8 @@
  * @package Mage_Log
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SummaryRow from Mage_Log_Model_Resource_Aggregation
  * @phpstan-import-type VisitorCounts from Mage_Log_Model_Resource_Aggregation

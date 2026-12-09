@@ -8,6 +8,8 @@
  * @package Mage_Weee
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -21,7 +23,8 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
 
     public function fetchOne(Maho\Db\Select|string $select): ?string
     {
-        return $this->_getReadAdapter()->fetchOne($select);
+        $value = $this->_getReadAdapter()->fetchOne($select);
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -135,6 +138,7 @@ class Mage_Weee_Model_Resource_Tax extends Mage_Core_Model_Resource_Db_Abstract
             ->where('entity_id = ?', (int) $productId)
             ->where('customer_group_id = ?', (int) $customerGroupId);
 
-        return $this->_getReadAdapter()->fetchOne($select);
+        $value = $this->_getReadAdapter()->fetchOne($select);
+        return $value === null ? null : (string) $value;
     }
 }

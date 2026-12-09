@@ -30,7 +30,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
      */
     public function getSourceUrl(): ?string
     {
-        return $this->_getData('source_url');
+        $value = $this->_getData('source_url');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -86,7 +87,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
      */
     public function getUniqId(): ?string
     {
-        return $this->_getData('uniq_id');
+        $value = $this->_getData('uniq_id');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -94,7 +96,8 @@ class Mage_Widget_Block_Adminhtml_Widget_Chooser extends Mage_Adminhtml_Block_Te
      */
     public function getFieldsetId(): ?string
     {
-        return $this->_getData('fieldset_id');
+        $value = $this->_getData('fieldset_id');
+        return $value === null ? null : (string) $value;
     }
 
     /**

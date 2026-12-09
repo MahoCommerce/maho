@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Controller_Sales_Shipment
 {
     /**
@@ -637,7 +639,7 @@ class Mage_Adminhtml_Sales_Order_ShipmentController extends Mage_Adminhtml_Contr
         }
 
         $request = $this->getRequest();
-        $action = strtolower($request->getActionName());
+        $action = strtolower((string) $request->getActionName());
         $shipmentId = (int) $request->getParam($action === 'addcomment' ? 'id' : 'shipment_id');
         if (in_array($action, ['start', 'new', 'save', 'cancel'], true)
             || ($shipmentId === 0 && (int) $request->getParam('order_id') > 0)

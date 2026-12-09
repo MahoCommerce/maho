@@ -8,6 +8,8 @@
  * @package Mage_CurrencySymbol
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-type SymbolRow array{currencyCode: string, localeCode: string, parentSymbol: string, displayName: string, localeName: string, displaySymbol: string, inherited: bool}
  */
@@ -104,7 +106,7 @@ class Mage_CurrencySymbol_Model_System_Currencysymbol
                         $websiteSymbols  = $website->getConfig(self::XML_PATH_ALLOWED_CURRENCIES);
                         $allowedCurrencies = array_merge($allowedCurrencies, explode(
                             self::ALLOWED_CURRENCIES_CONFIG_SEPARATOR,
-                            $websiteSymbols,
+                            (string) $websiteSymbols,
                         ));
                     }
                     $storeSymbols = Mage::getStoreConfig(self::XML_PATH_ALLOWED_CURRENCIES, $store);

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type InsertRow from \Maho\Db\Adapter\AdapterInterface
  */
@@ -298,7 +300,7 @@ abstract class Mage_Sales_Model_Resource_Order_Abstract extends Mage_Sales_Model
         if ($this->_useIncrementId && !$object->getIncrementId()) {
             /** @var Mage_Eav_Model_Entity_Type $entityType */
             $entityType = Mage::getSingleton('eav/config')->getEntityType($this->_entityTypeForIncrementId);
-            $object->setIncrementId($entityType->fetchNewIncrementId($object->getStoreId()));
+            $object->setIncrementId((string) $entityType->fetchNewIncrementId($object->getStoreId() === null ? null : (int) $object->getStoreId()));
         }
         parent::_beforeSave($object);
         return $this;

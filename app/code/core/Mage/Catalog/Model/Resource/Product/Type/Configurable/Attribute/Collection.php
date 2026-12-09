@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Catalog_Model_Product_Type_Configurable_Attribute>
  */
@@ -149,8 +151,8 @@ class Mage_Catalog_Model_Resource_Product_Type_Configurable_Attribute_Collection
 
             $result = $this->getConnection()->fetchAll($select);
             foreach ($result as $data) {
-                $this->getItemById($data['product_super_attribute_id'])->setLabel($data['label']);
-                $this->getItemById($data['product_super_attribute_id'])->setUseDefault($data['use_default']);
+                $this->getItemById((int) $data['product_super_attribute_id'])->setLabel($data['label']);
+                $this->getItemById((int) $data['product_super_attribute_id'])->setUseDefault($data['use_default']);
             }
         }
         return $this;

@@ -8,6 +8,8 @@
  * @package Mage_ConfigurableSwatches
  */
 
+declare(strict_types=1);
+
 /**
  * The images that the swatches of a configurable product swap in, with these keys. An empty array when the product
  * has no media gallery.

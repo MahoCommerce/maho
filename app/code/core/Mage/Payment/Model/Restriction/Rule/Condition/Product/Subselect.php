@@ -6,6 +6,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 /**
  * Payment restriction rule product subselect condition
  *
@@ -26,8 +28,9 @@ class Mage_Payment_Model_Restriction_Rule_Condition_Product_Subselect extends Ma
     #[\Override]
     public function loadArray(array $arr, string $key = 'conditions'): static
     {
-        $this->setAttribute($arr['attribute']);
-        $this->setOperator($arr['operator']);
+        $this->setAttribute($arr['attribute'] === null ? null : (string) $arr['attribute']);
+        $this->setOperator($arr['operator'] === null ? null : (string) $arr['operator']);
+
         $this->setValue($arr['value']);
         parent::loadArray($arr, $key);
         return $this;

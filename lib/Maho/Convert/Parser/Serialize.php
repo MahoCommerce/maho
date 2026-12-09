@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Convert\Parser;
 
 class Serialize extends AbstractParser
@@ -14,7 +16,7 @@ class Serialize extends AbstractParser
     #[\Override]
     public function parse(): static
     {
-        $this->setData(unserialize($this->getData(), ['allowed_classes' => false]));
+        $this->setData(unserialize((string) $this->getData(), ['allowed_classes' => false]));
         return $this;
     }
 

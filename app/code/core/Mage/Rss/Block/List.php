@@ -8,6 +8,8 @@
  * @package Mage_Rss
  */
 
+declare(strict_types=1);
+
 class Mage_Rss_Block_List extends Mage_Core_Block_Template
 {
     public const string XML_PATH_RSS_METHODS = 'rss';

@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Model_Resource_Order_Abstract
 {
     #[\Override]
@@ -104,7 +106,8 @@ class Mage_Sales_Model_Resource_Order_Payment_Transaction extends Mage_Sales_Mod
             ->from(['so' => $this->getTable('sales/order')], 'cs.website_id')
             ->joinInner(['cs' => $this->getTable('core/store')], 'cs.store_id = so.store_id')
             ->where('so.entity_id = :entity_id');
-        return $adapter->fetchOne($select, $bind);
+        $websiteId = $adapter->fetchOne($select, $bind);
+        return $websiteId === null ? null : (string) $websiteId;
     }
 
     /**

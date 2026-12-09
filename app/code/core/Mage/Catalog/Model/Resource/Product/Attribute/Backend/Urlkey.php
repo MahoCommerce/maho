@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Eav_Model_Entity_Attribute_Backend_Abstract<Mage_Catalog_Model_Product>
  */
@@ -26,8 +28,8 @@ class Mage_Catalog_Model_Resource_Product_Attribute_Backend_Urlkey extends Mage_
             $urlKey = $object->getName();
         }
 
-        $locale = Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $object->getStoreId());
-        $object->setData($attributeName, $object->formatUrlKey($urlKey, $locale));
+        $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE, $object->getStoreId());
+        $object->setData($attributeName, $object->formatUrlKey((string) $urlKey, $locale));
 
         return $this;
     }

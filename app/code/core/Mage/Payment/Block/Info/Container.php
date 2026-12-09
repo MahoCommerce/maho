@@ -8,6 +8,8 @@
  * @package Mage_Payment
  */
 
+declare(strict_types=1);
+
 class Mage_Payment_Block_Info_Container extends Mage_Core_Block_Template
 {
     /**

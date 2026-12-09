@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Cms_Page_Grid_Renderer_Action extends Mage_Adminhtml_Block_Widget_Grid_Column_Renderer_Abstract
 {
     #[\Override]
@@ -19,7 +21,7 @@ class Mage_Adminhtml_Block_Cms_Page_Grid_Renderer_Action extends Mage_Adminhtml_
         } else {
             $urlModel = Mage::getModel('core/url')->setStore($row->getData('_first_store_id'));
             $href = $urlModel->getDirectUrl(
-                $row->getIdentifier(),
+                (string) $row->getIdentifier(),
                 [
                     '_current' => false,
                     '_query'   => '___store=' . $row->getStoreCode(),

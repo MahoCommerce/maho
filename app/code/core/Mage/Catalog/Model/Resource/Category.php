@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Catalog_Model_Resource_Abstract<Mage_Catalog_Model_Category>
  * @phpstan-import-type BindValue from \Maho\Db\Adapter\AdapterInterface
@@ -150,7 +152,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
 
         if (!$object->getId()) {
             $object->setPosition($this->_getMaxPosition($object->getPath()) + 1);
-            $path  = explode('/', $object->getPath());
+            $path  = explode('/', (string) $object->getPath());
             $level = count($path);
             $object->setLevel($level);
             if ($level) {
@@ -158,7 +160,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             }
             $object->setPath($object->getPath() . '/');
 
-            $toUpdateChild = array_filter(explode('/', $object->getPath()), fn(string $v): bool => $v !== '');
+            $toUpdateChild = array_filter(explode('/', (string) $object->getPath()), fn(string $v): bool => $v !== '');
 
             if (!empty($toUpdateChild)) {
                 $this->_getWriteAdapter()->update(
@@ -183,7 +185,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         /**
          * Add identifier for new category
          */
-        if (str_ends_with($object->getPath(), '/')) {
+        if (str_ends_with((string) $object->getPath(), '/')) {
             $object->setPath($object->getPath() . $object->getId());
             $this->_savePath($object);
         }
@@ -220,7 +222,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
     {
         $adapter = $this->getReadConnection();
         $positionField = $adapter->quoteIdentifier('position');
-        $level   = count(explode('/', $path));
+        $level   = count(explode('/', (string) $path));
         $bind = [
             'c_level' => $level,
             'c_path'  => $path . '/%',
@@ -234,7 +236,7 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
         if (!$position) {
             $position = 0;
         }
-        return $position;
+        return (int) $position;
     }
 
     /**
@@ -471,7 +473,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('entity_id = :entity_id');
         $bind = ['entity_id' => $categoryId];
 
-        return $this->_getReadAdapter()->fetchOne($select, $bind);
+        $count = $this->_getReadAdapter()->fetchOne($select, $bind);
+        return $count === null ? null : (string) $count;
     }
 
     /**
@@ -484,7 +487,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('entity_id = :entity_id');
         $bind =  ['entity_id' => $entityId];
 
-        return $this->_getReadAdapter()->fetchOne($select, $bind);
+        $id = $this->_getReadAdapter()->fetchOne($select, $bind);
+        return $id === null ? null : (string) $id;
     }
 
     /**
@@ -537,7 +541,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('m.path LIKE :c_path')
             ->where($checkSql . ' = ?', (int) $isActiveFlag);
 
-        return $this->_getReadAdapter()->fetchOne($select, $bind);
+        $amount = $this->_getReadAdapter()->fetchOne($select, $bind);
+        return $amount === null ? null : (string) $amount;
     }
 
     /**
@@ -905,7 +910,8 @@ class Mage_Catalog_Model_Resource_Category extends Mage_Catalog_Model_Resource_A
             ->where('entity_id = :entity_id');
         $bind = ['entity_id' => (int) $categoryId];
 
-        return $this->getReadConnection()->fetchOne($select, $bind);
+        $path = $this->getReadConnection()->fetchOne($select, $bind);
+        return $path === null ? null : (string) $path;
     }
 
     /**

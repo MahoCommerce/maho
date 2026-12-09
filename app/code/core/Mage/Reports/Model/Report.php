@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 /**
  * @method int getPageSize()
  * @method $this setPageSize(int $value)

@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_System_AccountController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/myaccount';
@@ -44,9 +46,9 @@ class Mage_Adminhtml_System_AccountController extends Mage_Adminhtml_Controller_
             $service = Mage::getService('admin/user');
             $userId = (int) Mage::getSingleton('admin/session')->getUser()->getId();
             $user = $service->getById($userId)
-                ->setUsername($request->getPost('username', false))
-                ->setFirstname($request->getPost('firstname', false))
-                ->setLastname($request->getPost('lastname', false))
+                ->setUsername($request->getPost('username', ''))
+                ->setFirstname($request->getPost('firstname', ''))
+                ->setLastname($request->getPost('lastname', ''))
                 ->setEmail(strtolower((string) $request->getPost('email', false)));
 
             if ($request->getPost('password_change') !== null) {

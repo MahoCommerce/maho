@@ -6,6 +6,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type LikeOptions from Mage_Core_Model_Resource_Helper_Abstract
  */
@@ -192,7 +194,7 @@ class Mage_Core_Model_Resource_Helper_Pgsql extends Mage_Core_Model_Resource_Hel
             if ($column instanceof Maho\Db\Expr) {
                 if ($alias !== null) {
                     if (preg_match('/(^|[^a-zA-Z_])^(SELECT)?(SUM|MIN|MAX|AVG|COUNT)\s*\(/i', (string) $column, $matches)) {
-                        $column = $this->prepareColumn($column, $groupByCondition);
+                        $column = $this->prepareColumn((string) $column, $groupByCondition);
                     }
                     $preparedColumns[strtoupper($alias)] = [null, $column, $alias];
                 } else {

@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type StringTree from \Maho\Simplexml\Element
  *
@@ -466,7 +468,7 @@ class Mage_Catalog_Helper_Product extends Mage_Core_Helper_Url
     {
         $fieldData = $this->getFieldset($fieldName) ? (array) $this->getFieldset($fieldName) : null;
         if (!empty($fieldData)
-            && ((is_array($fieldData['product_type']) && array_key_exists($productType, $fieldData['product_type'])) || (is_object($fieldData['product_type']) && property_exists($fieldData['product_type'], $productType)))
+            && ((is_array($fieldData['product_type']) && array_key_exists((string) $productType, $fieldData['product_type'])) || (is_object($fieldData['product_type']) && property_exists($fieldData['product_type'], (string) $productType)))
             && (bool) $fieldData['use_config']
         ) {
             return $fieldData['inventory'];

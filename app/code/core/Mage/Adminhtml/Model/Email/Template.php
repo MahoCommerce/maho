@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_Email_Template extends Mage_Core_Model_Email_Template
 {
     /**

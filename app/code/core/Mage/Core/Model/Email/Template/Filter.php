@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 {
     /** Config node that lists the layout handles that the {{layout}} directive can render. */
@@ -152,7 +154,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         $layout = Mage::getModel('core/layout');
         /** @var Mage_Core_Model_Layout $layout */
         if (isset($params['area'])) {
-            $layout->setArea($params['area']);
+            $layout->setArea((string) $params['area']);
         } else {
             $layout->setArea(Mage::app()->getLayout()->getArea());
         }
@@ -234,7 +236,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         $params = $this->_getIncludeParameters($construction[2]);
         $params['_absolute'] = $this->_useAbsoluteLinks;
 
-        return Mage::getDesign()->getSkinUrl($params['url'], $params);
+        return Mage::getDesign()->getSkinUrl((string) $params['url'], $params);
     }
 
     /**
@@ -323,7 +325,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
             $params['_direct'] = $params['direct_url'];
             unset($params['direct_url']);
         } else {
-            $path = $params['url'] ?? '';
+            $path = (string) ($params['url'] ?? '');
             unset($params['url']);
         }
 
@@ -346,10 +348,11 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
 
         $allowedTags = null;
         if (isset($params['allowed_tags'])) {
-            $allowedTags = preg_split('/\s*\,\s*/', $params['allowed_tags'], 0, PREG_SPLIT_NO_EMPTY);
+            $allowedTags = preg_split('/\s*\,\s*/', (string) $params['allowed_tags'], 0, PREG_SPLIT_NO_EMPTY) ?: null;
         }
 
-        return (string) Mage::helper('core')->escapeHtml($params['var'], $allowedTags);
+        $var = is_array($params['var']) ? $params['var'] : (string) $params['var'];
+        return (string) Mage::helper('core')->escapeHtml($var, $allowedTags);
     }
 
     /**
@@ -368,7 +371,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         $parts = explode('|', $construction[2], 2);
         if (count($parts) === 2) {
             [$variableName, $modifiersString] = $parts;
-            return (string) $this->_amplifyModifiers($this->_getVariable($variableName, ''), $modifiersString);
+            return (string) $this->_amplifyModifiers((string) $this->_getVariable($variableName, ''), $modifiersString);
         }
         return (string) $this->_getVariable($construction[2], '');
     }
@@ -471,7 +474,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
         if (isset($params['code'])) {
             $variable = Mage::getModel('core/variable')
                 ->setStoreId($this->getStoreId())
-                ->loadByCode($params['code']);
+                ->loadByCode((string) $params['code']);
             $mode = $this->getPlainTemplateMode()
                 ? Mage_Core_Model_Variable::TYPE_TEXT
                 : Mage_Core_Model_Variable::TYPE_HTML;
@@ -493,7 +496,7 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
     {
         $params = $this->_getIncludeParameters($construction[2]);
         if (isset($params['file'])) {
-            $this->_setInlineCssFile($params['file']);
+            $this->_setInlineCssFile((string) $params['file']);
         }
         return '';
     }

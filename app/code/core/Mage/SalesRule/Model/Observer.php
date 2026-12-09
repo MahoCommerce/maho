@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 class Mage_SalesRule_Model_Observer
 {
     /**
@@ -260,9 +262,10 @@ class Mage_SalesRule_Model_Observer
         /** @var \Maho\DataObject $attributesTransfer */
         $attributesTransfer = $observer->getEvent()->getAttributes();
 
+        $websiteId = Mage::app()->getWebsite()->getId();
         $attributes = Mage::getResourceModel('salesrule/rule')
             ->getActiveAttributes(
-                Mage::app()->getWebsite()->getId(),
+                $websiteId === null ? null : (int) $websiteId,
                 Mage::getSingleton('customer/session')->getCustomer()->getGroupId(),
             );
         $result = [];

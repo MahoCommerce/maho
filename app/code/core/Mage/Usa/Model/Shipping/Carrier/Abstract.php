@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 /**
  * One step of the progress of a shipment, as the tracking popup shows it
  * @phpstan-type TrackingEvent array{activity: string, deliverydate?: string, deliverytime?: string, deliverylocation?: string}
@@ -253,7 +255,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
     protected function _prepareServiceName(string|object $name): string
     {
         $name = html_entity_decode((string) $name);
-        $name = strip_tags(preg_replace('#&\w+;#', '', $name));
+        $name = strip_tags((string) preg_replace('#&\w+;#', '', $name));
         return trim($name);
     }
 
@@ -265,10 +267,10 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
     {
         $phonePattern = '/[\s\_\-\(\)]+/';
         $phoneNumber = $request->getShipperContactPhoneNumber();
-        $phoneNumber = preg_replace($phonePattern, '', $phoneNumber);
+        $phoneNumber = preg_replace($phonePattern, '', (string) $phoneNumber);
         $request->setShipperContactPhoneNumber($phoneNumber);
         $phoneNumber = $request->getRecipientContactPhoneNumber();
-        $phoneNumber = preg_replace($phonePattern, '', $phoneNumber);
+        $phoneNumber = preg_replace($phonePattern, '', (string) $phoneNumber);
         $request->setRecipientContactPhoneNumber($phoneNumber);
     }
 
@@ -290,7 +292,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
         foreach ($packages as $packageId => $package) {
             $request->setPackageId($packageId);
             $request->setPackagingType($package['params']['container']);
-            $request->setPackageWeight($package['params']['weight']);
+            $request->setPackageWeight($package['params']['weight'] === null ? null : (float) $package['params']['weight']);
             $request->setPackageParams(new \Maho\DataObject($package['params']));
             $request->setPackageItems($package['items']);
             $result = $this->_doShipmentRequest($request);
@@ -340,7 +342,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract extends Mage_Shipping_Mo
         foreach ($packages as $packageId => $package) {
             $request->setPackageId($packageId);
             $request->setPackagingType($package['params']['container']);
-            $request->setPackageWeight($package['params']['weight']);
+            $request->setPackageWeight($package['params']['weight'] === null ? null : (float) $package['params']['weight']);
             $request->setPackageParams(new \Maho\DataObject($package['params']));
             $request->setPackageItems($package['items']);
             $result = $this->_doShipmentRequest($request);

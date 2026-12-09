@@ -18,9 +18,10 @@ class Mage_Review_Model_Review_Summary extends Mage_Core_Model_Abstract
         $this->_init('review/review_summary');
     }
 
-    public function getEntityPkValue(): ?string
+    public function getEntityPkValue(): ?int
     {
-        return $this->_getData('entity_pk_value');
+        $value = $this->getData('entity_pk_value');
+        return $value === null ? null : (int) $value;
     }
 
     public function getRatingSummary(): ?int

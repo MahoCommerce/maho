@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * The icons of one option of the column.
  * - icons: the names of the icons that the cell shows, in order

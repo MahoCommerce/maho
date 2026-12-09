@@ -8,6 +8,8 @@
  * @package Mage_Rating
  */
 
+declare(strict_types=1);
+
 class Mage_Rating_Model_Resource_Rating_Entity extends Mage_Core_Model_Resource_Db_Abstract
 {
     #[\Override]
@@ -26,6 +28,7 @@ class Mage_Rating_Model_Resource_Rating_Entity extends Mage_Core_Model_Resource_
         $select  = $adapter->select()
             ->from($this->getTable('rating_entity'), $this->getIdFieldName())
             ->where('entity_code = :entity_code');
-        return $adapter->fetchOne($select, [':entity_code' => $entityCode]);
+        $entityId = $adapter->fetchOne($select, [':entity_code' => $entityCode]);
+        return $entityId === null ? null : (string) $entityId;
     }
 }

@@ -8,6 +8,8 @@
  * @package Mage_Tag
  */
 
+declare(strict_types=1);
+
 class Mage_Tag_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string XML_PATH_ADDING_TAGS_ENABLED_ON_FRONTEND = 'catalog/tags/enable_adding_tags_in_frontend';
@@ -55,7 +57,7 @@ class Mage_Tag_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function extractTags(string $tagNamesInString): array
     {
-        return explode("\n", preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
+        return explode("\n", (string) preg_replace("/(\'(.*?)\')|(\s+)/i", "$1\n", $tagNamesInString));
     }
 
     /**

@@ -88,7 +88,8 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      */
     public function getClass(): ?string
     {
-        return $this->getData('class');
+        $value = $this->getData('class');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -96,7 +97,8 @@ class Mage_Core_Block_Html_Select extends Mage_Core_Block_Abstract
      */
     public function getTitle(): ?string
     {
-        return $this->getData('title');
+        $value = $this->getData('title');
+        return $value === null ? null : (string) $value;
     }
 
     /**

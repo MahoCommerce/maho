@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Newsletter_Template_Preview_Form extends Mage_Adminhtml_Block_Widget_Form
 {
     /**
@@ -26,6 +28,7 @@ class Mage_Adminhtml_Block_Newsletter_Template_Preview_Form extends Mage_Adminht
             $mapper = ['preview_store_id' => 'store_id'];
 
             foreach ($data as $key => $value) {
+                $key = (string) $key;
                 if (array_key_exists($key, $mapper)) {
                     $name = $mapper[$key];
                 } else {

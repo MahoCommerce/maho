@@ -8,6 +8,8 @@
  * @package Mage_Log
  */
 
+declare(strict_types=1);
+
 class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -59,7 +61,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
 
         $adapter->insert($this->getTable('log/url_info_table'), $bind);
 
-        $visitor->setLastUrlId($adapter->lastInsertId($this->getTable('log/url_info_table')));
+        $visitor->setLastUrlId((int) $adapter->lastInsertId($this->getTable('log/url_info_table')));
 
         return $this;
     }
@@ -140,13 +142,13 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
         $stringHelper = Mage::helper('core/string');
 
         $referer    = $stringHelper->cleanString($visitor->getHttpReferer());
-        $referer    = $stringHelper->substr($referer, 0, 255);
+        $referer    = $stringHelper->substr((string) $referer, 0, 255);
         $userAgent  = $stringHelper->cleanString($visitor->getHttpUserAgent());
-        $userAgent  = $stringHelper->substr($userAgent, 0, 255);
+        $userAgent  = $stringHelper->substr((string) $userAgent, 0, 255);
         $charset    = $stringHelper->cleanString($visitor->getHttpAcceptCharset());
-        $charset    = $stringHelper->substr($charset, 0, 255);
+        $charset    = $stringHelper->substr((string) $charset, 0, 255);
         $language   = $stringHelper->cleanString($visitor->getHttpAcceptLanguage());
-        $language   = $stringHelper->substr($language, 0, 255);
+        $language   = $stringHelper->substr((string) $language, 0, 255);
 
         $adapter = $this->_getWriteAdapter();
         $data = new \Maho\DataObject([
@@ -197,7 +199,7 @@ class Mage_Log_Model_Resource_Visitor extends Mage_Core_Model_Resource_Db_Abstra
             $bind = $this->_prepareDataForTable($data, $this->getTable('log/customer'));
 
             $adapter->insert($this->getTable('log/customer'), $bind);
-            $visitor->setCustomerLogId($adapter->lastInsertId($this->getTable('log/customer')));
+            $visitor->setCustomerLogId((int) $adapter->lastInsertId($this->getTable('log/customer')));
             $visitor->setDoCustomerLogin(false);
         }
 

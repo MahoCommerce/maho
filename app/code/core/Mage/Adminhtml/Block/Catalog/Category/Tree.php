@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type NodeMeta from Mage_Adminhtml_Block_Catalog_Category_Abstract
  * @phpstan-import-type ChildNodeJson from Mage_Adminhtml_Block_Catalog_Category_Abstract
@@ -157,7 +159,8 @@ class Mage_Adminhtml_Block_Catalog_Category_Tree extends Mage_Adminhtml_Block_Ca
             ['options' => $options],
         );
 
-        return $options->getIsMoveable();
+        $isMoveable = $options->getIsMoveable();
+        return $isMoveable === null ? null : (bool) $isMoveable;
     }
 
     /**

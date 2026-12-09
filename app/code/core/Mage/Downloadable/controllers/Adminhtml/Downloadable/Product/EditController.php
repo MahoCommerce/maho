@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Adminhtml_Downloadable_Product_EditController extends Mage_Adminhtml_Catalog_ProductController
 {
     #[\Override]
@@ -112,7 +114,7 @@ class Mage_Downloadable_Adminhtml_Downloadable_Product_EditController extends Ma
                 $resource = '';
             }
             try {
-                $this->_processDownload($resource, $resourceType);
+                $this->_processDownload($resource, is_string($resourceType) ? $resourceType : null);
             } catch (Mage_Core_Exception) {
                 $this->_getSession()->addError(
                     Mage::helper('downloadable')->__('An error occurred while getting the requested content.'),

@@ -8,6 +8,8 @@
  * @package Mage_Widget
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type WidgetParameters from Mage_Widget_Model_Widget_Instance
  * @phpstan-import-type PageGroupPost from Mage_Widget_Model_Widget_Instance
@@ -149,7 +151,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
         }
         $widgetInstance->setTitle($this->getRequest()->getPost('title'))
             ->setStoreIds(array_values(array_map(intval(...), (array) $this->getRequest()->getPost('store_ids', [0]))))
-            ->setSortOrder($this->getRequest()->getPost('sort_order', 0))
+            ->setSortOrder((int) $this->getRequest()->getPost('sort_order', 0))
             ->setPageGroups($this->getRequest()->getPost('widget_instance'))
             ->setWidgetParameters($this->_prepareParameters());
         try {
@@ -208,7 +210,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
             ->setUseMassaction(true)
             ->setId(Mage::helper('core')->uniqHash('categories'))
             ->setIsAnchorOnly($isAnchorOnly)
-            ->setSelectedCategories(explode(',', $selected));
+            ->setSelectedCategories(explode(',', (string) $selected));
         $this->getResponse()->setBody($chooser->toHtml());
     }
 
@@ -225,7 +227,7 @@ class Mage_Widget_Adminhtml_Widget_InstanceController extends Mage_Adminhtml_Con
             ->setName(Mage::helper('core')->uniqHash('products_grid_'))
             ->setUseMassaction(true)
             ->setProductTypeId($productTypeId)
-            ->setSelectedProducts(explode(',', $selected));
+            ->setSelectedProducts(explode(',', (string) $selected));
         /** @var Mage_Adminhtml_Block_Widget_Grid_Serializer $serializer */
         $serializer = $this->getLayout()->createBlock('adminhtml/widget_grid_serializer');
         $serializer->initSerializerBlock($chooser, 'getSelectedProducts', 'selected_products', 'selected_products');

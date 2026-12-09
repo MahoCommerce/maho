@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
 {
     /**
@@ -144,12 +146,12 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
             $separator = $node['separator'] ?? ',';
 
             // Check if we have an area attribute for all other node types
-            if (isset($node['area']) && !array_intersect(explode($separator, $node['area']), $areas)) {
+            if (isset($node['area']) && !array_intersect(explode((string) $separator, (string) $node['area']), $areas)) {
                 continue;
             }
             // Check for <layout> nodes and if current layout handles match
             if ($node->getName() === 'layout' && isset($node['handle'])) {
-                if (array_intersect(explode($separator, $node['handle']), $handles)) {
+                if (array_intersect(explode((string) $separator, (string) $node['handle']), $handles)) {
                     foreach ($node->children() as $child) {
                         $module = $child->xpath('ancestor-or-self::*/@module')[0]['module'] ?? null;
                         $this->addTranslateData((string) $child->message, (string) $module);
@@ -160,7 +162,7 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
             // Check for <script> nodes and if we have loaded the JS file
             if ($node->getName() === 'script' && isset($node['path'])) {
                 $type = $node['type'] ?? 'js';
-                $paths = array_map(fn(string $path): string => "$type/$path", explode($separator, $node['path']));
+                $paths = array_map(fn(string $path): string => "$type/$path", explode((string) $separator, (string) $node['path']));
                 if (array_intersect($paths, $scripts)) {
                     foreach ($node->children() as $child) {
                         $module = $child->xpath('ancestor-or-self::*/@module')[0]['module'] ?? null;
@@ -189,7 +191,7 @@ class Mage_Core_Helper_Js extends Mage_Core_Helper_Abstract
             $canUseCache = Mage::app()->useCache('config');
             $cachedXml = Mage::app()->loadCache(self::JAVASCRIPT_TRANSLATE_CONFIG_KEY);
             if ($canUseCache && $cachedXml) {
-                $xmlConfig->loadString($cachedXml);
+                $xmlConfig->loadString((string) $cachedXml);
             } else {
                 $xmlConfig->loadString('<?xml version="1.0"?><jstranslator></jstranslator>');
                 Mage::getConfig()->loadModulesConfiguration(self::JAVASCRIPT_TRANSLATE_CONFIG_FILENAME, $xmlConfig);

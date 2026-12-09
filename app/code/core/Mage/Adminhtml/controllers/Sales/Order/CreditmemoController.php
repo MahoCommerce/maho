@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Controller_Sales_Creditmemo
 {
     /**
@@ -366,7 +368,7 @@ class Mage_Adminhtml_Sales_Order_CreditmemoController extends Mage_Adminhtml_Con
         }
 
         $request = $this->getRequest();
-        $action = strtolower($request->getActionName());
+        $action = strtolower((string) $request->getActionName());
         $creditmemoId = (int) $request->getParam($action === 'addcomment' ? 'id' : 'creditmemo_id');
         if (in_array($action, ['start', 'new', 'updateqty', 'save', 'cancel', 'void'], true)
             || ($creditmemoId === 0 && (int) $request->getParam('order_id') > 0)

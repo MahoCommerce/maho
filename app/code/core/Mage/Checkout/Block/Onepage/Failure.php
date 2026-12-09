@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_Block_Onepage_Failure extends Mage_Core_Block_Template
 {
     public function getRealOrderId(): ?string

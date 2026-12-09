@@ -57,7 +57,8 @@ class Observer extends \Maho\DataObject
 
     public function getEventName(): ?string
     {
-        return $this->getData('event_name');
+        $value = $this->getData('event_name');
+        return $value === null ? null : (string) $value;
     }
 
     public function setEventName(string $data): static

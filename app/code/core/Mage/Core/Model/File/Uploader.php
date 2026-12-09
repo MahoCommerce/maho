@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
 {
     /**
@@ -75,7 +77,7 @@ class Mage_Core_Model_File_Uploader extends \Maho\File\Uploader
      */
     protected function _checkFileNameLength(?string $newFileName): void
     {
-        $fileName = $newFileName ?? $this->_file['name'];
+        $fileName = (string) ($newFileName ?? $this->_file['name']);
         if (strlen($fileName) > $this->_fileNameMaxLength) {
             throw new Exception(
                 Mage::helper('core')->__('File name is too long. Maximum length is %s.', $this->_fileNameMaxLength),

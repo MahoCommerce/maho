@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Model_Observer
 {
     /**
@@ -111,7 +113,7 @@ class Mage_Catalog_Model_Observer
     {
         $storeId = $observer->getEvent()->getData('store_id');
         $result  = $observer->getEvent()->getData('result');
-        $result->isAllowed = Mage::helper('catalog')->setStoreId($storeId)->isUsingStaticUrlsAllowed();
+        $result->isAllowed = Mage::helper('catalog')->setStoreId($storeId === null ? null : (int) $storeId)->isUsingStaticUrlsAllowed();
     }
 
     /**

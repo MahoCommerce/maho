@@ -8,6 +8,8 @@
  * @package Mage_CatalogIndex
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type IndexRow from Mage_CatalogIndex_Model_Indexer_Interface
  */
@@ -62,7 +64,7 @@ abstract class Mage_CatalogIndex_Model_Indexer_Abstract extends Mage_Core_Model_
             foreach ($associated as $child) {
                 $child
                     ->setStoreId($object->getStoreId())
-                    ->setWebsiteId($object->getWebsiteId());
+                    ->setWebsiteId($object->getWebsiteId() === null ? null : (int) $object->getWebsiteId());
                 $this->processAfterSave($child, (int) $object->getId());
             }
         }

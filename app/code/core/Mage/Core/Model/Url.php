@@ -427,7 +427,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     public function getRouteName(): ?string
     {
-        return $this->_getData('route_name');
+        $value = $this->_getData('route_name');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -444,7 +445,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     public function getControllerName(): ?string
     {
-        return $this->_getData('controller_name');
+        $value = $this->_getData('controller_name');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -462,7 +464,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
 
     public function getActionName(): ?string
     {
-        return $this->_getData('action_name');
+        $value = $this->_getData('action_name');
+        return $value === null ? null : (string) $value;
     }
 
     /**
@@ -785,7 +788,8 @@ class Mage_Core_Model_Url extends \Maho\DataObject
      */
     public function getFragment(): ?string
     {
-        return $this->_getData('fragment');
+        $value = $this->_getData('fragment');
+        return $value === null ? null : (string) $value;
     }
 
     /**

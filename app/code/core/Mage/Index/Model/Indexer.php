@@ -8,6 +8,8 @@
  * @package Mage_Index
  */
 
+declare(strict_types=1);
+
 class Mage_Index_Model_Indexer
 {
     /**
@@ -184,7 +186,7 @@ class Mage_Index_Model_Indexer
             ->setEntity($entityType)
             ->setType($eventType)
             ->setDataObject($entity)
-            ->setEntityPk($entity->getId());
+            ->setEntityPk($entity->getId() === null ? null : (int) $entity->getId());
 
         $this->registerEvent($event);
         if ($doSave) {

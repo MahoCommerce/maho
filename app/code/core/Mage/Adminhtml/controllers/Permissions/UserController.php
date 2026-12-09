@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Permissions_UserController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'system/acl/users';
@@ -102,7 +104,7 @@ class Mage_Adminhtml_Permissions_UserController extends Mage_Adminhtml_Controlle
         $currentPassword = $this->getRequest()->getParam('current_password');
         $this->getRequest()->setParam('current_password', null);
         unset($data['current_password']);
-        $result = $this->_validateCurrentPassword($currentPassword);
+        $result = $this->_validateCurrentPassword(is_string($currentPassword) ? $currentPassword : null);
 
         // The posted user_id must not move the save to a user that is not the loaded one
         if ($model->getId()) {
@@ -152,7 +154,7 @@ class Mage_Adminhtml_Permissions_UserController extends Mage_Adminhtml_Controlle
 
         $currentPassword = $this->getRequest()->getParam('current_password');
         $this->getRequest()->setParam('current_password', null);
-        $result = $this->_validateCurrentPassword($currentPassword);
+        $result = $this->_validateCurrentPassword(is_string($currentPassword) ? $currentPassword : null);
         if (is_array($result)) {
             foreach ($result as $error) {
                 $session->addError($error);

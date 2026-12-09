@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Block_Product_View_Type_Grouped extends Mage_Catalog_Block_Product_View_Abstract
 {
     /**
@@ -30,7 +32,7 @@ class Mage_Catalog_Block_Product_View_Type_Grouped extends Mage_Catalog_Block_Pr
             $associatedProducts = $this->getAssociatedProducts();
             foreach ($associatedProducts as $item) {
                 if (isset($configValues[$item->getId()])) {
-                    $item->setQty($configValues[$item->getId()]);
+                    $item->setQty((float) $configValues[$item->getId()]);
                 }
             }
         }

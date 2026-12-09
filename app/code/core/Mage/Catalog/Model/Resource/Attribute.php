@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Eav_Model_Resource_Entity_Attribute<Mage_Catalog_Model_Resource_Eav_Attribute>
  */
@@ -69,9 +71,9 @@ class Mage_Catalog_Model_Resource_Attribute extends Mage_Eav_Model_Resource_Enti
 
         if ($result) {
             $attribute = Mage::getSingleton('eav/config')
-                ->getAttribute(Mage_Catalog_Model_Product::ENTITY, $result['attribute_id']);
+                ->getAttribute(Mage_Catalog_Model_Product::ENTITY, (int) $result['attribute_id']);
 
-            if ($this->isUsedBySuperProducts($attribute, $result['attribute_set_id'])) {
+            if ($this->isUsedBySuperProducts($attribute, (int) $result['attribute_set_id'])) {
                 Mage::throwException(Mage::helper('eav')->__("Attribute '%s' used in configurable products", $attribute->getAttributeCode()));
             }
             $backendTable = $attribute->getBackend()->getTable();

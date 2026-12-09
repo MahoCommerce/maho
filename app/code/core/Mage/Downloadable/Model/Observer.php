@@ -8,6 +8,8 @@
  * @package Mage_Downloadable
  */
 
+declare(strict_types=1);
+
 class Mage_Downloadable_Model_Observer
 {
     public const string XML_PATH_DISABLE_GUEST_CHECKOUT   = 'catalog/downloadable/disable_guest_checkout';
@@ -74,12 +76,12 @@ class Mage_Downloadable_Model_Observer
                 $linkSectionTitle = (
                     $product->getLinksTitle() ?: Mage::getStoreConfig(Mage_Downloadable_Model_Link::XML_PATH_LINKS_TITLE)
                 );
-                $linkPurchased->setLinkSectionTitle($linkSectionTitle)
+                $linkPurchased->setLinkSectionTitle($linkSectionTitle === null ? null : (string) $linkSectionTitle)
                     ->save();
                 foreach ($linkIds as $linkId) {
                     if (isset($links[$linkId])) {
                         $linkPurchasedItem = Mage::getModel('downloadable/link_purchased_item')
-                            ->setPurchasedId($linkPurchased->getId())
+                            ->setPurchasedId($linkPurchased->getId() === null ? null : (int) $linkPurchased->getId())
                             ->setOrderItemId($orderItem->getId());
 
                         Mage::helper('core')->copyFieldset(
@@ -91,7 +93,7 @@ class Mage_Downloadable_Model_Observer
                         $linkHash = Mage::helper('downloadable')->generateLinkHash();
                         $numberOfDownloads = $links[$linkId]->getNumberOfDownloads() * $orderItem->getQtyOrdered();
                         $linkPurchasedItem->setLinkHash($linkHash)
-                            ->setNumberOfDownloadsBought($numberOfDownloads)
+                            ->setNumberOfDownloadsBought((int) $numberOfDownloads)
                             ->setStatus(Mage_Downloadable_Model_Link_Purchased_Item::LINK_STATUS_PENDING)
                             ->setCreatedAt($orderItem->getCreatedAt())
                             ->setUpdatedAt($orderItem->getUpdatedAt())

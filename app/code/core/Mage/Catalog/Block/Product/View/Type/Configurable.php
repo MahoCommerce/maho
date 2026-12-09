@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 /**
  * Catalog super product configurable part block
  *
@@ -140,7 +142,7 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
                         continue;
                     }
                     $currentProduct->setConfigurablePrice(
-                        (float) $helper->preparePrice($currentProduct, $value['pricing_value'], $value['is_percent']),
+                        (float) $helper->preparePrice($currentProduct, $value['pricing_value'] === null ? null : (float) $value['pricing_value'], $value['is_percent'] === null ? null : (bool) $value['is_percent']),
                     );
                     Mage::dispatchEvent(
                         'catalog_product_type_configurable_price',
@@ -164,7 +166,7 @@ class Mage_Catalog_Block_Product_View_Type_Configurable extends Mage_Catalog_Blo
                         'id'        => $value['value_index'],
                         'label'     => $value['label'],
                         'price'     => $configurablePrice,
-                        'oldPrice'  => $helper->prepareOldPrice($currentProduct, $value['pricing_value'], $value['is_percent']),
+                        'oldPrice'  => $helper->prepareOldPrice($currentProduct, $value['pricing_value'] === null ? null : (float) $value['pricing_value'], $value['is_percent'] === null ? null : (bool) $value['is_percent']),
                         'products'  => $productsIndex,
                     ];
                 }

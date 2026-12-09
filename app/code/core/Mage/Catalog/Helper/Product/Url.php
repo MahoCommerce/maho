@@ -8,6 +8,8 @@
  * @package Mage_Catalog
  */
 
+declare(strict_types=1);
+
 class Mage_Catalog_Helper_Product_Url extends Mage_Core_Helper_Url
 {
     #[\Override]

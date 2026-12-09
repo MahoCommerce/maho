@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @template TItem of Mage_Core_Model_Abstract = Mage_Core_Model_Abstract
  * @extends \Maho\Data\Collection\Db<TItem>
@@ -247,6 +249,11 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
             $conditionSql = '(' . implode(') OR (', $sqlArr) . ')';
         } elseif (is_string($attribute)) {
             $condition ??= '';
+            if (is_bool($condition)) {
+                $condition = (int) $condition;
+            } elseif (is_float($condition)) {
+                $condition = (string) $condition;
+            }
             $conditionSql = $this->_getAttributeConditionSql($attribute, $condition, $joinType);
         }
 
@@ -430,8 +437,8 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
                 }
             }
 
-            $fullExpression = str_replace('{{attribute}}', $attrField, $fullExpression);
-            $fullExpression = str_replace('{{' . $attributeItem . '}}', $attrField, $fullExpression);
+            $fullExpression = str_replace('{{attribute}}', (string) $attrField, (string) $fullExpression);
+            $fullExpression = str_replace('{{' . $attributeItem . '}}', (string) $attrField, $fullExpression);
         }
 
         $this->getSelect()->columns([$alias => $fullExpression]);
@@ -706,7 +713,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
                     $condArr[] = $this->_getConditionSql($tableAlias . '.' . $k, $v);
                 }
             } else {
-                $condArr[] = str_replace('{{table}}', $tableAlias, $cond);
+                $condArr[] = str_replace('{{table}}', (string) $tableAlias, $cond);
             }
         }
         $cond = '(' . implode(') AND (', $condArr) . ')';
@@ -1050,7 +1057,7 @@ abstract class Mage_Eav_Model_Entity_Collection_Abstract extends \Maho\Data\Coll
      */
     protected function _getAttributeFieldName(?string $attributeCode): Maho\Db\Expr|string
     {
-        $attributeCode = trim($attributeCode);
+        $attributeCode = trim((string) $attributeCode);
         if (isset($this->_joinAttributes[$attributeCode]['condition_alias'])) {
             return $this->_joinAttributes[$attributeCode]['condition_alias'];
         }

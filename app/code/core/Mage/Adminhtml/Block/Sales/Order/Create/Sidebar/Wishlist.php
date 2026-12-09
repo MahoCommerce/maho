@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Abstract<Mage_Wishlist_Model_Item>
  */
@@ -83,7 +85,8 @@ class Mage_Adminhtml_Block_Sales_Order_Create_Sidebar_Wishlist extends Mage_Admi
     #[\Override]
     public function getIdentifierId(\Maho\DataObject $item): ?int
     {
-        return $item->getId();
+        $id = $item->getId();
+        return $id === null ? null : (int) $id;
     }
 
     #[\Override]

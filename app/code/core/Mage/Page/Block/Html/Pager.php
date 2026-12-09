@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 /**
  * @template TCollection of \Maho\Data\Collection = \Maho\Data\Collection
  */
@@ -300,7 +302,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     public function getFrameStart(): int
     {
         $this->_initFrame();
-        return $this->_frameStart;
+        return (int) $this->_frameStart;
     }
 
     /**
@@ -309,7 +311,7 @@ class Mage_Page_Block_Html_Pager extends Mage_Core_Block_Template
     public function getFrameEnd(): int
     {
         $this->_initFrame();
-        return $this->_frameEnd;
+        return (int) $this->_frameEnd;
     }
 
     /**

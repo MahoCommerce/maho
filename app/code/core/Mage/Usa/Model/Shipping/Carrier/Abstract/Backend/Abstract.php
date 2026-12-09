@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 
 abstract class Mage_Usa_Model_Shipping_Carrier_Abstract_Backend_Abstract extends Mage_Core_Model_Config_Data
 {
@@ -50,7 +52,7 @@ abstract class Mage_Usa_Model_Shipping_Carrier_Abstract_Backend_Abstract extends
     protected function _beforeSave(): static
     {
         $sourceModel = Mage::getSingleton($this->_sourceModel);
-        if (!method_exists($sourceModel, 'toOptionArray')) {
+        if ($sourceModel === false || !method_exists($sourceModel, 'toOptionArray')) {
             Mage::throwException(Mage::helper('usa')->__('Method toOptionArray not found in source model.'));
         }
         $value = $this->getValue();

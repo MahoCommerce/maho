@@ -8,6 +8,8 @@
  * @package Mage_Customer
  */
 
+declare(strict_types=1);
+
 class Mage_Customer_Helper_Address extends Mage_Core_Helper_Abstract
 {
     /**

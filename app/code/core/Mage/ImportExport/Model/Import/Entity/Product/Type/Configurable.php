@@ -8,6 +8,8 @@
  * @package Mage_ImportExport
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type SourceRow from Mage_ImportExport_Model_Import_Adapter_Abstract
  * @phpstan-import-type ProductAttributeParams from Mage_ImportExport_Model_Import_Entity_Product_Type_Abstract
@@ -161,8 +163,8 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                 return false;
             }
 
-            if (isset($rowData['_super_attribute_option']) && strlen($rowData['_super_attribute_option'])) {
-                $optionKey = strtolower($rowData['_super_attribute_option']);
+            if (isset($rowData['_super_attribute_option']) && strlen((string) $rowData['_super_attribute_option'])) {
+                $optionKey = strtolower((string) $rowData['_super_attribute_option']);
                 if (!isset($this->_superAttributes[$superAttrCode]['options'][$optionKey])) {
                     $this->_entityModel->addRowError(self::ERROR_INVALID_OPTION_VALUE, $rowNum);
                     return false;
@@ -389,8 +391,8 @@ class Mage_ImportExport_Model_Import_Entity_Product_Type_Configurable extends Ma
                         'value'       => $attrParams['frontend_label'],
                     ];
                 }
-                if (isset($rowData['_super_attribute_option']) && strlen($rowData['_super_attribute_option'])) {
-                    $optionId = $attrParams['options'][strtolower($rowData['_super_attribute_option'])];
+                if (isset($rowData['_super_attribute_option']) && strlen((string) $rowData['_super_attribute_option'])) {
+                    $optionId = $attrParams['options'][strtolower((string) $rowData['_super_attribute_option'])];
 
                     $productSuperData['used_attributes'][$attrParams['id']][$optionId] ??= false;
                     if (!empty($rowData['_super_attribute_price_corr'])) {

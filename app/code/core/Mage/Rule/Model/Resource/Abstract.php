@@ -8,6 +8,8 @@
  * @package Mage_Rule
  */
 
+declare(strict_types=1);
+
 /**
  * @template TModel of Mage_Rule_Model_Abstract = Mage_Rule_Model_Abstract
  * @extends Mage_Core_Model_Resource_Db_Abstract<TModel>

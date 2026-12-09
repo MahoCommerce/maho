@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 class Mage_Bundle_Helper_Data extends Mage_Core_Helper_Abstract
 {
     public const string XML_NODE_BUNDLE_PRODUCT_TYPE = 'global/catalog/product/type/bundle';

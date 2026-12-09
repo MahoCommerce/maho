@@ -6,6 +6,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type BundleOptionInfo from Mage_Bundle_Model_Sales_Order_Pdf_Items_Abstract
  */

@@ -8,6 +8,8 @@
  * @package Mage_Rating
  */
 
+declare(strict_types=1);
+
 /**
  * @extends Mage_Core_Model_Resource_Db_Collection_Abstract<Mage_Rating_Model_Rating>
  */
@@ -158,7 +160,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         $data = $this->getConnection()->fetchAll($select, $bind);
 
         foreach ($data as $item) {
-            $rating = $this->getItemById($item['rating_id']);
+            $rating = $this->getItemById((int) $item['rating_id']);
             if ($rating && $item['count'] > 0) {
                 $rating->setSummary($item['sum'] / $item['count']);
             }
@@ -206,7 +208,7 @@ class Mage_Rating_Model_Resource_Rating_Collection extends Mage_Core_Model_Resou
         $data = $adapter->fetchAll($this->_select);
         if (count($data) > 0) {
             foreach ($data as $row) {
-                $item = $this->getItemById($row['rating_id']);
+                $item = $this->getItemById((int) $row['rating_id']);
                 $item->setStores(array_merge($item->getStores(), [$row['store_id']]));
             }
         }

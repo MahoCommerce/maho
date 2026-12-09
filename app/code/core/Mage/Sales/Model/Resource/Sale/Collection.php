@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Resource_Sale_Collection extends \Maho\Data\Collection\Db
 {
     /**

@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db_Abstract
 {
     /**
@@ -272,7 +274,7 @@ class Mage_Directory_Model_Resource_Currency extends Mage_Core_Model_Resource_Db
         $result  = [];
 
         foreach ($rowSet as $row) {
-            $result[$this->_currencyCode($row['currency_to'])] = (float) $row['rate'];
+            $result[$this->_currencyCode((string) $row['currency_to'])] = (float) $row['rate'];
         }
 
         return $result;

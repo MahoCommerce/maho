@@ -8,6 +8,8 @@
  * @package Mage_Checkout
  */
 
+declare(strict_types=1);
+
 class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
 {
     /** @var array<string, Mage_Core_Block_Abstract>|null */
@@ -64,7 +66,7 @@ class Mage_Checkout_Block_Cart_Totals extends Mage_Checkout_Block_Cart_Abstract
         if ($total->getAs()) {
             $code = $total->getAs();
         }
-        return $this->_getTotalRenderer($code)
+        return $this->_getTotalRenderer($code === null ? null : (string) $code)
             ->setTotal($total)
             ->setColspan($colspan)
             ->setRenderingArea($area ?? -1)

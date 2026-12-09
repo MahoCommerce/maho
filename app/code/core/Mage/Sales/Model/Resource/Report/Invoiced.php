@@ -8,6 +8,8 @@
  * @package Mage_Sales
  */
 
+declare(strict_types=1);
+
 class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resource_Report_Abstract
 {
     #[\Override]
@@ -103,10 +105,10 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
             // The clear step deleted whole periods: rebuild every one of them, not only rows since $from
             if ($subSelect !== null) {
-                $select->where($this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
+                $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
             }
 
-            $select->where('source_table.entity_id = (?)', new Maho\Db\Expr($filterSubSelect));
+            $select->where('source_table.entity_id = (?)', new Maho\Db\Expr((string) $filterSubSelect));
             unset($filterSubSelect);
 
             $select->group([
@@ -136,7 +138,7 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
                 ->where('store_id <> ?', 0);
 
             if ($subSelect !== null) {
-                $select->where($this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
+                $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
             }
 
             $select->group([
@@ -220,7 +222,7 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
 
         // The clear step deleted whole periods: rebuild every one of them, not only rows since $from
         if ($subSelect !== null) {
-            $select->where($this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
+            $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, $periodExpr));
         }
 
         $select->group([
@@ -251,7 +253,7 @@ class Mage_Sales_Model_Resource_Report_Invoiced extends Mage_Sales_Model_Resourc
             ->where('store_id <> ?', 0);
 
         if ($subSelect !== null) {
-            $select->where($this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
+            $select->where((string) $this->_makeConditionFromDateRangeSelect($subSelect, 'period'));
         }
 
         $select->group([

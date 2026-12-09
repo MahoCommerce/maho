@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sales_Order_Abstract
 {
     /**
@@ -22,7 +24,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
         $this->setOrder($this->getParentBlock()->getOrder());
 
         foreach ($this->getParentBlock()->getOrderInfoData() as $k => $v) {
-            $this->setDataUsingMethod($k, $v);
+            $this->setDataUsingMethod((string) $k, $v);
         }
 
         return parent::_beforeToHtml();
@@ -140,7 +142,7 @@ class Mage_Adminhtml_Block_Sales_Order_View_Info extends Mage_Adminhtml_Block_Sa
      */
     public function getAddressEditLink(?Mage_Sales_Model_Order_Address $address, string $label = ''): string
     {
-        if (!$this->canEditOrder()) {
+        if ($address === null || !$this->canEditOrder()) {
             return '';
         }
 

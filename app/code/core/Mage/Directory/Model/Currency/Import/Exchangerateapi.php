@@ -8,6 +8,8 @@
  * @package Mage_Directory
  */
 
+declare(strict_types=1);
+
 class Mage_Directory_Model_Currency_Import_Exchangerateapi extends Mage_Directory_Model_Currency_Import_Eurbased
 {
     public const string XML_PATH_EXCHANGERATEAPI_TIMEOUT = 'currency/exchangerateapi/timeout';

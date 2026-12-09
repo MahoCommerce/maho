@@ -8,6 +8,8 @@
  * @package Mage_Admin
  */
 
+declare(strict_types=1);
+
 class Mage_Admin_Helper_Variable extends Mage_Core_Helper_Abstract
 {
     /**

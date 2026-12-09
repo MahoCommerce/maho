@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Encryption
 {
     public const int HASH_VERSION_MD5    = 0;
@@ -69,6 +71,7 @@ class Mage_Core_Model_Encryption
      */
     public function hash(#[\SensitiveParameter] ?string $data, int $version = self::HASH_VERSION_MD5): string
     {
+        $data = (string) $data;
         if (self::HASH_VERSION_LATEST === $version) {
             return password_hash($data, PASSWORD_DEFAULT);
         }
@@ -88,7 +91,7 @@ class Mage_Core_Model_Encryption
      */
     public function validateHash(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash): bool
     {
-        if (strlen($password) > self::MAXIMUM_PASSWORD_LENGTH) {
+        if (strlen((string) $password) > self::MAXIMUM_PASSWORD_LENGTH) {
             return false;
         }
 
@@ -100,6 +103,8 @@ class Mage_Core_Model_Encryption
 
     public function validateHashByVersion(#[\SensitiveParameter] ?string $password, #[\SensitiveParameter] ?string $hash, int $version = self::HASH_VERSION_MD5): bool
     {
+        $password = (string) $password;
+        $hash = (string) $hash;
         if ($version == self::HASH_VERSION_LATEST) {
             return password_verify($password, $hash);
         }

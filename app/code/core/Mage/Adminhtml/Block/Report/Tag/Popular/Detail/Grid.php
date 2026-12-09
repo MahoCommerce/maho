@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Block_Report_Tag_Popular_Detail_Grid extends Mage_Adminhtml_Block_Widget_Grid
 {
     public function __construct()
@@ -25,7 +27,7 @@ class Mage_Adminhtml_Block_Report_Tag_Popular_Detail_Grid extends Mage_Adminhtml
         /** @var Mage_Reports_Model_Resource_Tag_Customer_Collection $collection */
         $collection = Mage::getResourceModel('reports/tag_customer_collection');
         $collection->addStatusFilter(Mage::getModel('tag/tag')->getApprovedStatus())
-            ->addTagFilter($this->getRequest()->getParam('id'))
+            ->addTagFilter($this->getRequest()->getParam('id') === null ? null : (int) $this->getRequest()->getParam('id'))
             ->addProductToSelect();
 
         $this->setCollection($collection);

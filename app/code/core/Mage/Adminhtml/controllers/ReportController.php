@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_ReportController extends Mage_Adminhtml_Controller_Action
 {
     #[Maho\Config\Route('/admin/report/_init')]
@@ -55,7 +57,7 @@ class Mage_Adminhtml_ReportController extends Mage_Adminhtml_Controller_Action
     #[\Override]
     protected function _isAllowed(): bool
     {
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'search', 'exportsearchcsv', 'exportsearchexcel' => Mage::getSingleton('admin/session')->isAllowed('report/search'),
             default => Mage::getSingleton('admin/session')->isAllowed('report'),

@@ -8,6 +8,8 @@
  * @package Mage_Usa
  */
 
+declare(strict_types=1);
+
 abstract class Mage_Usa_Model_Shipping_Carrier_Dhl_International_Source_Method_Abstract
 {
     /**

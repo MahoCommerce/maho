@@ -6,6 +6,8 @@
  * @package Maho_AdminActivityLog
  */
 
+declare(strict_types=1);
+
 class Maho_AdminActivityLog_Block_Adminhtml_Activity extends Mage_Adminhtml_Block_Widget_Grid_Container
 {
     public function __construct()

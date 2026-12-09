@@ -8,6 +8,8 @@
  * @package Mage_CatalogSearch
  */
 
+declare(strict_types=1);
+
 class Mage_CatalogSearch_Block_Advanced_Form extends Mage_Core_Block_Template
 {
     #[\Override]

@@ -8,6 +8,8 @@
  * @package Mage_Page
  */
 
+declare(strict_types=1);
+
 /**
  * A crumb as a layout or a block adds it, with these keys. A missing key is null.
  * - label: the text of the crumb, title: the title attribute of its link

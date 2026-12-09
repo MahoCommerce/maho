@@ -7,6 +7,8 @@
  * SPDX-License-Identifier: OSL-3.0
  */
 
+declare(strict_types=1);
+
 namespace Maho\Filter;
 
 class Sprintf
@@ -27,7 +29,7 @@ class Sprintf
     public function filter(float|int|string|null $value): string
     {
         if (!is_null($this->_decimals)) {
-            $value = number_format($value, $this->_decimals, $this->_decPoint, $this->_thousandsSep);
+            $value = number_format((float) $value, $this->_decimals, $this->_decPoint, $this->_thousandsSep);
         }
         $value = sprintf($this->_format, $value);
         return $value;

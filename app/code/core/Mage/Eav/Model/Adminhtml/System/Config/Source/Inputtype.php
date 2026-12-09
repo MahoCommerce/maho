@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 class Mage_Eav_Model_Adminhtml_System_Config_Source_Inputtype
 {
     /**

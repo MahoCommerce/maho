@@ -8,6 +8,8 @@
  * @package Mage_Oauth
  */
 
+declare(strict_types=1);
+
 /**
  * Manage "My Applications" controller
  *

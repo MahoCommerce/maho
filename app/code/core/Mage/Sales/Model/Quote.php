@@ -972,7 +972,8 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
                 }
             }
         } else {
-            $resultItem->setQty($buyRequest->getQty());
+            $qty = $buyRequest->getQty();
+            $resultItem->setQty($qty === null ? null : (float) $qty);
         }
 
         return $resultItem;

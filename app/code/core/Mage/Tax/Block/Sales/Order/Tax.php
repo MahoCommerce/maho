@@ -8,6 +8,8 @@
  * @package Mage_Tax
  */
 
+declare(strict_types=1);
+
 /**
  * Tax totals modification block. Can be used just as subblock of Mage_Sales_Block_Order_Totals
  */

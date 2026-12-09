@@ -6,6 +6,8 @@
  * @package Mage_Api2
  */
 
+declare(strict_types=1);
+
 /** @var Mage_Api2_Model_Resource_Setup $this */
 $installer = $this;
 $installer->startSetup();

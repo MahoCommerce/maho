@@ -8,6 +8,8 @@
  * @package Mage_Eav
  */
 
+declare(strict_types=1);
+
 /**
  * @method Mage_Eav_Model_Resource_Entity_Attribute getResource()
  * @template TItem of Mage_Eav_Model_Entity_Attribute = Mage_Eav_Model_Entity_Attribute

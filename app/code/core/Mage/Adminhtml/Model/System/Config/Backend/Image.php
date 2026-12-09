@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_Model_System_Config_Backend_Image extends Mage_Adminhtml_Model_System_Config_Backend_File
 {
     /**
@@ -36,14 +38,16 @@ class Mage_Adminhtml_Model_System_Config_Backend_Image extends Mage_Adminhtml_Mo
         // (temp files don't have extensions)
         $originalFileName = $_FILES['groups']['name'][$this->getGroupId()]['fields'][$this->getField()]['value'] ?? null;
         if ($originalFileName) {
-            $validator->setOriginalFileName($originalFileName);
+            $validator->setOriginalFileName((string) $originalFileName);
         }
 
         $uploader->addValidateCallback(Mage_Core_Model_File_Validator_Image::NAME, $validator, 'validate');
 
         // Add SVG validator only if SVG is allowed and the uploaded file is actually an SVG
         if (in_array('svg', $allowedExtensions)) {
-            if (strtolower(pathinfo($originalFileName, PATHINFO_EXTENSION)) === 'svg') {
+            if (strtolower(
+                pathinfo((string) $originalFileName, PATHINFO_EXTENSION),
+            ) === 'svg') {
                 $svgValidator = Mage::getModel('core/file_validator_svg');
                 $uploader->addValidateCallback(Mage_Core_Model_File_Validator_Svg::NAME, $svgValidator, 'validate');
             }

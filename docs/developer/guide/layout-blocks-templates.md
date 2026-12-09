@@ -456,6 +456,29 @@ All arguments to the action's method need to be wrapped in an individual child n
 
 This is just to illustrate that the action's argument node names are arbitrary.
 
+### Argument values
+
+Layout XML is text, so the method gets each argument as a string:
+
+| Node | Value that the method gets |
+|------|----------------------------|
+| `<position>10</position>` | the string `"10"` |
+| `<prepare/>` | the empty string `""` |
+| A node with child nodes | an array of the child values, by node name |
+| Two or more nodes with the same name | one list of their values, as one argument |
+
+Maho calls the method with strict types. A method that layout XML calls takes the string form of a number or a flag and converts it, as `addLink()` does for its position:
+
+```php
+public function addLink(false|string|null $label, string $url = '', /* ... */ int|string|null $position = null): static
+{
+    $this->_addIntoPosition($link, $position === null || $position === '' ? null : (int) $position);
+    // ...
+}
+```
+
+A parameter that takes only `int`, `float` or `bool` gets a string from layout XML, and PHP throws a `TypeError`.
+
 ## Wrapup
 
 That covers Layout fundamentals. We have covered the tags `<block />`, `<reference />`, `<update />` and `<action />`, and also layout update handles like `<default />` and `<cms_index_index />`. These make up most of the layout configuration used in Maho. If you found it somewhat daunting, don't worry, you'll rarely need to work with layouts on such a fundamental level. Maho provides a number of pre-built layouts which can be modified and skinned to meet the needs of your store. Understanding how the entire Layout system works can be a great help when you're trouble shooting Layout issues, or adding new functionality to an existing Maho system.

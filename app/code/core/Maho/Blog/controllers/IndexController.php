@@ -6,6 +6,8 @@
  * @package Maho_Blog
  */
 
+declare(strict_types=1);
+
 class Maho_Blog_IndexController extends Mage_Core_Controller_Front_Action
 {
     #[Maho\Config\Route('/blog', methods: ['GET'])]

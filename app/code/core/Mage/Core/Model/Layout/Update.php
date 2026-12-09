@@ -8,6 +8,8 @@
  * @package Mage_Core
  */
 
+declare(strict_types=1);
+
 class Mage_Core_Model_Layout_Update
 {
     /**
@@ -160,13 +162,13 @@ class Mage_Core_Model_Layout_Update
         }
 
         // The cache key is just a hash of the real content to de-duplicate the often large XML strings
-        if (strlen($result) === 40) { // sha1
+        if (strlen((string) $result) === 40) { // sha1
             if (!$result = Mage::app()->loadCache(self::XML_KEY_PREFIX . $result)) {
                 return false;
             }
         }
 
-        $this->addUpdate($result);
+        $this->addUpdate((string) $result);
 
         return true;
     }
@@ -251,7 +253,7 @@ class Mage_Core_Model_Layout_Update
 
         $cacheTags = [self::LAYOUT_GENERAL_CACHE_TAG];
         if (Mage::app()->useCache('layout') && ($layoutStr = Mage::app()->loadCache($cacheKey))) {
-            $this->_packageLayout = simplexml_load_string($layoutStr, $elementClass);
+            $this->_packageLayout = simplexml_load_string((string) $layoutStr, $elementClass);
         }
         if (empty($layoutStr)) {
             $this->_packageLayout = $this->getFileLayoutUpdatesXml(
@@ -362,7 +364,7 @@ class Mage_Core_Model_Layout_Update
         $updateFiles[] = 'local.xml';
         $layoutStr = '';
         foreach ($updateFiles as $file) {
-            $filename = $design->getLayoutFilename($file, [
+            $filename = (string) $design->getLayoutFilename($file, [
                 '_area'    => $area,
                 '_package' => $package,
                 '_theme'   => $theme,
@@ -370,7 +372,7 @@ class Mage_Core_Model_Layout_Update
             if (!is_readable($filename)) {
                 continue;
             }
-            $fileStr = file_get_contents($filename);
+            $fileStr = (string) file_get_contents($filename);
             $fileStr = str_replace($this->_subst['from'], $this->_subst['to'], $fileStr);
             /** @var \Maho\Simplexml\Element $fileXml */
             $fileXml = simplexml_load_string($fileStr, $elementClass);

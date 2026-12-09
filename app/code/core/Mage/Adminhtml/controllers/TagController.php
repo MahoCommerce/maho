@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
 {
     protected function _initAction(): static
@@ -29,6 +31,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
     {
         $model = Mage::getModel('tag/tag');
         $storeId = $this->getRequest()->getParam('store');
+        $storeId = $storeId === null ? null : (int) $storeId;
         $model->setStoreId($storeId);
 
         if (($id = $this->getRequest()->getParam('tag_id'))) {
@@ -131,7 +134,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
     {
         if ($postData = $this->getRequest()->getPost()) {
             $data = [];
-            $data['name']               = trim($postData['tag_name']);
+            $data['name']               = trim((string) $postData['tag_name']);
             $data['status']             = $postData['tag_status'];
             $data['base_popularity']    = $postData['base_popularity'] ?? 0;
             $data['store']              = $postData['store_id'];
@@ -146,7 +149,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
 
             if (isset($postData['tag_assigned_products'])) {
                 $productIds = Mage::helper('adminhtml/js')->decodeGridSerializedInput(
-                    $postData['tag_assigned_products'],
+                    (string) $postData['tag_assigned_products'],
                 );
                 $model->setData('tag_assigned_products', $productIds);
             }
@@ -295,10 +298,12 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
             Mage::getSingleton('adminhtml/session')->addError($this->__('Please select tag(s).'));
         } else {
             try {
+                $status = $this->getRequest()->getParam('status');
+                $status = $status === null ? null : (int) $status;
                 foreach ($tagIds as $tagId) {
                     $tag = Mage::getModel('tag/tag')
                         ->load($tagId)
-                        ->setStatus($this->getRequest()->getParam('status'));
+                        ->setStatus($status);
                     $tag->save();
                 }
                 Mage::getSingleton('adminhtml/session')->addSuccess(
@@ -316,7 +321,7 @@ class Mage_Adminhtml_TagController extends Mage_Adminhtml_Controller_Action
     protected function _isAllowed(): bool
     {
         $session = Mage::getSingleton('admin/session');
-        $action = strtolower($this->getRequest()->getActionName());
+        $action = strtolower((string) $this->getRequest()->getActionName());
         return match ($action) {
             'index', 'ajaxgrid' => $session->isAllowed('catalog/tag/all'),
             'pending', 'ajaxpendinggrid' => $session->isAllowed('catalog/tag/pending'),

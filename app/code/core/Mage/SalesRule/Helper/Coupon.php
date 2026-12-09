@@ -8,6 +8,8 @@
  * @package Mage_SalesRule
  */
 
+declare(strict_types=1);
+
 class Mage_SalesRule_Helper_Coupon extends Mage_Core_Helper_Abstract
 {
     /**

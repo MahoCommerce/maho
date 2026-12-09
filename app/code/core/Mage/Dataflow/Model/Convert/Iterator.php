@@ -8,6 +8,8 @@
  * @package Mage_Dataflow
  */
 
+declare(strict_types=1);
+
 /**
  * @phpstan-import-type DbValue from \Maho\Db\Adapter\AdapterInterface
  */
@@ -29,7 +31,7 @@ class Mage_Dataflow_Model_Session_Adapter_Iterator extends Mage_Dataflow_Model_C
     {
         $sessionId = Mage::registry('current_dataflow_session_id');
         $import = Mage::getResourceModel('dataflow/import');
-        $total = $import->loadTotalBySessionId($sessionId);
+        $total = $import->loadTotalBySessionId((int) $sessionId);
 
         $callbacks = [];
         if ($mapperCb = $this->_parseCallback($this->getVar('mapper'), 'mapRow', Mage_Dataflow_Model_Convert_Mapper_Interface::class)) {
@@ -43,7 +45,7 @@ class Mage_Dataflow_Model_Session_Adapter_Iterator extends Mage_Dataflow_Model_C
         echo $this->_getProgressBarHtml($sessionId === null ? null : (int) $sessionId, (int) $total['cnt']);
 
         Mage::getModel('core/resource_iterator')
-            ->walk($import->select($sessionId), $callbacks);
+            ->walk($import->select((int) $sessionId), $callbacks);
     }
 
     protected function _getProgressBarHtml(?int $sessionId, int $totalRows): string

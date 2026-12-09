@@ -8,6 +8,8 @@
  * @package Mage_Adminhtml
  */
 
+declare(strict_types=1);
+
 /**
  * Adminhtml tagginf customers grid block
  *
@@ -32,7 +34,7 @@ class Mage_Adminhtml_Block_Tag_Grid_Customers extends Mage_Adminhtml_Block_Widge
             $collection->addProductFilter((int) $productId);
         }
         if ($tagId = $this->getRequest()->getParam('tag_id')) {
-            $collection->addTagFilter($tagId);
+            $collection->addTagFilter((int) $tagId);
         }
 
         $this->setCollection($collection);

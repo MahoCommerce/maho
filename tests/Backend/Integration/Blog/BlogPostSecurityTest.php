@@ -6,6 +6,8 @@
  * @package Tests
  */
 
+declare(strict_types=1);
+
 uses(Tests\MahoBackendTestCase::class);
 
 beforeEach(function () {});

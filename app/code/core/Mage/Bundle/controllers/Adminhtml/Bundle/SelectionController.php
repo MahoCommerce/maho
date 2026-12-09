@@ -8,6 +8,8 @@
  * @package Mage_Bundle
  */
 
+declare(strict_types=1);
+
 class Mage_Bundle_Adminhtml_Bundle_SelectionController extends Mage_Adminhtml_Controller_Action
 {
     public const string ADMIN_RESOURCE = 'catalog/products';
@@ -24,7 +26,7 @@ class Mage_Bundle_Adminhtml_Bundle_SelectionController extends Mage_Adminhtml_Co
         return $this->getResponse()->setBody(
             $this->getLayout()
                 ->createBlock('bundle/adminhtml_catalog_product_edit_tab_bundle_option_search')
-                ->setIndex($this->getRequest()->getParam('index'))
+                ->setIndex(is_string($index = $this->getRequest()->getParam('index')) ? $index : null)
                 ->setFirstShow()
                 ->toHtml(),
         );
@@ -39,7 +41,7 @@ class Mage_Bundle_Adminhtml_Bundle_SelectionController extends Mage_Adminhtml_Co
                     'bundle/adminhtml_catalog_product_edit_tab_bundle_option_search_grid',
                     'adminhtml.catalog.product.edit.tab.bundle.option.search.grid',
                 )
-                ->setIndex($this->getRequest()->getParam('index'))
+                ->setIndex(is_string($index = $this->getRequest()->getParam('index')) ? $index : null)
                 ->toHtml(),
         );
     }

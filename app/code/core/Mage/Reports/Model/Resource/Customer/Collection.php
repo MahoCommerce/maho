@@ -8,6 +8,8 @@
  * @package Mage_Reports
  */
 
+declare(strict_types=1);
+
 class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Model_Resource_Customer_Collection
 {
     /**
@@ -46,7 +48,7 @@ class Mage_Reports_Model_Resource_Customer_Collection extends Mage_Customer_Mode
     public function addCartInfo(): static
     {
         foreach ($this->getItems() as $item) {
-            $quote = Mage::getModel('sales/quote')->loadByCustomer($item->getId());
+            $quote = Mage::getModel('sales/quote')->loadByCustomer((int) $item->getId());
             $totals = $quote->getTotals();
             $item->setTotal($totals['subtotal']->getValue());
             $item->setItems($quote->getItemsCollection()->count());
