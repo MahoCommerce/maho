@@ -83,6 +83,9 @@ Layout for customer login page
                     <block type="page/html_wrapper" name="customer.form.register.fields.before.embedded" as="form_fields_before" translate="label">
                         <label>Form Fields Before</label>
                     </block>
+                    <block type="checkout/agreements" name="customer.form.register.agreements.embedded" as="agreements" template="checkout/agreements/form.phtml">
+                        <action method="setLocation"><location>registration</location></action>
+                    </block>
                 </block>
             </block>
         </reference>

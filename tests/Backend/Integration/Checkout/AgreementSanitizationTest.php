@@ -75,13 +75,13 @@ describe('checkout agreement sanitization', function () {
         $agreement->delete();
     });
 
-    it('removes a directive, because nothing resolves one here', function () {
-        // The checkout template uses no template processor. A directive would reach the
-        // browser as written. Its quotes would then end the HTML attribute around it.
+    it('keeps a directive, because the cms processor resolves it on output', function () {
+        // The save must not escape the double quotes inside a directive: the block resolves
+        // it with the CMS processor, and an escaped token would reach the browser as text.
         $agreement = makeAgreement('<p>See {{store url="privacy"}} for details</p>');
 
-        expect($agreement->getContent())->not->toContain('{{store')
-            ->and($agreement->getContent())->not->toContain('%7B%7B');
+        expect($agreement->getContent())->toContain('{{store url="privacy"}}')
+            ->and($agreement->getData('removed_html'))->toBe([]);
 
         $agreement->delete();
     });
