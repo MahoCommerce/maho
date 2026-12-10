@@ -39,7 +39,7 @@ it('deletes the swatch values that are not colors and normalizes the others', fu
     })->call(new Mage_Eav_Model_Entity_Setup('eav_setup'));
 
     $stored = $this->connection->fetchPairs(
-        $this->connection->select()->from($table, ['value_id', 'value'])->where('value_id IN (?)', $ids),
+        $this->connection->select()->from($table, ['value_id', 'value'])->where('value_id IN (?)', $ids)->order('value_id'),
     );
 
     expect($stored)->toBe([$ids[1] => '#aabbcc', $ids[2] => '#ffffff']);

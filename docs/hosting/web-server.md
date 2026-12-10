@@ -32,7 +32,8 @@ Every configuration must apply these rules:
 - Deny access to `/media/customer/`, `/media/customer_address/`, `/media/downloadable/`,
   `/media/custom_options/` and `/media/import/`. These folders hold the files that customers upload,
   the files that customers buy and the files that imports read. These rules protect a folder on the
-  local disk only. When the `media` storage is a remote bucket, set the access rules of the bucket.
+  local disk only. When the `customer`, `customer_address`, `custom_options`, `downloadable` or `media` storage is a remote
+  bucket, set the access rules of that bucket.
 - Deny access to hidden files. Allow two exceptions: `/.well-known/`, which is a registered path
   prefix and not a hidden file, and `/.thumbs/`, which holds the thumbnails of the admin media
   browser.
