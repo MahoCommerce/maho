@@ -981,10 +981,6 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
         while ($break !== true) {
             $collection = clone $originalCollection;
-            if ($collection instanceof \Maho\Data\Collection\Db) {
-                // A loaded clone does not load again, so without this each export page repeats the rows of the grid page
-                $collection->clear();
-            }
             $collection->setPageSize($this->_exportPageSize);
             $collection->setCurPage($page);
             $collection->load();
@@ -1040,9 +1036,8 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         $this->_isExport = true;
         $this->_prepareGrid();
 
-        $collection = $this->getCollection();
-        $collection->load(); // Needed for reports, where $collection->getSize() would fail
-        $count = $collection->getSize();
+        // A report collection builds its select in load(). Load a clone: _exportIterateCollection() must clone an unloaded collection.
+        $count = (clone $this->getCollection())->load()->getSize();
         if (($limit > 0) && ($count > $limit)) {
             @http_response_code(500);
             echo "Too many results\n";
