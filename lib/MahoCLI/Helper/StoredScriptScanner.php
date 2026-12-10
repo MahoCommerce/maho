@@ -129,12 +129,19 @@ class StoredScriptScanner
             iterator_to_array($xpath->query($query)),
         ));
 
-        // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes.
+        $allText = $join('//text()', "\n");
+        $attributeValues = $join('//@*', "\n");
+
         // SimpleXML children() skips an element with a declared prefix, so the layout reads the text of an argument around it
-        $counted = 'namespace-uri() = "" or not(contains(name(), ":"))';
+        foreach (iterator_to_array($xpath->query('//*[namespace-uri() != "" and contains(name(), ":")]')) as $skipped) {
+            $skipped->parentNode?->removeChild($skipped);
+        }
+
+        // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes
         return array_values(array_unique([
-            ...self::findInHtml($join('//text() | //@*', "\n")),
-            ...self::findInHtml($join("//*[{$counted}][not(*[{$counted}])][not(ancestor::*[not({$counted})])]/text()", '')),
+            ...self::findInHtml($allText),
+            ...self::findInHtml($attributeValues),
+            ...self::findInHtml($join('//*[not(*)]/text()', '')),
         ]));
     }
 
