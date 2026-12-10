@@ -51,17 +51,21 @@ class Mage_Adminhtml_Block_Sales_Order_View extends Mage_Adminhtml_Block_Widget_
                 false,
             ));
             if ($nonEditableTypes) {
-                $confirmationMessage = $coreHelper->jsQuoteEscape(
-                    Mage::helper('sales')->__(
-                        'This order contains (%s) items and therefore cannot be edited through the admin interface at this time, if you wish to continue editing the (%s) items will be removed, the order will be canceled and a new order will be placed.',
-                        implode(', ', $nonEditableTypes),
-                        implode(', ', $nonEditableTypes),
-                    ),
+                $typeLabels = [];
+                foreach ($nonEditableTypes as $typeId) {
+                    $typeLabels[] = Mage_Catalog_Model_Product_Type::getOptionText((string) $typeId)
+                        ?? Mage::helper('sales')->__('Unknown product type');
+                }
+                $typeLabels = implode(', ', array_unique($typeLabels));
+                $confirmationMessage = Mage::helper('sales')->__(
+                    'This order contains (%s) items and therefore cannot be edited through the admin interface at this time, if you wish to continue editing the (%s) items will be removed, the order will be canceled and a new order will be placed.',
+                    $typeLabels,
+                    $typeLabels,
                 );
                 $this->_updateButton(
                     'order_edit',
                     'onclick',
-                    'if (!confirm(\'' . $confirmationMessage . '\')) return false;' . $onclickJs,
+                    'if (!confirm(' . $coreHelper->jsEscape($confirmationMessage) . ')) return false;' . $onclickJs,
                 );
             }
         }

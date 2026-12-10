@@ -157,15 +157,17 @@ class Mage_Adminhtml_Block_Customer_Grid extends Mage_Adminhtml_Block_Widget_Gri
             'url'      => $this->getUrl('*/*/massDelete'),
         ]);
 
-        $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_SUBSCRIBE, [
-            'label'    => Mage::helper('customer')->__('Subscribe to Newsletter'),
-            'url'      => $this->getUrl('*/*/massSubscribe'),
-        ]);
+        if (Mage::getSingleton('admin/session')->isAllowed('newsletter/subscriber')) {
+            $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_SUBSCRIBE, [
+                'label'    => Mage::helper('customer')->__('Subscribe to Newsletter'),
+                'url'      => $this->getUrl('*/*/massSubscribe'),
+            ]);
 
-        $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_UNSUBSCRIBE, [
-            'label'    => Mage::helper('customer')->__('Unsubscribe from Newsletter'),
-            'url'      => $this->getUrl('*/*/massUnsubscribe'),
-        ]);
+            $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_UNSUBSCRIBE, [
+                'label'    => Mage::helper('customer')->__('Unsubscribe from Newsletter'),
+                'url'      => $this->getUrl('*/*/massUnsubscribe'),
+            ]);
+        }
 
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');

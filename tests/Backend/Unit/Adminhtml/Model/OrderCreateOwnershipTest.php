@@ -99,3 +99,18 @@ it('shows the grid of all customers only to a role that may create orders', func
     'reorder only' => [['sales/order/actions/reorder'], false],
     'create' => [['sales/order/actions/create'], true],
 ]);
+
+it('drops the posted payment fields that link the payment to other rows or that only the code may set', function (): void {
+    $request = new Mage_Core_Controller_Request_Http(Symfony\Component\HttpFoundation\Request::create('/index.php/admin/sales_order_create/save', 'POST', ['payment' => [
+        'method' => 'checkmo',
+        'po_number' => 'PO-1',
+        'payment_id' => '5',
+        'quote_id' => '9',
+        'additional_information' => ['paid' => '1'],
+        'checks' => '0',
+    ]]));
+    $controller = new Mage_Adminhtml_Sales_Order_CreateController($request, new Mage_Core_Controller_Response_Http());
+
+    expect((fn(): array => $this->getPostedPaymentData())->call($controller))
+        ->toBe(['method' => 'checkmo', 'po_number' => 'PO-1']);
+});

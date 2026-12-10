@@ -144,6 +144,10 @@ it('checks the leaf of each action', function (string $class, string $action, ar
     }
     yield 'customer newsletter denied without subscribers' => [$customer, 'newsletter', [], $manage, false];
     yield 'customer newsletter allowed with subscribers' => [$customer, 'newsletter', [], [...$manage, 'newsletter/subscriber'], true];
+    foreach (['massSubscribe', 'massUnsubscribe'] as $action) {
+        yield "customer $action denied without subscribers" => [$customer, $action, [], $manage, false];
+        yield "customer $action allowed with subscribers" => [$customer, $action, [], [...$manage, 'newsletter/subscriber'], true];
+    }
     yield 'customer productReviews denied to pending reviews' => [$customer, 'productReviews', [], [...$manage, 'catalog/reviews_ratings/reviews/pending'], false];
     yield 'customer productReviews allowed with all reviews' => [$customer, 'productReviews', [], [...$manage, 'catalog/reviews_ratings/reviews/all'], true];
     foreach (['productTags', 'tagGrid'] as $action) {

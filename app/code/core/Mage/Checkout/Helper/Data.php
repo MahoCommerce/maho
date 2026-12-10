@@ -189,7 +189,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
         $items = '';
         foreach ($checkout->getAllVisibleItems() as $item) {
             /** @var Mage_Sales_Model_Quote_Item $item */
-            $items .= $item->getProduct()->getName() . '  x ' . $item->getQty() . '  '
+            $items .= $this->escapeHtml($item->getProduct()->getName()) . '  x ' . $item->getQty() . '  '
                 . $checkout->getStoreCurrencyCode() . ' '
                 . $item->getProduct()->getFinalPrice($item->getQty()) . "\n";
         }

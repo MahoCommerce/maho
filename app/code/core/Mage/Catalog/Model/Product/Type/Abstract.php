@@ -261,30 +261,17 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         if (is_string($options)) {
             return $options;
         }
-        // try to found super product configuration
-        // (if product was buying within grouped product)
         $superProductConfig = $buyRequest->getSuperProductConfig();
-        if (!empty($superProductConfig['product_id'])
-            && !empty($superProductConfig['product_type'])
-        ) {
-            $superProductId = (int) $superProductConfig['product_id'];
-            if ($superProductId) {
-                if (!$superProduct = Mage::registry('used_super_product_' . $superProductId)) {
-                    $superProduct = Mage::getModel('catalog/product')->load($superProductId);
-                    Mage::register('used_super_product_' . $superProductId, $superProduct);
-                }
-                if ($superProduct->getId()) {
-                    $assocProductIds = $superProduct->getTypeInstance(true)->getAssociatedProductIds($superProduct);
-                    if (in_array($product->getId(), $assocProductIds)) {
-                        $productType = $superProductConfig['product_type'];
-                        $product->addCustomOption('product_type', $productType, $superProduct);
-
-                        $buyRequest->setData('super_product_config', [
-                            'product_type' => $productType,
-                            'product_id'   => $superProduct->getId(),
-                        ]);
-                    }
-                }
+        if ($superProductConfig !== null) {
+            $superProduct = $this->getGroupedSuperProduct($superProductConfig, $product);
+            if ($superProduct) {
+                $product->addCustomOption('product_type', Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE, $superProduct);
+                $buyRequest->setData('super_product_config', [
+                    'product_type' => Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE,
+                    'product_id'   => $superProduct->getId(),
+                ]);
+            } else {
+                $buyRequest->unsetData('super_product_config');
             }
         }
 
@@ -308,6 +295,33 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         $product->setQty($qty);
 
         return [$product];
+    }
+
+    /**
+     * Return the grouped product that $config names, when $product is one of its associated products.
+     * The type code in $config is not used: a request can post any value there.
+     */
+    private function getGroupedSuperProduct(mixed $config, Mage_Catalog_Model_Product $product): ?Mage_Catalog_Model_Product
+    {
+        $superProductId = is_array($config) && is_numeric($config['product_id'] ?? null) ? (int) $config['product_id'] : 0;
+        if ($superProductId <= 0) {
+            return null;
+        }
+        $superProduct = Mage::registry('used_super_product_' . $superProductId);
+        if (!$superProduct) {
+            $superProduct = Mage::getModel('catalog/product')->load($superProductId);
+            Mage::register('used_super_product_' . $superProductId, $superProduct);
+        }
+        if (!$superProduct->getId()) {
+            return null;
+        }
+        $typeInstance = $superProduct->getTypeInstance(true);
+        if (!$typeInstance instanceof Mage_Catalog_Model_Product_Type_Grouped
+            || !in_array($product->getId(), $typeInstance->getAssociatedProductIds($superProduct))
+        ) {
+            return null;
+        }
+        return $superProduct;
     }
 
     /**

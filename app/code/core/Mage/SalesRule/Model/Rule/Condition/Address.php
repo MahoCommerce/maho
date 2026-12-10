@@ -104,8 +104,9 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
             }
         }
 
-        if ($this->getAttribute() == 'payment_method' && ! $address->hasPaymentMethod()) {
-            $address->setPaymentMethod($object->getQuote()->getPayment()->getMethod());
+        // A copy on the address would keep the method after the quote payment changes
+        if ($this->getAttribute() === 'payment_method' && !$address->hasPaymentMethod()) {
+            return $this->validateAttribute($address->getQuote()->getPayment()->getMethod());
         }
 
         return parent::validate($address);

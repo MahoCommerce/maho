@@ -681,6 +681,8 @@ class Mage_Customer_AccountController extends Mage_Core_Controller_Front_Action
         $resetPasswordLinkToken = (string) $this->getRequest()->getQuery('token');
         try {
             $this->_validateResetPasswordLinkToken($customerId, $resetPasswordLinkToken);
+            $this->_getSession()->renewSession();
+            Mage::getSingleton('core/session')->renewFormKey();
             $this->_saveRestorePasswordParameters($customerId, $resetPasswordLinkToken)
                 ->_redirect('*/*/changeforgotten');
         } catch (Mage_Core_Exception $e) {

@@ -10,6 +10,7 @@
 
 declare(strict_types=1);
 
+use Symfony\Component\HttpFoundation\IpUtils;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Transport\TransportInterface;
 use Symfony\Component\Mime\MimeTypes;
@@ -493,20 +494,17 @@ class Mage_Core_Helper_Data extends Mage_Core_Helper_Abstract
 
     public function isDevAllowed(Mage_Core_Model_Store|bool|int|string|null $storeId = null): bool
     {
-        $allow = true;
-
-        $allowedIps = Mage::getStoreConfig(self::XML_PATH_DEV_ALLOW_IPS, $storeId);
-        $remoteAddr = Mage::helper('core/http')->getRemoteAddr();
-        if (!empty($allowedIps) && !empty($remoteAddr)) {
-            $allowedIps = preg_split('#\s*,\s*#', $allowedIps, -1, PREG_SPLIT_NO_EMPTY);
-            if (!in_array($remoteAddr, $allowedIps)
-                && !in_array(Mage::helper('core/http')->getHttpHost(), $allowedIps)
-            ) {
-                $allow = false;
-            }
+        $allowedIps = array_filter(
+            array_map(trim(...), explode(',', (string) Mage::getStoreConfig(self::XML_PATH_DEV_ALLOW_IPS, $storeId))),
+            static fn(string $ip): bool => $ip !== '',
+        );
+        if ($allowedIps === []) {
+            return true;
         }
 
-        return $allow;
+        $remoteAddr = Mage::helper('core/http')->getRemoteAddr();
+
+        return $remoteAddr !== false && IpUtils::checkIp($remoteAddr, $allowedIps);
     }
 
     /**

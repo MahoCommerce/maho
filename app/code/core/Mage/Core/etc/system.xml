@@ -802,7 +802,7 @@ SPDX-License-Identifier: AFL-3.0
                             <show_in_default>1</show_in_default>
                             <show_in_website>1</show_in_website>
                             <show_in_store>1</show_in_store>
-                            <comment>Leave empty for access from any location.</comment>
+                            <comment>Enter IPv4 or IPv6 addresses or CIDR ranges, such as 203.0.113.0/24. Leave empty for access from any location.</comment>
                         </allow_ips>
                     </fields>
                 </restrict>

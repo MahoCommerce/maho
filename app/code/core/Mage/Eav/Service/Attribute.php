@@ -163,7 +163,7 @@ class Mage_Eav_Service_Attribute
      *   label of a store view removes it.
      * - order: the position. A new option without a position goes after the options before it.
      * - default: true makes the option a default value. A select attribute has one default value.
-     * - swatch: a hex color, or an empty text that removes the swatch.
+     * - swatch: a hex color, #rgb or #rrggbb, or an empty text that removes the swatch.
      * - delete: true deletes the option.
      *
      * @param array<int|string, array{labels?: array<int, string>, order?: int, default?: bool, swatch?: string, delete?: bool}> $changes
@@ -306,12 +306,17 @@ class Mage_Eav_Service_Attribute
                 }
             }
         }
+        foreach (is_array($option['swatch'] ?? null) ? $option['swatch'] : [] as $key => $swatch) {
+            if (is_string($swatch) && $swatch !== '') {
+                $option['swatch'][$key] = Mage_Eav_Model_Entity_Attribute_Option_Swatch::normalizeColor(trim($swatch)) ?? $swatch;
+            }
+        }
         $attribute->setData('option', $option);
     }
 
     /**
      * Check the options of the option data of the admin form: an admin label for each option that stays, labels
-     * of known store views with at most 255 characters, and a position of 0 or more.
+     * of known store views with at most 255 characters, a position of 0 or more, and a swatch that is a hex color.
      */
     private function addOptionErrors(Attribute $attribute, Mage_Core_Exception_Input $errors): void
     {
@@ -337,6 +342,10 @@ class Mage_Eav_Service_Attribute
                 } elseif (is_string($label) && mb_strlen($label) > Attribute::LABEL_MAX_LENGTH) {
                     $found[$field] = $helper->__('A label can have at most %d characters.', Attribute::LABEL_MAX_LENGTH);
                 }
+            }
+            $swatch = $option['swatch'][$key] ?? '';
+            if ($swatch !== '' && (!is_string($swatch) || Mage_Eav_Model_Entity_Attribute_Option_Swatch::normalizeColor($swatch) === null)) {
+                $found['swatch'] = $helper->__('The swatch color must be a hexadecimal color such as #ff0000.');
             }
             $order = $option['order'][$key] ?? null;
             if ($order !== null && $order !== '' && (!is_scalar($order) || filter_var($order, FILTER_VALIDATE_INT) === false || (int) $order < 0)) {

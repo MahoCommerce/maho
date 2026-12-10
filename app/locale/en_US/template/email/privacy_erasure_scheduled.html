@@ -1,6 +1,6 @@
 <!--@subject Your erasure request is confirmed @-->
 <!--@vars
-{"var email":"Email",
+{"htmlescape var=$email":"Email",
 "var scheduled_date":"Erasure Date",
 "var needs_approval":"The Staff Must Approve",
 "var account_url":"Privacy Center URL",
@@ -15,7 +15,7 @@
     <tr>
         <td class="action-content">
             <h1>Your erasure request is confirmed</h1>
-            <p>We will delete the personal data of {{var email}} on {{var scheduled_date}}.</p>
+            <p>We will delete the personal data of {{htmlescape var=$email}} on {{var scheduled_date}}.</p>
             {{depend needs_approval}}
             <p>Our staff checks each erasure request first. We will contact you if we cannot delete the data.</p>
             {{/depend}}

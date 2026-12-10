@@ -24,6 +24,7 @@
 !/public/media/customer_address/.htaccess
 !/public/media/dhl/logo.jpg
 !/public/media/downloadable/.htaccess
+!/public/media/import/.htaccess
 
 # Symfony bundle assets published by maho-composer-plugin (api-platform Swagger UI, etc.)
 /public/bundles/

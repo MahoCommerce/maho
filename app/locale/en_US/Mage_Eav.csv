@@ -192,6 +192,7 @@ These attributes leave the set: %s.,These attributes leave the set: %s.
 "The skeleton must be an attribute set of the same entity type.","The skeleton must be an attribute set of the same entity type."
 "The sort order must be 0 or more.","The sort order must be 0 or more."
 "The store always requires this field, so it cannot have a condition.","The store always requires this field, so it cannot have a condition."
+"The swatch color must be a hexadecimal color such as #ff0000.","The swatch color must be a hexadecimal color such as #ff0000."
 "The value of ""%s"" is too large.","The value of ""%s"" is too large."
 "The value of ""%s"" must be a date.","The value of ""%s"" must be a date."
 "The value of ""%s"" must be a number.","The value of ""%s"" must be a number."

@@ -347,7 +347,7 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
     }
 
     /**
-     * @param array<int|string, string> $swatches color by option key, empty to remove the swatch
+     * @param array<int|string, mixed> $swatches color by option key, empty to remove the swatch
      * @param array<int|string, array{int, string}> $savedOptions option id and admin label by option key
      */
     private function saveOptionSwatches(array $swatches, array $savedOptions): void
@@ -366,9 +366,13 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
                 $adapter->delete($table, ['option_id = ?' => $optionId]);
                 continue;
             }
+            $color = is_string($swatch) ? Mage_Eav_Model_Entity_Attribute_Option_Swatch::normalizeColor($swatch) : null;
+            if ($color === null) {
+                Mage::throwException(Mage::helper('eav')->__('The swatch color must be a hexadecimal color such as #ff0000.'));
+            }
             $adapter->insertOnDuplicate($table, [
                 'option_id' => $optionId,
-                'value' => $swatch,
+                'value' => $color,
                 'filename' => $swatchHelper->getHyphenatedString($adminLabel) . Mage_ConfigurableSwatches_Helper_Productimg::getSwatchFileExt(),
             ]);
         }

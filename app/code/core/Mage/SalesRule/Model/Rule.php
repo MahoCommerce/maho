@@ -464,6 +464,18 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
         return $this->_validatedAddresses[$addressId] ?? false;
     }
 
+    /**
+     * Forget the cached validation result for $address
+     */
+    public function unsIsValidForAddress(Mage_Sales_Model_Quote_Address $address): static
+    {
+        $addressId = $this->_getAddressId($address);
+        if ($addressId !== null) {
+            unset($this->_validatedAddresses[$addressId]);
+        }
+        return $this;
+    }
+
     private function _getAddressId(Mage_Sales_Model_Quote_Address $address): ?int
     {
         $id = $address->getId();
