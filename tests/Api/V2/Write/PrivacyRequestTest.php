@@ -262,6 +262,29 @@ describe('the terms and conditions', function (): void {
         expect($invalid['status'])->toBe(400);
     });
 
+    it('sends the text of an HTML agreement with its directives resolved', function (): void {
+        privacyConfig('checkout/options/enable_agreements', '1');
+        $agreement = \Mage::getModel('checkout/agreement')
+            ->setName('Directive probe API')
+            ->setIsActive(true)
+            ->setIsHtml(true)
+            ->setPosition(1)
+            ->setShowOnCheckout(true)
+            ->setStores([(int) \Mage::app()->getDefaultStoreView()->getId()])
+            ->setContent('<a href="{{store url="privacy-policy"}}">x</a>')
+            ->setCheckboxText('Accept')
+            ->save();
+
+        $list = apiGet('/api/rest/v2/checkout-agreements');
+        $agreement->delete();
+        restorePrivacyConfig();
+
+        $items = $list['json']['member'] ?? $list['json']['hydra:member'] ?? $list['json'];
+        $item = array_first(array_filter($items, fn(array $i): bool => $i['name'] === 'Directive probe API'));
+
+        expect($item['content'])->toContain('/privacy-policy/')->not->toContain('{{store');
+    });
+
     it('lists the pending terms and the acceptances of the customer only with a customer token', function (): void {
         expect(apiGet('/api/rest/v2/customers/me/checkout-agreements/pending')['status'])->toBeUnauthorized();
         expect(apiGet('/api/rest/v2/customers/me/agreement-acceptances', customerToken())['status'])->toBe(200);
