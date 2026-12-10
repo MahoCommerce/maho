@@ -4,10 +4,11 @@
  # SPDX-License-Identifier: MIT
  #
  # Override of the default template of phpDocumentor. The build does not include the source, so link each
- # element to its line on GitHub, at the commit that phpdoc.xml names.
+ # element to its line on GitHub, at the commit that phpdoc.xml names. Show the file name as text, because the
+ # workflow deletes the pages of the files.
  #}
 <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="{{ node.file.path }}">{{ node.file|route('file:short') }}</abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="{{ node.file.path }}">{{ node.file.name }}</abbr>
     :
     <span class="phpdocumentor-element-found-in__line">{{ node.line }}</span>
 
