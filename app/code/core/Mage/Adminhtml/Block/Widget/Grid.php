@@ -1036,8 +1036,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         $this->_isExport = true;
         $this->_prepareGrid();
 
-        // A report collection builds its select in load(). Load a clone: _exportIterateCollection() must clone an unloaded collection.
-        $count = (clone $this->getCollection())->load()->getSize();
+        $count = $this->getExportRowCount();
         if (($limit > 0) && ($count > $limit)) {
             @http_response_code(500);
             echo "Too many results\n";
@@ -1061,6 +1060,15 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         ];
 
         return (!empty($fileName) && ($limit != 0)) ? [str_replace('.csv', '-' . $count . '-' . Mage::app()->getLocale()->utcToStore()->format('Ymd-His') . '.csv', $fileName), $data, 'text/csv'] : $data;
+    }
+
+    /**
+     * Count the rows of a file export. A report collection builds its select in load(), so load a clone:
+     * _exportIterateCollection() must clone an unloaded collection, or each page exports the same rows.
+     */
+    private function getExportRowCount(): int
+    {
+        return (clone $this->getCollection())->load()->getSize();
     }
 
     /**
@@ -1229,7 +1237,7 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         $this->_isExport = true;
         $this->_prepareGrid();
 
-        $count = $this->getCollection()->getSize();
+        $count = $this->getExportRowCount();
         if (($limit > 0) && ($count > $limit)) {
             @http_response_code(500);
             echo "Too many results\n";

@@ -85,7 +85,7 @@ describe('grid export files', function () {
             ->and($exported)->toBe($countries);
     });
 
-    it('exports a report grid whose collection builds its select when it loads', function () {
+    it('exports a report grid whose collection builds its select when it loads', function (string $method) {
         $grid = Mage::app()->getLayout()->createBlock('adminhtml/report_sales_sales_grid');
         $grid->setFilterData(new \Maho\DataObject([
             'from' => '2020-01-01',
@@ -94,12 +94,12 @@ describe('grid export files', function () {
             'report_type' => 'created_at_order',
         ]));
 
-        $file = $grid->getCsvFile();
-        $lines = file($file['value'], FILE_IGNORE_NEW_LINES);
+        $file = $grid->{$method}();
+        $contents = (string) file_get_contents($file['value']);
         unlink($file['value']);
 
-        expect($lines[0])->toStartWith('Period,');
-    });
+        expect($contents)->toContain('Period');
+    })->with(['getCsvFile', 'getExcelFile']);
 
     it('deletes the partial file and throws the error when a row cannot be exported', function (string $method) {
         $before = exportDirectoryFiles();
