@@ -5,6 +5,7 @@
  #
  # Override of the default template of phpDocumentor. Show the tree of the packages only, for the reason
  # in index.html.twig. The pages of the namespaces stay, and the breadcrumbs of a class link to them.
+ # The Indices section is removed: its Files list is long and adds nothing to the packages.
  #}
 <input class="phpdocumentor-sidebar__menu-button" type="checkbox" id="sidebar-button" name="sidebar-button" />
 <label class="phpdocumentor-sidebar__menu-icon" for="sidebar-button">
@@ -30,10 +31,5 @@
         <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/deprecated.html">Deprecated</a></h3>
         <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/errors.html">Errors</a></h3>
         <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/markers.html">Markers</a></h3>
-    </section>
-
-    <section class="phpdocumentor-sidebar__category -indices">
-        <h2 class="phpdocumentor-sidebar__category-header">Indices</h2>
-        <h3 class="phpdocumentor-sidebar__root-package"><a href="indices/files.html">Files</a></h3>
     </section>
 </aside>

@@ -296,7 +296,7 @@ class Mage_Catalog_Model_Product_Type_Grouped extends Mage_Catalog_Model_Product
                             }
 
                             if ($isStrictProcessMode) {
-                                $_result[0]->setCartQty($qty);
+                                $_result[0]->setCartQty((float) $qty);
                                 $_result[0]->addCustomOption('product_type', self::TYPE_CODE, $product);
                                 $_result[0]->addCustomOption(
                                     'info_buyRequest',
