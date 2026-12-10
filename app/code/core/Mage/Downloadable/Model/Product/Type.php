@@ -285,11 +285,10 @@ class Mage_Downloadable_Model_Product_Type extends Mage_Catalog_Model_Product_Ty
         }
         $preparedLinks = [];
         if ($this->getProduct($product)->getLinksPurchasedSeparately()) {
-            if ($links = $buyRequest->getLinks()) {
-                foreach ($this->getLinks($product) as $link) {
-                    if (in_array($link->getId(), $links)) {
-                        $preparedLinks[] = $link->getId();
-                    }
+            $links = $this->processBuyRequest($this->getProduct($product), $buyRequest)['links'];
+            foreach ($this->getLinks($product) as $link) {
+                if (in_array((int) $link->getId(), $links, true)) {
+                    $preparedLinks[] = $link->getId();
                 }
             }
         } else {

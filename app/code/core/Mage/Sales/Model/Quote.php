@@ -938,7 +938,12 @@ class Mage_Sales_Model_Quote extends Mage_Core_Model_Abstract
         } elseif (is_array($params)) {
             $params = new \Maho\DataObject($params);
         }
-        $params->setCurrentConfig($item->getBuyRequest());
+        $currentConfig = $item->getBuyRequest();
+        // The configure page of a grouped child is the page of the child, so its form does not post the grouped product
+        if ($buyRequest->getData('super_product_config') === null && $currentConfig->getData('super_product_config') !== null) {
+            $buyRequest->setData('super_product_config', $currentConfig->getData('super_product_config'));
+        }
+        $params->setCurrentConfig($currentConfig);
         $buyRequest = Mage::helper('catalog/product')->addParamsToBuyRequest($buyRequest, $params);
 
         $buyRequest->setResetCount(true);
