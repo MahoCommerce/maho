@@ -1072,11 +1072,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
     }
 
     /**
-     * Create a file with a random name in var/export, and give its stream to $write.
+     * Create a file with a random name in var/export, and give its stream to $write. Return the path of the file.
      * When $write throws, close the stream, delete the file and throw again.
      *
      * @param callable(\Maho\Io\File): void $write
-     * @return string the path of the file
      */
     protected function writeExportFile(string $extension, callable $write): string
     {
