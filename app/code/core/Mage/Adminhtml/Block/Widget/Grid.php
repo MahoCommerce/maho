@@ -981,6 +981,10 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
 
         while ($break !== true) {
             $collection = clone $originalCollection;
+            if ($collection instanceof \Maho\Data\Collection\Db) {
+                // A loaded clone does not load again, so without this each export page repeats the rows of the grid page
+                $collection->clear();
+            }
             $collection->setPageSize($this->_exportPageSize);
             $collection->setCurPage($page);
             $collection->load();
@@ -1045,28 +1049,15 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
             exit(-1);
         }
 
-        $io = new \Maho\Io\File();
-
-        $path = Mage::getBaseDir('var') . DS . 'export' . DS;
-        $name = md5(microtime());
-        $file = $path . DS . $name . '.csv';
-
-        $io->setAllowCreateFolders(true);
-        $io->open(['path' => $path]);
-        $io->streamOpen($file, 'w+');
-        $io->streamLock(true);
-        $io->streamWriteCsv($this->_getExportHeaders());
-
-        $this->_exportIterateCollection('_exportCsvItem', [$io]);
-
-        if ($this->getCountTotals()) {
-            $io->streamWriteCsv(
-                Mage::helper('core')->getEscapedCSVData($this->_getExportTotals()),
-            );
-        }
-
-        $io->streamUnlock();
-        $io->streamClose();
+        $file = $this->writeExportFile('csv', function (\Maho\Io\File $io): void {
+            $io->streamWriteCsv($this->_getExportHeaders());
+            $this->_exportIterateCollection('_exportCsvItem', [$io]);
+            if ($this->getCountTotals()) {
+                $io->streamWriteCsv(
+                    Mage::helper('core')->getEscapedCSVData($this->_getExportTotals()),
+                );
+            }
+        });
 
         $data = [
             'type'  => 'filename',
@@ -1075,6 +1066,35 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         ];
 
         return (!empty($fileName) && ($limit != 0)) ? [str_replace('.csv', '-' . $count . '-' . Mage::app()->getLocale()->utcToStore()->format('Ymd-His') . '.csv', $fileName), $data, 'text/csv'] : $data;
+    }
+
+    /**
+     * Create a file with a random name in var/export, and give its stream to $write.
+     * When $write throws, close the stream, delete the file and throw again.
+     *
+     * @param callable(\Maho\Io\File): void $write
+     * @return string the path of the file
+     */
+    protected function writeExportFile(string $extension, callable $write): string
+    {
+        $path = Mage::getBaseDir('var') . DS . 'export';
+        $file = $path . DS . bin2hex(random_bytes(16)) . '.' . $extension;
+
+        $io = new \Maho\Io\File();
+        $io->setAllowCreateFolders(true);
+        $io->open(['path' => $path]);
+        $io->streamOpen($file, 'x+');
+        try {
+            $io->streamLock(true);
+            $write($io);
+        } catch (\Throwable $e) {
+            $io->streamClose();
+            @unlink($file);
+            throw $e;
+        }
+        $io->streamClose();
+
+        return $file;
     }
 
     /**
@@ -1222,28 +1242,15 @@ class Mage_Adminhtml_Block_Widget_Grid extends Mage_Adminhtml_Block_Widget
         }
 
         $parser = new \Maho\Convert\Parser\Xml\Excel();
-        $io     = new \Maho\Io\File();
-
-        $path = Mage::getBaseDir('var') . DS . 'export' . DS;
-        $name = md5(microtime());
-        $file = $path . DS . $name . '.xml';
-
-        $io->setAllowCreateFolders(true);
-        $io->open(['path' => $path]);
-        $io->streamOpen($file, 'w+');
-        $io->streamLock(true);
-        $io->streamWrite($parser->getHeaderXml($sheetName));
-        $io->streamWrite($parser->getRowXml($this->_getExportHeaders()));
-
-        $this->_exportIterateCollection('_exportExcelItem', [$io, $parser]);
-
-        if ($this->getCountTotals()) {
-            $io->streamWrite($parser->getRowXml($this->_getExportTotals()));
-        }
-
-        $io->streamWrite($parser->getFooterXml());
-        $io->streamUnlock();
-        $io->streamClose();
+        $file = $this->writeExportFile('xml', function (\Maho\Io\File $io) use ($parser, $sheetName): void {
+            $io->streamWrite($parser->getHeaderXml($sheetName));
+            $io->streamWrite($parser->getRowXml($this->_getExportHeaders()));
+            $this->_exportIterateCollection('_exportExcelItem', [$io, $parser]);
+            if ($this->getCountTotals()) {
+                $io->streamWrite($parser->getRowXml($this->_getExportTotals()));
+            }
+            $io->streamWrite($parser->getFooterXml());
+        });
 
         $data = [
             'type'  => 'filename',
