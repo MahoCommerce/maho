@@ -17,7 +17,7 @@ use Maho\Db\Adapter\AdapterInterface;
 
 class StoredScriptScanner
 {
-    /** The save-time sanitizer removes the script. A migration, an import or a direct database write saved the value without it. */
+    /** The save-time sanitizer removes the script, so the sanitizer did not check the value. */
     public const string SEVERITY_ERROR = 'error';
 
     /** The field keeps a script on save. An admin must confirm that it is theirs. */
@@ -71,7 +71,7 @@ class StoredScriptScanner
         $found = [];
         foreach ($document->querySelectorAll('*') as $element) {
             $tag = strtolower($element->localName);
-            // The content of an HTML template is not in the tree. In a table, a <td> at its start keeps its attributes
+            // An SVG template keeps its children in the tree. Parse an HTML template in a table, so a first <td> keeps its handler
             if ($tag === 'template' && $element->namespaceURI === 'http://www.w3.org/1999/xhtml') {
                 $labels = $templateDepth < self::MAX_TEMPLATE_DEPTH
                     ? self::findInHtml('<table>' . $element->innerHTML . '</table>', $templateDepth + 1)
@@ -133,7 +133,6 @@ class StoredScriptScanner
         // The text of the elements with no child element leaves out the indentation between the actions.
         return array_values(array_unique([
             ...self::findInHtml($join('//text() | //@*', "\n")),
-            ...self::findInHtml($join('//text()', '')),
             ...self::findInHtml($join('//*[not(*)]/text()', '')),
         ]));
     }

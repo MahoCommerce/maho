@@ -55,7 +55,7 @@ in the table does not go through that save. The check finds `<script>`, `<iframe
 
 | Where | Result | Fix |
 |---|---|---|
-| A field that the save sanitizes | Error: a save removes this script. A migration, an import or a direct database write saved the value without the sanitizer | Remove the script, or open and save the record |
+| A field that the save sanitizes | Error: a save removes this script, so the sanitizer did not check the value, for example after a migration, an import or a direct database write | Remove the script, or open and save the record |
 | A field that keeps scripts on save: configuration values (such as **Miscellaneous Scripts** and **Miscellaneous HTML**), widget parameters, layout updates, the HTML value of custom variables, catalog attributes that allow HTML without the WYSIWYG editor | Warning | Make sure that you added each script. A script that you do not know can be a card skimmer |
 
 The catalog can hold millions of values, so the CLI scans it only with `--check-catalog-scripts`. The

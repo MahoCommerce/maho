@@ -920,7 +920,7 @@ class HealthCheck extends BaseMahoCommand
     {
         $parts = [];
         foreach ([
-            \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR => '%d value(s) hold a script that a save removes. A migration, an import or a direct database write saved them without the sanitizer. Records: %s%s. Remove the script, or open and save each record.',
+            \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR => '%d value(s) hold a script that a save removes. The sanitizer did not check them, for example after a migration, an import or a direct database write. Records: %s%s. Remove the script, or open and save each record.',
             \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING => '%d value(s) hold a script in a field that keeps it on save. Make sure that you added each one: %s%s.',
         ] as $severity => $format) {
             $records = array_column(array_filter($findings, fn(array $f) => $f['severity'] === $severity), 'record');
@@ -2279,7 +2279,7 @@ class HealthCheck extends BaseMahoCommand
             foreach ($errors as $finding) {
                 $output->writeln(OutputFormatter::escape('- ' . $finding['record'] . ': ' . implode(', ', $finding['found'])));
             }
-            $output->writeln('A migration, an import or a direct database write saved these values without the sanitizer.');
+            $output->writeln('The sanitizer did not check these values, for example after a migration, an import or a direct database write.');
             $output->writeln('Remove the script, or open and save each record.');
             $output->writeln('');
         }
