@@ -136,6 +136,7 @@ class StoredScriptScanner
         foreach (iterator_to_array($xpath->query('//*[namespace-uri() != "" and contains(name(), ":")]')) as $skipped) {
             $skipped->parentNode?->removeChild($skipped);
         }
+        $document->normalize();
 
         // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes
         return array_values(array_unique([
