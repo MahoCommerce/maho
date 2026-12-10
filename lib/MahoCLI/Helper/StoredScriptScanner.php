@@ -130,10 +130,10 @@ class StoredScriptScanner
         ));
 
         // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes.
-        // The text of the elements with no child element leaves out the indentation between the actions.
+        // The layout reads an argument as text only when no child element without a prefix is in it, as this query does.
         return array_values(array_unique([
             ...self::findInHtml($join('//text() | //@*', "\n")),
-            ...self::findInHtml($join('//*[not(*)]/text()', '')),
+            ...self::findInHtml($join('//*[not(*[not(contains(name(), ":"))])]/text()', '')),
         ]));
     }
 
