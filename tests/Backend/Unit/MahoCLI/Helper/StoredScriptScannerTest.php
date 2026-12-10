@@ -35,7 +35,9 @@ it('finds a script in HTML, whatever the case or the encoding', function (string
     'javascript url that an svg animation sets' => ['<svg><a><set attributeName="href" to="javascript:alert(1)"/><text>x</text></a></svg>', ['javascript: in to on <set>']],
     'javascript url in the list of an svg animation' => ['<svg><a><animate attributeName="href" values="#a;javascript:alert(1)"/><text>x</text></a></svg>', ['javascript: in values on <animate>']],
     'handler after a closing noscript tag in an attribute' => ['<noscript><p title="</noscript><img src=x onerror=alert(1)>"></noscript>', ['onerror on <img>']],
-    'handler in a declarative shadow root' => ['<div><template shadowrootmode="open"><img src=x onerror=alert(1)></template></div>', ['onerror on <img>']],
+    'handler inside a template element' => ['<div><template shadowrootmode="open"><img src=x onerror=alert(1)></template></div>', ['onerror on <img>']],
+    'handler on a table cell inside a template element' => ['<div><template shadowrootmode="open"><td onmouseover=alert(1)>x</td></template></div>', ['onmouseover on <td>']],
+    'handler inside svg templates nested deep' => ['<svg>' . str_repeat('<template>', 2400) . '<a onclick=1>x</a>' . str_repeat('</template>', 2400) . '</svg>', ['onclick on <a>']],
     'handler in templates nested too deep' => [str_repeat('<template>', 6000) . '<img src=x onerror=1>' . str_repeat('</template>', 6000), ['<template> nested more than 10 levels']],
 ]);
 
@@ -56,12 +58,25 @@ it('finds a script in the text of a layout update', function () {
         . '<text><![CDATA[<script src="//evil.example"></script>]]></text></action></block></reference>';
     $escaped = '<reference name="footer"><action method="setText"><text>&lt;img src=x onerror=alert(1)&gt;</text></action></reference>';
 
-    $split = '<reference name="footer"><block type="core/text" name="x"><action method="setText"><text>&lt;img src=x on</text></action>'
-        . '<action method="addText"><text>error=alert(1)&gt;</text></action></block></reference>';
+    $split = '<reference name="footer">
+        <block type="core/text" name="x">
+            <action method="setText"><text>&lt;img src=x on</text></action>
+            <action method="addText"><text>error=alert(1)&gt;</text></action>
+        </block>
+    </reference>';
+    $splitWithSpace = '<reference name="footer">
+        <block type="core/text" name="x">
+            <action method="setText"><text>&lt;img src=x</text></action>
+            <action method="addText"><text> </text></action>
+            <action method="addText"><text>on</text></action>
+            <action method="addText"><text>error=alert(1)&gt;</text></action>
+        </block>
+    </reference>';
 
     expect(StoredScriptScanner::findInLayoutXml($cdata))->toBe(['<script>'])
         ->and(StoredScriptScanner::findInLayoutXml($escaped))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInLayoutXml($split))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInLayoutXml($splitWithSpace))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInLayoutXml('<reference name="head"><action method="addJs"><script>x.js</script></action></reference>'))->toBe([]);
 });
 

@@ -17,7 +17,7 @@ use Maho\Db\Adapter\AdapterInterface;
 
 class StoredScriptScanner
 {
-    /** The save-time sanitizer removes the script, so the value was saved without the sanitizer. */
+    /** The save-time sanitizer removes the script. A migration, an import or a direct database write saved the value without it. */
     public const string SEVERITY_ERROR = 'error';
 
     /** The field keeps a script on save. An admin must confirm that it is theirs. */
@@ -71,9 +71,10 @@ class StoredScriptScanner
         $found = [];
         foreach ($document->querySelectorAll('*') as $element) {
             $tag = strtolower($element->localName);
-            if ($tag === 'template') {
+            // The content of an HTML template is not in the tree. In a table, a <td> at its start keeps its attributes
+            if ($tag === 'template' && $element->namespaceURI === 'http://www.w3.org/1999/xhtml') {
                 $labels = $templateDepth < self::MAX_TEMPLATE_DEPTH
-                    ? self::findInHtml($element->innerHTML, $templateDepth + 1)
+                    ? self::findInHtml('<table>' . $element->innerHTML . '</table>', $templateDepth + 1)
                     : ['<template> nested more than ' . self::MAX_TEMPLATE_DEPTH . ' levels'];
                 foreach ($labels as $label) {
                     $found[$label] = true;
@@ -122,20 +123,18 @@ class StoredScriptScanner
             return self::findInHtml($xml);
         }
 
-        $texts = [];
-        $attributes = [];
-        foreach (new \Dom\XPath($document)->query('//text() | //@*') as $node) {
-            if ($node instanceof \Dom\Attr) {
-                $attributes[] = $node->value;
-            } else {
-                $texts[] = (string) $node->textContent;
-            }
-        }
+        $xpath = new \Dom\XPath($document);
+        $join = fn(string $query, string $separator): string => implode($separator, array_map(
+            fn(\Dom\Node $node): string => (string) $node->textContent,
+            iterator_to_array($xpath->query($query)),
+        ));
 
-        // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes
+        // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes.
+        // The text of the elements with no child element leaves out the indentation between the actions.
         return array_values(array_unique([
-            ...self::findInHtml(implode("\n", [...$texts, ...$attributes])),
-            ...self::findInHtml(implode('', $texts)),
+            ...self::findInHtml($join('//text() | //@*', "\n")),
+            ...self::findInHtml($join('//text()', '')),
+            ...self::findInHtml($join('//*[not(*)]/text()', '')),
         ]));
     }
 

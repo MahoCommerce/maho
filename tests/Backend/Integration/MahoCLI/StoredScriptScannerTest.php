@@ -291,7 +291,7 @@ it('fails the CLI check for a script in a sanitized field and not for a script t
             ->and($text)->toContain("{$configTable} #{$configId} ");
 
         $write->insert($blockTable, [
-            'title' => 'Skimmer', 'identifier' => 'stored-script-cli-test', 'is_active' => 1,
+            'title' => 'Skimmer', 'identifier' => '<info>skim</info>', 'is_active' => 1,
             'content' => '<script>x</script>',
             'creation_time' => $now, 'update_time' => $now,
         ]);
@@ -299,7 +299,7 @@ it('fails the CLI check for a script in a sanitized field and not for a script t
 
         [$result, $text] = storedScriptCliCheck();
         expect($result)->toBeFalse()
-            ->and($text)->toContain("cms_block #{$blockId} ");
+            ->and($text)->toContain("cms_block #{$blockId} (<info>skim</info>, content)");
     } finally {
         if ($blockId) {
             $write->delete($blockTable, ['block_id = ?' => $blockId]);
