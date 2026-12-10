@@ -957,6 +957,7 @@
 "The email address is empty.","The email address is empty."
 "The email template has been deleted.","The email template has been deleted."
 "The email template has been saved.","The email template has been saved."
+"The environment variable %s sets this value.","The environment variable %s sets this value."
 "The export file does not exist. A daily cron job deletes the report exports that are older than %d days.","The export file does not exist. A daily cron job deletes the report exports that are older than %d days."
 "The following API role resources are no longer available in the system: %s. You can delete them by %s.","The following API role resources are no longer available in the system: %s. You can delete them by %s."
 "The following role resource(s) are not orphaned: %s","The following role resource(s) are not orphaned: %s"
