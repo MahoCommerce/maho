@@ -72,11 +72,16 @@ it('finds a script in the text of a layout update', function () {
             <action method="addText"><text>error=alert(1)&gt;</text></action>
         </block>
     </reference>';
+    $inertAfterIndentation = '<reference name="footer"><block type="core/text" name="x">
+        <action method="setText"><text>&lt;img src=x</text></action>
+        <action method="addText"><text>on</text></action><action method="addText"><text>error=alert(1)&gt;</text></action>
+    </block></reference>';
 
     expect(StoredScriptScanner::findInLayoutXml($cdata))->toBe(['<script>'])
         ->and(StoredScriptScanner::findInLayoutXml($escaped))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInLayoutXml($split))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInLayoutXml($splitWithSpace))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInLayoutXml($inertAfterIndentation))->toBe([])
         ->and(StoredScriptScanner::findInLayoutXml('<reference name="head"><action method="addJs"><script>x.js</script></action></reference>'))->toBe([]);
 });
 
