@@ -71,6 +71,28 @@ function exportDirectoryFiles(): array
 }
 
 describe('grid export files', function () {
+    it('counts the rows of a report collection without the limit of its page', function () {
+        $makeCollection = function (?int $pageSize): Mage_Sales_Model_Resource_Report_Order_Collection {
+            $collection = Mage::getResourceModel('sales/report_order_collection');
+            $collection->setPeriod('day')->setDateRange('2020-01-01', '2026-12-31');
+            if ($pageSize !== null) {
+                $collection->setPageSize($pageSize)->setCurPage(1);
+            }
+            return $collection->load();
+        };
+
+        expect($makeCollection(1)->getSelectCountSql()->assemble())
+            ->toBe($makeCollection(null)->getSelectCountSql()->assemble());
+    });
+
+    it('puts the number of rows in the name of the export file', function (string $method, string $fileName) {
+        [$name, $data] = countryExportGrid()->{$method}($fileName, -1);
+        unlink($data['value']);
+        $count = count(Mage::getResourceModel('directory/country_collection')->getAllIds());
+
+        expect($name)->toStartWith('countries-' . $count . '-');
+    })->with([['getCsvFile', 'countries.csv'], ['getExcelFile', 'countries.xml']]);
+
     it('exports each row of the grid once to the CSV file, not the first grid page again for each export page', function () {
         $file = countryExportGrid()->getCsvFile();
         $lines = file($file['value'], FILE_IGNORE_NEW_LINES);

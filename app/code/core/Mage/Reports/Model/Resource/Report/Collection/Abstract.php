@@ -222,6 +222,8 @@ class Mage_Reports_Model_Resource_Report_Collection_Abstract extends Mage_Core_M
         $this->_renderFilters();
         $select = clone $this->getSelect();
         $select->reset(Maho\Db\Select::ORDER);
+        $select->reset(Maho\Db\Select::LIMIT_COUNT);
+        $select->reset(Maho\Db\Select::LIMIT_OFFSET);
         return $this->getConnection()->select()->from($select, 'COUNT(*)');
     }
 
