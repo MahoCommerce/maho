@@ -198,7 +198,7 @@ class Element extends SimpleXMLElement
 
         if ($attributes = $this->attributes()) {
             foreach ($attributes as $key => $value) {
-                $out .= ' ' . $key . '="' . str_replace('"', '\"', (string) $value) . '"';
+                $out .= ' ' . $key . '="' . $this->xmlentities($value) . '"';
             }
         }
 
