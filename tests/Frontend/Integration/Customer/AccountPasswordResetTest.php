@@ -52,6 +52,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
+    $_GET = [];
     // The customer session outlives the test; a leftover token breaks later reset link tests
     Mage::getSingleton('customer/session')
         ->unsetData(Mage_Customer_AccountController::TOKEN_SESSION_NAME)
@@ -119,6 +120,7 @@ it('renews the session id and the form key when the reset link is opened', funct
     $sessionId = Mage::registry(Mage_Core_Model_Session_Abstract::REGISTRY_KEY)->getId();
     $formKey = Mage::getSingleton('core/session')->getFormKey();
 
+    $_GET = ['id' => $rpCustomerId, 'token' => $token];
     $request = new Mage_Core_Controller_Request_Http(
         SymfonyRequest::create('/customer/account/resetPassword', 'GET', ['id' => $rpCustomerId, 'token' => $token]),
     );
