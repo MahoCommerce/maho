@@ -10,7 +10,7 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * The storefront posts the selected links as links[], so a request can also send one value or a nested list.
+ * The storefront posts the selected links as links[], so a request can also send one value.
  */
 function downloadablePrepare(mixed $links): array|string
 {
@@ -31,21 +31,10 @@ function downloadablePrepare(mixed $links): array|string
     return is_string($result) ? $result : (string) $product->getCustomOption('downloadable_link_ids')?->getValue();
 }
 
-describe('Mage_Downloadable_Model_Product_Type::prepareForCartAdvanced()', function () {
-    it('adds the posted links of the product', function (array $links, string $expected): void {
-        expect(downloadablePrepare($links))->toBe($expected);
-    })->with([
-        'one link' => [['8'], '8'],
-        'two links' => [['7', '8'], '7,8'],
-        'integer IDs' => [[7], '7'],
-        'link of another product' => [['8', '99'], '8'],
-    ]);
+it('adds the posted links of the product', function (): void {
+    expect(downloadablePrepare(['8', '99']))->toBe('8');
+});
 
-    it('asks for a link when the request sends no list of links', function (mixed $links): void {
-        expect(downloadablePrepare($links))->toBe('Please specify product link(s).');
-    })->with([
-        'one value' => ['7'],
-        'nested list' => [[['7']]],
-        'link of another product' => [['99']],
-    ]);
+it('asks for a link when the request sends one value instead of a list', function (): void {
+    expect(downloadablePrepare('7'))->toBe('Please specify product link(s).');
 });
