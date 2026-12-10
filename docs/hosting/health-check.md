@@ -55,8 +55,8 @@ in the table does not go through that save. The check finds `<script>`, `<iframe
 
 | Where | Result | Fix |
 |---|---|---|
-| A field that the save sanitizes | Error: a save removes this script, so something wrote it past the sanitizer | Remove the script, or open and save the record |
-| A field that keeps scripts on save: configuration values (such as **Miscellaneous Scripts** and **Miscellaneous HTML**), widget parameters, layout updates, catalog attributes that allow HTML without the WYSIWYG editor | Warning | Make sure that you added each script. A script that you do not know can be a card skimmer |
+| A field that the save sanitizes | Error: a save removes this script, so the value was saved without the sanitizer | Remove the script, or open and save the record |
+| A field that keeps scripts on save: configuration values (such as **Miscellaneous Scripts** and **Miscellaneous HTML**), widget parameters, layout updates, the HTML value of custom variables, catalog attributes that allow HTML without the WYSIWYG editor | Warning | Make sure that you added each script. A script that you do not know can be a card skimmer |
 
 The catalog can hold millions of values, so the CLI scans it only with `--check-catalog-scripts`. The
 admin page does not scan the catalog.
@@ -164,5 +164,5 @@ Keep `--check-zero-dates` out of the scheduled run on a large store: it scans ev
 every table.
 
 A script in a field that the save sanitizes makes the run fail, so a daily run tells you when a script
-gets into the database past the admin. A script in a field that keeps scripts is only a warning, and
+gets into the database without a save in the admin. A script in a field that keeps scripts is only a warning, and
 does not change the exit code.

@@ -32,6 +32,11 @@ it('finds a script in HTML, whatever the case or the encoding', function (string
     'javascript url with a literal carriage return' => ["<a href=\"javas\rcript:alert(1)\">x</a>", ['javascript: in href on <a>']],
     'handler on a body tag in the content' => ['<p>x</p><body onload=alert(1)>', ['onload on <body>']],
     'javascript url in xlink' => ['<svg><a xlink:href="javascript:alert(1)"><text>x</text></a></svg>', ['javascript: in xlink:href on <a>']],
+    'javascript url that an svg animation sets' => ['<svg><a><set attributeName="href" to="javascript:alert(1)"/><text>x</text></a></svg>', ['javascript: in to on <set>']],
+    'javascript url in the list of an svg animation' => ['<svg><a><animate attributeName="href" values="#a;javascript:alert(1)"/><text>x</text></a></svg>', ['javascript: in values on <animate>']],
+    'handler after a closing noscript tag in an attribute' => ['<noscript><p title="</noscript><img src=x onerror=alert(1)>"></noscript>', ['onerror on <img>']],
+    'handler in a declarative shadow root' => ['<div><template shadowrootmode="open"><img src=x onerror=alert(1)></template></div>', ['onerror on <img>']],
+    'handler in templates nested too deep' => [str_repeat('<template>', 6000) . '<img src=x onerror=1>' . str_repeat('</template>', 6000), ['<template> nested more than 10 levels']],
 ]);
 
 it('finds nothing in content without a script', function (?string $html) {
@@ -42,6 +47,8 @@ it('finds nothing in content without a script', function (?string $html) {
     'ordinary markup' => ['<p class="lead">A <b>description</b>&nbsp;&#39;quoted&#39; <a href="/sale">sale</a></p>'],
     'attribute that only contains "on"' => ['<div data-on-click="x" content="y">ok</div>'],
     'http url' => ['<a href="https://example.com/javascript:guide">guide</a>'],
+    'image inside noscript' => ['<noscript><img src="https://px.example/p.gif"></noscript>'],
+    'svg animation with plain values' => ['<svg><animateTransform attributeName="transform" values="0;90"/></svg>'],
 ]);
 
 it('finds a script in the text of a layout update', function () {
@@ -49,8 +56,12 @@ it('finds a script in the text of a layout update', function () {
         . '<text><![CDATA[<script src="//evil.example"></script>]]></text></action></block></reference>';
     $escaped = '<reference name="footer"><action method="setText"><text>&lt;img src=x onerror=alert(1)&gt;</text></action></reference>';
 
+    $split = '<reference name="footer"><block type="core/text" name="x"><action method="setText"><text>&lt;img src=x on</text></action>'
+        . '<action method="addText"><text>error=alert(1)&gt;</text></action></block></reference>';
+
     expect(StoredScriptScanner::findInLayoutXml($cdata))->toBe(['<script>'])
         ->and(StoredScriptScanner::findInLayoutXml($escaped))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInLayoutXml($split))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInLayoutXml('<reference name="head"><action method="addJs"><script>x.js</script></action></reference>'))->toBe([]);
 });
 

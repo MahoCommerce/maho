@@ -17,7 +17,7 @@ use Maho\Db\Adapter\AdapterInterface;
 
 class StoredScriptScanner
 {
-    /** The save-time sanitizer removes the script, so something wrote the value past it. */
+    /** The save-time sanitizer removes the script, so the value was saved without the sanitizer. */
     public const string SEVERITY_ERROR = 'error';
 
     /** The field keeps a script on save. An admin must confirm that it is theirs. */
@@ -29,12 +29,11 @@ class StoredScriptScanner
 
     public const int BATCH_SIZE = 1000;
 
-    /**
-     * A value that matches neither pattern cannot hold a finding, so it skips the HTML parser. Keep the
-     * element names equal to SCRIPT_ELEMENTS.
-     */
-    private const string CANDIDATE_PATTERN = '/<(?:script|iframe|frame|object|embed|applet|base|meta|link)\b'
-        . '|[\s\/"\']on[a-z]+\s*=/i';
+    /** Each level parses the content of the template again, so a deeper value is a finding of its own. */
+    public const int MAX_TEMPLATE_DEPTH = 10;
+
+    /** A value that matches no candidate pattern cannot hold a finding, so it skips the HTML parser. */
+    private const string CANDIDATE_HANDLER_PATTERN = '[\s\/"\']on[a-z]+\s*=';
 
     /**
      * Applies to the value without control characters and spaces, which the browser removes from a URL.
@@ -47,15 +46,18 @@ class StoredScriptScanner
      *
      * @return list<string> labels such as `<script>`, `onclick on <a>` or `javascript: in href on <a>`
      */
-    public static function findInHtml(?string $html): array
+    public static function findInHtml(?string $html, int $templateDepth = 0): array
     {
         $html = (string) $html;
         if (!str_contains($html, '<')
-            || (!preg_match(self::CANDIDATE_PATTERN, $html)
+            || (!preg_match('/<(?:' . implode('|', self::SCRIPT_ELEMENTS) . ')\b|' . self::CANDIDATE_HANDLER_PATTERN . '/i', $html)
                 && !preg_match(self::CANDIDATE_URL_PATTERN, (string) preg_replace('/[\x00-\x20]+/', '', $html)))
         ) {
             return [];
         }
+
+        // A browser with scripts on reads the content of a noscript element as text, as it reads xmp
+        $html = (string) preg_replace('/<(\/?)noscript\b/i', '<$1xmp', $html);
 
         // A whole document, not a fragment: the browser moves the attributes of a <body> or an <html> tag in
         // the content to the tags of the page, and a fragment parse drops them
@@ -65,9 +67,18 @@ class StoredScriptScanner
             'UTF-8',
         );
 
+        $animationElements = array_map(strtolower(...), \Maho\Security\SvgAllowlist::ANIMATION_ELEMENTS);
         $found = [];
         foreach ($document->querySelectorAll('*') as $element) {
             $tag = strtolower($element->localName);
+            if ($tag === 'template') {
+                $labels = $templateDepth < self::MAX_TEMPLATE_DEPTH
+                    ? self::findInHtml($element->innerHTML, $templateDepth + 1)
+                    : ['<template> nested more than ' . self::MAX_TEMPLATE_DEPTH . ' levels'];
+                foreach ($labels as $label) {
+                    $found[$label] = true;
+                }
+            }
             if (in_array($tag, self::SCRIPT_ELEMENTS, true)) {
                 $found["<{$tag}>"] = true;
                 continue;
@@ -78,6 +89,11 @@ class StoredScriptScanner
                     $found["{$name} on <{$tag}>"] = true;
                 } elseif (in_array($name, self::URL_ATTRIBUTES, true)
                     && preg_match('/^(java|vb)script:/i', (string) preg_replace('/[\x00-\x20]+/', '', $attribute->value), $scheme)
+                ) {
+                    $found[strtolower($scheme[0]) . " in {$name} on <{$tag}>"] = true;
+                } elseif (in_array($tag, $animationElements, true)
+                    && in_array($name, \Mage_Core_Model_Input_Filter_SvgAnimation::VALUE_ATTRIBUTES, true)
+                    && preg_match('/(java|vb)script:/i', (string) preg_replace('/[\x00-\x20]+/', '', $attribute->value), $scheme)
                 ) {
                     $found[strtolower($scheme[0]) . " in {$name} on <{$tag}>"] = true;
                 }
@@ -107,11 +123,20 @@ class StoredScriptScanner
         }
 
         $texts = [];
+        $attributes = [];
         foreach (new \Dom\XPath($document)->query('//text() | //@*') as $node) {
-            $texts[] = (string) $node->textContent;
+            if ($node instanceof \Dom\Attr) {
+                $attributes[] = $node->value;
+            } else {
+                $texts[] = (string) $node->textContent;
+            }
         }
 
-        return self::findInHtml(implode("\n", $texts));
+        // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes
+        return array_values(array_unique([
+            ...self::findInHtml(implode("\n", [...$texts, ...$attributes])),
+            ...self::findInHtml(implode('', $texts)),
+        ]));
     }
 
     /**
@@ -167,6 +192,7 @@ class StoredScriptScanner
             // JSON can escape "<" as \u003c, so every row is read. A store has few widgets.
             ['widget_instance', 'instance_id', 'title', 'widget_parameters', self::SEVERITY_WARNING, self::findInJson(...), null, false],
             ['core_layout_update', 'layout_update_id', 'handle', 'xml', self::SEVERITY_WARNING, $layout, null, true],
+            ['core_variable_value', 'value_id', 'variable_id', 'html_value', self::SEVERITY_WARNING, $html, null, true],
         ];
 
         foreach ($sources as [$table, $idColumn, $nameColumn, $column, $severity, $finder, $condition, $needsBracket]) {

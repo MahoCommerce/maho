@@ -14,6 +14,7 @@ use Mage;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Question\ConfirmationQuestion;
@@ -61,6 +62,9 @@ class HealthCheck extends BaseMahoCommand
 
     /** Blowfish, the cipher module-mcrypt-compat defaults to, takes no longer key. */
     private const int MCRYPT_MAX_KEY_LENGTH = 56;
+
+    private const string CATALOG_SCRIPTS_NOTE = 'The catalog was not scanned. Run ./maho health-check --check-catalog-scripts '
+        . 'to scan it (slow on large catalogs).';
 
     /**
      * Mapping of deprecated Varien_ classes to their Maho\ replacements
@@ -916,7 +920,7 @@ class HealthCheck extends BaseMahoCommand
     {
         $parts = [];
         foreach ([
-            \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR => '%d value(s) hold a script that a save removes, so something wrote them past the sanitizer: %s%s. Remove the script, or open and save each record.',
+            \MahoCLI\Helper\StoredScriptScanner::SEVERITY_ERROR => '%d value(s) hold a script that a save removes, so they were saved without the sanitizer: %s%s. Remove the script, or open and save each record.',
             \MahoCLI\Helper\StoredScriptScanner::SEVERITY_WARNING => '%d value(s) hold a script in a field that keeps it on save. Make sure that you added each one: %s%s.',
         ] as $severity => $format) {
             $records = array_column(array_filter($findings, fn(array $f) => $f['severity'] === $severity), 'record');
@@ -1465,7 +1469,7 @@ class HealthCheck extends BaseMahoCommand
                     $severities !== [] => 'warning',
                     default => 'ok',
                 },
-                'details' => $scripts === [] ? '' : self::formatStoredScriptSummary($scripts),
+                'details' => trim(self::formatStoredScriptSummary($scripts) . ' ' . self::CATALOG_SCRIPTS_NOTE),
             ];
         } catch (\Throwable) {
             $checks[] = [
@@ -2253,16 +2257,15 @@ class HealthCheck extends BaseMahoCommand
             $findings = \MahoCLI\Helper\StoredScriptScanner::scan($includeCatalog);
         } catch (\Throwable $e) {
             $output->writeln('');
-            $output->writeln('<error>Error: unable to check the stored content for scripts: ' . $e->getMessage() . '</error>');
+            $output->writeln('<error>Error: unable to check the stored content for scripts: ' . OutputFormatter::escape($e->getMessage()) . '</error>');
             $output->writeln('');
             return false;
         }
 
-        $catalogNote = '(catalog not scanned; add --check-catalog-scripts to scan it, slow on large catalogs)';
         if ($findings === []) {
             $output->writeln('<info>OK</info>');
             if (!$includeCatalog) {
-                $output->writeln($catalogNote);
+                $output->writeln(self::CATALOG_SCRIPTS_NOTE);
             }
             return true;
         }
@@ -2274,22 +2277,22 @@ class HealthCheck extends BaseMahoCommand
         if ($errors !== []) {
             $output->writeln(sprintf('<error>Error: %d stored value(s) hold a script that a save removes:</error>', count($errors)));
             foreach ($errors as $finding) {
-                $output->writeln('- ' . $finding['record'] . ': ' . implode(', ', $finding['found']));
+                $output->writeln(OutputFormatter::escape('- ' . $finding['record'] . ': ' . implode(', ', $finding['found'])));
             }
-            $output->writeln('Something wrote these values past the save-time sanitizer, such as a migration,');
-            $output->writeln('an import or a direct database write. Remove the script, or open and save each record.');
+            $output->writeln('A migration, an import or a direct database write saved these values without the sanitizer.');
+            $output->writeln('Remove the script, or open and save each record.');
             $output->writeln('');
         }
         if ($warnings !== []) {
             $output->writeln(sprintf('<comment>Warning: %d stored value(s) hold a script in a field that keeps it on save:</comment>', count($warnings)));
             foreach ($warnings as $finding) {
-                $output->writeln('- ' . $finding['record'] . ': ' . implode(', ', $finding['found']));
+                $output->writeln(OutputFormatter::escape('- ' . $finding['record'] . ': ' . implode(', ', $finding['found'])));
             }
             $output->writeln('Make sure that you added each one. A script that you do not know can be a card skimmer.');
             $output->writeln('');
         }
         if (!$includeCatalog) {
-            $output->writeln($catalogNote);
+            $output->writeln(self::CATALOG_SCRIPTS_NOTE);
             $output->writeln('');
         }
 
