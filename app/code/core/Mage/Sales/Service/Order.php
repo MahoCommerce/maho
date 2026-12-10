@@ -271,32 +271,25 @@ class Mage_Sales_Service_Order
 
     /**
      * Tell if the payment method of $quote is still available for it. The cart can change after the selection of
-     * the method, so the selection is not enough. The method must allow the channel of $actor: the admin for Staff,
-     * the checkout for Customer. A cart with a total of zero collects no payment, and a module such as the gift card
-     * then leaves only the method "free" available, so the other checks do not apply to it. The Minimum and Maximum
-     * Order Total of the method apply to a Customer only: staff can place an order outside them.
+     * the method, so the selection is not enough. The method must pass the checks of $actor, see
+     * Mage_Checkout_Service_Cart::getPaymentChecks(): the admin channel for Staff, the checkout channel for Customer.
+     * A cart with a total of zero collects no payment, and a module such as the gift card then leaves only the
+     * method "free" available, so only the channel applies to it.
      */
     private function isPaymentMethodAvailable(\Mage_Sales_Model_Quote $quote, Actor $actor): bool
     {
         $method = $quote->getPayment()->getMethodInstance();
         $method->setStore($quote->getStoreId());
-        $channel = $actor === Actor::Staff
-            ? Mage_Payment_Model_Method_Abstract::CHECK_USE_INTERNAL
-            : Mage_Payment_Model_Method_Abstract::CHECK_USE_CHECKOUT;
+        $checks = $this->getCartService()->getPaymentChecks($actor);
+        $channel = $checks & (Mage_Payment_Model_Method_Abstract::CHECK_USE_INTERNAL | Mage_Payment_Model_Method_Abstract::CHECK_USE_CHECKOUT);
         if (!$method->isApplicableToQuote($quote, $channel)) {
             return false;
         }
         if ((float) $quote->getBaseGrandTotal() <= 0.0) {
             return true;
         }
-        if (!$method->isAvailable($quote)) {
-            return false;
-        }
 
-        return $actor === Actor::Staff || $method->isApplicableToQuote(
-            $quote,
-            Mage_Payment_Model_Method_Abstract::CHECK_ORDER_TOTAL_MIN_MAX | Mage_Payment_Model_Method_Abstract::CHECK_ZERO_TOTAL,
-        );
+        return $method->isAvailable($quote) && $method->isApplicableToQuote($quote, $checks);
     }
 
     /**

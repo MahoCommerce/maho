@@ -251,12 +251,8 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
     }
 
     /**
-     * Start a totals collection of $address. Forget the rule results of an earlier collection, so that the rules
-     * see the quote as it is now, for example after a change of the payment method in the same request.
-     * Remove the rule IDs and the discount labels that the earlier collection gave to $address. The quote keeps
-     * the rule IDs of its other addresses only.
-     * The free shipping collector calls this method, because it is the first collector that uses the rules.
-     * The discount collector then uses the same rule results.
+     * Clear the cached rule results, the applied rule IDs and the discount labels of $address, so that the rules
+     * see the quote as it is now. The quote keeps the rule IDs of its other addresses only.
      */
     public function resetAddressValidation(Mage_Sales_Model_Quote_Address $address): static
     {

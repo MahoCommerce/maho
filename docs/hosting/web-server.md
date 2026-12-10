@@ -31,7 +31,8 @@ Every configuration must apply these rules:
   file and returns it.
 - Deny access to `/media/customer/`, `/media/customer_address/`, `/media/downloadable/`,
   `/media/custom_options/` and `/media/import/`. These folders hold the files that customers upload,
-  the files that customers buy and the files that imports read.
+  the files that customers buy and the files that imports read. These rules protect a folder on the
+  local disk only. When the `media` storage is a remote bucket, set the access rules of the bucket.
 - Deny access to hidden files. Allow two exceptions: `/.well-known/`, which is a registered path
   prefix and not a hidden file, and `/.thumbs/`, which holds the thumbnails of the admin media
   browser.
@@ -211,7 +212,7 @@ server {
     }
     # ---- End API routing ----
 
-    # Customer uploads, purchased files and import files. Maho serves them through PHP only.
+    # Customer uploads, purchased files and import files. The web server must not serve them.
     location ~ ^/media/(customer|customer_address|downloadable|custom_options|import)/ {
         deny all;
     }
@@ -329,7 +330,7 @@ Caddy reads a snippet only before its first `import`, so keep the snippet at the
     }
     respond @private 404
 
-    # Customer uploads, purchased files and import files. Maho serves them through PHP only.
+    # Customer uploads, purchased files and import files. The web server must not serve them.
     @private_media path /media/customer/* /media/customer_address/* /media/downloadable/* /media/custom_options/* /media/import/*
     respond @private_media 404
 
