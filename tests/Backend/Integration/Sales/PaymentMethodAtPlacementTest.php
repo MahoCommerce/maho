@@ -37,12 +37,10 @@ beforeEach(function () {
 afterEach(function () {
     $this->quote->delete();
     Mage::app()->getStore(1)->setConfig('payment/checkmo/max_order_total', null);
-    Mage::app()->getStore(1)->setConfig('payment/checkmo/allowspecific', null);
-    Mage::app()->getStore(1)->setConfig('payment/checkmo/specificcountry', null);
 });
 
 it('refuses an admin order with a payment method that does not allow admin orders', function () {
-    $method = $this->createPartialMock(Mage_Payment_Model_Method_Checkmoney::class, ['canUseInternal']);
+    $method = $this->createPartialMock(Mage_Payment_Model_Method_Checkmo::class, ['canUseInternal']);
     $method->method('canUseInternal')->willReturn(false);
     $method->setInfoInstance($this->quote->getPayment());
     $this->quote->getPayment()->setMethodInstance($method);
@@ -52,7 +50,7 @@ it('refuses an admin order with a payment method that does not allow admin order
 });
 
 it('refuses a customer order with a payment method that does not allow the checkout', function () {
-    $method = $this->createPartialMock(Mage_Payment_Model_Method_Checkmoney::class, ['canUseCheckout']);
+    $method = $this->createPartialMock(Mage_Payment_Model_Method_Checkmo::class, ['canUseCheckout']);
     $method->method('canUseCheckout')->willReturn(false);
     $method->setInfoInstance($this->quote->getPayment());
     $this->quote->getPayment()->setMethodInstance($method);
@@ -68,13 +66,5 @@ it('refuses a customer order and an admin order above the Maximum Order Total of
 
     expect((float) $this->quote->getBaseGrandTotal())->toBeGreaterThan(1.0)
         ->and(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Customer))->toContain('payment_method')
-        ->and(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Staff))->toContain('payment_method');
-});
-
-it('refuses an order with a payment method that does not allow the billing country, for a customer and for staff', function () {
-    Mage::app()->getStore(1)->setConfig('payment/checkmo/allowspecific', '1');
-    Mage::app()->getStore(1)->setConfig('payment/checkmo/specificcountry', 'ZZ');
-
-    expect(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Customer))->toContain('payment_method')
         ->and(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Staff))->toContain('payment_method');
 });

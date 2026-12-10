@@ -271,10 +271,11 @@ class Mage_Sales_Service_Order
 
     /**
      * Tell if the payment method of $quote is still available for it. The cart can change after the selection of
-     * the method, so the selection is not enough. The method must pass the checks of $actor, see
-     * Mage_Checkout_Service_Cart::getPaymentChecks(): the admin channel for Staff, the checkout channel for Customer.
-     * A cart with a total of zero collects no payment, and a module such as the gift card then leaves only the
-     * method "free" available, so only the channel applies to it.
+     * the method, so the selection is not enough. The method must allow the channel of $actor, see
+     * Mage_Checkout_Service_Cart::getPaymentChecks(): the admin for Staff, the checkout for Customer. The Minimum
+     * and Maximum Order Total of the method apply to both. The country and the currency do not: a buyer can pay a
+     * PayPal order before the check. A cart with a total of zero collects no payment, and a module such as the gift
+     * card then leaves only the method "free" available, so only the channel applies to it.
      */
     private function isPaymentMethodAvailable(\Mage_Sales_Model_Quote $quote, Actor $actor): bool
     {
@@ -289,7 +290,8 @@ class Mage_Sales_Service_Order
             return true;
         }
 
-        return $method->isAvailable($quote) && $method->isApplicableToQuote($quote, $checks);
+        return $method->isAvailable($quote)
+            && $method->isApplicableToQuote($quote, Mage_Payment_Model_Method_Abstract::CHECK_ORDER_TOTAL_MIN_MAX | Mage_Payment_Model_Method_Abstract::CHECK_ZERO_TOTAL);
     }
 
     /**
