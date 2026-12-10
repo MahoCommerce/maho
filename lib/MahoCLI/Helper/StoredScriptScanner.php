@@ -130,10 +130,11 @@ class StoredScriptScanner
         ));
 
         // Mage_Core_Block_Text::addText() joins its pieces with no separator, so one tag can span two text nodes.
-        // The layout reads an argument as text only when no child element without a prefix is in it, as this query does.
+        // SimpleXML children() skips an element with a declared prefix, so the layout reads the text of an argument around it
+        $counted = 'namespace-uri() = "" or not(contains(name(), ":"))';
         return array_values(array_unique([
             ...self::findInHtml($join('//text() | //@*', "\n")),
-            ...self::findInHtml($join('//*[not(*[not(contains(name(), ":"))])]/text()', '')),
+            ...self::findInHtml($join("//*[{$counted}][not(*[{$counted}])][not(ancestor::*[not({$counted})])]/text()", '')),
         ]));
     }
 

@@ -74,6 +74,9 @@ it('finds a script in the text of a layout update', function () {
     </reference>';
     $splitByPrefixedElement = '<reference name="content"><block type="core/text" name="x"><action method="addText">'
         . '<text>&lt;img src=x on<x:a xmlns:x="urn:x"/>error=alert(1)&gt;</text></action></block></reference>';
+    $splitByPrefixedText = str_replace('<x:a xmlns:x="urn:x"/>', '<x:a xmlns:x="urn:x">&gt;</x:a>', $splitByPrefixedElement);
+    $leafInPrefixedElement = str_replace('on<x:a xmlns:x="urn:x"/>error', 'o<x:a xmlns:x="urn:x"><b> </b></x:a>nerror', $splitByPrefixedElement);
+    $undeclaredPrefix = str_replace('<x:a xmlns:x="urn:x"/>', '<x:a/>', $splitByPrefixedElement);
     $inertAfterIndentation = '<reference name="footer"><block type="core/text" name="x">
         <action method="setText"><text>&lt;img src=x</text></action>
         <action method="addText"><text>on</text></action><action method="addText"><text>error=alert(1)&gt;</text></action>
@@ -84,6 +87,9 @@ it('finds a script in the text of a layout update', function () {
         ->and(StoredScriptScanner::findInLayoutXml($split))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInLayoutXml($splitWithSpace))->toBe(['onerror on <img>'])
         ->and(StoredScriptScanner::findInLayoutXml($splitByPrefixedElement))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInLayoutXml($splitByPrefixedText))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInLayoutXml($leafInPrefixedElement))->toBe(['onerror on <img>'])
+        ->and(StoredScriptScanner::findInLayoutXml($undeclaredPrefix))->toBe([])
         ->and(StoredScriptScanner::findInLayoutXml($inertAfterIndentation))->toBe([])
         ->and(StoredScriptScanner::findInLayoutXml('<reference name="head"><action method="addJs"><script>x.js</script></action></reference>'))->toBe([]);
 });
