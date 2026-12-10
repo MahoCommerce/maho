@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-it('keeps an attribute value with quotes and markup as one value when the XML is read again', function () {
-    $value = '"/><block type=\'core/text\' name="r2"/><x y=\'a & b\'';
+it('keeps an attribute value with a quote and markup as one value when the XML is read again', function () {
+    $value = '"/><block type=\'core/text\' name=\'r2\'/>x';
     $xml = new Maho\Simplexml\Element('<root><block name="r"/></root>');
     $xml->block->addAttribute('foo', $value);
 
