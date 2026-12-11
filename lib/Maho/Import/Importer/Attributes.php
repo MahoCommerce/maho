@@ -278,7 +278,7 @@ class Attributes extends AbstractImporter
                 $this->requireValue($file, $line, $row, 'label_admin');
             }
             $swatch = $row['swatch'] ?? '';
-            if ($swatch !== '' && !preg_match('/^#[0-9a-fA-F]{6}$/', $swatch)) {
+            if ($swatch !== '' && !Mage::helper('core')->isValidHexColor($swatch)) {
                 $this->fail($file, $line, "swatch '$swatch' must be a hex color like #ff0000");
             }
         }
@@ -331,7 +331,7 @@ class Attributes extends AbstractImporter
                 $payload['order'][$key] ??= $lastOrder + 1;
                 $lastOrder = max($lastOrder, $payload['order'][$key]);
                 if (($row['swatch'] ?? '') !== '') {
-                    $payload['swatch'][$key] = strtolower($row['swatch']);
+                    $payload['swatch'][$key] = $row['swatch'];
                 }
             }
             if ($payload['swatch'] !== [] && !Mage::helper('core')->isModuleEnabled('Mage_ConfigurableSwatches')) {

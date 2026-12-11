@@ -1738,7 +1738,7 @@ class Mage_Catalog_Model_Product extends Mage_Catalog_Model_Abstract
      *
      * @param   string $code    Option code
      * @param   mixed  $value   Value of the option
-     * @param   int    $product Product ID
+     * @param   Mage_Catalog_Model_Product|null $product
      * @return  $this
      */
     public function addCustomOption($code, $value, $product = null)

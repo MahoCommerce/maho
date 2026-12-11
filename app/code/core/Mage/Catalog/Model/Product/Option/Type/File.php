@@ -810,7 +810,7 @@ class Mage_Catalog_Model_Product_Option_Type_File extends Mage_Catalog_Model_Pro
 
         // Deny web access to the local folder. A bucket uses its own visibility.
         if ($mount->isLocal() && !$mount->fileExists('.htaccess')) {
-            $mount->write('.htaccess', "Order deny,allow\nDeny from all");
+            $mount->write('.htaccess', "Require all denied\n");
         }
     }
 

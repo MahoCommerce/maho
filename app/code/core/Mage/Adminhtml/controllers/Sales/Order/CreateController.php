@@ -270,7 +270,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
             $this->_getOrderCreateModel()->moveQuoteItem($moveItemId, $moveTo);
         }
 
-        if ($paymentData = $this->getRequest()->getPost('payment')) {
+        if ($paymentData = $this->getPostedPaymentData()) {
             $this->_getOrderCreateModel()->getQuote()->getPayment()->addData($paymentData);
         }
 
@@ -284,7 +284,7 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
         $this->_getOrderCreateModel()
             ->saveQuote();
 
-        if ($paymentData = $this->getRequest()->getPost('payment')) {
+        if ($paymentData = $this->getPostedPaymentData()) {
             $this->_getOrderCreateModel()->getQuote()->getPayment()->addData($paymentData);
         }
 
@@ -505,10 +505,8 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
             }
 
             $this->_processActionData('save');
-            $paymentData = $this->getRequest()->getPost('payment');
+            $paymentData = $this->getPostedPaymentData();
             if ($paymentData) {
-                // A client must not choose its own checks mask
-                unset($paymentData['checks']);
                 $this->_getOrderCreateModel()->setPaymentData($paymentData);
                 $this->_getOrderCreateModel()->getQuote()->getPayment()->addData($paymentData);
             }
@@ -610,6 +608,23 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
             default => 'sales/order/actions',
         };
         return $aclResource;
+    }
+
+    /**
+     * Return the posted payment form without the checks mask and without the keys that only the code may set, such as
+     * the IDs that link the quote payment to its row and its quote.
+     *
+     * @return array<string, mixed>
+     */
+    private function getPostedPaymentData(): array
+    {
+        /** @var array<string, mixed>|string|null $data */
+        $data = $this->getRequest()->getPost('payment');
+        if (!is_array($data)) {
+            return [];
+        }
+
+        return array_diff_key($data, array_flip(['checks', ...Mage_Checkout_Service_Cart::PAYMENT_RESERVED_KEYS]));
     }
 
     /**
