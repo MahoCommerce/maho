@@ -17,7 +17,11 @@ uses(Tests\MahoBackendTestCase::class);
  */
 it('loads the new accounts report without a PHP error', function () {
     $errors = [];
-    set_error_handler(function (int $level, string $message) use (&$errors): bool {
+    set_error_handler(function (int $level, string $message, string $file) use (&$errors): bool {
+        // mageCoreErrorHandler() also ignores this warning of the cache (#269)
+        if (str_contains($message, 'symlink(): File exists') && str_contains($file, 'FilesystemTagAwareAdapter.php')) {
+            return true;
+        }
         $errors[] = $message;
         return true;
     });
