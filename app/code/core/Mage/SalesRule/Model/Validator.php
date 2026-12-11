@@ -20,9 +20,9 @@ declare(strict_types=1);
 class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
 {
     /**
-     * Rule source collection
+     * Rule collections by website, customer group and coupon code
      *
-     * @var Mage_SalesRule_Model_Resource_Rule_Collection
+     * @var array<string, Mage_SalesRule_Model_Resource_Rule_Collection>|null
      */
     protected $_rules;
 
@@ -271,7 +271,7 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
      */
     public function resetAddressValidation(Mage_Sales_Model_Quote_Address $address): static
     {
-        foreach ($this->_rules as $rules) {
+        foreach ($this->_rules ?? [] as $rules) {
             foreach ($rules as $rule) {
                 /** @var Mage_SalesRule_Model_Rule $rule */
                 $rule->unsIsValidForAddress($address);

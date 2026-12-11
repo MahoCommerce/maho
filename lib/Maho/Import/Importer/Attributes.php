@@ -331,12 +331,7 @@ class Attributes extends AbstractImporter
                 $payload['order'][$key] ??= $lastOrder + 1;
                 $lastOrder = max($lastOrder, $payload['order'][$key]);
                 if (($row['swatch'] ?? '') !== '') {
-<<<<<<< HEAD
-                    $payload['swatch'][$key] = strtolower($row['swatch']);
-=======
-                    $changes[$key]['swatch'] = $row['swatch'];
-                    $hasSwatches = true;
->>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
+                    $payload['swatch'][$key] = $row['swatch'];
                 }
             }
             if ($payload['swatch'] !== [] && !Mage::helper('core')->isModuleEnabled('Mage_ConfigurableSwatches')) {

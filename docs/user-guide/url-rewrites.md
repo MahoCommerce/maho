@@ -107,15 +107,10 @@ for old URL keys have the type **Custom**.
 A custom rewrite takes its request path. If a product later needs the same URL, the product gets a
 URL with a number (see [Why a URL is not the one you chose](#why-a-url-is-not-the-one-you-chose)).
 
-<<<<<<< HEAD
-=======
-A request path must be unique in its store view. The store refuses a rewrite whose request path
-another rewrite of the store view already has. The store also refuses a request path with a space,
-a quote (`"` or `'`), `<`, `>`, a backslash, a backtick, `#`, two slashes together or an HTML
-character reference such as `&#39;` or `&amp;`. A `&` alone is allowed. The REST API
-(`/url-rewrites`) checks the same rules, and it cannot change or delete a **System** rewrite.
+The store refuses a request path with a space, a quote (`"` or `'`), `<`, `>`, a backslash, a
+backtick, `#`, two slashes together or an HTML character reference such as `&#39;` or `&amp;`. A
+`&` alone is allowed. The REST API (`/url-rewrites`) checks the same rules.
 
->>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
 ## URL keys per store view
 
 The **URL Key** has the scope **[STORE VIEW]**. Each store view can have its own URL key for the

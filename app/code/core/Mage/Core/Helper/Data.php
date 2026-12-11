@@ -8,12 +8,7 @@
  * @package Mage_Core
  */
 
-<<<<<<< HEAD
-=======
-declare(strict_types=1);
-
 use Symfony\Component\HttpFoundation\IpUtils;
->>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Transport\TransportInterface;
 use Symfony\Component\Mime\MimeTypes;

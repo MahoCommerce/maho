@@ -13,12 +13,8 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
     /**
      * Validation error constants
      */
-<<<<<<< HEAD
     public const VERR_MANYSLASHES = 1; // Too many slashes in a row of request path, e.g. '///foo//'
     public const VERR_ANCHOR = 2;      // Anchor is not supported in request path, e.g. 'foo#bar'
-=======
-    public const int VERR_MANYSLASHES = 1; // Too many slashes in a row of request path, e.g. '///foo//'
-    public const int VERR_ANCHOR = 2;      // Anchor is not supported in request path, e.g. 'foo#bar'
     public const int VERR_CHARACTERS = 3;  // Character not allowed in request path, e.g. 'foo"bar' or 'foo&#39;bar'
 
     /**
@@ -27,7 +23,6 @@ class Mage_Core_Helper_Url_Rewrite extends Mage_Core_Helper_Abstract
      * A bare & stays allowed.
      */
     private const string INVALID_CHARACTERS_PATTERN = '/[\x00-\x20\x7F"\'<>\\\\`]|&(?:#|[a-z][a-z0-9]*;)/i';
->>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
 
     /**
      * Allowed request path length

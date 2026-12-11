@@ -15,13 +15,13 @@ function devAllowedFor(string $allowedIps, string|false $remoteAddr, string $htt
         public function __construct(private readonly string|false $remoteAddr, private readonly string $httpHost) {}
 
         #[\Override]
-        public function getRemoteAddr(bool $ipToLong = false): string|false
+        public function getRemoteAddr($ipToLong = false): string|false
         {
             return $this->remoteAddr;
         }
 
         #[\Override]
-        public function getHttpHost(bool $clean = true): string
+        public function getHttpHost($clean = true): string
         {
             return $this->httpHost;
         }

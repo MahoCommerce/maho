@@ -1690,7 +1690,7 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             if (!$method) {
                 $this->_errors[] = Mage::helper('adminhtml')->__('Payment method instance is not available.');
             } else {
-                if (!$method->isAvailable($this->getQuote())) {
+                if (!$method->isAvailable($this->getQuote()) || !$this->isPaymentMethodApplicable($method)) {
                     $this->_errors[] = Mage::helper('adminhtml')->__('Payment method is not available.');
                 } else {
                     try {
@@ -1709,6 +1709,20 @@ class Mage_Adminhtml_Model_Sales_Order_Create extends \Maho\DataObject implement
             Mage::throwException('');
         }
         return $this;
+    }
+
+    /**
+     * Tell if $method allows admin orders and the total of the quote. The admin can save a method on the quote
+     * without the checks of a selection. A quote with a total of zero collects no payment, so only the channel applies.
+     */
+    private function isPaymentMethodApplicable(Mage_Payment_Model_Method_Abstract $method): bool
+    {
+        $quote = $this->getQuote();
+        $checks = Mage_Payment_Model_Method_Abstract::CHECK_USE_INTERNAL;
+        if ((float) $quote->getBaseGrandTotal() > 0.0) {
+            $checks |= Mage_Payment_Model_Method_Abstract::CHECK_ORDER_TOTAL_MIN_MAX;
+        }
+        return $method->isApplicableToQuote($quote, $checks);
     }
 
     /**

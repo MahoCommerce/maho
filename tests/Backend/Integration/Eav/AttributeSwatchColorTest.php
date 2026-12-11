@@ -9,27 +9,34 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-function swatchColorService(): Mage_Eav_Service_Attribute
+function swatchColorAttribute(): Mage_Catalog_Model_Resource_Eav_Attribute
 {
-    /** @var Mage_Eav_Service_Attribute */
-    return Mage::getService('eav/attribute');
-}
-
-function swatchColorAttribute(): Mage_Eav_Model_Entity_Attribute
-{
-    $service = swatchColorService();
-    $attribute = $service->newAttribute(Mage_Catalog_Model_Product::ENTITY)->addData([
+    $attribute = Mage::getModel('catalog/resource_eav_attribute')->addData([
+        'entity_type_id' => (int) Mage::getSingleton('eav/config')->getEntityType(Mage_Catalog_Model_Product::ENTITY)->getId(),
         'attribute_code' => 'pest_swatch_' . substr(uniqid(), -5),
+        'backend_type' => 'int',
         'frontend_input' => 'select',
         'frontend_label' => 'Pest Swatch',
+        'is_user_defined' => 1,
+        'option' => ['value' => ['option_0' => [0 => 'Red']]],
     ]);
-    $service->save($attribute);
-    return $service->saveOptions($attribute, ['option_0' => ['labels' => [0 => 'Red']]]);
+    return $attribute->save();
 }
 
-function swatchColorOptionId(Mage_Eav_Model_Entity_Attribute $attribute): int
+function swatchColorOptionId(Mage_Catalog_Model_Resource_Eav_Attribute $attribute): int
 {
-    return (int) array_key_first(swatchColorService()->getOptions($attribute));
+    return (int) Mage::getResourceModel('eav/entity_attribute_option_collection')
+        ->setAttributeFilter((int) $attribute->getId())
+        ->getFirstItem()
+        ->getId();
+}
+
+function swatchColorSave(Mage_Catalog_Model_Resource_Eav_Attribute $attribute, int $optionId, string $swatch): void
+{
+    $attribute->setOption([
+        'value' => [$optionId => [0 => 'Red']],
+        'swatch' => [$optionId => $swatch],
+    ])->save();
 }
 
 function swatchColorStored(int $optionId): ?string
@@ -60,7 +67,7 @@ it('stores a hex color as posted', function (string $posted): void {
     $attribute = swatchColorAttribute();
     $optionId = swatchColorOptionId($attribute);
 
-    swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => $posted]]);
+    swatchColorSave($attribute, $optionId, $posted);
 
     expect(swatchColorStored($optionId))->toBe($posted);
 })->with([
@@ -72,9 +79,9 @@ it('stores a hex color as posted', function (string $posted): void {
 it('stores nothing for a swatch that is not a hex color, and keeps the stored color', function (string $posted): void {
     $attribute = swatchColorAttribute();
     $optionId = swatchColorOptionId($attribute);
-    swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => '#00ff00']]);
+    swatchColorSave($attribute, $optionId, '#00ff00');
 
-    swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => $posted]]);
+    swatchColorSave($attribute, $optionId, $posted);
 
     expect(swatchColorStored($optionId))->toBe('#00ff00');
 })->with([
@@ -96,7 +103,7 @@ it('shows no swatch in the option editor for a stored value that is not a hex co
     ]);
     Mage::register('entity_attribute', $attribute);
 
-    $block = new class extends Mage_Eav_Block_Adminhtml_Attribute_Edit_Tab_Options {
+    $block = new class extends Mage_Adminhtml_Block_Catalog_Product_Attribute_Edit_Tab_Options {
         #[\Override]
         public function isConfigurableSwatchesEnabled(): bool
         {

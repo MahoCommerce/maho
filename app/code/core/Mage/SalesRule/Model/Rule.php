@@ -436,14 +436,6 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
     }
 
     /**
-<<<<<<< HEAD
-     * Return id for address
-     *
-     * @param   Mage_Sales_Model_Quote_Address $address
-     * @return  string
-     */
-    private function _getAddressId($address)
-=======
      * Forget the cached validation result for $address
      */
     public function unsIsValidForAddress(Mage_Sales_Model_Quote_Address $address): static
@@ -455,8 +447,13 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
         return $this;
     }
 
-    private function _getAddressId(Mage_Sales_Model_Quote_Address $address): ?int
->>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
+    /**
+     * Return id for address
+     *
+     * @param   Mage_Sales_Model_Quote_Address $address
+     * @return  string
+     */
+    private function _getAddressId($address)
     {
         if ($address instanceof Mage_Sales_Model_Quote_Address) {
             return $address->getId();

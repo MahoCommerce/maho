@@ -248,11 +248,6 @@
 "JavaScript Settings","JavaScript Settings"
 "Lax","Lax"
 "Layout","Layout"
-<<<<<<< HEAD
-"Leave empty for access from any location.","Leave empty for access from any location."
-=======
-"Lazy Storefront Sessions","Lazy Storefront Sessions"
->>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
 "Leave this field empty","Leave this field empty"
 "LinkedIn URL","LinkedIn URL"
 "List of stores","List of stores"

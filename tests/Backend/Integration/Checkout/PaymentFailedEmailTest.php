@@ -25,12 +25,13 @@ it('shows the text that a guest typed in the payment failed email as text, not a
 
         public function record(Maho\Event\Observer $observer): never
         {
-            $this->html = (string) $observer->getEvent()->getData('transport')->getData('html');
+            $event = $observer->getEvent();
+            $this->html = $event->getData('template')->getProcessedTemplate($event->getData('variables'));
             throw new RuntimeException('Stop before the send');
         }
     };
     Mage::register('_singleton/payment_failed_email_test/observer', $observer);
-    $node = 'global/events/email_template_filter_after/observers/payment_failed_email_test/';
+    $node = 'global/events/email_template_dispatch_before/observers/payment_failed_email_test/';
     Mage::getConfig()->setNode($node . 'type', 'singleton');
     Mage::getConfig()->setNode($node . 'class', 'payment_failed_email_test/observer');
     Mage::getConfig()->setNode($node . 'method', 'record');

@@ -8,15 +8,6 @@
  * @package Mage_Adminhtml
  */
 
-<<<<<<< HEAD
-=======
-declare(strict_types=1);
-
-/**
- * @phpstan-import-type ItemInput from Mage_Adminhtml_Model_Sales_Order_Create
- * @phpstan-import-type FormFields from Mage_Adminhtml_Model_Sales_Order_Create
- */
->>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
 class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Controller_Action
 {
     /**
@@ -623,11 +614,11 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      * Return the posted payment form without the checks mask and without the keys that only the code may set, such as
      * the IDs that link the quote payment to its row and its quote.
      *
-     * @return FormFields
+     * @return array<string, mixed>
      */
     private function getPostedPaymentData(): array
     {
-        /** @var FormFields|string|null $data */
+        /** @var array<string, mixed>|string|null $data */
         $data = $this->getRequest()->getPost('payment');
         if (!is_array($data)) {
             return [];

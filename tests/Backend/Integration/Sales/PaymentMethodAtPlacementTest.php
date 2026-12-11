@@ -10,33 +10,41 @@ declare(strict_types=1);
 uses(Tests\MahoBackendTestCase::class);
 
 /**
- * Mage_Sales_Service_Order::validateQuote() checks the payment method of the cart again when the order is placed. The
- * admin can save a method on the cart without the checks of a selection, so the method must allow admin orders.
- * The Minimum and Maximum Order Total of the method apply to every order.
+ * Mage_Adminhtml_Model_Sales_Order_Create::_validate() checks the payment method of the quote again when the admin
+ * places the order. The admin can save a method on the quote without the checks of a selection, so the method must
+ * allow admin orders and the Minimum and Maximum Order Total of the method.
  */
 
 /**
- * @return list<string> the fields of the errors of validateQuote() for $quote
+ * @return list<string> the errors of the admin order validation for $quote
  */
-function paymentMethodAtPlacementFields(Mage_Sales_Model_Quote $quote, Mage_Checkout_Model_Actor $actor): array
+function paymentMethodAtPlacementErrors(Mage_Sales_Model_Quote $quote): array
 {
-    try {
-        Mage::getService('sales/order')->validateQuote($quote, $actor);
-    } catch (Mage_Core_Exception_Input $e) {
-        return array_column($e->getErrors(), 'field');
-    }
-    return [];
+    Mage::getSingleton('adminhtml/session_quote')->setCustomerId(0)->setStoreId(1);
+    $create = Mage::getModel('adminhtml/sales_order_create')->setQuote($quote);
+
+    return (function (): array {
+        try {
+            $this->_validate();
+        } catch (Mage_Core_Exception) {
+        }
+        return $this->_errors;
+    })->call($create);
 }
 
 beforeEach(function () {
     $this->quote = createPlaceableQuote(loadSimplePricedProduct(), 1);
-    $this->quote->setCustomerIsGuest(true)->setCustomerEmail('pest-payment@example.test')
-        ->setCustomerFirstname('Pest')->setCustomerLastname('Guest');
 });
 
 afterEach(function () {
     $this->quote->delete();
     Mage::app()->getStore(1)->setConfig('payment/checkmo/max_order_total', null);
+    Mage::getSingleton('adminhtml/session_quote')->clear();
+    Mage::getSingleton('adminhtml/session_quote')->getMessages(true);
+});
+
+it('accepts an admin order with a payment method that allows admin orders', function () {
+    expect(paymentMethodAtPlacementErrors($this->quote))->not->toContain('Payment method is not available.');
 });
 
 it('refuses an admin order with a payment method that does not allow admin orders', function () {
@@ -45,26 +53,12 @@ it('refuses an admin order with a payment method that does not allow admin order
     $method->setInfoInstance($this->quote->getPayment());
     $this->quote->getPayment()->setMethodInstance($method);
 
-    expect(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Staff))->toContain('payment_method')
-        ->and(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Customer))->not->toContain('payment_method');
+    expect(paymentMethodAtPlacementErrors($this->quote))->toContain('Payment method is not available.');
 });
 
-it('refuses a customer order with a payment method that does not allow the checkout', function () {
-    $method = $this->createPartialMock(Mage_Payment_Model_Method_Checkmo::class, ['canUseCheckout']);
-    $method->method('canUseCheckout')->willReturn(false);
-    $method->setInfoInstance($this->quote->getPayment());
-    $this->quote->getPayment()->setMethodInstance($method);
-
-    expect(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Customer))->toContain('payment_method')
-        ->and(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Staff))->not->toContain('payment_method');
-});
-
-it('refuses a customer order and an admin order above the Maximum Order Total of the payment method', function () {
-    expect(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Customer))->not->toContain('payment_method');
-
+it('refuses an admin order above the Maximum Order Total of the payment method', function () {
     Mage::app()->getStore(1)->setConfig('payment/checkmo/max_order_total', '1');
 
     expect((float) $this->quote->getBaseGrandTotal())->toBeGreaterThan(1.0)
-        ->and(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Customer))->toContain('payment_method')
-        ->and(paymentMethodAtPlacementFields($this->quote, Mage_Checkout_Model_Actor::Staff))->toContain('payment_method');
+        ->and(paymentMethodAtPlacementErrors($this->quote))->toContain('Payment method is not available.');
 });
