@@ -14,6 +14,7 @@ namespace MahoCLI\Helper;
 
 use Mage;
 use Maho\Db\Adapter\AdapterInterface;
+use Maho\Db\Select;
 
 class StoredScriptScanner
 {
@@ -207,15 +208,18 @@ class StoredScriptScanner
             if (!$read->isTableExists($tableName)) {
                 continue;
             }
-            $select = $read->select()
-                ->from($tableName, [$idColumn, $nameColumn, $column]);
-            if ($needsBracket) {
-                $select->where("{$column} LIKE ?", '%<%');
-            }
-            if ($condition !== null) {
-                $select->where($condition);
-            }
-            foreach ($read->fetchAll($select) as $row) {
+            $select = function () use ($read, $tableName, $idColumn, $nameColumn, $column, $needsBracket, $condition): Select {
+                $select = $read->select()
+                    ->from($tableName, [$idColumn, $nameColumn, $column]);
+                if ($needsBracket) {
+                    $select->where("{$column} LIKE ?", '%<%');
+                }
+                if ($condition !== null) {
+                    $select->where($condition);
+                }
+                return $select;
+            };
+            foreach (self::fetchInBatches($read, $select, $idColumn) as $row) {
                 $found = $finder($row[$column]);
                 if ($found !== []) {
                     $findings[] = [
@@ -228,10 +232,10 @@ class StoredScriptScanner
         }
 
         $configTable = $resource->getTableName('core_config_data');
-        $select = $read->select()
+        $select = fn(): Select => $read->select()
             ->from($configTable, ['config_id', 'scope', 'scope_id', 'path', 'value'])
             ->where('value LIKE ?', '%<%');
-        foreach ($read->fetchAll($select) as $row) {
+        foreach (self::fetchInBatches($read, $select, 'config_id') as $row) {
             $found = self::findInHtml($row['value']);
             if ($found !== []) {
                 $findings[] = [
@@ -254,6 +258,43 @@ class StoredScriptScanner
     }
 
     /**
+     * Fetch the rows of the query that $select builds, BATCH_SIZE rows at a time, in the order of $idColumn.
+     *
+     * @param \Closure(): Select $select
+     * @return \Generator<int, array<string, mixed>>
+     */
+    private static function fetchInBatches(AdapterInterface $read, \Closure $select, string $idColumn): \Generator
+    {
+        $lastId = 0;
+        do {
+            $rows = $read->fetchAll(
+                $select()
+                    ->where("{$idColumn} > ?", $lastId)
+                    ->order($idColumn)
+                    ->limit(self::BATCH_SIZE),
+            );
+            foreach ($rows as $row) {
+                $lastId = (int) $row[$idColumn];
+                yield $row;
+            }
+        } while (count($rows) === self::BATCH_SIZE);
+    }
+
+    /**
+     * The table that holds the values of an attribute: its backend_table, or the default value table of its entity.
+     *
+     * @param array<string, mixed> $row a row of eav_attribute with the entity_table of its entity type
+     */
+    private static function getValueTable(array $row): string
+    {
+        $backendTable = trim((string) $row['backend_table']);
+
+        return $backendTable !== ''
+            ? $backendTable
+            : Mage::getSingleton('core/resource')->getTableName((string) $row['entity_table']) . '_' . $row['backend_type'];
+    }
+
+    /**
      * The catalog attributes that the storefront prints as HTML, and the layout updates of the catalog.
      * The save-time sanitizer covers only the WYSIWYG attributes.
      *
@@ -263,7 +304,7 @@ class StoredScriptScanner
     {
         $resource = Mage::getSingleton('core/resource');
         $select = $read->select()
-            ->from(['ea' => $resource->getTableName('eav_attribute')], ['attribute_id', 'attribute_code', 'backend_type'])
+            ->from(['ea' => $resource->getTableName('eav_attribute')], ['attribute_id', 'attribute_code', 'backend_type', 'backend_table'])
             ->join(['et' => $resource->getTableName('eav_entity_type')], 'et.entity_type_id = ea.entity_type_id', ['entity_table'])
             ->join(['ca' => $resource->getTableName('catalog_eav_attribute')], 'ca.attribute_id = ea.attribute_id', ['is_wysiwyg_enabled'])
             ->where('et.entity_type_code IN (?)', ['catalog_product', 'catalog_category'])
@@ -273,8 +314,7 @@ class StoredScriptScanner
         $attributes = [];
         foreach ($read->fetchAll($select) as $row) {
             $isLayout = $row['attribute_code'] === 'custom_layout_update';
-            $valueTable = $resource->getTableName((string) $row['entity_table']) . '_' . $row['backend_type'];
-            $attributes[$valueTable][(int) $row['attribute_id']] = [
+            $attributes[self::getValueTable($row)][(int) $row['attribute_id']] = [
                 'code' => (string) $row['attribute_code'],
                 'severity' => !$isLayout && (int) $row['is_wysiwyg_enabled'] === 1 ? self::SEVERITY_ERROR : self::SEVERITY_WARNING,
                 'layout' => $isLayout,
@@ -298,7 +338,7 @@ class StoredScriptScanner
         }
 
         $select = $read->select()
-            ->from(['ea' => $resource->getTableName('eav_attribute')], ['attribute_id', 'attribute_code', 'backend_type'])
+            ->from(['ea' => $resource->getTableName('eav_attribute')], ['attribute_id', 'attribute_code', 'backend_type', 'backend_table'])
             ->join(['et' => $resource->getTableName('eav_entity_type')], 'et.entity_type_id = ea.entity_type_id', ['entity_table'])
             ->join(['ba' => $blogAttributeTable], 'ba.attribute_id = ea.attribute_id', [])
             ->where('ea.is_user_defined = 1')
@@ -308,8 +348,7 @@ class StoredScriptScanner
 
         $attributes = [];
         foreach ($read->fetchAll($select) as $row) {
-            $valueTable = $resource->getTableName((string) $row['entity_table']) . '_' . $row['backend_type'];
-            $attributes[$valueTable][(int) $row['attribute_id']] = [
+            $attributes[self::getValueTable($row)][(int) $row['attribute_id']] = [
                 'code' => (string) $row['attribute_code'],
                 'severity' => self::SEVERITY_ERROR,
                 'layout' => false,
@@ -332,37 +371,28 @@ class StoredScriptScanner
         }
 
         $findings = [];
-        $lastId = 0;
-        do {
-            $rows = $read->fetchAll(
-                $read->select()
-                    ->from($valueTable, ['value_id', 'attribute_id', 'entity_id', 'store_id', 'value'])
-                    ->where('attribute_id IN (?)', array_keys($attributes))
-                    ->where('value_id > ?', $lastId)
-                    ->where('value LIKE ?', '%<%')
-                    ->order('value_id')
-                    ->limit(self::BATCH_SIZE),
-            );
-            foreach ($rows as $row) {
-                $lastId = (int) $row['value_id'];
-                $rule = $attributes[(int) $row['attribute_id']];
-                $found = $rule['layout'] ? self::findInLayoutXml($row['value']) : self::findInHtml($row['value']);
-                if ($found !== []) {
-                    $findings[] = [
-                        'severity' => $rule['severity'],
-                        'record' => sprintf(
-                            '%s #%s (%s of entity %s, store %s)',
-                            $valueTable,
-                            $row['value_id'],
-                            $rule['code'],
-                            $row['entity_id'],
-                            $row['store_id'],
-                        ),
-                        'found' => $found,
-                    ];
-                }
+        $select = fn(): Select => $read->select()
+            ->from($valueTable, ['value_id', 'attribute_id', 'entity_id', 'store_id', 'value'])
+            ->where('attribute_id IN (?)', array_keys($attributes))
+            ->where('value LIKE ?', '%<%');
+        foreach (self::fetchInBatches($read, $select, 'value_id') as $row) {
+            $rule = $attributes[(int) $row['attribute_id']];
+            $found = $rule['layout'] ? self::findInLayoutXml($row['value']) : self::findInHtml($row['value']);
+            if ($found !== []) {
+                $findings[] = [
+                    'severity' => $rule['severity'],
+                    'record' => sprintf(
+                        '%s #%s (%s of entity %s, store %s)',
+                        $valueTable,
+                        $row['value_id'],
+                        $rule['code'],
+                        $row['entity_id'],
+                        $row['store_id'],
+                    ),
+                    'found' => $found,
+                ];
             }
-        } while (count($rows) === self::BATCH_SIZE);
+        }
 
         return $findings;
     }

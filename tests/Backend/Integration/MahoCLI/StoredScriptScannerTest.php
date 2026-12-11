@@ -38,33 +38,34 @@ it('reports a sanitized field as an error and a field that keeps scripts as a wa
     $blockTable = $resource->getTableName('cms_block');
     $configTable = $resource->getTableName('core_config_data');
     $now = Mage::app()->getLocale()->formatDateForDb('now');
-
-    $write->insert($blockTable, [
-        'title' => 'Skimmer', 'identifier' => 'stored-script-test', 'is_active' => 1,
-        'content' => '<p>Footer</p><script src="https://evil.example/s.js"></script>',
-        'creation_time' => $now, 'update_time' => $now,
-    ]);
-    $blockId = (int) $write->lastInsertId($blockTable);
-    $write->insert($blockTable, [
-        'title' => 'Clean', 'identifier' => 'stored-script-test-clean', 'is_active' => 1,
-        'content' => '<p>Free shipping on <a href="/sale">all orders</a></p>',
-        'creation_time' => $now, 'update_time' => $now,
-    ]);
-    $cleanId = (int) $write->lastInsertId($blockTable);
-    $write->insert($configTable, [
-        'scope' => 'default', 'scope_id' => 0, 'path' => 'design/head/stored_script_test',
-        'value' => '<img src=x onerror="alert(1)">',
-    ]);
-    $configId = (int) $write->lastInsertId($configTable);
     $widgetTable = $resource->getTableName('widget_instance');
-    $write->insert($widgetTable, [
-        'instance_type' => 'cms/widget_block', 'package_theme' => 'base/default', 'title' => 'Escaped',
-        'store_ids' => '0', 'sort_order' => 0,
-        'widget_parameters' => '{"html":"\\u003Cscript\\u003Ealert(1)\\u003C/script\\u003E"}',
-    ]);
-    $widgetId = (int) $write->lastInsertId($widgetTable);
+    $blockId = $cleanId = $configId = $widgetId = 0;
 
     try {
+        $write->insert($blockTable, [
+            'title' => 'Skimmer', 'identifier' => 'stored-script-test', 'is_active' => 1,
+            'content' => '<p>Footer</p><script src="https://evil.example/s.js"></script>',
+            'creation_time' => $now, 'update_time' => $now,
+        ]);
+        $blockId = (int) $write->lastInsertId($blockTable);
+        $write->insert($blockTable, [
+            'title' => 'Clean', 'identifier' => 'stored-script-test-clean', 'is_active' => 1,
+            'content' => '<p>Free shipping on <a href="/sale">all orders</a></p>',
+            'creation_time' => $now, 'update_time' => $now,
+        ]);
+        $cleanId = (int) $write->lastInsertId($blockTable);
+        $write->insert($configTable, [
+            'scope' => 'default', 'scope_id' => 0, 'path' => 'design/head/stored_script_test',
+            'value' => '<img src=x onerror="alert(1)">',
+        ]);
+        $configId = (int) $write->lastInsertId($configTable);
+        $write->insert($widgetTable, [
+            'instance_type' => 'cms/widget_block', 'package_theme' => 'base/default', 'title' => 'Escaped',
+            'store_ids' => '0', 'sort_order' => 0,
+            'widget_parameters' => '{"html":"\\u003Cscript\\u003Ealert(1)\\u003C/script\\u003E"}',
+        ]);
+        $widgetId = (int) $write->lastInsertId($widgetTable);
+
         $findings = StoredScriptScanner::scan();
 
         $block = storedScriptFinding($findings, "cms_block #{$blockId} ");
@@ -123,20 +124,21 @@ it('reports a script in a layout update and in a custom variable as a warning', 
     $layoutTable = $resource->getTableName('core_layout_update');
     $variableTable = $resource->getTableName('core_variable');
     $variableValueTable = $resource->getTableName('core_variable_value');
-
-    $write->insert($layoutTable, [
-        'handle' => 'stored_script_test', 'sort_order' => 0,
-        'xml' => '<reference name="footer"><action method="setText"><text>&lt;img src=x onerror=alert(1)&gt;</text></action></reference>',
-    ]);
-    $layoutId = (int) $write->lastInsertId($layoutTable);
-    $write->insert($variableTable, ['code' => 'stored_script_test', 'name' => 'Stored script test']);
-    $variableId = (int) $write->lastInsertId($variableTable);
-    $write->insert($variableValueTable, [
-        'variable_id' => $variableId, 'store_id' => 0, 'plain_value' => '', 'html_value' => '<script>alert(1)</script>',
-    ]);
-    $valueId = (int) $write->lastInsertId($variableValueTable);
+    $layoutId = $variableId = $valueId = 0;
 
     try {
+        $write->insert($layoutTable, [
+            'handle' => 'stored_script_test', 'sort_order' => 0,
+            'xml' => '<reference name="footer"><action method="setText"><text>&lt;img src=x onerror=alert(1)&gt;</text></action></reference>',
+        ]);
+        $layoutId = (int) $write->lastInsertId($layoutTable);
+        $write->insert($variableTable, ['code' => 'stored_script_test', 'name' => 'Stored script test']);
+        $variableId = (int) $write->lastInsertId($variableTable);
+        $write->insert($variableValueTable, [
+            'variable_id' => $variableId, 'store_id' => 0, 'plain_value' => '', 'html_value' => '<script>alert(1)</script>',
+        ]);
+        $valueId = (int) $write->lastInsertId($variableValueTable);
+
         $findings = StoredScriptScanner::scan();
 
         $layout = storedScriptFinding($findings, "core_layout_update #{$layoutId} ");
@@ -222,20 +224,20 @@ it('scans a user-defined blog attribute that allows HTML and skips one that does
         'attribute_group_id' => $groupId,
     ])->save();
 
-    $htmlAttribute = $makeAttribute('stored_script_html_' . $suffix, 1);
-    $plainAttribute = $makeAttribute('stored_script_plain_' . $suffix, 0);
-    Mage::getSingleton('eav/config')->clear();
-
-    $post = Mage::getModel('blog/post')->setData([
-        'title' => 'Stored script ' . $suffix,
-        'url_key' => 'stored-script-' . $suffix,
-        'content' => '<p>Body</p>',
-        'is_active' => 1,
-        'stores' => [0],
-    ]);
+    $htmlAttribute = $plainAttribute = $post = null;
 
     try {
-        $post->save();
+        $htmlAttribute = $makeAttribute('stored_script_html_' . $suffix, 1);
+        $plainAttribute = $makeAttribute('stored_script_plain_' . $suffix, 0);
+        Mage::getSingleton('eav/config')->clear();
+
+        $post = Mage::getModel('blog/post')->setData([
+            'title' => 'Stored script ' . $suffix,
+            'url_key' => 'stored-script-' . $suffix,
+            'content' => '<p>Body</p>',
+            'is_active' => 1,
+            'stores' => [0],
+        ])->save();
         $ids = [];
         foreach ([$htmlAttribute, $plainAttribute] as $attribute) {
             $write->insert($valueTable, [
@@ -256,11 +258,11 @@ it('scans a user-defined blog attribute that allows HTML and skips one that does
             ->and($found['found'])->toBe(['onerror on <img>'])
             ->and(storedScriptFinding($findings, "{$valueTable} #{$ids[1]} "))->toBeNull();
     } finally {
-        if ($post->getId()) {
+        if ($post?->getId()) {
             $post->delete();
         }
-        $htmlAttribute->delete();
-        $plainAttribute->delete();
+        $htmlAttribute?->delete();
+        $plainAttribute?->delete();
         Mage::getSingleton('eav/config')->clear();
     }
 });
@@ -272,10 +274,16 @@ it('fails the CLI check for a script in a sanitized field and not for a script t
     $configTable = $resource->getTableName('core_config_data');
     $now = Mage::app()->getLocale()->formatDateForDb('now');
 
-    [$before] = storedScriptCliCheck();
-    if ($before !== true) {
+    $errors = array_filter(
+        StoredScriptScanner::scan(),
+        fn(array $finding) => $finding['severity'] === StoredScriptScanner::SEVERITY_ERROR,
+    );
+    if ($errors !== []) {
         $this->markTestSkipped('The test database already holds a script that a save removes.');
     }
+
+    [$before, $beforeText] = storedScriptCliCheck();
+    expect($before)->toBeTrue($beforeText);
 
     $configId = 0;
     $blockId = 0;

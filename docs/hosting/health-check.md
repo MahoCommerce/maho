@@ -163,6 +163,7 @@ The CLI exits with a non-zero code when a check fails, so it fits a cron job or 
 Keep `--check-zero-dates` out of the scheduled run on a large store: it scans every date column of
 every table.
 
-A script in a field that the save sanitizes makes the run fail, so a daily run tells you when a script
-gets into the database without a save in the admin. A script in a field that keeps scripts is only a warning, and
-does not change the exit code.
+A script in a field that the check scans and that the save sanitizes makes the run fail, so a daily run tells you
+when a script gets into the database without a save in the admin. A script in a field that keeps scripts is only a
+warning, and does not change the exit code. The run does not scan the catalog without `--check-catalog-scripts`.
+Add the option if you import product or category descriptions, and expect a slow run on a large catalog.

@@ -99,3 +99,11 @@ it('finds a script in each string of a JSON value', function () {
         ->and(StoredScriptScanner::findInJson('{"block_id":"3","title":"<b>Sale</b>"}'))->toBe([])
         ->and(StoredScriptScanner::findInJson('not json <script>x</script>'))->toBe(['<script>']);
 });
+
+it('reads the values of an attribute from its backend_table, or from the default value table of its entity', function () {
+    $getValueTable = fn(string $backendTable): string => new ReflectionMethod(StoredScriptScanner::class, 'getValueTable')
+        ->invoke(null, ['backend_table' => $backendTable, 'entity_table' => 'catalog/product', 'backend_type' => 'text']);
+
+    expect($getValueTable('custom_product_text'))->toBe('custom_product_text')
+        ->and($getValueTable(''))->toBe(Mage::getSingleton('core/resource')->getTableName('catalog/product') . '_text');
+});
