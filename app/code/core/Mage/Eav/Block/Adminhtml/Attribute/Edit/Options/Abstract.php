@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Eav
@@ -116,7 +116,8 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
                         ? $helper->escapeHtml($storeValues[$option->getId()]) : '';
                 }
                 if ($this->isConfigurableSwatchesEnabled()) {
-                    $value['swatch'] = $option->getSwatchValue();
+                    $swatch = (string) $option->getSwatchValue();
+                    $value['swatch'] = Mage::helper('core')->isValidHexColor($swatch) ? $swatch : '';
                 }
                 $values[] = new \Maho\DataObject($value);
             }

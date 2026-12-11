@@ -27,7 +27,7 @@ class Mage_Adminhtml_CustomerController extends Mage_Adminhtml_Controller_Action
         $session = Mage::getSingleton('admin/session');
         return match (strtolower((string) $this->getRequest()->getActionName())) {
             'orders', 'lastorders' => $session->isAllowed('sales/order/actions/view'),
-            'newsletter' => $session->isAllowed('newsletter/subscriber'),
+            'newsletter', 'masssubscribe', 'massunsubscribe' => $session->isAllowed('newsletter/subscriber'),
             'productreviews' => $session->isAllowed('catalog/reviews_ratings/reviews/all'),
             'producttags', 'taggrid' => $session->isAllowed('catalog/tag/all'),
             default => true,

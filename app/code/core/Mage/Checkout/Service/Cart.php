@@ -30,7 +30,7 @@ class Mage_Checkout_Service_Cart
     ];
 
     /** The keys of a payment form that assignData() puts on the quote payment as they are, with no check. */
-    private const array PAYMENT_RESERVED_KEYS = [
+    public const array PAYMENT_RESERVED_KEYS = [
         'additional_data', 'additional_information', 'method_instance',
         'payment_id', 'quote_id', 'parent_id', 'created_at', 'updated_at',
     ];

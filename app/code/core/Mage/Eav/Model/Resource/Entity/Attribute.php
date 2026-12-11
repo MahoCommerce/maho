@@ -366,6 +366,9 @@ class Mage_Eav_Model_Resource_Entity_Attribute extends Mage_Core_Model_Resource_
                 $adapter->delete($table, ['option_id = ?' => $optionId]);
                 continue;
             }
+            if (!Mage::helper('core')->isValidHexColor($swatch)) {
+                continue;
+            }
             $adapter->insertOnDuplicate($table, [
                 'option_id' => $optionId,
                 'value' => $swatch,

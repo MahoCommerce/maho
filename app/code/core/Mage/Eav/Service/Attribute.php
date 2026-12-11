@@ -163,7 +163,7 @@ class Mage_Eav_Service_Attribute
      *   label of a store view removes it.
      * - order: the position. A new option without a position goes after the options before it.
      * - default: true makes the option a default value. A select attribute has one default value.
-     * - swatch: a hex color, or an empty text that removes the swatch.
+     * - swatch: a hex color such as #ff0000, or an empty text that removes the swatch. Another value is ignored.
      * - delete: true deletes the option.
      *
      * @param array<int|string, array{labels?: array<int, string>, order?: int, default?: bool, swatch?: string, delete?: bool}> $changes

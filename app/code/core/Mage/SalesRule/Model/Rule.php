@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2023 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_SalesRule
@@ -462,6 +462,18 @@ class Mage_SalesRule_Model_Rule extends Mage_Rule_Model_Abstract
             return false;
         }
         return $this->_validatedAddresses[$addressId] ?? false;
+    }
+
+    /**
+     * Forget the cached validation result for $address
+     */
+    public function unsIsValidForAddress(Mage_Sales_Model_Quote_Address $address): static
+    {
+        $addressId = $this->_getAddressId($address);
+        if ($addressId !== null) {
+            unset($this->_validatedAddresses[$addressId]);
+        }
+        return $this;
     }
 
     private function _getAddressId(Mage_Sales_Model_Quote_Address $address): ?int

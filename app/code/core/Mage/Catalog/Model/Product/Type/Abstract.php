@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Catalog
@@ -261,30 +261,19 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         if (is_string($options)) {
             return $options;
         }
-        // try to found super product configuration
-        // (if product was buying within grouped product)
         $superProductConfig = $buyRequest->getSuperProductConfig();
-        if (!empty($superProductConfig['product_id'])
-            && !empty($superProductConfig['product_type'])
-        ) {
-            $superProductId = (int) $superProductConfig['product_id'];
-            if ($superProductId) {
-                if (!$superProduct = Mage::registry('used_super_product_' . $superProductId)) {
-                    $superProduct = Mage::getModel('catalog/product')->load($superProductId);
-                    Mage::register('used_super_product_' . $superProductId, $superProduct);
-                }
-                if ($superProduct->getId()) {
-                    $assocProductIds = $superProduct->getTypeInstance(true)->getAssociatedProductIds($superProduct);
-                    if (in_array($product->getId(), $assocProductIds)) {
-                        $productType = $superProductConfig['product_type'];
-                        $product->addCustomOption('product_type', $productType, $superProduct);
-
-                        $buyRequest->setData('super_product_config', [
-                            'product_type' => $productType,
-                            'product_id'   => $superProduct->getId(),
-                        ]);
-                    }
-                }
+        if ($superProductConfig !== null) {
+            $superProductId = is_array($superProductConfig) && is_numeric($superProductConfig['product_id'] ?? null)
+                ? (int) $superProductConfig['product_id'] : 0;
+            $superProduct = $this->getGroupedSuperProduct($superProductId, $product);
+            if ($superProduct) {
+                $product->addCustomOption('product_type', Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE, $superProduct);
+                $buyRequest->setData('super_product_config', [
+                    'product_type' => Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE,
+                    'product_id'   => $superProduct->getId(),
+                ]);
+            } else {
+                $buyRequest->unsetData('super_product_config');
             }
         }
 
@@ -308,6 +297,31 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         $product->setQty($qty);
 
         return [$product];
+    }
+
+    /**
+     * Return the grouped product $superProductId, when $product is one of its associated products.
+     */
+    private function getGroupedSuperProduct(int $superProductId, Mage_Catalog_Model_Product $product): ?Mage_Catalog_Model_Product
+    {
+        if ($superProductId <= 0) {
+            return null;
+        }
+        $superProduct = Mage::registry('used_super_product_' . $superProductId);
+        if (!$superProduct) {
+            $superProduct = Mage::getModel('catalog/product')->load($superProductId);
+            Mage::register('used_super_product_' . $superProductId, $superProduct);
+        }
+        if (!$superProduct->getId()) {
+            return null;
+        }
+        $typeInstance = $superProduct->getTypeInstance(true);
+        if (!$typeInstance instanceof Mage_Catalog_Model_Product_Type_Grouped
+            || !in_array($product->getId(), $typeInstance->getAssociatedProductIds($superProduct))
+        ) {
+            return null;
+        }
+        return $superProduct;
     }
 
     /**

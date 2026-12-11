@@ -98,10 +98,6 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
                 ->getCollection()
                 ->addAttributeToSelect($attributes);
 
-            if ($this->getCustomerId()) {
-                $this->_collection->setCustomerId($this->getCustomerId());
-            }
-
             $this->_collection->excludeProductIds($this->_getModel()->getExcludeProductIds())
                     ->addUrlRewrite()
                     ->setPageSize($this->getPageSize())
@@ -144,12 +140,6 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
             return 0;
         }
         return $this->getItemsCollection()->count();
-    }
-
-    public function getCustomerId(): ?int
-    {
-        $value = $this->getData('customer_id');
-        return $value === null ? null : (int) $value;
     }
 
     /**

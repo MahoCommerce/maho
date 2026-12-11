@@ -969,6 +969,7 @@
 "Units ordered, without the canceled units. A configurable or bundle product counts once.","Units ordered, without the canceled units. A configurable or bundle product counts once."
 "Units refunded","Units refunded"
 "Units shipped","Units shipped"
+"Unknown product type","Unknown product type"
 "Unknown State","Unknown State"
 "Unknown Status","Unknown Status"
 "Unsupported transaction type ""%s"".","Unsupported transaction type ""%s""."

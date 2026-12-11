@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2022-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2022-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Adminhtml
@@ -157,15 +157,17 @@ class Mage_Adminhtml_Block_Customer_Grid extends Mage_Adminhtml_Block_Widget_Gri
             'url'      => $this->getUrl('*/*/massDelete'),
         ]);
 
-        $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_SUBSCRIBE, [
-            'label'    => Mage::helper('customer')->__('Subscribe to Newsletter'),
-            'url'      => $this->getUrl('*/*/massSubscribe'),
-        ]);
+        if (Mage::getSingleton('admin/session')->isAllowed('newsletter/subscriber')) {
+            $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_SUBSCRIBE, [
+                'label'    => Mage::helper('customer')->__('Subscribe to Newsletter'),
+                'url'      => $this->getUrl('*/*/massSubscribe'),
+            ]);
 
-        $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_UNSUBSCRIBE, [
-            'label'    => Mage::helper('customer')->__('Unsubscribe from Newsletter'),
-            'url'      => $this->getUrl('*/*/massUnsubscribe'),
-        ]);
+            $this->getMassactionBlock()->addItem(MassAction::NEWSLETTER_UNSUBSCRIBE, [
+                'label'    => Mage::helper('customer')->__('Unsubscribe from Newsletter'),
+                'url'      => $this->getUrl('*/*/massUnsubscribe'),
+            ]);
+        }
 
         /** @var Mage_Customer_Helper_Data $helper */
         $helper = $this->helper('customer');
