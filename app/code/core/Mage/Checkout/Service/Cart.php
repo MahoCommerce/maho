@@ -18,7 +18,11 @@ class Mage_Checkout_Service_Cart
     private const MAX_ITEM_QTY = 10000;
 
     /** The keys of a payment form that assignData() puts on the quote payment as they are, with no check. */
+<<<<<<< HEAD
     public const PAYMENT_RESERVED_KEYS = [
+=======
+    public const array PAYMENT_RESERVED_KEYS = [
+>>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
         'additional_data', 'additional_information', 'method_instance',
         'payment_id', 'quote_id', 'parent_id', 'created_at', 'updated_at',
     ];

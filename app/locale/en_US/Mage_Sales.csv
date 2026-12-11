@@ -824,6 +824,15 @@
 "Unhold","Unhold"
 "Unhold action is not available.","Unhold action is not available."
 "Unhold order","Unhold order"
+<<<<<<< HEAD
+=======
+"Units","Units"
+"Units invoiced","Units invoiced"
+"Units ordered, without the canceled units. A configurable or bundle product counts once.","Units ordered, without the canceled units. A configurable or bundle product counts once."
+"Units refunded","Units refunded"
+"Units shipped","Units shipped"
+"Unknown product type","Unknown product type"
+>>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
 "Unknown State","Unknown State"
 "Unknown Status","Unknown Status"
 "Unsupported transaction type ""%s"".","Unsupported transaction type ""%s""."

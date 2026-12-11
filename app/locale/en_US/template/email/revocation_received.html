@@ -1,12 +1,12 @@
 <!--@subject Receipt confirmation of your revocation (order {{var order_reference}}) @-->
 <!--@vars
-{"var customer_name":"Customer Name",
-"var customer_email":"Customer Email",
-"var order_reference":"Order Reference",
+{"htmlescape var=$customer_name":"Customer Name",
+"htmlescape var=$customer_email":"Customer Email",
+"htmlescape var=$order_reference":"Order Reference",
 "var request_id":"Request Reference Number",
 "var received_store":"Received At (Store Timezone)",
 "var received_utc":"Received At (UTC)",
-"var reason":"Reason (optional)",
+"htmlescape var=$reason":"Reason (optional)",
 "var store.getFrontendName()":"Store Name"}
 @-->
 
@@ -21,18 +21,18 @@
     <tr>
         <td class="action-content">
             <h1>Confirmation of receipt of your revocation</h1>
-            <p>Dear {{var customer_name}},</p>
+            <p>Dear {{htmlescape var=$customer_name}},</p>
             <p>we hereby confirm that your revocation declaration has been <strong>received</strong>.</p>
 
             <div class="revocation-receipt-box">
                 <p><strong>Reference number:</strong> #{{var request_id}}</p>
                 <p><strong>Received at:</strong> {{var received_store}}<br>
                 {{var received_utc}}</p>
-                <p><strong>Name:</strong> {{var customer_name}}<br>
-                <strong>Email:</strong> {{var customer_email}}<br>
-                <strong>Order reference:</strong> {{var order_reference}}</p>
+                <p><strong>Name:</strong> {{htmlescape var=$customer_name}}<br>
+                <strong>Email:</strong> {{htmlescape var=$customer_email}}<br>
+                <strong>Order reference:</strong> {{htmlescape var=$order_reference}}</p>
                 {{depend reason}}
-                <p><strong>Reason given (voluntary):</strong><br>{{var reason}}</p>
+                <p><strong>Reason given (voluntary):</strong><br>{{htmlescape var=$reason}}</p>
                 {{/depend}}
             </div>
 

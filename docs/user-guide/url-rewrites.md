@@ -29,8 +29,8 @@ The settings are in **System > Configuration > Catalog > Catalog > Search Engine
 
 | Setting | What it does |
 |---------|--------------|
-| Product URL Suffix | Text at the end of every product URL, for example `.html`. Empty by default |
-| Category URL Suffix | Text at the end of every category URL. Empty by default |
+| Product URL Suffix | Text at the end of every product URL, for example `.html`. Empty by default. A suffix follows the character rules of a request path (see [Custom rewrites](#custom-rewrites)) |
+| Category URL Suffix | Text at the end of every category URL. Empty by default. The same rules apply |
 | Use Categories Path for Product URLs | When Yes (the default), a product gets one extra URL for each category it is in. When No, a product has only its short URL |
 | Create Permanent Redirect for URLs if URL Key Changed | The default of the redirect checkbox on the product and category pages. Default: Yes |
 | Purge 410 Gone URL Records After (days) | How long the store remembers the URLs of deleted products (see [Deleted products](#deleted-products)) |
@@ -107,6 +107,15 @@ for old URL keys have the type **Custom**.
 A custom rewrite takes its request path. If a product later needs the same URL, the product gets a
 URL with a number (see [Why a URL is not the one you chose](#why-a-url-is-not-the-one-you-chose)).
 
+<<<<<<< HEAD
+=======
+A request path must be unique in its store view. The store refuses a rewrite whose request path
+another rewrite of the store view already has. The store also refuses a request path with a space,
+a quote (`"` or `'`), `<`, `>`, a backslash, a backtick, `#`, two slashes together or an HTML
+character reference such as `&#39;` or `&amp;`. A `&` alone is allowed. The REST API
+(`/url-rewrites`) checks the same rules, and it cannot change or delete a **System** rewrite.
+
+>>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
 ## URL keys per store view
 
 The **URL Key** has the scope **[STORE VIEW]**. Each store view can have its own URL key for the

@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2020-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2020-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_SalesRule
@@ -115,8 +115,9 @@ class Mage_SalesRule_Model_Rule_Condition_Address extends Mage_Rule_Model_Condit
             }
         }
 
-        if ($this->getAttribute() == 'payment_method' && ! $address->hasPaymentMethod()) {
-            $address->setPaymentMethod($object->getQuote()->getPayment()->getMethod());
+        // A copy on the address would keep the method after the quote payment changes
+        if ($this->getAttribute() === 'payment_method' && !$address->hasPaymentMethod()) {
+            return $this->validateAttribute($address->getQuote()->getPayment()->getMethod());
         }
 
         return parent::validate($address);

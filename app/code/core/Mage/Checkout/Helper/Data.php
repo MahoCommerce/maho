@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2017-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2017-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_Checkout
@@ -210,7 +210,7 @@ class Mage_Checkout_Helper_Data extends Mage_Core_Helper_Abstract
         $items = '';
         foreach ($checkout->getAllVisibleItems() as $item) {
             /** @var Mage_Sales_Model_Quote_Item $item */
-            $items .= $item->getProduct()->getName() . '  x ' . $item->getQty() . '  '
+            $items .= $this->escapeHtml($item->getProduct()->getName()) . '  x ' . $item->getQty() . '  '
                 . $checkout->getStoreCurrencyCode() . ' '
                 . $item->getProduct()->getFinalPrice($item->getQty()) . "\n";
         }

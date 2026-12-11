@@ -2,7 +2,7 @@
 
 /**
  * SPDX-FileCopyrightText: 2024-2026 Maho <https://mahocommerce.com>
- * SPDX-FileCopyrightText: 2019-2024 The OpenMage Contributors <https://openmage.org>
+ * SPDX-FileCopyrightText: 2019-2026 The OpenMage Contributors <https://openmage.org>
  * SPDX-FileCopyrightText: 2006-2020 Magento, Inc. <https://magento.com>
  * SPDX-License-Identifier: OSL-3.0
  * @package Mage_SalesRule
@@ -262,6 +262,32 @@ class Mage_SalesRule_Model_Validator extends Mage_Core_Model_Abstract
                 break;
             }
         }
+        return $this;
+    }
+
+    /**
+     * Clear the cached rule results, the applied rule IDs and the discount labels of $address, so that the rules
+     * see the quote as it is now. The quote keeps the rule IDs of its other addresses only.
+     */
+    public function resetAddressValidation(Mage_Sales_Model_Quote_Address $address): static
+    {
+        foreach ($this->_rules as $rules) {
+            foreach ($rules as $rule) {
+                /** @var Mage_SalesRule_Model_Rule $rule */
+                $rule->unsIsValidForAddress($address);
+            }
+        }
+
+        $address->setAppliedRuleIds('');
+        $address->setDiscountDescriptionArray([]);
+        $quoteRuleIds = [];
+        foreach ($address->getQuote()->getAllAddresses() as $otherAddress) {
+            if ($otherAddress !== $address) {
+                $quoteRuleIds = [...$quoteRuleIds, ...explode(',', (string) $otherAddress->getAppliedRuleIds())];
+            }
+        }
+        $address->getQuote()->setAppliedRuleIds(implode(',', array_unique(array_filter($quoteRuleIds, static fn(string $id): bool => $id !== ''))));
+
         return $this;
     }
 

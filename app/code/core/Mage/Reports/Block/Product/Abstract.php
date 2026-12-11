@@ -113,10 +113,6 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
                 ->getCollection()
                 ->addAttributeToSelect($attributes);
 
-            if ($this->getCustomerId()) {
-                $this->_collection->setCustomerId($this->getCustomerId());
-            }
-
             $this->_collection->excludeProductIds($this->_getModel()->getExcludeProductIds())
                     ->addUrlRewrite()
                     ->setPageSize($this->getPageSize())
@@ -166,12 +162,18 @@ abstract class Mage_Reports_Block_Product_Abstract extends Mage_Catalog_Block_Pr
         return $this->getItemsCollection()->count();
     }
 
+<<<<<<< HEAD
     public function getCustomerId(): ?int
     {
         $value = $this->getData('customer_id');
         return $value === null ? null : (int) $value;
     }
 
+=======
+    /**
+     * @return array<int|string>|null
+     */
+>>>>>>> e1fb32f4 (Fixed the security issues of OpenMage 20.19.5 that also affect Maho: script in the admin order view, discounts kept after a payment change, and unescaped customer text in emails (#2133))
     public function getProductIds(): ?array
     {
         return $this->getData('product_ids');

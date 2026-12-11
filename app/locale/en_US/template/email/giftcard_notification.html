@@ -1,10 +1,10 @@
 <!--@subject You've received a Gift Card from {{var store.getFrontendName()}}! @-->
 <!--@vars
-{"var recipient_name":"Recipient Name",
-"var sender_name":"Sender Name",
+{"htmlescape var=$recipient_name":"Recipient Name",
+"htmlescape var=$sender_name":"Sender Name",
 "var code":"Gift Card Code",
 "var formatted_amount":"Gift Card Amount",
-"var message":"Personal Message",
+"htmlescape var=$message":"Personal Message",
 "var expiry_date":"Expiry Date",
 "store url=\"\"":"Store Url"}
 @-->
@@ -24,8 +24,8 @@
     <tr>
         <td class="action-content">
             <h1>You've Received a Gift Card!</h1>
-            <p>Dear {{var recipient_name}},</p>
-            <p><strong>{{var sender_name}}</strong> has sent you a gift card from {{var store.getFrontendName()}}!</p>
+            <p>Dear {{htmlescape var=$recipient_name}},</p>
+            <p><strong>{{htmlescape var=$sender_name}}</strong> has sent you a gift card from {{var store.getFrontendName()}}!</p>
 
             <div class="giftcard-box">
                 <p><strong>Your Gift Card Code:</strong></p>
@@ -34,8 +34,8 @@
                 <p style="margin-top: 20px;"><strong>Value:</strong> <span class="giftcard-amount">{{var formatted_amount}}</span></p>
 
                 {{depend message}}
-                <p style="margin-top: 20px;"><strong>Message from {{var sender_name}}:</strong></p>
-                <div class="giftcard-message">{{var message}}</div>
+                <p style="margin-top: 20px;"><strong>Message from {{htmlescape var=$sender_name}}:</strong></p>
+                <div class="giftcard-message">{{htmlescape var=$message}}</div>
                 {{/depend}}
 
                 {{depend expiry_date}}
