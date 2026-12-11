@@ -19,3 +19,16 @@ it('keeps an attribute value with a quote and markup as one value when the XML i
     expect($read->block)->toHaveCount(1)
         ->and((string) $read->block['foo'])->toBe($value);
 });
+
+it('keeps the value of an attribute that extendChild() and appendChild() copy', function (string $method) {
+    $value = 'A & B "q" <c>';
+    $source = new Maho\Simplexml\Element('<block/>');
+    $source->addAttribute('foo', $value);
+    $target = new Maho\Simplexml\Element('<root/>');
+    $target->{$method}($source);
+
+    $read = new Maho\Simplexml\Element($target->asNiceXml());
+
+    expect((string) $target->block['foo'])->toBe($value)
+        ->and((string) $read->block['foo'])->toBe($value);
+})->with(['extendChild', 'appendChild']);
