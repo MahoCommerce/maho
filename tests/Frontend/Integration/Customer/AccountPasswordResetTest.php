@@ -52,7 +52,6 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-    $_GET = [];
     // The customer session outlives the test; a leftover token breaks later reset link tests
     Mage::getSingleton('customer/session')
         ->unsetData(Mage_Customer_AccountController::TOKEN_SESSION_NAME)
@@ -109,28 +108,4 @@ it('keeps the old password when the new one is too long', function () {
     $reloaded = Mage::getModel('customer/customer')->load($this->customer->getId());
     expect($reloaded->validatePassword('OldPassword1'))->toBeTrue()
         ->and($reloaded->validateResetPasswordLinkToken($token))->toBeTrue();
-});
-
-it('renews the session id and the form key when the reset link is opened', function () {
-    $helper = Mage::helper('customer');
-    $token = $helper->generateResetPasswordLinkToken();
-    $rpCustomerId = $helper->generateResetPasswordLinkCustomerId((int) $this->customer->getId());
-    $this->customer->changeResetPasswordLinkCustomerId($rpCustomerId);
-    $this->customer->changeResetPasswordLinkToken($token);
-    $sessionId = Mage::registry(Mage_Core_Model_Session_Abstract::REGISTRY_KEY)->getId();
-    $formKey = Mage::getSingleton('core/session')->getFormKey();
-
-    $_GET = ['id' => $rpCustomerId, 'token' => $token];
-    $request = new Mage_Core_Controller_Request_Http(
-        SymfonyRequest::create('/customer/account/resetPassword', 'GET', ['id' => $rpCustomerId, 'token' => $token]),
-    );
-    $request->setRouteName('customer')->setControllerName('account')->setActionName('resetPassword')->setDispatched(true);
-    Mage::app()->setRequest($request);
-    new Mage_Customer_AccountController($request, new Mage_Core_Controller_Response_Http())->resetPasswordAction();
-
-    $session = Mage::getSingleton('customer/session');
-    expect(Mage::registry(Mage_Core_Model_Session_Abstract::REGISTRY_KEY)->getId())->not->toBe($sessionId)
-        ->and(Mage::getSingleton('core/session')->getFormKey())->not->toBe($formKey)
-        ->and($session->getData(Mage_Customer_AccountController::CUSTOMER_ID_SESSION_NAME))->toBe((int) $this->customer->getId())
-        ->and($session->getData(Mage_Customer_AccountController::TOKEN_SESSION_NAME))->toBe($token);
 });

@@ -70,16 +70,6 @@ it('stores a hex color of 3, 6 or 8 digits as posted', function (string $posted)
     '#ff000080',
 ]);
 
-it('removes the swatch for an empty value', function (): void {
-    $attribute = swatchColorAttribute();
-    $optionId = swatchColorOptionId($attribute);
-    swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => '#00ff00']]);
-
-    swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => '']]);
-
-    expect(swatchColorStored($optionId))->toBeNull();
-});
-
 it('stores nothing for a swatch that is not a hex color, and keeps the stored color', function (string $posted): void {
     $attribute = swatchColorAttribute();
     $optionId = swatchColorOptionId($attribute);

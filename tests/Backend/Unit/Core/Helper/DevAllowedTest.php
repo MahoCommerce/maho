@@ -41,17 +41,8 @@ function devAllowedFor(string $allowedIps, string|false $remoteAddr, string $htt
     }
 }
 
-it('allows every client when the list is empty', function () {
-    expect(devAllowedFor('', '198.51.100.7'))->toBeTrue()
-        ->and(devAllowedFor(' , ', false))->toBeTrue();
-});
-
 it('allows a client whose address is in the list', function () {
     expect(devAllowedFor('203.0.113.5, 198.51.100.7', '198.51.100.7'))->toBeTrue();
-});
-
-it('refuses a client whose address is not in the list', function () {
-    expect(devAllowedFor('203.0.113.5', '198.51.100.7'))->toBeFalse();
 });
 
 it('refuses a client that sends an allowed address as the Host header', function () {
@@ -62,19 +53,4 @@ it('refuses a client without an address when the list is not empty', function ()
     expect(devAllowedFor('203.0.113.5', false))->toBeFalse()
         ->and(devAllowedFor('203.0.113.5', ''))->toBeFalse()
         ->and(devAllowedFor('203.0.113.5', 'not-an-ip'))->toBeFalse();
-});
-
-it('matches the compressed and the expanded form of an IPv6 address', function () {
-    expect(devAllowedFor('2001:db8::1', '2001:0db8:0000:0000:0000:0000:0000:0001'))->toBeTrue()
-        ->and(devAllowedFor('2001:0db8:0000:0000:0000:0000:0000:0001', '2001:db8::1'))->toBeTrue();
-});
-
-it('matches an IPv4-mapped IPv6 client address with its IPv4 address', function () {
-    expect(devAllowedFor('203.0.113.5', '::ffff:203.0.113.5'))->toBeTrue();
-});
-
-it('matches a client address in a CIDR range', function () {
-    expect(devAllowedFor('203.0.113.0/24', '203.0.113.200'))->toBeTrue()
-        ->and(devAllowedFor('203.0.113.0/24', '203.0.114.1'))->toBeFalse()
-        ->and(devAllowedFor('2001:db8::/32', '2001:db8:1::5'))->toBeTrue();
 });

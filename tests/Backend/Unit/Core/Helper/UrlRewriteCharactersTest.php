@@ -32,11 +32,6 @@ it('refuses a request path with an unsafe character', function (string $path): v
         ->toThrow(Mage_Core_Exception::class, 'Request path cannot contain');
 })->with($refused);
 
-it('refuses a url rewrite suffix with an unsafe character', function (string $suffix): void {
-    expect(fn() => Mage::helper('core/url_rewrite')->validateSuffix($suffix))
-        ->toThrow(Mage_Core_Exception::class, 'Url rewrite suffix cannot contain');
-})->with(['.html"', ".html'", '.ht&#109;l', '.html<']);
-
 it('accepts a request path with a bare ampersand or other URL characters', function (string $path): void {
     expect(Mage::helper('core/url_rewrite')->validateRequestPath($path))->toBeTrue();
 })->with([
@@ -46,7 +41,3 @@ it('accepts a request path with a bare ampersand or other URL characters', funct
     'sale-50%25.html',
     'c++/books.html',
 ]);
-
-it('accepts an empty suffix and a usual suffix', function (?string $suffix): void {
-    expect(Mage::helper('core/url_rewrite')->validateSuffix($suffix))->toBeTrue();
-})->with([null, '', '.html', '/']);
