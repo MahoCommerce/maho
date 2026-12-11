@@ -331,7 +331,8 @@ class Mage_ConfigurableSwatches_Helper_Productimg extends Mage_Core_Helper_Abstr
         }
 
         $color = $this->swatchColors[Mage::helper('configurableswatches')->getHyphenatedString($value)] ?? '';
-        return Mage::helper('core')->isValidHexColor($color) ? '#' . ltrim($color, '#') : null;
+        $color = str_starts_with($color, '#') ? $color : '#' . $color;
+        return Mage::helper('core')->isValidHexColor($color) ? $color : null;
     }
 
     /**

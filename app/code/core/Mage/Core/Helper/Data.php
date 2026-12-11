@@ -1164,11 +1164,17 @@ XML;
     }
 
     /**
-     * Check if $value is a hexadecimal color of 3, 6 or 8 digits, with or without a # before it
+     * Check if $value is a hexadecimal CSS color, such as #f00, #ff0000 or #ff000080
      */
     public function isValidHexColor(string $value): bool
     {
-        return preg_match('/^#?(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/iD', $value) === 1;
+        $violations = $this->getSymfonyValidator()->validate($value, new Assert\CssColor([
+            Assert\CssColor::HEX_LONG,
+            Assert\CssColor::HEX_LONG_WITH_ALPHA,
+            Assert\CssColor::HEX_SHORT,
+            Assert\CssColor::HEX_SHORT_WITH_ALPHA,
+        ]));
+        return count($violations) === 0;
     }
 
     public function getMailerDsn(): string

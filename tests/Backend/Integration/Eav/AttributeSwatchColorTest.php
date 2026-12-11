@@ -56,7 +56,7 @@ afterEach(function (): void {
     Mage::unregister('entity_attribute');
 });
 
-it('stores a hex color of 3, 6 or 8 digits as posted', function (string $posted): void {
+it('stores a hex color as posted', function (string $posted): void {
     $attribute = swatchColorAttribute();
     $optionId = swatchColorOptionId($attribute);
 
@@ -66,7 +66,6 @@ it('stores a hex color of 3, 6 or 8 digits as posted', function (string $posted)
 })->with([
     '#ff0000',
     '#AbC',
-    'ff0000',
     '#ff000080',
 ]);
 
@@ -81,6 +80,7 @@ it('stores nothing for a swatch that is not a hex color, and keeps the stored co
 })->with([
     '"><img src=x onerror=alert(1)>',
     'red',
+    'ff0000',
     '#ff00001',
     "#ff0000\n",
 ]);
