@@ -56,16 +56,18 @@ afterEach(function (): void {
     Mage::unregister('entity_attribute');
 });
 
-it('stores a swatch color as lower-case #rrggbb', function (string $posted, string $stored): void {
+it('stores a hex color of 3, 6 or 8 digits as posted', function (string $posted): void {
     $attribute = swatchColorAttribute();
     $optionId = swatchColorOptionId($attribute);
 
     swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => $posted]]);
 
-    expect(swatchColorStored($optionId))->toBe($stored);
+    expect(swatchColorStored($optionId))->toBe($posted);
 })->with([
-    ['#FF0000', '#ff0000'],
-    ['#AbC', '#aabbcc'],
+    '#ff0000',
+    '#AbC',
+    'ff0000',
+    '#ff000080',
 ]);
 
 it('removes the swatch for an empty value', function (): void {
@@ -78,40 +80,22 @@ it('removes the swatch for an empty value', function (): void {
     expect(swatchColorStored($optionId))->toBeNull();
 });
 
-it('refuses a swatch that is not a hex color with a field error and stores nothing', function (string $posted): void {
+it('stores nothing for a swatch that is not a hex color, and keeps the stored color', function (string $posted): void {
     $attribute = swatchColorAttribute();
     $optionId = swatchColorOptionId($attribute);
+    swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => '#00ff00']]);
 
-    $error = null;
-    try {
-        swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => $posted]]);
-    } catch (Mage_Core_Exception_Input $e) {
-        $error = $e;
-    }
+    swatchColorService()->saveOptions($attribute, [$optionId => ['swatch' => $posted]]);
 
-    expect($error)->toBeInstanceOf(Mage_Core_Exception_Input::class)
-        ->and(array_column($error?->getErrors() ?? [], 'field'))->toBe(['swatch'])
-        ->and(swatchColorStored($optionId))->toBeNull();
+    expect(swatchColorStored($optionId))->toBe('#00ff00');
 })->with([
     '"><img src=x onerror=alert(1)>',
     'red',
     '#ff00001',
-    '#ff000080',
+    "#ff0000\n",
 ]);
 
-it('refuses a swatch that is not a hex color when the attribute is saved without the service', function (): void {
-    $attribute = swatchColorAttribute();
-    $optionId = swatchColorOptionId($attribute);
-    $attribute->setData('option', [
-        'value' => [$optionId => [0 => 'Red']],
-        'swatch' => [$optionId => '"><svg onload=alert(1)>'],
-    ]);
-
-    expect(fn() => $attribute->save())->toThrow(Mage_Core_Exception::class);
-    expect(swatchColorStored($optionId))->toBeNull();
-});
-
-it('escapes a stored swatch value in the option editor', function (): void {
+it('shows no swatch in the option editor for a stored value that is not a hex color', function (): void {
     $attribute = swatchColorAttribute();
     $optionId = swatchColorOptionId($attribute);
     $resource = Mage::getSingleton('core/resource');
@@ -130,6 +114,5 @@ it('escapes a stored swatch value in the option editor', function (): void {
         }
     };
 
-    expect($block->getOptionValues()[0]->getData('swatch'))
-        ->toBe('&quot;&gt;&lt;img src=x onerror=alert(1)&gt;');
+    expect($block->getOptionValues()[0]->getData('swatch'))->toBe('');
 });

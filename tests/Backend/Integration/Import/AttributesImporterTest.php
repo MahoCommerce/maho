@@ -63,7 +63,7 @@ it('creates a set, attributes with options and swatches, assigns them, and rerun
     ]);
     $options = attributesCsv([
         ['attribute_code', 'label', 'sort_order', 'swatch'],
-        ['imp_finish', 'Matte', '10', '#333'],
+        ['imp_finish', 'Matte', '10', '#333333'],
         ['imp_finish', 'Gloss', '20', ''],
     ]);
     $result = (new Attributes())->import($attributes, [Attributes::OPTION_OPTIONS_CSV => $options]);

@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 /**
  * @phpstan-import-type ItemInput from Mage_Adminhtml_Model_Sales_Order_Create
+ * @phpstan-import-type FormFields from Mage_Adminhtml_Model_Sales_Order_Create
  */
 class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Controller_Action
 {
@@ -591,10 +592,11 @@ class Mage_Adminhtml_Sales_Order_CreateController extends Mage_Adminhtml_Control
      * Return the posted payment form without the checks mask and without the keys that only the code may set, such as
      * the IDs that link the quote payment to its row and its quote.
      *
-     * @return array<string, mixed>
+     * @return FormFields
      */
     private function getPostedPaymentData(): array
     {
+        /** @var FormFields|string|null $data */
         $data = $this->getRequest()->getPost('payment');
         if (!is_array($data)) {
             return [];

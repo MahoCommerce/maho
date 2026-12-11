@@ -116,7 +116,8 @@ abstract class Mage_Eav_Block_Adminhtml_Attribute_Edit_Options_Abstract extends 
                         ? $helper->escapeHtml($storeValues[$option->getId()]) : '';
                 }
                 if ($this->isConfigurableSwatchesEnabled()) {
-                    $value['swatch'] = $helper->escapeHtml($option->getSwatchValue());
+                    $swatch = (string) $option->getSwatchValue();
+                    $value['swatch'] = Mage::helper('core')->isValidHexColor($swatch) ? $swatch : '';
                 }
                 $values[] = new \Maho\DataObject($value);
             }

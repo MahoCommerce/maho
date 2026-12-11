@@ -263,7 +263,9 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
         }
         $superProductConfig = $buyRequest->getSuperProductConfig();
         if ($superProductConfig !== null) {
-            $superProduct = $this->getGroupedSuperProduct($superProductConfig, $product);
+            $superProductId = is_array($superProductConfig) && is_numeric($superProductConfig['product_id'] ?? null)
+                ? (int) $superProductConfig['product_id'] : 0;
+            $superProduct = $this->getGroupedSuperProduct($superProductId, $product);
             if ($superProduct) {
                 $product->addCustomOption('product_type', Mage_Catalog_Model_Product_Type_Grouped::TYPE_CODE, $superProduct);
                 $buyRequest->setData('super_product_config', [
@@ -298,12 +300,10 @@ abstract class Mage_Catalog_Model_Product_Type_Abstract
     }
 
     /**
-     * Return the grouped product that $config names, when $product is one of its associated products.
-     * The type code in $config is not used: a request can post any value there.
+     * Return the grouped product $superProductId, when $product is one of its associated products.
      */
-    private function getGroupedSuperProduct(mixed $config, Mage_Catalog_Model_Product $product): ?Mage_Catalog_Model_Product
+    private function getGroupedSuperProduct(int $superProductId, Mage_Catalog_Model_Product $product): ?Mage_Catalog_Model_Product
     {
-        $superProductId = is_array($config) && is_numeric($config['product_id'] ?? null) ? (int) $config['product_id'] : 0;
         if ($superProductId <= 0) {
             return null;
         }

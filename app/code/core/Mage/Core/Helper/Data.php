@@ -1163,6 +1163,14 @@ XML;
         return filter_var($value, FILTER_VALIDATE_IP) !== false;
     }
 
+    /**
+     * Check if $value is a hexadecimal color of 3, 6 or 8 digits, with or without a # before it
+     */
+    public function isValidHexColor(string $value): bool
+    {
+        return preg_match('/^#?(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/iD', $value) === 1;
+    }
+
     public function getMailerDsn(): string
     {
         $coreHelper = Mage::helper('core');

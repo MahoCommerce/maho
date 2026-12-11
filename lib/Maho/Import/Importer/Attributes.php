@@ -295,7 +295,7 @@ class Attributes extends AbstractImporter
                 $this->requireValue($file, $line, $row, 'label_admin');
             }
             $swatch = $row['swatch'] ?? '';
-            if ($swatch !== '' && \Mage_Eav_Model_Entity_Attribute_Option_Swatch::normalizeColor($swatch) === null) {
+            if ($swatch !== '' && !Mage::helper('core')->isValidHexColor($swatch)) {
                 $this->fail($file, $line, "swatch '$swatch' must be a hex color like #ff0000");
             }
         }
