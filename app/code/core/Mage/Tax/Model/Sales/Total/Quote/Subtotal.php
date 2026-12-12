@@ -70,7 +70,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Rounding deltas for prices
      *
      * @var array<string, array<int|string, float>>
-     * @deprecated since 27.1 Only _deltaRound() uses it.
      */
     protected array $_roundingDeltas = [];
 
@@ -106,6 +105,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
         $this->_baseSubtotalInclTax = 0;
         $this->_subtotal = 0;
         $this->_baseSubtotal = 0;
+        $this->_roundingDeltas = [];
         $this->totalBasePlans = [];
         $this->totalBaseTaxes = [];
         $address->setRoundingDeltas([]);

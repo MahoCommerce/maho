@@ -46,7 +46,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * Array for the rounding deltas
      *
      * @var array<string, array<int|string, float>>
-     * @deprecated since 27.1 Only _deltaRound() uses it.
      */
     protected array $_roundingDeltas = [];
 
@@ -138,6 +137,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
         parent::collect($address);
+        $this->_roundingDeltas = [];
         $this->taxPlans = [];
         $this->totalBaseTaxes = [];
         $this->_hiddenTaxes = [];
@@ -255,8 +255,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     }
 
     /**
-     * Tax calculation for shipping price
-     *
      * @param list<CalculationStep> $appliedRates
      */
     protected function _calculateShippingTaxByRate(
@@ -282,8 +280,13 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $this->_addBaseAmount(max(0, $baseTax));
 
         if ($inclTax && $plan['discount']) {
-            $taxBeforeDiscount = $tax + $round('hidden', $plan['tax_before_discount'] - $plan['tax']);
-            $baseTaxBeforeDiscount = $baseTax + $round('hidden_base', $plan['base_tax_before_discount'] - $plan['base_tax']);
+            if ($totalBase) {
+                $taxBeforeDiscount = $tax + $round('hidden', $plan['tax_before_discount'] - $plan['tax']);
+                $baseTaxBeforeDiscount = $baseTax + $round('hidden_base', $plan['base_tax_before_discount'] - $plan['base_tax']);
+            } else {
+                $taxBeforeDiscount = $this->_calculator->round($plan['tax_before_discount']);
+                $baseTaxBeforeDiscount = $this->_calculator->round($plan['base_tax_before_discount']);
+            }
             $this->_hiddenTaxes[] = [
                 'rate_key' => $rateKey,
                 'value' => max(0, $taxBeforeDiscount - max(0, $tax)),
