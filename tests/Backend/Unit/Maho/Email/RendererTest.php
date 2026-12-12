@@ -179,4 +179,28 @@ describe(Renderer::class, function () {
     test('the CSS for the parts that directives print uses the colors of the theme', function () {
         expect($this->renderer->getInlineCss())->toContain('table.items > tbody > tr > td{padding:12px 8px;border-bottom:1px solid ' . $this->theme->border);
     });
+
+    test('a cell without a background takes the text color of its colored row', function () {
+        $html = $this->renderer->renderContent(
+            '<div data-type="maho-columns" data-preset="2-equal" data-background="primary">'
+            . '<div data-type="maho-column"><p>Left</p></div><div data-type="maho-column"><p>Right</p></div></div>',
+        );
+
+        expect($html)->toContain('color:' . $this->theme->primaryContent . ';">Left</p>')
+            ->and($html)->not->toContain('color:' . $this->theme->text . ';">Left</p>');
+    });
+
+    test('a link whose label is a directive keeps its link', function () {
+        $html = $this->renderer->renderContent('<a href="{{store url="customer/account/"}}">{{var customer.name}}</a>');
+
+        expect($html)->toContain('<a href="{{store url="customer/account/"}}"')
+            ->and($html)->toContain('{{var customer.name}}</a>');
+    });
+
+    test('content with many directives renders', function () {
+        $html = $this->renderer->renderContent('<p>' . str_repeat('{{var a}} ', 2000) . '</p><p>{{depend b}}</p>');
+
+        expect(substr_count($html, '{{var a}}'))->toBe(2000)
+            ->and($html)->toContain('{{depend b}}');
+    });
 });

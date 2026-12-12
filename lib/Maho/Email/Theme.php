@@ -121,6 +121,7 @@ final readonly class Theme
 
         $footerBackground = $color('--footer-bg') ?? $mutedSurface;
         $fontBody = self::toFontStack($read('--font-body')) ?? (string) self::toFontStack(self::DEFAULTS['--font-body']);
+        $buttonCase = strtolower(trim((string) $read('--btn-case')));
 
         return new self(
             pageBackground: $mutedSurface,
@@ -144,7 +145,7 @@ final readonly class Theme
             fallbackFont: self::fallbackFontOf($fontBody),
             headingWeight: self::toWeight($read('--title-weight')) ?? 700,
             headingTracking: self::toTracking($read('--title-tracking')) ?? 'normal',
-            buttonCase: in_array($read('--btn-case'), ['uppercase', 'lowercase', 'capitalize'], true) ? (string) $read('--btn-case') : 'none',
+            buttonCase: in_array($buttonCase, ['uppercase', 'lowercase', 'capitalize'], true) ? $buttonCase : 'none',
             buttonTracking: self::toTracking($read('--btn-tracking')) ?? 'normal',
             buttonRadius: self::toPixels($read('--radius-field')) ?? 8,
             boxRadius: self::toPixels($read('--radius-box')) ?? 16,
@@ -198,6 +199,8 @@ final readonly class Theme
                 return null;
             }
             $secondWeight = match (true) {
+                $match[2] !== null && $match[4] !== null && (float) $match[2] + (float) $match[4] > 0
+                    => (float) $match[4] / ((float) $match[2] + (float) $match[4]),
                 $match[4] !== null => (float) $match[4] / 100,
                 $match[2] !== null => 1 - (float) $match[2] / 100,
                 default => 0.5,
@@ -253,7 +256,7 @@ final readonly class Theme
                 continue;
             }
             $isKeyword = in_array(strtolower($font), self::GENERIC_FAMILIES, true) || str_starts_with($font, '-');
-            $fonts[] = $isKeyword || preg_match('/^[a-z0-9-]+$/i', $font) ? $font : "'" . $font . "'";
+            $fonts[] = $isKeyword || preg_match('/^[a-z0-9-]+$/i', $font) ? $font : "'" . str_replace("'", "\\'", $font) . "'";
         }
         if ($fonts === []) {
             return null;
@@ -292,7 +295,7 @@ final readonly class Theme
         return match (true) {
             $value === 'bold' => 700,
             $value === 'normal' => 400,
-            (bool) preg_match('/^[1-9]00$/', (string) $value) => (int) $value,
+            (bool) preg_match('/^\d{1,4}$/', (string) $value) && (int) $value >= 1 && (int) $value <= 1000 => (int) $value,
             default => null,
         };
     }
@@ -316,15 +319,24 @@ final readonly class Theme
         return self::FALLBACK_FONT;
     }
 
-    /** The text color that reads best on $background: a dark ink or white. */
+    /** The text color with the higher contrast on $background: a dark ink or white. */
     private static function inkFor(string $background): string
+    {
+        $contrast = static function (string $a, string $b): float {
+            [$light, $dark] = [max(self::luminance($a), self::luminance($b)), min(self::luminance($a), self::luminance($b))];
+            return ($light + 0.05) / ($dark + 0.05);
+        };
+        return $contrast($background, self::INK_LIGHT) > $contrast($background, self::INK_DARK) ? self::INK_LIGHT : self::INK_DARK;
+    }
+
+    /** The relative luminance of $color, from 0 for black to 1 for white (WCAG 2). */
+    private static function luminance(string $color): float
     {
         [$r, $g, $b] = array_map(
             static fn(int $c): float => ($c /= 255) <= 0.04045 ? $c / 12.92 : (($c + 0.055) / 1.055) ** 2.4,
-            self::channels($background),
+            self::channels($color),
         );
-        $luminance = 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
-        return $luminance > 0.179 ? self::INK_DARK : self::INK_LIGHT;
+        return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
     }
 
     /** @return array{0: int, 1: int, 2: int} */

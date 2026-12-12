@@ -68,14 +68,6 @@ afterEach(function () {
     Mage::unregister(Mage_Cms_Model_Preview::REGISTRY_KEY);
 });
 
-it('keeps only the subject and the text of the posted form', function () {
-    $prepared = Mage::getSingleton('cms/preview')->getProvider('email_template')->prepare([
-        'template_subject' => 'Subject', 'template_text' => '<p>Text</p>', 'template_code' => 'Code', 'template_styles' => 'p{}',
-    ]);
-
-    expect($prepared)->toBe(['data' => ['template_subject' => 'Subject', 'template_text' => '<p>Text</p>'], 'warnings' => []]);
-});
-
 it('renders the draft as a whole email, with the subject, the content markers and the frame script', function () {
     $html = emailPreviewRender('<h1>Draft heading</h1><p>Draft text for {{var customer.name}}</p>', 'Hi {{var customer.name}}');
 

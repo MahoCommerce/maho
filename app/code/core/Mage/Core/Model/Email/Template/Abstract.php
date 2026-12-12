@@ -24,6 +24,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /** @var array<int, \Maho\Email\Renderer> the email renderer of each store, by store id */
     private array $emailRenderers = [];
 
+    /** A builder template that another template includes renders only its content, without the frame. */
+    private bool $builderFragment = false;
+
     /**
      * Get template code for template directive
      *
@@ -33,6 +36,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     {
         $template = Mage::getModel('core/email_template');
         $template->loadByConfigPath($configPath);
+        $template->setBuilderFragment();
 
         return $template->getProcessedTemplate($variables);
     }
@@ -235,11 +239,32 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     }
 
     /**
-     * Render the page builder content of this template as an email document of the current store. The directives
-     * stay in it for the template filter.
+     * Render a builder template as its content only, for a template that includes it.
+     */
+    public function setBuilderFragment(bool $value = true): static
+    {
+        $this->builderFragment = $value;
+        return $this;
+    }
+
+    /**
+     * Build the email renderers again on their next use, so that a change to the theme settings shows in the next
+     * email of this template.
+     */
+    protected function resetEmailRenderers(): void
+    {
+        $this->emailRenderers = [];
+    }
+
+    /**
+     * Render the page builder content of this template as an email document of the current store, or as its content
+     * only when another template includes it. The directives stay in it for the template filter.
      */
     protected function renderBuilderText(): string
     {
+        if ($this->builderFragment) {
+            return $this->getEmailRenderer()->renderContent((string) $this->getTemplateText());
+        }
         $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE);
         return $this->getEmailRenderer()->render((string) $this->getTemplateText(), str_replace('_', '-', $locale));
     }
@@ -250,7 +275,8 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      */
     protected function applyBuilderCss(string $html): string
     {
-        if ($html === '') {
+        // The template that includes a fragment inlines the CSS of the whole email
+        if ($html === '' || $this->builderFragment) {
             return $html;
         }
         try {

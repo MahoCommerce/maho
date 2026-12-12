@@ -35,7 +35,8 @@ class EmailTemplateEditForm {
         // A transactional email opens its HTML in the source view, and its builder content in the page builder
         this.htmlMode = config.htmlMode ?? 'html';
         this.elements.templateType?.addEventListener('change', () => this.changeType());
-        this.toggleEditMode(this.isBuilder() ? 'builder' : this.htmlMode);
+        // The editor starts when the page is ready, so the mode waits for it
+        mahoOnReady(() => this.toggleEditMode(this.isBuilder() ? 'builder' : this.htmlMode));
     }
 
     isBuilder() {
@@ -176,6 +177,10 @@ class EmailTemplateEditForm {
             this.elements.previewType.value = this.typeChange ? 1 : (this.elements.templateType?.value ?? 2);
         }
         if (this.elements.previewText) {
+            const editor = this.getEditorInstance();
+            if (editor?.isTiptapActive()) {
+                editor.syncWysiwygToPlain();
+            }
             this.elements.previewText.value = this.elements.templateText?.value;
         }
         if (this.elements.previewStyles) {

@@ -54,6 +54,9 @@ final class Renderer
     private const array INLINE_TAGS = ['strong' => 'strong', 'b' => 'strong', 'em' => 'em', 'i' => 'em', 'u' => 'u',
         's' => 's', 'strike' => 's', 'del' => 's', 'sub' => 'sub', 'sup' => 'sup', 'small' => 'small'];
 
+    /** The random part of the placeholders of the content that renders. */
+    private string $nonce = '';
+
     /** @var array<string, string> the masked directives, by placeholder */
     private array $directives = [];
 
@@ -113,7 +116,7 @@ final class Renderer
             <tr><td align="center" style="padding:32px 12px">
             <!--[if mso]><table role="presentation" width="{$width}" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;max-width:{$width}px;margin:0 auto">
-            <tr><td align="center" style="padding:0 0 24px"><a href="{{store url=""}}" style="text-decoration:none"><img src="{{var logo_url}}" alt="{{var logo_alt}}" width="{{if logo_width}}{{var logo_width}}{{else}}165{{/if}}" style="display:block;border:0;outline:none;height:auto;max-width:100%;font-family:{$font};font-size:20px;font-weight:700;color:{$theme->text}"></a></td></tr>
+            <tr><td align="center" style="padding:0 0 24px"><a href="{{store url=""}}" style="text-decoration:none"><img src="{{var logo_url}}" alt="{{var logo_alt}}" width="{{if logo_width}}{{var logo_width}}{{else}}165{{/if}}"{{if logo_height}} height="{{var logo_height}}"{{/if}} style="display:block;border:0;outline:none;height:{{if logo_height}}{{var logo_height}}px{{else}}auto{{/if}};max-width:100%;font-family:{$font};font-size:20px;font-weight:700;color:{$theme->text}"></a></td></tr>
             <tr><td class="card" bgcolor="{$theme->surface}" style="padding:{$padding}px;background:{$theme->surface};border-radius:{$theme->boxRadius}px;font-family:{$font};font-size:16px;line-height:1.6;color:{$theme->text}">
             {$body}
             </td></tr>
@@ -138,7 +141,7 @@ final class Renderer
     public function renderContent(string $content): string
     {
         $this->directives = [];
-        $nonce = bin2hex(random_bytes(4));
+        $this->nonce = $nonce = bin2hex(random_bytes(4));
         $masked = (string) preg_replace_callback(self::DIRECTIVE_PATTERN, function (array $match) use ($nonce): string {
             $placeholder = 'mahodirective' . $nonce . count($this->directives) . 'x';
             $this->directives[$placeholder] = $match[0];
@@ -264,13 +267,26 @@ final class Renderer
     {
         [$fill, $ink] = $background;
         $padding = 24;
-        $inner = ['color' => $ink, 'link' => $ink, 'muted' => Theme::mix($ink, $fill, 0.75), 'width' => $width - 2 * $padding] + $context;
+        $inner = ['width' => $width - 2 * $padding] + $this->onBackground($background, $context);
         $radius = $this->theme->boxRadius;
         return $this->presentationTable(
             '<tr><td bgcolor="' . $fill . '" style="padding:' . $padding . 'px ' . $padding . 'px 8px;background:' . $fill
             . ';border-radius:' . $radius . 'px;color:' . $ink . '">' . $this->blocks($nodes, $inner) . '</td></tr>',
             'margin:0 0 16px',
         );
+    }
+
+    /**
+     * $context with the text, link and muted colors that read on $background.
+     *
+     * @param array{0: string, 1: string} $background
+     * @param array{color: string, link: string, muted: string, width: int} $context
+     * @return array{color: string, link: string, muted: string, width: int}
+     */
+    private function onBackground(array $background, array $context): array
+    {
+        [$fill, $ink] = $background;
+        return ['color' => $ink, 'link' => $ink, 'muted' => Theme::mix($ink, $fill, 0.75)] + $context;
     }
 
     /**
@@ -291,6 +307,8 @@ final class Renderer
         $total = array_sum($weights);
         $background = $this->theme->background((string) $element->getAttribute('data-background'));
         $width = $background === null ? $context['width'] : $context['width'] - 48;
+        // A cell without its own background reads on the background of the row
+        $rowContext = $background === null ? $context : $this->onBackground($background, $context);
 
         $row = '';
         $last = count($cells) - 1;
@@ -301,8 +319,8 @@ final class Renderer
             $right = $index === $last ? 0 : self::COLUMN_GAP / 2;
             $cellBackground = $this->theme->background((string) $cell->getAttribute('data-background'));
             $content = $cellBackground === null
-                ? $this->blocks($cell->childNodes, ['width' => $cellWidth] + $context)
-                : $this->panel($cell->childNodes, $context, $cellBackground, $cellWidth);
+                ? $this->blocks($cell->childNodes, ['width' => $cellWidth] + $rowContext)
+                : $this->panel($cell->childNodes, $rowContext, $cellBackground, $cellWidth);
             $row .= '<td class="' . self::STACK_CLASS . '" width="' . $percent . '%" valign="top" style="width:' . $percent
                 . '%;padding:0 ' . $right . 'px 0 ' . $left . 'px;vertical-align:top">' . $content . '</td>';
         }
@@ -667,7 +685,8 @@ final class Renderer
     {
         $text = '';
         foreach ($nodes as $node) {
-            if ($node instanceof Element && ($node->localName === 'img' || $node->getElementsByTagName('img')->length > 0)) {
+            // A link or an image around a directive is content, such as a link whose label is a variable
+            if ($node instanceof Element && $this->holdsLinkOrImage($node)) {
                 return null;
             }
             $text .= $node->textContent ?? '';
@@ -688,17 +707,22 @@ final class Renderer
         return $placeholders;
     }
 
+    private function holdsLinkOrImage(Element $element): bool
+    {
+        return in_array($element->localName, ['a', 'img'], true)
+            || $element->getElementsByTagName('a')->length > 0
+            || $element->getElementsByTagName('img')->length > 0;
+    }
+
     /**
      * @return list<string> the placeholders in $text, in their order
      */
     private function placeholdersIn(string $text): array
     {
-        if ($this->directives === []) {
+        if ($this->directives === [] || !preg_match_all('/mahodirective' . $this->nonce . '\d+x/', $text, $matches)) {
             return [];
         }
-        $pattern = '/' . implode('|', array_map(static fn(string $p): string => preg_quote($p, '/'), array_keys($this->directives))) . '/';
-        preg_match_all($pattern, $text, $matches);
-        return $matches[0];
+        return array_values(array_filter($matches[0], fn(string $placeholder): bool => isset($this->directives[$placeholder])));
     }
 
     /**

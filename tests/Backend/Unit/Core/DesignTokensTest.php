@@ -354,3 +354,18 @@ it('reads a variable that a theme does not set from the compiled default theme',
     expect(Mage_Core_Model_Design_Tokens::variablesOf('base', 'nosuchtheme', ['--color-primary', '--radius-box']))
         ->toBe(['--color-primary' => '#0b6d9f', '--radius-box' => '1rem']);
 });
+
+it('reads the variable that a theme variable refers to, and skips the examples in comments', function () {
+    $dir = Mage::getBaseDir('skin') . DS . 'frontend' . DS . 'base' . DS . 'pesttokens' . DS . 'css';
+    mkdir($dir, 0777, true);
+    file_put_contents($dir . DS . 'theme.css', ":root {\n  /* --color-primary: #333333; */\n  --color-primary: var(--brand-main);\n  --brand-main: #284570;\n}\n");
+    try {
+        $values = Mage_Core_Model_Design_Tokens::variablesOf('base', 'pesttokens', ['--color-primary']);
+        expect($values)->toBe(['--color-primary' => 'var(--brand-main)', '--brand-main' => '#284570'])
+            ->and(Maho\Email\Theme::fromVariables($values)->primary)->toBe('#284570');
+    } finally {
+        unlink($dir . DS . 'theme.css');
+        rmdir($dir);
+        rmdir(dirname($dir));
+    }
+});

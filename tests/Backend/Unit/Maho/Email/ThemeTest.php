@@ -106,4 +106,28 @@ describe(Theme::class, function () {
         expect(Theme::mix('#000000', '#ffffff', 0.5))->toBe('#808080')
             ->and(Theme::mix('#123456', '#ffffff', 1.0))->toBe('#123456');
     });
+
+    test('a button letter case in capitals matches as in the storefront', function () {
+        expect(Theme::fromVariables(['--btn-case' => 'Uppercase'])->buttonCase)->toBe('uppercase')
+            ->and(Theme::fromVariables(['--btn-case' => 'uppercase'])->buttonCase)->toBe('uppercase');
+    });
+
+    test('a mix with two weights uses their ratio', function () {
+        expect(Theme::toHex('color-mix(in srgb, #000000 80%, #ffffff 40%)'))->toBe('#555555')
+            ->and(Theme::toHex('color-mix(in srgb, #000000 25%, #ffffff)'))->toBe('#bfbfbf');
+    });
+
+    test('a font name with an apostrophe stays a valid CSS string', function () {
+        expect(Theme::toFontStack('"O\'Brien Sans", Arial, sans-serif'))->toBe("'O\\'Brien Sans', Arial, sans-serif");
+    });
+
+    test('a numeric heading weight that the store accepts stays as it is', function () {
+        expect(Theme::fromVariables(['--title-weight' => '450'])->headingWeight)->toBe(450)
+            ->and(Theme::fromVariables(['--title-weight' => '1001'])->headingWeight)->toBe(700);
+    });
+
+    test('a theme color gets the text color with the higher contrast', function () {
+        expect(Theme::fromVariables(['--color-primary' => '#767676'])->primaryContent)->toBe('#ffffff')
+            ->and(Theme::fromVariables(['--color-primary' => '#f0f0f0'])->primaryContent)->toBe('#101418');
+    });
 });
