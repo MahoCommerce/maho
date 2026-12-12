@@ -495,7 +495,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Get list of process mode options
      *
-     * @return array<self::MODE_*, string>
+     * @return array<string, string>
      */
     public function getModesOptions(): array
     {
@@ -508,7 +508,7 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
     /**
      * Get list of process status options
      *
-     * @return array<self::STATUS_*, string>
+     * @return array<string, string>
      */
     public function getStatusesOptions(): array
     {

@@ -176,11 +176,10 @@ class Mage_Core_Model_Input_Filter
     /**
      * Recursive filtering
      *
-     * @template TKey of array-key
-     * @param array<TKey, mixed> $data
+     * @param array<int|string, mixed> $data
      * @param array<int|string, InputFilterChain|InputFilter>|null $filters
      * @param-out array<int|string, InputFilterChain|InputFilter> $filters
-     * @return array<TKey, mixed>
+     * @return array<int|string, mixed>
      * @throws Exception    Exception when filter is not found or not instance of defined instances
      */
     protected function _filter(array $data, ?array &$filters = null, bool $isFilterListSimple = false): array
