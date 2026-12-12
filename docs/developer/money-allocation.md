@@ -50,9 +50,9 @@ Pass `Mage_Core_Model_Store::getPricePrecision()` of the store that the amounts 
 
 ## When to use it
 
-Use the allocator when the code knows the total and all the weights before it rounds anything. Core uses it for the discount and the gross of the fixed product taxes on sales documents, and for a fixed cart discount when the capacity of each line is known.
+Use the allocator when the code knows the total and all the weights before it rounds anything. Core uses it for the total based tax calculation, where the taxes of each rate add up to the tax of their sum, for the discount and the gross of the fixed product taxes on sales documents, and for a fixed cart discount when the capacity of each line is known. The tax collectors first compute the exact tax of every item, then round each rate as one group, then apply the rounded taxes.
 
 Do not use it in these cases:
 
 - **One share of an amount.** An invoice or a credit memo takes its share of the amount that earlier documents left: `$store->roundPrice($remaining / $availableQty * $qty)`. The last document takes all of the rest. A split into "this document" and "the rest" keeps only one part, so the allocator adds nothing.
-- **Amounts that the code produces one at a time.** The tax collectors and the percent discounts compute each row in turn, and each rounded row feeds the next calculation. They keep a running rounding that starts again on each collection.
+- **Amounts that the code produces one at a time.** The percent discounts run the rules of each item in a chain: the limit of a rule is the price minus the rounded discount of the rule before it. They keep a running rounding that starts again on each collection.
