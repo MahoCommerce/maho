@@ -616,10 +616,11 @@ function agoUtc(int $seconds): string
 
 /**
  * Build a quote with one product for each price, taxed at $rate with $algorithm, with every cart price rule off.
+ * With $shippingPrice, the quote ships by flat rate at that price, taxed like the products.
  * The caller starts and rolls back the transaction.
  *
  * @param list<float> $prices
- * @return array{Mage_Checkout_Service_Cart, Mage_Sales_Model_Quote, list<string>, int, string, int}
+ * @return array{Mage_Checkout_Service_Cart, Mage_Sales_Model_Quote, list<string>, int, string}
  */
 function taxedQuote(
     bool $priceIncludesTax,
@@ -627,6 +628,7 @@ function taxedQuote(
     array $prices,
     string $algorithm = Mage_Tax_Model_Calculation::CALC_TOTAL_BASE,
     string $productType = Mage_Catalog_Model_Product_Type::TYPE_VIRTUAL,
+    ?float $shippingPrice = null,
 ): array {
     $store = setStoreDisplayCurrency('USD', 'USD');
     $storeId = (int) $store->getId();
@@ -675,7 +677,20 @@ function taxedQuote(
         $skus[] = $product->getSku();
         $cart->addProduct($quote, $product, new Maho\DataObject(['qty' => 1]), save: false);
     }
-    return [$cart, $quote, $skus, $websiteId, $name, $productClassId];
+    if ($shippingPrice !== null) {
+        foreach ([
+            Mage_Tax_Model_Config::CONFIG_XML_PATH_SHIPPING_INCLUDES_TAX => $priceIncludesTax ? '1' : '0',
+            Mage_Tax_Model_Config::CONFIG_XML_PATH_SHIPPING_TAX_CLASS => (string) $productClassId,
+            'carriers/flatrate/active' => '1',
+            'carriers/flatrate/type' => 'O',
+            'carriers/flatrate/price' => (string) $shippingPrice,
+            'carriers/flatrate/sallowspecific' => '0',
+        ] as $path => $value) {
+            $store->setConfig($path, $value);
+        }
+        $quote->getShippingAddress()->setCollectShippingRates(true)->setShippingMethod('flatrate_flatrate');
+    }
+    return [$cart, $quote, $skus, $websiteId, $name];
 }
 
 /*

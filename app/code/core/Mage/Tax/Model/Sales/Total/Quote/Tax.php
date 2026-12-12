@@ -386,7 +386,14 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         }
 
         $precision = $this->_store->getPricePrecision();
-        $this->totalBaseTaxes = $this->_helper->roundTaxGroups($exact, $precision);
+        // Round the items as the subtotal collector does, so their net and tax agree, and give the shipping the rest.
+        $items = array_map(static fn(array $amounts): array => array_diff_key($amounts, ['shipping' => true]), $exact);
+        $this->totalBaseTaxes = $this->_helper->roundTaxGroups($items, $precision);
+        foreach ($exact as $group => $amounts) {
+            if (isset($amounts['shipping'])) {
+                $this->totalBaseTaxes[$group]['shipping'] = round(round(array_sum($amounts), $precision) - array_sum($this->totalBaseTaxes[$group]), $precision);
+            }
+        }
         // The tax and the hidden tax of a rate must add up to its rounded tax before the discount.
         foreach ($exact as $group => $hidden) {
             $type = rtrim((string) strstr($group, '|', true), '1');
