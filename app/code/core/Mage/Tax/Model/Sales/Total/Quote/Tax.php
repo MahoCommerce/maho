@@ -282,8 +282,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         $this->_addBaseAmount(max(0, $baseTax));
 
         if ($inclTax && $plan['discount']) {
-            $taxBeforeDiscount = $round('tax_before_discount', $plan['tax_before_discount']);
-            $baseTaxBeforeDiscount = $round('tax_before_discount_base', $plan['base_tax_before_discount']);
+            $taxBeforeDiscount = $tax + $round('hidden', $plan['tax_before_discount'] - $plan['tax']);
+            $baseTaxBeforeDiscount = $baseTax + $round('hidden_base', $plan['base_tax_before_discount'] - $plan['base_tax']);
             $this->_hiddenTaxes[] = [
                 'rate_key' => $rateKey,
                 'value' => max(0, $taxBeforeDiscount - max(0, $tax)),
@@ -376,13 +376,24 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
             }
             $amounts = ['regular' => $plan['tax'], 'base' => $plan['base_tax']];
             if ($inclTax && $plan['discount']) {
-                $amounts['tax_before_discount'] = $plan['tax_before_discount'];
-                $amounts['tax_before_discount_base'] = $plan['base_tax_before_discount'];
+                $amounts['hidden'] = $plan['tax_before_discount'] - $plan['tax'];
+                $amounts['hidden_base'] = $plan['base_tax_before_discount'] - $plan['base_tax'];
             }
             $record($amounts, $inclTax, (string) $rateKey, 'shipping');
         }
 
-        $this->totalBaseTaxes = $this->_helper->roundTaxGroups($exact, $this->_store->getPricePrecision());
+        $precision = $this->_store->getPricePrecision();
+        $this->totalBaseTaxes = $this->_helper->roundTaxGroups($exact, $precision);
+        // The tax and the hidden tax of a rate must add up to its rounded tax before the discount.
+        foreach ($exact as $group => $hidden) {
+            $type = rtrim((string) strstr($group, '|', true), '1');
+            if ($type !== 'hidden' && $type !== 'hidden_base') {
+                continue;
+            }
+            $regular = array_sum($exact[($type === 'hidden' ? 'regular' : 'base') . substr($group, strlen($type))] ?? []);
+            $total = round($regular + array_sum($hidden), $precision) - round($regular, $precision);
+            $this->totalBaseTaxes[$group] = \Maho\Money\Allocator::allocate($total, $hidden, $precision);
+        }
     }
 
     /**
@@ -1099,8 +1110,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
             $taxBeforeDiscountRounded = $rowTax;
             $baseTaxBeforeDiscountRounded = $baseRowTax;
         } else {
-            $taxBeforeDiscountRounded = max(0, $round('tax_before_discount'));
-            $baseTaxBeforeDiscountRounded = max(0, $round('tax_before_discount_base'));
+            $taxBeforeDiscountRounded = max(0, $rowTax + $round('hidden'));
+            $baseTaxBeforeDiscountRounded = max(0, $baseRowTax + $round('hidden_base'));
 
             if (!$item->getNoDiscount() && $item->getWeeeTaxApplied()) {
                 $item->setDiscountTaxCompensation($item->getDiscountTaxCompensation()
@@ -1219,8 +1230,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
             $rowTaxBeforeDiscount += $plan['weeeBeforeDiscount'];
             $baseRowTaxBeforeDiscount += $plan['baseWeeeBeforeDiscount'];
         }
-        $plan['taxes']['tax_before_discount'] = $rowTaxBeforeDiscount;
-        $plan['taxes']['tax_before_discount_base'] = $baseRowTaxBeforeDiscount;
+        $plan['taxes']['hidden'] = $rowTaxBeforeDiscount - $rowTax;
+        $plan['taxes']['hidden_base'] = $baseRowTaxBeforeDiscount - $baseRowTax;
         return $plan;
     }
 
