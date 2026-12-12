@@ -33,14 +33,34 @@ invoices, shipments and credit memos use it too.
 2. Under **Load default template**, select the template to start from, such as **New Order**, and click
    **Load Template**.
 3. Enter a **Template Name**.
-4. Edit the content in the page builder. Open the fullscreen view for the **Blocks** pane.
+4. Edit the content in the page builder. Open the fullscreen view for the **Blocks** pane and the **Preview**
+   pane.
 5. Click **Insert Variable...** to add a value of the email, such as the order number or the name of the
    customer. Some variables print a whole block, such as **Order Items Grid**: put such a variable in its own
    paragraph.
-6. Click **Preview Template** to see the email with the theme of the default store view.
+6. Click **Preview Template** to see the email in a new window, with the theme of the default store view.
 7. Click **Save**.
 8. Select the template in the configuration of the email, for example under **System → Configuration → Sales
    Emails → Order → New Order Confirmation Template**.
+
+## Preview an email
+
+In the fullscreen view, the **Preview** pane shows the email as the customer gets it, and it changes as you
+edit. Above the email, it shows the subject.
+
+- Select a store view at the top of the pane to see the email with the theme of that store view.
+- Click the phone, tablet or desktop button to see the email at that width. On a phone, the columns go one
+  under the other.
+
+The preview fills the variables with sample data:
+
+- the latest order of the store view, with its items, totals, shipping method and payment method,
+- the latest invoice, shipment or credit memo of the store view, when the template shows one,
+- a sample customer, Alex Sample, in place of the real customer of that order: the name, the email address
+  and the addresses never show real customer data.
+
+The payment method shows only its title. If the store view has no order, the order variables stay empty. The
+**Preview Template** window uses the same sample data.
 
 ## What the page builder offers in an email
 

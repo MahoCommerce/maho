@@ -50,6 +50,17 @@ SPDX-License-Identifier: AFL-3.0
                 </admin_emails_admin_notification_email_template>
             </email>
         </template>
+        <cms>
+            <preview>
+                <providers>
+                    <email_template>
+                        <model>adminhtml/email_template_preview</model>
+                        <acl>system/email_template</acl>
+                        <registry>current_email_template</registry>
+                    </email_template>
+                </providers>
+            </preview>
+        </cms>
     </global>
     <admin>
         <base_path>admin</base_path>

@@ -172,6 +172,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
             'add_variables' => false,
             'add_widgets' => false,
             'add_slideshows' => false,
+            ...Mage::helper('cms/preview')->getEditorConfig('email_template', $this->getEmailTemplate() ?? Mage::getModel('core/email_template')),
         ]);
     }
 

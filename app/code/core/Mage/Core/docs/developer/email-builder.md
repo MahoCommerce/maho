@@ -75,3 +75,21 @@ template to the email builder, translate the `en_US` file with its `@type` heade
 
 The `<type>builder</type>` of a template in `config.xml` also works, for a module that ships its template only
 in the builder format.
+
+## The preview
+
+The Preview pane of the page builder shows an email through the preview of the CMS editor. The provider
+`email_template` (`Mage_Adminhtml_Model_Email_Template_Preview`) keeps the subject and the text of the posted
+form. The storefront route `cms/preview/view` renders the draft in its store view as a builder template, and
+sends the whole email as the page:
+
+- The renderer makes the head of the document. The sanitizer of `core/input_filter_maliciousCode` cleans the
+  body, as in the **Preview Template** window.
+- The content goes between `Mage_Cms_Model_Preview::MARKER_START` and `MARKER_END`, and the page loads
+  `mage/cms/preview-frame.js`, so the scroll position of the editor and of the preview stay together.
+
+`getSampleVariables()` gives the variables of both previews. It takes the latest order of the store view, and
+the latest invoice, shipment or credit memo when the template names one, such as `invoice=$invoice`. It puts a
+sample customer in place of the real one, on the order and on its addresses, and it gives only the title of
+the payment method as `payment_html`. The preview page has no login, so it must never show a real customer.
+To add the variables of your own template, rewrite the class and extend `getSampleVariables()`.
