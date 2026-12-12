@@ -763,10 +763,16 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      */
     public function roundTaxGroups(array $groups, int $precision): array
     {
-        return array_map(
-            static fn(array $amounts): array => \Maho\Money\Allocator::allocate(array_sum($amounts), $amounts, $precision),
-            $groups,
-        );
+        return array_map(static function (array $amounts) use ($precision): array {
+            // Round the positive amounts apart, so that +1.00 and -1.00 do not become two zeros.
+            $positive = array_filter($amounts, static fn(float $amount): bool => $amount > 0);
+            $positiveTotal = round(array_sum($positive), $precision);
+            return array_replace(
+                $amounts,
+                \Maho\Money\Allocator::allocate($positiveTotal, $positive, $precision),
+                \Maho\Money\Allocator::allocate(round(array_sum($amounts), $precision) - $positiveTotal, array_diff_key($amounts, $positive), $precision),
+            );
+        }, $groups);
     }
 
     /**
