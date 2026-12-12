@@ -45,7 +45,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * Array for the rounding deltas
      *
      * @var array<string, array<int|string, float>>
-     * @deprecated since 27.1 Only _deltaRound() uses it.
      */
     protected array $_roundingDeltas = [];
 
@@ -53,11 +52,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * Array for the base rounding deltas
      *
      * @var array<string, array<int|string, float>>
-     * @deprecated since 27.1 Nothing uses it.
      */
     protected array $_baseRoundingDeltas = [];
-
-    private ?\Maho\Money\RoundingPlan $roundingPlan = null;
 
     protected ?Mage_Core_Model_Store $_store = null;
 
@@ -86,25 +82,42 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     }
 
     /**
-     * Round the total amounts in address, so that the rounded totals add up to their rounded sum
+     * Round the total amounts in address
      */
     protected function _roundTotals(Mage_Sales_Model_Quote_Address $address): static
     {
-        $precision = $address->getQuote()->getStore()->getPricePrecision();
+        // initialize the delta to a small number to avoid non-deterministic behavior with rounding of 0.5
+        $totalDelta = 0.000001;
+        $baseTotalDelta = 0.000001;
+        /*
+         * The order of rounding is import here.
+         * Tax is rounded first, to be consistent with unit based calculation.
+         * Hidden tax and shipping_hidden_tax are rounded next, which are really part of tax.
+         * Shipping is rounded before subtotal to minimize the chance that subtotal is
+         * rounded differently because of the delta.
+         * Here is an example: 19.2% tax rate, subtotal = 49.95, shipping = 9.99, discount = 20%
+         * subtotalExclTax = 41.90436, tax = 7.7238, hidden_tax = 1.609128, shippingPriceExclTax = 8.38087
+         * shipping_hidden_tax = 0.321826, discount = -11.988
+         * The grand total is 47.952 ~= 47.95
+         * The rounded values are:
+         * tax = 7.72, hidden_tax = 1.61, shipping_hidden_tax = 0.32,
+         * shipping = 8.39 (instead of 8.38 from simple rounding), subtotal = 41.9, discount = -11.99
+         * The grand total calculated from the rounded value is 47.95
+         * If we simply round each value and add them up, the result is 47.94, which is one penny off
+         */
         $totalCodes = ['tax', 'hidden_tax', 'shipping_hidden_tax', 'shipping', 'subtotal', 'weee', 'discount'];
-        $amounts = [];
-        $baseAmounts = [];
         foreach ($totalCodes as $totalCode) {
-            if ($address->getTotalAmount($totalCode) || $address->getBaseTotalAmount($totalCode)) {
-                $amounts[$totalCode] = (float) $address->getTotalAmount($totalCode);
-                $baseAmounts[$totalCode] = (float) $address->getBaseTotalAmount($totalCode);
+            $exactAmount = $address->getTotalAmount($totalCode);
+            $baseExactAmount = $address->getBaseTotalAmount($totalCode);
+            if (!$exactAmount && !$baseExactAmount) {
+                continue;
             }
-        }
-        foreach (\Maho\Money\Allocator::round($amounts, $precision) as $totalCode => $amount) {
-            $address->setTotalAmount($totalCode, $amount);
-        }
-        foreach (\Maho\Money\Allocator::round($baseAmounts, $precision) as $totalCode => $amount) {
-            $address->setBaseTotalAmount($totalCode, $amount);
+            $roundedAmount = $this->_calculator->round($exactAmount + $totalDelta);
+            $baseRoundedAmount = $this->_calculator->round($baseExactAmount + $baseTotalDelta);
+            $address->setTotalAmount($totalCode, $roundedAmount);
+            $address->setBaseTotalAmount($totalCode, $baseRoundedAmount);
+            $totalDelta = $exactAmount + $totalDelta - $roundedAmount;
+            $baseTotalDelta = $baseExactAmount + $baseTotalDelta - $baseRoundedAmount;
         }
         return $this;
     }
@@ -115,14 +128,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     #[\Override]
     public function collect(Mage_Sales_Model_Quote_Address $address): static
     {
-        $this->roundingPlan = new \Maho\Money\RoundingPlan($address->getQuote()->getStore()->getPricePrecision());
-        $this->_collectWithRoundingPlan($address, $this->roundingPlan, fn() => $this->collectTaxes($address));
-        return $this;
-    }
-
-    private function collectTaxes(Mage_Sales_Model_Quote_Address $address): void
-    {
         parent::collect($address);
+        $this->_roundingDeltas = [];
+        $this->_baseRoundingDeltas = [];
         $this->_hiddenTaxes = [];
         $address->setShippingTaxAmount(0);
         $address->setBaseShippingTaxAmount(0);
@@ -136,7 +144,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
         $items = $this->_getAddressItems($address);
         if (!count($items)) {
-            return;
+            return $this;
         }
         $request = $this->_calculator->getRateRequest(
             $address,
@@ -178,6 +186,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
         //round total amounts in address
         $this->_roundTotals($address);
+        return $this;
     }
 
     /**
@@ -273,8 +282,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         }
 
         if (isset($tax, $baseTax) && $this->_config->getAlgorithm($this->_store) == Mage_Tax_Model_Calculation::CALC_TOTAL_BASE) {
-            $tax = $this->_roundInGroup($tax, $rateKey, $inclTax);
-            $baseTax = $this->_roundInGroup($baseTax, $rateKey, $inclTax, 'base');
+            $tax = $this->_deltaRound($tax, $rateKey, $inclTax);
+            $baseTax = $this->_deltaRound($baseTax, $rateKey, $inclTax, 'base');
             $this->_addAmount(max(0, $tax));
             $this->_addBaseAmount(max(0, $baseTax));
         } elseif (isset($tax, $baseTax)) {
@@ -299,9 +308,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
             );
             if ($this->_config->getAlgorithm($this->_store) == Mage_Tax_Model_Calculation::CALC_TOTAL_BASE) {
                 $taxBeforeDiscount
-                    = $this->_roundInGroup($taxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount');
+                    = $this->_deltaRound($taxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount');
                 $baseTaxBeforeDiscount
-                    = $this->_roundInGroup($baseTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount_base');
+                    = $this->_deltaRound($baseTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount_base');
             } else {
                 $taxBeforeDiscount = $this->_calculator->round($taxBeforeDiscount);
                 $baseTaxBeforeDiscount = $this->_calculator->round($baseTaxBeforeDiscount);
@@ -1029,19 +1038,19 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
                     $baseWeeeRowTaxBeforeDiscount = $this->_calculateRowWeeeTax(0, $item, $rate);
                     $rowTaxBeforeDiscount += $weeeRowTaxBeforeDiscount;
                     $baseRowTaxBeforeDiscount += $baseWeeeRowTaxBeforeDiscount;
-                    $taxGroups[$rateKey]['weee_tax'][] = $this->_roundInGroup(
+                    $taxGroups[$rateKey]['weee_tax'][] = $this->_deltaRound(
                         $weeeRowTaxBeforeDiscount,
                         $rateKey,
                         $inclTax,
                     );
-                    $taxGroups[$rateKey]['base_weee_tax'][] = $this->_roundInGroup(
+                    $taxGroups[$rateKey]['base_weee_tax'][] = $this->_deltaRound(
                         $baseWeeeRowTaxBeforeDiscount,
                         $rateKey,
                         $inclTax,
                     );
                 }
-                $taxBeforeDiscountRounded = $rowTax = $this->_roundInGroup($rowTaxBeforeDiscount, $rateKey, $inclTax);
-                $baseTaxBeforeDiscountRounded = $baseRowTax = $this->_roundInGroup(
+                $taxBeforeDiscountRounded = $rowTax = $this->_deltaRound($rowTaxBeforeDiscount, $rateKey, $inclTax);
+                $baseTaxBeforeDiscountRounded = $baseRowTax = $this->_deltaRound(
                     $baseRowTaxBeforeDiscount,
                     $rateKey,
                     $inclTax,
@@ -1080,8 +1089,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
                     $taxGroups[$rateKey]['base_weee_tax'][] = $baseWeeeTax;
                 }
 
-                $rowTax = $this->_roundInGroup($rowTax, $rateKey, $inclTax);
-                $baseRowTax = $this->_roundInGroup($baseRowTax, $rateKey, $inclTax, 'base');
+                $rowTax = $this->_deltaRound($rowTax, $rateKey, $inclTax);
+                $baseRowTax = $this->_deltaRound($baseRowTax, $rateKey, $inclTax, 'base');
 
                 $item->setTaxAmount($item->getTaxAmount() + max(0, $rowTax));
                 $item->setBaseTaxAmount($item->getBaseTaxAmount() + max(0, $baseRowTax));
@@ -1109,11 +1118,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
                 $taxBeforeDiscountRounded = max(
                     0,
-                    $this->_roundInGroup($rowTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount'),
+                    $this->_deltaRound($rowTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount'),
                 );
                 $baseTaxBeforeDiscountRounded = max(
                     0,
-                    $this->_roundInGroup($baseRowTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount_base'),
+                    $this->_deltaRound($baseRowTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount_base'),
                 );
 
                 if (!$item->getNoDiscount()) {
@@ -1342,21 +1351,10 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     }
 
     /**
-     * Round $price as the next tax of its rate, so that the taxes of each rate add up to their rounded sum.
-     *
-     * @param ?bool $direction price including or excluding tax
-     */
-    protected function _roundInGroup(float $price, string $rate, ?bool $direction, string $type = 'regular'): float
-    {
-        return $this->roundingPlan?->round($type . (int) $direction . '|' . $rate, $price) ?? $this->_calculator->round($price);
-    }
-
-    /**
      * Round price based on previous rounding operation delta
      *
      * @param ?bool $direction price including or excluding tax
      */
-    #[\Deprecated(message: 'use _roundInGroup(), which keeps no delta between rows', since: '27.1')]
     protected function _deltaRound(float $price, string $rate, ?bool $direction, string $type = 'regular'): float
     {
         if ($price) {
