@@ -780,11 +780,8 @@ XML;
      * Security enhancement for CSV data processing by Excel-like applications.
      * @see https://bugzilla.mozilla.org/show_bug.cgi?id=1054702
      *
-     * @template TKey of array-key
      * @param array<int|string, string|int|float|null> $data
-     * @phpstan-param array<TKey, string|int|float|null> $data
      * @return array<int|string, string>
-     * @phpstan-return array<TKey, string>
      */
     public function getEscapedCSVData(array $data): array
     {

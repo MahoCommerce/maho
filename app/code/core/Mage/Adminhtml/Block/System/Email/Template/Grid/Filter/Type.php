@@ -14,7 +14,6 @@ class Mage_Adminhtml_Block_System_Email_Template_Grid_Filter_Type extends Mage_A
 {
     /**
      * @var array<int|string, string>
-     * @phpstan-var array<''|Mage_Core_Model_Template::TYPE_*, string>
      */
     protected static array $_types = [
         ''                                  =>  '',

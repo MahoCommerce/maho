@@ -496,7 +496,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * Get list of process mode options
      *
      * @return array<string, string>
-     * @phpstan-return array<self::MODE_*, string>
      */
     public function getModesOptions(): array
     {
@@ -510,7 +509,6 @@ class Mage_Index_Model_Process extends Mage_Core_Model_Abstract
      * Get list of process status options
      *
      * @return array<string, string>
-     * @phpstan-return array<self::STATUS_*, string>
      */
     public function getStatusesOptions(): array
     {
