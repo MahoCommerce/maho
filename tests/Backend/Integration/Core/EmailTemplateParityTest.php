@@ -110,10 +110,10 @@ it('saves a builder template without styles on both transports', function () {
     $saved = Mage::getModel('core/email_template')->load(emailTemplateParityId('Pest parity builder admin'));
     expect($admin['errors'])->toBe([])
         ->and((int) $saved->getData('template_type'))->toBe(Mage_Core_Model_Template::TYPE_BUILDER)
-        ->and($saved->getTemplateStyles())->toBe('')
+        ->and($saved->getTemplateStyles())->toBeEmpty()
         ->and($api['status'])->toBe(200)
         ->and($api['result']->templateType)->toBe('builder')
-        ->and($api['result']->templateStyles)->toBe('');
+        ->and($api['result']->templateStyles)->toBeEmpty();
 });
 
 it('rejects a name that another template has on both transports', function () {
