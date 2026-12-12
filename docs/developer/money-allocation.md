@@ -4,7 +4,7 @@ description: "Split an amount of money over lines or documents with Maho\\Money\
 
 # Money allocation <span class="version-badge">v27.1+</span>
 
-A total often goes over several lines or documents: a cart discount over the items, the tax of an order over its partial invoices, a fee over the rows. If each part is rounded alone, the parts can be one cent more or less than the total. `Maho\Money\Allocator` splits the total so that the parts always add up to it.
+A total often goes over several lines: a fixed cart discount over the items, a discount over the fixed product taxes of a row. If each part is rounded alone, the parts can be one cent more or less than the total. `Maho\Money\Allocator` splits the total so that the parts always add up to it.
 
 ```php
 use Maho\Money\Allocator;
@@ -24,6 +24,8 @@ $shares = Allocator::allocate($order->getDiscountAmount(), [
 1. It rounds the total half up to the precision, the same as `Mage_Core_Model_Store::roundPrice()`.
 2. It gives each key its share of the total, in proportion to its weight, rounded down.
 3. It gives the units that are left, one at a time, to the keys with the largest fractions. When two fractions are equal, the key that comes first in the weights wins.
+
+The allocator splits money with the `brick/money` library, in exact decimals. Call `Maho\Money\Allocator`, not the library: the class converts the floats of Maho and keeps the keys.
 
 The method keeps no state between calls. A second collection of the totals, or a change of currency, gives the same parts for the same input.
 
@@ -46,14 +48,11 @@ Other input throws an exception of `brick/money` or `brick/math`. This is an err
 
 Pass `Mage_Core_Model_Store::getPricePrecision()` of the store that the amounts belong to. `roundPrice()` uses the same precision, so the parts agree with the totals of the store. The precision is 2 by default.
 
-## Split over partial documents
+## When to use it
 
-To split an order amount over its invoices or credit memos, allocate from the amount that no earlier document took. Use two weights: the quantity of this document, and the quantity that is left after it. Keep the first part.
+Use the allocator when the code knows the total and all the weights before it rounds anything. Core uses it for the discount and the gross of the fixed product taxes on sales documents, and for a fixed cart discount when the capacity of each line is known.
 
-```php
-[$share] = Allocator::allocate($orderAmount - $amountOfEarlierDocuments, [$qty, $qtyLeftAfter], $store->getPricePrecision());
-```
+Do not use it in these cases:
 
-For the document that takes the last quantity, the second weight is zero. So that document gets all of the amount that is left, and the documents add up to the order.
-
-The allocator splits money with the `brick/money` library, in exact decimals. Call `Maho\Money\Allocator`, not the library: the class converts the floats of Maho and keeps the keys.
+- **One share of an amount.** An invoice or a credit memo takes its share of the amount that earlier documents left: `$store->roundPrice($remaining / $availableQty * $qty)`. The last document takes all of the rest. A split into "this document" and "the rest" keeps only one part, so the allocator adds nothing.
+- **Amounts that the code produces one at a time.** The tax collectors and the percent discounts compute each row in turn, and each rounded row feeds the next calculation. They keep a running rounding that starts again on each collection.
