@@ -781,8 +781,10 @@ XML;
      * @see https://bugzilla.mozilla.org/show_bug.cgi?id=1054702
      *
      * @template TKey of array-key
-     * @param array<TKey, string|int|float|null> $data
-     * @return array<TKey, string>
+     * @param array<int|string, string|int|float|null> $data
+     * @phpstan-param array<TKey, string|int|float|null> $data
+     * @return array<int|string, string>
+     * @phpstan-return array<TKey, string>
      */
     public function getEscapedCSVData(array $data): array
     {
