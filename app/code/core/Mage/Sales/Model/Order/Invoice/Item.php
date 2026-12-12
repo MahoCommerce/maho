@@ -179,14 +179,11 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
         $this->setBaseRowTotal($baseRowTotal);
 
         if ($rowTotalInclTax && $baseRowTotalInclTax) {
-            // No column keeps the tax in the row total with tax already invoiced, so take the rounded share of the quantity.
-            $before = round((float) $orderItem->getQtyInvoiced(), 4);
-            $after = round($before + $this->getQty(), 4);
-            $share = fn(float $total): float => $store->roundPrice(
-                $store->roundPrice($total * $after / $orderItemQty) - $store->roundPrice($total * $before / $orderItemQty),
-            );
-            $this->setRowTotalInclTax($store->roundPrice($rowTotal + $share($rowTotalInclTax - $orderItem->getRowTotal())));
-            $this->setBaseRowTotalInclTax($store->roundPrice($baseRowTotal + $share($baseRowTotalInclTax - $orderItem->getBaseRowTotal())));
+            $qtyBefore = (float) $orderItem->getQtyInvoiced();
+            $tax = $orderItem->getAmountForQty($rowTotalInclTax - $orderItem->getRowTotal(), $qtyBefore, (float) $this->getQty(), $store);
+            $baseTax = $orderItem->getAmountForQty($baseRowTotalInclTax - $orderItem->getBaseRowTotal(), $qtyBefore, (float) $this->getQty(), $store);
+            $this->setRowTotalInclTax($store->roundPrice($rowTotal + $tax));
+            $this->setBaseRowTotalInclTax($store->roundPrice($baseRowTotal + $baseTax));
         }
         return $this;
     }
