@@ -10,69 +10,11 @@ declare(strict_types=1);
 
 uses(Tests\MahoBackendTestCase::class);
 
-/**
- * Build a quote of virtual products, one for each price, taxed with the total based calculation at $rate.
- * The caller starts and rolls back the transaction.
- *
- * @param list<float> $prices
- * @return array{Mage_Checkout_Service_Cart, Mage_Sales_Model_Quote, list<string>, int, string}
- */
-function totalBaseTaxQuote(bool $priceIncludesTax, float $rate, array $prices): array
-{
-    $store = setStoreDisplayCurrency('USD', 'USD');
-    $storeId = (int) $store->getId();
-    $websiteId = (int) $store->getWebsiteId();
-    Mage::app()->setCurrentStore($storeId);
-    foreach ([
-        Mage_Weee_Helper_Data::XML_PATH_FPT_ENABLED => '0',
-        Mage_Tax_Model_Config::CONFIG_XML_PATH_APPLY_AFTER_DISCOUNT => '1',
-        Mage_Tax_Model_Config::CONFIG_XML_PATH_DISCOUNT_TAX => '1',
-        Mage_Tax_Model_Config::CONFIG_XML_PATH_PRICE_INCLUDES_TAX => $priceIncludesTax ? '1' : '0',
-        Mage_Tax_Model_Config::XML_PATH_ALGORITHM => Mage_Tax_Model_Calculation::CALC_TOTAL_BASE,
-        Mage_Tax_Model_Config::CONFIG_XML_PATH_DEFAULT_COUNTRY => 'US',
-    ] as $path => $value) {
-        $store->setConfig($path, $value);
-    }
-    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
-    $connection->update(Mage::getSingleton('core/resource')->getTableName('salesrule/rule'), ['is_active' => 0]);
-
-    $name = 'Total based tax ' . uniqid();
-    $productClass = Mage::getModel('tax/class')->setClassType(Mage_Tax_Model_Class::TAX_CLASS_TYPE_PRODUCT)->setClassName($name)->save();
-    $customerClassId = (int) Mage::getModel('customer/group')->getTaxClassId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
-    $taxRate = Mage::getService('tax/rate')->save(Mage::getModel('tax/calculation_rate')
-        ->setCode($name)->setTaxCountryId('US')->setTaxPostcode('*')->setRate($rate));
-    Mage::getService('tax/rule')->save(Mage::getModel('tax/calculation_rule')->setCode($name)
-        ->setPriority(0)->setPosition(0)->setTaxCustomerClass([$customerClassId])
-        ->setTaxProductClass([(int) $productClass->getId()])->setTaxRate([(int) $taxRate->getId()]));
-
-    $cart = Mage::getService('checkout/cart');
-    $quote = $cart->create(null, $storeId)->setCustomerGroupId(Mage_Customer_Model_Group::NOT_LOGGED_IN_ID);
-    $taxAddress = ['country_id' => 'US', 'region_id' => 12, 'postcode' => '90210'];
-    $quote->getBillingAddress()->addData($taxAddress);
-    $quote->getShippingAddress()->addData($taxAddress);
-    $skus = [];
-    foreach ($prices as $price) {
-        $product = Mage::getModel('catalog/product')->setStoreId(0);
-        $product->setAttributeSetId($product->getDefaultAttributeSetId())
-            ->setTypeId(Mage_Catalog_Model_Product_Type::TYPE_VIRTUAL)
-            ->setSku('total-base-tax-' . uniqid())->setName($name)->setPrice($price)
-            ->setStatus(Mage_Catalog_Model_Product_Status::STATUS_ENABLED)
-            ->setVisibility(Mage_Catalog_Model_Product_Visibility::VISIBILITY_BOTH)
-            ->setTaxClassId((int) $productClass->getId())->setWebsiteIds([$websiteId])
-            ->setStockData(['use_config_manage_stock' => 0, 'manage_stock' => 0, 'is_in_stock' => 1, 'qty' => 20])
-            ->save();
-        $product = Mage::getModel('catalog/product')->setStoreId($storeId)->load($product->getId());
-        $skus[] = $product->getSku();
-        $cart->addProduct($quote, $product, new Maho\DataObject(['qty' => 1]), save: false);
-    }
-    return [$cart, $quote, $skus, $websiteId, $name];
-}
-
 it('charges no hidden tax for a tax cent that the total based calculation moves to an item with no discount', function (): void {
     $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
     $connection->beginTransaction();
     try {
-        [$cart, $quote, $skus, $websiteId, $name] = totalBaseTaxQuote(true, 25.0, [1.03, 1.04]);
+        [$cart, $quote, $skus, $websiteId, $name] = taxedQuote(true, 25.0, [1.03, 1.04]);
         Mage::getModel('salesrule/rule')->setName($name)->setIsActive(true)
             ->setWebsiteIds([$websiteId])->setCustomerGroupIds([Mage_Customer_Model_Group::NOT_LOGGED_IN_ID])
             ->setCouponType(Mage_SalesRule_Model_Rule::COUPON_TYPE_NO_COUPON)
@@ -97,7 +39,7 @@ it('gives the tax cent that is left in a rate to the first item of a tie', funct
     $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
     $connection->beginTransaction();
     try {
-        [$cart, $quote] = totalBaseTaxQuote(false, 10.0, [0.33, 0.33, 0.33]);
+        [$cart, $quote] = taxedQuote(false, 10.0, [0.33, 0.33, 0.33]);
         $cart->collectAndSave($quote);
 
         $itemTaxes = array_map(static fn(Mage_Sales_Model_Quote_Item $item): float => round((float) $item->getTaxAmount(), 4), $quote->getAllVisibleItems());
