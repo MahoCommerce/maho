@@ -17,6 +17,8 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
      */
     public const int TYPE_TEXT = 1;
     public const int TYPE_HTML = 2;
+    /** HTML that the page builder writes. The email renderer turns it into an email at send time. */
+    public const int TYPE_BUILDER = 3;
 
     /**
      * Default design area for emulation
@@ -130,6 +132,26 @@ abstract class Mage_Core_Model_Template extends Mage_Core_Model_Abstract
     public function isPlain(): bool
     {
         return $this->getType() == self::TYPE_TEXT;
+    }
+
+    /**
+     * Whether the page builder writes the content of this template.
+     */
+    public function isBuilder(): bool
+    {
+        return $this->getType() === self::TYPE_BUILDER;
+    }
+
+    /**
+     * The template type of a `type` of a default template in the config: text, html or builder.
+     */
+    public static function typeFromConfig(string $type): int
+    {
+        return match ($type) {
+            'html' => self::TYPE_HTML,
+            'builder' => self::TYPE_BUILDER,
+            default => self::TYPE_TEXT,
+        };
     }
 
     /**

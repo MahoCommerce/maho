@@ -19,10 +19,10 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
     protected function _prepareLayout(): static
     {
         parent::_prepareLayout();
-        /** @var Mage_Page_Block_Html_Head $head */
         $head = $this->getLayout()->getBlock('head');
-        if ($head && Mage::getSingleton('cms/wysiwyg_config')->isEnabled()) {
-            $head->setCanLoadWysiwyg(false);
+        // The page builder edits a builder template, whatever the setting of the CMS editor
+        if ($head instanceof Mage_Page_Block_Html_Head) {
+            $head->setCanLoadWysiwyg(!$this->getEmailTemplate()?->isPlain());
         }
         return $this;
     }
@@ -78,6 +78,22 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
             'required' => true,
         ]);
 
+        $formData = Mage::getSingleton('adminhtml/session')->getData('email_template_form_data', true);
+        // A new template starts in the email builder
+        $type = (int) ($formData['template_type'] ?? ($templateId ? $this->getEmailTemplate()->getType() : Mage_Core_Model_Template::TYPE_BUILDER));
+        if (!$this->getEmailTemplate()->isPlain()) {
+            $fieldset->addField('template_type', 'select', [
+                'name'      => 'template_type',
+                'label'     => Mage::helper('adminhtml')->__('Format'),
+                'values'    => [
+                    Mage_Core_Model_Template::TYPE_BUILDER => Mage::helper('adminhtml')->__('Email Builder'),
+                    Mage_Core_Model_Template::TYPE_HTML => Mage::helper('adminhtml')->__('HTML'),
+                ],
+                'value'     => $type === Mage_Core_Model_Template::TYPE_BUILDER ? $type : Mage_Core_Model_Template::TYPE_HTML,
+                'note'      => Mage::helper('adminhtml')->__('The email builder lays out the email with the colors and fonts of the storefront theme. An HTML template holds the whole email.'),
+            ]);
+        }
+
         $fieldset->addField('orig_template_variables', 'hidden', [
             'name' => 'orig_template_variables',
         ]);
@@ -102,13 +118,24 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
             'text' => $insertVariableButton->toHtml(),
         ]);
 
-        $fieldset->addField('template_text', 'textarea', [
-            'name'      => 'template_text',
-            'label'     => Mage::helper('adminhtml')->__('Template Content'),
-            'title'     => Mage::helper('adminhtml')->__('Template Content'),
-            'required'  => true,
-            'style'     => 'height:24em;',
-        ]);
+        if ($this->getEmailTemplate()->isPlain()) {
+            $fieldset->addField('template_text', 'textarea', [
+                'name'      => 'template_text',
+                'label'     => Mage::helper('adminhtml')->__('Template Content'),
+                'title'     => Mage::helper('adminhtml')->__('Template Content'),
+                'required'  => true,
+                'style'     => 'height:24em;',
+            ]);
+        } else {
+            $fieldset->addField('template_text', 'editor', [
+                'name'      => 'template_text',
+                'label'     => Mage::helper('adminhtml')->__('Template Content'),
+                'title'     => Mage::helper('adminhtml')->__('Template Content'),
+                'required'  => true,
+                'style'     => 'height:36em;',
+                'config'    => $this->getBuilderConfig($type === Mage_Core_Model_Template::TYPE_BUILDER),
+            ]);
+        }
 
         if (!$this->getEmailTemplate()->isPlain()) {
             $fieldset->addField('template_styles', 'textarea', [
@@ -122,13 +149,31 @@ class Mage_Adminhtml_Block_System_Email_Template_Edit_Form extends Mage_Adminhtm
             $form->addValues($this->getEmailTemplate()->getData());
         }
 
-        if ($values = Mage::getSingleton('adminhtml/session')->getData('email_template_form_data', true)) {
-            $form->setValues($values);
+        if ($formData) {
+            $form->setValues($formData);
         }
 
         $this->setForm($form);
 
         return parent::_prepareForm();
+    }
+
+    /**
+     * The config of the page builder for the content of the template. The rich text editor opens for a builder
+     * template only: it cannot keep the layout of an HTML template, so an HTML template stays in the source view.
+     */
+    protected function getBuilderConfig(bool $isBuilder): \Maho\DataObject
+    {
+        return Mage::getSingleton('cms/wysiwyg_config')->getConfig([
+            'enabled' => true,
+            'hidden' => !$isBuilder,
+            'email_builder' => true,
+            // The Insert Variable button of the form lists the variables of the template
+            'add_variables' => false,
+            'add_widgets' => false,
+            'add_slideshows' => false,
+            ...Mage::helper('cms/preview')->getEditorConfig('email_template', $this->getEmailTemplate() ?? Mage::getModel('core/email_template')),
+        ]);
     }
 
     /**

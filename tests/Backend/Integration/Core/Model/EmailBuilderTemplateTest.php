@@ -1,0 +1,79 @@
+<?php
+
+/**
+ * SPDX-FileCopyrightText: 2026 Maho <https://mahocommerce.com>
+ * SPDX-License-Identifier: OSL-3.0
+ */
+
+declare(strict_types=1);
+
+uses(Tests\MahoBackendTestCase::class);
+
+describe('A builder email template', function () {
+    $render = function (string $text, array $variables = []): string {
+        $template = Mage::getModel('core/email_template');
+        $template->setDesignConfig(['area' => 'frontend', 'store' => (int) Mage::app()->getDefaultStoreView()->getId()]);
+        $template->setTemplateType(Mage_Core_Model_Template::TYPE_BUILDER);
+        $template->setTemplateText($text);
+
+        return $template->getProcessedTemplate($variables);
+    };
+
+    test('renders a whole email in the frame, and resolves the directives after the render', function () use ($render) {
+        $html = $render('<p>Hello {{var name}}</p><p style="text-align: center"><a class="btn btn-primary" href="{{store url="customer/account/"}}">Account</a></p>', ['name' => 'Ada']);
+
+        expect($html)->toStartWith('<!DOCTYPE html>')
+            ->and($html)->toContain('Hello Ada</p>')
+            ->and($html)->toContain('customer/account/')
+            ->and($html)->not->toContain('{{')
+            ->and($html)->not->toContain('{{var logo_url}}')
+            ->and($html)->toContain('class="card"');
+    });
+
+    test('styles the HTML that a directive prints with the colors of the theme', function () use ($render) {
+        $html = $render(
+            '<p>{{var items_html}}</p>',
+            ['items_html' => '<table class="items"><tbody><tr><td class="align-right">9.99</td></tr></tbody></table>'],
+        );
+        $border = Mage::getModel('core/design_tokens')->emailTheme((int) Mage::app()->getDefaultStoreView()->getId())->border;
+
+        expect($html)->toMatch('/<td class="align-right" style="[^"]*border-bottom: ?1px solid ' . preg_quote($border, '/') . '[^"]*text-align: ?right/');
+    });
+
+    test('keeps the inline styles of the renderer over the CSS of the parts that directives print', function () use ($render) {
+        $html = $render('<p>Body</p>');
+
+        expect($html)->toMatch('/<p style="margin: ?0 0 16px;/');
+    });
+
+    test('renders a layout directive whose variable the template does not have, as the admin preview does', function () use ($render) {
+        $html = $render('<p>Before</p><p>{{layout handle="sales_email_order_items" order=$order}}</p><p>After</p>');
+
+        expect($html)->toContain('Before</p>')
+            ->and($html)->toContain('After</p>');
+    });
+
+    test('takes the type of a default template from the type header of its file', function () {
+        $template = Mage::getModel('core/email_template')->loadDefault('sales_email_order_template', 'en_US');
+
+        expect($template->isBuilder())->toBeTrue()
+            ->and($template->getTemplateText())->not->toContain('<!--@type');
+    });
+
+    test('takes the builder type of a default template from the config', function () {
+        $config = Mage::getConfig();
+        $config->setNode('global/template/email/pest_builder_default/label', 'Pest builder', true);
+        $config->setNode('global/template/email/pest_builder_default/file', 'account_new.html', true);
+        $config->setNode('global/template/email/pest_builder_default/type', 'builder', true);
+        $property = new ReflectionProperty(Mage_Core_Model_Email_Template::class, '_defaultTemplates');
+        $property->setValue(null, null);
+
+        try {
+            $template = Mage::getModel('core/email_template')->loadDefault('pest_builder_default', 'en_US');
+            expect($template->isBuilder())->toBeTrue()
+                ->and($template->isPlain())->toBeFalse();
+        } finally {
+            $property->setValue(null, null);
+        }
+    });
+});

@@ -101,13 +101,16 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
         }
 
         $data = &$defaultTemplates[$templateId];
-        $this->setTemplateType($data['type'] == 'html' ? self::TYPE_HTML : self::TYPE_TEXT);
+        $this->setTemplateType(self::typeFromConfig((string) $data['type']));
 
         $templateText = Mage::app()->getTranslator()->getTemplateFile(
             $data['file'],
             'email',
             $locale,
         );
+
+        $this->applyTypeHeader($templateText);
+        $templateText = (string) preg_replace('/<!--@type\s+\w+\s*@-->\s*/u', '', $templateText);
 
         if (preg_match('/<!--@subject\s*(.*?)\s*@-->/u', $templateText, $matches)) {
             $this->setTemplateSubject($matches[1]);
@@ -237,6 +240,7 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
             $processor->setStoreId($variables['subscriber']->getStoreId());
         }
 
+        $this->resetEmailRenderers();
         // Run in the store of the design config, so that all the code below reads the correct store
         return $this->withDesignConfig(function () use ($processor, $variables): string {
             // Populate the variables array with store, store info, logo, etc. variables
@@ -248,7 +252,8 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
                 ->setVariables($variables);
 
             // Filter the template text so that all HTML content will be present
-            $result = $processor->filter($this->getTemplateText());
+            $text = $this->isBuilder() ? $this->renderBuilderText() : $this->getTemplateText();
+            $result = $processor->filter($text);
             $transport = new \Maho\DataObject(['html' => $result]);
             Mage::dispatchEvent('email_template_filter_after', [
                 'template'  => $this,
@@ -427,7 +432,10 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
     public function sendTransactional(int|string|null $templateId, array|string|null $sender, #[\SensitiveParameter] array|string|null $email, array|string|null $name, ?array $vars = [], ?int $storeId = null): static
     {
         $this->setSentSuccess(false);
-        if (($storeId === null) && $this->getDesignConfig()->getStore()) {
+        if ($storeId !== null && $this->_designConfig === null) {
+            // A caller that sets no design config renders the email in the store that it sends from
+            $this->setDesignConfig(['area' => self::DEFAULT_DESIGN_AREA, 'store' => $storeId]);
+        } elseif (($storeId === null) && $this->getDesignConfig()->getStore()) {
             $storeId = $this->getDesignConfig()->getStore();
         }
 

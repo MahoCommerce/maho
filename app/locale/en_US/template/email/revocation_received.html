@@ -9,38 +9,25 @@
 "htmlescape var=$reason":"Reason (optional)",
 "var store.getFrontendName()":"Store Name"}
 @-->
+<!--@type builder @-->
 
-<!--@styles
-.revocation-receipt-box { border: 1px solid #dddddd; padding: 20px; margin: 20px 0; background-color: #f9f9f9; }
-@-->
-
-{{template config_path="design/email/header"}}
-{{inlinecss file="email-inline.css"}}
-
-<table cellpadding="0" cellspacing="0" border="0" width="100%">
-    <tr>
-        <td class="action-content">
-            <h1>Confirmation of receipt of your revocation</h1>
-            <p>Dear {{htmlescape var=$customer_name}},</p>
-            <p>we hereby confirm that your revocation declaration has been <strong>received</strong>.</p>
-
-            <div class="revocation-receipt-box">
-                <p><strong>Reference number:</strong> #{{var request_id}}</p>
-                <p><strong>Received at:</strong> {{var received_store}}<br>
-                {{var received_utc}}</p>
-                <p><strong>Name:</strong> {{htmlescape var=$customer_name}}<br>
-                <strong>Email:</strong> {{htmlescape var=$customer_email}}<br>
-                <strong>Order reference:</strong> {{htmlescape var=$order_reference}}</p>
-                {{depend reason}}
-                <p><strong>Reason given (voluntary):</strong><br>{{htmlescape var=$reason}}</p>
-                {{/depend}}
-            </div>
-
-            <p>This message confirms only the receipt of your declaration. The validity of the revocation will be assessed and we will inform you separately about the further processing.</p>
-
-            <p>Please keep the reference number for any follow-up communication.</p>
-        </td>
-    </tr>
-</table>
-
-{{template config_path="design/email/footer"}}
+<h1>Confirmation of receipt of your revocation</h1>
+<p>Dear {{htmlescape var=$customer_name}},</p>
+<p>we hereby confirm that your revocation declaration has been <strong>received</strong>.</p>
+<div data-type="maho-columns" data-preset="2-equal" data-background="muted">
+    <div data-type="maho-column">
+        <p><strong>Reference number</strong><br>#{{var request_id}}</p>
+        <p><strong>Received at</strong><br>{{var received_store}}<br>{{var received_utc}}</p>
+    </div>
+    <div data-type="maho-column">
+        <p><strong>Name</strong><br>{{htmlescape var=$customer_name}}</p>
+        <p><strong>Email</strong><br>{{htmlescape var=$customer_email}}</p>
+        <p><strong>Order reference</strong><br>{{htmlescape var=$order_reference}}</p>
+    </div>
+</div>
+<p>{{depend reason}}</p>
+<h4>Reason given (voluntary)</h4>
+<blockquote><p>{{htmlescape var=$reason}}</p></blockquote>
+<p>{{/depend}}</p>
+<p>This message confirms only the receipt of your declaration. The validity of the revocation will be assessed and we will inform you separately about the further processing.</p>
+<p>Please keep the reference number for any follow-up communication.</p>

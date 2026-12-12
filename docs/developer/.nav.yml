@@ -36,6 +36,7 @@ nav:
   - Theme commands: theme-commands.md
   - Admin theme: admin-theme.md
   - Template directives: template-directives.md
+  - Email builder: email-builder.md
   - Icons library: icons-library.md
 - Utilities & tooling:
   - CLI tool: cli-tool.md

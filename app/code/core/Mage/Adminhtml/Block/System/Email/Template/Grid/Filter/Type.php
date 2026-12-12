@@ -17,6 +17,7 @@ class Mage_Adminhtml_Block_System_Email_Template_Grid_Filter_Type extends Mage_A
      */
     protected static array $_types = [
         ''                                  =>  '',
+        Mage_Core_Model_Template::TYPE_BUILDER => 'Email Builder',
         Mage_Core_Model_Template::TYPE_HTML => 'HTML',
         Mage_Core_Model_Template::TYPE_TEXT => 'Text',
     ];

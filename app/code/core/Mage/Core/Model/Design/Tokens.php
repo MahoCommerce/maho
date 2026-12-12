@@ -19,6 +19,7 @@ class Mage_Core_Model_Design_Tokens
     public const string CUSTOM_CSS_PATH = 'design/tokens/custom_css';
     public const string FONT_STYLESHEET_PATH = 'design/tokens/font_stylesheet';
 
+    private const int MAX_REFERENCE_DEPTH = 8;
     private const string VAR_PATTERN = '/^--[a-z0-9-]+$/';
     private const string FONT_STACK_PATTERN = '/^\s*("[^"]+"|\'[^\']+\'|[\w\- ]+)(\s*,\s*("[^"]+"|\'[^\']+\'|[\w\- ]+))*\s*$/u';
     private const string LENGTH_PATTERN = '/^-?(0|(\d+|\d*\.\d+)(px|rem|em|%|vw|vh|vmin|vmax|ch|ex|pt|pc|cm|mm|in|q))$/i';
@@ -98,17 +99,54 @@ class Mage_Core_Model_Design_Tokens
      */
     public function palette(?int $storeId = null): array
     {
-        // Read the configured theme directly: the design package model would apply the
-        // User-Agent exceptions of the current request, which is the admin browser here
+        [$package, $theme] = $this->skinOf($storeId);
+        $vars = self::paletteOf($package, $theme, self::PALETTE_VARS);
+
+        $vars = array_replace($vars, $this->resolve($storeId));
+        return array_intersect_key($vars, array_flip(self::PALETTE_VARS));
+    }
+
+    /**
+     * The colors, fonts and sizes of the emails of a store: the light values of its skin theme, overlaid with the
+     * tokens the store configures.
+     */
+    public function emailTheme(?int $storeId = null): \Maho\Email\Theme
+    {
+        [$package, $theme] = $this->skinOf($storeId);
+        $vars = self::variablesOf($package, $theme, \Maho\Email\Theme::VARIABLES);
+        return \Maho\Email\Theme::fromVariables(array_replace($vars, $this->resolve($storeId)));
+    }
+
+    /**
+     * The URLs of the font stylesheets of the emails of a store: the one that its skin theme declares in theme.xml,
+     * and the one that the store configures.
+     *
+     * @return list<string>
+     */
+    public function emailFontStylesheets(?int $storeId = null): array
+    {
+        [$package, $theme] = $this->skinOf($storeId);
+        $node = Mage::getSingleton('core/design_config')->getNode(implode('/', [
+            Mage_Core_Model_App_Area::AREA_FRONTEND, $package, $theme, 'fonts', 'stylesheet',
+        ]));
+        $urls = [trim((string) $node), trim((string) Mage::getStoreConfig(self::FONT_STYLESHEET_PATH, $storeId))];
+        return array_values(array_unique(array_filter($urls, self::isHttpUrl(...))));
+    }
+
+    /**
+     * The package and the skin theme that a store configures. Read the config directly: the design package model
+     * would apply the User-Agent exceptions of the current request, which is the admin browser here.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function skinOf(?int $storeId): array
+    {
         $store = $storeId ?? Mage::app()->getStore()->getId();
         $package = Mage::getStoreConfig('design/package/name', $store) ?: Mage_Core_Model_Design_Package::DEFAULT_PACKAGE;
         $theme = Mage::getStoreConfig('design/theme/skin', $store)
             ?: Mage::getStoreConfig('design/theme/default', $store)
             ?: Mage_Core_Model_Design_Package::DEFAULT_THEME;
-        $vars = self::paletteOf($package, $theme, self::PALETTE_VARS);
-
-        $vars = array_replace($vars, $this->resolve($storeId));
-        return array_intersect_key($vars, array_flip(self::PALETTE_VARS));
+        return [(string) $package, (string) $theme];
     }
 
     /**
@@ -315,7 +353,7 @@ class Mage_Core_Model_Design_Tokens
             if (count($palette) === count($wanted) || !is_file($dir . $file)) {
                 continue;
             }
-            $css = (string) file_get_contents($dir . $file);
+            $css = self::withoutComments((string) file_get_contents($dir . $file));
             foreach ($wanted as $name) {
                 if (!isset($palette[$name]) && preg_match('/' . $name . '\s*:\s*(#[0-9a-f]{3,8})/i', $css, $match)) {
                     $palette[$name] = $match[1];
@@ -324,6 +362,53 @@ class Mage_Core_Model_Design_Tokens
         }
 
         return $palette;
+    }
+
+    /**
+     * The first value of each variable of $wanted that a skin theme sets, in any CSS format. Read from its theme.css,
+     * then from its compiled styles.css, then from the compiled styles.css of the default theme. The light values
+     * come first in each of these files. A variable that a value refers to with var() is read too, so that the
+     * reference resolves.
+     *
+     * @param list<string> $wanted the variables to read
+     * @return array<string, string>
+     */
+    public static function variablesOf(string $package, string $theme, array $wanted): array
+    {
+        $skin = Mage::getBaseDir('skin') . DS . 'frontend' . DS;
+        $files = [
+            $skin . $package . DS . $theme . DS . 'css' . DS . 'theme.css',
+            $skin . $package . DS . $theme . DS . 'css' . DS . 'styles.css',
+            $skin . Mage_Core_Model_Design_Package::BASE_PACKAGE . DS . Mage_Core_Model_Design_Package::DEFAULT_THEME . DS . 'css' . DS . 'styles.css',
+        ];
+        $sheets = [];
+        foreach (array_unique($files) as $file) {
+            if (is_file($file)) {
+                $sheets[] = self::withoutComments((string) file_get_contents($file));
+            }
+        }
+
+        $values = [];
+        for ($depth = 0; $wanted !== [] && $depth < self::MAX_REFERENCE_DEPTH; $depth++) {
+            foreach ($sheets as $css) {
+                foreach ($wanted as $name) {
+                    if (!isset($values[$name]) && preg_match('/(?<![\w-])' . preg_quote($name, '/') . '\s*:\s*([^;}]+)/i', $css, $match)) {
+                        $values[$name] = trim($match[1]);
+                    }
+                }
+            }
+            preg_match_all('/var\(\s*(--[\w-]+)/', implode(' ', array_intersect_key($values, array_flip($wanted))), $references);
+            $wanted = array_values(array_diff(array_unique($references[1]), array_keys($values)));
+        }
+        return $values;
+    }
+
+    /**
+     * $css without its comments, so that an example in a comment never counts as a declaration.
+     */
+    private static function withoutComments(string $css): string
+    {
+        return (string) preg_replace('#/\*.*?\*/#s', '', $css);
     }
 
     public static function isHttpUrl(string $url): bool
