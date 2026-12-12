@@ -102,8 +102,8 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
                 $tax = $this->getLineTax($item, $tax, $availableQty, $signedTax ? $source : null, 'regular');
                 $baseTax = $this->getLineTax($item, $baseTax, $availableQty, $signedBaseTax ? $source : null, 'base');
                 if (!$item->isLast()) {
-                    $hiddenTax     = $creditmemo->roundPrice($hiddenTax / $availableQty * $item->getQty());
-                    $baseHiddenTax = $creditmemo->roundPrice($baseHiddenTax / $availableQty * $item->getQty(), 'base');
+                    $hiddenTax = $creditmemo->getStore()->roundPrice($hiddenTax / $availableQty * $item->getQty());
+                    $baseHiddenTax = $creditmemo->getStore()->roundPrice($baseHiddenTax / $availableQty * $item->getQty());
                 }
 
                 $item->setTaxAmount($tax);
@@ -215,7 +215,10 @@ class Mage_Sales_Model_Order_Creditmemo_Total_Tax extends Mage_Sales_Model_Order
             $availableQty = $source['qty'];
             $last = $qty === $availableQty;
         }
-        return $last ? $tax : $item->getCreditmemo()->roundPrice($tax / $availableQty * $qty, $type);
+        if ($last) {
+            return $tax;
+        }
+        return $item->getCreditmemo()->getStore()->roundPrice($tax / $availableQty * $qty);
     }
 
     /** @return array{tax: float, baseTax: float, positiveTax: ?float, basePositiveTax: ?float, last: bool, invoiceTaxes: array<int, array{qty: float, regular: ?float, base: ?float}>, refundedOnHeaders: array<int, array<string, float>>} */

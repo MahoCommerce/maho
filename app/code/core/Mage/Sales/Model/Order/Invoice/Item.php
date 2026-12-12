@@ -168,18 +168,19 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
         $rowTotalInclTax     = $orderItem->getRowTotalInclTax();
         $baseRowTotalInclTax = $orderItem->getBaseRowTotalInclTax();
 
+        $store = $invoice->getStore();
         if (!$this->isLast()) {
             $availableQty = $orderItemQty - $orderItem->getQtyInvoiced();
-            $rowTotal = $invoice->roundPrice($rowTotal / $availableQty * $this->getQty());
-            $baseRowTotal = $invoice->roundPrice($baseRowTotal / $availableQty * $this->getQty(), 'base');
+            $rowTotal = $store->roundPrice($rowTotal / $availableQty * $this->getQty());
+            $baseRowTotal = $store->roundPrice($baseRowTotal / $availableQty * $this->getQty());
         }
 
         $this->setRowTotal($rowTotal);
         $this->setBaseRowTotal($baseRowTotal);
 
         if ($rowTotalInclTax && $baseRowTotalInclTax) {
-            $this->setRowTotalInclTax($invoice->roundPrice($rowTotalInclTax / $orderItemQty * $this->getQty(), 'including'));
-            $this->setBaseRowTotalInclTax($invoice->roundPrice($baseRowTotalInclTax / $orderItemQty * $this->getQty(), 'including_base'));
+            $this->setRowTotalInclTax($store->roundPrice($rowTotalInclTax / $orderItemQty * $this->getQty()));
+            $this->setBaseRowTotalInclTax($store->roundPrice($baseRowTotalInclTax / $orderItemQty * $this->getQty()));
         }
         return $this;
     }
