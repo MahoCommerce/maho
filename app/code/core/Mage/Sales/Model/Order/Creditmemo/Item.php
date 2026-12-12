@@ -173,15 +173,15 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
         $this->setBaseRowTotal($baseRowTotal);
 
         if ($rowTotalInclTax && $baseRowTotalInclTax) {
-            // No column keeps the row total with tax already refunded, so take the rounded share of the quantity.
+            // No column keeps the tax in the row total with tax already refunded, so take the rounded share of the quantity.
             $orderItemQty = $orderItem->getQtyOrdered();
-            $before = (float) $orderItem->getQtyRefunded();
-            $after = $before + $this->getQty();
+            $before = round((float) $orderItem->getQtyRefunded(), 4);
+            $after = round($before + $this->getQty(), 4);
             $share = fn(float $total): float => $store->roundPrice(
                 $store->roundPrice($total * $after / $orderItemQty) - $store->roundPrice($total * $before / $orderItemQty),
             );
-            $this->setRowTotalInclTax($share($rowTotalInclTax));
-            $this->setBaseRowTotalInclTax($share($baseRowTotalInclTax));
+            $this->setRowTotalInclTax($store->roundPrice($rowTotal + $share($rowTotalInclTax - $orderItem->getRowTotal())));
+            $this->setBaseRowTotalInclTax($store->roundPrice($baseRowTotal + $share($baseRowTotalInclTax - $orderItem->getBaseRowTotal())));
         }
         return $this;
     }
