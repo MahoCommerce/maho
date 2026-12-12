@@ -37,12 +37,13 @@ The method keeps no state between calls. A second collection of the totals, or a
 
 ## Rules for the input
 
-- A weight must be a finite number of zero or more. A key with a weight of zero gets zero.
-- At least one weight must be above zero, unless the total rounds to zero.
+- A weight must be a finite number. A key with a weight of zero gets zero.
 - A negative total gives negative parts: the method splits the absolute value and puts the sign back on each part.
+- With negative weights, the positive weights and the negative weights each get their exact share of the total. Then each share is split over its own weights. A total of 3.00 over `[2, -1]` gives `[6.00, -3.00]`.
+- When the weights add up to zero, the last weight gets the total.
 - A total that rounds to zero gives zero parts, and no weights give no parts.
 
-Other input throws an exception of `brick/money` or `brick/math`. This is an error in the code that calls the method, so do not catch it.
+Other input, such as an infinite weight, throws an exception of `brick/math`. This is an error in the code that calls the method, so do not catch it.
 
 ## The precision
 
