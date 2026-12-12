@@ -75,8 +75,8 @@ class Mage_Sales_Model_Order_Invoice_Total_Discount extends Mage_Sales_Model_Ord
 
                 if (!$item->isLast()) {
                     $activeQty = $orderItemQty - $orderItem->getQtyInvoiced();
-                    $discount = $invoice->roundPrice($discount / $activeQty * $item->getQty(), 'regular', true);
-                    $baseDiscount = $invoice->roundPrice($baseDiscount / $activeQty * $item->getQty(), 'base', true);
+                    $discount = $invoice->getStore()->roundPrice($discount / $activeQty * $item->getQty());
+                    $baseDiscount = $invoice->getStore()->roundPrice($baseDiscount / $activeQty * $item->getQty());
                 }
 
                 $item->setDiscountAmount($discount);

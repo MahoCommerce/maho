@@ -10,6 +10,8 @@
 
 declare(strict_types=1);
 
+use Maho\Money\Allocator;
+
 class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
 {
     /**
@@ -265,38 +267,13 @@ class Mage_Weee_Helper_Data extends Mage_Core_Helper_Abstract
                 $weights = array_map(static fn(array $tax): float => max(0.0, (float) ($tax[$amountKey] ?? 0)), $applied);
             }
             $total = $store->roundPrice($total);
-            foreach ($this->allocateByWeight($weights, $total, $store) as $key => $share) {
+            foreach (Allocator::allocate($total, $weights, $store->getPricePrecision()) as $key => $share) {
                 $applied[$key][$discountKey] = $share;
                 $applied[$key][$totalKey] = $total;
                 $applied[$key]['weee_discount_allocated'] = true;
             }
         }
         return $applied;
-    }
-
-    /**
-     * Split $amount over the keys of $weights. Round each running total with $store, and give the rest to the last key.
-     *
-     * @param array<array-key, float> $weights
-     * @return array<array-key, float>
-     */
-    public function allocateByWeight(array $weights, float $amount, ?Mage_Core_Model_Store $store): array
-    {
-        $weight = array_sum($weights);
-        $last = array_key_last($weights);
-        $seen = 0.0;
-        $previous = 0.0;
-        foreach ($weights as $index => &$share) {
-            $seen += $share;
-            $cumulative = $index === $last ? $amount : ($weight ? $amount * $seen / $weight : 0.0);
-            if ($store && $index !== $last) {
-                $cumulative = $store->roundPrice($cumulative);
-            }
-            $share = $store?->roundPrice($cumulative - $previous) ?? ($cumulative - $previous);
-            $previous = $cumulative;
-        }
-        unset($share);
-        return $weights;
     }
 
     /**

@@ -163,22 +163,21 @@ class Mage_Sales_Model_Order_Creditmemo_Item extends Mage_Core_Model_Abstract im
         $rowTotalInclTax     = $orderItem->getRowTotalInclTax();
         $baseRowTotalInclTax = $orderItem->getBaseRowTotalInclTax();
 
+        $store = $creditmemo->getStore();
         if (!$this->isLast()) {
             $availableQty = $orderItemQtyInvoiced - $orderItem->getQtyRefunded();
-            $rowTotal     = $creditmemo->roundPrice($rowTotal / $availableQty * $this->getQty());
-            $baseRowTotal = $creditmemo->roundPrice($baseRowTotal / $availableQty * $this->getQty(), 'base');
+            $rowTotal = $store->roundPrice($rowTotal / $availableQty * $this->getQty());
+            $baseRowTotal = $store->roundPrice($baseRowTotal / $availableQty * $this->getQty());
         }
         $this->setRowTotal($rowTotal);
         $this->setBaseRowTotal($baseRowTotal);
 
         if ($rowTotalInclTax && $baseRowTotalInclTax) {
-            $orderItemQty = $orderItem->getQtyOrdered();
-            $this->setRowTotalInclTax(
-                $creditmemo->roundPrice($rowTotalInclTax / $orderItemQty * $this->getQty(), 'including'),
-            );
-            $this->setBaseRowTotalInclTax(
-                $creditmemo->roundPrice($baseRowTotalInclTax / $orderItemQty * $this->getQty(), 'including_base'),
-            );
+            $qtyBefore = (float) $orderItem->getQtyRefunded();
+            $tax = $orderItem->getAmountForQty($rowTotalInclTax - $orderItem->getRowTotal(), $qtyBefore, (float) $this->getQty(), $store);
+            $baseTax = $orderItem->getAmountForQty($baseRowTotalInclTax - $orderItem->getBaseRowTotal(), $qtyBefore, (float) $this->getQty(), $store);
+            $this->setRowTotalInclTax($store->roundPrice($rowTotal + $tax));
+            $this->setBaseRowTotalInclTax($store->roundPrice($baseRowTotal + $baseTax));
         }
         return $this;
     }

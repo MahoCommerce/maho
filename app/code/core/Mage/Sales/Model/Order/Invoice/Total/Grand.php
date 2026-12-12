@@ -10,17 +10,4 @@
 
 declare(strict_types=1);
 
-class Mage_Sales_Model_Order_Invoice_Total_Grand extends Mage_Sales_Model_Order_Invoice_Total_Abstract
-{
-    #[\Override]
-    public function collect(Mage_Sales_Model_Order_Invoice $invoice): static
-    {
-        /**
-         * Check order grand total and invoice amounts
-         */
-        if ($invoice->isLast()) {
-            //
-        }
-        return $this;
-    }
-}
+class Mage_Sales_Model_Order_Invoice_Total_Grand extends Mage_Sales_Model_Order_Invoice_Total_Abstract {}

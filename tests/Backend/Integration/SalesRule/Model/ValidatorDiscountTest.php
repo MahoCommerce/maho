@@ -435,9 +435,9 @@ it('excludes a child or its parent from a fixed cart discount on recollection', 
         static fn() => $collector->collect($address),
     );
     $collect();
-    expect($children[0]->getBaseDiscountAmount())->toBe(2.0)
+    expect($children[0]->getBaseDiscountAmount())->toBe(2.01)
         ->and($children[1]->getBaseDiscountAmount())->toBe(2.0)
-        ->and($children[2]->getBaseDiscountAmount())->toBe(2.01);
+        ->and($children[2]->getBaseDiscountAmount())->toBe(2.0);
 
     $children[0]->setNoDiscount(true);
     $collect();

@@ -888,9 +888,17 @@ class Mage_Core_Model_Store extends Mage_Core_Model_Abstract
         return $value;
     }
 
+    /**
+     * Return the number of decimals of a price. roundPrice() and the money allocator use it.
+     */
+    public function getPricePrecision(): int
+    {
+        return 2;
+    }
+
     public function roundPrice(float|int|string|null $price): float
     {
-        return round((float) $price, 2);
+        return round((float) $price, $this->getPricePrecision());
     }
 
     /**

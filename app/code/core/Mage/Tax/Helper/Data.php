@@ -755,6 +755,27 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
+     * Round the exact tax amounts of each group, so that the rounded amounts of a group add up to its rounded sum.
+     *
+     * @template TKey of array-key
+     * @param array<string, array<TKey, float>> $groups
+     * @return array<string, array<TKey, float>>
+     */
+    public function roundTaxGroups(array $groups, int $precision): array
+    {
+        return array_map(static function (array $amounts) use ($precision): array {
+            // Round the positive amounts apart, so that +1.00 and -1.00 do not become two zeros.
+            $positive = array_filter($amounts, static fn(float $amount): bool => $amount > 0);
+            $positiveTotal = round(array_sum($positive), $precision);
+            return array_replace(
+                $amounts,
+                \Maho\Money\Allocator::allocate($positiveTotal, $positive, $precision),
+                \Maho\Money\Allocator::allocate(round(array_sum($amounts), $precision) - $positiveTotal, array_diff_key($amounts, $positive), $precision),
+            );
+        }, $groups);
+    }
+
+    /**
      * Get taxes/discounts calculation sequence.
      * This sequence depends on "Catalog price include tax", "Apply Tax After Discount"
      * and "Apply Discount On Prices Including Tax" configuration options.

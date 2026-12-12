@@ -48,11 +48,12 @@ class Mage_Sales_Model_Order_Invoice_Total_Tax extends Mage_Sales_Model_Order_In
                 if (!$item->isLast()) {
                     $uninvoicedTax = $tax;
                     $uninvoicedBaseTax = $baseTax;
-                    $availableQty  = $orderItemQty - $orderItem->getQtyInvoiced();
-                    $tax           = $invoice->roundPrice($tax / $availableQty * $item->getQty());
-                    $baseTax       = $invoice->roundPrice($baseTax / $availableQty * $item->getQty(), 'base');
-                    $hiddenTax     = $invoice->roundPrice($hiddenTax / $availableQty * $item->getQty());
-                    $baseHiddenTax = $invoice->roundPrice($baseHiddenTax / $availableQty * $item->getQty(), 'base');
+                    $fraction = $item->getQty() / ($orderItemQty - $orderItem->getQtyInvoiced());
+                    $store = $invoice->getStore();
+                    $tax = $store->roundPrice($tax * $fraction);
+                    $baseTax = $store->roundPrice($baseTax * $fraction);
+                    $hiddenTax = $store->roundPrice($hiddenTax * $fraction);
+                    $baseHiddenTax = $store->roundPrice($baseHiddenTax * $fraction);
                     $remainingNegativeTax += min(0.0, $uninvoicedTax - $tax);
                     $baseRemainingNegativeTax += min(0.0, $uninvoicedBaseTax - $baseTax);
                 }

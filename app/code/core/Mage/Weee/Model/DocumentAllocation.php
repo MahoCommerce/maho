@@ -8,6 +8,8 @@
 
 declare(strict_types=1);
 
+use Maho\Money\Allocator;
+
 /**
  * Split the fixed product tax and its discount over the invoices and credit memos of an order.
  *
@@ -58,7 +60,7 @@ class Mage_Weee_Model_DocumentAllocation
     public function orderAmounts(Mage_Sales_Model_Order $order): array
     {
         $amounts = [];
-        $gross = ['gross' => 0.0, 'base_gross' => 0.0];
+        $exactGross = ['gross' => [], 'base_gross' => []];
         $signedItems = ['gross' => [], 'base_gross' => []];
         $store = $order->getStore();
         $helper = Mage::helper('weee');
@@ -84,9 +86,14 @@ class Mage_Weee_Model_DocumentAllocation
                 if ($discount > $store->roundPrice($amount[$key]) && $discount <= $store->roundPrice($grossInclTax)) {
                     $signedItems[$key][$id] = true;
                 }
-                $amount[$key] = $this->roundGross($gross, $key, $amount[$key], $store);
+                $exactGross[$key][$id] = $amount[$key];
             }
             $amounts[$id] = $amount;
+        }
+        $roundedGross = Mage::helper('tax')->roundTaxGroups($exactGross, $store->getPricePrecision());
+        foreach (array_keys($amounts) as $id) {
+            $amounts[$id]['gross'] = $roundedGross['gross'][$id];
+            $amounts[$id]['base_gross'] = $roundedGross['base_gross'][$id];
         }
         foreach (['gross' => 'discount', 'base_gross' => 'base_discount'] as $key => $discountKey) {
             $grossByItem = array_map(static fn(array $amount): float => $amount[$key], $amounts);
@@ -126,17 +133,6 @@ class Mage_Weee_Model_DocumentAllocation
             'fees' => $this->feeAmounts($helper->allocateTaxDiscounts($fees, $discount, $baseDiscount, $store)),
             'has_unlinked' => false,
         ];
-    }
-
-    /**
-     * @param array{gross: float, base_gross: float} $running
-     * @param 'gross'|'base_gross' $key
-     */
-    private function roundGross(array &$running, string $key, float $amount, Mage_Core_Model_Store $store): float
-    {
-        $previous = $store->roundPrice($running[$key]);
-        $running[$key] += $amount;
-        return $store->roundPrice($store->roundPrice($running[$key]) - $previous);
     }
 
     /**
@@ -280,7 +276,7 @@ class Mage_Weee_Model_DocumentAllocation
      */
     private function allocateTitleGross(array &$fees, string $key, float $amount, Mage_Core_Model_Store $store, bool $balanceAgainstDiscounts = true): void
     {
-        $gross = Mage::helper('weee')->allocateByWeight(array_map(static fn(array $fee): float => $fee[$key], $fees), $amount, $store);
+        $gross = Allocator::allocate($amount, array_map(static fn(array $fee): float => $fee[$key], $fees), $store->getPricePrecision());
         if ($balanceAgainstDiscounts) {
             $discount = $key === 'gross' ? 'discount' : 'base_discount';
             $gross = $this->balanceGross($gross, array_map(static fn(array $fee): float => $fee[$discount], $fees), $store);
@@ -337,7 +333,7 @@ class Mage_Weee_Model_DocumentAllocation
             $entriesByTitle[$fee['title']][$index] = (float) $fee[$amountKey];
         }
         foreach ($entriesByTitle as $title => $entries) {
-            $gross = Mage::helper('weee')->allocateByWeight($entries, $amounts[$title][$key] ?? 0.0, $store);
+            $gross = Allocator::allocate($amounts[$title][$key] ?? 0.0, $entries, $store->getPricePrecision());
             foreach ($this->balanceGross($gross, array_intersect_key($discounts, $entries), $store) as $index => $amount) {
                 $applied[$index][$amountKey . '_incl_tax'] += $amount - $applied[$index][$amountKey];
                 $applied[$index][$amountKey] = $amount;
@@ -445,14 +441,20 @@ class Mage_Weee_Model_DocumentAllocation
             if ($historicLocation !== null && in_array(true, array_column($items, 'legacy'), true)) {
                 $scales = $this->historicGrossScales($items, $store, $historicLocation);
             }
-            $running = ['gross' => 0.0, 'base_gross' => 0.0];
-            foreach ($items as $item) {
+            $exactGross = [];
+            foreach ($fields as $key => $field) {
+                foreach ($items as $index => $item) {
+                    $exactGross[$key][$index] = (float) $item[$field] * $scales[$key];
+                }
+            }
+            $roundedGross = Mage::helper('tax')->roundTaxGroups($exactGross, $store->getPricePrecision());
+            foreach ($items as $index => $item) {
                 $id = (int) $item['order_item_id'];
                 $amounts[$id] ??= $empty;
                 $amounts[$id]['qty'] += (float) $item['qty'];
                 $amounts[$id]['has_unlinked'] = $amounts[$id]['has_unlinked'] || !$item['invoice_id'];
                 foreach ($fields as $key => $field) {
-                    $gross = $this->roundGross($running, $key, (float) $item[$field] * $scales[$key], $store);
+                    $gross = $roundedGross[$key][$index];
                     $amounts[$id][$key] += $gross;
                     $this->allocateTitleGross($item['fees'], $key, $gross, $store, balanceAgainstDiscounts: false);
                 }
@@ -489,9 +491,8 @@ class Mage_Weee_Model_DocumentAllocation
         foreach (['gross' => 'gross', 'base_gross' => 'base_gross', 'discount' => 'gross', 'base_discount' => 'base_gross'] as $key => $weightKey) {
             $weights = array_map(static fn(array $fee): float => $fee[$weightKey], $targets);
             $unmatchedAmount = array_sum(array_column($unknown, $key));
-            // Do not round the discounts here. Round them after the sum of all documents.
-            $roundingStore = $key === $weightKey ? $store : null;
-            foreach (Mage::helper('weee')->allocateByWeight($weights, $unmatchedAmount, $roundingStore) as $title => $amount) {
+            // Keep the discounts at the precision of the database. Round them after the sum of all documents.
+            foreach (Allocator::allocate($unmatchedAmount, $weights, $key === $weightKey ? $store->getPricePrecision() : 4) as $title => $amount) {
                 $matched[$title][$key] = ($matched[$title][$key] ?? 0.0) + $amount;
             }
         }

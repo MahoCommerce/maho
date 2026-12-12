@@ -206,6 +206,18 @@ class Mage_Sales_Model_Order_Item extends Mage_Core_Model_Abstract
     }
 
     /**
+     * Return the rounded part of $amount for the $qty units that come after the $qtyBefore units of earlier documents.
+     * Use it for an amount of which no column keeps the part that earlier documents took.
+     */
+    public function getAmountForQty(float $amount, float $qtyBefore, float $qty, Mage_Core_Model_Store $store): float
+    {
+        $qtyOrdered = (float) $this->getQtyOrdered();
+        $before = round($qtyBefore, 4);
+        $after = round($before + $qty, 4);
+        return $store->roundPrice($store->roundPrice($amount * $after / $qtyOrdered) - $store->roundPrice($amount * $before / $qtyOrdered));
+    }
+
+    /**
      * Retrieve item qty available for cancel
      */
     public function getQtyToCancel(): int|float

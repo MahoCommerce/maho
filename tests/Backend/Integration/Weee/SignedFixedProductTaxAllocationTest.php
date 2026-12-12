@@ -359,3 +359,18 @@ it('finds no fee in applied fee data that is plain text, a JSON string or an emp
     'empty list' => ['[]', false],
     'list of fees' => ['[{"title":"A","row_amount":1}]', true],
 ]);
+
+it('splits the gross of an item over a positive and a negative fee', function (): void {
+    $order = Mage::getModel('sales/order')->setStoreId(1);
+    $item = Mage::getModel('sales/order_item')->setId(1)->setQtyOrdered(1);
+    Mage::helper('weee')->setApplied($item, [
+        ['title' => 'Recycling', 'row_amount' => 2.0, 'base_row_amount' => 2.0, 'row_amount_incl_tax' => 2.0, 'base_row_amount_incl_tax' => 2.0],
+        ['title' => 'Credit', 'row_amount' => -1.0, 'base_row_amount' => -1.0, 'row_amount_incl_tax' => -1.0, 'base_row_amount_incl_tax' => -1.0],
+    ]);
+    $order->getItemsCollection()->addItem($item);
+
+    $amounts = new Mage_Weee_Model_DocumentAllocation()->orderAmounts($order);
+    expect($amounts[1]['gross'])->toBe(1.0)
+        ->and(array_column($amounts[1]['fees'], 'gross'))->toBe([2.0, -1.0])
+        ->and(array_column($amounts[1]['fees'], 'base_gross'))->toBe([2.0, -1.0]);
+});

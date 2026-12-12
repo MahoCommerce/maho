@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @deprecated since 27.1 Use Mage_Core_Model_Store::roundPrice(), or Maho\Money\Allocator to split an amount into parts.
+ */
 class Mage_Core_Model_Calculator
 {
     /**

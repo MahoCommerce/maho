@@ -16,6 +16,7 @@ declare(strict_types=1);
  * @phpstan-type HiddenTax array{rate_key: string, value: float, base_value: float, incl_tax: ?bool, qty?: float|int, item?: Mage_Sales_Model_Quote_Item_Abstract}
  * @phpstan-type RateTaxGroup array{tax: float|int, base_tax: float|int}
  * @phpstan-type TotalTaxGroup array{applied_rates?: list<CalculationStep>, incl_tax?: ?bool, totals?: list<float|int>, base_totals?: list<float|int>, weee_tax?: list<float|int>, base_weee_tax?: list<float|int>, tax?: list<float|int>, base_tax?: list<float|int>}
+ * @phpstan-type TaxPlan array{beforeDiscount: bool, subtotal: float, baseSubtotal: float, taxSubtotal: float, baseTaxSubtotal: float, discount: float, weeeBeforeDiscount: float, baseWeeeBeforeDiscount: float, weeeAfterDiscount: ?array{float, float}, taxes: array<string, float>}
  * @phpstan-type FixedTaxStep array{id: string, percent: null, hidden: bool, rates: list<array{base_real_amount: float|int, base_amount: float|int, amount: float|int, code: string, title: string, percent: null, position: int, priority: int}>}
  */
 class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Address_Total_Abstract
@@ -52,8 +53,15 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      * Array for the base rounding deltas
      *
      * @var array<string, array<int|string, float>>
+     * @deprecated since 27.1 Nothing uses it.
      */
     protected array $_baseRoundingDeltas = [];
+
+    /** @var array<string, array<string, TaxPlan>> the plan of each item, by item and rate key */
+    private array $taxPlans = [];
+
+    /** @var array<string, array<string, float>> the rounded taxes of each group, by item or "shipping" */
+    private array $totalBaseTaxes = [];
 
     protected ?Mage_Core_Model_Store $_store = null;
 
@@ -130,7 +138,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     {
         parent::collect($address);
         $this->_roundingDeltas = [];
-        $this->_baseRoundingDeltas = [];
+        $this->taxPlans = [];
+        $this->totalBaseTaxes = [];
         $this->_hiddenTaxes = [];
         $address->setShippingTaxAmount(0);
         $address->setBaseShippingTaxAmount(0);
@@ -172,6 +181,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
                 $this->_rowBaseCalculation($address, $request);
                 break;
             case Mage_Tax_Model_Calculation::CALC_TOTAL_BASE:
+                $this->planTotalBase($address, $items, $request);
                 $this->_totalBaseCalculation($address, $request);
                 break;
             default:
@@ -186,6 +196,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
 
         //round total amounts in address
         $this->_roundTotals($address);
+        $this->taxPlans = [];
+        $this->totalBaseTaxes = [];
         return $this;
     }
 
@@ -252,84 +264,147 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
         ?string $taxId = null,
     ): void {
         $inclTax = $address->getIsShippingInclTax();
-        $shipping = $address->getShippingTaxable();
-        $baseShipping = $address->getBaseShippingTaxable();
         $rateKey = ($taxId == null) ? (string) $rate : $taxId;
-
-        switch ($this->_helper->getCalculationSequence($this->_store)) {
-            case Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_EXCL:
-            case Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_INCL:
-                $tax = $this->_calculator->calcTaxAmount($shipping, $rate, $inclTax, false);
-                $baseTax = $this->_calculator->calcTaxAmount($baseShipping, $rate, $inclTax, false);
-                break;
-            case Mage_Tax_Model_Calculation::CALC_TAX_AFTER_DISCOUNT_ON_EXCL:
-            case Mage_Tax_Model_Calculation::CALC_TAX_AFTER_DISCOUNT_ON_INCL:
-                $discountAmount = $address->getShippingDiscountAmount();
-                $baseDiscountAmount = $address->getBaseShippingDiscountAmount();
-                $tax = $this->_calculator->calcTaxAmount(
-                    $shipping - $discountAmount,
-                    $rate,
-                    $inclTax,
-                    false,
-                );
-                $baseTax = $this->_calculator->calcTaxAmount(
-                    $baseShipping - $baseDiscountAmount,
-                    $rate,
-                    $inclTax,
-                    false,
-                );
-                break;
+        $plan = $this->planShippingTaxByRate($address, $rate);
+        if ($plan === null) {
+            return;
         }
+        $totalBase = $this->_config->getAlgorithm($this->_store) == Mage_Tax_Model_Calculation::CALC_TOTAL_BASE;
+        $round = fn(string $type, float $amount): float => $totalBase
+            ? $this->roundedTotalBaseTax($type, $inclTax, $rateKey, 'shipping', $amount)
+            : $this->_calculator->round($amount);
 
-        if (isset($tax, $baseTax) && $this->_config->getAlgorithm($this->_store) == Mage_Tax_Model_Calculation::CALC_TOTAL_BASE) {
-            $tax = $this->_deltaRound($tax, $rateKey, $inclTax);
-            $baseTax = $this->_deltaRound($baseTax, $rateKey, $inclTax, 'base');
-            $this->_addAmount(max(0, $tax));
-            $this->_addBaseAmount(max(0, $baseTax));
-        } elseif (isset($tax, $baseTax)) {
-            $tax = $this->_calculator->round($tax);
-            $baseTax = $this->_calculator->round($baseTax);
-            $this->_addAmount(max(0, $tax));
-            $this->_addBaseAmount(max(0, $baseTax));
-        }
+        $tax = $round('regular', $plan['tax']);
+        $baseTax = $round('base', $plan['base_tax']);
+        $this->_addAmount(max(0, $tax));
+        $this->_addBaseAmount(max(0, $baseTax));
 
-        if (isset($tax, $baseTax) && $inclTax && !empty($discountAmount)) {
-            $taxBeforeDiscount = $this->_calculator->calcTaxAmount(
-                $shipping,
-                $rate,
-                $inclTax,
-                false,
-            );
-            $baseTaxBeforeDiscount = $this->_calculator->calcTaxAmount(
-                $baseShipping,
-                $rate,
-                $inclTax,
-                false,
-            );
-            if ($this->_config->getAlgorithm($this->_store) == Mage_Tax_Model_Calculation::CALC_TOTAL_BASE) {
-                $taxBeforeDiscount
-                    = $this->_deltaRound($taxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount');
-                $baseTaxBeforeDiscount
-                    = $this->_deltaRound($baseTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount_base');
+        if ($inclTax && $plan['discount']) {
+            if ($totalBase) {
+                $taxBeforeDiscount = $tax + $round('hidden', $plan['tax_before_discount'] - $plan['tax']);
+                $baseTaxBeforeDiscount = $baseTax + $round('hidden_base', $plan['base_tax_before_discount'] - $plan['base_tax']);
             } else {
-                $taxBeforeDiscount = $this->_calculator->round($taxBeforeDiscount);
-                $baseTaxBeforeDiscount = $this->_calculator->round($baseTaxBeforeDiscount);
+                $taxBeforeDiscount = $this->_calculator->round($plan['tax_before_discount']);
+                $baseTaxBeforeDiscount = $this->_calculator->round($plan['base_tax_before_discount']);
             }
-            $hiddenTax = max(0, $taxBeforeDiscount - max(0, $tax));
-            $baseHiddenTax = max(0, $baseTaxBeforeDiscount - max(0, $baseTax));
             $this->_hiddenTaxes[] = [
                 'rate_key' => $rateKey,
-                'value' => $hiddenTax,
-                'base_value' => $baseHiddenTax,
+                'value' => max(0, $taxBeforeDiscount - max(0, $tax)),
+                'base_value' => max(0, $baseTaxBeforeDiscount - max(0, $baseTax)),
                 'incl_tax' => $inclTax,
             ];
         }
 
-        if (isset($tax, $baseTax)) {
-            $address->setShippingTaxAmount($address->getShippingTaxAmount() + max(0, $tax));
-            $address->setBaseShippingTaxAmount($address->getBaseShippingTaxAmount() + max(0, $baseTax));
-            $this->_saveAppliedTaxes($address, $appliedRates, $tax, $baseTax, $rate);
+        $address->setShippingTaxAmount($address->getShippingTaxAmount() + max(0, $tax));
+        $address->setBaseShippingTaxAmount($address->getBaseShippingTaxAmount() + max(0, $baseTax));
+        $this->_saveAppliedTaxes($address, $appliedRates, $tax, $baseTax, $rate);
+    }
+
+    /**
+     * Compute the exact shipping tax for one rate, after and before the shipping discount.
+     * Return null when the calculation sequence of the store is unknown.
+     *
+     * @return array{tax: float, base_tax: float, tax_before_discount: float, base_tax_before_discount: float, discount: float}|null
+     */
+    private function planShippingTaxByRate(Mage_Sales_Model_Quote_Address $address, float $rate): ?array
+    {
+        $inclTax = $address->getIsShippingInclTax();
+        $shipping = (float) $address->getShippingTaxable();
+        $baseShipping = (float) $address->getBaseShippingTaxable();
+        $discount = 0.0;
+        $baseDiscount = 0.0;
+        switch ($this->_helper->getCalculationSequence($this->_store)) {
+            case Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_EXCL:
+            case Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_INCL:
+                break;
+            case Mage_Tax_Model_Calculation::CALC_TAX_AFTER_DISCOUNT_ON_EXCL:
+            case Mage_Tax_Model_Calculation::CALC_TAX_AFTER_DISCOUNT_ON_INCL:
+                $discount = (float) $address->getShippingDiscountAmount();
+                $baseDiscount = (float) $address->getBaseShippingDiscountAmount();
+                break;
+            default:
+                return null;
         }
+        return [
+            'tax' => $this->_calculator->calcTaxAmount($shipping - $discount, $rate, $inclTax, false),
+            'base_tax' => $this->_calculator->calcTaxAmount($baseShipping - $baseDiscount, $rate, $inclTax, false),
+            'tax_before_discount' => $this->_calculator->calcTaxAmount($shipping, $rate, $inclTax, false),
+            'base_tax_before_discount' => $this->_calculator->calcTaxAmount($baseShipping, $rate, $inclTax, false),
+            'discount' => $discount,
+        ];
+    }
+
+    /**
+     * Plan the total based calculation: compute the exact taxes of the items and of the shipping, then round the
+     * taxes of each rate as one group with the money allocator.
+     *
+     * @param Mage_Sales_Model_Quote_Item[] $items
+     */
+    private function planTotalBase(Mage_Sales_Model_Quote_Address $address, array $items, \Maho\DataObject $request): void
+    {
+        $exact = [];
+        $record = static function (array $amounts, ?bool $inclTax, string $rateKey, string $owner) use (&$exact): void {
+            foreach ($amounts as $type => $amount) {
+                $exact[$type . ($inclTax ? '1' : '') . '|' . $rateKey][$owner] = $amount;
+            }
+        };
+        $catalogPriceInclTax = $this->_config->priceIncludesTax($this->_store);
+        foreach ($items as $item) {
+            if ($item->getParentItem()) {
+                continue;
+            }
+            $targets = $item->getHasChildren() && $item->isChildrenCalculated() ? $item->getChildren() : [$item];
+            foreach ($targets as $target) {
+                $request->setProductClassId($target->getProduct()->getTaxClassId());
+                $owner = (string) spl_object_id($target);
+                $rates = $catalogPriceInclTax
+                    ? [(string) $this->_calculator->getRate($request) => $this->_calculator->getRate($request)]
+                    : array_column($this->_calculator->getAppliedRates($request), 'percent', 'id');
+                foreach ($rates as $rateKey => $rate) {
+                    $this->taxPlans[$owner][(string) $rateKey] = $this->planTaxPerRate($target, (float) $rate);
+                    $record($this->taxPlans[$owner][(string) $rateKey]['taxes'], $target->getIsPriceInclTax(), (string) $rateKey, $owner);
+                }
+            }
+        }
+
+        $request->setProductClassId($this->_config->getShippingTaxClass($this->_store));
+        $inclTax = $address->getIsShippingInclTax();
+        $rates = $inclTax
+            ? [(string) $this->_calculator->getRate($request) => $this->_calculator->getRate($request)]
+            : array_column($this->_calculator->getAppliedRates($request), 'percent', 'id');
+        foreach ($rates as $rateKey => $rate) {
+            $plan = $this->planShippingTaxByRate($address, (float) $rate);
+            if ($plan === null) {
+                continue;
+            }
+            $amounts = ['regular' => $plan['tax'], 'base' => $plan['base_tax']];
+            if ($inclTax && $plan['discount']) {
+                $amounts['hidden'] = $plan['tax_before_discount'] - $plan['tax'];
+                $amounts['hidden_base'] = $plan['base_tax_before_discount'] - $plan['base_tax'];
+            }
+            $record($amounts, $inclTax, (string) $rateKey, 'shipping');
+        }
+
+        $precision = $this->_store->getPricePrecision();
+        $this->totalBaseTaxes = $this->_helper->roundTaxGroups($exact, $precision);
+        // The tax and the hidden tax of a rate must add up to its rounded tax before the discount.
+        foreach ($exact as $group => $hidden) {
+            $type = rtrim((string) strstr($group, '|', true), '1');
+            if ($type !== 'hidden' && $type !== 'hidden_base') {
+                continue;
+            }
+            $regular = array_sum($exact[($type === 'hidden' ? 'regular' : 'base') . substr($group, strlen($type))] ?? []);
+            $total = round($regular + array_sum($hidden), $precision) - round($regular, $precision);
+            $this->totalBaseTaxes[$group] = \Maho\Money\Allocator::allocate($total, $hidden, $precision);
+        }
+    }
+
+    /**
+     * Return the planned rounded tax of $type for $owner, an item or the shipping. Without a plan, round $amount alone.
+     */
+    private function roundedTotalBaseTax(string $type, ?bool $inclTax, string $rateKey, string $owner, float $amount): float
+    {
+        return $this->totalBaseTaxes[$type . ($inclTax ? '1' : '') . '|' . $rateKey][$owner] ?? $this->_calculator->round($amount);
     }
 
     /**
@@ -1007,11 +1082,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
     ): static {
         $inclTax = $item->getIsPriceInclTax();
         $rateKey = ($taxId == null) ? (string) $rate : $taxId;
-        $taxSubtotal = $subtotal = $item->getTaxableAmount();
-        $baseTaxSubtotal = $baseSubtotal = $item->getBaseTaxableAmount();
-
-        $isWeeeEnabled = $this->_weeeHelper->isEnabled();
-        $isWeeeTaxable = $this->_weeeHelper->isTaxable();
+        $owner = (string) spl_object_id($item);
+        $plan = $this->taxPlans[$owner][$rateKey] ?? $this->planTaxPerRate($item, $rate);
+        $round = fn(string $type): float => $this->roundedTotalBaseTax($type, $inclTax, $rateKey, $owner, $plan['taxes'][$type]);
+        $subtotal = $plan['subtotal'];
+        $baseSubtotal = $plan['baseSubtotal'];
 
         if (!isset($taxGroups[$rateKey]['totals'])) {
             $taxGroups[$rateKey]['totals'] = [];
@@ -1020,131 +1095,42 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
             $taxGroups[$rateKey]['base_weee_tax'] = [];
         }
 
-        $baseRowTax = 0;
-        $baseTaxBeforeDiscountRounded = 0;
-        $baseWeeeRowTaxBeforeDiscount = 0;
-        $rowTax = 0;
-        $taxBeforeDiscountRounded = 0;
-        $weeeRowTaxBeforeDiscount = 0;
+        if (isset($plan['taxes']['weee'])) {
+            $taxGroups[$rateKey]['weee_tax'][] = $round('weee');
+            $taxGroups[$rateKey]['base_weee_tax'][] = $round('base_weee');
+        } elseif ($plan['weeeAfterDiscount'] !== null) {
+            $taxGroups[$rateKey]['weee_tax'][] = $plan['weeeAfterDiscount'][0];
+            $taxGroups[$rateKey]['base_weee_tax'][] = $plan['weeeAfterDiscount'][1];
+        }
 
-        switch ($this->_helper->getCalculationSequence($this->_store)) {
-            case Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_EXCL:
-            case Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_INCL:
-                $rowTaxBeforeDiscount = $this->_calculator->calcTaxAmount($subtotal, $rate, $inclTax, false);
-                $baseRowTaxBeforeDiscount = $this->_calculator->calcTaxAmount($baseSubtotal, $rate, $inclTax, false);
+        $rowTax = $round('regular');
+        $baseRowTax = $round('base');
+        $item->setTaxAmount($item->getTaxAmount() + max(0, $rowTax));
+        $item->setBaseTaxAmount($item->getBaseTaxAmount() + max(0, $baseRowTax));
+        $weeeRowTaxBeforeDiscount = $plan['weeeBeforeDiscount'];
+        $baseWeeeRowTaxBeforeDiscount = $plan['baseWeeeBeforeDiscount'];
+        if ($plan['beforeDiscount']) {
+            $taxBeforeDiscountRounded = $rowTax;
+            $baseTaxBeforeDiscountRounded = $baseRowTax;
+        } else {
+            $taxBeforeDiscountRounded = max(0, $rowTax + $round('hidden'));
+            $baseTaxBeforeDiscountRounded = max(0, $baseRowTax + $round('hidden_base'));
 
-                if ($isWeeeEnabled && $isWeeeTaxable) {
-                    $weeeRowTaxBeforeDiscount = $this->_calculateRowWeeeTax(0, $item, $rate, false);
-                    $baseWeeeRowTaxBeforeDiscount = $this->_calculateRowWeeeTax(0, $item, $rate);
-                    $rowTaxBeforeDiscount += $weeeRowTaxBeforeDiscount;
-                    $baseRowTaxBeforeDiscount += $baseWeeeRowTaxBeforeDiscount;
-                    $taxGroups[$rateKey]['weee_tax'][] = $this->_deltaRound(
-                        $weeeRowTaxBeforeDiscount,
-                        $rateKey,
-                        $inclTax,
-                    );
-                    $taxGroups[$rateKey]['base_weee_tax'][] = $this->_deltaRound(
-                        $baseWeeeRowTaxBeforeDiscount,
-                        $rateKey,
-                        $inclTax,
-                    );
-                }
-                $taxBeforeDiscountRounded = $rowTax = $this->_deltaRound($rowTaxBeforeDiscount, $rateKey, $inclTax);
-                $baseTaxBeforeDiscountRounded = $baseRowTax = $this->_deltaRound(
-                    $baseRowTaxBeforeDiscount,
-                    $rateKey,
-                    $inclTax,
-                    'base',
-                );
-                $item->setTaxAmount($item->getTaxAmount() + max(0, $rowTax));
-                $item->setBaseTaxAmount($item->getBaseTaxAmount() + max(0, $baseRowTax));
-                break;
-            case Mage_Tax_Model_Calculation::CALC_TAX_AFTER_DISCOUNT_ON_EXCL:
-            case Mage_Tax_Model_Calculation::CALC_TAX_AFTER_DISCOUNT_ON_INCL:
-                if ($this->_helper->applyTaxOnOriginalPrice($this->_store)) {
-                    $discount = $item->getOriginalDiscountAmount();
-                    $baseDiscount = $item->getBaseOriginalDiscountAmount();
-                } else {
-                    $discount = $item->getDiscountAmount();
-                    $baseDiscount = $item->getBaseDiscountAmount();
-                }
+            if (!$item->getNoDiscount() && $item->getWeeeTaxApplied()) {
+                $item->setDiscountTaxCompensation($item->getDiscountTaxCompensation()
+                + $taxBeforeDiscountRounded - max(0, $rowTax));
+            }
 
-                //We remove weee discount from discount if weee is not taxed
-                if ($isWeeeEnabled && $this->_weeeHelper->includeInSubtotal()) {
-                    $discount = $discount - $item->getWeeeDiscount();
-                    $baseDiscount = $baseDiscount - $item->getBaseWeeeDiscount();
-                }
-                $taxSubtotal = max($subtotal - $discount, 0);
-                $baseTaxSubtotal = max($baseSubtotal - $baseDiscount, 0);
-
-                $rowTax = $this->_calculator->calcTaxAmount($taxSubtotal, $rate, $inclTax, false);
-                $baseRowTax = $this->_calculator->calcTaxAmount($baseTaxSubtotal, $rate, $inclTax, false);
-
-                if ($isWeeeEnabled && $this->_weeeHelper->isTaxable()) {
-                    $weeeTax = $this->_calculateRowWeeeTax($item->getWeeeDiscount(), $item, $rate, false);
-                    $rowTax += $weeeTax;
-                    $baseWeeeTax = $this->_calculateRowWeeeTax($item->getBaseWeeeDiscount(), $item, $rate);
-                    $baseRowTax += $baseWeeeTax;
-                    $taxGroups[$rateKey]['weee_tax'][] = $weeeTax;
-                    $taxGroups[$rateKey]['base_weee_tax'][] = $baseWeeeTax;
-                }
-
-                $rowTax = $this->_deltaRound($rowTax, $rateKey, $inclTax);
-                $baseRowTax = $this->_deltaRound($baseRowTax, $rateKey, $inclTax, 'base');
-
-                $item->setTaxAmount($item->getTaxAmount() + max(0, $rowTax));
-                $item->setBaseTaxAmount($item->getBaseTaxAmount() + max(0, $baseRowTax));
-
-                //Calculate the Row taxes before discount
-                $rowTaxBeforeDiscount = $this->_calculator->calcTaxAmount(
-                    $subtotal,
-                    $rate,
-                    $inclTax,
-                    false,
-                );
-                $baseRowTaxBeforeDiscount = $this->_calculator->calcTaxAmount(
-                    $baseSubtotal,
-                    $rate,
-                    $inclTax,
-                    false,
-                );
-
-                if ($isWeeeTaxable) {
-                    $weeeRowTaxBeforeDiscount = $this->_calculateRowWeeeTax(0, $item, $rate, false);
-                    $rowTaxBeforeDiscount += $weeeRowTaxBeforeDiscount;
-                    $baseWeeeRowTaxBeforeDiscount = $this->_calculateRowWeeeTax(0, $item, $rate);
-                    $baseRowTaxBeforeDiscount += $baseWeeeRowTaxBeforeDiscount;
-                }
-
-                $taxBeforeDiscountRounded = max(
-                    0,
-                    $this->_deltaRound($rowTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount'),
-                );
-                $baseTaxBeforeDiscountRounded = max(
-                    0,
-                    $this->_deltaRound($baseRowTaxBeforeDiscount, $rateKey, $inclTax, 'tax_before_discount_base'),
-                );
-
-                if (!$item->getNoDiscount()) {
-                    if ($item->getWeeeTaxApplied()) {
-                        $item->setDiscountTaxCompensation($item->getDiscountTaxCompensation()
-                        + $taxBeforeDiscountRounded - max(0, $rowTax));
-                    }
-                }
-
-                if ($inclTax && $discount > 0) {
-                    $roundedHiddenTax = $taxBeforeDiscountRounded - max(0, $rowTax);
-                    $baseRoundedHiddenTax = $baseTaxBeforeDiscountRounded - max(0, $baseRowTax);
-                    $this->_hiddenTaxes[] = [
-                        'rate_key' => $rateKey,
-                        'qty' => 1,
-                        'item' => $item,
-                        'value' => $roundedHiddenTax,
-                        'base_value' => $baseRoundedHiddenTax,
-                        'incl_tax' => $inclTax,
-                    ];
-                }
-                break;
+            if ($inclTax && $plan['discount'] > 0) {
+                $this->_hiddenTaxes[] = [
+                    'rate_key' => $rateKey,
+                    'qty' => 1,
+                    'item' => $item,
+                    'value' => $taxBeforeDiscountRounded - max(0, $rowTax),
+                    'base_value' => $baseTaxBeforeDiscountRounded - max(0, $baseRowTax),
+                    'incl_tax' => $inclTax,
+                ];
+            }
         }
 
         $rowTotalInclTax = $item->getRowTotalInclTax();
@@ -1164,11 +1150,92 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
             }
         }
 
-        $taxGroups[$rateKey]['totals'][] = max(0, $taxSubtotal);
-        $taxGroups[$rateKey]['base_totals'][] = max(0, $baseTaxSubtotal);
+        $taxGroups[$rateKey]['totals'][] = max(0, $plan['taxSubtotal']);
+        $taxGroups[$rateKey]['base_totals'][] = max(0, $plan['baseTaxSubtotal']);
         $taxGroups[$rateKey]['tax'][] = max(0, $rowTax);
         $taxGroups[$rateKey]['base_tax'][] = max(0, $baseRowTax);
         return $this;
+    }
+
+    /**
+     * Compute the exact row taxes of $item for one rate, in the calculation sequence of the store.
+     * The fixed product tax methods update the tax properties of the fees on $item, as in the calculation itself.
+     *
+     * @return TaxPlan
+     */
+    private function planTaxPerRate(Mage_Sales_Model_Quote_Item_Abstract $item, float $rate): array
+    {
+        $inclTax = $item->getIsPriceInclTax();
+        $subtotal = (float) $item->getTaxableAmount();
+        $baseSubtotal = (float) $item->getBaseTaxableAmount();
+        $isWeeeEnabled = $this->_weeeHelper->isEnabled();
+        $isWeeeTaxable = $this->_weeeHelper->isTaxable();
+        $plan = [
+            'beforeDiscount' => true, 'subtotal' => $subtotal, 'baseSubtotal' => $baseSubtotal,
+            'taxSubtotal' => $subtotal, 'baseTaxSubtotal' => $baseSubtotal, 'discount' => 0.0,
+            'weeeBeforeDiscount' => 0.0, 'baseWeeeBeforeDiscount' => 0.0,
+            'weeeAfterDiscount' => null, 'taxes' => [],
+        ];
+        $rowTaxBeforeDiscount = $this->_calculator->calcTaxAmount($subtotal, $rate, $inclTax, false);
+        $baseRowTaxBeforeDiscount = $this->_calculator->calcTaxAmount($baseSubtotal, $rate, $inclTax, false);
+
+        $sequence = $this->_helper->getCalculationSequence($this->_store);
+        if (in_array($sequence, [
+            Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_EXCL,
+            Mage_Tax_Model_Calculation::CALC_TAX_BEFORE_DISCOUNT_ON_INCL,
+        ], true)) {
+            if ($isWeeeEnabled && $isWeeeTaxable) {
+                $plan['weeeBeforeDiscount'] = $this->_calculateRowWeeeTax(0, $item, $rate, false);
+                $plan['baseWeeeBeforeDiscount'] = $this->_calculateRowWeeeTax(0, $item, $rate);
+                $rowTaxBeforeDiscount += $plan['weeeBeforeDiscount'];
+                $baseRowTaxBeforeDiscount += $plan['baseWeeeBeforeDiscount'];
+                $plan['taxes']['weee'] = $plan['weeeBeforeDiscount'];
+                $plan['taxes']['base_weee'] = $plan['baseWeeeBeforeDiscount'];
+            }
+            $plan['taxes']['regular'] = $rowTaxBeforeDiscount;
+            $plan['taxes']['base'] = $baseRowTaxBeforeDiscount;
+            return $plan;
+        }
+
+        if ($this->_helper->applyTaxOnOriginalPrice($this->_store)) {
+            $discount = (float) $item->getOriginalDiscountAmount();
+            $baseDiscount = (float) $item->getBaseOriginalDiscountAmount();
+        } else {
+            $discount = (float) $item->getDiscountAmount();
+            $baseDiscount = (float) $item->getBaseDiscountAmount();
+        }
+
+        //We remove weee discount from discount if weee is not taxed
+        if ($isWeeeEnabled && $this->_weeeHelper->includeInSubtotal()) {
+            $discount = $discount - $item->getWeeeDiscount();
+            $baseDiscount = $baseDiscount - $item->getBaseWeeeDiscount();
+        }
+        $plan['beforeDiscount'] = false;
+        $plan['discount'] = $discount;
+        $plan['taxSubtotal'] = max($subtotal - $discount, 0);
+        $plan['baseTaxSubtotal'] = max($baseSubtotal - $baseDiscount, 0);
+
+        $rowTax = $this->_calculator->calcTaxAmount($plan['taxSubtotal'], $rate, $inclTax, false);
+        $baseRowTax = $this->_calculator->calcTaxAmount($plan['baseTaxSubtotal'], $rate, $inclTax, false);
+        if ($isWeeeEnabled && $isWeeeTaxable) {
+            $weeeTax = $this->_calculateRowWeeeTax($item->getWeeeDiscount(), $item, $rate, false);
+            $baseWeeeTax = $this->_calculateRowWeeeTax($item->getBaseWeeeDiscount(), $item, $rate);
+            $plan['weeeAfterDiscount'] = [$weeeTax, $baseWeeeTax];
+            $rowTax += $weeeTax;
+            $baseRowTax += $baseWeeeTax;
+        }
+        $plan['taxes']['regular'] = $rowTax;
+        $plan['taxes']['base'] = $baseRowTax;
+
+        if ($isWeeeTaxable) {
+            $plan['weeeBeforeDiscount'] = $this->_calculateRowWeeeTax(0, $item, $rate, false);
+            $plan['baseWeeeBeforeDiscount'] = $this->_calculateRowWeeeTax(0, $item, $rate);
+            $rowTaxBeforeDiscount += $plan['weeeBeforeDiscount'];
+            $baseRowTaxBeforeDiscount += $plan['baseWeeeBeforeDiscount'];
+        }
+        $plan['taxes']['hidden'] = $rowTaxBeforeDiscount - $rowTax;
+        $plan['taxes']['hidden_base'] = $baseRowTaxBeforeDiscount - $baseRowTax;
+        return $plan;
     }
 
     /**
@@ -1355,6 +1422,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Tax extends Mage_Sales_Model_Quote_Addres
      *
      * @param ?bool $direction price including or excluding tax
      */
+    #[\Deprecated(message: 'the total based calculation rounds the taxes of each rate as one group', since: '27.1')]
     protected function _deltaRound(float $price, string $rate, ?bool $direction, string $type = 'regular'): float
     {
         if ($price) {
