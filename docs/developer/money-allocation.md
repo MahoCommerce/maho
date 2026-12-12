@@ -33,16 +33,14 @@ The method keeps no state between calls. A second collection of the totals, or a
 | 1.00   | `[2, 3, 1]` | `[0.33, 0.50, 0.17]`     |
 | 1.00   | `[1, 1, 1]` | `[0.34, 0.33, 0.33]`     |
 | -1.00  | `[2, 3, 1]` | `[-0.33, -0.50, -0.17]`  |
-| 0.00   | `[0, 0]`    | `[0.00, 0.00]`           |
 
 ## Rules for the input
 
 - A weight must be a finite number of zero or more. A key with a weight of zero gets zero.
+- At least one weight must be above zero, also when the total is zero. When all the weights can be zero, such as for free items, do not call the method.
 - A negative total gives negative parts: the method splits the absolute value and puts the sign back on each part.
-- A total that rounds to zero gives zero parts, also when every weight is zero.
-- Any other total needs at least one weight above zero.
 
-Any other input throws an `InvalidArgumentException`. This is an error in the code that calls the method, so do not catch it.
+Other input throws an exception of `brick/money` or `brick/math`. This is an error in the code that calls the method, so do not catch it.
 
 ## The precision
 
