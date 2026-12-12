@@ -147,6 +147,42 @@ abstract class Mage_Sales_Model_Quote_Address_Total_Abstract
     }
 
     /**
+     * Run $collect, which rounds amounts with $plan. When $plan splits a group in another way than the run rounded it,
+     * put back the data of the address, its quote and its items, and run $collect again with the parts of $plan.
+     *
+     * @param callable(): void $collect
+     */
+    protected function _collectWithRoundingPlan(
+        Mage_Sales_Model_Quote_Address $address,
+        \Maho\Money\RoundingPlan $plan,
+        callable $collect,
+    ): void {
+        $quote = $address->getQuote();
+        $items = $address->getAllItems() ?? [];
+        $addressData = $address->getData();
+        $quoteData = $quote->getData();
+        $itemData = array_map(static fn(Mage_Sales_Model_Quote_Item_Abstract $item): array => $item->getData(), $items);
+        $totals = [$address->getAllTotalAmounts(), $address->getAllBaseTotalAmounts()];
+        $collect();
+        if (!$plan->allocate()) {
+            return;
+        }
+
+        foreach (array_keys($address->getAllTotalAmounts() + $totals[0]) as $code) {
+            $address->setTotalAmount((string) $code, $totals[0][$code] ?? 0.0);
+        }
+        foreach (array_keys($address->getAllBaseTotalAmounts() + $totals[1]) as $code) {
+            $address->setBaseTotalAmount((string) $code, $totals[1][$code] ?? 0.0);
+        }
+        foreach ($items as $index => $item) {
+            $item->setData($itemData[$index]);
+        }
+        $address->setData($addressData);
+        $quote->setData($quoteData);
+        $collect();
+    }
+
+    /**
      * @return Mage_Sales_Model_Quote_Item[]
      */
     protected function _getAddressItems(Mage_Sales_Model_Quote_Address $address): array

@@ -67,8 +67,11 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Rounding deltas for prices
      *
      * @var array<string, array<int|string, float>>
+     * @deprecated since 27.1 Only _deltaRound() uses it.
      */
     protected array $_roundingDeltas = [];
+
+    private ?\Maho\Money\RoundingPlan $roundingPlan = null;
 
     /**
      * Class constructor
@@ -91,12 +94,24 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     {
         $this->_store = $address->getQuote()->getStore();
         $this->_address = $address;
+        $this->roundingPlan = new \Maho\Money\RoundingPlan($this->_store->getPricePrecision());
+        $this->_collectWithRoundingPlan($address, $this->roundingPlan, fn() => $this->collectItems($address));
 
+        $deltas = [];
+        foreach ($this->roundingPlan->getRemainders() as $group => $remainder) {
+            [$type, $rateKey] = explode('|', $group, 2);
+            $deltas[$type][$rateKey] = $remainder;
+        }
+        $address->setRoundingDeltas($deltas);
+        return $this;
+    }
+
+    private function collectItems(Mage_Sales_Model_Quote_Address $address): void
+    {
         $this->_subtotalInclTax = 0;
         $this->_baseSubtotalInclTax = 0;
         $this->_subtotal = 0;
         $this->_baseSubtotal = 0;
-        $this->_roundingDeltas = [];
 
         $address->setSubtotalInclTax(0);
         $address->setBaseSubtotalInclTax(0);
@@ -105,7 +120,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
 
         $items = $this->_getAddressItems($address);
         if (!$items) {
-            return $this;
+            return;
         }
 
         $addressRequest = $this->_getAddressTaxRequest($address);
@@ -145,8 +160,6 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
             }
             $this->_addSubtotalAmount($address, $item);
         }
-        $address->setRoundingDeltas($this->_roundingDeltas);
-        return $this;
     }
 
     /**
@@ -476,9 +489,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
                     $baseTaxable = $baseSubtotal;
                 }
                 $rowTaxExact     = $calc->calcTaxAmount($taxable, $rate, true, false);
-                $rowTax          = $this->_deltaRound($rowTaxExact, $rateKey, true);
+                $rowTax          = $this->_roundInGroup($rowTaxExact, $rateKey, true);
                 $baseRowTaxExact = $calc->calcTaxAmount($baseTaxable, $rate, true, false);
-                $baseRowTax      = $this->_deltaRound($baseRowTaxExact, $rateKey, true, 'base');
+                $baseRowTax      = $this->_roundInGroup($baseRowTaxExact, $rateKey, true, 'base');
 
                 $taxPrice        = $price;
                 $baseTaxPrice    = $basePrice;
@@ -525,9 +538,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
                 $taxSubtotal     = $taxPrice * $qty;
                 $baseTaxSubtotal = $baseTaxPrice * $qty;
                 $rowTax
-                    = $this->_deltaRound($calc->calcTaxAmount($taxable, $rate, true, false), $rateKey, true);
+                    = $this->_roundInGroup($calc->calcTaxAmount($taxable, $rate, true, false), $rateKey, true);
                 $baseRowTax
-                    = $this->_deltaRound($calc->calcTaxAmount($baseTaxable, $rate, true, false), $rateKey, true, 'base');
+                    = $this->_roundInGroup($calc->calcTaxAmount($baseTaxable, $rate, true, false), $rateKey, true, 'base');
                 $subtotal = $taxSubtotal - $rowTax;
                 $baseSubtotal = $baseTaxSubtotal - $baseRowTax;
                 $isPriceInclTax  = true;
@@ -550,8 +563,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
             foreach ($appliedRates as $appliedRate) {
                 $taxId = $appliedRate['id'];
                 $taxRate = $appliedRate['percent'];
-                $rowTaxes[] = $this->_deltaRound($calc->calcTaxAmount($taxable, $taxRate, false, false), $taxId, false);
-                $baseRowTaxes[] = $this->_deltaRound(
+                $rowTaxes[] = $this->_roundInGroup($calc->calcTaxAmount($taxable, $taxRate, false, false), $taxId, false);
+                $baseRowTaxes[] = $this->_roundInGroup(
                     $calc->calcTaxAmount($baseTaxable, $taxRate, false, false),
                     $taxId,
                     false,
@@ -630,10 +643,21 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     }
 
     /**
+     * Round $price as the next row tax of its rate, so that the row taxes of each rate add up to their rounded sum.
+     *
+     * $rateKey is the tax rate as a string, or the ID of the applied rates.
+     */
+    protected function _roundInGroup(float $price, string $rateKey, bool $direction, string $type = 'regular'): float
+    {
+        return $this->roundingPlan?->round($type . (int) $direction . '|' . $rateKey, $price) ?? $this->_calculator->round($price);
+    }
+
+    /**
      * Round price based on previous rounding operation delta
      *
      * $rateKey is the tax rate as a string, or the ID of the applied rates.
      */
+    #[\Deprecated(message: 'use _roundInGroup(), which keeps no delta between rows', since: '27.1')]
     protected function _deltaRound(float $price, string $rateKey, bool $direction, string $type = 'regular'): float
     {
         if ($price) {
