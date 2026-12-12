@@ -8,6 +8,8 @@
 
 declare(strict_types=1);
 
+use Maho\Money\Allocator;
+
 /**
  * Split the fixed product tax and its discount over the invoices and credit memos of an order.
  *
@@ -280,7 +282,7 @@ class Mage_Weee_Model_DocumentAllocation
      */
     private function allocateTitleGross(array &$fees, string $key, float $amount, Mage_Core_Model_Store $store, bool $balanceAgainstDiscounts = true): void
     {
-        $gross = Mage::helper('weee')->allocateByWeight(array_map(static fn(array $fee): float => $fee[$key], $fees), $amount, $store);
+        $gross = Allocator::allocate($amount, array_map(static fn(array $fee): float => $fee[$key], $fees), $store->getPricePrecision());
         if ($balanceAgainstDiscounts) {
             $discount = $key === 'gross' ? 'discount' : 'base_discount';
             $gross = $this->balanceGross($gross, array_map(static fn(array $fee): float => $fee[$discount], $fees), $store);
@@ -337,7 +339,7 @@ class Mage_Weee_Model_DocumentAllocation
             $entriesByTitle[$fee['title']][$index] = (float) $fee[$amountKey];
         }
         foreach ($entriesByTitle as $title => $entries) {
-            $gross = Mage::helper('weee')->allocateByWeight($entries, $amounts[$title][$key] ?? 0.0, $store);
+            $gross = Allocator::allocate($amounts[$title][$key] ?? 0.0, $entries, $store->getPricePrecision());
             foreach ($this->balanceGross($gross, array_intersect_key($discounts, $entries), $store) as $index => $amount) {
                 $applied[$index][$amountKey . '_incl_tax'] += $amount - $applied[$index][$amountKey];
                 $applied[$index][$amountKey] = $amount;
@@ -489,9 +491,8 @@ class Mage_Weee_Model_DocumentAllocation
         foreach (['gross' => 'gross', 'base_gross' => 'base_gross', 'discount' => 'gross', 'base_discount' => 'base_gross'] as $key => $weightKey) {
             $weights = array_map(static fn(array $fee): float => $fee[$weightKey], $targets);
             $unmatchedAmount = array_sum(array_column($unknown, $key));
-            // Do not round the discounts here. Round them after the sum of all documents.
-            $roundingStore = $key === $weightKey ? $store : null;
-            foreach (Mage::helper('weee')->allocateByWeight($weights, $unmatchedAmount, $roundingStore) as $title => $amount) {
+            // Keep the discounts at the precision of the database. Round them after the sum of all documents.
+            foreach (Allocator::allocate($unmatchedAmount, $weights, $key === $weightKey ? $store->getPricePrecision() : 4) as $title => $amount) {
                 $matched[$title][$key] = ($matched[$title][$key] ?? 0.0) + $amount;
             }
         }

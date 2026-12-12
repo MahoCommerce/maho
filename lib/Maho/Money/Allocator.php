@@ -23,14 +23,18 @@ final class Allocator
     /**
      * Split $total over $weights by the largest remainder. The parts add up to $total rounded half up to $precision.
      *
-     * The order of $weights breaks a tie. A negative total gives negative parts.
+     * The order of $weights breaks a tie. A negative total gives negative parts. No weights give no parts,
+     * and a total that rounds to zero gives zero parts.
      *
      * @template TKey of array-key
-     * @param array<TKey, float|int> $weights Weights of zero or more, with a sum above zero.
+     * @param array<TKey, float|int> $weights Weights of zero or more, with a sum above zero when the total is not zero.
      * @return array<TKey, float> The parts, with the keys and in the order of $weights.
      */
     public static function allocate(float $total, array $weights, int $precision = 2): array
     {
+        if ($weights === [] || round($total, $precision) === 0.0) {
+            return array_map(static fn(): float => 0.0, $weights);
+        }
         $currency = new Currency('XXX', null, 'Allocation', $precision);
         $parts = Money::of(BigDecimal::fromFloatShortest($total), $currency, roundingMode: RoundingMode::HalfUp)->allocate(
             array_map(BigDecimal::fromFloatShortest(...), $weights),

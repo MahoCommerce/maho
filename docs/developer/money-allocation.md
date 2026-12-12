@@ -12,7 +12,7 @@ use Maho\Money\Allocator;
 $shares = Allocator::allocate($order->getDiscountAmount(), [
     $item1->getId() => $item1->getRowTotal(),
     $item2->getId() => $item2->getRowTotal(),
-]);
+], $order->getStore()->getPricePrecision());
 ```
 
 `$shares` has the same keys as the weights, in the same order. Allocate the base currency amount in a separate call, with its own total and its own weights. Do not convert the parts of one currency into the other.
@@ -36,21 +36,22 @@ The method keeps no state between calls. A second collection of the totals, or a
 ## Rules for the input
 
 - A weight must be a finite number of zero or more. A key with a weight of zero gets zero.
-- At least one weight must be above zero, also when the total is zero. When all the weights can be zero, such as for free items, do not call the method.
+- At least one weight must be above zero, unless the total rounds to zero.
 - A negative total gives negative parts: the method splits the absolute value and puts the sign back on each part.
+- A total that rounds to zero gives zero parts, and no weights give no parts.
 
 Other input throws an exception of `brick/money` or `brick/math`. This is an error in the code that calls the method, so do not catch it.
 
 ## The precision
 
-The precision is the number of decimals of the currency. It is 2 by default, the same as `roundPrice()`, which rounds each currency to 2 decimals today. Use the same precision as the totals that the parts must agree with.
+Pass `Mage_Core_Model_Store::getPricePrecision()` of the store that the amounts belong to. `roundPrice()` uses the same precision, so the parts agree with the totals of the store. The precision is 2 by default.
 
 ## Split over partial documents
 
 To split an order amount over its invoices or credit memos, allocate from the amount that no earlier document took. Use two weights: the quantity of this document, and the quantity that is left after it. Keep the first part.
 
 ```php
-[$share] = Allocator::allocate($orderAmount - $amountOfEarlierDocuments, [$qty, $qtyLeftAfter]);
+[$share] = Allocator::allocate($orderAmount - $amountOfEarlierDocuments, [$qty, $qtyLeftAfter], $store->getPricePrecision());
 ```
 
 For the document that takes the last quantity, the second weight is zero. So that document gets all of the amount that is left, and the documents add up to the order.
