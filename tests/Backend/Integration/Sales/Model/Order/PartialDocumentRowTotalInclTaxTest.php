@@ -69,3 +69,36 @@ it('splits the row total with tax of an item over its partial invoices and credi
     'three units at 20.00 with no tax' => [20.0, 20.0],
     'three units at 10.00 with 20% tax' => [10.0, 8.33],
 ]);
+
+it('rounds the share of each item of a partial invoice and credit memo alone', function (): void {
+    $connection = Mage::getSingleton('core/resource')->getConnection('core_write');
+    $connection->beginTransaction();
+    try {
+        $order = Mage::getModel('sales/order')->setStoreId(1)->setIncrementId('two-items-' . uniqid())
+            ->setState(Mage_Sales_Model_Order::STATE_PROCESSING)->setBaseCurrencyCode('USD')->setOrderCurrencyCode('USD')
+            ->setBaseToOrderRate(1.0)->setSubtotal(20.0)->setBaseSubtotal(20.0)
+            ->setSubtotalInclTax(20.0)->setBaseSubtotalInclTax(20.0)->setGrandTotal(20.0)->setBaseGrandTotal(20.0);
+        $order->setPayment(Mage::getModel('sales/order_payment')->setMethod('checkmo'));
+        foreach ([1, 2] as $line) {
+            $order->addItem(Mage::getModel('sales/order_item')->setSku('two-items-' . $line . '-' . uniqid())->setProductType('simple')
+                ->setQtyOrdered(3)->setPrice(10 / 3)->setBasePrice(10 / 3)->setPriceInclTax(10 / 3)->setBasePriceInclTax(10 / 3)
+                ->setRowTotal(10.0)->setBaseRowTotal(10.0)->setRowTotalInclTax(10.0)->setBaseRowTotalInclTax(10.0));
+        }
+        $order->save();
+        $orderId = (int) $order->getId();
+        $qtys = array_fill_keys(array_map(static fn(Mage_Sales_Model_Order_Item $item): int => (int) $item->getId(), $order->getAllItems()), 1);
+        $documents = Mage::getService('sales/order_document');
+        $rows = static fn(Mage_Sales_Model_Order_Invoice|Mage_Sales_Model_Order_Creditmemo $document): array => array_map(
+            static fn(Mage_Sales_Model_Order_Invoice_Item|Mage_Sales_Model_Order_Creditmemo_Item $item): array => [(float) $item->getRowTotal(), (float) $item->getRowTotalInclTax()],
+            array_values($document->getAllItems()),
+        );
+
+        $invoice = $documents->invoice(Mage::getModel('sales/order')->load($orderId), $qtys, captureCase: Mage_Sales_Model_Order_Invoice::CAPTURE_OFFLINE, sendEmail: false);
+        $creditmemo = $documents->refund(Mage::getModel('sales/order')->load($orderId), ['qtys' => $qtys], offlineRefund: true, sendEmail: false);
+
+        expect($rows($invoice))->toBe([[3.33, 3.33], [3.33, 3.33]])
+            ->and($rows($creditmemo))->toBe([[3.33, 3.33], [3.33, 3.33]]);
+    } finally {
+        $connection->rollBack();
+    }
+});
