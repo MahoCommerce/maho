@@ -35,6 +35,7 @@ final class Allocator
         if ($weights === [] || round($total, $precision) === 0.0) {
             return array_map(static fn(): float => 0.0, $weights);
         }
+        // brick needs a currency only for the precision. XXX is the ISO 4217 code for "no currency".
         $currency = new Currency('XXX', null, 'Allocation', $precision);
         $parts = Money::of(BigDecimal::fromFloatShortest($total), $currency, roundingMode: RoundingMode::HalfUp)->allocate(
             array_map(BigDecimal::fromFloatShortest(...), $weights),
