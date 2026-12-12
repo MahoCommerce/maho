@@ -12,7 +12,7 @@ use Maho\Money\Allocator;
 $shares = Allocator::allocate($order->getDiscountAmount(), [
     $item1->getId() => $item1->getRowTotal(),
     $item2->getId() => $item2->getRowTotal(),
-], 2);
+]);
 ```
 
 `$shares` has the same keys as the weights, in the same order. Allocate the base currency amount in a separate call, with its own total and its own weights. Do not convert the parts of one currency into the other.
@@ -43,14 +43,14 @@ Other input throws an exception of `brick/money` or `brick/math`. This is an err
 
 ## The precision
 
-Pass the number of decimals of the currency as the precision. Each currency uses 2 decimals today, the same as `roundPrice()`. Use the same precision as the totals that the parts must agree with.
+The precision is the number of decimals of the currency. It is 2 by default, the same as `roundPrice()`, which rounds each currency to 2 decimals today. Use the same precision as the totals that the parts must agree with.
 
 ## Split over partial documents
 
 To split an order amount over its invoices or credit memos, allocate from the amount that no earlier document took. Use two weights: the quantity of this document, and the quantity that is left after it. Keep the first part.
 
 ```php
-[$share] = Allocator::allocate($orderAmount - $amountOfEarlierDocuments, [$qty, $qtyLeftAfter], 2);
+[$share] = Allocator::allocate($orderAmount - $amountOfEarlierDocuments, [$qty, $qtyLeftAfter]);
 ```
 
 For the document that takes the last quantity, the second weight is zero. So that document gets all of the amount that is left, and the documents add up to the order.

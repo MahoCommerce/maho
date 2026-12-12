@@ -29,7 +29,7 @@ final class Allocator
      * @param array<TKey, float|int> $weights Weights of zero or more, with a sum above zero.
      * @return array<TKey, float> The parts, with the keys and in the order of $weights.
      */
-    public static function allocate(float $total, array $weights, int $precision): array
+    public static function allocate(float $total, array $weights, int $precision = 2): array
     {
         $currency = new Currency('XXX', null, 'Allocation', $precision);
         $parts = Money::of(BigDecimal::fromFloatShortest($total), $currency, roundingMode: RoundingMode::HalfUp)->allocate(
