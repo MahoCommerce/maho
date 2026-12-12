@@ -59,16 +59,6 @@ class Mage_Directory_Model_Currency extends Mage_Core_Model_Abstract
         return $value === null ? null : (string) $value;
     }
 
-    /**
-     * Return the number of decimals of an amount in this currency.
-     *
-     * Each currency uses 2 decimals, the same as Mage_Core_Model_Store::roundPrice(). The two change together.
-     */
-    public function getPricePrecision(): int
-    {
-        return 2;
-    }
-
     public function getCurrencyCode(): ?string
     {
         $value = $this->_getData('currency_code');

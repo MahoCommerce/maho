@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Maho\Money;
 
+use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Brick\Money\AllocationMode;
 use Brick\Money\Currency;
@@ -31,8 +32,8 @@ final class Allocator
     public static function allocate(float $total, array $weights, int $precision): array
     {
         $currency = new Currency('XXX', null, 'Allocation', $precision);
-        $parts = Money::of(var_export($total, true), $currency, roundingMode: RoundingMode::HalfUp)->allocate(
-            array_map(static fn(float|int $weight): string => var_export($weight, true), $weights),
+        $parts = Money::of(BigDecimal::fromFloatShortest($total), $currency, roundingMode: RoundingMode::HalfUp)->allocate(
+            array_map(BigDecimal::fromFloatShortest(...), $weights),
             AllocationMode::FloorToLargestRemainder,
         );
 
