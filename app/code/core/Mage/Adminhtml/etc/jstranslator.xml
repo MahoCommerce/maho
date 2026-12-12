@@ -105,5 +105,8 @@ SPDX-License-Identifier: AFL-3.0
         <uploader-uploading-progress translate="message">
             <message>Uploading...</message>
         </uploader-uploading-progress>
+        <email-template-builder-confirm translate="message">
+            <message>The email builder keeps only the content that it can edit. Continue?</message>
+        </email-template-builder-confirm>
     </script>
 </jstranslator>

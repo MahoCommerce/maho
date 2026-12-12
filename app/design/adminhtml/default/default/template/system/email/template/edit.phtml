@@ -111,7 +111,9 @@ const templateControl = new EmailTemplateEditForm({
     urls: {
         delete: '<?= $this->getDeleteUrl() ?>',
     },
+    htmlMode: 'source',
     elements: {
+        templateType: 'template_type',
         templateText: 'template_text',
         templateStyles: 'template_styles',
         previewType: 'preview_type',

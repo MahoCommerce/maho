@@ -104,8 +104,11 @@ class Mage_Adminhtml_System_Email_TemplateController extends Mage_Adminhtml_Cont
                 ->setTemplateStyles($request->getParam('template_styles'))
                 ->setOrigTemplateCode($request->getParam('orig_template_code'))
                 ->setOrigTemplateVariables($request->getParam('orig_template_variables'));
+            $type = (int) $request->getParam('template_type');
             if ($request->getParam('_change_type_flag')) {
                 $template->setTemplateType(Mage_Core_Model_Email_Template::TYPE_TEXT);
+            } elseif (in_array($type, [Mage_Core_Model_Template::TYPE_HTML, Mage_Core_Model_Template::TYPE_BUILDER], true)) {
+                $template->setTemplateType($type);
             }
 
             $service->save($template);

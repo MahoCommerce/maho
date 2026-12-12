@@ -21,6 +21,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
     /** @var array<string, string> the CSS of the files that each config path lists, by config path */
     protected array $_cssFileCache = [];
 
+    /** @var array<int, \Maho\Email\Renderer> the email renderer of each store, by store id */
+    private array $emailRenderers = [];
+
     /**
      * Get template code for template directive
      *
@@ -57,7 +60,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
             $storeId = $this->getDesignConfig()->getStore();
 
             $data = &$defaultTemplates[$templateId];
-            $this->setTemplateType($data['type'] == 'html' ? self::TYPE_HTML : self::TYPE_TEXT);
+            $this->setTemplateType(self::typeFromConfig((string) $data['type']));
 
             $localeCode = Mage::getStoreConfig('general/locale/code', $storeId);
             $templateText = Mage::app()->getTranslator()->getTemplateFile(
@@ -67,6 +70,7 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
             );
 
             $this->setTemplateText($templateText);
+            $this->applyTypeHeader($templateText);
             $this->setId($templateId);
         }
 
@@ -79,6 +83,17 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
         $this->setTemplateText($templateText);
 
         return $this;
+    }
+
+    /**
+     * Take the type of a default template from the <!--@type builder @--> header of its file, when it has one. The
+     * file decides, because a language pack can ship an HTML file for a template that the core ships for the builder.
+     */
+    protected function applyTypeHeader(string $templateText): void
+    {
+        if (preg_match('/<!--@type\s+(html|builder)\s*@-->/u', $templateText, $matches)) {
+            $this->setTemplateType(self::typeFromConfig($matches[1]));
+        }
     }
 
     /**
@@ -149,6 +164,9 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
      */
     protected function _applyInlineCss(?string $html): string
     {
+        if ($this->isBuilder()) {
+            return $this->applyBuilderCss((string) $html);
+        }
         try {
             // Check to see if the {{inlinecss file=""}} directive set a CSS file to inline
             $inlineCssFile = $this->getInlineCssFile();
@@ -201,6 +219,48 @@ abstract class Mage_Core_Model_Email_Template_Abstract extends Mage_Core_Model_T
 
         // If file can't be found, return empty string
         return '';
+    }
+
+    /**
+     * The email renderer of the current store, with the colors and the fonts of its storefront theme.
+     */
+    public function getEmailRenderer(): \Maho\Email\Renderer
+    {
+        $storeId = (int) Mage::app()->getStore()->getId();
+        $tokens = Mage::getModel('core/design_tokens');
+        return $this->emailRenderers[$storeId] ??= new \Maho\Email\Renderer(
+            $tokens->emailTheme($storeId),
+            $tokens->emailFontStylesheets($storeId),
+        );
+    }
+
+    /**
+     * Render the page builder content of this template as an email document of the current store. The directives
+     * stay in it for the template filter.
+     */
+    protected function renderBuilderText(): string
+    {
+        $locale = (string) Mage::getStoreConfig(Mage_Core_Model_Locale::XML_PATH_DEFAULT_LOCALE);
+        return $this->getEmailRenderer()->render((string) $this->getTemplateText(), str_replace('_', '-', $locale));
+    }
+
+    /**
+     * Inline the CSS of the email renderer into the HTML that the directives printed, such as the items of an order.
+     * The inline styles that the renderer wrote win over this CSS.
+     */
+    protected function applyBuilderCss(string $html): string
+    {
+        if ($html === '') {
+            return $html;
+        }
+        try {
+            return \Pelago\Emogrifier\CssInliner::fromHtml($html)
+                ->inlineCss($this->getEmailRenderer()->getInlineCss())
+                ->render();
+        } catch (Exception $e) {
+            Mage::logException($e);
+            return $html;
+        }
     }
 
     /**

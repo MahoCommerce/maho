@@ -323,3 +323,34 @@ it('offers a palette for every theme of every package', function () {
         ->and($config['palettes']['base'])->toHaveKey('fashion')
         ->and($config['palettes']['base']['fashion'])->not->toBeEmpty();
 });
+
+it('gives an email the colors of the skin theme and the configured tokens, as values that email clients accept', function () {
+    $store = Mage::app()->getStore();
+    foreach (designTokenPaths() as $path) {
+        $store->setConfig($path, '');
+    }
+    $store->setConfig('design/package/name', 'base');
+    $store->setConfig('design/theme/skin', 'fashion');
+
+    try {
+        $theme = Mage::getModel('core/design_tokens')->emailTheme((int) $store->getId());
+        expect($theme->primary)->toBe('#131312')
+            ->and($theme->mutedSurface)->toBe('#f5f5f3')
+            ->and($theme->fontBody)->toBe("'Instrument Sans', sans-serif");
+
+        $store->setConfig('design/tokens/color_primary', '#0e7a5f');
+        $store->setConfig('design/tokens/color_surface', '#ffffff');
+        $store->setConfig('design/tokens/color_ink', '#000000');
+        $theme = Mage::getModel('core/design_tokens')->emailTheme((int) $store->getId());
+        expect($theme->primary)->toBe('#0e7a5f')
+            ->and($theme->primaryContent)->toBe('#ffffff')
+            ->and($theme->mutedSurface)->toBe('#f5f5f5');
+    } finally {
+        $store->setConfig('design/theme/skin', '');
+    }
+});
+
+it('reads a variable that a theme does not set from the compiled default theme', function () {
+    expect(Mage_Core_Model_Design_Tokens::variablesOf('base', 'nosuchtheme', ['--color-primary', '--radius-box']))
+        ->toBe(['--color-primary' => '#0b6d9f', '--radius-box' => '1rem']);
+});

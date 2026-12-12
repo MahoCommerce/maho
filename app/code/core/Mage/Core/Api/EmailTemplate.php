@@ -91,7 +91,7 @@ use Maho\Config\ApiResource;
             security: "is_granted('ROLE_ADMIN') or is_granted('email-templates/read')",
             extraArgs: [
                 'search' => ['type' => 'String', 'description' => 'Partial match on the template code or subject'],
-                'templateType' => ['type' => 'String', 'description' => 'Only templates of this type: text or html'],
+                'templateType' => ['type' => 'String', 'description' => 'Only templates of this type: text, html or builder'],
             ],
         ),
     ],
@@ -106,6 +106,13 @@ class EmailTemplate extends CrudResource
 
     public const string TYPE_TEXT = 'text';
     public const string TYPE_HTML = 'html';
+    public const string TYPE_BUILDER = 'builder';
+    /** The template type of each name of the API. */
+    public const array TYPES = [
+        self::TYPE_TEXT => \Mage_Core_Model_Template::TYPE_TEXT,
+        self::TYPE_HTML => \Mage_Core_Model_Template::TYPE_HTML,
+        self::TYPE_BUILDER => \Mage_Core_Model_Template::TYPE_BUILDER,
+    ];
 
     #[ApiProperty(identifier: true, writable: false, description: 'Database id. Null for a built-in default template.')]
     public ?int $id = null;
@@ -122,7 +129,7 @@ class EmailTemplate extends CrudResource
     #[ApiProperty(description: 'CSS added to an html template')]
     public ?string $templateStyles = null;
 
-    #[ApiProperty(description: 'Body format: "text" or "html"', extraProperties: [EnumSource::KEY => ['text', 'html'], 'computed' => true])]
+    #[ApiProperty(description: 'Body format: "text", "html", or "builder" for the HTML of the page builder, which the store turns into an email with the colors and fonts of its theme', extraProperties: [EnumSource::KEY => ['text', 'html', 'builder'], 'computed' => true])]
     public ?string $templateType = null;
 
     #[ApiProperty(description: 'Sender name override. Null uses the store contact.')]
@@ -150,13 +157,11 @@ class EmailTemplate extends CrudResource
 
     public static function typeToString(int|string|null $type): string
     {
-        return (int) $type === \Mage_Core_Model_Email_Template::TYPE_TEXT ? self::TYPE_TEXT : self::TYPE_HTML;
+        return array_search((int) $type, self::TYPES, true) ?: self::TYPE_HTML;
     }
 
     public static function typeToInt(string $type): int
     {
-        return $type === self::TYPE_TEXT
-            ? \Mage_Core_Model_Email_Template::TYPE_TEXT
-            : \Mage_Core_Model_Email_Template::TYPE_HTML;
+        return self::TYPES[$type] ?? \Mage_Core_Model_Template::TYPE_HTML;
     }
 }

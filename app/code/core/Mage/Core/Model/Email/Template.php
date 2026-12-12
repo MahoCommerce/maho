@@ -101,13 +101,16 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
         }
 
         $data = &$defaultTemplates[$templateId];
-        $this->setTemplateType($data['type'] == 'html' ? self::TYPE_HTML : self::TYPE_TEXT);
+        $this->setTemplateType(self::typeFromConfig((string) $data['type']));
 
         $templateText = Mage::app()->getTranslator()->getTemplateFile(
             $data['file'],
             'email',
             $locale,
         );
+
+        $this->applyTypeHeader($templateText);
+        $templateText = (string) preg_replace('/<!--@type\s+\w+\s*@-->\s*/u', '', $templateText);
 
         if (preg_match('/<!--@subject\s*(.*?)\s*@-->/u', $templateText, $matches)) {
             $this->setTemplateSubject($matches[1]);
@@ -248,7 +251,8 @@ class Mage_Core_Model_Email_Template extends Mage_Core_Model_Email_Template_Abst
                 ->setVariables($variables);
 
             // Filter the template text so that all HTML content will be present
-            $result = $processor->filter($this->getTemplateText());
+            $text = $this->isBuilder() ? $this->renderBuilderText() : $this->getTemplateText();
+            $result = $processor->filter($text);
             $transport = new \Maho\DataObject(['html' => $result]);
             Mage::dispatchEvent('email_template_filter_after', [
                 'template'  => $this,

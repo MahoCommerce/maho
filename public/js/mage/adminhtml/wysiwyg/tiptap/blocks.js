@@ -12,14 +12,22 @@ const columnIcon = (key) => key.endsWith('-equal') ? `columns-${COLUMN_PRESETS[k
  * Each item has the shape of a toolbar dropdown item: `title`, `icon`, and either
  * `command` with `args` or `onClick`. An item with `enabled: false` is left out.
  */
+/** The column layouts that fit the width of an email. The renderer stacks them on a phone. */
+const EMAIL_COLUMN_PRESETS = ['2-equal', '3-equal', 'sidebar-left', 'sidebar-right', 'wide-center'];
+
+/** The sections that an email can show: email clients have no grid layout and run no scripts. */
+const EMAIL_SECTIONS = ['columns', 'media', 'dynamic', 'text'];
+
 export const blockRegistry = (setup) => {
     const config = setup.config ?? {};
+    const isEmail = Boolean(config.email_builder);
+    const columnPresets = Object.entries(COLUMN_PRESETS).filter(([key]) => !isEmail || EMAIL_COLUMN_PRESETS.includes(key));
     const sections = [
         {
             id: 'columns',
             title: 'Columns',
             icon: 'columns-2',
-            items: Object.entries(COLUMN_PRESETS).map(([key, preset]) => ({
+            items: columnPresets.map(([key, preset]) => ({
                 title: preset.label, icon: columnIcon(key), command: 'insertColumns', args: [key],
             })),
         },
@@ -68,6 +76,7 @@ export const blockRegistry = (setup) => {
     ];
 
     return sections
+        .filter((section) => !isEmail || EMAIL_SECTIONS.includes(section.id))
         .map((section) => ({ ...section, items: section.items.filter((item) => item.enabled ?? true) }))
         .filter((section) => section.items.length > 0);
 };

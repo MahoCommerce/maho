@@ -172,6 +172,11 @@ class Mage_Core_Model_Email_Template_Filter extends \Maho\Filter\Template
                 if (in_array($k, $skipParams) || strtolower((string) preg_replace('/[^a-z]/i', '', (string) $k)) === 'template') {
                     continue;
                 }
+                // A variable that the template does not have, such as the order in the admin preview, is null.
+                // A typed setter of the block refuses it, and the block then renders without it.
+                if ($v === null) {
+                    continue;
+                }
 
                 $block->setDataUsingMethod($k, $v);
             }

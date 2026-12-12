@@ -46,6 +46,9 @@ const parseDirective = (directiveStr) => {
     if (directiveStr.startsWith('{{') && directiveStr.endsWith('}}')) {
         const [ type, attrStr ] = directiveStr.slice(2, -2).trim().split(/\s(.*)/);
         directiveObj.type = type;
+        // The params hold only the name="value" pairs. The source keeps the rest, such as
+        // {{depend store_phone}} or order=$order, so that a save writes the directive back as it was.
+        directiveObj.source = directiveStr;
         const trimmedAttr = (attrStr ?? '').trim();
 
         // Handle {{var variable_name}} format
@@ -65,6 +68,9 @@ const parseDirective = (directiveStr) => {
 const renderDirective = (directiveObj) => {
     if (!directiveObj?.type) {
         return '';
+    }
+    if (directiveObj.source) {
+        return directiveObj.source;
     }
     let directiveStr = '{{' + directiveObj.type;
 

@@ -504,7 +504,7 @@
 "The template Name must not be empty.","The template Name must not be empty."
 "The template subject must not be empty.","The template subject must not be empty."
 "The template text must not be empty.","The template text must not be empty."
-"The template type must be text or html.","The template type must be text or html."
+"The template type must be text, html or builder.","The template type must be text, html or builder."
 "The value is not within the specified range.","The value is not within the specified range."
 "The website does not exist.","The website does not exist."
 "The website has been deleted.","The website has been deleted."

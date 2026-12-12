@@ -101,6 +101,21 @@ it('saves the same template on both transports', function () {
         ->and($api['result']->addedAt)->not->toBeNull();
 });
 
+it('saves a builder template without styles on both transports', function () {
+    $admin = emailTemplateViaAdmin(['template_code' => 'Pest parity builder admin', 'template_subject' => 'Hello', 'template_text' => '<p>Hi</p>',
+        'template_type' => Mage_Core_Model_Template::TYPE_BUILDER, 'template_styles' => 'p{color:red}']);
+    $api = emailTemplateViaApi(['templateCode' => 'Pest parity builder api', 'templateSubject' => 'Hello', 'templateText' => '<p>Hi</p>',
+        'templateType' => 'builder', 'templateStyles' => 'p{color:red}']);
+
+    $saved = Mage::getModel('core/email_template')->load(emailTemplateParityId('Pest parity builder admin'));
+    expect($admin['errors'])->toBe([])
+        ->and((int) $saved->getData('template_type'))->toBe(Mage_Core_Model_Template::TYPE_BUILDER)
+        ->and($saved->getTemplateStyles())->toBe('')
+        ->and($api['status'])->toBe(200)
+        ->and($api['result']->templateType)->toBe('builder')
+        ->and($api['result']->templateStyles)->toBe('');
+});
+
 it('rejects a name that another template has on both transports', function () {
     emailTemplateViaApi(['templateCode' => 'Pest parity taken', 'templateSubject' => 'Hello', 'templateText' => 'Body']);
 
