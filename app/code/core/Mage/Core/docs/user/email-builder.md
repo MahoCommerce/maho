@@ -1,0 +1,76 @@
+---
+description: Edit transactional emails in the page builder, with the colors and fonts of the storefront theme, columns, buttons and images that every email client shows.
+admin_pages: [system_email_template]
+---
+
+# Email Builder
+
+The email builder lets you edit a transactional email in the same page builder that edits CMS pages. You
+write the content: headings, text, buttons, images and columns. Maho adds the rest when it sends the email:
+
+- the layout that email clients need, such as Gmail, Apple Mail and Outlook,
+- the colors, the fonts, the button style and the corner radius of the storefront theme of the store,
+- a frame with the email logo at the top, and the store name, email address, phone number and hours at the
+  bottom.
+
+So you do not write HTML or CSS, and each email matches the storefront of its store.
+
+## Formats of a template
+
+Each template under **System → Transactional Emails** has a **Format**:
+
+- **Email Builder**: the page builder edits the content, and Maho lays it out with the storefront theme.
+- **HTML**: the template holds the whole email as HTML, with its own layout and styles. The content opens in
+  the source view. Templates that you made before the email builder keep this format.
+- **Text**: a plain text email. **Convert to Plain Text** on an HTML template makes one.
+
+A new template starts in the **Email Builder** format. The default templates for new accounts, orders,
+invoices, shipments and credit memos use it too.
+
+## Make a template
+
+1. Go to **System → Transactional Emails**, and click **Add**.
+2. Under **Load default template**, select the template to start from, such as **New Order**, and click
+   **Load Template**.
+3. Enter a **Template Name**.
+4. Edit the content in the page builder. Open the fullscreen view for the **Blocks** pane.
+5. Click **Insert Variable...** to add a value of the email, such as the order number or the name of the
+   customer. Some variables print a whole block, such as **Order Items Grid**: put such a variable in its own
+   paragraph.
+6. Click **Preview Template** to see the email with the theme of the default store view.
+7. Click **Save**.
+8. Select the template in the configuration of the email, for example under **System → Configuration → Sales
+   Emails → Order → New Order Confirmation Template**.
+
+## What the page builder offers in an email
+
+| Block | In the email |
+|---|---|
+| Heading, paragraph, list, quote, link | The fonts and the text color of the theme |
+| Button | A button in the theme color that you select: primary, secondary, accent or neutral |
+| Columns | Two or three columns, one under the other on a phone |
+| Background of columns or of a cell | The muted, primary, secondary, accent or neutral color of the theme |
+| Image | Never wider than the email. Set a width to make it smaller |
+| Table | Cells with borders. The first row is a header when you make it one |
+| Divider | A thin line |
+
+The page builder does not offer blocks that email clients cannot show, such as bento grids, accordions and
+slideshows.
+
+## Where the colors and fonts come from
+
+Maho reads the colors and fonts from the storefront theme of each store view, in this order:
+
+1. The theme settings under **System → Configuration → Design → Theme Settings** for the store view.
+2. The `theme.css` file of the skin theme of the store view.
+3. The default theme.
+
+A change to the theme settings shows in the next email. Apple Mail and iOS Mail show the web fonts of the
+theme. Gmail and Outlook show the next font of the font list of the theme, or Arial.
+
+## Change an email that you made before
+
+A template that you made before the email builder keeps the **HTML** format, so it looks as it did. To move it
+to the email builder, load the default template again in a new template. When you change the format of an
+existing template to **Email Builder**, the page builder keeps only the content that it can edit, and you lose
+the layout of the HTML.

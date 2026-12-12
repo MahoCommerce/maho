@@ -177,6 +177,6 @@ describe(Renderer::class, function () {
     });
 
     test('the CSS for the parts that directives print uses the colors of the theme', function () {
-        expect($this->renderer->getInlineCss())->toContain('table.items td{padding:12px 8px;border-bottom:1px solid ' . $this->theme->border);
+        expect($this->renderer->getInlineCss())->toContain('table.items > tbody > tr > td{padding:12px 8px;border-bottom:1px solid ' . $this->theme->border);
     });
 });

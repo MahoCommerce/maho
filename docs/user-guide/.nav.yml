@@ -18,6 +18,7 @@ nav:
   - CMS pages and blocks in store views: cms-store-views.md
   - CMS page attributes: cms-page-attributes.md
   - HTML and Tailwind classes in content: content-html-and-classes.md
+  - Email builder: email-builder.md
   - Blog attributes and attribute sets: blog-attributes.md
   - Image editor: image-editor.md
   - Slideshow images for each screen size: slideshow-images.md

@@ -33,7 +33,7 @@ describe('A builder email template', function () {
     test('styles the HTML that a directive prints with the colors of the theme', function () use ($render) {
         $html = $render(
             '<p>{{var items_html}}</p>',
-            ['items_html' => '<table class="items"><tr><td class="align-right">9.99</td></tr></table>'],
+            ['items_html' => '<table class="items"><tbody><tr><td class="align-right">9.99</td></tr></tbody></table>'],
         );
         $border = Mage::getModel('core/design_tokens')->emailTheme((int) Mage::app()->getDefaultStoreView()->getId())->border;
 

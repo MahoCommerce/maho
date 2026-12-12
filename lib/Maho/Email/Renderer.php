@@ -164,8 +164,9 @@ final class Renderer
         $t = $this->theme;
         return <<<CSS
             table.items{width:100%;border-collapse:collapse;margin:0 0 16px}
-            table.items th{padding:8px;border-bottom:2px solid {$t->border};font-family:{$t->fontBody};font-size:12px;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:0.04em;color:{$t->mutedText};text-align:left}
-            table.items td{padding:12px 8px;border-bottom:1px solid {$t->border};font-family:{$t->fontBody};font-size:14px;line-height:1.5;color:{$t->text};vertical-align:top}
+            table.items > thead > tr > th{padding:8px;border-bottom:2px solid {$t->border};font-family:{$t->fontBody};font-size:12px;font-weight:600;line-height:1.4;text-transform:uppercase;letter-spacing:0.04em;color:{$t->mutedText};text-align:left}
+            table.items > tbody > tr > td{padding:12px 8px;border-bottom:1px solid {$t->border};font-family:{$t->fontBody};font-size:14px;line-height:1.5;color:{$t->text};vertical-align:top}
+            table.items > tfoot > tr > td{padding:8px 0 0}
             table.items .align-center{text-align:center}
             table.items .align-right{text-align:right}
             table.items .product-name{margin:0 0 4px;font-size:14px;font-weight:600;color:{$t->text}}
