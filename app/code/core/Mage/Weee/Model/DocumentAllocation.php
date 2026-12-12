@@ -60,7 +60,7 @@ class Mage_Weee_Model_DocumentAllocation
     public function orderAmounts(Mage_Sales_Model_Order $order): array
     {
         $amounts = [];
-        $gross = ['gross' => 0.0, 'base_gross' => 0.0];
+        $exactGross = ['gross' => [], 'base_gross' => []];
         $signedItems = ['gross' => [], 'base_gross' => []];
         $store = $order->getStore();
         $helper = Mage::helper('weee');
@@ -86,9 +86,14 @@ class Mage_Weee_Model_DocumentAllocation
                 if ($discount > $store->roundPrice($amount[$key]) && $discount <= $store->roundPrice($grossInclTax)) {
                     $signedItems[$key][$id] = true;
                 }
-                $amount[$key] = $this->roundGross($gross, $key, $amount[$key], $store);
+                $exactGross[$key][$id] = $amount[$key];
             }
             $amounts[$id] = $amount;
+        }
+        $roundedGross = Mage::helper('tax')->roundTaxGroups($exactGross, $store->getPricePrecision());
+        foreach (array_keys($amounts) as $id) {
+            $amounts[$id]['gross'] = $roundedGross['gross'][$id];
+            $amounts[$id]['base_gross'] = $roundedGross['base_gross'][$id];
         }
         foreach (['gross' => 'discount', 'base_gross' => 'base_discount'] as $key => $discountKey) {
             $grossByItem = array_map(static fn(array $amount): float => $amount[$key], $amounts);
@@ -128,17 +133,6 @@ class Mage_Weee_Model_DocumentAllocation
             'fees' => $this->feeAmounts($helper->allocateTaxDiscounts($fees, $discount, $baseDiscount, $store)),
             'has_unlinked' => false,
         ];
-    }
-
-    /**
-     * @param array{gross: float, base_gross: float} $running
-     * @param 'gross'|'base_gross' $key
-     */
-    private function roundGross(array &$running, string $key, float $amount, Mage_Core_Model_Store $store): float
-    {
-        $previous = $store->roundPrice($running[$key]);
-        $running[$key] += $amount;
-        return $store->roundPrice($store->roundPrice($running[$key]) - $previous);
     }
 
     /**
@@ -447,14 +441,20 @@ class Mage_Weee_Model_DocumentAllocation
             if ($historicLocation !== null && in_array(true, array_column($items, 'legacy'), true)) {
                 $scales = $this->historicGrossScales($items, $store, $historicLocation);
             }
-            $running = ['gross' => 0.0, 'base_gross' => 0.0];
-            foreach ($items as $item) {
+            $exactGross = [];
+            foreach ($fields as $key => $field) {
+                foreach ($items as $index => $item) {
+                    $exactGross[$key][$index] = (float) $item[$field] * $scales[$key];
+                }
+            }
+            $roundedGross = Mage::helper('tax')->roundTaxGroups($exactGross, $store->getPricePrecision());
+            foreach ($items as $index => $item) {
                 $id = (int) $item['order_item_id'];
                 $amounts[$id] ??= $empty;
                 $amounts[$id]['qty'] += (float) $item['qty'];
                 $amounts[$id]['has_unlinked'] = $amounts[$id]['has_unlinked'] || !$item['invoice_id'];
                 foreach ($fields as $key => $field) {
-                    $gross = $this->roundGross($running, $key, (float) $item[$field] * $scales[$key], $store);
+                    $gross = $roundedGross[$key][$index];
                     $amounts[$id][$key] += $gross;
                     $this->allocateTitleGross($item['fees'], $key, $gross, $store, balanceAgainstDiscounts: false);
                 }

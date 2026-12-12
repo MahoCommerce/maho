@@ -215,7 +215,7 @@ it('keeps fixed tax discounts and the paid amounts across partial documents', fu
                 expect($discountedItem)->toBeInstanceOf(Mage_Sales_Model_Order_Invoice_Item::class);
                 $fee = Mage::helper('weee')->getAppliedToItem($discountedItem)[0];
                 $creditmemo = Mage::getModel('sales/order_creditmemo')->load((int) $creditmemo->getId());
-                expect(round($invoice->getBaseTaxAmount(), 3))->toBe(0.004)
+                expect(round($invoice->getBaseTaxAmount(), 3))->toBe(0.0)
                     ->and(round($invoice->getBaseGrandTotal(), 2))->toBe(1.10)
                     ->and((float) $fee['base_row_amount'])->toBe(0.01)
                     ->and((float) $fee['base_weee_discount'])->toBe(0.01)
@@ -583,8 +583,8 @@ it('preserves payment and refunds when fixed taxes round across invoice lines', 
             $baseAmounts = [0.15, 0.20, 0.24];
             $baseTaxes = [0.25, 0.25, 0.24];
         }
-        $amounts = $convert ? ($allDiscounted ? [0.07, 0.11, 0.15] : [0.05, 0.51, 0.10]) : $baseAmounts;
-        $taxes = $convert ? ($allDiscounted ? [0.0, 0.0, 0.01] : [0.0, 0.01, 0.0]) : $baseTaxes;
+        $amounts = $convert ? ($allDiscounted ? [0.08, 0.11, 0.14] : [0.06, 0.50, 0.10]) : $baseAmounts;
+        $taxes = $convert ? [0.01, 0.0, 0.0] : $baseTaxes;
         $expectedTotal = round(array_sum($amounts), 2);
         $expectedBaseTotal = round(array_sum($baseAmounts), 2);
         expect($order->getGrandTotal())->toBe($expectedTotal)
@@ -897,9 +897,9 @@ it('preserves the order balance for an adjusted refund without an invoice link',
         resetCurrencyState();
     }
 })->with([
-    'shipping and a positive adjustment use the available balance' => [null, 0.25, 3.93, 5.43],
-    'positive adjustment after an earlier signed shipping credit' => [0.98, 0.20, 0.32, 0.45],
-    'a negative adjustment keeps the order tax cap' => [null, -0.01, 0.14, 0.17],
+    'shipping and a positive adjustment use the available balance' => [null, 0.25, 3.92, 5.43],
+    'positive adjustment after an earlier signed shipping credit' => [0.98, 0.20, 0.33, 0.45],
+    'a negative adjustment keeps the order tax cap' => [null, -0.01, 0.13, 0.17],
 ]);
 
 
