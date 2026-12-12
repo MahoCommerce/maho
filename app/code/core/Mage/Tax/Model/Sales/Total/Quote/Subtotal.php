@@ -10,6 +10,9 @@
 
 declare(strict_types=1);
 
+/**
+ * @phpstan-type TotalBasePlan array{mode: 'excl'|'same'|'store', rate: float, qty: float, price: float, basePrice: float, subtotal: float, baseSubtotal: float, taxPrice: float, baseTaxPrice: float, taxSubtotal: float, baseTaxSubtotal: float, taxable: float, baseTaxable: float, taxes: array<string, array{float, float}>}
+ */
 class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_Address_Total_Abstract
 {
     /**
@@ -67,8 +70,15 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      * Rounding deltas for prices
      *
      * @var array<string, array<int|string, float>>
+     * @deprecated since 27.1 Only _deltaRound() uses it.
      */
     protected array $_roundingDeltas = [];
+
+    /** @var array<int, TotalBasePlan> */
+    private array $totalBasePlans = [];
+
+    /** @var array<string, array<int, float>> */
+    private array $totalBaseTaxes = [];
 
     /**
      * Class constructor
@@ -96,7 +106,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
         $this->_baseSubtotalInclTax = 0;
         $this->_subtotal = 0;
         $this->_baseSubtotal = 0;
-        $this->_roundingDeltas = [];
+        $this->totalBasePlans = [];
+        $this->totalBaseTaxes = [];
+        $address->setRoundingDeltas([]);
 
         $address->setSubtotalInclTax(0);
         $address->setBaseSubtotalInclTax(0);
@@ -131,6 +143,9 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
             }
         }
 
+        if ($this->_config->getAlgorithm($this->_store) === Mage_Tax_Model_Calculation::CALC_TOTAL_BASE) {
+            $this->planTotalBase($address, $items, $addressRequest);
+        }
         foreach ($items as $item) {
             if ($item->getParentItem()) {
                 continue;
@@ -145,7 +160,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
             }
             $this->_addSubtotalAmount($address, $item);
         }
-        $address->setRoundingDeltas($this->_roundingDeltas);
+        $this->totalBasePlans = [];
+        $this->totalBaseTaxes = [];
         return $this;
     }
 
@@ -447,127 +463,41 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
     protected function _totalBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): static
     {
         $calc = $this->_calculator;
-        $request->setProductClassId($item->getProduct()->getTaxClassId());
-        $rate = $calc->getRate($request);
-        $rateKey = (string) $rate;
-        $qty = $item->getTotalQty();
-
-        $price = $this->_calculator->round($item->getCalculationPriceOriginal());
-        $basePrice = $this->_calculator->round($item->getBaseCalculationPriceOriginal());
-        $subtotal = $this->_calculator->round($item->getRowTotal());
-        $baseSubtotal = $this->_calculator->round($item->getBaseRowTotal());
-
-        // if we have a custom price, determine if tax should be based on the original price
-        $taxOnOrigPrice = !$this->_helper->applyTaxOnCustomPrice($this->_store) && $item->hasCustomPrice();
-        if ($taxOnOrigPrice) {
-            $origSubtotal = $item->getOriginalPrice() * $qty;
-            $baseOrigSubtotal = $item->getBaseOriginalPrice() * $qty;
+        $id = spl_object_id($item);
+        $plan = $this->totalBasePlans[$id] ?? $this->planTotalBaseCalculation($item, $request);
+        $qty = $plan['qty'];
+        $rowTax = 0.0;
+        $baseRowTax = 0.0;
+        foreach ($plan['taxes'] as $group => [$tax, $baseTax]) {
+            $rowTax += $this->totalBaseTaxes['regular' . $group][$id] ?? $calc->round($tax);
+            $baseRowTax += $this->totalBaseTaxes['base' . $group][$id] ?? $calc->round($baseTax);
         }
 
-        $item->setTaxPercent($rate);
-        if ($this->_config->priceIncludesTax($this->_store)) {
-            if ($this->_sameRateAsStore($request)) {
-                // determine which price to use when we calculate the tax
-                if ($taxOnOrigPrice) {
-                    $taxable = $origSubtotal;
-                    $baseTaxable = $baseOrigSubtotal;
-                } else {
-                    $taxable = $subtotal;
-                    $baseTaxable = $baseSubtotal;
-                }
-                $rowTaxExact     = $calc->calcTaxAmount($taxable, $rate, true, false);
-                $rowTax          = $this->_deltaRound($rowTaxExact, $rateKey, true);
-                $baseRowTaxExact = $calc->calcTaxAmount($baseTaxable, $rate, true, false);
-                $baseRowTax      = $this->_deltaRound($baseRowTaxExact, $rateKey, true, 'base');
-
-                $taxPrice        = $price;
-                $baseTaxPrice    = $basePrice;
-                $taxSubtotal = $subtotal;
-                $baseTaxSubtotal = $baseSubtotal;
-
-                $subtotal          = $subtotal - $rowTax;
-                $baseSubtotal      = $baseSubtotal - $baseRowTax;
-
-                $price = $calc->round($subtotal / $qty);
-                $basePrice = $calc->round($baseSubtotal / $qty);
-
-                $isPriceInclTax  = true;
-
-                //Save the tax calculated
-                $item->setRowTax($rowTax);
-                $item->setBaseRowTax($baseRowTax);
-            } else {
-                $storeRate = $calc->getStoreRate($request, $this->_store);
-                if ($taxOnOrigPrice) {
-                    // the merchant already provided a customer's price that includes tax
-                    $taxPrice     = $price;
-                    $baseTaxPrice = $basePrice;
-                    // determine which price to use when we calculate the tax
-                    $taxable      = $this->_calculatePriceInclTax($item->getOriginalPrice(), $storeRate, $rate);
-                    $baseTaxable  = $this->_calculatePriceInclTax($item->getBaseOriginalPrice(), $storeRate, $rate);
-                } else {
-                    // determine the customer's price that includes tax
-                    $taxPrice     = $this->_calculatePriceInclTax($price, $storeRate, $rate);
-                    $baseTaxPrice = $this->_calculatePriceInclTax($basePrice, $storeRate, $rate);
-                    // determine which price to use when we calculate the tax
-                    $taxable      = $taxPrice;
-                    $baseTaxable  = $baseTaxPrice;
-                }
-                // determine the customer's tax amount based on the taxable price
-                $tax             = $this->_calculator->calcTaxAmount($taxable, $rate, true, true);
-                $baseTax         = $this->_calculator->calcTaxAmount($baseTaxable, $rate, true, true);
-                // determine the customer's price without taxes
-                $price = $taxPrice - $tax;
-                $basePrice = $baseTaxPrice - $baseTax;
-                // determine subtotal amounts
-                $taxable        *= $qty;
-                $baseTaxable    *= $qty;
-                $taxSubtotal     = $taxPrice * $qty;
-                $baseTaxSubtotal = $baseTaxPrice * $qty;
-                $rowTax
-                    = $this->_deltaRound($calc->calcTaxAmount($taxable, $rate, true, false), $rateKey, true);
-                $baseRowTax
-                    = $this->_deltaRound($calc->calcTaxAmount($baseTaxable, $rate, true, false), $rateKey, true, 'base');
-                $subtotal = $taxSubtotal - $rowTax;
-                $baseSubtotal = $baseTaxSubtotal - $baseRowTax;
-                $isPriceInclTax  = true;
-
-                $item->setRowTax($rowTax);
-                $item->setBaseRowTax($baseRowTax);
-            }
+        ['price' => $price, 'basePrice' => $basePrice, 'taxPrice' => $taxPrice, 'baseTaxPrice' => $baseTaxPrice] = $plan;
+        ['taxSubtotal' => $taxSubtotal, 'baseTaxSubtotal' => $baseTaxSubtotal] = $plan;
+        $isPriceInclTax = $plan['mode'] !== 'excl';
+        if ($plan['mode'] === 'same') {
+            $subtotal = $plan['subtotal'] - $rowTax;
+            $baseSubtotal = $plan['baseSubtotal'] - $baseRowTax;
+            $price = $calc->round($subtotal / $qty);
+            $basePrice = $calc->round($baseSubtotal / $qty);
+        } elseif ($plan['mode'] === 'store') {
+            $subtotal = $taxSubtotal - $rowTax;
+            $baseSubtotal = $baseTaxSubtotal - $baseRowTax;
         } else {
-            // determine which price to use when we calculate the tax
-            if ($taxOnOrigPrice) {
-                $taxable = $origSubtotal;
-                $baseTaxable = $baseOrigSubtotal;
-            } else {
-                $taxable = $subtotal;
-                $baseTaxable = $baseSubtotal;
-            }
-            $appliedRates = $this->_calculator->getAppliedRates($request);
-            $rowTaxes = [];
-            $baseRowTaxes = [];
-            foreach ($appliedRates as $appliedRate) {
-                $taxId = $appliedRate['id'];
-                $taxRate = $appliedRate['percent'];
-                $rowTaxes[] = $this->_deltaRound($calc->calcTaxAmount($taxable, $taxRate, false, false), $taxId, false);
-                $baseRowTaxes[] = $this->_deltaRound(
-                    $calc->calcTaxAmount($baseTaxable, $taxRate, false, false),
-                    $taxId,
-                    false,
-                    'base',
-                );
-            }
-
-            $taxSubtotal     = $subtotal + array_sum($rowTaxes);
-            $baseTaxSubtotal = $baseSubtotal + array_sum($baseRowTaxes);
-
-            $taxPrice        = $calc->round($taxSubtotal / $qty);
-            $baseTaxPrice    = $calc->round($baseTaxSubtotal / $qty);
-
-            $isPriceInclTax = false;
+            $subtotal = $plan['subtotal'];
+            $baseSubtotal = $plan['baseSubtotal'];
+            $taxSubtotal = $subtotal + $rowTax;
+            $baseTaxSubtotal = $baseSubtotal + $baseRowTax;
+            $taxPrice = $calc->round($taxSubtotal / $qty);
+            $baseTaxPrice = $calc->round($baseTaxSubtotal / $qty);
+        }
+        if ($isPriceInclTax) {
+            $item->setRowTax($rowTax);
+            $item->setBaseRowTax($baseRowTax);
         }
 
+        $item->setTaxPercent($plan['rate']);
         if ($item->hasCustomPrice()) {
             /**
              * Initialize item original price before declaring custom price
@@ -586,8 +516,8 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
         $item->setBasePriceInclTax($baseTaxPrice);
         $item->setRowTotalInclTax($taxSubtotal);
         $item->setBaseRowTotalInclTax($baseTaxSubtotal);
-        $item->setTaxableAmount($taxable);
-        $item->setBaseTaxableAmount($baseTaxable);
+        $item->setTaxableAmount($plan['taxable']);
+        $item->setBaseTaxableAmount($plan['baseTaxable']);
         $item->setIsPriceInclTax($isPriceInclTax);
         if ($this->_config->discountTax($this->_store)) {
             $item->setDiscountCalculationPrice($taxSubtotal / $qty);
@@ -597,6 +527,114 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
             $item->setBaseDiscountCalculationPrice($baseSubtotal / $qty);
         }
         return $this;
+    }
+
+    /**
+     * Compute the prices and the exact row taxes of $item for the total based calculation, with no change to $item.
+     * The taxes are by group: "1" and the rate for prices that include tax, "" and the rate ID for the others.
+     *
+     * @return TotalBasePlan
+     */
+    private function planTotalBaseCalculation(Mage_Sales_Model_Quote_Item_Abstract $item, \Maho\DataObject $request): array
+    {
+        $calc = $this->_calculator;
+        $request->setProductClassId($item->getProduct()->getTaxClassId());
+        $rate = $calc->getRate($request);
+        $rateKey = (string) $rate;
+        $qty = $item->getTotalQty();
+
+        $price = $calc->round($item->getCalculationPriceOriginal());
+        $basePrice = $calc->round($item->getBaseCalculationPriceOriginal());
+        $subtotal = $calc->round($item->getRowTotal());
+        $baseSubtotal = $calc->round($item->getBaseRowTotal());
+
+        // if we have a custom price, determine if tax should be based on the original price
+        $taxOnOrigPrice = !$this->_helper->applyTaxOnCustomPrice($this->_store) && $item->hasCustomPrice();
+        $taxable = $taxOnOrigPrice ? $item->getOriginalPrice() * $qty : $subtotal;
+        $baseTaxable = $taxOnOrigPrice ? $item->getBaseOriginalPrice() * $qty : $baseSubtotal;
+        $plan = [
+            'mode' => 'excl', 'rate' => $rate, 'qty' => $qty, 'price' => $price, 'basePrice' => $basePrice,
+            'subtotal' => $subtotal, 'baseSubtotal' => $baseSubtotal, 'taxPrice' => $price, 'baseTaxPrice' => $basePrice,
+            'taxSubtotal' => $subtotal, 'baseTaxSubtotal' => $baseSubtotal, 'taxable' => $taxable, 'baseTaxable' => $baseTaxable,
+            'taxes' => [],
+        ];
+
+        if (!$this->_config->priceIncludesTax($this->_store)) {
+            foreach ($this->_calculator->getAppliedRates($request) as $appliedRate) {
+                $plan['taxes']['|' . $appliedRate['id']] = [
+                    $calc->calcTaxAmount($taxable, $appliedRate['percent'], false, false),
+                    $calc->calcTaxAmount($baseTaxable, $appliedRate['percent'], false, false),
+                ];
+            }
+            return $plan;
+        }
+
+        if ($this->_sameRateAsStore($request)) {
+            $plan['mode'] = 'same';
+        } else {
+            $plan['mode'] = 'store';
+            $storeRate = $calc->getStoreRate($request, $this->_store);
+            if ($taxOnOrigPrice) {
+                // the merchant already provided a customer's price that includes tax
+                $taxPrice = $price;
+                $baseTaxPrice = $basePrice;
+                $taxable = $this->_calculatePriceInclTax($item->getOriginalPrice(), $storeRate, $rate);
+                $baseTaxable = $this->_calculatePriceInclTax($item->getBaseOriginalPrice(), $storeRate, $rate);
+            } else {
+                // determine the customer's price that includes tax
+                $taxPrice = $this->_calculatePriceInclTax($price, $storeRate, $rate);
+                $baseTaxPrice = $this->_calculatePriceInclTax($basePrice, $storeRate, $rate);
+                $taxable = $taxPrice;
+                $baseTaxable = $baseTaxPrice;
+            }
+            // determine the customer's price without taxes, from the tax amount based on the taxable price
+            $plan['price'] = $taxPrice - $calc->calcTaxAmount($taxable, $rate, true, true);
+            $plan['basePrice'] = $baseTaxPrice - $calc->calcTaxAmount($baseTaxable, $rate, true, true);
+            $taxable *= $qty;
+            $baseTaxable *= $qty;
+            $plan = [
+                'taxPrice' => $taxPrice, 'baseTaxPrice' => $baseTaxPrice, 'taxSubtotal' => $taxPrice * $qty,
+                'baseTaxSubtotal' => $baseTaxPrice * $qty, 'taxable' => $taxable, 'baseTaxable' => $baseTaxable,
+            ] + $plan;
+        }
+        $plan['taxes']['1|' . $rateKey] = [
+            $calc->calcTaxAmount($taxable, $rate, true, false),
+            $calc->calcTaxAmount($baseTaxable, $rate, true, false),
+        ];
+        return $plan;
+    }
+
+    /**
+     * Plan the total based calculation of all the items, and round the exact row taxes of each rate as one group.
+     * Store the exact sum minus the rounded sum of each group on the address, for the shipping tax.
+     *
+     * @param Mage_Sales_Model_Quote_Item[] $items
+     */
+    private function planTotalBase(Mage_Sales_Model_Quote_Address $address, array $items, \Maho\DataObject $request): void
+    {
+        $exact = [];
+        foreach ($items as $item) {
+            if ($item->getParentItem()) {
+                continue;
+            }
+            $targets = $item->getHasChildren() && $item->isChildrenCalculated() ? $item->getChildren() : [$item];
+            foreach ($targets as $target) {
+                $id = spl_object_id($target);
+                $this->totalBasePlans[$id] = $this->planTotalBaseCalculation($target, $request);
+                foreach ($this->totalBasePlans[$id]['taxes'] as $group => [$tax, $baseTax]) {
+                    $exact['regular' . $group][$id] = $tax;
+                    $exact['base' . $group][$id] = $baseTax;
+                }
+            }
+        }
+
+        $this->totalBaseTaxes = $this->_helper->roundTaxGroups($exact, $this->_store->getPricePrecision());
+        $remainders = [];
+        foreach ($exact as $group => $amounts) {
+            [$type, $rateKey] = explode('|', $group, 2);
+            $remainders[$type][$rateKey] = array_sum($amounts) - array_sum($this->totalBaseTaxes[$group]);
+        }
+        $address->setRoundingDeltas($remainders);
     }
 
     /**
@@ -634,6 +672,7 @@ class Mage_Tax_Model_Sales_Total_Quote_Subtotal extends Mage_Sales_Model_Quote_A
      *
      * $rateKey is the tax rate as a string, or the ID of the applied rates.
      */
+    #[\Deprecated(message: 'the total based calculation rounds the taxes of each rate as one group', since: '27.1')]
     protected function _deltaRound(float $price, string $rateKey, bool $direction, string $type = 'regular'): float
     {
         if ($price) {

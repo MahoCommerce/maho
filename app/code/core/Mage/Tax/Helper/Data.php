@@ -759,6 +759,21 @@ class Mage_Tax_Helper_Data extends Mage_Core_Helper_Abstract
      * This sequence depends on "Catalog price include tax", "Apply Tax After Discount"
      * and "Apply Discount On Prices Including Tax" configuration options.
      */
+    /**
+     * Round the exact tax amounts of each group, so that the rounded amounts of a group add up to its rounded sum.
+     * A group with a negative amount rounds each amount alone.
+     *
+     * @template TKey of array-key
+     * @param array<string, array<TKey, float>> $groups
+     * @return array<string, array<TKey, float>>
+     */
+    public function roundTaxGroups(array $groups, int $precision): array
+    {
+        return array_map(static fn(array $amounts): array => min($amounts) < 0.0
+            ? array_map(static fn(float $amount): float => round($amount, $precision), $amounts)
+            : \Maho\Money\Allocator::allocate(array_sum($amounts), $amounts, $precision), $groups);
+    }
+
     public function getCalculationSequence(Mage_Core_Model_Store|int|string|null $store = null): string
     {
         return $this->_config->getCalculationSequence($store);
