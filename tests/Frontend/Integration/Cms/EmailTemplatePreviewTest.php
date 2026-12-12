@@ -94,6 +94,8 @@ it('shows the latest order with a sample customer in place of the real one', fun
     if (!$order->getId()) {
         $this->markTestSkipped('The store view has no order.');
     }
+    // Another test can leave an order with no address as the latest one
+    $hasAddress = $order->getBillingAddress() !== null;
     $realName = (string) $order->getBillingAddress()?->getLastname();
     $realEmail = (string) $order->getCustomerEmail();
 
@@ -102,7 +104,7 @@ it('shows the latest order with a sample customer in place of the real one', fun
 
     expect($html)->toContain('Alex Sample')
         ->toContain('alex.sample@example.com')
-        ->toContain('1 Sample Street')
+        ->and(!$hasAddress || str_contains($html, '1 Sample Street'))->toBeTrue()
         ->and($realName === '' || !str_contains($html, $realName))->toBeTrue()
         ->and($realEmail === '' || !str_contains($html, $realEmail))->toBeTrue();
 });
