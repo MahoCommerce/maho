@@ -179,8 +179,14 @@ class Mage_Sales_Model_Order_Invoice_Item extends Mage_Core_Model_Abstract imple
         $this->setBaseRowTotal($baseRowTotal);
 
         if ($rowTotalInclTax && $baseRowTotalInclTax) {
-            $this->setRowTotalInclTax($store->roundPrice($rowTotalInclTax / $orderItemQty * $this->getQty()));
-            $this->setBaseRowTotalInclTax($store->roundPrice($baseRowTotalInclTax / $orderItemQty * $this->getQty()));
+            // No column keeps the row total with tax already invoiced, so take the rounded share of the quantity.
+            $before = (float) $orderItem->getQtyInvoiced();
+            $after = $before + $this->getQty();
+            $share = fn(float $total): float => $store->roundPrice(
+                $store->roundPrice($total * $after / $orderItemQty) - $store->roundPrice($total * $before / $orderItemQty),
+            );
+            $this->setRowTotalInclTax($share($rowTotalInclTax));
+            $this->setBaseRowTotalInclTax($share($baseRowTotalInclTax));
         }
         return $this;
     }
