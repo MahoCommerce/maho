@@ -245,8 +245,8 @@ it('uses the fixed cart budget within the remaining capacity of every eligible l
     'shipping uses the remaining credit in each currency' => [
         [[0.01, 1]], [[Rule::BY_PERCENT_ACTION, 50.0, null], [Rule::CART_FIXED_ACTION, 0.02, null]], 0.01, 0.03, 'EUR', 0.03,
     ],
-    'last eligible line receives the rounding remainder' => [
-        [[1.0, 1], [1.0, 1], [1.0, 1]], [[Rule::CART_FIXED_ACTION, 0.01, null]], 2.99, 2.99, 'USD', null, [0.0, 0.0, 0.01],
+    'first eligible line receives the rounding remainder' => [
+        [[1.0, 1], [1.0, 1], [1.0, 1]], [[Rule::CART_FIXED_ACTION, 0.01, null]], 2.99, 2.99, 'USD', null, [0.01, 0.0, 0.0],
     ],
     'remaining lines share the unused credit proportionally' => [
         [[10.0, 1], [5.0, 2], [5.0, 2]], [[Rule::BY_PERCENT_ACTION, 100.0, 1.0], [Rule::CART_FIXED_ACTION, 6.0, null]], 4.0, 4.0, 'USD', null, [10.0, 8.0, 8.0],
